@@ -13,8 +13,8 @@
   "theme_color": "#102f59",
   "icons": [
     {
-      "src": "sharaf-transparent.png",
-      "sizes": "720x720",
+      "src": "icon-sharaf-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
