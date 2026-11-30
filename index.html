@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#1456a0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <title>منصة شرف | نافذتك إلى العالم</title>
 <style>
 :root{--blue:#102f59;--blue2:#1768b5;--bg:#edf3fb;--card:#fff;--ink:#14243a;--muted:#657891;--line:#d7e2f0;--red:#b42318;--soft:#e5effb}
@@ -206,8 +209,7 @@ footer{padding-bottom:24px;color:#8daecb}
   .brand-title h1 { font-size: 22px !important; }
   .brand-title p { font-size: 16px !important; }
 }
-
-}/* SHARAF V30 - Header alignment fix */
+/* SHARAF V30 - Header alignment fix */
 @media (max-width: 430px) {
   .brand-head {
     grid-template-columns: 100px minmax(0,1fr) 42px !important;
@@ -242,6 +244,76 @@ footer{padding-bottom:24px;color:#8daecb}
     line-height: 1.6 !important;
   }
 }
+
+/* SHARAF V31 — Mobile header and navigation final layout */
+.brand-head{
+  display:grid !important;
+  grid-template-columns:96px minmax(0,1fr) 54px !important;
+  align-items:center !important;
+  gap:10px !important;
+  direction:rtl !important;
+  text-align:center !important;
+}
+.brand-logo{
+  grid-column:1 !important;
+  grid-row:1 !important;
+  width:88px !important;
+  height:88px !important;
+  flex:0 0 88px !important;
+  object-fit:contain !important;
+  margin:auto !important;
+}
+.brand-title{
+  grid-column:2 !important;
+  grid-row:1 !important;
+  min-width:0 !important;
+  text-align:center !important;
+  padding:0 !important;
+}
+.brand-title h1{
+  display:block !important;
+  margin:0 !important;
+  white-space:nowrap !important;
+  font-family:'Aref Ruqaa',serif !important;
+  font-size:clamp(25px,5vw,38px) !important;
+  line-height:1.35 !important;
+  font-weight:700 !important;
+}
+.brand-title p{
+  margin:5px 0 0 !important;
+  white-space:normal !important;
+  font-family:'Aref Ruqaa',serif !important;
+  font-size:clamp(18px,3.8vw,25px) !important;
+  line-height:1.4 !important;
+  font-weight:700 !important;
+}
+.top-actions{
+  grid-column:3 !important;
+  grid-row:1 !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+@media(max-width:430px){
+  header{min-height:0 !important;padding:14px 10px 15px !important}
+  .brand-head{grid-template-columns:84px minmax(0,1fr) 46px !important;gap:6px !important}
+  .brand-logo{width:78px !important;height:78px !important;flex-basis:78px !important}
+  .brand-title h1{font-size:clamp(23px,6.2vw,29px) !important}
+  .brand-title p{font-size:clamp(17px,4.6vw,21px) !important}
+  .top-icon{width:42px !important;height:42px !important;font-size:20px !important}
+  .appearance-row{margin-top:18px !important}
+  .bottom-nav button{min-height:76px !important;padding:8px 2px !important;gap:4px !important}
+  .bottom-nav button span{font-size:28px !important;line-height:1.15 !important}
+  .bottom-nav button b{font-size:13px !important;line-height:1.25 !important}
+}
+@media(max-width:360px){
+  .brand-head{grid-template-columns:72px minmax(0,1fr) 42px !important;gap:5px !important}
+  .brand-logo{width:68px !important;height:68px !important;flex-basis:68px !important}
+  .brand-title h1{font-size:22px !important}
+  .brand-title p{font-size:16px !important}
+  .top-icon{width:39px !important;height:39px !important}
+  .bottom-nav button b{font-size:11px !important}
+}
+
 </style>
 </head>
 <body>
