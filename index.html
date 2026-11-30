@@ -314,10 +314,21 @@ footer{padding-bottom:24px;color:#8daecb}
   .bottom-nav button b{font-size:11px !important}
 }
 
+
+/* SHARAF v33 — Knowledge encyclopedia */
+.knowledge-hero{padding:18px 14px;margin-bottom:14px;border:1px solid #1689d8;border-radius:20px;text-align:center;background:radial-gradient(circle at 50% 0%,#12639a88,transparent 70%),linear-gradient(145deg,#082b52,#06172e)}
+.knowledge-kicker{color:#9edfff;font-size:13px;font-weight:700}.knowledge-hero h2{font-size:clamp(27px,7vw,38px);margin:7px 0;color:#39e2f7}.knowledge-hero p{margin:0;color:#e0efff;line-height:1.8}.knowledge-date{margin-top:9px;color:#8ec9ed;font-size:12px}
+.knowledge-tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:thin}.knowledge-tabs button{flex:0 0 auto;min-width:112px;padding:10px 12px;border-radius:14px;border:1px solid #197ebd;background:#0a2b50;color:#f3f9ff}.knowledge-tabs button.active{background:linear-gradient(135deg,#087bb6,#07508a);border-color:#42dcfa;box-shadow:0 0 12px #13bce955}
+.knowledge-fact{margin-top:8px;padding:18px 15px;border:1px solid #187dbb;border-radius:19px;background:linear-gradient(145deg,#0a294c,#06182f);min-height:205px}.knowledge-fact-meta{display:flex;justify-content:space-between;gap:8px;color:#53dff5;font-size:12px}.knowledge-fact h3{color:#fff;font-size:21px;line-height:1.6;margin:13px 0 8px}.knowledge-body{color:#e0edfb;font-size:16px;line-height:2}.knowledge-english{margin-top:12px;padding:12px;border-radius:12px;background:#09213d;color:#9deaff;direction:ltr;text-align:left;line-height:1.8}.knowledge-source{margin:12px 0 0;color:#9bb9d4;font-size:11px;line-height:1.7}.knowledge-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.knowledge-actions #knowledgeNext{grid-column:1/-1}.knowledge-actions button{min-height:43px;border-radius:13px}.knowledge-note{margin-top:13px;line-height:1.8}
+body[data-theme="light"] .knowledge-hero{background:linear-gradient(145deg,#e5f4ff,#cfe9fb);border-color:#86c1e6}body[data-theme="light"] .knowledge-kicker,body[data-theme="light"] .knowledge-date{color:#24658e}body[data-theme="light"] .knowledge-hero h2{color:#087eae}body[data-theme="light"] .knowledge-hero p{color:#244c70}body[data-theme="light"] .knowledge-tabs button{background:#e6f3ff;color:#174b80;border-color:#9ac8e8}body[data-theme="light"] .knowledge-tabs button.active{background:#1686c5;color:white;border-color:#1686c5}body[data-theme="light"] .knowledge-fact{background:linear-gradient(145deg,#fff,#eaf5ff);border-color:#9ac8e8}body[data-theme="light"] .knowledge-fact h3{color:#174b80}body[data-theme="light"] .knowledge-body{color:#294d70}body[data-theme="light"] .knowledge-english{background:#e1f2ff;color:#155b83}body[data-theme="light"] .knowledge-source{color:#557693}
+@media(max-width:430px){.knowledge-fact{padding:15px 12px}.knowledge-fact h3{font-size:19px}.knowledge-body{font-size:15px}}
+/* Slightly larger Sharaf identity on phones */
+@media(max-width:430px){.brand-title h1{font-size:clamp(27px,8vw,34px)!important}.brand-title p{font-size:clamp(19px,5.7vw,24px)!important}}
+
 </style>
 
-<style id="sharaf-v32-fixes">
-/* v32: platform portal, working themes and notification center */
+<style id="sharaf-v33-fixes">
+/* v33: platform portal, working themes and notification center */
 .portal-intro{padding:18px;margin-bottom:16px;text-align:center}
 .portal-kicker{display:inline-block;color:#38dff6;font-weight:800;font-size:13px;margin-bottom:6px}
 .portal-intro h2{font-size:clamp(20px,5vw,27px);margin:4px 0 8px}
@@ -417,6 +428,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <h2 class="portal-heading">الأخبار والمعرفة</h2>
       <div class="service-grid home-service-grid">
         <button type="button" class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>أخبار سوريا والعالم</strong></button>
+        <button type="button" class="service-tile featured" data-tab="knowledge"><span class="tile-icon">🧠</span><strong>موسوعة شرف — هل تعلم؟</strong></button>
         <button type="button" class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات اليومية</strong></button>
         <button type="button" class="service-tile" data-tab="wisdom"><span class="tile-icon">🌙</span><strong>التقويم والحكمة</strong></button>
       </div>
@@ -603,6 +615,47 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <div id="newsStatus" class="result" aria-live="polite">اضغط «تحديث الأخبار» لجلب أحدث العناوين.</div>
       <div id="newsList" class="news-list"></div>
       <p class="hint">الموجز يجمع عناوين من مصادر متعددة ولا يمثل جهة إخبارية مستقلة. تحقق من الخبر عبر المصدر الأصلي، وقد تختلف التغطية حسب توفر الخلاصات.</p>
+    </div>
+  </section>
+
+  <section id="knowledge" class="panel">
+    <div class="card knowledge-card">
+      <div class="knowledge-hero">
+        <span class="knowledge-kicker">موسوعة شرف المعرفية</span>
+        <h2>🧠 هل تعلم؟</h2>
+        <p>اكتشف كل يوم معلومة جديدة من اللغة والعالم والعلوم والتاريخ والحياة.</p>
+        <div class="knowledge-date" id="knowledgeDate"></div>
+      </div>
+      <div class="tabs knowledge-tabs" id="knowledgeTabs" role="tablist" aria-label="أبواب هل تعلم">
+        <button class="active" data-knowledge="english" type="button">🇬🇧 الإنجليزية</button>
+        <button data-knowledge="world" type="button">🌍 نوادر العالم</button>
+        <button data-knowledge="rare" type="button">💎 معلومات نادرة</button>
+        <button data-knowledge="today" type="button">📅 حدث اليوم</button>
+        <button data-knowledge="science" type="button">🔬 العلوم</button>
+        <button data-knowledge="space" type="button">🚀 الفضاء</button>
+        <button data-knowledge="human" type="button">🫀 جسم الإنسان</button>
+        <button data-knowledge="history" type="button">🏛️ التاريخ</button>
+        <button data-knowledge="nature" type="button">🐋 الحيوان والطبيعة</button>
+        <button data-knowledge="tech" type="button">⚙️ التكنولوجيا</button>
+        <button data-knowledge="life" type="button">💡 أمور حياتية</button>
+        <button data-knowledge="records" type="button">📊 الأرقام القياسية</button>
+        <button data-knowledge="psychology" type="button">🧠 النفس والسلوك</button>
+        <button data-knowledge="inventions" type="button">🛠️ الاختراعات</button>
+        <button data-knowledge="daily" type="button">✨ معلومة اليوم</button>
+      </div>
+      <article class="knowledge-fact" aria-live="polite">
+        <div class="knowledge-fact-meta"><span id="knowledgeCategory">اللغة الإنجليزية</span><span id="knowledgeCounter">معلومة اليوم</span></div>
+        <h3 id="knowledgeTitle">جارٍ تجهيز معلومة اليوم…</h3>
+        <div id="knowledgeBody" class="knowledge-body"></div>
+        <div id="knowledgeEnglish" class="knowledge-english" hidden></div>
+        <p class="knowledge-source" id="knowledgeSource"></p>
+      </article>
+      <div class="knowledge-actions">
+        <button type="button" class="primary" id="knowledgeNext">معلومة أخرى ↻</button>
+        <button type="button" class="secondary" id="knowledgeFavorite">☆ أضف للمفضلة</button>
+        <button type="button" class="secondary" id="knowledgeShare">مشاركة ↗</button>
+      </div>
+      <p class="hint knowledge-note">تُعرض المعلومات بالعربية، وتُرفق الإنجليزية وترجمتها في باب اللغة. تتبدل بطاقة «معلومة اليوم» تلقائياً كل يوم، ويمكنك التنقل بين الأبواب في أي وقت. لا يتضمن هذا الإصدار مسابقات أو اختبارات.</p>
     </div>
   </section>
 
@@ -878,6 +931,83 @@ function showFact(){ $('generalFact').textContent=GENERAL_FACTS[randomDifferentI
 function updateCalendar(){const now=new Date();$('gregorianDate').textContent=new Intl.DateTimeFormat('ar-SY',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Damascus'}).format(now);try{$('hijriDate').textContent=new Intl.DateTimeFormat('ar-SY-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Damascus'}).format(now)}catch(e){$('hijriDate').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Damascus'}).format(now)}}
 $('refreshCalendar').onclick=updateCalendar;$('nextWisdom').onclick=showWisdom;$('nextFact').onclick=showFact;
 updateCalendar();showWisdom();showFact();setInterval(updateCalendar,60000);
+
+
+// SHARAF v33 — bilingual daily knowledge encyclopedia (no quizzes)
+const KNOWLEDGE={
+ english:{name:'هل تعلم في اللغة الإنجليزية؟',items:[
+  {title:'كلمة بلا حرف علة تقليدي',body:'تُعد كلمة “rhythm” مثالاً مشهوراً لكلمة إنجليزية لا تحتوي على الحروف الصوتية الخمسة التقليدية A, E, I, O, U، مع أنها تحتوي على صوت علّة.',en:'Rhythm is often cited as a word without the traditional vowel letters A, E, I, O, U.',source:'مرجع لغوي: Oxford Learner’s Dictionaries — spelling and pronunciation.'},
+  {title:'أطول كلمة شائعة في القواميس',body:'من الكلمات الطويلة المعروفة “antidisestablishmentarianism”، وتُستخدم تاريخياً لوصف معارضة إلغاء الصفة الرسمية لكنيسة قائمة.',en:'Antidisestablishmentarianism: opposition to removing an established church’s official status.',source:'مرجع لغوي: Oxford English Dictionary.'},
+  {title:'كلمة تتغير دلالتها بحسب السياق',body:'كلمة “cleave” قد تعني الالتصاق أو الانقسام، أي إن لها معنيين متضادين بحسب الاستعمال.',en:'Cleave can mean either to split apart or to cling closely.',source:'مرجع لغوي: Merriam-Webster Dictionary.'}
+ ]},
+ world:{name:'هل تعلم نوادر العالم؟',items:[
+  {title:'بلد داخل بلد',body:'تُحيط إيطاليا بدولتين مستقلتين صغيرتين هما الفاتيكان وسان مارينو، ولكل منهما سيادته وحدوده.' ,source:'المصدر: Encyclopaedia Britannica — Vatican City / San Marino.'},
+  {title:'قارة من الجليد',body:'القارة القطبية الجنوبية هي أبرد قارات الأرض، وتحتوي على معظم جليد العالم العذب المخزون.' ,source:'المصدر: National Geographic — Antarctica.'},
+  {title:'مدينة على قارتين',body:'تقع إسطنبول على جانبي مضيق البوسفور، وتمتد أحياؤها بين قارتي آسيا وأوروبا.' ,source:'المصدر: Encyclopaedia Britannica — Istanbul.'}
+ ]},
+ rare:{name:'هل تعلم معلومات نادرة؟',items:[
+  {title:'للأخطبوط ثلاثة قلوب',body:'يمتلك الأخطبوط ثلاثة قلوب: اثنان يضخان الدم إلى الخياشيم، والثالث يضخه إلى بقية الجسم.',source:'المصدر: Smithsonian Ocean — Octopus biology.'},
+  {title:'رائحة المطر لها اسم',body:'تُعرف الرائحة الترابية التي تظهر بعد المطر باسم “Petrichor”، ويرتبط جزء منها بزيوت نباتية ومركبات تنتجها كائنات دقيقة في التربة.',en:'Petrichor: the earthy smell after rain.',source:'المصدر: Encyclopaedia Britannica — Petrichor.'},
+  {title:'العسل محفوظ طبيعياً',body:'تركيبة العسل قليلة الماء وحمضية نسبياً، وهذا يساعده على مقاومة نمو كثير من الكائنات الدقيقة عند تخزينه جيداً.',source:'المصدر: National Honey Board — Honey properties.'}
+ ]},
+ today:{name:'حدث في مثل هذا اليوم',items:[
+  {date:'11-30',title:'30 نوفمبر 1874 — ميلاد ونستون تشرشل',body:'في مثل هذا اليوم وُلد ونستون تشرشل في قصر بلينهايم بإنجلترا، وأصبح لاحقاً رئيساً لوزراء المملكة المتحدة خلال الحرب العالمية الثانية.',source:'المصدر: Encyclopaedia Britannica — Winston Churchill (born 30 November 1874).'},
+  {date:'07-20',title:'20 يوليو 1969 — هبوط أبولو 11',body:'هبطت المركبة القمرية التابعة لمهمة أبولو 11 على سطح القمر، وأصبح نيل أرمسترونغ أول إنسان يطأ سطحه.',source:'المصدر: NASA — Apollo 11 mission.'},
+  {date:'01-01',title:'1 يناير 1999 — إطلاق اليورو محاسبياً',body:'بدأ استخدام اليورو عملةً إلكترونية ومحاسبية في عدد من الدول الأوروبية، قبل طرح الأوراق النقدية والعملات المعدنية عام 2002.',source:'المصدر: European Central Bank — History of the euro.'}
+ ]},
+ science:{name:'هل تعلم في العلوم والاكتشافات؟',items:[
+  {title:'سرعة الضوء',body:'تبلغ سرعة الضوء في الفراغ نحو 299,792 كيلومتراً في الثانية، وهي قيمة أساسية في الفيزياء الحديثة.',source:'المصدر: NIST — Speed of light.'},
+  {title:'الماء يتمدد عند التجمد',body:'على خلاف معظم المواد، تزداد كثافة الماء عند تبريده حتى نحو 4 درجات مئوية، ثم يتمدد عندما يتجمد؛ لذلك يطفو الجليد على الماء.',source:'المصدر: USGS — Water properties.'}
+ ]},
+ space:{name:'هل تعلم أسرار الفضاء والكون؟',items:[
+  {title:'اليوم على كوكب الزهرة',body:'يدور كوكب الزهرة حول محوره ببطء شديد؛ فاليوم النجمي عليه أطول من سنته التي يقضيها في الدوران حول الشمس.',source:'المصدر: NASA Solar System Exploration — Venus.'},
+  {title:'الشمس نجم',body:'الشمس نجم متوسط الحجم من نجوم مجرة درب التبانة، وتنتج طاقتها من الاندماج النووي في مركزها.',source:'المصدر: NASA — Sun.'}
+ ]},
+ human:{name:'هل تعلم أسرار جسم الإنسان؟',items:[
+  {title:'العظام نسيج حي',body:'العظام ليست هياكل جامدة؛ إنها أنسجة حية يعاد تشكيلها باستمرار عبر عمليتي بناء العظم وامتصاصه.',source:'المصدر: NIH / MedlinePlus — Bone health.'},
+  {title:'الجلد أكبر أعضاء الجسم',body:'يُعد الجلد أكبر أعضاء الجسم من حيث المساحة، ويساعد على الحماية وتنظيم الحرارة والإحساس.',source:'المصدر: Cleveland Clinic — Skin.'}
+ ]},
+ history:{name:'هل تعلم في التاريخ والحضارات؟',items:[
+  {title:'الكتابة المسمارية',body:'ظهرت الكتابة المسمارية في بلاد الرافدين القديمة، وكانت تُضغط علاماتها على ألواح طينية باستخدام قلم قصبي.',source:'المصدر: The British Museum — Cuneiform.'},
+  {title:'مكتبة الإسكندرية القديمة',body:'كانت مكتبة الإسكندرية القديمة من أشهر مراكز العلم والمعرفة في العالم الهلنستي، واجتذبت العلماء والباحثين.',source:'المصدر: Encyclopaedia Britannica — Library of Alexandria.'}
+ ]},
+ nature:{name:'هل تعلم في عالم الحيوان والطبيعة؟',items:[
+  {title:'النحل يتواصل بالرقص',body:'تستخدم بعض أنواع نحل العسل رقصة الاهتزاز لإيصال معلومات عن اتجاه مصدر الغذاء وبعده لبقية أفراد الخلية.',source:'المصدر: Smithsonian Institution — Honey bee waggle dance.'},
+  {title:'أشجار السيكويا العملاقة',body:'تضم كاليفورنيا أشجار سيكويا ساحلية تُعد من أطول الأشجار في العالم، وقد يتجاوز ارتفاع بعضها 100 متر.',source:'المصدر: National Park Service — Coast redwoods.'}
+ ]},
+ tech:{name:'هل تعلم في التكنولوجيا؟',items:[
+  {title:'أصل كلمة روبوت',body:'انتشرت كلمة “robot” عالمياً بعد استخدامها في مسرحية R.U.R للكاتب التشيكي كارل تشابيك عام 1920، وترتبط بجذر لغوي يعني العمل الشاق.',en:'Robot — popularized by Karel Čapek’s 1920 play R.U.R.',source:'المصدر: Oxford English Dictionary — robot.'},
+  {title:'أول موقع ويب',body:'أنشأ تيم بيرنرز-لي أول موقع ويب في مركز CERN، وشرح فيه فكرة الشبكة العالمية وطريقة استخدامها.',source:'المصدر: CERN — The birth of the Web.'}
+ ]},
+ life:{name:'هل تعلم أموراً حياتية؟',items:[
+  {title:'قاعدة دقيقة واحدة',body:'في تنظيم المهام، جرّب إنجاز المهمة الصغيرة التي تستغرق دقيقة أو دقيقتين فوراً بدلاً من تأجيلها؛ إنها حيلة تنظيمية وليست قاعدة علمية ملزمة.',source:'معلومة مهارية عامة — اقتراح لتنظيم الوقت.'},
+  {title:'التهوية تقلل تراكم الرطوبة',body:'يساعد فتح النوافذ أو استخدام التهوية المناسبة في تقليل الرطوبة الداخلية، خصوصاً بعد الطبخ والاستحمام.',source:'المصدر: US Environmental Protection Agency — Indoor air quality.'}
+ ]},
+ records:{name:'هل تعلم الأرقام والأرقام القياسية؟',items:[
+  {title:'أعلى جبل فوق مستوى البحر',body:'يُعد جبل إيفرست أعلى قمة جبلية فوق مستوى سطح البحر، ويبلغ ارتفاعه المعتمد حديثاً 8,848.86 متراً.',source:'المصدر: Government of Nepal / China joint announcement, 2020.'},
+  {title:'أعمق نقطة معروفة في المحيط',body:'تقع تشالنجر ديب في خندق ماريانا غرب المحيط الهادئ، وهي أعمق نقطة معروفة في قاع المحيطات.',source:'المصدر: NOAA Ocean Exploration — Mariana Trench.'}
+ ]},
+ psychology:{name:'هل تعلم في علم النفس والسلوك؟',items:[
+  {title:'الذاكرة ليست تسجيلاً حرفياً',body:'تعيد الذاكرة بناء تفاصيل الخبرات عند التذكر، وقد تتأثر بالمعلومات اللاحقة والسياق؛ لذلك لا تكون كل الذكريات نسخة مطابقة للحدث.',source:'المصدر: American Psychological Association — Memory.'},
+  {title:'النوم والتعلم',body:'يساعد النوم الكافي على ترسيخ بعض أنواع التعلم والذاكرة، كما يدعم الانتباه والأداء الذهني.',source:'المصدر: NIH — Sleep and memory.'}
+ ]},
+ inventions:{name:'هل تعلم عن الاختراعات؟',items:[
+  {title:'الطباعة بالحروف المتحركة',body:'أسهم يوهانس غوتنبرغ في انتشار الطباعة بالحروف المعدنية المتحركة في أوروبا خلال القرن الخامس عشر، ما سهّل إنتاج الكتب على نطاق أوسع.',source:'المصدر: Encyclopaedia Britannica — Printing press.'},
+  {title:'شبكة الويب ليست الإنترنت نفسه',body:'الإنترنت بنية تربط الشبكات والأجهزة، أما الويب فهو أحد الخدمات التي تعمل فوق الإنترنت وتتيح تصفح الصفحات والروابط.',source:'المصدر: CERN — The Web and the Internet.'}
+ ]},
+ daily:{name:'معلومة اليوم',items:[
+  {title:'كل يوم فرصة لاكتشاف جديد',body:'اختر باباً من أبواب موسوعة شرف، واقرأ معلومة قصيرة، ثم شاركها مع شخص تحب أن يتعلم شيئاً جديداً اليوم.',source:'موسوعة شرف — بطاقة يومية متجددة.'},
+  {title:'المعرفة تتراكم',body:'تعلّم معلومة صغيرة يومياً في موضوعات متنوعة يساعدك على بناء حصيلة معرفية أوسع مع مرور الوقت.',source:'موسوعة شرف — بطاقة يومية متجددة.'}
+ ]}
+};
+let activeKnowledge='english',knowledgeIndex=0;
+function knowledgeDayIndex(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+function renderKnowledge(){const group=KNOWLEDGE[activeKnowledge];if(!group)return;const items=group.items;let idx=(knowledgeIndex+Math.abs(knowledgeDayIndex()))%items.length;let fact=items[idx];if(activeKnowledge==='today'){const d=new Date(),dateKey=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const dated=items.findIndex(x=>x.date===dateKey);if(dated>=0){idx=dated;fact=items[dated]}else{idx=-1;fact={title:'أحداث هذا التاريخ قيد الإثراء',body:'نضيف إلى هذا الباب أحداثاً تاريخية موثقة مرتبطة بأيام السنة. اختر باباً آخر الآن، وعد لاحقاً لاكتشاف ما أُضيف.',source:'موسوعة شرف — تُضاف الأحداث بعد التحقق من تواريخها.'}}}$('knowledgeCategory').textContent=group.name;$('knowledgeCounter').textContent=activeKnowledge==='today'?(idx>=0?'حدث موثق لهذا اليوم':'قريباً'):('معلومة '+(idx+1)+' من '+items.length);$('knowledgeTitle').textContent=fact.title;$('knowledgeBody').textContent=fact.body;$('knowledgeEnglish').hidden=!fact.en;$('knowledgeEnglish').textContent=fact.en||'';$('knowledgeSource').textContent=fact.source?'المصدر: '+fact.source:'';$('knowledgeDate').textContent='تاريخ اليوم: '+new Date().toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'});const key=activeKnowledge+':'+idx;const fav=JSON.parse(localStorage.getItem('sharaf_knowledge_favorites')||'[]');$('knowledgeFavorite').textContent=fav.includes(key)?'★ محفوظة في المفضلة':'☆ أضف للمفضلة';}
+document.querySelectorAll('[data-knowledge]').forEach(b=>b.addEventListener('click',()=>{activeKnowledge=b.dataset.knowledge;knowledgeIndex=0;document.querySelectorAll('[data-knowledge]').forEach(x=>x.classList.toggle('active',x===b));renderKnowledge()}));
+$('knowledgeNext').addEventListener('click',()=>{knowledgeIndex++;renderKnowledge()});
+$('knowledgeFavorite').addEventListener('click',()=>{const fav=JSON.parse(localStorage.getItem('sharaf_knowledge_favorites')||'[]');const group=KNOWLEDGE[activeKnowledge],idx=(knowledgeIndex+Math.abs(knowledgeDayIndex()))%group.items.length,key=activeKnowledge+':'+idx;const at=fav.indexOf(key);if(at>=0)fav.splice(at,1);else fav.push(key);localStorage.setItem('sharaf_knowledge_favorites',JSON.stringify(fav));renderKnowledge()});
+$('knowledgeShare').addEventListener('click',()=>{const title=$('knowledgeTitle').textContent,body=$('knowledgeBody').textContent,src=$('knowledgeSource').textContent;const msg='هل تعلم؟ — منصة شرف\n'+title+'\n'+body+(src?'\n'+src:'');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')});
+renderKnowledge();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
