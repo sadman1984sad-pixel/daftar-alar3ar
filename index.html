@@ -113,7 +113,7 @@ header{position:relative;overflow:hidden;border-radius:0 0 28px 28px;padding:17p
 header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#020b1cbb 0%,#03132c55 48%,#03132ce8 100%);pointer-events:none}
 header>*{position:relative;z-index:1}.brand-head{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:start;gap:8px;max-width:1050px;margin:0 auto;text-align:center}
 .brand-logo{grid-column:1;grid-row:1;width:82px;height:82px;object-fit:contain;flex:initial;border-radius:50%;border:2px solid #8bcfff;box-shadow:0 0 17px #00bfff88;background:#061a35aa}
-.brand-title{grid-column:2;grid-row:1;align-self:center;text-align:center;min-width:0;padding-top:4px}.brand-title h1{font-size:clamp(25px,6vw,43px);font-weight:900;margin:0;color:#f5fbff;text-shadow:0 2px 9px #00152d}.brand-title h1 b{color:#2fe2fa}.brand-title p{font-size:clamp(15px,3.8vw,23px);font-weight:800;color:#fff;margin:8px 0 0;text-shadow:0 2px 8px #00152d}
+.brand-title{grid-column:2;grid-row:1;align-self:center;text-align:center;min-width:0;padding-top:4px}.brand-title h1{font-size:clamp(30px,7vw,50px);font-weight:900;margin:0;color:#f5fbff;text-shadow:0 2px 9px #00152d}.brand-title h1 b{color:#2fe2fa}.brand-title p{font-size:clamp(18px,4.5vw,27px);font-weight:800;color:#fff;margin:8px 0 0;text-shadow:0 2px 8px #00152d}
 .top-actions{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:9px;align-items:flex-start}.top-icon{position:relative;width:55px;height:55px;padding:0;border-radius:18px;background:linear-gradient(145deg,#0a3c72,#041a38);border:1px solid #1989d7;box-shadow:0 0 12px #008cff44;font-size:27px;color:white}.top-icon.notification i{position:absolute;top:-5px;right:-5px;border-radius:50%;background:#e72d43;color:white;font-size:11px;font-style:normal;width:20px;height:20px;display:grid;place-items:center}
 .appearance-row{display:flex;justify-content:center;margin:82px 0 10px}.appearance-row button{width:100%;max-width:760px;min-height:52px;border-radius:18px;background:linear-gradient(100deg,#06234a,#0a2d5c);border:1px solid #1389d8;box-shadow:0 0 0 1px #2b9de755,0 0 17px #008cff25;color:#f5fbff;font-size:18px}
 .ratebox{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1050px;margin:0 auto}.rate{min-height:102px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#06234aee,#03162fee);border:1.5px solid #1488d2;border-radius:23px;padding:12px;box-shadow:inset 0 0 16px #008cff12,0 4px 16px #0007}.rate small{color:#dceeff;font-size:14px}.rate strong{color:#31e0f6;font-size:clamp(18px,4vw,27px);margin-top:6px}.rate-source{grid-column:1}.rate-value{grid-column:2}
@@ -124,7 +124,7 @@ main{max-width:1050px;padding:12px 12px 24px}.panel{scroll-margin-top:10px}.home
 footer{padding-bottom:24px;color:#8daecb}
 @media(min-width:700px){header{min-height:340px}.brand-head{max-width:1000px}.home-service-grid{gap:13px}.service-tile{min-height:130px}.home-payment{grid-template-columns:110px 1fr 100px}}
 @media(max-width:430px){header{min-height:300px;padding:13px 11px 14px}.brand-head{grid-template-columns:70px minmax(0,1fr) 62px;gap:5px}.brand-logo{width:66px;height:66px}.brand-title h1{font-size:25px}.brand-title p{font-size:15px}.top-icon{width:48px;height:48px;border-radius:15px;font-size:24px}.appearance-row{margin-top:82px}.rate{min-height:91px;border-radius:18px;padding:8px 5px}.rate small{font-size:12px}.rate strong{font-size:18px}.home-service-grid{gap:8px}.service-tile{min-height:98px;border-radius:18px}.home-payment{grid-template-columns:72px minmax(0,1fr) 48px;gap:6px;padding:9px}.payment-copy p{font-size:10px}.payment-copy strong{font-size:11px}.payment-mark{font-size:11px}.payment-mark span{font-size:23px}.bottom-nav button{min-height:63px}.bottom-nav button span{font-size:24px}.bottom-nav button b{font-size:10px}}
-@media(max-width:360px){.brand-head{grid-template-columns:58px minmax(0,1fr) 54px}.brand-logo{width:55px;height:55px}.brand-title h1{font-size:22px}.brand-title p{font-size:13px}.top-icon{width:43px;height:43px}.service-tile{min-height:91px}.service-tile strong{font-size:11px}}
+@media(max-width:360px){.brand-head{grid-template-columns:58px minmax(0,1fr) 54px}.brand-logo{width:55px;height:55px}.brand-title h1{font-size:26px}.brand-title p{font-size:16px}.top-icon{width:43px;height:43px}.service-tile{min-height:91px}.service-tile strong{font-size:11px}}
 @media print{.bottom-nav{display:none!important}body{padding-bottom:0}}
 
 
@@ -315,6 +315,60 @@ footer{padding-bottom:24px;color:#8daecb}
 }
 
 </style>
+
+<style id="sharaf-v32-fixes">
+/* v32: platform portal, working themes and notification center */
+.portal-intro{padding:18px;margin-bottom:16px;text-align:center}
+.portal-kicker{display:inline-block;color:#38dff6;font-weight:800;font-size:13px;margin-bottom:6px}
+.portal-intro h2{font-size:clamp(20px,5vw,27px);margin:4px 0 8px}
+.portal-intro .hint{font-size:14px;line-height:1.8}
+.portal-group{margin:18px 0}
+.portal-heading{font-size:19px;margin:0 0 10px;padding:0 4px 8px;border-bottom:1px solid var(--line)}
+.portal-group .home-service-grid{margin-bottom:0}
+.notification-center{text-align:center;min-height:250px;padding:22px}
+.notification-empty{margin:28px auto 20px;padding:24px 12px;border:1px dashed var(--line);border-radius:18px;max-width:440px}
+.notification-empty>span{display:block;font-size:42px;margin-bottom:10px}
+.notification-empty strong{display:block;font-size:18px}
+.top-icon.notification{font-size:25px}
+.brand-title h1{font-size:clamp(30px,7vw,50px)!important}
+.brand-title p{font-size:clamp(18px,4.5vw,27px)!important}
+@media(max-width:360px){.brand-title h1{font-size:25px!important}.brand-title p{font-size:16px!important}}
+/* The v31 visual skin used fixed dark colors; explicitly remap it in bright mode. */
+body[data-theme="light"]{--blue:#174b80;--blue2:#1686c5;--bg:#edf5ff;--card:#ffffff;--ink:#18324f;--muted:#526d89;--line:#b9d2e9;--soft:#e3f0fc;background:linear-gradient(180deg,#eaf4ff,#f7fbff 48%,#e7f1fb)!important;color:#18324f!important}
+body[data-theme="light"] header{background:#dceeff url('./sharaf-world-header.jpg') center 52%/cover no-repeat!important;border-bottom:2px solid #1686c5!important}
+body[data-theme="light"] header:before{background:linear-gradient(180deg,#eaf5ffbb 0%,#eaf5ff88 48%,#dceeffed 100%)!important}
+body[data-theme="light"] .brand-title h1,body[data-theme="light"] .brand-title p{color:#12375d!important;text-shadow:0 1px 4px #fff!important}
+body[data-theme="light"] .rate{background:linear-gradient(145deg,#f8fcff,#dceeff)!important;border-color:#76b7e5!important;box-shadow:0 4px 14px #3978a522!important}
+body[data-theme="light"] .rate small{color:#345b7e!important}
+body[data-theme="light"] .rate strong{color:#087eae!important}
+body[data-theme="light"] .card,body[data-theme="light"] .portal-intro,body[data-theme="light"] .notification-center{background:linear-gradient(145deg,#fff,#edf6ff)!important;border-color:#b6d3eb!important;color:#18324f!important;box-shadow:0 5px 18px #47749b18!important}
+body[data-theme="light"] h2,body[data-theme="light"] .portal-heading{color:#126c9e!important}
+body[data-theme="light"] .hint,body[data-theme="light"] label,body[data-theme="light"] .stat{color:#526d89!important}
+body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea{background:#fff!important;color:#18324f!important;border-color:#b8d1e7!important}
+body[data-theme="light"] .service-tile{background:linear-gradient(145deg,#fff,#e4f2ff)!important;border-color:#8fc3e8!important;color:#17466f!important;box-shadow:0 4px 13px #47749b20!important}
+body[data-theme="light"] .service-tile .tile-icon{color:#087eae!important;filter:none!important}
+body[data-theme="light"] .service-tile.featured{background:linear-gradient(145deg,#d8f4ff,#bce8fb)!important;border-color:#1399c8!important;box-shadow:0 0 12px #35b9e455!important}
+body[data-theme="light"] .home-payment{background:linear-gradient(110deg,#fff,#e3f2ff)!important;border-color:#8fc3e8!important}
+body[data-theme="light"] .payment-copy p,body[data-theme="light"] .payment-copy strong,body[data-theme="light"] .payment-mark{color:#214b70!important}
+body[data-theme="light"] .home-note{background:#e8f3fd!important;color:#365d7d!important;border-color:#b4d0e7!important}
+body[data-theme="light"] .tabs button{background:#e6f2fc!important;color:#214b70!important;border-color:#b1d0e9!important}
+body[data-theme="light"] .tabs button.active{background:#1686c5!important;color:#fff!important}
+body[data-theme="light"] .bottom-nav{background:linear-gradient(180deg,#f5fbff,#dceeff 88%)!important;border-top:2px solid #1686c5!important;box-shadow:0 -7px 22px #47749b22!important}
+body[data-theme="light"] .bottom-nav button{color:#315879!important}
+body[data-theme="light"] .bottom-nav button span{color:#315879!important}
+body[data-theme="light"] .bottom-nav button.active{background:linear-gradient(180deg,#c8edff,#e8f7ff)!important;color:#087eae!important;box-shadow:inset 0 2px #1686c5!important}
+body[data-theme="light"] .bottom-nav button.active span{color:#087eae!important;text-shadow:none!important}
+body[data-theme="light"] footer{color:#526d89!important}
+body[data-theme="light"] .tablewrap{background:#fff!important;border-color:#b8d1e7!important}
+body[data-theme="light"] th{background:#dceeff!important;color:#214b70!important}
+body[data-theme="light"] td{color:#18324f!important}
+body[data-theme="light"] .result{background:#e2f2ff!important;color:#18324f!important;border-color:#9dc9e8!important}
+body[data-theme="light"] button.secondary{background:#e1effb!important;color:#174b80!important}
+body[data-theme="light"] .calc-shell{background:#eaf4ff!important;border-color:#b8d1e7!important}
+body[data-theme="light"] .calc-screen{background:#fff!important;color:#18324f!important}
+body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8e5fb)!important;border-color:#78b8e2!important;color:#174b80!important;box-shadow:0 0 12px #47749b22!important}
+</style>
+
 </head>
 <body>
 <header>
@@ -326,7 +380,7 @@ footer{padding-bottom:24px;color:#8daecb}
     </div>
     <div class="top-actions no-print">
       <button type="button" class="top-icon" data-tab="services" aria-label="القائمة">☰</button>
-      <button type="button" class="top-icon notification" data-tab="news" aria-label="الإشعارات">♧<i>2</i></button>
+      <button type="button" class="top-icon notification" data-tab="notifications" aria-label="الإشعارات" title="مركز الإشعارات">♧</button>
     </div>
   </div>
   <div class="appearance-row no-print"><button type="button" id="themeToggle">☀️ المظهر الساطع</button></div>
@@ -337,26 +391,62 @@ footer{padding-bottom:24px;color:#8daecb}
 </header>
 <main>
   <section id="home" class="panel active">
-    <div class="service-grid home-service-grid">
-      <button type="button" class="service-tile" data-tab="home"><span class="tile-icon">⌂</span><strong>الرئيسية</strong></button>
-      <button type="button" class="service-tile featured" data-tab="products"><span class="tile-icon">🛒</span><strong>شرف الأسعار السورية</strong></button>
-      <button type="button" class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>سعر الصرف</strong></button>
-      <button type="button" class="service-tile" data-tab="history"><span class="tile-icon">▤◷</span><strong>سجل الأسعار</strong></button>
-      <button type="button" class="service-tile" data-tab="calc"><span class="tile-icon">🧮⚙️</span><strong>الحاسبة المتطورة</strong></button>
-      <button type="button" class="service-tile" data-tab="convert"><span class="tile-icon">▦🪙</span><strong>محول العملات</strong></button>
-      <button type="button" class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
-      <button type="button" class="service-tile" data-tab="prayer"><span class="tile-icon">🕌</span><strong>أوقات الصلاة</strong></button>
-      <button type="button" class="service-tile" data-tab="news"><span class="tile-icon">▤</span><strong>الأخبار</strong></button>
-      <button type="button" class="service-tile" data-tab="shamcash"><span class="tile-icon">▣💲</span><strong>شام كاش - طريقة الدفع</strong></button>
-      <button type="button" class="service-tile" data-tab="wisdom"><span class="tile-icon">▦</span><strong>التقويم والحكمة</strong></button>
-      <button type="button" class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات اليومية</strong></button>
+    <div class="portal-intro card">
+      <span class="portal-kicker">مرحباً بك في عالم شرف</span>
+      <h2>منصة شرف — بوابتك إلى الخدمات والمعلومات</h2>
+      <p class="hint">اكتشف خدماتنا من مكان واحد، واختر القسم الذي تريد الوصول إليه.</p>
+    </div>
+    <div class="portal-group">
+      <h2 class="portal-heading">الأسعار والتجارة</h2>
+      <div class="service-grid home-service-grid">
+        <button type="button" class="service-tile featured" data-tab="products"><span class="tile-icon">🛒</span><strong>شرف الأسعار السورية</strong></button>
+        <button type="button" class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
+        <button type="button" class="service-tile" data-tab="calc"><span class="tile-icon">🧮</span><strong>حاسبة الأرباح والحساب</strong></button>
+        <button type="button" class="service-tile" data-tab="backup"><span class="tile-icon">💾</span><strong>النسخ والتصدير</strong></button>
+      </div>
+    </div>
+    <div class="portal-group">
+      <h2 class="portal-heading">المال والاقتصاد</h2>
+      <div class="service-grid home-service-grid">
+        <button type="button" class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب والفضة</strong></button>
+        <button type="button" class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
+        <button type="button" class="service-tile" data-tab="shamcash"><span class="tile-icon">▣</span><strong>الدفع عبر شام كاش</strong></button>
+      </div>
+    </div>
+    <div class="portal-group">
+      <h2 class="portal-heading">الأخبار والمعرفة</h2>
+      <div class="service-grid home-service-grid">
+        <button type="button" class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>أخبار سوريا والعالم</strong></button>
+        <button type="button" class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات اليومية</strong></button>
+        <button type="button" class="service-tile" data-tab="wisdom"><span class="tile-icon">🌙</span><strong>التقويم والحكمة</strong></button>
+      </div>
+    </div>
+    <div class="portal-group">
+      <h2 class="portal-heading">الخدمات اليومية</h2>
+      <div class="service-grid home-service-grid">
+        <button type="button" class="service-tile" data-tab="prayer"><span class="tile-icon">🕌</span><strong>أوقات الصلاة</strong></button>
+        <button type="button" class="service-tile" data-tab="services"><span class="tile-icon">⚙️</span><strong>جميع الخدمات</strong></button>
+      </div>
     </div>
     <div class="home-payment card">
       <div class="payment-mark"><strong>شام<br>كاش</strong><span>◆</span></div>
       <div class="payment-copy"><h2>❞ الدفع عبر شام كاش</h2><p>امسح رمز QR لإتمام عملية الدفع عبر تطبيق شام كاش.</p><strong>عبد الرحمن عبد الكريم شرف</strong></div>
       <a href="./sham-cash-qr.jpg" target="_blank" rel="noopener" aria-label="فتح رمز شام كاش"><img src="./sham-cash-qr.jpg" alt="رمز الدفع الحقيقي عبر شام كاش"></a>
     </div>
-    <div class="home-note"><strong>منصة شرف — نافذتك إلى العالم</strong><br>كل ما تحتاجه من أسعار ومعلومات وخدمات في مكان واحد.</div>
+    <div class="home-note"><strong>منصة شرف — نافذتك إلى العالم</strong><br>خدمات ومعلومات وأسعار في مكان واحد.</div>
+  </section>
+
+  <section id="notifications" class="panel">
+    <div class="card notification-center">
+      <h2>مركز إشعارات شرف</h2>
+      <p class="hint">ستظهر هنا التنبيهات والإعلانات المهمة المتعلقة بخدمات المنصة.</p>
+      <div class="notification-empty">
+        <span aria-hidden="true">🔔</span>
+        <strong>لا توجد إشعارات جديدة</strong>
+        <p class="hint">عندما تتوفر إشعارات داخل المنصة ستجدها هنا.</p>
+      </div>
+      <button type="button" class="secondary" data-tab="home">العودة إلى المنصة</button>
+    </div>
   </section>
 
   <section id="services" class="panel">
@@ -732,8 +822,19 @@ function download(name,data,type){const a=document.createElement('a'),u=URL.crea
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.products))throw Error('invalid');localStorage.setItem('daftar_pre_restore_backup',JSON.stringify({products,settings,history:getHistory(),savedAt:new Date().toISOString()}));let added=0;for(const p of data.products){const x={...p};delete x.id;await tx('readwrite',(s,res)=>{const r=s.add(x);r.onsuccess=()=>{added++;res()};r.onerror=()=>res()})}if(data.settings){settings={...settings,...data.settings};localStorage.setItem('daftar_settings',JSON.stringify(settings))}if(Array.isArray(data.history))putHistory([...data.history,...getHistory()]);await load();updateRateUI();$('backupMsg').textContent='تم دمج '+added+' مادة مع بياناتك الحالية دون حذفها. تم حفظ نسخة احتياطية قبل الاستعادة.'}catch{$('backupMsg').textContent='تعذر استعادة الملف. تأكد أنه ملف نسخة احتياطية صحيح.'}e.target.value=''};
 
-function applyTheme(theme){document.body.dataset.theme=theme;settings.theme=theme;localStorage.setItem('daftar_settings',JSON.stringify(settings));$('themeToggle').textContent=theme==='dark'?'☀️ المظهر الساطع':'🌙 المظهر الداكن';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=theme==='dark'?'#071a33':'#102f59'}
-$('themeToggle').onclick=()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
+function applyTheme(theme){
+  theme=theme==='light'?'light':'dark';
+  document.body.dataset.theme=theme;
+  settings.theme=theme;
+  try{localStorage.setItem('daftar_settings',JSON.stringify(settings))}catch(e){}
+  const toggle=$('themeToggle');
+  if(toggle){toggle.textContent=theme==='dark'?'☀️ المظهر الساطع':'🌙 المظهر الداكن';toggle.setAttribute('aria-pressed',theme==='dark'?'true':'false')}
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=theme==='dark'?'#071a33':'#eaf3ff';
+  document.documentElement.style.colorScheme=theme;
+}
+
+$('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 async function refreshPrayerTimes(){const el=$('prayerStatus');if(!navigator.onLine){el.textContent='لا يوجد اتصال بالإنترنت؛ حاول التحديث عند الاتصال.';return}el.textContent='جارٍ جلب أوقات الصلاة لحمص…';try{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Damascus',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date());const part=k=>parts.find(x=>x.type===k)?.value||'00';const date=[part('day'),part('month'),part('year')].join('-');const url='https://api.aladhan.com/v1/timingsByCity/'+date+'?city=Homs&country=Syria&method=3';const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();if(j.code!==200||!j.data?.timings)throw Error('No timings');const t=j.data.timings;for(const [id,key] of [['prFajr','Fajr'],['prSunrise','Sunrise'],['prDhuhr','Dhuhr'],['prAsr','Asr'],['prMaghrib','Maghrib'],['prIsha','Isha']])$(id).textContent=(t[key]||'—').split(' ')[0];el.textContent='تم التحديث لمدينة حمص بتاريخ '+(j.data.date?.readable||date)+' — '+(j.data.meta?.method?.name||'طريقة الحساب 3');localStorage.setItem('daftar_prayer_cache',JSON.stringify({date,timings:t,readable:j.data.date?.readable||date}))}catch(e){const c=localStorage.getItem('daftar_prayer_cache');if(c){const x=JSON.parse(c);for(const [id,key] of [['prFajr','Fajr'],['prSunrise','Sunrise'],['prDhuhr','Dhuhr'],['prAsr','Asr'],['prMaghrib','Maghrib'],['prIsha','Isha']])$(id).textContent=(x.timings[key]||'—').split(' ')[0];el.textContent='تعذر التحديث الآن؛ المعروض آخر توقيت محفوظ بتاريخ '+x.readable}else el.textContent='تعذر جلب المواقيت. تحقق من الاتصال ثم حاول مجدداً.'}}
 $('refreshPrayer').onclick=refreshPrayerTimes;
 // التقويم الهجري ومحتوى معرفي متجدد عند كل تشغيل للتطبيق
@@ -784,6 +885,6 @@ if ('serviceWorker' in navigator) {
 $('copyrightYear').textContent=new Date().getFullYear();
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
 $('printBtn').onclick=()=>window.print();
-(async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};applyTheme(settings.theme||'light');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
+(async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
 </script>
 </body></html>
