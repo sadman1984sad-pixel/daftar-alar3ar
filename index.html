@@ -393,6 +393,17 @@ body[data-theme="light"] .assistant-message.bot,body[data-theme="light"] .teleco
 @media(max-width:520px){.telecom-packages{grid-template-columns:1fr}.assistant-message{max-width:100%}}
 .study-workspace{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}.study-box{background:var(--card,#09213d);border:1px solid #17669b;border-radius:14px;padding:14px}.study-box h3{margin-top:0}.study-box textarea{width:100%;min-height:108px;resize:vertical}.study-result{white-space:pre-wrap;line-height:1.9;text-align:right}.assistant-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.assistant-toolbar select{flex:1;min-width:145px}.assistant-capabilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.assistant-capabilities span{padding:9px;border-radius:10px;background:rgba(19,111,170,.15);border:1px solid #17669b;font-size:13px}.study-disclaimer{font-size:12px;color:var(--muted,#aac2d8);line-height:1.7}.assistant-message{white-space:pre-wrap}
 
+
+/* SHARAF v47 — culture, literature and human history */
+.culture-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.culture-card{background:linear-gradient(145deg,#0b2b4d,#071a31);border:1px solid #17669b;border-radius:16px;padding:14px}
+.culture-card h3{margin:0 0 8px;color:#67dcff;font-size:17px}.culture-card p{line-height:1.85;margin:6px 0;color:#e3effb}
+.culture-meta{font-size:12px;color:#9ec8e5;line-height:1.7}.culture-search{width:100%;margin:10px 0}
+.culture-note{border-right:3px solid #39bde8;padding:9px 12px;background:#0b2945;border-radius:8px;line-height:1.8}
+body[data-theme="light"] .culture-card{background:linear-gradient(145deg,#f5fbff,#e7f3ff);color:#183753}
+body[data-theme="light"] .culture-card p{color:#24445f}body[data-theme="light"] .culture-card h3{color:#087eae}
+body[data-theme="light"] .culture-meta{color:#496d8c}body[data-theme="light"] .culture-note{background:#edf7ff;color:#24445f}
+
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -556,6 +567,11 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     <button type="button" class="side-menu-link" data-tab="telecom">📡 شرف الاتصالات</button>
     <button type="button" class="side-menu-link" data-tab="assistant">✨ مساعد شرف الذكي</button>
     <button type="button" class="side-menu-link" data-tab="education">🎓 شرف التعليم</button>
+    <button type="button" class="side-menu-link" data-tab="mythology">🏺 عالم الأساطير والخيال</button>
+    <button type="button" class="side-menu-link" data-tab="poetry">📜 ديوان الشعر</button>
+    <button type="button" class="side-menu-link" data-tab="humanhistory">🌍 تاريخ البشرية والحضارات</button>
+    <button type="button" class="side-menu-link" data-tab="secrets">🗝️ الروايات والأسرار العالمية</button>
+    <button type="button" class="side-menu-link" data-tab="folktales">📖 حكايات من العالم</button>
     <button type="button" class="side-menu-link" data-tab="more">⠿ المزيد</button>
   </div>
   <p class="side-menu-footer">منصة شرف — نافذتك إلى العالم</p>
@@ -603,6 +619,11 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <button type="button" class="portal-card" data-tab="education" data-search="شرف التعليم رياضيات فيزياء كيمياء جميع المراحل حل مسائل">
           <span class="portal-card-icon">🎓</span><strong>شرف التعليم</strong><small>رياضيات وفيزياء وكيمياء لجميع المراحل</small>
         </button>
+        <button type="button" class="portal-card" data-tab="mythology" data-search="الأساطير الملاحم النبوءات الخيال العلمي"><span class="portal-card-icon">🏺</span><strong>عالم الأساطير والخيال</strong><small>أساطير ونبوءات وخيال علمي</small></button>
+        <button type="button" class="portal-card" data-tab="poetry" data-search="الشعر العربي العالمي الحكمة القصائد الشعراء"><span class="portal-card-icon">📜</span><strong>ديوان الشعر</strong><small>قصائد عربية وعالمية ومناسباتها</small></button>
+        <button type="button" class="portal-card" data-tab="humanhistory" data-search="تاريخ البشرية آدم الحضارات نشأة سقوط"><span class="portal-card-icon">🌍</span><strong>تاريخ البشرية والحضارات</strong><small>رحلة الإنسان والحضارات عبر العصور</small></button>
+        <button type="button" class="portal-card" data-tab="secrets" data-search="روايات سرية وثائق تاريخية ألغاز عالمية"><span class="portal-card-icon">🗝️</span><strong>الروايات والأسرار العالمية</strong><small>وثائق وألغاز ووقائع غامضة</small></button>
+        <button type="button" class="portal-card" data-tab="folktales" data-search="حكايات عالمية قصص شعبية ألف ليلة وليلة"><span class="portal-card-icon">📖</span><strong>حكايات من العالم</strong><small>حكايات الشعوب والقصص والعبر</small></button>
       </div>
       <p id="portalNoResults" class="portal-no-results" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</p>
     </div>
@@ -719,7 +740,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <p class="hint">مساعدك اليومي داخل منصة شرف: يشرح المفاهيم، يساعد في الحسابات، ينظم الأفكار، ويرشدك إلى أقسام المنصة. تعمل هذه النسخة محلياً دون إرسال محادثاتك إلى خادم خارجي؛ الاتصال بنموذج ذكاء اصطناعي توليدي حقيقي يحتاج إلى خادم آمن وسيُضاف في مرحلة مستقلة.</p>
       <div class="assistant-capabilities"><span>📚 شرح وتبسيط</span><span>🧮 حسابات ومسائل</span><span>✍️ كتابة وتلخيص</span><span>🧭 إرشاد داخل المنصة</span></div>
       <div class="assistant-toolbar"><select id="assistantMode" aria-label="نوع المساعدة"><option value="auto">تحديد نوع المساعدة تلقائياً</option><option value="explain">شرح وتبسيط</option><option value="solve">حل مسألة</option><option value="write">كتابة وصياغة</option><option value="summarize">تلخيص وتنظيم</option></select><select id="assistantLevel" aria-label="مستوى الشرح"><option value="simple">شرح مبسط</option><option value="school">مستوى مدرسي</option><option value="advanced">شرح متقدم</option></select></div>
-      <div class="assistant-chips"><button type="button" data-prompt="اشرح لي قانون نيوتن الثاني مع مثال">اشرح قانون نيوتن</button><button type="button" data-prompt="احسب النسبة المئوية: 15 من 60">احسب نسبة مئوية</button><button type="button" data-prompt="حل المعادلة 2x + 5 = 17">حل معادلة</button><button type="button" data-prompt="كيف أستخدم منصة شرف؟">دليل المنصة</button></div>
+      <div class="assistant-chips"><button type="button" data-prompt="اشرح لي قانون نيوتن الثاني مع مثال">اشرح قانون نيوتن</button><button type="button" data-prompt="احسب النسبة المئوية: 15 من 60">احسب نسبة مئوية</button><button type="button" data-prompt="حل المعادلة 2x + 5 = 17">حل معادلة</button><button type="button" data-prompt="كيف أستخدم منصة شرف؟">دليل المنصة</button><button type="button" data-prompt="حدثني عن ملحمة جلجامش">أسطورة جلجامش</button><button type="button" data-prompt="أريد قصيدة حكمة للمتنبي ومناسبتها">شعر الحكمة</button><button type="button" data-prompt="كيف نشأت حضارة بلاد الرافدين؟">نشأة الحضارات</button><button type="button" data-prompt="ما قصة مخطوطات البحر الميت؟">أسرار تاريخية</button></div>
       <label for="assistantInput">ما الذي تريد المساعدة فيه؟</label>
       <textarea id="assistantInput" rows="4" placeholder="اكتب سؤالك بالتفصيل..."></textarea>
       <div class="row"><button type="button" id="assistantSend">إرسال السؤال</button><button type="button" class="secondary" id="assistantClear">محادثة جديدة</button></div>
@@ -763,7 +784,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     </div>
   </section>
 
-  <section id="more" class="panel">
+<section id="mythology" class="panel"><div class="card"><h2>🏺 عالم الأساطير والغرائب والخيال العلمي</h2><p class="hint">رحلة في الملاحم والأساطير والنبوءات والخيال العلمي. نميّز دائماً بين الموروث الأسطوري والنص الديني والحدث التاريخي الموثق والتنبؤ غير المثبت.</p><input class="culture-search" id="mythSearch" placeholder="ابحث في الأساطير والخيال..."><div id="mythGrid" class="culture-grid"></div><p class="culture-note">النبوءات المنسوبة إلى شخصيات تاريخية لا تُعدّ حقائق أو تنبؤات علمية.</p></div></section>\n<section id="poetry" class="panel"><div class="card"><h2>📜 ديوان الشعر العربي والعالمي</h2><p class="hint">قصائد الحكمة والغزل والرثاء والوطن والفلسفة، مع اسم الشاعر والعصر والبلد ومناسبة القصيدة أو سياقها المعروف.</p><input class="culture-search" id="poetrySearch" placeholder="ابحث باسم الشاعر أو القصيدة أو المناسبة..."><div id="poetryGrid" class="culture-grid"></div><p class="culture-note">نستخدم مقتطفات قصيرة من الشعر القديم المتاح للعموم، ونتجنب نسخ الأعمال الحديثة المحمية.</p></div></section>\n<section id="humanhistory" class="panel"><div class="card"><h2>🌍 تاريخ البشرية وتطور الحضارات</h2><p class="hint">من الروايات الدينية عن آدم وبداية الخلق إلى الأدلة الأثرية وتطور المجتمعات، ثم نشوء الحضارات والإمبراطوريات وتحولاتها وأسباب أفولها.</p><input class="culture-search" id="historySearch" placeholder="ابحث عن حقبة أو حضارة..."><div id="historyGrid" class="culture-grid"></div><p class="culture-note">سنفصل بين الروايات الدينية والتقاليد الثقافية وبين ما تدعمه الأدلة الأثرية والتاريخية.</p></div></section>\n<section id="secrets" class="panel"><div class="card"><h2>🗝️ الروايات السرية والأسرار العالمية</h2><p class="hint">ملفات تاريخية رُفعت عنها السرية، عمليات موثقة، ألغاز لم تُحسم، وشهادات مثيرة للجدل، مع بيان درجة التوثيق.</p><input class="culture-search" id="secretsSearch" placeholder="ابحث في الملفات والأسرار..."><div id="secretsGrid" class="culture-grid"></div><p class="culture-note">كلمة «سري» لا تعني أن كل رواية صحيحة؛ سنميز بين الوثيقة والتحقيق والشهادة والنظرية.</p></div></section>\n<section id="folktales" class="panel"><div class="card"><h2>📖 حكايات من العالم</h2><p class="hint">قصص شعبية وحكايات تراثية من ثقافات العالم، مع ذكر موطن الحكاية ومصدر تدوينها والروايات المختلفة.</p><input class="culture-search" id="talesSearch" placeholder="ابحث عن حكاية أو بلد..."><div id="talesGrid" class="culture-grid"></div><p class="culture-note">تُعاد صياغة الحكايات التراثية مع احترام أصولها الثقافية واختلاف رواياتها.</p></div></section>\n  <section id="more" class="panel">
     <div class="card"><h2>المزيد من منصة شرف</h2><div class="service-grid compact-services">
       <button class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>الأخبار</strong></button>
       <button class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
@@ -1519,7 +1540,7 @@ $('printBtn').onclick=()=>window.print();
  const molar={H2O:18.015,CO2:44.01,NaCl:58.44,H2SO4:98.079,CaCO3:100.086,NH3:17.031,CH4:16.043};$('chemSolve')?.addEventListener('click',()=>{$('chemResult').textContent='الكتلة المولية للمركب = '+molar[$('chemCompound').value]+' غرام/مول.'});
  // Local assistant v46: guided intent handling with honest capability boundaries.
  const chat=$('assistantChat'),input=$('assistantInput');function addMsg(text,who){const el=document.createElement('div');el.className='assistant-message '+who;const p=document.createElement('p');p.textContent=text;el.append(p);chat.append(el);chat.scrollTop=chat.scrollHeight}
- function reply(q){const t=q.toLocaleLowerCase('ar'),mode=$('assistantMode').value,level=$('assistantLevel').value;if(mode==='solve'||/حل|احسب|معادلة|مسألة/.test(t))return solveStudyProblem(q,$('eduSubject').value);if(mode==='summarize')return 'أرسل النص الذي تريد تلخيصه، واذكر إن كنت تفضّل نقاطاً مختصرة أو ملخصاً منظماً. هذه النسخة لا تزال محدودة في معالجة النصوص الطويلة.';if(mode==='write')return 'اكتب موضوع النص والجهة التي سيوجّه إليها والنبرة المطلوبة (رسمية أو ودية أو مختصرة)، وسأساعدك ضمن القوالب المحلية المتاحة.';if(/منصة شرف|استخدم|الأقسام|كيف أبدأ/.test(t))return 'دليل سريع لمنصة شرف:\n• الأسعار: إدارة المواد وأسعار الشراء والبيع والأرباح.\n• الاتصالات: دليل أكواد وباقات سيريتل وMTN.\n• شرف التعليم: اختر المرحلة والمادة ثم اكتب المسألة لعرض خطوات الحل المدعومة.\n• الأخبار والخدمات: تصفح الأقسام من الصفحة الرئيسية أو القائمة الجانبية.';if(/نيوتن/.test(t))return 'قانون نيوتن الثاني يربط القوة المحصلة بكتلة الجسم وتسارعه. كلما زادت الكتلة احتجنا إلى قوة أكبر لإحداث التسارع نفسه.\nالقانون: F = m × a\nمثال: جسم كتلته 2 كغ وتسارعه 3 م/ث²؛ القوة = 2 × 3 = 6 نيوتن.'+(level==='advanced'?'\nتفسير الوحدات: kg × m/s² = kg·m/s²، وهي وحدة النيوتن (N).':'');if(/عنصر|مركب/.test(t))return 'العنصر مادة نقية تتكون من نوع واحد من الذرات مثل الحديد Fe. المركب يتكون من اتحاد عنصرين أو أكثر كيميائياً بنسبة ثابتة، مثل الماء H₂O وكلوريد الصوديوم NaCl.';if(/نسبة مئوية|النسبة/.test(t))return solveStudyProblem(q,'math');if(/تلخيص|لخص|اختصر/.test(t))return 'أرسل النص الذي تريد تلخيصه. هذه النسخة لا تملك بعد نموذجاً لغوياً عاماً لتحليل النصوص الطويلة أو التحقق من مصادرها.';if(/اكتب|صياغة|رسالة|موضوع/.test(t))return 'أستطيع مساعدتك في مسودة قصيرة. حدد الموضوع والجهة والنبرة المطلوبة، مثل: رسالة رسمية لطلب تأجيل موعد.';if(/رياضيات|فيزياء|كيمياء/.test(t))return 'افتح شرف التعليم، وحدد المرحلة والصف والمادة، ثم اكتب المسألة في صندوق حل المسألة. المسائل المدعومة تعرض المعطيات والقانون والتعويض والنتيجة.';return 'أستطيع حالياً المساعدة في موضوعات محددة وبعض أنماط المسائل والإرشاد إلى أقسام المنصة. أعد صياغة السؤال أو اذكر المادة والصف والدرس. هذه نسخة محلية موجهة وليست بعد نموذج ذكاء اصطناعي توليدياً متصلاً.'}
+ function reply(q){const t=q.toLocaleLowerCase('ar'),mode=$('assistantMode').value,level=$('assistantLevel').value;if(/جلجامش|أطلانتس|إيكاروس|أسطورة|نبوءة|نوستراداموس|خيال علمي/.test(t))return 'هذا الموضوع موجود ضمن قسم «عالم الأساطير والغرائب والخيال العلمي». نعرض خلفيته ومصدر الرواية ونوضح ما إذا كانت أسطورة أدبية أو رواية تاريخية أو ادعاءً غير مثبت. افتح القسم من الصفحة الرئيسية للاطلاع على المدخل التمهيدي.';if(/شعر|قصيدة|المتنبي|درويش|شكسبير|الرومي|حكمة شعرية/.test(t))return 'يمكنك زيارة «ديوان الشعر العربي والعالمي» للعثور على الشاعر وعصره وسياق القصيدة ومناسبتها حيث تتوفر. أستطيع مساعدتك في شرح معنى بيت قصير تكتبه هنا، مع التنبيه إلى ضرورة التحقق من نسبة الأبيات.';if(/تاريخ البشرية|آدم|حضارة|سومر|روما|مصر القديمة|بلاد الرافدين|سقوط/.test(t))return 'افتح قسم «تاريخ البشرية والحضارات». ستجد خطاً زمنياً تمهيدياً يميز بين الروايات الدينية عن آدم، والأدلة العلمية على تطور الإنسان، والتاريخ الأثري للحضارات وأسباب تحوّلاتها.';if(/سر|مخطوطات البحر الميت|إنجما|ووترغيت|ماري سيليست|أجسام طائرة/.test(t))return 'راجع قسم «الروايات السرية والأسرار العالمية». نميّز فيه بين الوثائق المنشورة والوقائع الموثقة والألغاز غير المحسومة والادعاءات التي لا دليل كافياً عليها.';if(/حكاية|حكايات|قصة عالمية|السندباد|علاء الدين|هانسل|مولان|أنانسي/.test(t))return 'ستجد الحكايات التراثية في قسم «حكايات من العالم»، مع موطن كل حكاية ومصدر تدوينها واختلاف رواياتها.';if(mode==='solve'||/حل|احسب|معادلة|مسألة/.test(t))return solveStudyProblem(q,$('eduSubject').value);if(mode==='summarize')return 'أرسل النص الذي تريد تلخيصه، واذكر إن كنت تفضّل نقاطاً مختصرة أو ملخصاً منظماً. هذه النسخة لا تزال محدودة في معالجة النصوص الطويلة.';if(mode==='write')return 'اكتب موضوع النص والجهة التي سيوجّه إليها والنبرة المطلوبة (رسمية أو ودية أو مختصرة)، وسأساعدك ضمن القوالب المحلية المتاحة.';if(/منصة شرف|استخدم|الأقسام|كيف أبدأ/.test(t))return 'دليل سريع لمنصة شرف:\n• الأسعار: إدارة المواد وأسعار الشراء والبيع والأرباح.\n• الاتصالات: دليل أكواد وباقات سيريتل وMTN.\n• شرف التعليم: اختر المرحلة والمادة ثم اكتب المسألة لعرض خطوات الحل المدعومة.\n• الأخبار والخدمات: تصفح الأقسام من الصفحة الرئيسية أو القائمة الجانبية.';if(/نيوتن/.test(t))return 'قانون نيوتن الثاني يربط القوة المحصلة بكتلة الجسم وتسارعه. كلما زادت الكتلة احتجنا إلى قوة أكبر لإحداث التسارع نفسه.\nالقانون: F = m × a\nمثال: جسم كتلته 2 كغ وتسارعه 3 م/ث²؛ القوة = 2 × 3 = 6 نيوتن.'+(level==='advanced'?'\nتفسير الوحدات: kg × m/s² = kg·m/s²، وهي وحدة النيوتن (N).':'');if(/عنصر|مركب/.test(t))return 'العنصر مادة نقية تتكون من نوع واحد من الذرات مثل الحديد Fe. المركب يتكون من اتحاد عنصرين أو أكثر كيميائياً بنسبة ثابتة، مثل الماء H₂O وكلوريد الصوديوم NaCl.';if(/نسبة مئوية|النسبة/.test(t))return solveStudyProblem(q,'math');if(/تلخيص|لخص|اختصر/.test(t))return 'أرسل النص الذي تريد تلخيصه. هذه النسخة لا تملك بعد نموذجاً لغوياً عاماً لتحليل النصوص الطويلة أو التحقق من مصادرها.';if(/اكتب|صياغة|رسالة|موضوع/.test(t))return 'أستطيع مساعدتك في مسودة قصيرة. حدد الموضوع والجهة والنبرة المطلوبة، مثل: رسالة رسمية لطلب تأجيل موعد.';if(/رياضيات|فيزياء|كيمياء/.test(t))return 'افتح شرف التعليم، وحدد المرحلة والصف والمادة، ثم اكتب المسألة في صندوق حل المسألة. المسائل المدعومة تعرض المعطيات والقانون والتعويض والنتيجة.';return 'أستطيع حالياً المساعدة في موضوعات محددة وبعض أنماط المسائل والإرشاد إلى أقسام المنصة. أعد صياغة السؤال أو اذكر المادة والصف والدرس. هذه نسخة محلية موجهة وليست بعد نموذج ذكاء اصطناعي توليدياً متصلاً.'}
  function send(){const q=input.value.trim();if(!q)return;addMsg(q,'user');addMsg(reply(q),'bot');input.value=''}$('assistantSend')?.addEventListener('click',send);input?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('assistantClear')?.addEventListener('click',()=>{chat.innerHTML='';addMsg('بدأنا محادثة جديدة. ما الذي تريد المساعدة فيه؟','bot')});document.querySelectorAll('#assistant [data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;send()}));
 })();
 
@@ -1620,4 +1641,56 @@ $('printBtn').onclick=()=>window.print();
 })();
 
 </script>
+
+<script>
+// SHARAF v47 — introductory, curated cultural library.
+(function(){
+const D={
+myth:[
+['ملحمة جلجامش','بلاد الرافدين','من أقدم الملاحم الأدبية المعروفة؛ تتناول الصداقة والسلطة والخوف من الموت والبحث عن الخلود.','ملحمة أدبية قديمة وليست سجلاً حرفياً للأحداث.'],
+['أسطورة إيكاروس','اليونان القديمة','حكاية ديدالوس وابنه إيكاروس الذي اقترب من الشمس؛ تُقرأ رمزياً بوصفها تحذيراً من الغرور وتجاوز الحدود.','أسطورة يونانية ذات روايات متعددة.'],
+['أطلانتس','الفلسفة اليونانية','وردت عند أفلاطون في محاورتي طيماوس وكريتياس؛ لا يوجد إجماع أثري يثبت وجود الجزيرة كما وُصفت.','رواية فلسفية/أسطورية غير مثبتة أثرياً.'],
+['الإلياذة والأوديسة','اليونان القديمة','ملحمتان تنسبان تقليدياً إلى هوميروس؛ تتناولان حرب طروادة ورحلة أوديسيوس.','أدب ملحمي؛ تاريخ تشكله معقد.'],
+['نوستراداموس','فرنسا، القرن السادس عشر','أبيات غامضة فسّرها قراء لاحقون على أنها تنبؤات بأحداث كبرى؛ كثير من المطابقات تأويلات لاحقة.','ليست تنبؤات مثبتة علمياً.'],
+['جول فيرن والخيال العلمي','أوروبا، القرن التاسع عشر','روايات تخيلت رحلات وتقنيات واختراعات؛ بعضها استبق أفكاراً علمية دون أن يكون تنبؤاً حرفياً.','أدب خيال علمي كلاسيكي.']],
+poetry:[
+['المتنبي — الحكمة والفخر','عربي، القرن الرابع الهجري','من أشهر شعراء العربية؛ اشتهر بالحكمة والفخر والمدح والهجاء.','من أبياته: «على قدر أهل العزم تأتي العزائم»؛ في سياق مدح سيف الدولة.'],
+['أبو العلاء المعري — التأمل','عربي، القرن الخامس الهجري','شاعر وفيلسوف عُرف بالتأمل في الحياة والأخلاق واللغة.','من آثاره اللزوميات ورسالة الغفران.'],
+['أبو تمام — الحماسة','عربي، القرن الثالث الهجري','شاعر عباسي وصاحب مختارات الحماسة؛ ارتبط شعره بالبلاغة والمديح والرثاء.','تُدرس قصائده في سياقاتها التاريخية والأدبية.'],
+['امرؤ القيس — المعلقات','عربي، العصر الجاهلي','من أبرز شعراء المعلقات؛ ارتبط شعره بالأطلال والرحلة والطبيعة والغزل.','من أشهر نماذج الشعر الجاهلي.'],
+['محمود درويش — الوطن والمنفى','فلسطين، القرن العشرون','شاعر حديث تناول الهوية والوطن والمنفى والحب والذاكرة.','نعرّف أعماله ونحللها دون نسخ مطول محمي.'],
+['شكسبير — السونيتات','إنجلترا، عصر النهضة','كتب سونيتات عن الحب والزمن والجمال والفناء.','مجموعة من 154 سونيتة؛ تختلف قراءات ترتيبها ومخاطَبيها.'],
+['جلال الدين الرومي — الحكمة والتصوف','فارس/الأناضول، القرن الثالث عشر','شاعر ومتصوف أثرت أعماله في الأدب الروحي.','تُنسب إليه اقتباسات كثيرة غير دقيقة؛ يلزم التثبت من النص.']],
+history:[
+['آدم في الروايات الدينية','الأديان الإبراهيمية','تتناول النصوص الدينية قصة آدم بوصفها بداية للإنسان في الإيمان والتفسير، وتختلف التفاصيل بين التقاليد.','رواية دينية؛ لا يوجد تأريخ أثري مباشر لشخصية آدم.'],
+['أصول الإنسان وتطوره','عصور ما قبل التاريخ','تبحث العلوم في تطور الإنسان عبر الأحافير والحمض النووي والآثار؛ ظهر الإنسان العاقل في أفريقيا قبل نحو 300 ألف سنة وفق الأدلة الحالية.','إطار علمي تدعمه أدلة متعددة؛ التواريخ تقديرية.'],
+['الثورة الزراعية','منذ نحو 10,000 سنة','أدى تدجين النباتات والحيوانات في مناطق مختلفة إلى الاستقرار وتوسع القرى وتغير أنماط الغذاء والعمل.','عملية طويلة ومتعددة المراكز.'],
+['سومر وأكد وبلاد الرافدين','جنوب العراق القديم','نشأت مدن ودول مبكرة وتطورت الكتابة المسمارية والإدارة والري والتجارة.','حضارات موثقة أثرياً ونصياً.'],
+['مصر القديمة','وادي النيل','تطورت دولة مركزية ومؤسسات دينية وإدارية وهندسة معمارية كبرى؛ تعاقبت الأسر والتحولات السياسية.','حضارة طويلة متعددة العصور؛ لا سبب واحد لأفولها.'],
+['حضارة وادي السند','جنوب آسيا','مدن مثل هارابا وموهنجو دارو أظهرت تخطيطاً عمرانياً وشبكات تجارة.','الكتابة لم تفك بالكامل؛ جوانب كثيرة غير محسومة.'],
+['اليونان وروما','حوض المتوسط','أثرت الفلسفة والسياسة والقانون والعمارة؛ تفكك القسم الغربي من الإمبراطورية الرومانية عام 476م تقليدياً.','تحولات متعددة الأسباب؛ 476م تاريخ اصطلاحي.'],
+['الحضارة الإسلامية','من القرن السابع الميلادي','نشأت مراكز علمية وتجارية وثقافية من الأندلس إلى آسيا، وتبدلت مراكز القوة عبر قرون.','تاريخ متنوع لا يختزل في دولة أو سقوط واحد.'],
+['الثورة الصناعية','من القرن الثامن عشر','غيّرت الصناعة والطاقة والنقل والطب والاتصالات شكل المدن والعمل والدول.','عملية عالمية غير متزامنة ذات آثار متعددة.']],
+secrets:[
+['فك شفرة إنجما','الحرب العالمية الثانية','نجح محللون في بلتشلي بارك ضمن جهود جماعية وتقنية في قراءة أجزاء مهمة من الاتصالات الألمانية المشفرة.','واقعة تاريخية موثقة.'],
+['أرشيفات الحرب الباردة','الولايات المتحدة والاتحاد السوفيتي','كشفت وثائق رُفعت عنها السرية عن عمليات استخباراتية ومنافسة تقنية وسياسية.','ملفات رسمية منشورة بدرجات متفاوتة من الإتاحة.'],
+['ووترغيت','الولايات المتحدة، السبعينيات','كشفت تحقيقات صحفية وقضائية إساءة استخدام السلطة وأدت إلى استقالة الرئيس ريتشارد نيكسون عام 1974.','حدث موثق بوثائق وتحقيقات ومحاكمات.'],
+['مخطوطات البحر الميت','قرب البحر الميت','اكتُشفت مخطوطات قديمة في كهوف قمران منذ 1947 وأثارت دراسات حول نصوص دينية وتاريخية.','اكتشاف أثري موثق.'],
+['ماري سيليست','المحيط الأطلسي، 1872','عُثر على السفينة مهجورة في البحر وأصبحت من أشهر ألغاز الملاحة؛ لم تحسم كل التفاصيل.','حادثة موثقة؛ بعض الروايات الدرامية مبالغ فيها.'],
+['تقارير الأجسام الطائرة المجهولة','دول متعددة','توجد تقارير رسمية عن مشاهدات لم تُحدد هويتها؛ عدم التحديد لا يثبت تفسيراً فضائياً.','لا يوجد إثبات علني قاطع لزيارة كائنات فضائية.']],
+tales:[
+['علاء الدين والمصباح العجيب','ألف ليلة وليلة بصيغتها الأوروبية','حكاية شاب يعثر على مصباح يخرج منه جني؛ تتناول الطموح والخداع والاختيار.','أضافها أنطوان غالان اعتماداً على رواية شفوية من حنا دياب.'],
+['السندباد البحري','تراث ألف ليلة وليلة','رحلات تاجر بحري يواجه مخاطر وعجائب؛ تمزج المغامرة بالحكمة والتجارة.','توجد صيغ وروايات متعددة.'],
+['حي بن يقظان','الأندلس، ابن طفيل','قصة فلسفية عن إنسان ينشأ منعزلاً في جزيرة ويحاول فهم الطبيعة والوجود بالعقل.','عمل فلسفي أدبي من القرن الثاني عشر.'],
+['الثعلب والغراب','تراث حكائي متعدد','حكاية عن الغرور والإطراء وكيف تستغل الكلمات المعسولة سذاجة المرء.','توجد صيغ قريبة في تقاليد إيسوب ولافونتين.'],
+['هانسل وغريتل','الفولكلور الألماني','طفلان يضيعان في الغابة ويواجهان بيتاً غريباً؛ تتناول الحكاية الخوف والنجاة والذكاء.','جمعها الأخوان غريم في القرن التاسع عشر.'],
+['مولان','الفولكلور الصيني','حكاية فتاة تتنكر في زي رجل لتخدم في الجيش بدلاً من والدها.','تستند إلى قصيدة صينية قديمة؛ تاريخ الشخصية غير محسوم.'],
+['أنانسي العنكبوت','غرب أفريقيا والكاريبي','شخصية محتال ذكي يستخدم الحيلة لتجاوز الأقوى منه.','تراث شفهي متنوع تختلف حكاياته باختلاف المجتمعات.']]
+};
+function makeCard(x){const a=document.createElement('article');a.className='culture-card';for(const [tag,cls,txt] of [['h3','',x[0]],['div','culture-meta',x[1]],['p','',x[2]],['div','culture-meta',x[3]]]){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;a.append(e)}return a}
+function mount(key,gid,sid){const g=document.getElementById(gid),i=document.getElementById(sid);if(!g)return;function draw(){const q=(i.value||'').toLocaleLowerCase('ar');g.replaceChildren();D[key].filter(x=>x.join(' ').toLocaleLowerCase('ar').includes(q)).forEach(x=>g.append(makeCard(x)));if(!g.children.length){const e=document.createElement('p');e.className='hint';e.textContent='لا توجد نتائج مطابقة.';g.append(e)}}i.addEventListener('input',draw);draw()}
+mount('myth','mythGrid','mythSearch');mount('poetry','poetryGrid','poetrySearch');mount('history','historyGrid','historySearch');mount('secrets','secretsGrid','secretsSearch');mount('tales','talesGrid','talesSearch');
+})();
+</script>
+
 </body></html>
