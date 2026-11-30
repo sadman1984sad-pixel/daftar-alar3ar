@@ -1,0 +1,8 @@
+أضف الأسطر التالية داخل <head> في index.html، قبل وسم <style>:
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+ملاحظة: خط Aref Ruqaa خط عربي زخرفي بطابع تقليدي قريب من الإحساس الذي طلبته،
+لكنه ليس خط الثلث الكلاسيكي حرفياً. يحتاج تحميل الخط إلى اتصال بالإنترنت.
