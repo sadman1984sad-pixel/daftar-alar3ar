@@ -405,6 +405,33 @@ body.menu-open{overflow:hidden}
 .brand-title h1{font-size:clamp(30px,7vw,50px)!important}
 .brand-title p{font-size:clamp(18px,4.5vw,27px)!important}
 @media(max-width:360px){.brand-title h1{font-size:25px!important}.brand-title p{font-size:16px!important}}
+/* SHARAF v42 — unified eight-section portal home */
+.portal-search-wrap{display:flex;align-items:center;gap:10px;max-width:680px;margin:16px auto 4px;padding:4px 13px;border:1px solid #1689d8;border-radius:16px;background:#04182b;box-shadow:0 0 18px #008cff20}
+.portal-search-wrap>span{font-size:27px;color:#39dff6;line-height:1}
+.portal-search-wrap input{border:0!important;background:transparent!important;box-shadow:none!important;padding:12px 4px!important;font-size:15px!important;outline:none!important}
+.portal-search-status{font-size:12px;color:var(--muted);margin:7px 0 0}
+.portal-main-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.portal-card{position:relative;display:flex;min-width:0;min-height:145px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:15px 10px;text-align:center;border-radius:20px;border:1.5px solid #176da8;background:linear-gradient(145deg,#0c3156,#06172b);color:#f1f9ff;box-shadow:0 6px 18px #0005}
+.portal-card-icon{font-size:36px;line-height:1.15;filter:drop-shadow(0 0 8px #00bfff66)}
+.portal-card strong{font-size:15px;line-height:1.45;color:#eafaff}
+.portal-card small{font-size:11px;line-height:1.6;color:#a9c5dc}
+.portal-card.featured{border-color:#31ccef;box-shadow:0 0 0 1px #31ccef55,0 7px 22px #008cff25}
+.portal-card:active{transform:scale(.98)}
+.portal-coming{opacity:.82;border-style:dashed;cursor:default}
+.portal-coming .coming-label{font-size:10px;font-weight:800;color:#42e1f5;background:#0a4267;border:1px solid #1689c8;border-radius:20px;padding:3px 10px}
+.portal-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.portal-tool{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;min-height:58px;padding:10px 12px;text-align:right;background:linear-gradient(120deg,#0b3156,#071d35);border:1px solid #176da8;border-radius:14px;color:#eaf8ff;font-size:13px}
+.portal-tool span{font-size:23px;flex:0 0 auto}
+.portal-no-results{text-align:center;padding:18px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+body[data-theme="light"] .portal-search-wrap{background:#fff!important;border-color:#8fc3e8!important}
+body[data-theme="light"] .portal-card{background:linear-gradient(145deg,#fff,#e4f2ff)!important;border-color:#8fc3e8!important;color:#17466f!important}
+body[data-theme="light"] .portal-card strong{color:#17466f!important}
+body[data-theme="light"] .portal-card small{color:#526d89!important}
+body[data-theme="light"] .portal-coming .coming-label{background:#d8f4ff;color:#087eae;border-color:#8fc3e8}
+body[data-theme="light"] .portal-tool{background:linear-gradient(120deg,#fff,#e4f2ff)!important;border-color:#8fc3e8!important;color:#17466f!important}
+@media(min-width:650px){.portal-main-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.portal-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.portal-card{min-height:160px}}
+@media(max-width:360px){.portal-main-grid{gap:8px}.portal-card{min-height:132px;padding:12px 7px}.portal-card strong{font-size:13px}.portal-card small{font-size:10px}.portal-card-icon{font-size:31px}}
+
 /* The v31 visual skin used fixed dark colors; explicitly remap it in bright mode. */
 body[data-theme="light"]{--blue:#174b80;--blue2:#1686c5;--bg:#edf5ff;--card:#ffffff;--ink:#18324f;--muted:#526d89;--line:#b9d2e9;--soft:#e3f0fc;background:linear-gradient(180deg,#eaf4ff,#f7fbff 48%,#e7f1fb)!important;color:#18324f!important}
 body[data-theme="light"] header{background:#dceeff url('./sharaf-world-header.jpg') center 52%/cover no-repeat!important;border-bottom:2px solid #1686c5!important}
@@ -515,48 +542,66 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
   <section id="home" class="panel active">
     <div class="portal-intro card">
       <span class="portal-kicker">مرحباً بك في عالم شرف</span>
-      <h2>منصة شرف — بوابتك إلى الخدمات والمعلومات</h2>
-      <p class="hint">اكتشف خدماتنا من مكان واحد، واختر القسم الذي تريد الوصول إليه.</p>
+      <h2>شرف — نافذتك إلى العالم</h2>
+      <p class="hint">ثمانية أبواب تجمع الأخبار والاقتصاد والمعرفة والخدمات في مكان واحد.</p>
+      <div class="portal-search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="portalSearch" type="search" placeholder="ابحث عن قسم أو خدمة..." aria-label="ابحث عن قسم أو خدمة">
+      </div>
+      <p id="portalSearchStatus" class="portal-search-status" aria-live="polite">اختر أحد الأقسام للبدء</p>
     </div>
+
     <div class="portal-group">
-      <h2 class="portal-heading">الأسعار والتجارة</h2>
-      <div class="service-grid home-service-grid">
-        <button type="button" class="service-tile featured" data-tab="products"><span class="tile-icon">🛒</span><strong>شرف الأسعار السورية</strong></button>
-        <button type="button" class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
-        <button type="button" class="service-tile" data-tab="calc"><span class="tile-icon">🧮</span><strong>حاسبة الأرباح والحساب</strong></button>
-        <button type="button" class="service-tile" data-tab="backup"><span class="tile-icon">💾</span><strong>النسخ والتصدير</strong></button>
+      <h2 class="portal-heading">الأقسام الرئيسية في منصة شرف</h2>
+      <div class="portal-main-grid" id="portalMainGrid">
+        <button type="button" class="portal-card featured" data-tab="news" data-search="الأخبار سوريا العالم محلي دولي تكنولوجيا اقتصاد">
+          <span class="portal-card-icon">📰</span><strong>شرف الأخبار</strong><small>سوريا والعالم وآخر المستجدات</small>
+        </button>
+        <button type="button" class="portal-card" data-tab="rates" data-search="الاقتصاد الأسواق العملات الصرف الذهب الفضة أسعار">
+          <span class="portal-card-icon">💱</span><strong>شرف الاقتصاد والأسواق</strong><small>العملات والذهب والأسعار</small>
+        </button>
+        <button type="button" class="portal-card" data-tab="knowledge" data-search="المعرفة الثقافة هل تعلم علوم تاريخ معلومات">
+          <span class="portal-card-icon">🧠</span><strong>شرف المعرفة والثقافة</strong><small>علوم وثقافة ومعلومات مفيدة</small>
+        </button>
+        <button type="button" class="portal-card" data-tab="services" data-search="الخدمات السورية دليل خدمات يومية مساعدة">
+          <span class="portal-card-icon">🧰</span><strong>شرف الخدمات</strong><small>خدمات وأدوات يحتاجها المستخدم</small>
+        </button>
+        <button type="button" class="portal-card" data-tab="matches" data-search="الرياضة كرة القدم المباريات النتائج الدوريات">
+          <span class="portal-card-icon">⚽</span><strong>شرف الرياضة</strong><small>المباريات والنتائج الرياضية</small>
+        </button>
+        <button type="button" class="portal-card" data-tab="products" data-search="السوق التجارة المنتجات الأسعار التجار البيع الشراء">
+          <span class="portal-card-icon">🛍️</span><strong>شرف السوق</strong><small>الأسعار والمنتجات والتجارة</small>
+        </button>
+        <div class="portal-card portal-coming" data-search="مساعد شرف الذكي ذكاء اصطناعي أسئلة ترجمة بحث">
+          <span class="portal-card-icon">✨</span><strong>مساعد شرف الذكي</strong><small>مساعدك الرقمي — قريباً</small><span class="coming-label">قريباً</span>
+        </div>
+        <div class="portal-card portal-coming" data-search="التعليم تعلم دورات لغات مهارات دروس">
+          <span class="portal-card-icon">🎓</span><strong>شرف التعليم</strong><small>التعلم والمهارات — قريباً</small><span class="coming-label">قريباً</span>
+        </div>
+      </div>
+      <p id="portalNoResults" class="portal-no-results" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</p>
+    </div>
+
+    <div class="portal-group">
+      <h2 class="portal-heading">أدوات وخدمات متاحة الآن</h2>
+      <div class="portal-tools-grid" id="portalToolsGrid">
+        <button type="button" class="portal-tool" data-tab="products" data-search="الأسعار السورية المواد المنتجات"><span>🛒</span>الأسعار السورية</button>
+        <button type="button" class="portal-tool" data-tab="history" data-search="سجل الأسعار التغييرات"><span>📈</span>سجل الأسعار</button>
+        <button type="button" class="portal-tool" data-tab="calc" data-search="الحاسبة الأرباح الحساب"><span>🧮</span>الحاسبة والأرباح</button>
+        <button type="button" class="portal-tool" data-tab="convert" data-search="محول العملات تحويل"><span>🔄</span>محول العملات</button>
+        <button type="button" class="portal-tool" data-tab="backup" data-search="النسخ الاحتياطي نقل البيانات تصدير"><span>💾</span>النسخ ونقل البيانات</button>
+        <button type="button" class="portal-tool" data-tab="prayer" data-search="أوقات الصلاة مواقيت الصلاة"><span>🕌</span>أوقات الصلاة</button>
+        <button type="button" class="portal-tool" data-tab="wisdom" data-search="التقويم الهجري الحكمة"><span>🌙</span>التقويم والحكمة</button>
+        <button type="button" class="portal-tool" data-tab="shamcash" data-search="شام كاش الدفع QR"><span>▣</span>شام كاش</button>
       </div>
     </div>
-    <div class="portal-group">
-      <h2 class="portal-heading">المال والاقتصاد</h2>
-      <div class="service-grid home-service-grid">
-        <button type="button" class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب والفضة</strong></button>
-        <button type="button" class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
-        <button type="button" class="service-tile" data-tab="shamcash"><span class="tile-icon">▣</span><strong>الدفع عبر شام كاش</strong></button>
-      </div>
-    </div>
-    <div class="portal-group">
-      <h2 class="portal-heading">الأخبار والمعرفة</h2>
-      <div class="service-grid home-service-grid">
-        <button type="button" class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>أخبار سوريا والعالم</strong></button>
-        <button type="button" class="service-tile featured" data-tab="knowledge"><span class="tile-icon">🧠</span><strong>موسوعة شرف — هل تعلم؟</strong></button>
-        <button type="button" class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات اليومية</strong></button>
-        <button type="button" class="service-tile" data-tab="wisdom"><span class="tile-icon">🌙</span><strong>التقويم والحكمة</strong></button>
-      </div>
-    </div>
-    <div class="portal-group">
-      <h2 class="portal-heading">الخدمات اليومية</h2>
-      <div class="service-grid home-service-grid">
-        <button type="button" class="service-tile" data-tab="prayer"><span class="tile-icon">🕌</span><strong>أوقات الصلاة</strong></button>
-        <button type="button" class="service-tile" data-tab="services"><span class="tile-icon">⚙️</span><strong>جميع الخدمات</strong></button>
-      </div>
-    </div>
+
     <div class="home-payment card">
       <div class="payment-mark"><strong>شام<br>كاش</strong><span>◆</span></div>
       <div class="payment-copy"><h2>❞ الدفع عبر شام كاش</h2><p>امسح رمز QR لإتمام عملية الدفع عبر تطبيق شام كاش.</p><strong>عبد الرحمن عبد الكريم شرف</strong></div>
       <a href="./sham-cash-qr.jpg" target="_blank" rel="noopener" aria-label="فتح رمز شام كاش"><img src="./sham-cash-qr.jpg" alt="رمز الدفع الحقيقي عبر شام كاش"></a>
     </div>
-    <div class="home-note"><strong>منصة شرف — نافذتك إلى العالم</strong><br>خدمات ومعلومات وأسعار في مكان واحد.</div>
+    <div class="home-note"><strong>منصة شرف — نافذتك إلى العالم</strong><br>نبدأ من سوريا، ونفتح نافذة على العالم.</div>
   </section>
 
   <section id="notifications" class="panel">
@@ -1221,6 +1266,19 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 $('copyrightYear').textContent=new Date().getFullYear();
+// v42: live search across the main portal sections and available tools.
+const portalSearch=document.getElementById('portalSearch');
+if(portalSearch){
+  const searchable=[...document.querySelectorAll('#portalMainGrid [data-search],#portalToolsGrid [data-search]')];
+  const status=document.getElementById('portalSearchStatus');
+  const empty=document.getElementById('portalNoResults');
+  portalSearch.addEventListener('input',()=>{
+    const q=portalSearch.value.trim().toLocaleLowerCase('ar');let shown=0;
+    searchable.forEach(item=>{const hay=(item.dataset.search+' '+item.textContent).toLocaleLowerCase('ar');const match=!q||hay.includes(q);item.hidden=!match;if(match)shown++});
+    empty.hidden=shown!==0;status.textContent=q?(shown+' نتيجة مطابقة'): 'اختر أحد الأقسام للبدء';
+  });
+}
+
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
 const sideMenu=$('sideMenu'),sideBackdrop=$('sideMenuBackdrop');
 function closeSideMenu(){sideMenu.classList.remove('open');sideMenu.setAttribute('aria-hidden','true');$('sideMenuToggle').setAttribute('aria-expanded','false');sideBackdrop.hidden=true;document.body.classList.remove('menu-open')}
