@@ -405,6 +405,13 @@ body.menu-open{overflow:hidden}
 .brand-title h1{font-size:clamp(30px,7vw,50px)!important}
 .brand-title p{font-size:clamp(18px,4.5vw,27px)!important}
 @media(max-width:360px){.brand-title h1{font-size:25px!important}.brand-title p{font-size:16px!important}}
+
+/* SHARAF v43 — Syrian governorates and services directory */
+.sy-directory{margin-top:14px}.sy-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.sy-filters input,.sy-filters select{width:100%;min-width:0;border:1px solid #176da8;border-radius:12px;padding:12px;background:#04182b;color:var(--ink)}
+.sy-governorates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.sy-gov{padding:11px 8px;border:1px solid #176da8;border-radius:13px;background:linear-gradient(140deg,#0b3156,#06172b);color:#eaf8ff;text-align:center;font-size:13px}.sy-gov.active{border:2px solid #36d8f4;background:linear-gradient(140deg,#12527d,#092a48);box-shadow:0 0 12px #00aaff33}.sy-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sy-result{padding:13px;border:1px solid #176da8;border-radius:15px;background:linear-gradient(145deg,#0b2c4b,#06182c);min-width:0}.sy-result .sy-emoji{font-size:25px}.sy-result strong{display:block;color:#eafaff;margin:5px 0}.sy-result p{font-size:12px;line-height:1.7;color:#b8cfe1;margin:4px 0}.sy-result small{color:#49d9f3}.sy-directory-note{font-size:12px;line-height:1.8;color:var(--muted);padding:10px;border:1px dashed #2878a8;border-radius:12px;margin-top:12px}
+body[data-theme="light"] .sy-gov,body[data-theme="light"] .sy-result{background:linear-gradient(145deg,#fff,#e4f2ff);color:#17466f;border-color:#8fc3e8}body[data-theme="light"] .sy-result strong{color:#17466f}body[data-theme="light"] .sy-result p{color:#526d89}
+@media(max-width:390px){.sy-filters{grid-template-columns:1fr}.sy-results{grid-template-columns:1fr}}
+
 /* SHARAF v42 — unified eight-section portal home */
 .portal-search-wrap{display:flex;align-items:center;gap:10px;max-width:680px;margin:16px auto 4px;padding:4px 13px;border:1px solid #1689d8;border-radius:16px;background:#04182b;box-shadow:0 0 18px #008cff20}
 .portal-search-wrap>span{font-size:27px;color:#39dff6;line-height:1}
@@ -618,7 +625,22 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
   </section>
 
   <section id="services" class="panel">
-    <div class="card"><h2>خدمات منصة شرف</h2><p class="hint">اختر الخدمة التي تريد الوصول إليها.</p><div class="service-grid compact-services">
+    <div class="card sy-directory">
+      <h2>🇸🇾 دليل الخدمات والمحافظات السورية</h2>
+      <p class="hint">اختر المحافظة وابحث عن نوع الخدمة للوصول إلى الدليل المناسب.</p>
+      <div class="sy-filters">
+        <select id="syGovernorate" aria-label="اختر المحافظة"><option value="">كل المحافظات</option></select>
+        <select id="syCategory" aria-label="نوع الخدمة"><option value="">كل الخدمات</option></select>
+        <input id="sySearch" type="search" placeholder="ابحث عن محافظة أو خدمة..." aria-label="بحث في دليل الخدمات">
+      </div>
+      <h3>المحافظات السورية</h3>
+      <div class="sy-governorates" id="syGovernorateGrid"></div>
+      <h3 style="margin-top:18px">دليل الخدمات المتاحة حسب المحافظة</h3>
+      <p class="hint" id="syResultsCount" aria-live="polite"></p>
+      <div class="sy-results" id="syResults"></div>
+      <p class="sy-directory-note">ملاحظة: هذا الإصدار يوفّر تصنيفاً منظماً للخدمات حسب المحافظة. لم نضع أرقام هواتف أو عناوين جهات غير موثقة؛ ستُضاف بيانات الجهات ومعلومات التواصل بعد التحقق من مصادرها.</p>
+    </div>
+    <div class="card" style="margin-top:12px;padding:14px"><h3>أدوات وخدمات المنصة</h3><div class="service-grid compact-services">
       <button class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب</strong></button>
       <button class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
       <button class="service-tile" data-tab="calc"><span class="tile-icon">🧮</span><strong>الحاسبة</strong></button>
@@ -1278,6 +1300,25 @@ if(portalSearch){
     empty.hidden=shown!==0;status.textContent=q?(shown+' نتيجة مطابقة'): 'اختر أحد الأقسام للبدء';
   });
 }
+
+
+// SHARAF v43 — searchable Syrian governorates and service categories directory
+(function(){
+ const govs=[['دمشق','دمشق'],['ريف دمشق','دوما'],['حلب','حلب'],['حمص','حمص'],['حماة','حماة'],['اللاذقية','اللاذقية'],['طرطوس','طرطوس'],['إدلب','إدلب'],['درعا','درعا'],['السويداء','السويداء'],['القنيطرة','القنيطرة'],['دير الزور','دير الزور'],['الرقة','الرقة'],['الحسكة','الحسكة']];
+ const cats=[['health','🏥','الصحة','المشافي والمراكز الصحية والعيادات والصيدليات'],['education','🎓','التعليم','المدارس والجامعات والمعاهد ومراكز التدريب'],['government','🏛️','الخدمات الحكومية','الدوائر الرسمية والمعاملات والخدمات العامة'],['emergency','🚑','الطوارئ','الإسعاف والإطفاء والجهات المعنية بالطوارئ'],['business','🏪','التجارة والأسواق','المحال التجارية والأسواق والشركات'],['crafts','🛠️','الحرف والخدمات المهنية','الكهرباء والسباكة والصيانة والورش الفنية'],['transport','🚌','النقل والمواصلات','النقل الداخلي وبين المدن ومحطات السفر'],['community','🤝','الخدمات المجتمعية','الجمعيات والمبادرات ومراكز الدعم']];
+ const $=id=>document.getElementById(id),gov=$('syGovernorate'),cat=$('syCategory'),search=$('sySearch'),grid=$('syGovernorateGrid'),results=$('syResults'),count=$('syResultsCount');
+ if(!gov||!cat||!search||!grid||!results)return;
+ govs.forEach(([name])=>{const o=document.createElement('option');o.value=name;o.textContent=name;gov.append(o)});
+ cats.forEach(([id,icon,name])=>{const o=document.createElement('option');o.value=id;o.textContent=icon+' '+name;cat.append(o)});
+ let selected='';
+ const norm=x=>(x||'').toLocaleLowerCase('ar').trim();
+ function render(){const q=norm(search.value),g=gov.value,c=cat.value;grid.innerHTML='';govs.forEach(([name,center])=>{const b=document.createElement('button');b.type='button';b.className='sy-gov'+(selected===name?' active':'');b.textContent=name;b.setAttribute('aria-pressed',String(selected===name));b.addEventListener('click',()=>{selected=selected===name?'':name;gov.value=selected;render()});if(q&&!norm(name+' '+center).includes(q)&&!cats.some(x=>norm(x[2]+' '+x[3]).includes(q)))b.hidden=true;grid.append(b)});
+ const matched=govs.filter(([name,center])=>!g||g===name).flatMap(([name,center])=>cats.filter(x=>(!c||c===x[0])&&(!q||norm(name+' '+center+' '+x[2]+' '+x[3]).includes(q))).map(x=>({gov:name,center,cat:x})));
+ count.textContent='عدد النتائج: '+matched.length+' — '+(g||'كل المحافظات');results.innerHTML='';matched.forEach(({gov,center,cat:x})=>{const el=document.createElement('article');el.className='sy-result';const icon=document.createElement('div');icon.className='sy-emoji';icon.textContent=x[1];const title=document.createElement('strong');title.textContent=x[2]+' — '+gov;const desc=document.createElement('p');desc.textContent=x[3];const meta=document.createElement('small');meta.textContent='المركز الإداري: '+center;el.append(icon,title,desc,meta);results.append(el)});
+ if(!matched.length){const empty=document.createElement('p');empty.className='portal-no-results';empty.textContent='لا توجد نتائج مطابقة. جرّب تغيير المحافظة أو نوع الخدمة.';results.append(empty)}
+ }
+ gov.addEventListener('change',()=>{selected=gov.value;render()});cat.addEventListener('change',render);search.addEventListener('input',render);render();
+})();
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
 const sideMenu=$('sideMenu'),sideBackdrop=$('sideMenuBackdrop');
