@@ -404,6 +404,25 @@ body[data-theme="light"] .culture-card{background:linear-gradient(145deg,#f5fbff
 body[data-theme="light"] .culture-card p{color:#24445f}body[data-theme="light"] .culture-card h3{color:#087eae}
 body[data-theme="light"] .culture-meta{color:#496d8c}body[data-theme="light"] .culture-note{background:#edf7ff;color:#24445f}
 
+
+/* SHARAF v48 — recipes, planting guide and animal husbandry */
+.practical-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.practical-card{background:linear-gradient(145deg,#0b2b4d,#071a31);border:1px solid #17669b;border-radius:16px;padding:14px;line-height:1.85}
+.practical-card h3{margin:0 0 7px;color:#67dcff;font-size:17px}
+.practical-card p{margin:6px 0;color:#e3effb}
+.practical-meta{font-size:12px;color:#9ec8e5}
+.practical-search{width:100%;margin:10px 0}
+.practical-filter{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.practical-filter button{border:1px solid #2678a9;border-radius:18px;background:#0d3455;color:#d9f4ff;padding:7px 11px}
+.practical-filter button.active{background:#087ca8;border-color:#50d9ff}
+.practical-warning{border-right:3px solid #e6b34c;background:#302817;color:#ffe8b5;padding:10px 12px;border-radius:9px;line-height:1.8}
+body[data-theme="light"] .practical-card{background:linear-gradient(145deg,#f5fbff,#e7f3ff)}
+body[data-theme="light"] .practical-card p{color:#24445f}
+body[data-theme="light"] .practical-card h3{color:#087eae}
+body[data-theme="light"] .practical-meta{color:#496d8c}
+body[data-theme="light"] .practical-filter button{background:#e8f5ff;color:#174768}
+body[data-theme="light"] .practical-warning{background:#fff7e6;color:#684a12}
+
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -572,6 +591,9 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     <button type="button" class="side-menu-link" data-tab="humanhistory">🌍 تاريخ البشرية والحضارات</button>
     <button type="button" class="side-menu-link" data-tab="secrets">🗝️ الروايات والأسرار العالمية</button>
     <button type="button" class="side-menu-link" data-tab="folktales">📖 حكايات من العالم</button>
+    <button type="button" class="side-menu-link" data-tab="recipes">🍲 وصفاتي</button>
+    <button type="button" class="side-menu-link" data-tab="planting">🌱 متى تزرع؟</button>
+    <button type="button" class="side-menu-link" data-tab="livestock">🐓 تربية الدواجن والحيوانات</button>
     <button type="button" class="side-menu-link" data-tab="more">⠿ المزيد</button>
   </div>
   <p class="side-menu-footer">منصة شرف — نافذتك إلى العالم</p>
@@ -624,6 +646,9 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <button type="button" class="portal-card" data-tab="humanhistory" data-search="تاريخ البشرية آدم الحضارات نشأة سقوط"><span class="portal-card-icon">🌍</span><strong>تاريخ البشرية والحضارات</strong><small>رحلة الإنسان والحضارات عبر العصور</small></button>
         <button type="button" class="portal-card" data-tab="secrets" data-search="روايات سرية وثائق تاريخية ألغاز عالمية"><span class="portal-card-icon">🗝️</span><strong>الروايات والأسرار العالمية</strong><small>وثائق وألغاز ووقائع غامضة</small></button>
         <button type="button" class="portal-card" data-tab="folktales" data-search="حكايات عالمية قصص شعبية ألف ليلة وليلة"><span class="portal-card-icon">📖</span><strong>حكايات من العالم</strong><small>حكايات الشعوب والقصص والعبر</small></button>
+        <button type="button" class="portal-card" data-tab="recipes" data-search="وصفاتي طبخ أكلات سورية حسب المحافظة حلويات شرقية غربية"><span class="portal-card-icon">🍲</span><strong>وصفاتي</strong><small>مطبخ سوري وعربي وعالمي وحلويات</small></button>
+        <button type="button" class="portal-card" data-tab="planting" data-search="متى تزرع النباتات المحاصيل الأزهار الزراعة والعناية"><span class="portal-card-icon">🌱</span><strong>متى تزرع؟</strong><small>مواعيد الزراعة والعناية بالنباتات</small></button>
+        <button type="button" class="portal-card" data-tab="livestock" data-search="تربية الدواجن الحيوانات التغذية الرعاية البيطرية"><span class="portal-card-icon">🐓</span><strong>تربية الدواجن والحيوانات</strong><small>التغذية والإيواء والرعاية والوقاية</small></button>
       </div>
       <p id="portalNoResults" class="portal-no-results" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</p>
     </div>
@@ -784,7 +809,39 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     </div>
   </section>
 
-<section id="mythology" class="panel"><div class="card"><h2>🏺 عالم الأساطير والغرائب والخيال العلمي</h2><p class="hint">رحلة في الملاحم والأساطير والنبوءات والخيال العلمي. نميّز دائماً بين الموروث الأسطوري والنص الديني والحدث التاريخي الموثق والتنبؤ غير المثبت.</p><input class="culture-search" id="mythSearch" placeholder="ابحث في الأساطير والخيال..."><div id="mythGrid" class="culture-grid"></div><p class="culture-note">النبوءات المنسوبة إلى شخصيات تاريخية لا تُعدّ حقائق أو تنبؤات علمية.</p></div></section>\n<section id="poetry" class="panel"><div class="card"><h2>📜 ديوان الشعر العربي والعالمي</h2><p class="hint">قصائد الحكمة والغزل والرثاء والوطن والفلسفة، مع اسم الشاعر والعصر والبلد ومناسبة القصيدة أو سياقها المعروف.</p><input class="culture-search" id="poetrySearch" placeholder="ابحث باسم الشاعر أو القصيدة أو المناسبة..."><div id="poetryGrid" class="culture-grid"></div><p class="culture-note">نستخدم مقتطفات قصيرة من الشعر القديم المتاح للعموم، ونتجنب نسخ الأعمال الحديثة المحمية.</p></div></section>\n<section id="humanhistory" class="panel"><div class="card"><h2>🌍 تاريخ البشرية وتطور الحضارات</h2><p class="hint">من الروايات الدينية عن آدم وبداية الخلق إلى الأدلة الأثرية وتطور المجتمعات، ثم نشوء الحضارات والإمبراطوريات وتحولاتها وأسباب أفولها.</p><input class="culture-search" id="historySearch" placeholder="ابحث عن حقبة أو حضارة..."><div id="historyGrid" class="culture-grid"></div><p class="culture-note">سنفصل بين الروايات الدينية والتقاليد الثقافية وبين ما تدعمه الأدلة الأثرية والتاريخية.</p></div></section>\n<section id="secrets" class="panel"><div class="card"><h2>🗝️ الروايات السرية والأسرار العالمية</h2><p class="hint">ملفات تاريخية رُفعت عنها السرية، عمليات موثقة، ألغاز لم تُحسم، وشهادات مثيرة للجدل، مع بيان درجة التوثيق.</p><input class="culture-search" id="secretsSearch" placeholder="ابحث في الملفات والأسرار..."><div id="secretsGrid" class="culture-grid"></div><p class="culture-note">كلمة «سري» لا تعني أن كل رواية صحيحة؛ سنميز بين الوثيقة والتحقيق والشهادة والنظرية.</p></div></section>\n<section id="folktales" class="panel"><div class="card"><h2>📖 حكايات من العالم</h2><p class="hint">قصص شعبية وحكايات تراثية من ثقافات العالم، مع ذكر موطن الحكاية ومصدر تدوينها والروايات المختلفة.</p><input class="culture-search" id="talesSearch" placeholder="ابحث عن حكاية أو بلد..."><div id="talesGrid" class="culture-grid"></div><p class="culture-note">تُعاد صياغة الحكايات التراثية مع احترام أصولها الثقافية واختلاف رواياتها.</p></div></section>\n  <section id="more" class="panel">
+<section id="mythology" class="panel"><div class="card"><h2>🏺 عالم الأساطير والغرائب والخيال العلمي</h2><p class="hint">رحلة في الملاحم والأساطير والنبوءات والخيال العلمي. نميّز دائماً بين الموروث الأسطوري والنص الديني والحدث التاريخي الموثق والتنبؤ غير المثبت.</p><input class="culture-search" id="mythSearch" placeholder="ابحث في الأساطير والخيال..."><div id="mythGrid" class="culture-grid"></div><p class="culture-note">النبوءات المنسوبة إلى شخصيات تاريخية لا تُعدّ حقائق أو تنبؤات علمية.</p></div></section>\n<section id="poetry" class="panel"><div class="card"><h2>📜 ديوان الشعر العربي والعالمي</h2><p class="hint">قصائد الحكمة والغزل والرثاء والوطن والفلسفة، مع اسم الشاعر والعصر والبلد ومناسبة القصيدة أو سياقها المعروف.</p><input class="culture-search" id="poetrySearch" placeholder="ابحث باسم الشاعر أو القصيدة أو المناسبة..."><div id="poetryGrid" class="culture-grid"></div><p class="culture-note">نستخدم مقتطفات قصيرة من الشعر القديم المتاح للعموم، ونتجنب نسخ الأعمال الحديثة المحمية.</p></div></section>\n<section id="humanhistory" class="panel"><div class="card"><h2>🌍 تاريخ البشرية وتطور الحضارات</h2><p class="hint">من الروايات الدينية عن آدم وبداية الخلق إلى الأدلة الأثرية وتطور المجتمعات، ثم نشوء الحضارات والإمبراطوريات وتحولاتها وأسباب أفولها.</p><input class="culture-search" id="historySearch" placeholder="ابحث عن حقبة أو حضارة..."><div id="historyGrid" class="culture-grid"></div><p class="culture-note">سنفصل بين الروايات الدينية والتقاليد الثقافية وبين ما تدعمه الأدلة الأثرية والتاريخية.</p></div></section>\n<section id="secrets" class="panel"><div class="card"><h2>🗝️ الروايات السرية والأسرار العالمية</h2><p class="hint">ملفات تاريخية رُفعت عنها السرية، عمليات موثقة، ألغاز لم تُحسم، وشهادات مثيرة للجدل، مع بيان درجة التوثيق.</p><input class="culture-search" id="secretsSearch" placeholder="ابحث في الملفات والأسرار..."><div id="secretsGrid" class="culture-grid"></div><p class="culture-note">كلمة «سري» لا تعني أن كل رواية صحيحة؛ سنميز بين الوثيقة والتحقيق والشهادة والنظرية.</p></div></section>\n<section id="folktales" class="panel"><div class="card"><h2>📖 حكايات من العالم</h2><p class="hint">قصص شعبية وحكايات تراثية من ثقافات العالم، مع ذكر موطن الحكاية ومصدر تدوينها والروايات المختلفة.</p><input class="culture-search" id="talesSearch" placeholder="ابحث عن حكاية أو بلد..."><div id="talesGrid" class="culture-grid"></div><p class="culture-note">تُعاد صياغة الحكايات التراثية مع احترام أصولها الثقافية واختلاف رواياتها.</p></div></section>\n  
+<section id="recipes" class="panel">
+ <div class="card">
+  <h2>🍲 وصفاتي — من المطبخ السوري إلى العالم</h2>
+  <p class="hint">وصفات منزلية بمقادير واضحة وخطوات مرتبة، مع إبراز الأكلات السورية حسب المحافظة والحلويات الشرقية والغربية.</p>
+  <input id="recipeSearch" class="practical-search" placeholder="ابحث عن أكلة أو محافظة أو نوع حلوى...">
+  <div id="recipeFilters" class="practical-filter"></div>
+  <div id="recipeGrid" class="practical-grid"></div>
+  <p class="practical-meta">المقادير تقديرية قابلة للتعديل حسب عدد الأشخاص وحجم الأدوات. نضيف لاحقاً حساب الكميات تلقائياً ومعلومات الحساسية الغذائية.</p>
+ </div>
+</section>
+<section id="planting" class="panel">
+ <div class="card">
+  <h2>🌱 متى تزرع؟ — دليلك الزراعي</h2>
+  <p class="hint">مواعيد زراعة الخضار والمحاصيل والأشجار والنباتات العطرية والأزهار، مع طريقة الزراعة والري والتسميد والعناية.</p>
+  <input id="plantSearch" class="practical-search" placeholder="ابحث عن نبات أو محصول أو زهرة...">
+  <div id="plantFilters" class="practical-filter"></div>
+  <div id="plantGrid" class="practical-grid"></div>
+  <p class="practical-warning">مواعيد الزراعة إرشادية وليست تقويماً ثابتاً لكل مكان. تتغير حسب المحافظة والارتفاع والحرارة والصقيع ونوع التربة والصنف؛ تحقّق من نشرة الأرصاد والإرشاد الزراعي المحلي قبل الزراعة.</p>
+ </div>
+</section>
+<section id="livestock" class="panel">
+ <div class="card">
+  <h2>🐓 تربية الدواجن والحيوانات</h2>
+  <p class="hint">دليل مبسط للمربين حول تجهيز الحظائر، التغذية والمياه والنظافة والتكاثر ومتابعة النمو والوقاية من الأمراض.</p>
+  <input id="animalSearch" class="practical-search" placeholder="ابحث عن دجاج أو أغنام أو أبقار أو أرانب...">
+  <div id="animalFilters" class="practical-filter"></div>
+  <div id="animalGrid" class="practical-grid"></div>
+  <p class="practical-warning">المعلومات إرشادية ولا تغني عن الطبيب البيطري. عند ظهور نفوق مفاجئ أو أعراض مرضية أو انخفاض حاد في الإنتاج، اعزل الحالة واطلب المساعدة البيطرية سريعاً، ولا تستخدم المضادات الحيوية أو اللقاحات عشوائياً.</p>
+ </div>
+</section>
+
+<section id="more" class="panel">
     <div class="card"><h2>المزيد من منصة شرف</h2><div class="service-grid compact-services">
       <button class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>الأخبار</strong></button>
       <button class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
@@ -1690,6 +1747,51 @@ tales:[
 function makeCard(x){const a=document.createElement('article');a.className='culture-card';for(const [tag,cls,txt] of [['h3','',x[0]],['div','culture-meta',x[1]],['p','',x[2]],['div','culture-meta',x[3]]]){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;a.append(e)}return a}
 function mount(key,gid,sid){const g=document.getElementById(gid),i=document.getElementById(sid);if(!g)return;function draw(){const q=(i.value||'').toLocaleLowerCase('ar');g.replaceChildren();D[key].filter(x=>x.join(' ').toLocaleLowerCase('ar').includes(q)).forEach(x=>g.append(makeCard(x)));if(!g.children.length){const e=document.createElement('p');e.className='hint';e.textContent='لا توجد نتائج مطابقة.';g.append(e)}}i.addEventListener('input',draw);draw()}
 mount('myth','mythGrid','mythSearch');mount('poetry','poetryGrid','poetrySearch');mount('history','historyGrid','historySearch');mount('secrets','secretsGrid','secretsSearch');mount('tales','talesGrid','talesSearch');
+})();
+</script>
+
+
+<script>
+// SHARAF v48 — practical reference content. Seasonal advice is deliberately regional and conditional.
+(function(){
+const recipes=[
+{cat:'سورية — دمشق',name:'فتة الحمص الشامية',time:'35 دقيقة · 4 أشخاص',desc:'حمص مسلوق، خبز عربي محمص، لبن، طحينة، ثوم، ليمون، سمنة أو زيت وصنوبر اختياري.',steps:'1) اسلقي الحمص حتى يطرى واحتفظي بقليل من ماء السلق. 2) قطّعي الخبز وحمّصيه. 3) اخلطي اللبن والطحينة والثوم والليمون والملح حتى يصبح القوام ناعماً. 4) ضعي الخبز ثم الحمص الدافئ مع قليل من ماء السلق. 5) اسكبي خليط اللبن وزيّني بالسمنة والصنوبر.',tip:'قدّميها فوراً حتى يبقى الخبز متماسكاً.'},
+{cat:'سورية — حلب',name:'الكبة الحلبية بالصينية',time:'90 دقيقة · 6 أشخاص',desc:'برغل ناعم، لحم هبرة، بصل، لحم للحشوة، جوز أو صنوبر اختياري، بهارات وملح.',steps:'1) انقعي البرغل قليلاً ثم صفّيه. 2) افرميه مع الهبرة والبصل والبهارات حتى تتكون عجينة متماسكة. 3) اطهي لحم الحشوة مع البصل والبهارات واتركيه يبرد. 4) افردي نصف العجينة في صينية مدهونة، ثم الحشوة، ثم النصف الثاني. 5) قطّعي الوجه وادهنيه بقليل من الزيت واخبزي على 180°م حتى يتحمر وينضج.',tip:'برّدي العجينة قليلاً قبل التشكيل لتسهيل فردها.'},
+{cat:'سورية — حمص',name:'المجدّرة',time:'50 دقيقة · 4 أشخاص',desc:'عدس بني، برغل خشن أو أرز، بصل، زيت زيتون، كمون وملح.',steps:'1) اغسلي العدس واسلقيه حتى يقترب من النضج. 2) أضيفي البرغل أو الأرز والكمون والملح مع كمية ماء مناسبة. 3) اطهي على نار هادئة حتى يتشرب السائل. 4) قطّعي البصل شرائح واقليه ببطء حتى يصبح ذهبياً. 5) قدّمي المجدرة مع البصل والسلطة أو اللبن.',tip:'تختلف نسبة الماء باختلاف نوع البرغل أو الأرز.'},
+{cat:'سورية — الساحل',name:'صيادية السمك',time:'60 دقيقة · 4 أشخاص',desc:'سمك منظف، أرز، بصل كثير، كمون، كزبرة، فلفل أسود، ليمون وزيت.',steps:'1) تبّلي السمك بالليمون والملح والكمون ثم اشويه أو اقليه حتى ينضج. 2) حمّري البصل حتى يصبح بنياً ذهبياً دون حرقه. 3) أضيفي الماء والتوابل إلى جزء من البصل واتركيه يغلي ثم صفّي المرق. 4) اطهي الأرز بمرق البصل حتى ينضج. 5) قدّمي السمك فوق الأرز وزيّني بالبصل المحمر.',tip:'تأكدي من نضج السمك تماماً، وتجنبي تلوث أدوات الطعام النيء بالمطبوخ.'},
+{cat:'سورية — الجزيرة',name:'الكليجة بالتمر',time:'75 دقيقة · 20 قطعة',desc:'طحين، تمر منزوع النوى، سمن أو زيت، خميرة، ماء دافئ، هيل ومحلب اختياري.',steps:'1) اخلطي الطحين مع السمن والهيل. 2) أضيفي الخميرة والماء تدريجياً حتى تتكون عجينة لينة. 3) اتركيها تختمر نحو 45 دقيقة. 4) اهرسي التمر وشكّليه حشوة صغيرة. 5) احشي العجين وشكّليه واخبزيه على 180°م حتى يكتسب لوناً ذهبياً.',tip:'يمكن إضافة القرفة للتمر حسب الذوق.'},
+{cat:'سورية — إدلب وحماة',name:'يبرق ورق العنب',time:'120 دقيقة · 5 أشخاص',desc:'ورق عنب، أرز، لحم مفروم اختياري، بندورة، ثوم، ليمون، زيت وبهارات.',steps:'1) اغسلي الورق واسلقيه سريعاً إذا كان قاسياً. 2) اخلطي الأرز مع البندورة والبهارات واللحم إن رغبتِ. 3) ضعي مقداراً صغيراً ولفّي الورق بإحكام دون شد زائد. 4) رتّبي اللفائف في قدر مع الثوم وشرائح الليمون. 5) أضيفي الماء والملح واطهي على نار هادئة حتى ينضج الأرز والورق.',tip:'لا تملئي الورقة كثيراً لأن الأرز يتمدد أثناء الطهي.'},
+{cat:'حلويات شرقية',name:'كنافة بالجبن',time:'55 دقيقة · 8 أشخاص',desc:'كنافة شعر، جبن مناسب قليل الملوحة، سمن، قطر، فستق حلبي.',steps:'1) انقعي الجبن أو اغسليه لتخفيف الملوحة ثم صفّيه جيداً. 2) فتتي الكنافة وامزجيها بالسمن. 3) افردي نصفها في صينية واضغطيها، ثم وزعي الجبن، ثم غطي ببقية الكنافة. 4) اخبزي حتى تتحمر القاعدة والسطح، أو اطهيها بالطريقة المعتادة على الموقد مع التقليب الآمن. 5) اسقيها بقطر بارد وزيني بالفستق.',tip:'اختاري جبناً يذوب جيداً ومنخفض الملوحة.'},
+{cat:'حلويات شرقية',name:'معمول التمر',time:'90 دقيقة · 25 قطعة',desc:'سميد ناعم وخشن، سمن، ماء زهر، خميرة أو محلب، تمر ومعجون قرفة.',steps:'1) افركي السميد بالسمن واتركيه يرتاح عدة ساعات. 2) أضيفي ماء الزهر وماءً تدريجياً حتى تتماسك العجينة. 3) اخلطي التمر بالقرفة وشكليه كرات. 4) احشي العجين وشكليه بالقالب. 5) اخبزي على 180°م حتى يصبح أسفل الحبات ذهبياً فاتحاً.',tip:'لا تكثري العجن بعد إضافة السوائل حتى لا يقسو المعمول.'},
+{cat:'حلويات غربية',name:'كيك الفانيلا',time:'50 دقيقة · قالب متوسط',desc:'2 كوب طحين، 1 كوب سكر، 3 بيضات، نصف كوب زيت، كوب حليب، فانيلا وملعقتا باكينغ باودر.',steps:'1) سخني الفرن إلى 175°م وادهني القالب. 2) اخفقي البيض والسكر والفانيلا. 3) أضيفي الزيت والحليب. 4) أضيفي الطحين والباكينغ باودر تدريجياً دون خفق مفرط. 5) اسكبي الخليط واخبزي 30–40 دقيقة حتى يخرج العود نظيفاً.',tip:'لا تفتحي الفرن في أول 25 دقيقة.'},
+{cat:'حلويات غربية',name:'براونيز الشوكولاتة',time:'40 دقيقة · 9 مربعات',desc:'150غ شوكولاتة، 100غ زبدة، ¾ كوب سكر، بيضتان، نصف كوب طحين، كاكاو ورشة ملح.',steps:'1) ذوّبي الشوكولاتة والزبدة واتركيهما يبردان قليلاً. 2) اخفقي البيض والسكر ثم أضيفي خليط الشوكولاتة. 3) أضيفي الطحين والكاكاو والملح وقلّبي حتى يختفي الطحين. 4) اسكبي في قالب مبطن. 5) اخبزي على 175°م نحو 20–25 دقيقة؛ اتركيه يبرد قبل التقطيع.',tip:'للقوام الطري لا تطيلي الخَبز.'}
+];
+const plants=[
+{cat:'خضار',name:'البندورة',season:'تزرع شتلاتها غالباً في الربيع بعد زوال خطر الصقيع، وقد تزرع في مواسم أخرى بالمناطق الدافئة أو المحمية.',steps:'اختاري موقعاً مشمساً وتربة جيدة الصرف. اتركي مسافة مناسبة بين الشتلات، وادعمي النباتات، واسقي بانتظام قرب التربة دون إغراق الأوراق. أضيفي سماداً متوازناً وفق تحليل التربة وراقبي الذبابة البيضاء واللفحات.'},
+{cat:'خضار',name:'الخيار',season:'غالباً في الربيع بعد اعتدال الحرارة، ويمكن تكرار الزراعة صيفاً في المناطق المعتدلة مع توفير الري.',steps:'ازرعي في تربة دافئة جيدة الصرف، واتركي مساحة للتمدد أو استخدمي تعريشة. يحتاج إلى ري منتظم دون تغريق، وتغطية سطح التربة تساعد على حفظ الرطوبة. راقبي البياض الدقيقي والمنّ.'},
+{cat:'خضار',name:'البطاطا',season:'تختلف مواعيدها باختلاف المنطقة والارتفاع؛ تزرع عادة في موسم معتدل بعيداً عن الصقيع والحر الشديد.',steps:'استخدمي درنات تقاوي سليمة، وازرعيها في تربة مفككة جيدة الصرف. كوّمي التراب حول السيقان مع نمو النبات لحماية الدرنات من الضوء. حافظي على رطوبة منتظمة وأوقفي الري تدريجياً قرب الحصاد.'},
+{cat:'محاصيل',name:'القمح',season:'محصول شتوي؛ موعد البذار يتغير حسب المنطقة والأمطار والصنف، وغالباً يكون في الخريف إلى بداية الشتاء.',steps:'اختاري صنفاً ملائماً للمنطقة وبذاراً معتمداً. جهزي مرقداً مناسباً للبذار، واضبطي عمق الزراعة والكثافة حسب توصيات الإرشاد الزراعي. تابعي الأعشاب والأمراض واحتياجات التسميد بناء على تحليل التربة.'},
+{cat:'محاصيل',name:'الحمص',season:'يزرع غالباً في الموسم الشتوي أو الربيعي المبكر بحسب الأمطار والارتفاع والصنف.',steps:'يفضل تربة جيدة الصرف ولا يتحمل التغريق. استخدمي بذاراً سليماً، واتبعي دورة زراعية لتقليل الأمراض. تجنبي الإفراط في الآزوت، وراقبي دودة ثمار الحمص والأمراض الفطرية.'},
+{cat:'أشجار',name:'الزيتون',season:'تغرس الشتلات غالباً في فترة السكون بعد زوال أشد البرد، أو في الخريف بالمناطق المعتدلة مع توفر الري.',steps:'اختاري شتلات موثوقة وموقعاً مشمساً جيد الصرف. لا تدفني منطقة التطعيم. اسقي بعد الغرس ثم وفق عمر الشجرة والتربة والأمطار. قلّمي لإزالة الأغصان الجافة والمتداخلة، وتابعي ذبابة الزيتون وفق الإرشاد المحلي.'},
+{cat:'أشجار',name:'العنب',season:'تغرس العقل أو الشتلات في فترة السكون غالباً، مع اختلاف التوقيت حسب الصقيع والمنطقة.',steps:'اختاري صنفاً مناسباً للمناخ، وثبتي دعامات أو تعريشة. درّبي الأفرع وقلّمي في السكون وفق نظام التربية. وفري تهوية جيدة وتجنبي بلل الأوراق المتكرر للحد من الأمراض الفطرية.'},
+{cat:'أزهار',name:'الورد الجوري',season:'تغرس الشتلات غالباً في الخريف أو أواخر الشتاء/بداية الربيع بحسب المناخ وخطر الصقيع.',steps:'اختاري مكاناً تصله الشمس عدة ساعات وتربة غنية جيدة الصرف. اسقي عند جفاف سطح التربة، وقلّمي الأفرع الميتة، وأزيلي الأزهار الذابلة. راقبي المنّ والبقع الفطرية.'},
+{cat:'أزهار',name:'عباد الشمس',season:'يزرع في الربيع بعد اعتدال الجو، ويمكن تكرار الزراعة على دفعات في الموسم الدافئ.',steps:'ازرعي البذور مباشرة في مكان مشمس وتربة جيدة الصرف. اتركي مسافة تتناسب مع الصنف، واسقي بانتظام خلال الإنبات وتكوين القرص الزهري. قد تحتاج الأصناف الطويلة إلى دعامة.'},
+{cat:'نباتات عطرية',name:'النعناع',season:'يمكن زراعته في مواسم معتدلة عديدة، والأفضل تجنب موجات الصقيع والحر الشديد عند تأسيسه.',steps:'يفضل نصف ظل في المناطق الحارة وتربة رطبة دون تغريق. ازرعيه في حوض مستقل لأنه ينتشر بسرعة. اقطفي القمم بانتظام لتشجيع التفريع، وراقبي الصدأ والمنّ.'}
+];
+const animals=[
+{cat:'دواجن',name:'الدجاج البياض',desc:'وفري حظيرة جافة جيدة التهوية ومحميّة من المفترسات، مع مساحة حركة ومجاثم وأعشاش نظيفة.',feed:'علف متوازن مخصص للدجاج البياض مع ماء نظيف متاح دائماً. لا تعتمدي على بقايا الطعام وحدها، ووفري الكالسيوم وفق عمر الطيور ونظام العلف.',care:'اجمعي البيض يومياً، ونظفي المشارب والمعالف، وراقبي استهلاك الماء والعلف وإنتاج البيض. اعزلي الطيور الجديدة واتبعي برنامج لقاحات يحدده الطبيب البيطري.'},
+{cat:'دواجن',name:'دجاج اللحم',desc:'تحتاج الصيصان إلى مصدر حرارة مضبوط في البداية، وفرشة جافة وتهوية دون تيارات هوائية مباشرة.',feed:'استخدمي علف بادئ ثم نامي وناهي مخصصاً للدجاج اللاحم وفق تعليمات الشركة والعمر.',care:'راقبي توزيع الصيصان؛ تجمعها تحت الحرارة قد يدل على البرد وانتشارها بعيداً قد يدل على الحر. لا تكدسي الطيور، وراقبي الفرشة والرطوبة والنفوق يومياً.'},
+{cat:'دواجن',name:'البط والإوز',desc:'يحتاج إلى مكان جاف ومأوى ليلي آمن ومساحة حركة؛ يجب أن تبقى المياه متاحة للشرب مع منع تحول الأرضية إلى طين دائم.',feed:'علف مناسب للنوع والعمر وماء نظيف. لا تقدمي خبزاً كغذاء أساسي لأنه غير متوازن غذائياً.',care:'حافظي على نظافة أماكن الشرب والسباحة إن وجدت، ووفري تهوية وظلاً في الحر ومأوى من البرد والمفترسات.'},
+{cat:'أغنام وماعز',name:'الأغنام',desc:'حظيرة جافة جيدة التهوية ومحمية من المطر والرياح، مع مساحة كافية للراحة والحركة.',feed:'مرعى أو أعلاف خشنة جيدة مع مكملات مركزة وأملاح معدنية حسب الحالة الإنتاجية، وماء نظيف دائماً.',care:'راقبي الحوافر والطفيليات وحالة الجسم، واعزلي الحيوانات الجديدة أو المريضة. خططي للتحصين والتجريع مع الطبيب البيطري، خصوصاً قبل مواسم الولادة.'},
+{cat:'أغنام وماعز',name:'الماعز',desc:'سياج محكم ومأوى جاف ومرتفع نسبياً عن الرطوبة؛ الماعز نشيط ويحتاج إلى مساحة وتسلق آمن.',feed:'أعلاف خشنة وأوراق وأعلاف مركزة حسب العمر والحمل وإنتاج الحليب. أدخلي أي تغيير غذائي تدريجياً.',care:'راقبي الضرع والحوافر والطفيليات، ووفري مكان ولادة نظيفاً وجافاً. لا تستخدمي أدوية أو جرعات دون إرشاد بيطري.'},
+{cat:'أبقار',name:'الأبقار الحلوب',desc:'حظيرة واسعة جيدة التهوية وأرضية غير زلقة ومكان نظيف للرقاد والحلب.',feed:'عليقة متوازنة من الأعلاف الخشنة والمركزة والماء بكميات كافية؛ يحدد تركيبها مختص تغذية حسب الوزن وإنتاج الحليب.',care:'نظافة الضرع ومعدات الحلب أساسية. راقبي الشهية والاجترار وحرارة الجسم والحليب، واستدعي الطبيب عند الاشتباه بالتهاب الضرع أو الحمى.'},
+{cat:'أرانب',name:'الأرانب',desc:'مكان هادئ جيد التهوية ومظلل، مع حماية من الحر الشديد والرطوبة والتيارات الهوائية.',feed:'تبن أو دريس جيد وعلف حبيبي مخصص وماء نظيف باستمرار. أي تغيير في العلف يكون تدريجياً.',care:'نظفي الأقفاص بانتظام وراقبي البراز والشهية والأسنان. تجنبي الإمساك بالأرانب من الأذنين، واطلبي فحصاً بيطرياً عند توقف الأكل أو الإخراج.'}
+];
+function card(title,meta,body,extra,label){const e=document.createElement('article');e.className='practical-card';const h=document.createElement('h3');h.textContent=title;const m=document.createElement('div');m.className='practical-meta';m.textContent=meta;const p=document.createElement('p');p.textContent=body;e.append(h,m,p);if(extra){const x=document.createElement('p');x.textContent=extra;e.append(x)}if(label){const l=document.createElement('div');l.className='practical-meta';l.textContent=label;e.append(l)}return e}
+function setup(data,gridId,searchId,filtersId,kind){const grid=document.getElementById(gridId),search=document.getElementById(searchId),filters=document.getElementById(filtersId);if(!grid)return;let active='الكل';const cats=['الكل',...new Set(data.map(x=>x.cat))];cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c==='الكل'?'active':'';b.addEventListener('click',()=>{active=c;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));draw()});filters.append(b)});function draw(){const q=(search.value||'').toLocaleLowerCase('ar');grid.replaceChildren();data.filter(x=>(active==='الكل'||x.cat===active)&&JSON.stringify(x).toLocaleLowerCase('ar').includes(q)).forEach(x=>{if(kind==='recipe')grid.append(card(x.name,x.cat+' · '+x.time,x.desc,x.steps,x.tip));else if(kind==='plant')grid.append(card(x.name,x.cat+' · موعد تقريبي: '+x.season,x.steps,'', ''));else grid.append(card(x.name,x.cat,x.desc,'التغذية: '+x.feed,'العناية: '+x.care))});if(!grid.children.length){const p=document.createElement('p');p.className='hint';p.textContent='لا توجد نتائج مطابقة.';grid.append(p)}}search.addEventListener('input',draw);draw()}
+setup(recipes,'recipeGrid','recipeSearch','recipeFilters','recipe');
+setup(plants,'plantGrid','plantSearch','plantFilters','plant');
+setup(animals,'animalGrid','animalSearch','animalFilters','animal');
 })();
 </script>
 
