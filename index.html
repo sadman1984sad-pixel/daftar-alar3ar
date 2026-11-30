@@ -386,6 +386,11 @@ body.menu-open{overflow:hidden}
  .brand-title h1{font-size:29px!important}
  .brand-title p{font-size:21px!important}
 }
+
+/* SHARAF v45 — Telecom, Assistant and Education */
+.assistant-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.assistant-chips button{background:#0b3763;border:1px solid #1979b8;color:#eaf7ff;padding:9px 12px;border-radius:12px}.assistant-chat{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:430px;overflow:auto}.assistant-message{padding:12px 14px;border-radius:15px;max-width:95%;line-height:1.7}.assistant-message.bot{background:#092b4d;border:1px solid #17669b;align-self:flex-start}.assistant-message.user{background:#075b91;align-self:flex-end}.assistant-message p{margin:4px 0 0}.edu-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin:14px 0}.edu-topic{background:var(--card,#09213d);border:1px solid #17669b;border-radius:13px;padding:12px}.edu-topic strong{display:block;margin-bottom:5px}.edu-topic p{margin:0;color:var(--muted,#aac2d8);font-size:13px}.telecom-packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.telecom-package{border:1px solid #17669b;background:linear-gradient(145deg,#092b4d,#061a32);padding:13px;border-radius:14px}.telecom-package strong{display:block}.telecom-package .price{font-size:21px;font-weight:800;color:#54d9ff;margin:6px 0}.telecom-package small{color:#b4cce1}.telecom-entry{background:#082644;border:1px solid #155787;border-radius:12px;padding:12px}.telecom-entry p{margin:5px 0 9px}.code-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.code-line code{font-size:18px;font-weight:bold;color:#6ee7ff}.result{margin-top:10px;padding:12px;border-radius:12px;background:#082644;border:1px solid #17669b;min-height:44px}.portal-card[hidden],.portal-tool[hidden]{display:none!important}
+body[data-theme="light"] .assistant-message.bot,body[data-theme="light"] .telecom-package,body[data-theme="light"] .telecom-entry,body[data-theme="light"] .result{background:#edf7ff;color:#173b5b}
+@media(max-width:520px){.telecom-packages{grid-template-columns:1fr}.assistant-message{max-width:100%}}
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -545,7 +550,10 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     <button type="button" class="side-menu-link" data-tab="prayer">🕌 أوقات الصلاة</button>
     <button type="button" class="side-menu-link" data-tab="wisdom">🌙 التقويم والحكمة</button>
     <button type="button" class="side-menu-link" data-tab="shamcash">▣ شام كاش</button>
-    <button type="button" class="side-menu-link" data-tab="services">⚙️ الخدمات</button>
+    <button type="button" class="side-menu-link" data-tab="services">⚙️ شرف الخدمات</button>
+    <button type="button" class="side-menu-link" data-tab="telecom">📡 شرف الاتصالات</button>
+    <button type="button" class="side-menu-link" data-tab="assistant">✨ مساعد شرف الذكي</button>
+    <button type="button" class="side-menu-link" data-tab="education">🎓 شرف التعليم</button>
     <button type="button" class="side-menu-link" data-tab="more">⠿ المزيد</button>
   </div>
   <p class="side-menu-footer">منصة شرف — نافذتك إلى العالم</p>
@@ -584,12 +592,15 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <button type="button" class="portal-card" data-tab="products" data-search="السوق التجارة المنتجات الأسعار التجار البيع الشراء">
           <span class="portal-card-icon">🛍️</span><strong>شرف السوق</strong><small>الأسعار والمنتجات والتجارة</small>
         </button>
-        <div class="portal-card portal-coming" data-search="مساعد شرف الذكي ذكاء اصطناعي أسئلة ترجمة بحث">
-          <span class="portal-card-icon">✨</span><strong>مساعد شرف الذكي</strong><small>مساعدك الرقمي — قريباً</small><span class="coming-label">قريباً</span>
-        </div>
-        <div class="portal-card portal-coming" data-search="التعليم تعلم دورات لغات مهارات دروس">
-          <span class="portal-card-icon">🎓</span><strong>شرف التعليم</strong><small>التعلم والمهارات — قريباً</small><span class="coming-label">قريباً</span>
-        </div>
+        <button type="button" class="portal-card" data-tab="telecom" data-search="شرف الاتصالات سيريتل MTN باقات تحويل رصيد أسعار أكواد عروض">
+          <span class="portal-card-icon">📡</span><strong>شرف الاتصالات</strong><small>باقات وأكواد وأسعار الشركتين</small>
+        </button>
+        <button type="button" class="portal-card" data-tab="assistant" data-search="مساعد شرف الذكي اسأل حل مسائل ترجمة شرح كتابة">
+          <span class="portal-card-icon">✨</span><strong>مساعد شرف الذكي</strong><small>اسأل واستفسر واحصل على مساعدة فورية</small>
+        </button>
+        <button type="button" class="portal-card" data-tab="education" data-search="شرف التعليم رياضيات فيزياء كيمياء جميع المراحل حل مسائل">
+          <span class="portal-card-icon">🎓</span><strong>شرف التعليم</strong><small>رياضيات وفيزياء وكيمياء لجميع المراحل</small>
+        </button>
       </div>
       <p id="portalNoResults" class="portal-no-results" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</p>
     </div>
@@ -602,6 +613,9 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <button type="button" class="portal-tool" data-tab="calc" data-search="الحاسبة الأرباح الحساب"><span>🧮</span>الحاسبة والأرباح</button>
         <button type="button" class="portal-tool" data-tab="convert" data-search="محول العملات تحويل"><span>🔄</span>محول العملات</button>
         <button type="button" class="portal-tool" data-tab="backup" data-search="النسخ الاحتياطي نقل البيانات تصدير"><span>💾</span>النسخ ونقل البيانات</button>
+        <button type="button" class="portal-tool" data-tab="telecom" data-search="الاتصالات الباقات الرصيد"><span>📡</span>شرف الاتصالات</button>
+        <button type="button" class="portal-tool" data-tab="assistant" data-search="المساعد الذكي"><span>✨</span>مساعد شرف</button>
+        <button type="button" class="portal-tool" data-tab="education" data-search="التعليم الرياضيات الفيزياء الكيمياء"><span>🎓</span>شرف التعليم</button>
         <button type="button" class="portal-tool" data-tab="prayer" data-search="أوقات الصلاة مواقيت الصلاة"><span>🕌</span>أوقات الصلاة</button>
         <button type="button" class="portal-tool" data-tab="wisdom" data-search="التقويم الهجري الحكمة"><span>🌙</span>التقويم والحكمة</button>
         <button type="button" class="portal-tool" data-tab="shamcash" data-search="شام كاش الدفع QR"><span>▣</span>شام كاش</button>
@@ -662,24 +676,6 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <p class="hint">نعمل على استكمال قائمة المشافي والأطباء حسب الاختصاص والمحافظة. لن نعرض أسماء أو أرقاماً غير مؤكدة، ويمكن إضافة بيانات الجهات بعد التحقق من مصدرها الرسمي.</p>
       <div class="directory-links"><a href="https://help.unhcr.org/syria/ar/where-to-find-help/health/" target="_blank" rel="noopener">دليل المراكز الصحية المنشور لدى مفوضية اللاجئين</a></div>
     </div>
-    <div class="card sharaf-telecom" style="margin-top:12px;padding:14px">
-      <h2>📡 خدمات الاتصالات السورية</h2>
-      <p class="hint">أكواد مختصرة لتحويل الرصيد والاشتراك بالباقات والخدمات. اختر شركتك ثم انسخ الرمز إلى لوحة الاتصال.</p>
-      <div class="telecom-tabs" role="group" aria-label="اختيار شركة الاتصالات">
-        <button type="button" class="telecom-tab active" data-network="mtn">MTN سوريا</button>
-        <button type="button" class="telecom-tab" data-network="syriatel">سيريتل</button>
-      </div>
-      <div id="telecomDirectory" class="telecom-grid"></div>
-      <h3>باقات وتحويل الرصيد والعروض</h3>
-      <div class="offer-card"><strong>سيريتل — باقة السهرة الشهرية</strong><p>30 غيغابايت + 500 دقيقة، بسعر منشور قدره 200 ل.س. تحقق من ظهور العرض والسعر على خطك قبل التفعيل.</p><small>العرض منشور في قناة سيريتل الرسمية؛ قد يتغير أو يكون موجهاً لشرائح محددة.</small></div>
-      <div class="offer-card"><strong>MTN — تحويل الرصيد</strong><p>التحويل عبر الرمز *181#؛ الحد والكلفة قد يتغيران بحسب نوع الخط وشروط الخدمة.</p></div>
-      <div class="offer-card"><strong>ملاحظة حول الأسعار والباقات</strong><p>أسعار الباقات والعروض شخصية ومتغيرة. اعرض قائمة الباقات من الرمز المختصر أو التطبيق الرسمي قبل تأكيد الاشتراك؛ لا تعتمد على سعر قديم محفوظ.</p></div>
-      <div class="directory-links">
-        <a href="https://t.me/MTNSY" target="_blank" rel="noopener">قناة MTN سوريا الرسمية والعروض</a>
-        <a href="https://t.me/s/syriatel" target="_blank" rel="noopener">قناة سيريتل الرسمية والعروض</a>
-      </div>
-      <p class="sy-directory-note">الأكواد والعروض مجمعة من قنوات الشركتين ومراجع الخدمات المنشورة. قد تختلف صلاحية الرمز أو العرض حسب الخط والمنطقة وتاريخ الاستخدام؛ تحقّق من رسالة التأكيد قبل إتمام أي عملية.</p>
-    </div>
     <div class="card" style="margin-top:12px;padding:14px"><h3>أدوات وخدمات المنصة</h3><div class="service-grid compact-services">
       <button class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب</strong></button>
       <button class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
@@ -688,6 +684,67 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <button class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات</strong></button>
       <button class="service-tile" data-tab="wisdom"><span class="tile-icon">🌙</span><strong>التقويم والحكمة</strong></button>
     </div></div>
+  </section>
+
+
+  <section id="telecom" class="panel">
+    <div class="card sharaf-telecom">
+      <h2>📡 شرف الاتصالات</h2>
+      <p class="hint">دليل مستقل لخدمات الخطوط مسبقة الدفع لدى سيريتل وMTN: أكواد الخدمة، باقات الإنترنت والدقائق، تحويل الرصيد، والأسعار المنشورة. الأسعار بالليرة السورية الجديدة.</p>
+      <div class="telecom-tabs" role="group" aria-label="اختيار شركة الاتصالات">
+        <button type="button" class="telecom-tab active" data-network="syriatel">سيريتل</button>
+        <button type="button" class="telecom-tab" data-network="mtn">MTN سوريا</button>
+      </div>
+      <div id="telecomDirectory" class="telecom-grid"></div>
+      <h3>باقات الخطوط مسبقة الدفع وأسعارها</h3>
+      <p class="hint">تُعرض الباقات التي أمكن التحقق منها من منشورات الشركة الرسمية. قد تكون بعض العروض محدودة المدة أو مخصصة لشرائح معينة؛ راجع رسالة التأكيد قبل الاشتراك.</p>
+      <div id="telecomPackages" class="telecom-packages"></div>
+      <div class="offer-card"><strong>باقة سيريتل 4038 — 50 ليرة جديدة</strong><p>أُدرجت كمرجع أولي وفق المثال الذي زوّدتنا به. لم نعثر في المنشورات الرسمية المتاحة على توثيق كافٍ لاسم الباقة وسعرها ورمز تفعيلها؛ لذلك لا نعرضها كباقة مؤكدة ولا ننصح بالاشتراك قبل التحقق عبر *999# أو تطبيق أقرب إليك.</p><small>الحالة: تحتاج تأكيداً رسمياً.</small></div>
+      <h3>تحويل وإهداء الرصيد</h3>
+      <div id="telecomTransfer" class="telecom-packages"></div>
+      <div class="directory-links">
+        <a href="https://t.me/s/syriatel" target="_blank" rel="noopener">قناة سيريتل الرسمية — أحدث العروض</a>
+        <a href="https://t.me/s/MTNSY" target="_blank" rel="noopener">قناة MTN الرسمية — أحدث العروض</a>
+        <a href="https://www.syriatel.sy/" target="_blank" rel="noopener">موقع سيريتل</a>
+        <a href="https://imtn.mtnsyr.com/" target="_blank" rel="noopener">بوابة MyMTN</a>
+      </div>
+      <p class="sy-directory-note">آخر مراجعة للمصادر: 1 كانون الأول 2026. التحديث التلقائي للعروض غير مفعل حالياً؛ افتح القنوات الرسمية للتأكد من الأسعار الجديدة قبل الشراء. لا تنفذ الأكواد تلقائياً، بل انسخها وافتح تطبيق الاتصال بنفسك.</p>
+    </div>
+  </section>
+
+  <section id="assistant" class="panel">
+    <div class="card">
+      <h2>✨ مساعد شرف الذكي</h2>
+      <p class="hint">مساعد فوري داخل المنصة للإجابة عن الأسئلة الشائعة، شرح أدوات شرف، والمساعدة في الحسابات. هذه نسخة محلية أولية تعمل دون إرسال بياناتك إلى خادم خارجي؛ قدراتها محدودة وليست بديلاً عن نموذج ذكاء اصطناعي متصل.</p>
+      <div class="assistant-chips"><button type="button" data-prompt="كيف أستخدم منصة شرف؟">كيف أستخدم المنصة؟</button><button type="button" data-prompt="اشرح لي قانون نيوتن الثاني">قانون نيوتن</button><button type="button" data-prompt="كيف أحسب النسبة المئوية؟">النسبة المئوية</button><button type="button" data-prompt="ما الفرق بين العنصر والمركب؟">الكيمياء</button></div>
+      <label for="assistantInput">اكتب سؤالك</label>
+      <textarea id="assistantInput" rows="3" placeholder="مثال: كيف أحسب مساحة دائرة نصف قطرها 5؟"></textarea>
+      <div class="row"><button type="button" id="assistantSend">إرسال السؤال</button><button type="button" class="secondary" id="assistantClear">مسح المحادثة</button></div>
+      <div id="assistantChat" class="assistant-chat" aria-live="polite"><div class="assistant-message bot"><strong>مساعد شرف:</strong><p>أهلاً بك! اسألني عن المنصة أو عن مفاهيم دراسية وحسابات أساسية.</p></div></div>
+    </div>
+  </section>
+
+  <section id="education" class="panel">
+    <div class="card">
+      <h2>🎓 شرف التعليم</h2>
+      <p class="hint">مركز تعليمي تجريبي لجميع المراحل: ابتدائي، إعدادي، ثانوي، وجامعي. اختر المادة والموضوع، واستخدم أدوات الحل خطوة بخطوة.</p>
+      <div class="grid2">
+        <div><label for="eduStage">المرحلة الدراسية</label><select id="eduStage"><option>الابتدائية</option><option>الإعدادية</option><option>الثانوية</option><option>الجامعية</option></select></div>
+        <div><label for="eduSubject">المادة</label><select id="eduSubject"><option value="math">الرياضيات</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option></select></div>
+      </div>
+      <div id="eduTopics" class="edu-topics"></div>
+      <h3>🧮 حاسبة المسائل الرياضية</h3>
+      <p class="hint">عمليات أساسية مع الأقواس والأسس. استخدم الأرقام والرموز فقط.</p>
+      <input id="mathExpression" dir="ltr" inputmode="decimal" placeholder="مثال: (12 + 8) * 3 / 2">
+      <button type="button" id="mathSolve">حل المسألة</button><div id="mathResult" class="result" aria-live="polite">ستظهر النتيجة هنا.</div>
+      <h3>⚙️ حاسبة قوانين الفيزياء</h3>
+      <div class="grid2"><div><label for="physicsFormula">اختر القانون</label><select id="physicsFormula"><option value="speed">السرعة = المسافة ÷ الزمن</option><option value="force">القوة = الكتلة × التسارع</option><option value="density">الكثافة = الكتلة ÷ الحجم</option><option value="ohm">قانون أوم: الجهد = التيار × المقاومة</option><option value="work">الشغل = القوة × الإزاحة</option><option value="power">الاستطاعة = الشغل ÷ الزمن</option></select></div><div><label for="physicsA" id="physicsALabel">المسافة (متر)</label><input id="physicsA" type="number" step="any"></div><div><label for="physicsB" id="physicsBLabel">الزمن (ثانية)</label><input id="physicsB" type="number" step="any"></div></div>
+      <button type="button" id="physicsSolve">احسب الناتج</button><div id="physicsResult" class="result" aria-live="polite">أدخل القيم لحساب الناتج.</div>
+      <h3>🧪 حاسبة الكتلة المولية</h3>
+      <label for="chemCompound">اختر مركباً شائعاً</label><select id="chemCompound"><option value="H2O">الماء H₂O</option><option value="CO2">ثاني أكسيد الكربون CO₂</option><option value="NaCl">كلوريد الصوديوم NaCl</option><option value="H2SO4">حمض الكبريتيك H₂SO₄</option><option value="CaCO3">كربونات الكالسيوم CaCO₃</option><option value="NH3">الأمونيا NH₃</option><option value="CH4">الميثان CH₄</option></select>
+      <button type="button" id="chemSolve">احسب الكتلة المولية</button><div id="chemResult" class="result" aria-live="polite">ستظهر الكتلة المولية بوحدة غرام/مول.</div>
+      <p class="sy-directory-note">هذه أدوات تعليمية مساعدة. راجع خطوات الحل والوحدات، وتأكد من مطابقة المنهاج المدرسي المعتمد في بلدك.</p>
+    </div>
   </section>
 
   <section id="more" class="panel">
@@ -703,7 +760,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     <button type="button" data-tab="news"><span>▤</span><b>الأخبار</b></button>
     <button type="button" data-tab="products"><span>◆</span><b>الأسعار</b></button>
     <button type="button" data-tab="home" class="active"><span>◎</span><b>المنصة</b></button>
-    <button type="button" data-tab="services"><span>⚙</span><b>الخدمات</b></button>
+    <button type="button" data-tab="telecom"><span>📡</span><b>الاتصالات</b></button>
     <button type="button" data-tab="more"><span>⠿</span><b>المزيد</b></button>
   </nav>
 
@@ -1377,15 +1434,6 @@ if(portalSearch){
  const norm=x=>(x||'').toLocaleLowerCase('ar').trim();
  function renderHealth(){if(!healthRoot)return;const q=norm(healthSearch?.value);const rows=health.filter(x=>norm(x.city+' '+x.name+' '+x.address).includes(q));healthRoot.innerHTML='';rows.forEach(x=>{const el=document.createElement('article');el.className='directory-entry';const title=document.createElement('strong');title.textContent=x.name+' — '+x.city;const address=document.createElement('p');address.textContent=x.address;el.append(title,address);x.phones.forEach(n=>{const a=document.createElement('a');a.href='tel:'+n;a.textContent=n;a.style.marginInlineEnd='10px';el.append(a)});healthRoot.append(el)});if(!rows.length)healthRoot.textContent='لا توجد نتائج مطابقة.'}
  healthSearch?.addEventListener('input',renderHealth);renderHealth();
- const networks={
-  mtn:{name:'MTN سوريا',items:[
-   ['تحويل / إهداء الرصيد','*181#','تحويل الرصيد إلى خط MTN آخر'],['قائمة باقات السوشال ميديا','*999#','الاشتراك بباقات التواصل الاجتماعي'],['باقات كوول','*080#','عرض باقات كوول'],['الباقات الساعية','*228#','عرض الباقات الساعية'],['عرض اليوم','*666#','الاطلاع على عروض اليوم'],['الباقات الطلابية','*740#','باقات مخصصة للطلاب'],['خدمة بدون إزعاج','*363#','إدارة خدمة حجب المكالمات المزعجة'],['معرفة الرصيد','*100#','الاستعلام عن الرصيد'],['باقات الإنترنت','*111#','قائمة باقات البيانات'] ]},
-  syriatel:{name:'سيريتل',items:[
-   ['إهداء الرصيد','*1233#','تحويل رصيد إلى رقم سيريتل آخر'],['قائمة العروض والباقات','*999#','عرض الباقات والعروض المتاحة لخطك'],['باقات التجوال','*151#','باقات تجوال البيانات'],['سيريتل كاش','*3040#','قائمة خدمات الدفع والتحويل والسحب'],['تعبئة قسيمة','*123#','إعادة تعبئة الرصيد عبر القسيمة'],['معرفة الرصيد','*100#','الاستعلام عن الرصيد'] ]}
- };
- const root=document.getElementById('telecomDirectory');let active='mtn';
- function renderNetwork(){if(!root)return;root.innerHTML='';networks[active].items.forEach(([name,code,desc])=>{const el=document.createElement('article');el.className='telecom-entry';const title=document.createElement('strong');title.textContent=name;const p=document.createElement('p');p.textContent=desc;const line=document.createElement('div');line.className='code-line';const c=document.createElement('code');c.textContent=code;c.dir='ltr';const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='نسخ الرمز';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code);b.textContent='تم النسخ ✓'}catch(e){const t=document.createElement('textarea');t.value=code;document.body.append(t);t.select();try{document.execCommand('copy');b.textContent='تم النسخ ✓'}catch(_){b.textContent='انسخ يدوياً'}t.remove()}setTimeout(()=>b.textContent='نسخ الرمز',1800)});line.append(c,b);el.append(title,p,line);root.append(el)})}
- document.querySelectorAll('.telecom-tab').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.network;document.querySelectorAll('.telecom-tab').forEach(x=>x.classList.toggle('active',x===b));renderNetwork()}));renderNetwork();
 })();
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
@@ -1400,6 +1448,42 @@ document.querySelectorAll('#sideMenu [data-tab]').forEach(b=>b.addEventListener(
 
 $('printBtn').onclick=()=>window.print();
 (async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};await resetLegacyProductsOnce();applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
+
+// SHARAF v45 — dedicated telecom directory and local assistant/learning tools.
+(function(){
+ const $=id=>document.getElementById(id);
+ const networkData={
+  syriatel:{items:[['قائمة الباقات والعروض','*999#','تصفح باقات الخطوط مسبقة الدفع'],['إهداء الرصيد','*1233#','تحويل/إهداء رصيد حتى 1000 ليرة وفق المنشور الرسمي'],['باقات التجوال','*151#','باقات تجوال البيانات'],['برنامج شكراً والهدايا','*1111#','الاطلاع على النقاط والهدايا'],['تعبئة قسيمة','*123#','إعادة تعبئة الرصيد']],packages:[
+   ['باقة تواصل اجتماعي يومية','4 غيغابايت للتواصل الاجتماعي','40','يوم واحد','*999#'],['باقة إنترنت ساعية','3 غيغابايت','30','3 ساعات','*999#'],['باقة السهرة الشهرية','30 غيغابايت + 500 دقيقة','200','شهرياً — حسب العرض المنشور','*999#']
+  ],transfer:'إهداء رصيد حتى 1,000 ل.س لأي رقم سيريتل عبر *1233# أو تطبيق أقرب إليك.'},
+  mtn:{items:[['قائمة الباقات','*111#','تصفح باقات الإنترنت والدقائق والرسائل'],['تحويل/إهداء الرصيد','*181#','خدمة تحويل الرصيد بين خطوط MTN؛ راجع الكلفة الظاهرة قبل التأكيد'],['تطبيق MyMTN','*1900#','إدارة الخط ومعرفة العروض'],['باقات الطلاب والمعلمين','*1111#','عروض الفئات المؤهلة بحسب شروط الشركة']],packages:[
+   ['باقة توفير ساعية','1000 ميغابايت','10','ساعة واحدة','*111#'],['باقة توفير سوشال','4 غيغابايت','40','حسب شروط الباقة','*111#'],['باقة شهرية','300 دقيقة + 300 رسالة + 1.5 غيغابايت','240','30 يوماً','*111#'],['باقة شهرية','400 دقيقة + 400 رسالة + 6 غيغابايت','480','30 يوماً','*111#'],['باقة شهرية','500 دقيقة + 500 رسالة + 10 غيغابايت','700','30 يوماً','*111#']
+  ],transfer:'تحويل الرصيد عبر *181#؛ أعلنت MTN في منشور رسمي عن كلفة 50 ل.س للتحويل في عرض منشور، وقد تختلف التعرفة حسب التحديث وشروط الخط.'}
+ };
+ let active='syriatel';
+ const root=$('telecomDirectory'),packages=$('telecomPackages'),transfer=$('telecomTransfer');
+ function copyButton(code){const b=document.createElement('button');b.className='secondary';b.type='button';b.textContent='نسخ الكود';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code);b.textContent='تم النسخ ✓'}catch{b.textContent='انسخ: '+code}});return b}
+ function renderTelecom(){if(!root)return;root.innerHTML='';networkData[active].items.forEach(([name,code,desc])=>{const el=document.createElement('article');el.className='telecom-entry';const t=document.createElement('strong');t.textContent=name;const p=document.createElement('p');p.textContent=desc;const line=document.createElement('div');line.className='code-line';const c=document.createElement('code');c.dir='ltr';c.textContent=code;line.append(c,copyButton(code));el.append(t,p,line);root.append(el)});
+  packages.innerHTML='';networkData[active].packages.forEach(([name,details,price,duration,code])=>{const el=document.createElement('article');el.className='telecom-package';const t=document.createElement('strong');t.textContent=name;const d=document.createElement('p');d.textContent=details;const pr=document.createElement('div');pr.className='price';pr.textContent=price+' ل.س جديدة';const sm=document.createElement('small');sm.textContent=duration+' · التفعيل عبر '+code;const line=document.createElement('div');line.className='code-line';line.append(copyButton(code));el.append(t,d,pr,sm,line);packages.append(el)});
+  transfer.innerHTML='';const tr=document.createElement('article');tr.className='telecom-package';tr.textContent=networkData[active].transfer;transfer.append(tr);
+ }
+ document.querySelectorAll('#telecom .telecom-tab').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.network;document.querySelectorAll('#telecom .telecom-tab').forEach(x=>x.classList.toggle('active',x===b));renderTelecom()}));renderTelecom();
+ // Study helper content
+ const topics={math:[['الابتدائية','الجمع والطرح والضرب والقسمة والكسور والهندسة الأساسية'],['الإعدادية','الأعداد النسبية والمعادلات والمتباينات والهندسة والنسب'],['الثانوية','الدوال والنهايات والاشتقاق والتكامل والمثلثات والاحتمالات'],['الجامعية','التفاضل والتكامل والجبر الخطي والمعادلات التفاضلية والإحصاء']],physics:[['الابتدائية','الحركة والقوة والطاقة والحرارة والضوء'],['الإعدادية','السرعة والتسارع وقوانين نيوتن والكهرباء البسيطة'],['الثانوية','الميكانيك والطاقة والكهرباء والمغناطيسية والأمواج'],['الجامعية','الميكانيك الكلاسيكي والكهرباء والمغناطيسية والحرارة والفيزياء الحديثة']],chemistry:[['الابتدائية','المادة وحالاتها والمخاليط والتغيرات الفيزيائية'],['الإعدادية','الذرة والعناصر والمركبات والجدول الدوري والتفاعلات'],['الثانوية','المول والكتلة المولية والمعادلات والروابط والحموض والقواعد'],['الجامعية','الكيمياء العامة والعضوية والتحليلية والاتزان والحركية']]};
+ function renderTopics(){const stage=$('eduStage')?.value,sub=$('eduSubject')?.value,root=$('eduTopics');if(!root)return;const idx=['الابتدائية','الإعدادية','الثانوية','الجامعية'].indexOf(stage);const names={math:'الرياضيات',physics:'الفيزياء',chemistry:'الكيمياء'};root.innerHTML='';const el=document.createElement('article');el.className='edu-topic';const title=document.createElement('strong');title.textContent=names[sub]+' — '+stage;const p=document.createElement('p');p.textContent=topics[sub][idx][1];el.append(title,p);root.append(el)}
+ $('eduStage')?.addEventListener('change',renderTopics);$('eduSubject')?.addEventListener('change',renderTopics);renderTopics();
+ // Safe arithmetic parser: accepts only numeric literals, + - * / % ^ and parentheses.
+ function calc(expr){if(!/^[0-9+\-*/().%^\s]+$/.test(expr))throw Error('استخدم الأرقام والعمليات الحسابية فقط.');const tokens=expr.match(/\d+(?:\.\d+)?|[()+\-*/%^]/g)||[];let i=0;function primary(){let t=tokens[i++];if(t==='('){let v=add();if(tokens[i++]!==')')throw Error('الأقواس غير متوازنة.');return v}if(t==='-')return -primary();if(t==='+')return primary();if(!t||!/^\d/.test(t))throw Error('تحقق من صيغة المسألة.');return Number(t)}function power(){let v=primary();if(tokens[i]==='^'){i++;v=Math.pow(v,power())}return v}function mul(){let v=power();while(['*','/','%'].includes(tokens[i])){let op=tokens[i++],r=power();v=op==='*'?v*r:op==='/'?v/r:v%r}return v}function add(){let v=mul();while(['+','-'].includes(tokens[i])){let op=tokens[i++],r=mul();v=op==='+'?v+r:v-r}return v}const v=add();if(i!==tokens.length||!Number.isFinite(v))throw Error('تعذر حساب الناتج؛ تحقق من القسمة على صفر وصحة التعبير.');return v}
+ $('mathSolve')?.addEventListener('click',()=>{try{$('mathResult').textContent='الناتج = '+calc($('mathExpression').value)}catch(e){$('mathResult').textContent=e.message}});
+ const formula=$('physicsFormula'),a=$('physicsA'),b=$('physicsB');function formulaLabels(){const map={speed:['المسافة (متر)','الزمن (ثانية)','السرعة (متر/ثانية)'],force:['الكتلة (كغ)','التسارع (متر/ثانية²)','القوة (نيوتن)'],density:['الكتلة (غرام)','الحجم (سم³)','الكثافة (غ/سم³)'],ohm:['التيار (أمبير)','المقاومة (أوم)','الجهد (فولت)'],work:['القوة (نيوتن)','الإزاحة (متر)','الشغل (جول)'],power:['الشغل (جول)','الزمن (ثانية)','الاستطاعة (واط)']};const x=map[formula.value];$('physicsALabel').textContent=x[0];$('physicsBLabel').textContent=x[1];$('physicsSolve').textContent='احسب '+x[2]}
+ formula?.addEventListener('change',formulaLabels);formulaLabels();$('physicsSolve')?.addEventListener('click',()=>{const x=Number(a.value),y=Number(b.value);if(a.value===''||b.value===''||!Number.isFinite(x)||!Number.isFinite(y)){ $('physicsResult').textContent='أدخل قيمتين صحيحتين.';return}let v,unit;switch(formula.value){case'speed':v=x/y;unit='متر/ثانية';break;case'force':v=x*y;unit='نيوتن';break;case'density':v=x/y;unit='غرام/سم³';break;case'ohm':v=x*y;unit='فولت';break;case'work':v=x*y;unit='جول';break;case'power':v=x/y;unit='واط'}$('physicsResult').textContent=Number.isFinite(v)?'الناتج = '+v.toLocaleString('ar')+' '+unit:'لا يمكن القسمة على صفر.'});
+ const molar={H2O:18.015,CO2:44.01,NaCl:58.44,H2SO4:98.079,CaCO3:100.086,NH3:17.031,CH4:16.043};$('chemSolve')?.addEventListener('click',()=>{$('chemResult').textContent='الكتلة المولية للمركب = '+molar[$('chemCompound').value]+' غرام/مول.'});
+ // Local assistant: transparent, rule-based first version, with math calculation support.
+ const chat=$('assistantChat'),input=$('assistantInput');function addMsg(text,who){const el=document.createElement('div');el.className='assistant-message '+who;const p=document.createElement('p');p.textContent=text;el.append(p);chat.append(el);chat.scrollTop=chat.scrollHeight}
+ function reply(q){const t=q.toLocaleLowerCase('ar');if(/منصة شرف|استخدم|الأقسام/.test(t))return 'تستطيع فتح الأقسام من الصفحة الرئيسية أو القائمة الجانبية. شرف الاتصالات للباقات والأكواد، وشرف التعليم لأدوات الرياضيات والفيزياء والكيمياء، وقسم الأسعار لإدارة المواد والأرباح.';if(/نيوتن/.test(t))return 'قانون نيوتن الثاني: محصلة القوة تساوي الكتلة مضروبة بالتسارع: F = m × a. تقاس القوة بالنيوتن، والكتلة بالكيلوغرام، والتسارع بالمتر لكل ثانية مربعة.';if(/عنصر|مركب/.test(t))return 'العنصر مادة نقية تتكون من نوع واحد من الذرات مثل الحديد Fe. أما المركب فيتكون من اتحاد عنصرين أو أكثر كيميائياً بنسبة ثابتة، مثل الماء H₂O وكلوريد الصوديوم NaCl.';if(/نسبة مئوية|النسبة/.test(t))return 'لحساب النسبة المئوية: (الجزء ÷ الكل) × 100. مثال: 20 من أصل 80 تساوي (20÷80)×100 = 25٪.';if(/مساحة دائرة/.test(t)){const m=t.match(/نصف قطرها\s*([0-9.]+)/);if(m){const r=Number(m[1]);return 'مساحة الدائرة = π × نق² = '+(Math.PI*r*r).toFixed(3)+' وحدة مربعة.'}return 'قانون مساحة الدائرة: A = π × r²، حيث r نصف القطر.'}if(/حل|احسب|يساوي/.test(t)){try{const e=q.replace(/[^0-9+\-*/().%^\s]/g,' ').trim();if(e&&/[0-9]/.test(e))return 'حسب التعبير الحسابي الذي أمكن استخراجه، الناتج = '+calc(e)}catch{}}if(/رياضيات|فيزياء|كيمياء/.test(t))return 'يمكنك فتح قسم شرف التعليم واختيار المرحلة والمادة. ستجد حاسبة رياضية، وقوانين فيزيائية شائعة، وحاسبة للكتلة المولية. اكتب المسألة بأرقامها ووحداتها لأساعدك ضمن الأدوات المتاحة.';return 'أستطيع حالياً شرح بعض المفاهيم الأساسية، وإرشادك إلى أقسام المنصة، والمساعدة في حسابات رياضية بسيطة. هذه نسخة محلية أولية؛ لا أملك اتصالاً بنموذج ذكاء اصطناعي خارجي بعد. جرّب سؤالاً محدداً أو استخدم قسم شرف التعليم.'}
+ function send(){const q=input.value.trim();if(!q)return;addMsg(q,'user');addMsg(reply(q),'bot');input.value=''}$('assistantSend')?.addEventListener('click',send);input?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('assistantClear')?.addEventListener('click',()=>{chat.innerHTML='';addMsg('تم مسح المحادثة. كيف أستطيع مساعدتك؟','bot')});document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;send()}));
+})();
+
 </script>
 <script>
 
