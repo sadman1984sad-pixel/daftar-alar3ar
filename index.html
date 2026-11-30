@@ -412,6 +412,11 @@ body.menu-open{overflow:hidden}
 body[data-theme="light"] .sy-gov,body[data-theme="light"] .sy-result{background:linear-gradient(145deg,#fff,#e4f2ff);color:#17466f;border-color:#8fc3e8}body[data-theme="light"] .sy-result strong{color:#17466f}body[data-theme="light"] .sy-result p{color:#526d89}
 @media(max-width:390px){.sy-filters{grid-template-columns:1fr}.sy-results{grid-template-columns:1fr}}
 
+
+/* SHARAF v44 — health, emergency and telecom directories */
+.emergency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.emergency-item{display:flex;flex-direction:column;gap:4px;padding:13px;border:1px solid #b64b52;border-radius:14px;background:linear-gradient(145deg,#55232e,#281626);color:#fff;text-decoration:none}.emergency-item strong{font-size:25px;color:#ffb6b6;direction:ltr;text-align:right}.emergency-item span{font-size:12px;line-height:1.6}.directory-search{width:100%;margin:8px 0}.directory-list,.telecom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.directory-entry,.telecom-entry,.offer-card{min-width:0;padding:12px;border:1px solid #176da8;border-radius:14px;background:linear-gradient(145deg,#0b2c4b,#06182c);color:#eaf8ff}.directory-entry strong,.telecom-entry strong,.offer-card strong{display:block;color:#53dff5;margin-bottom:5px}.directory-entry p,.telecom-entry p,.offer-card p{font-size:12px;line-height:1.7;margin:5px 0;color:#d4e7f5}.directory-entry a{color:#71e6ff;direction:ltr;display:inline-block}.telecom-tabs{display:flex;gap:8px;margin:12px 0}.telecom-tab{flex:1;background:#09284d;border:1px solid #1768a9;color:#fff}.telecom-tab.active{border-color:#39dff6;background:#10517b;box-shadow:0 0 0 1px #39dff655}.telecom-entry .code-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.telecom-entry code{direction:ltr;font-size:16px;font-weight:800;color:#fff;background:#031326;padding:6px 9px;border-radius:8px}.telecom-entry button{font-size:11px;padding:7px 9px}.offer-card{margin:8px 0}.offer-card small{font-size:11px;line-height:1.6;color:#9fc4dc}.directory-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.directory-links a{color:#54dff5;text-decoration:underline;font-size:13px}body[data-theme="light"] .directory-entry,body[data-theme="light"] .telecom-entry,body[data-theme="light"] .offer-card{background:linear-gradient(145deg,#fff,#e4f2ff);color:#17466f;border-color:#8fc3e8}body[data-theme="light"] .directory-entry p,body[data-theme="light"] .telecom-entry p,body[data-theme="light"] .offer-card p{color:#526d89}body[data-theme="light"] .telecom-entry code{background:#dceeff;color:#17466f}body[data-theme="light"] .emergency-item{background:linear-gradient(145deg,#fff0f0,#ffe0e4);color:#7a1f2c;border-color:#e5a5ae}body[data-theme="light"] .emergency-item strong{color:#b3263c}
+@media(max-width:390px){.directory-list,.telecom-grid{grid-template-columns:1fr}.emergency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* SHARAF v42 — unified eight-section portal home */
 .portal-search-wrap{display:flex;align-items:center;gap:10px;max-width:680px;margin:16px auto 4px;padding:4px 13px;border:1px solid #1689d8;border-radius:16px;background:#04182b;box-shadow:0 0 18px #008cff20}
 .portal-search-wrap>span{font-size:27px;color:#39dff6;line-height:1}
@@ -639,6 +644,41 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <p class="hint" id="syResultsCount" aria-live="polite"></p>
       <div class="sy-results" id="syResults"></div>
       <p class="sy-directory-note">ملاحظة: هذا الإصدار يوفّر تصنيفاً منظماً للخدمات حسب المحافظة. لم نضع أرقام هواتف أو عناوين جهات غير موثقة؛ ستُضاف بيانات الجهات ومعلومات التواصل بعد التحقق من مصادرها.</p>
+    </div>
+    <div class="card sharaf-medical" style="margin-top:12px;padding:14px">
+      <h2>🚑 دليل الصحة والطوارئ</h2>
+      <p class="hint">أرقام الطوارئ أولاً، ثم جهات صحية منشورة في مصادر موثوقة. اضغط على الرقم للاتصال.</p>
+      <div class="emergency-grid">
+        <a class="emergency-item" href="tel:110"><strong>110</strong><span>الإسعاف السريع والطوارئ الصحية</span></a>
+        <a class="emergency-item" href="tel:112"><strong>112</strong><span>شرطة النجدة</span></a>
+        <a class="emergency-item" href="tel:113"><strong>113</strong><span>الإطفاء</span></a>
+        <a class="emergency-item" href="tel:133"><strong>133</strong><span>الهلال الأحمر العربي السوري</span></a>
+      </div>
+      <p class="sy-directory-note">في الحالات الحرجة اتصل بالطوارئ مباشرة. قد تختلف تغطية الأرقام بحسب المنطقة والشبكة؛ إذا تعذّر الاتصال استخدم أقرب مشفى أو مركز إسعاف. <a href="https://syr-guide.com/emergency" target="_blank" rel="noopener">مرجع أرقام الطوارئ وتاريخ التحقق</a> · <a href="https://t.me/s/Syredcrescent" target="_blank" rel="noopener">قناة الهلال الأحمر العربي السوري</a></p>
+      <h3>مراكز صحية منشورة — دليل أولي</h3>
+      <input id="healthSearch" type="search" placeholder="ابحث عن مركز أو مدينة..." aria-label="البحث في المراكز الصحية" class="directory-search">
+      <div id="healthDirectory" class="directory-list" aria-live="polite"></div>
+      <h3>دليل المشافي والأطباء</h3>
+      <p class="hint">نعمل على استكمال قائمة المشافي والأطباء حسب الاختصاص والمحافظة. لن نعرض أسماء أو أرقاماً غير مؤكدة، ويمكن إضافة بيانات الجهات بعد التحقق من مصدرها الرسمي.</p>
+      <div class="directory-links"><a href="https://help.unhcr.org/syria/ar/where-to-find-help/health/" target="_blank" rel="noopener">دليل المراكز الصحية المنشور لدى مفوضية اللاجئين</a></div>
+    </div>
+    <div class="card sharaf-telecom" style="margin-top:12px;padding:14px">
+      <h2>📡 خدمات الاتصالات السورية</h2>
+      <p class="hint">أكواد مختصرة لتحويل الرصيد والاشتراك بالباقات والخدمات. اختر شركتك ثم انسخ الرمز إلى لوحة الاتصال.</p>
+      <div class="telecom-tabs" role="group" aria-label="اختيار شركة الاتصالات">
+        <button type="button" class="telecom-tab active" data-network="mtn">MTN سوريا</button>
+        <button type="button" class="telecom-tab" data-network="syriatel">سيريتل</button>
+      </div>
+      <div id="telecomDirectory" class="telecom-grid"></div>
+      <h3>باقات وتحويل الرصيد والعروض</h3>
+      <div class="offer-card"><strong>سيريتل — باقة السهرة الشهرية</strong><p>30 غيغابايت + 500 دقيقة، بسعر منشور قدره 200 ل.س. تحقق من ظهور العرض والسعر على خطك قبل التفعيل.</p><small>العرض منشور في قناة سيريتل الرسمية؛ قد يتغير أو يكون موجهاً لشرائح محددة.</small></div>
+      <div class="offer-card"><strong>MTN — تحويل الرصيد</strong><p>التحويل عبر الرمز *181#؛ الحد والكلفة قد يتغيران بحسب نوع الخط وشروط الخدمة.</p></div>
+      <div class="offer-card"><strong>ملاحظة حول الأسعار والباقات</strong><p>أسعار الباقات والعروض شخصية ومتغيرة. اعرض قائمة الباقات من الرمز المختصر أو التطبيق الرسمي قبل تأكيد الاشتراك؛ لا تعتمد على سعر قديم محفوظ.</p></div>
+      <div class="directory-links">
+        <a href="https://t.me/MTNSY" target="_blank" rel="noopener">قناة MTN سوريا الرسمية والعروض</a>
+        <a href="https://t.me/s/syriatel" target="_blank" rel="noopener">قناة سيريتل الرسمية والعروض</a>
+      </div>
+      <p class="sy-directory-note">الأكواد والعروض مجمعة من قنوات الشركتين ومراجع الخدمات المنشورة. قد تختلف صلاحية الرمز أو العرض حسب الخط والمنطقة وتاريخ الاستخدام؛ تحقّق من رسالة التأكيد قبل إتمام أي عملية.</p>
     </div>
     <div class="card" style="margin-top:12px;padding:14px"><h3>أدوات وخدمات المنصة</h3><div class="service-grid compact-services">
       <button class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب</strong></button>
@@ -1318,6 +1358,34 @@ if(portalSearch){
  if(!matched.length){const empty=document.createElement('p');empty.className='portal-no-results';empty.textContent='لا توجد نتائج مطابقة. جرّب تغيير المحافظة أو نوع الخدمة.';results.append(empty)}
  }
  gov.addEventListener('change',()=>{selected=gov.value;render()});cat.addEventListener('change',render);search.addEventListener('input',render);render();
+})();
+
+
+// SHARAF v44 — verified emergency, health and telecom directory content.
+(function(){
+ const health=[
+  {city:'دمشق — المزة',name:'مستوصف الأكرم التابع للهلال الأحمر',address:'دمشق، المزة، جامع الأكرم',phones:['0116111545','0116110765']},
+  {city:'دمشق — برزة',name:'مستوصف الهلال الأحمر في برزة',address:'برزة، حاميش، مدرسة صالح سلامة شاهين',phones:['0115111632']},
+  {city:'ريف دمشق — السيدة زينب',name:'مستوصف الهلال الأحمر',address:'السيدة زينب، بلدية السيدة',phones:['0116479650']},
+  {city:'ريف دمشق — قدسيا',name:'مستوصف الهلال الأحمر',address:'قدسيا، شارع الثورة، بناء عنقة وحليمة',phones:['0113224462']},
+  {city:'حلب — الصاخور',name:'مستوصف الهلال الأحمر في الصاخور',address:'الصاخور، مدرسة غزة',phones:['0214551096','0943077727']},
+  {city:'القامشلي',name:'مستوصف البِر للرعاية الصحية الأولية',address:'حي الأربوية، أمام جامع البشير',phones:['0991871352']},
+  {city:'الحسكة',name:'مستوصف البِر',address:'ساحة الساعة، جانب الجامع الكبير',phones:['0995453580']},
+  {city:'تل حميس',name:'مستوصف البِر',address:'طريق القامشلي، مقابل المصرف الزراعي',phones:['0932088690']}
+ ];
+ const healthRoot=document.getElementById('healthDirectory'),healthSearch=document.getElementById('healthSearch');
+ const norm=x=>(x||'').toLocaleLowerCase('ar').trim();
+ function renderHealth(){if(!healthRoot)return;const q=norm(healthSearch?.value);const rows=health.filter(x=>norm(x.city+' '+x.name+' '+x.address).includes(q));healthRoot.innerHTML='';rows.forEach(x=>{const el=document.createElement('article');el.className='directory-entry';const title=document.createElement('strong');title.textContent=x.name+' — '+x.city;const address=document.createElement('p');address.textContent=x.address;el.append(title,address);x.phones.forEach(n=>{const a=document.createElement('a');a.href='tel:'+n;a.textContent=n;a.style.marginInlineEnd='10px';el.append(a)});healthRoot.append(el)});if(!rows.length)healthRoot.textContent='لا توجد نتائج مطابقة.'}
+ healthSearch?.addEventListener('input',renderHealth);renderHealth();
+ const networks={
+  mtn:{name:'MTN سوريا',items:[
+   ['تحويل / إهداء الرصيد','*181#','تحويل الرصيد إلى خط MTN آخر'],['قائمة باقات السوشال ميديا','*999#','الاشتراك بباقات التواصل الاجتماعي'],['باقات كوول','*080#','عرض باقات كوول'],['الباقات الساعية','*228#','عرض الباقات الساعية'],['عرض اليوم','*666#','الاطلاع على عروض اليوم'],['الباقات الطلابية','*740#','باقات مخصصة للطلاب'],['خدمة بدون إزعاج','*363#','إدارة خدمة حجب المكالمات المزعجة'],['معرفة الرصيد','*100#','الاستعلام عن الرصيد'],['باقات الإنترنت','*111#','قائمة باقات البيانات'] ]},
+  syriatel:{name:'سيريتل',items:[
+   ['إهداء الرصيد','*1233#','تحويل رصيد إلى رقم سيريتل آخر'],['قائمة العروض والباقات','*999#','عرض الباقات والعروض المتاحة لخطك'],['باقات التجوال','*151#','باقات تجوال البيانات'],['سيريتل كاش','*3040#','قائمة خدمات الدفع والتحويل والسحب'],['تعبئة قسيمة','*123#','إعادة تعبئة الرصيد عبر القسيمة'],['معرفة الرصيد','*100#','الاستعلام عن الرصيد'] ]}
+ };
+ const root=document.getElementById('telecomDirectory');let active='mtn';
+ function renderNetwork(){if(!root)return;root.innerHTML='';networks[active].items.forEach(([name,code,desc])=>{const el=document.createElement('article');el.className='telecom-entry';const title=document.createElement('strong');title.textContent=name;const p=document.createElement('p');p.textContent=desc;const line=document.createElement('div');line.className='code-line';const c=document.createElement('code');c.textContent=code;c.dir='ltr';const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='نسخ الرمز';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code);b.textContent='تم النسخ ✓'}catch(e){const t=document.createElement('textarea');t.value=code;document.body.append(t);t.select();try{document.execCommand('copy');b.textContent='تم النسخ ✓'}catch(_){b.textContent='انسخ يدوياً'}t.remove()}setTimeout(()=>b.textContent='نسخ الرمز',1800)});line.append(c,b);el.append(title,p,line);root.append(el)})}
+ document.querySelectorAll('.telecom-tab').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.network;document.querySelectorAll('.telecom-tab').forEach(x=>x.classList.toggle('active',x===b));renderNetwork()}));renderNetwork();
 })();
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
