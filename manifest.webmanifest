@@ -2,15 +2,15 @@
   "id": "./",
   "name": "منصة شرف | نافذتك إلى العالم",
   "short_name": "منصة شرف",
-  "description": "منصة شرف الرقمية: نافذتك إلى العالم للخدمات والمعلومات والأسعار والأخبار",
+  "description": "منصة شرف الرقمية — نافذتك إلى العالم",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#061322",
-  "theme_color": "#082c50",
+  "background_color": "#020b1c",
+  "theme_color": "#031936",
   "icons": [
     {
       "src": "icon-sharaf-512.png",

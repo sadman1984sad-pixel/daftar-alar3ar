@@ -102,65 +102,100 @@ footer{color:#789ab5;border-top:1px solid #123b5b;margin-top:18px}
 @media(max-width:650px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tabs button{font-size:12px;padding:9px 5px;min-height:43px}#home .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#home .home-hero{padding:19px 15px}#home .home-hero h2{font-size:23px}}
 @media(max-width:390px){.brand-logo{width:68px;height:68px;flex-basis:68px}header h1{font-size:19px}#home .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .home-actions{grid-template-columns:1fr 1fr}}
 
+
+/* ===== v27: Reference-matched Sharaf mobile platform ===== */
+:root{--bg:#020b1c;--card:#071d39;--ink:#f3f8ff;--muted:#a9c4dc;--line:#1769ad;--blue:#06244a;--blue2:#087dc2;--soft:#0a2a50}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 50% 0%,#0b2e62 0%,#03132c 48%,#010817 100%);padding-bottom:94px;color:#f3f8ff}
+header{position:relative;overflow:hidden;border-radius:0 0 28px 28px;padding:17px 16px 17px;background:#03132c url('./sharaf-world-header.jpg') center 52%/cover no-repeat;border:0;border-bottom:2px solid #087dc2;box-shadow:0 12px 30px #0009;min-height:310px}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#020b1cbb 0%,#03132c55 48%,#03132ce8 100%);pointer-events:none}
+header>*{position:relative;z-index:1}.brand-head{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:start;gap:8px;max-width:1050px;margin:0 auto;text-align:center}
+.brand-logo{grid-column:1;grid-row:1;width:82px;height:82px;object-fit:contain;flex:initial;border-radius:50%;border:2px solid #8bcfff;box-shadow:0 0 17px #00bfff88;background:#061a35aa}
+.brand-title{grid-column:2;grid-row:1;align-self:center;text-align:center;min-width:0;padding-top:4px}.brand-title h1{font-size:clamp(25px,6vw,43px);font-weight:900;margin:0;color:#f5fbff;text-shadow:0 2px 9px #00152d}.brand-title h1 b{color:#2fe2fa}.brand-title p{font-size:clamp(15px,3.8vw,23px);font-weight:800;color:#fff;margin:8px 0 0;text-shadow:0 2px 8px #00152d}
+.top-actions{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:9px;align-items:flex-start}.top-icon{position:relative;width:55px;height:55px;padding:0;border-radius:18px;background:linear-gradient(145deg,#0a3c72,#041a38);border:1px solid #1989d7;box-shadow:0 0 12px #008cff44;font-size:27px;color:white}.top-icon.notification i{position:absolute;top:-5px;right:-5px;border-radius:50%;background:#e72d43;color:white;font-size:11px;font-style:normal;width:20px;height:20px;display:grid;place-items:center}
+.appearance-row{display:flex;justify-content:center;margin:82px 0 10px}.appearance-row button{width:100%;max-width:760px;min-height:52px;border-radius:18px;background:linear-gradient(100deg,#06234a,#0a2d5c);border:1px solid #1389d8;box-shadow:0 0 0 1px #2b9de755,0 0 17px #008cff25;color:#f5fbff;font-size:18px}
+.ratebox{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1050px;margin:0 auto}.rate{min-height:102px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#06234aee,#03162fee);border:1.5px solid #1488d2;border-radius:23px;padding:12px;box-shadow:inset 0 0 16px #008cff12,0 4px 16px #0007}.rate small{color:#dceeff;font-size:14px}.rate strong{color:#31e0f6;font-size:clamp(18px,4vw,27px);margin-top:6px}.rate-source{grid-column:1}.rate-value{grid-column:2}
+main{max-width:1050px;padding:12px 12px 24px}.panel{scroll-margin-top:10px}.home-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.service-tile{position:relative;overflow:hidden;min-width:0;min-height:112px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;border-radius:22px;background:linear-gradient(145deg,#0a2d59 0%,#03152f 85%);border:1.5px solid #1689d8;color:#f5fbff;box-shadow:inset 0 0 15px #168cff18,0 5px 13px #0008;font-size:clamp(12px,3.1vw,16px)}.service-tile:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #67caff20;pointer-events:none}.service-tile .tile-icon{font-size:clamp(25px,7vw,39px);line-height:1.05;color:#35dafa;filter:drop-shadow(0 0 8px #009fff88)}.service-tile strong{line-height:1.35;font-size:inherit}.service-tile.featured{border:2px solid #36e4ff;box-shadow:0 0 7px #12cfff,0 0 22px #078cff77,inset 0 0 17px #13aaff25}.service-tile:active{transform:scale(.975)}
+.home-payment{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;align-items:center;gap:9px;margin:12px 0 15px;padding:13px;border:1.5px solid #1489d6;border-radius:22px;background:linear-gradient(110deg,#061b3a,#082c58);box-shadow:0 0 18px #008cff24}.home-payment>a{grid-column:1;grid-row:1;display:block;border:2px solid #38dfff;border-radius:17px;padding:5px;box-shadow:0 0 14px #00bfff77}.home-payment>a img{display:block;width:100%;height:auto;border-radius:10px}.payment-copy{grid-column:2;grid-row:1;text-align:center;min-width:0}.payment-copy h2{font-size:clamp(16px,4vw,24px);margin:0 0 6px;color:#35e2f6}.payment-copy p{font-size:12px;line-height:1.7;margin:4px 0;color:#e3efff}.payment-copy strong{font-size:13px;color:#fff}.payment-mark{grid-column:3;grid-row:1;text-align:center;color:#f1f8ff;font-size:14px;font-weight:900}.payment-mark span{display:block;color:#2de3fa;font-size:29px;text-shadow:0 0 10px #00cfff}.home-note{margin:10px 0;padding:12px;border:1px solid #145b92;border-radius:15px;background:#071e3a;color:#bfd8ed;font-size:12px;line-height:1.8}.home-note strong{color:#35e0f5}
+.compact-services{margin-top:14px}.compact-services .service-tile{min-height:100px}.card{background:linear-gradient(145deg,#0a2548,#04162e);border:1px solid #1766a4;border-radius:19px;color:#f1f8ff;box-shadow:0 8px 24px #0006}h2{color:#39dff6}input,select,textarea{background:#04162d;border-color:#1766a4;color:#fff}.tablewrap{background:#04162d;border-color:#1766a4}th{background:#0b315a;color:#e6f7ff}td{color:#eaf5ff}.result{background:#0a3158;color:#effaff;border:1px solid #176eaa}.tabs button{background:#09284d;border:1px solid #1768a9;color:white}
+.bottom-nav{position:fixed;z-index:50;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:8px 5px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#031936f5,#020d20 88%);border-top:2px solid #087fc8;box-shadow:0 -7px 22px #008cff35}.bottom-nav button{min-width:0;min-height:70px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:13px;background:transparent;color:#dceeff;box-shadow:none;font-size:12px}.bottom-nav button+button{border-right:1px solid #1c6da8;border-radius:0}.bottom-nav button span{font-size:27px;line-height:1.1;color:#e8f7ff}.bottom-nav button b{font-size:12px}.bottom-nav button.active{background:radial-gradient(ellipse at 50% 0%,#0d72bd99,#05234b55 75%,transparent);color:#45e5ff;box-shadow:0 -4px 18px #00bfff55,inset 0 2px #31dfff}.bottom-nav button.active span{font-size:32px;color:#44eaff;text-shadow:0 0 12px #00cfff}
+footer{padding-bottom:24px;color:#8daecb}
+@media(min-width:700px){header{min-height:340px}.brand-head{max-width:1000px}.home-service-grid{gap:13px}.service-tile{min-height:130px}.home-payment{grid-template-columns:110px 1fr 100px}}
+@media(max-width:430px){header{min-height:300px;padding:13px 11px 14px}.brand-head{grid-template-columns:70px minmax(0,1fr) 62px;gap:5px}.brand-logo{width:66px;height:66px}.brand-title h1{font-size:25px}.brand-title p{font-size:15px}.top-icon{width:48px;height:48px;border-radius:15px;font-size:24px}.appearance-row{margin-top:82px}.rate{min-height:91px;border-radius:18px;padding:8px 5px}.rate small{font-size:12px}.rate strong{font-size:18px}.home-service-grid{gap:8px}.service-tile{min-height:98px;border-radius:18px}.home-payment{grid-template-columns:72px minmax(0,1fr) 48px;gap:6px;padding:9px}.payment-copy p{font-size:10px}.payment-copy strong{font-size:11px}.payment-mark{font-size:11px}.payment-mark span{font-size:23px}.bottom-nav button{min-height:63px}.bottom-nav button span{font-size:24px}.bottom-nav button b{font-size:10px}}
+@media(max-width:360px){.brand-head{grid-template-columns:58px minmax(0,1fr) 54px}.brand-logo{width:55px;height:55px}.brand-title h1{font-size:22px}.brand-title p{font-size:13px}.top-icon{width:43px;height:43px}.service-tile{min-height:91px}.service-tile strong{font-size:11px}}
+@media print{.bottom-nav{display:none!important}body{padding-bottom:0}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="brand-head">
-    <img class="brand-logo" src="./sharaf-transparent.png" alt="شعار عبد الرحمن شرف">
+    <img class="brand-logo" src="./sharaf-transparent.png" alt="شعار منصة شرف">
     <div class="brand-title">
-      <h1>منصة شرف</h1>
-      <p>نافذتك إلى العالم — منصة رقمية متكاملة</p>
+      <h1><span>منصة</span> <b>شرف</b></h1>
+      <p>نافذتك إلى العالم</p>
+    </div>
+    <div class="top-actions no-print">
+      <button type="button" class="top-icon" data-tab="services" aria-label="القائمة">☰</button>
+      <button type="button" class="top-icon notification" data-tab="news" aria-label="الإشعارات">♧<i>2</i></button>
     </div>
   </div>
-  <div class="row no-print" style="margin-top:12px;justify-content:flex-start"><button type="button" class="secondary" id="themeToggle">🌙 المظهر الداكن</button></div>
+  <div class="appearance-row no-print"><button type="button" id="themeToggle">☀️ المظهر الساطع</button></div>
   <div class="ratebox">
-    <div class="rate"><small>سعر الصرف المعتمد</small><strong id="activeRate">—</strong></div>
-    <div class="rate"><small>مصدر السعر المختار</small><strong id="activeType">السوق الموازية</strong></div>
+    <div class="rate rate-source"><small>مصدر السعر المختار</small><strong id="activeType">السوق الموازية</strong></div>
+    <div class="rate rate-value"><small>سعر الصرف المعتمد</small><strong id="activeRate">—</strong></div>
   </div>
 </header>
 <main>
   <section id="home" class="panel active">
-    <div class="home-hero">
-      <div class="eyebrow">SHARAF PLATFORM • منصة شرف</div>
-      <h2>أهلاً بك في منصة شرف<br>نافذتك إلى العالم</h2>
-      <p>منصة رقمية تجمع الخدمات والمعلومات والأسعار والأخبار من مكان واحد، لتكون نافذتك إلى العالم.</p>
-      <div class="home-actions">
-        <button type="button" data-tab="products">🛒 شرف الأسعار السورية</button>
-        <button type="button" data-tab="rates">💱 أسعار الصرف</button>
-        <button type="button" data-tab="news">📰 آخر الأخبار</button>
-      </div>
-    </div>
-    <div class="home-section-title"><h2>اكتشف أقسام شرف</h2><span class="hint">خدماتك في مكان واحد</span></div>
-    <div class="service-grid">
-      <button type="button" class="service-tile" data-tab="products"><span class="tile-icon">🛍️</span><strong>شرف الأسعار السورية</strong></button>
-      <button type="button" class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب</strong></button>
-      <button type="button" class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>الأخبار</strong></button>
-      <button type="button" class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات</strong></button>
-      <button type="button" class="service-tile" data-tab="calc"><span class="tile-icon">🧮</span><strong>حاسبة الأرباح</strong></button>
-      <button type="button" class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
+    <div class="service-grid home-service-grid">
+      <button type="button" class="service-tile" data-tab="home"><span class="tile-icon">⌂</span><strong>الرئيسية</strong></button>
+      <button type="button" class="service-tile featured" data-tab="products"><span class="tile-icon">🛒</span><strong>شرف الأسعار السورية</strong></button>
+      <button type="button" class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>سعر الصرف</strong></button>
+      <button type="button" class="service-tile" data-tab="history"><span class="tile-icon">▤◷</span><strong>سجل الأسعار</strong></button>
+      <button type="button" class="service-tile" data-tab="calc"><span class="tile-icon">🧮⚙️</span><strong>الحاسبة المتطورة</strong></button>
+      <button type="button" class="service-tile" data-tab="convert"><span class="tile-icon">▦🪙</span><strong>محول العملات</strong></button>
+      <button type="button" class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
       <button type="button" class="service-tile" data-tab="prayer"><span class="tile-icon">🕌</span><strong>أوقات الصلاة</strong></button>
-      <button type="button" class="service-tile" data-tab="wisdom"><span class="tile-icon">🌙</span><strong>التقويم والحكمة</strong></button>
-      <button type="button" class="service-tile" data-tab="backup"><span class="tile-icon">📁</span><strong>النسخ والتصدير</strong></button>
-      <button type="button" class="service-tile" data-tab="shamcash"><span class="tile-icon">📲</span><strong>الدفع الإلكتروني</strong></button>
-      <button type="button" class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
+      <button type="button" class="service-tile" data-tab="news"><span class="tile-icon">▤</span><strong>الأخبار</strong></button>
+      <button type="button" class="service-tile" data-tab="shamcash"><span class="tile-icon">▣💲</span><strong>شام كاش - طريقة الدفع</strong></button>
+      <button type="button" class="service-tile" data-tab="wisdom"><span class="tile-icon">▦</span><strong>التقويم والحكمة</strong></button>
+      <button type="button" class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات اليومية</strong></button>
     </div>
-    <div class="home-note"><strong>منصة شرف — نافذتك إلى العالم</strong><br>نعمل على تطوير المنصة تدريجياً مع الحفاظ على بيانات المواد والأسعار المحفوظة على جهازك. بعض الخدمات تحتاج إلى اتصال بالإنترنت لتحديث بياناتها.</div>
+    <div class="home-payment card">
+      <div class="payment-mark"><strong>شام<br>كاش</strong><span>◆</span></div>
+      <div class="payment-copy"><h2>❞ الدفع عبر شام كاش</h2><p>امسح رمز QR لإتمام عملية الدفع عبر تطبيق شام كاش.</p><strong>عبد الرحمن عبد الكريم شرف</strong></div>
+      <a href="./sham-cash-qr.jpg" target="_blank" rel="noopener" aria-label="فتح رمز شام كاش"><img src="./sham-cash-qr.jpg" alt="رمز الدفع الحقيقي عبر شام كاش"></a>
+    </div>
+    <div class="home-note"><strong>منصة شرف — نافذتك إلى العالم</strong><br>كل ما تحتاجه من أسعار ومعلومات وخدمات في مكان واحد.</div>
   </section>
-  <div class="tabs no-print">
-    <button class="active" data-tab="home">الرئيسية</button>
-    <button data-tab="products">شرف الأسعار السورية</button>
-    <button data-tab="rates">سعر الصرف</button>
-    <button data-tab="history">سجل الأسعار</button>
-    <button data-tab="calc">الحاسبة المتطورة</button>
-    <button data-tab="convert">محول العملات</button>
-    <button data-tab="backup">النسخ والتصدير</button>
-    <button data-tab="prayer">أوقات الصلاة</button>
-    <button data-tab="news">الأخبار</button>
-    <button data-tab="matches">المباريات اليومية</button>
-    <button data-tab="wisdom">التقويم والحكمة</button>
-    <button data-tab="shamcash">شام كاش – طريقة الدفع</button>
-  </div>
+
+  <section id="services" class="panel">
+    <div class="card"><h2>خدمات منصة شرف</h2><p class="hint">اختر الخدمة التي تريد الوصول إليها.</p><div class="service-grid compact-services">
+      <button class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب</strong></button>
+      <button class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
+      <button class="service-tile" data-tab="calc"><span class="tile-icon">🧮</span><strong>الحاسبة</strong></button>
+      <button class="service-tile" data-tab="prayer"><span class="tile-icon">🕌</span><strong>أوقات الصلاة</strong></button>
+      <button class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات</strong></button>
+      <button class="service-tile" data-tab="wisdom"><span class="tile-icon">🌙</span><strong>التقويم والحكمة</strong></button>
+    </div></div>
+  </section>
+
+  <section id="more" class="panel">
+    <div class="card"><h2>المزيد من منصة شرف</h2><div class="service-grid compact-services">
+      <button class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>الأخبار</strong></button>
+      <button class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
+      <button class="service-tile" data-tab="shamcash"><span class="tile-icon">📲</span><strong>شام كاش</strong></button>
+      <button class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
+    </div></div>
+  </section>
+
+  <nav class="bottom-nav no-print" aria-label="التنقل الرئيسي">
+    <button type="button" data-tab="news"><span>▤</span><b>الأخبار</b></button>
+    <button type="button" data-tab="products"><span>◆</span><b>الأسعار</b></button>
+    <button type="button" data-tab="home" class="active"><span>◎</span><b>المنصة</b></button>
+    <button type="button" data-tab="services"><span>⚙</span><b>الخدمات</b></button>
+    <button type="button" data-tab="more"><span>⠿</span><b>المزيد</b></button>
+  </nav>
 
   <section id="products" class="panel">
     <div class="card no-print">
@@ -557,7 +592,7 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 $('copyrightYear').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
 $('printBtn').onclick=()=>window.print();
 (async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};applyTheme(settings.theme||'light');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
 </script>
