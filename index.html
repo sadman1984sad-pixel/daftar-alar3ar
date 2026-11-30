@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1456a0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
-<title>تطبيق الأسعار السورية شرف</title>
+<title>شرف | نافذتك إلى سوريا</title>
 <style>
 :root{--blue:#102f59;--blue2:#1768b5;--bg:#edf3fb;--card:#fff;--ink:#14243a;--muted:#657891;--line:#d7e2f0;--red:#b42318;--soft:#e5effb}
 body[data-theme="dark"]{--blue:#071a33;--blue2:#155da5;--bg:#07111f;--card:#101f34;--ink:#edf4ff;--muted:#a9bbd3;--line:#263b58;--soft:#142d4b}
@@ -57,6 +57,51 @@ td .actions{display:flex;gap:5px}td button{padding:7px 9px;font-size:12px}
 @media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{display:none!important}#products.panel{display:block!important}.card{border:0;box-shadow:none;padding:0}.tablewrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:5px}}
 
 .match-versus{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:8px;align-items:center;text-align:center}.match-team{min-width:0}.team-profile-trigger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:116px;padding:9px 5px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}.team-crest{width:48px;height:48px;object-fit:contain}.team-country{font-size:19px;line-height:1.1}.team-profile-trigger strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}.team-profile-trigger small{font-size:10px;color:var(--muted);font-weight:400}.team-profile{margin-top:7px;padding:9px;border-radius:9px;background:var(--soft);border:1px solid var(--line);text-align:right;font-size:12px;line-height:1.8}.match-score{font-size:19px;text-align:center}.match-state{margin:9px 0 0;font-weight:700}@media(max-width:380px){.match-versus{grid-template-columns:minmax(0,1fr) 55px minmax(0,1fr);gap:4px}.team-crest{width:40px;height:40px}.team-profile-trigger{min-height:108px}.team-profile-trigger strong{font-size:12px}}
+
+/* ===== SHARAF PLATFORM HOME: premium midnight-blue identity ===== */
+:root{--blue:#082c50;--blue2:#087fb9;--bg:#061322;--card:#0b2036;--ink:#edf8ff;--muted:#9db7cc;--line:#17496b;--soft:#102d49}
+body{background:radial-gradient(ellipse at 50% -18%,#123d61 0%,#071a2d 46%,#030b14 100%);color:var(--ink);padding-bottom:20px}
+header{background:linear-gradient(125deg,#03101f 0%,#082b4b 58%,#07547d 100%);border-bottom:1px solid #147eaa;box-shadow:0 12px 38px #0008;padding:18px 16px 16px}
+.brand-head{max-width:1050px;margin:auto;justify-content:flex-start}
+.brand-logo{width:84px;height:84px;flex-basis:84px;filter:drop-shadow(0 0 14px #00c7ff55)}
+header h1{font-size:clamp(22px,4vw,30px);color:#45d9f4}
+header p{color:#d4efff;font-size:14px;font-weight:700}
+main{max-width:1050px;padding:14px}
+.ratebox{max-width:1050px;margin:15px auto 0}
+.rate{background:#071b2dcc;border:1px solid #1b6386;border-radius:15px}
+.rate small{color:#a7d9ed}.rate strong{color:#45d8f3}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0 18px}
+.tabs button{background:#0b2540;color:#dff4ff;border:1px solid #155477;border-radius:13px;min-height:45px;box-shadow:0 5px 14px #0004}
+.tabs button.active{background:linear-gradient(135deg,#087fba,#07518b);border-color:#36d6f3;outline:1px solid #36d6f344;color:#fff;box-shadow:0 0 18px #00bfff33}
+.card{background:linear-gradient(145deg,#0c2540,#081a2d);border:1px solid #164b70;border-radius:18px;box-shadow:0 8px 24px #0004;color:var(--ink)}
+h2{color:#45d8f3}
+.hint,label,.stat{color:#9db8d0}
+input,select,textarea{background:#06182a;border-color:#1a5276;color:#f0faff}
+input::placeholder{color:#7593ad}
+button,.btn{background:linear-gradient(135deg,#087fba,#07518c);border:1px solid #168cc4;color:#fff;border-radius:12px}
+button.secondary{background:#102e4b!important;color:#d9f5ff!important;border:1px solid #1b6388!important}
+button.danger{background:#53252d!important;color:#ffe7e9!important}
+.tablewrap{background:#071a2c;border-color:#16476b}
+th{background:#103453;color:#d9f7ff}td{color:#e8f4ff}
+.result{background:#103553;color:#dff8ff;border:1px solid #1b668c}
+#home .home-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#06182b,#0a3153 62%,#075c83);border:1px solid #147caf;border-radius:22px;padding:23px 19px;margin:0 0 15px;box-shadow:0 12px 34px #0005}
+#home .home-hero:after{content:'شرف';position:absolute;left:12px;bottom:-32px;font-size:112px;font-weight:900;color:#5bdfff0b;pointer-events:none}
+#home .eyebrow{color:#48d9f4;font-size:12px;font-weight:800;letter-spacing:1px}
+#home .home-hero h2{font-size:27px;line-height:1.55;margin:8px 0;color:#fff}
+#home .home-hero p{color:#c5dced;line-height:1.95;margin:0;max-width:680px;font-size:14px}
+#home .home-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
+#home .home-actions button{background:#0a4168;border:1px solid #1c8cbd;min-height:48px}
+#home .home-section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+#home .home-section-title h2{font-size:18px;margin:0}
+#home .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#home .service-tile{min-height:100px;background:linear-gradient(145deg,#0d2c49,#071a2d);border:1px solid #15547a;border-radius:17px;color:#e9f8ff;padding:13px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:13px}
+#home .service-tile .tile-icon{font-size:25px;filter:drop-shadow(0 0 8px #00c8ff66)}
+#home .home-note{margin-top:14px;padding:14px;border-radius:16px;background:#09243b;border:1px solid #155477;color:#bcd8ec;line-height:1.9;font-size:13px}
+#home .home-note strong{color:#42d8f4}
+footer{color:#789ab5;border-top:1px solid #123b5b;margin-top:18px}
+@media(max-width:650px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tabs button{font-size:12px;padding:9px 5px;min-height:43px}#home .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#home .home-hero{padding:19px 15px}#home .home-hero h2{font-size:23px}}
+@media(max-width:390px){.brand-logo{width:68px;height:68px;flex-basis:68px}header h1{font-size:19px}#home .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .home-actions{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -64,8 +109,8 @@ td .actions{display:flex;gap:5px}td button{padding:7px 9px;font-size:12px}
   <div class="brand-head">
     <img class="brand-logo" src="./sharaf-transparent.png" alt="شعار عبد الرحمن شرف">
     <div class="brand-title">
-      <h1>تطبيق الأسعار السورية شرف</h1>
-      <p>إدارة أسعار المواد بالدولار والليرة السورية</p>
+      <h1>شرف | الأسعار السورية</h1>
+      <p>نافذتك إلى سوريا — منصة رقمية متكاملة</p>
     </div>
   </div>
   <div class="row no-print" style="margin-top:12px;justify-content:flex-start"><button type="button" class="secondary" id="themeToggle">🌙 المظهر الداكن</button></div>
@@ -75,8 +120,36 @@ td .actions{display:flex;gap:5px}td button{padding:7px 9px;font-size:12px}
   </div>
 </header>
 <main>
+  <section id="home" class="panel active">
+    <div class="home-hero">
+      <div class="eyebrow">SHARAF PLATFORM • منصة شرف الرقمية</div>
+      <h2>أهلاً بك في شرف<br>نافذتك إلى سوريا</h2>
+      <p>منصة واحدة تجمع الأسعار وأسعار الصرف والأخبار والخدمات اليومية، لتصل إلى ما تحتاجه بسهولة ومن مكان واحد.</p>
+      <div class="home-actions">
+        <button type="button" data-tab="products">🛒 تصفح الأسعار</button>
+        <button type="button" data-tab="rates">💱 أسعار الصرف</button>
+        <button type="button" data-tab="news">📰 آخر الأخبار</button>
+      </div>
+    </div>
+    <div class="home-section-title"><h2>اكتشف أقسام شرف</h2><span class="hint">خدماتك في مكان واحد</span></div>
+    <div class="service-grid">
+      <button type="button" class="service-tile" data-tab="products"><span class="tile-icon">🛍️</span><strong>أسعار المواد</strong></button>
+      <button type="button" class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب</strong></button>
+      <button type="button" class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>الأخبار</strong></button>
+      <button type="button" class="service-tile" data-tab="matches"><span class="tile-icon">⚽</span><strong>المباريات</strong></button>
+      <button type="button" class="service-tile" data-tab="calc"><span class="tile-icon">🧮</span><strong>حاسبة الأرباح</strong></button>
+      <button type="button" class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
+      <button type="button" class="service-tile" data-tab="prayer"><span class="tile-icon">🕌</span><strong>أوقات الصلاة</strong></button>
+      <button type="button" class="service-tile" data-tab="wisdom"><span class="tile-icon">🌙</span><strong>التقويم والحكمة</strong></button>
+      <button type="button" class="service-tile" data-tab="backup"><span class="tile-icon">📁</span><strong>النسخ والتصدير</strong></button>
+      <button type="button" class="service-tile" data-tab="shamcash"><span class="tile-icon">📲</span><strong>الدفع الإلكتروني</strong></button>
+      <button type="button" class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
+    </div>
+    <div class="home-note"><strong>شرف — نافذتك إلى سوريا</strong><br>نعمل على تطوير المنصة تدريجياً مع الحفاظ على بيانات المواد والأسعار المحفوظة على جهازك. بعض الخدمات تحتاج إلى اتصال بالإنترنت لتحديث بياناتها.</div>
+  </section>
   <div class="tabs no-print">
-    <button class="active" data-tab="products">المواد والأسعار</button>
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="products">المواد والأسعار</button>
     <button data-tab="rates">سعر الصرف</button>
     <button data-tab="history">سجل الأسعار</button>
     <button data-tab="calc">الحاسبة المتطورة</button>
@@ -89,7 +162,7 @@ td .actions{display:flex;gap:5px}td button{padding:7px 9px;font-size:12px}
     <button data-tab="shamcash">شام كاش – طريقة الدفع</button>
   </div>
 
-  <section id="products" class="panel active">
+  <section id="products" class="panel">
     <div class="card no-print">
       <div class="row"><h2 id="formTitle">إضافة مادة جديدة</h2><button class="secondary" id="clearForm" type="button">تفريغ الحقول</button></div>
       <input type="hidden" id="editId">
@@ -273,9 +346,9 @@ td .actions{display:flex;gap:5px}td button{padding:7px 9px;font-size:12px}
     <div class="card" style="text-align:center">
       <h2>الدفع عبر شام كاش</h2>
       <p class="hint">امسح رمز QR لإتمام عملية الدفع عبر تطبيق شام كاش.</p>
-      <p><strong>اسم الحساب: عبدالرحمن الكريم شرف</strong></p>
+      <p><strong>اسم الحساب: عبد الرحمن عبد الكريم شرف</strong></p>
       <a href="./sham-cash-qr.jpg" target="_blank" rel="noopener" title="فتح رمز QR بالحجم الكامل">
-        <img src="./sham-cash-qr.jpg" alt="رمز الدفع عبر شام كاش – عبدالرحمن الكريم شرف"
+        <img src="./sham-cash-qr.jpg" alt="رمز الدفع عبر شام كاش – عبد الرحمن عبد الكريم شرف"
              style="display:block;width:min(100%,380px);height:auto;margin:12px auto;border-radius:12px">
       </a>
       <p class="hint">اضغط على الرمز لفتحه بالحجم الكامل.</p>
@@ -484,7 +557,7 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 $('copyrightYear').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='news')refreshNews();if(b.dataset.tab==='matches'){refreshMatches();startLiveMatchRefresh()}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}});
 $('printBtn').onclick=()=>window.print();
 (async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};applyTheme(settings.theme||'light');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
 </script>

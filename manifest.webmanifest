@@ -1,16 +1,16 @@
 {
   "id": "./",
-  "name": "تطبيق الأسعار السورية شرف",
-  "short_name": "الأسعار شرف",
-  "description": "إدارة الأسعار والأرباح والمخزون وتصدير قوائم الأسعار",
+  "name": "شرف | نافذتك إلى سوريا",
+  "short_name": "شرف",
+  "description": "منصة شرف الرقمية: الأسعار وأسعار الصرف والأخبار والخدمات اليومية في سوريا",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#07111f",
-  "theme_color": "#102f59",
+  "background_color": "#061322",
+  "theme_color": "#082c50",
   "icons": [
     {
       "src": "icon-sharaf-512.png",
