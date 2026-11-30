@@ -358,6 +358,22 @@ body[data-theme="light"] .knowledge-hero{background:linear-gradient(145deg,#e5f4
   padding:12px 14px!important;
 }
 
+
+/* v38: responsive side settings drawer */
+.side-menu-backdrop{position:fixed;inset:0;background:rgba(0,8,20,.68);z-index:9998}
+.side-menu{position:fixed;z-index:9999;top:0;bottom:0;right:0;width:min(86vw,370px);overflow-y:auto;padding:18px 16px 28px;background:linear-gradient(160deg,#0b2c50,#06172d 72%);border-left:1px solid #27b9f2;box-shadow:-12px 0 36px #0009;transform:translateX(110%);transition:transform .25s ease;color:#eaf8ff}
+.side-menu.open{transform:translateX(0)}
+.side-menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 16px;border-bottom:1px solid #267eae;font-size:19px;color:#50dcf4}
+.side-menu-head button{width:40px;min-width:40px;padding:8px;background:#123d65;color:#fff;border:1px solid #258ec4;border-radius:10px}
+.side-menu-section{padding:14px 0;border-bottom:1px solid #19496c}
+.side-menu-section h3{font-size:14px;color:#58d9f4;margin:0 0 10px}
+.side-menu-action,.side-menu-link{display:block;width:100%;text-align:right;margin:7px 0;padding:12px 13px;border-radius:12px;border:1px solid #176d9d;background:#0c3156;color:#e9f8ff;font-size:14px}
+.side-menu-action{background:linear-gradient(120deg,#104875,#0b2b4d);font-weight:bold}
+.side-menu-footer{text-align:center;color:#82bad5;font-size:12px;padding:16px 0}
+body[data-theme="light"] .side-menu{background:linear-gradient(160deg,#eaf5ff,#d7eaff);color:#173c5b}
+body[data-theme="light"] .side-menu-link,body[data-theme="light"] .side-menu-action{background:#fff;color:#174b76;border-color:#8dc7e8}
+body[data-theme="light"] .side-menu-head button{background:#d5edff;color:#174b76}
+body.menu-open{overflow:hidden}
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -411,6 +427,25 @@ body[data-theme="light"] button.secondary{background:#e1effb!important;color:#17
 body[data-theme="light"] .calc-shell{background:#eaf4ff!important;border-color:#b8d1e7!important}
 body[data-theme="light"] .calc-screen{background:#fff!important;color:#18324f!important}
 body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8e5fb)!important;border-color:#78b8e2!important;color:#174b80!important;box-shadow:0 0 12px #47749b22!important}
+
+/* SHARAF v39 — larger, balanced brand lockup beside the logo */
+.brand-head{grid-template-columns:82px minmax(0,1fr) 44px !important;gap:5px !important;align-items:center !important}
+.brand-logo{width:78px !important;height:78px !important;flex-basis:78px !important}
+.brand-title{width:100% !important;min-width:0 !important;padding:0 !important}
+.brand-title h1{font-size:clamp(27px,7.6vw,36px) !important;line-height:1.22 !important;letter-spacing:0 !important;white-space:nowrap !important}
+.brand-title p{font-size:clamp(19px,5.3vw,25px) !important;line-height:1.28 !important;margin-top:7px !important;white-space:normal !important}
+@media(max-width:430px){
+ .brand-head{grid-template-columns:76px minmax(0,1fr) 42px !important;gap:4px !important}
+ .brand-logo{width:72px !important;height:72px !important;flex-basis:72px !important}
+ .brand-title h1{font-size:clamp(26px,7.4vw,32px) !important}
+ .brand-title p{font-size:clamp(18px,5.1vw,22px) !important}
+}
+@media(max-width:360px){
+ .brand-head{grid-template-columns:66px minmax(0,1fr) 38px !important;gap:3px !important}
+ .brand-logo{width:62px !important;height:62px !important;flex-basis:62px !important}
+ .brand-title h1{font-size:clamp(23px,7vw,27px) !important}
+ .brand-title p{font-size:clamp(16px,4.8vw,19px) !important}
+}
 </style>
 
 </head>
@@ -423,19 +458,47 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <p>نافذتك إلى العالم</p>
     </div>
     <div class="top-actions no-print">
-      <button type="button" class="top-icon" data-tab="services" aria-label="القائمة">☰</button>
+      <button type="button" class="top-icon" id="sideMenuToggle" aria-label="فتح القائمة الجانبية" aria-expanded="false">☰</button>
       <button type="button" class="top-icon notification" data-tab="notifications" aria-label="الإشعارات" title="مركز الإشعارات">♧</button>
     </div>
-  </div>
-  <div class="appearance-row no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <button type="button" id="themeToggle">☀️ المظهر الساطع</button>
-    <button type="button" id="languageToggle" aria-label="Switch language">🇬🇧 English</button>
   </div>
   <div class="ratebox">
     <div class="rate rate-source"><small>مصدر السعر المختار</small><strong id="activeType">السوق الموازية</strong></div>
     <div class="rate rate-value"><small>سعر الصرف المعتمد</small><strong id="activeRate">—</strong></div>
   </div>
 </header>
+<div id="sideMenuBackdrop" class="side-menu-backdrop no-print" hidden></div>
+<aside id="sideMenu" class="side-menu no-print" aria-label="القائمة الجانبية" aria-hidden="true">
+  <div class="side-menu-head"><strong>إعدادات منصة شرف</strong><button type="button" id="sideMenuClose" aria-label="إغلاق القائمة">✕</button></div>
+  <div class="side-menu-section">
+    <h3>المظهر واللغة</h3>
+    <button type="button" id="themeToggle" class="side-menu-action">☀️ المظهر الساطع</button>
+    <button type="button" id="languageToggle" class="side-menu-action" aria-label="Switch language">🇬🇧 English</button>
+  </div>
+  <div class="side-menu-section">
+    <h3>الإعدادات والبيانات</h3>
+    <button type="button" class="side-menu-link" data-tab="rates">💱 إعدادات أسعار الصرف والذهب</button>
+    <button type="button" class="side-menu-link" data-tab="backup">💾 النسخ الاحتياطي ونقل البيانات</button>
+    <button type="button" class="side-menu-link" data-tab="notifications">🔔 مركز الإشعارات</button>
+  </div>
+  <div class="side-menu-section">
+    <h3>الوصول السريع إلى الأقسام</h3>
+    <button type="button" class="side-menu-link" data-tab="home">⌂ الرئيسية والمنصة</button>
+    <button type="button" class="side-menu-link" data-tab="news">📰 الأخبار والمعرفة</button>
+    <button type="button" class="side-menu-link" data-tab="products">◆ الأسعار والتجارة</button>
+    <button type="button" class="side-menu-link" data-tab="history">📈 سجل الأسعار</button>
+    <button type="button" class="side-menu-link" data-tab="calc">🧮 الحاسبة</button>
+    <button type="button" class="side-menu-link" data-tab="convert">🔄 محول العملات</button>
+    <button type="button" class="side-menu-link" data-tab="knowledge">🧠 موسوعة هل تعلم</button>
+    <button type="button" class="side-menu-link" data-tab="matches">⚽ المباريات</button>
+    <button type="button" class="side-menu-link" data-tab="prayer">🕌 أوقات الصلاة</button>
+    <button type="button" class="side-menu-link" data-tab="wisdom">🌙 التقويم والحكمة</button>
+    <button type="button" class="side-menu-link" data-tab="shamcash">▣ شام كاش</button>
+    <button type="button" class="side-menu-link" data-tab="services">⚙️ الخدمات</button>
+    <button type="button" class="side-menu-link" data-tab="more">⠿ المزيد</button>
+  </div>
+  <p class="side-menu-footer">منصة شرف — نافذتك إلى العالم</p>
+</aside>
 <main>
   <section id="home" class="panel active">
     <div class="portal-intro card">
@@ -738,11 +801,20 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
   <section id="backup" class="panel">
     <div class="card">
       <h2>النسخ الاحتياطي والتصدير والمشاركة</h2>
-      <p class="hint">النسخة الاحتياطية تشمل المواد والإعدادات وسجل تغييرات الأسعار. الاستعادة تضيف البيانات إلى الموجودة ولا تمسح موادك الحالية.</p>
+      <p class="hint">أنشئ ملفاً واحداً لنقل بيانات منصة شرف يدوياً بين هاتفين. يتضمن المواد والإعدادات وسجل الأسعار واللغة والمفضلة والبيانات المحفوظة محلياً.</p>
       <div class="row"><button id="shareList">مشاركة قائمة الأسعار</button><button class="secondary" id="whatsappList">إرسال عبر واتساب</button></div>
       <div class="row" style="margin-top:9px"><button class="secondary" id="downloadCsv">تصدير Excel (CSV)</button><button class="secondary" id="downloadPdf">تصدير PDF / طباعة</button></div>
-      <div class="row" style="margin-top:9px"><button class="secondary" id="exportJson">إنشاء نسخة احتياطية</button><button class="secondary" id="importBtn">استعادة / دمج نسخة</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
-      <div class="hint" id="backupMsg"></div>
+      <div class="row" style="margin-top:9px"><button id="exportJson">💾 إنشاء نسخة احتياطية كاملة</button><button class="secondary" id="importBtn">📥 اختيار ملف للاستعادة</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+      <div id="restorePreview" class="hint" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px">
+        <strong>معاينة ملف النسخة الاحتياطية</strong>
+        <div id="restoreDetails" style="margin:8px 0"></div>
+        <label for="restoreMode">طريقة الاستعادة</label>
+        <select id="restoreMode"><option value="merge">دمج آمن: إضافة المواد غير الموجودة فقط</option><option value="replace">استبدال كامل: حذف بيانات هذا الهاتف واستبدالها بالنسخة</option></select>
+        <p class="hint">الدمج لا يحذف بياناتك الحالية. الاستبدال الكامل يحتاج تأكيداً إضافياً، وسيُنزّل ملفاً احتياطياً لبيانات هذا الهاتف أولاً.</p>
+        <div class="row"><button id="confirmRestore">تأكيد الاستعادة</button><button id="cancelRestore" class="secondary">إلغاء</button></div>
+      </div>
+      <div class="hint" id="backupMsg" role="status" aria-live="polite"></div>
+      <p class="hint">ملاحظة: النقل يدوي؛ عند تعديل الأسعار على أحد الهاتفين، أنشئ نسخة جديدة وانقلها إلى الهاتف الآخر.</p>
     </div>
   </section>
 
@@ -903,13 +975,86 @@ function listText(){return ['قائمة الأسعار — '+new Date().toLocale
 $('shareList').onclick=async()=>{const text=listText();if(navigator.share){try{await navigator.share({title:'تطبيق الأسعار السورية شرف',text})}catch(e){}}else{await navigator.clipboard.writeText(text);$('backupMsg').textContent='تم نسخ القائمة. يمكنك لصقها في أي تطبيق.'}};
 $('whatsappList').onclick=()=>{const text=listText();window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
 $('downloadCsv').onclick=()=>{const rows=[['القسم','اسم المادة','فاتورة الشراء الأصلية ل.س','سعر الصرف وقت الشراء','تكلفة الشراء الحالية ل.س','قيمة الشراء الحالية دولار','نسبة الربح','قيمة الربح ل.س','مبيع ل.س','مبيع دولار','جملة الطرد ل.س','جملة الطرد دولار','كمية الطرد','ملاحظات'],...products.map(p=>[p.category||'عام',p.name,p.invoicePurchaseSyp,p.purchaseRateAtEntry,p.purchaseSyp,rate()>0?p.purchaseSyp/rate():0,p.profitPercent,Number(p.retailSyp||0)-Number(p.purchaseSyp||0),p.retailSyp,p.retailUsd,p.wholesaleSyp,p.wholesaleUsd,p.packQty,p.notes])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('prices.csv',csv,'text/csv;charset=utf-8')};
-$('exportJson').onclick=()=>download('sharaf-prices-backup.json',JSON.stringify({app:'Sharaf Syrian Prices',version:15,createdAt:new Date().toISOString(),products,settings,history:getHistory()},null,2),'application/json');
+async function makeBackupPayload(){
+  const storage={};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k && k!=='daftar_pre_restore_backup') storage[k]=localStorage.getItem(k);
+  }
+  return {format:'sharaf-platform-backup',schemaVersion:1,app:'منصة شرف',createdAt:new Date().toISOString(),products:await tx('readonly',(s,res)=>{const r=s.getAll();r.onsuccess=()=>res(r.result)}),settings,history:getHistory(),localStorage:storage};
+}
+async function sha256(text){
+  if(!globalThis.crypto?.subtle) throw new Error('لا يمكن التحقق من سلامة الملف في هذا المتصفح. افتح المنصة عبر HTTPS ثم أعد المحاولة.');
+  const bytes=new TextEncoder().encode(text),hash=await crypto.subtle.digest('SHA-256',bytes);
+  return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function downloadBackup(prefix){
+  const payload=await makeBackupPayload(),canonical=JSON.stringify(payload),checksum=await sha256(canonical);
+  const envelope={...payload,integrity:{algorithm:'SHA-256',checksum}};
+  download(prefix+'-sharaf-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(envelope,null,2),'application/json;charset=utf-8');
+  return payload;
+}
+$('exportJson').onclick=async()=>{try{$('backupMsg').textContent='جارٍ تجهيز النسخة الكاملة والتحقق منها…';await downloadBackup('manual');$('backupMsg').textContent='تم إنشاء النسخة الاحتياطية الكاملة. انقل ملف JSON إلى الهاتف الآخر عبر واتساب أو Bluetooth أو Quick Share.'}catch(err){$('backupMsg').textContent='تعذر إنشاء النسخة: '+err.message}};
 $('downloadPdf').onclick=()=>{document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='products'));window.print()};
 $('exportHistory').onclick=()=>{const h=getHistory(),rows=[['التاريخ','المادة','التغيير','السعر السابق','السعر الجديد'],...h.map(x=>[new Date(x.date).toLocaleString('ar'),x.name,x.label,x.before,x.after])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('sharaf-price-history.csv',csv,'text/csv;charset=utf-8')};
 $('clearHistory').onclick=()=>{if(confirm('مسح سجل تغييرات الأسعار فقط؟ لن تتأثر المواد والأسعار الحالية.')){putHistory([]);renderHistory()}};
-function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+let pendingRestore=null;
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.products))throw Error('invalid');localStorage.setItem('daftar_pre_restore_backup',JSON.stringify({products,settings,history:getHistory(),savedAt:new Date().toISOString()}));let added=0;for(const p of data.products){const x={...p};delete x.id;await tx('readwrite',(s,res)=>{const r=s.add(x);r.onsuccess=()=>{added++;res()};r.onerror=()=>res()})}if(data.settings){settings={...settings,...data.settings};localStorage.setItem('daftar_settings',JSON.stringify(settings))}if(Array.isArray(data.history))putHistory([...data.history,...getHistory()]);await load();updateRateUI();$('backupMsg').textContent='تم دمج '+added+' مادة مع بياناتك الحالية دون حذفها. تم حفظ نسخة احتياطية قبل الاستعادة.'}catch{$('backupMsg').textContent='تعذر استعادة الملف. تأكد أنه ملف نسخة احتياطية صحيح.'}e.target.value=''};
+$('cancelRestore').onclick=()=>{pendingRestore=null;$('restorePreview').style.display='none';$('importFile').value='';$('backupMsg').textContent='تم إلغاء الاستعادة.'};
+$('importFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    if(f.size>25*1024*1024)throw new Error('حجم الملف أكبر من 25 ميغابايت.');
+    const data=JSON.parse(await f.text());
+    if(data.format!=='sharaf-platform-backup'||data.schemaVersion!==1||!Array.isArray(data.products)||!data.settings||!Array.isArray(data.history)||!data.localStorage||!data.integrity?.checksum)throw new Error('صيغة الملف غير مدعومة أو أن الملف غير مكتمل.');
+    const payload={format:data.format,schemaVersion:data.schemaVersion,app:data.app,createdAt:data.createdAt,products:data.products,settings:data.settings,history:data.history,localStorage:data.localStorage};
+    if(await sha256(JSON.stringify(payload))!==data.integrity.checksum)throw new Error('فشل فحص سلامة الملف؛ قد يكون تالفاً أو تم تعديله.');
+    if(data.products.some(x=>!x||typeof x!=='object'||typeof x.name!=='string'))throw new Error('تحتوي النسخة على سجل مواد غير صالح.');
+    pendingRestore=data;
+    $('restoreDetails').textContent='تاريخ النسخة: '+new Date(data.createdAt).toLocaleString('ar')+' — عدد المواد: '+data.products.length+' — سجلات تغييرات الأسعار: '+data.history.length;
+    $('restorePreview').style.display='block';
+    $('backupMsg').textContent='تم فحص الملف بنجاح. اختر طريقة الاستعادة ثم أكد العملية.';
+  }catch(err){pendingRestore=null;$('restorePreview').style.display='none';$('backupMsg').textContent='تعذر قبول النسخة: '+err.message}
+  e.target.value='';
+};
+$('confirmRestore').onclick=async()=>{
+  if(!pendingRestore)return;
+  const data=pendingRestore,mode=$('restoreMode').value;
+  if(mode==='replace'&&!confirm('تحذير: سيتم استبدال المواد والإعدادات وسجل الأسعار على هذا الهاتف. سيتم تنزيل نسخة من بيانات الهاتف الحالية أولاً. هل تريد المتابعة؟'))return;
+  const btn=$('confirmRestore');btn.disabled=true;
+  try{
+    await downloadBackup('before-restore');
+    if(mode==='replace'){
+      await tx('readwrite',(store,res,reject)=>{const r=store.clear();r.onsuccess=()=>res();r.onerror=()=>reject(r.error)});
+      for(const item of data.products) await tx('readwrite',(store,res,reject)=>{const r=store.put(item);r.onsuccess=()=>res();r.onerror=()=>reject(r.error)});
+      Object.keys(localStorage).forEach(k=>{if(k!=='daftar_pre_restore_backup')localStorage.removeItem(k)});
+      for(const [k,v] of Object.entries(data.localStorage))localStorage.setItem(k,v);
+      settings={...data.settings};localStorage.setItem('daftar_settings',JSON.stringify(settings));putHistory(data.history);
+      $('backupMsg').textContent='تم استبدال البيانات بنجاح. احتفظنا بملف احتياطي من بيانات هذا الهاتف قبل الاستعادة.';
+    }else{
+      const existing=await tx('readonly',(store,res)=>{const r=store.getAll();r.onsuccess=()=>res(r.result)});
+      const known=new Set(existing.map(x=>(String(x.category||'عام').trim().toLowerCase()+'|'+String(x.name||'').trim().toLowerCase())));
+      let added=0;
+      for(const item of data.products){
+        const key=String(item.category||'عام').trim().toLowerCase()+'|'+String(item.name||'').trim().toLowerCase();
+        if(known.has(key))continue;
+        const copy={...item};delete copy.id;
+        await tx('readwrite',(store,res,reject)=>{const r=store.add(copy);r.onsuccess=()=>res();r.onerror=()=>reject(r.error)});
+        known.add(key);added++;
+      }
+      if(data.settings){settings={...settings,...data.settings};localStorage.setItem('daftar_settings',JSON.stringify(settings))}
+      putHistory([...data.history,...getHistory()]);
+      for(const [k,v] of Object.entries(data.localStorage||{})){
+        if(k==='daftar_settings'||k==='daftar_price_history_v1'||k==='daftar_pre_restore_backup')continue;
+        if(localStorage.getItem(k)===null)localStorage.setItem(k,v);
+      }
+      $('backupMsg').textContent='اكتمل الدمج الآمن: أضيفت '+added+' مادة جديدة، وتُركت المواد الموجودة كما هي. تم حفظ نسخة من بيانات الهاتف قبل الدمج.';
+    }
+    pendingRestore=null;$('restorePreview').style.display='none';await load();updateRateUI();renderHistory();if(typeof applyTheme==='function')applyTheme(settings.theme||'dark');
+  }catch(err){$('backupMsg').textContent='تعذرت الاستعادة: '+err.message+' — لم يكتمل الإجراء.'}
+  finally{btn.disabled=false}
+};
 
 function applyTheme(theme){
   theme=theme==='light'?'light':'dark';
@@ -1050,6 +1195,15 @@ if ('serviceWorker' in navigator) {
 }
 $('copyrightYear').textContent=new Date().getFullYear();
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
+const sideMenu=$('sideMenu'),sideBackdrop=$('sideMenuBackdrop');
+function closeSideMenu(){sideMenu.classList.remove('open');sideMenu.setAttribute('aria-hidden','true');$('sideMenuToggle').setAttribute('aria-expanded','false');sideBackdrop.hidden=true;document.body.classList.remove('menu-open')}
+function openSideMenu(){sideBackdrop.hidden=false;requestAnimationFrame(()=>sideMenu.classList.add('open'));sideMenu.setAttribute('aria-hidden','false');$('sideMenuToggle').setAttribute('aria-expanded','true');document.body.classList.add('menu-open')}
+$('sideMenuToggle').addEventListener('click',openSideMenu);
+$('sideMenuClose').addEventListener('click',closeSideMenu);
+sideBackdrop.addEventListener('click',closeSideMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSideMenu()});
+document.querySelectorAll('#sideMenu [data-tab]').forEach(b=>b.addEventListener('click',closeSideMenu));
+
 $('printBtn').onclick=()=>window.print();
 (async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
 </script>
@@ -1106,7 +1260,15 @@ $('printBtn').onclick=()=>window.print();
     "إضافة إلى المفضلة":"Add to Favorites",
     "إزالة من المفضلة":"Remove from Favorites",
     "مشاركة ↗":"Share ↗",
-    "حدث في مثل هذا اليوم":"This Day in History"
+    "حدث في مثل هذا اليوم":"This Day in History",
+    "إعدادات منصة شرف":"Sharaf Platform Settings",
+    "المظهر واللغة":"Appearance & Language",
+    "الإعدادات والبيانات":"Settings & Data",
+    "الوصول السريع إلى الأقسام":"Quick Access to Sections",
+    "المظهر الساطع":"Light Mode",
+    "المظهر الداكن":"Dark Mode",
+    "مركز الإشعارات":"Notifications Center",
+    "النسخ الاحتياطي ونقل البيانات":"Backup & Data Transfer"
   };
   const originals = new WeakMap();
   function setLanguage(lang){
