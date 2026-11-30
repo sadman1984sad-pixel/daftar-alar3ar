@@ -325,6 +325,39 @@ body[data-theme="light"] .knowledge-hero{background:linear-gradient(145deg,#e5f4
 /* Slightly larger Sharaf identity on phones */
 @media(max-width:430px){.brand-title h1{font-size:clamp(27px,8vw,34px)!important}.brand-title p{font-size:clamp(19px,5.7vw,24px)!important}}
 
+
+/* SHARAF v34 — larger brand title and vertically stacked knowledge buttons */
+.brand-title h1{
+  font-size:clamp(32px,8vw,42px)!important;
+  line-height:1.3!important;
+}
+.brand-title p{
+  font-size:clamp(20px,5vw,27px)!important;
+  line-height:1.4!important;
+}
+.knowledge-tabs{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
+  overflow:visible!important;
+  width:100%!important;
+  padding:8px 0 14px!important;
+  scrollbar-width:none!important;
+}
+.knowledge-tabs button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:52px!important;
+  flex:none!important;
+  white-space:normal!important;
+  text-align:center!important;
+  font-size:15px!important;
+  padding:12px 14px!important;
+}
+
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -394,7 +427,10 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <button type="button" class="top-icon notification" data-tab="notifications" aria-label="الإشعارات" title="مركز الإشعارات">♧</button>
     </div>
   </div>
-  <div class="appearance-row no-print"><button type="button" id="themeToggle">☀️ المظهر الساطع</button></div>
+  <div class="appearance-row no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button type="button" id="themeToggle">☀️ المظهر الساطع</button>
+    <button type="button" id="languageToggle" aria-label="Switch language">🇬🇧 English</button>
+  </div>
   <div class="ratebox">
     <div class="rate rate-source"><small>مصدر السعر المختار</small><strong id="activeType">السوق الموازية</strong></div>
     <div class="rate rate-value"><small>سعر الصرف المعتمد</small><strong id="activeRate">—</strong></div>
@@ -1016,5 +1052,93 @@ $('copyrightYear').textContent=new Date().getFullYear();
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
 $('printBtn').onclick=()=>window.print();
 (async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
+</script>
+<script>
+
+// SHARAF v35 — Arabic / English interface switch
+(function(){
+  const translations = {
+    "نافذتك إلى العالم":"Your Window to the World",
+    "مصدر السعر المختار":"Selected Price Source",
+    "السوق الموازية":"Parallel Market",
+    "سعر الصرف المعتمد":"Approved Exchange Rate",
+    "المظهر الساطع":"Light Mode",
+    "المظهر الداكن":"Dark Mode",
+    "مرحباً بك في عالم شرف":"Welcome to Sharaf",
+    "منصة شرف — بوابتك إلى الخدمات والمعلومات":"Sharaf Platform — Your Gateway to Services and Information",
+    "اكتشف خدماتنا من مكان واحد، واختر القسم الذي تريد الوصول إليه.":"Discover our services in one place and choose the section you want.",
+    "الأسعار والتجارة":"Prices & Commerce",
+    "شرف الأسعار السورية":"Sharaf Syrian Prices",
+    "سجل الأسعار":"Price History",
+    "حاسبة الأرباح":"Profit Calculator",
+    "المال والاقتصاد":"Finance & Economy",
+    "الأخبار والمعرفة":"News & Knowledge",
+    "الخدمات اليومية":"Daily Services",
+    "الأخبار":"News",
+    "الأسعار":"Prices",
+    "المنصة":"Platform",
+    "الخدمات":"Services",
+    "المزيد":"More",
+    "خدمات منصة شرف":"Sharaf Platform Services",
+    "اختر الخدمة التي تريد الوصول إليها.":"Choose the service you want to access.",
+    "مركز إشعارات شرف":"Sharaf Notifications",
+    "لا توجد إشعارات جديدة":"No new notifications",
+    "العودة إلى المنصة":"Back to Platform",
+    "موسوعة شرف المعرفية":"Sharaf Knowledge Encyclopedia",
+    "🧠 هل تعلم؟":"🧠 Did You Know?",
+    "اكتشف كل يوم معلومة جديدة من اللغة والعالم والعلوم والتاريخ والحياة.":"Discover a new fact every day about language, the world, science, history and life.",
+    "🇬🇧 الإنجليزية":"🇬🇧 English",
+    "🌍 نوادر العالم":"🌍 World Curiosities",
+    "💎 معلومات نادرة":"💎 Rare Facts",
+    "📅 حدث اليوم":"📅 This Day in History",
+    "🔬 العلوم":"🔬 Science",
+    "🚀 الفضاء":"🚀 Space",
+    "🫀 جسم الإنسان":"🫀 Human Body",
+    "🏛️ التاريخ":"🏛️ History",
+    "🐋 الحيوان والطبيعة":"🐋 Animals & Nature",
+    "⚙️ التكنولوجيا":"⚙️ Technology",
+    "🧩 ألغاز وذكاء":"🧩 Puzzles & Brain Teasers",
+    "💡 أمور حياتية":"💡 Everyday Life",
+    "📊 الأرقام القياسية":"📊 Records",
+    "🧠 علم النفس":"🧠 Psychology",
+    "✨ معلومة اليوم":"✨ Fact of the Day",
+    "معلومة أخرى":"Another Fact",
+    "إضافة إلى المفضلة":"Add to Favorites",
+    "إزالة من المفضلة":"Remove from Favorites",
+    "مشاركة ↗":"Share ↗",
+    "حدث في مثل هذا اليوم":"This Day in History"
+  };
+  const originals = new WeakMap();
+  function setLanguage(lang){
+    const english = lang === "en";
+    document.documentElement.lang = english ? "en" : "ar";
+    document.documentElement.dir = english ? "ltr" : "rtl";
+    document.body.dataset.language = lang;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){
+      if(!originals.has(node)) originals.set(node,node.nodeValue);
+      const original=originals.get(node).trim();
+      if(!original) continue;
+      let translated=translations[original];
+      if(english && translated){
+        node.nodeValue=node.nodeValue.replace(original,translated);
+      } else if(!english){
+        const current=node.nodeValue.trim();
+        const reverse=Object.keys(translations).find(k=>translations[k]===current);
+        if(reverse) node.nodeValue=node.nodeValue.replace(current,reverse);
+        else if(originals.has(node)) node.nodeValue=originals.get(node);
+      }
+    }
+    const b=document.getElementById("languageToggle");
+    if(b) b.textContent=english ? "🇸🇦 العربية" : "🇬🇧 English";
+    localStorage.setItem("sharaf_language",lang);
+  }
+  window.sharafSetLanguage=setLanguage;
+  const button=document.getElementById("languageToggle");
+  if(button) button.addEventListener("click",()=>setLanguage(document.documentElement.lang==="ar"?"en":"ar"));
+  setLanguage(localStorage.getItem("sharaf_language")==="en"?"en":"ar");
+})();
+
 </script>
 </body></html>
