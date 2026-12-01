@@ -30,7 +30,7 @@ main{max-width:1050px;margin:auto;padding:14px}
 button,.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer;background:var(--blue);color:#fff}
 button.secondary{background:#e8f1fc;color:var(--blue)}button.danger{background:#fff0ee;color:var(--red)}
 .tabs button{white-space:normal;min-height:44px;line-height:1.35}.tabs button.active{background:var(--blue2);outline:2px solid #7ebaff}.card{box-shadow:0 5px 18px #102d5010}.tabs button{box-shadow:0 2px 8px #102d5012}
-.panel{display:none;position:relative;isolation:isolate}.panel.active{display:block}
+.panel{display:none;position:relative;isolation:isolate}.panel.active{display:block}main>.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #10251a08}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
 label{font-size:13px;color:var(--muted);display:block;margin:8px 0 5px}
@@ -961,8 +961,8 @@ footer{color:#b9d7ec!important}
 </style>
 
 
-<style id="sharaf-v73-precision-layout">
-/* v73: precise sizing and spacing for the approved reference layout; no feature changes */
+<style id="sharaf-v76-precision-layout">
+/* v76: preserved approved layout sizing and spacing for the approved reference layout; no feature changes */
 html{scroll-behavior:smooth}
 body{
   min-width:320px!important;
@@ -2493,7 +2493,19 @@ if(portalSearch){
  healthSearch?.addEventListener('input',renderHealth);renderHealth();
 })();
 
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.tab;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===target));if(target==='news')refreshNews();if(target==='matches'){refreshMatches();startLiveMatchRefresh()}window.scrollTo({top:0,behavior:'smooth'});}));
+function showSharafPanel(target){
+ const panels=[...document.querySelectorAll('main>.panel')];
+ if(!panels.some(panel=>panel.id===target))return false;
+ panels.forEach(panel=>{const selected=panel.id===target;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+ document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===target));
+ if(target==='news')refreshNews();
+ if(target==='matches'){refreshMatches();startLiveMatchRefresh();}
+ window.scrollTo({top:0,behavior:'smooth'});
+ return true;
+}
+// Keep exactly one section visible, including on the first load and after navigation.
+document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id==='home';panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)));
 const sideMenu=$('sideMenu'),sideBackdrop=$('sideMenuBackdrop');
 function closeSideMenu(){sideMenu.classList.remove('open');sideMenu.setAttribute('aria-hidden','true');$('sideMenuToggle').setAttribute('aria-expanded','false');sideBackdrop.hidden=true;document.body.classList.remove('menu-open')}
 function openSideMenu(){sideBackdrop.hidden=false;requestAnimationFrame(()=>sideMenu.classList.add('open'));sideMenu.setAttribute('aria-hidden','false');$('sideMenuToggle').setAttribute('aria-expanded','true');document.body.classList.add('menu-open')}
@@ -2600,7 +2612,7 @@ $('printBtn').onclick=()=>window.print();
  // SHARAF v50 — local cross-platform assistant, section search and direct navigation.
  const chat=$('assistantChat'),input=$('assistantInput');
  const tabNames={home:'الرئيسية',news:'شرف الأخبار',rates:'الاقتصاد والأسواق',products:'الأسعار والتجارة',history:'سجل الأسعار',calc:'الحاسبة والأرباح',convert:'محول العملات',knowledge:'موسوعة هل تعلم',matches:'المباريات',prayer:'أوقات الصلاة',wisdom:'التقويم والحكمة',shamcash:'شام كاش',services:'شرف الخدمات',telecom:'شرف الاتصالات',satellite:'ترددات الأقمار الصناعية',assistant:'مساعد شرف الذكي',education:'شرف التعليم',mythology:'عالم الأساطير والخيال',poetry:'ديوان الشعر',humanhistory:'تاريخ البشرية والحضارات',secrets:'الروايات والأسرار العالمية',folktales:'حكايات من العالم',recipes:'وصفاتي',planting:'متى تزرع؟',livestock:'تربية الدواجن والحيوانات',backup:'النسخ الاحتياطي ونقل البيانات',notifications:'مركز الإشعارات',more:'المزيد',worldprices:'الأسعار العالمية والمحلية',technology:'عالم التكنولوجيا',shopping:'دليل التسوق الذكي',government:'الخدمات الحكومية السورية',transport:'المواصلات والسفر',jobs:'فرص العمل والمنح',realestate:'دليل العقارات',weather:'الطقس والإرشاد الزراعي',budget:'الميزانية المنزلية',debts:'الديون والمستحقات',documents:'ماسح المستندات',marketplace:'سوق شرف المحلي'};
- function addMsg(text,who,tab){const el=document.createElement('div');el.className='assistant-message '+who;const p=document.createElement('p');p.textContent=text;el.append(p);if(tab&&tabNames[tab]){const b=document.createElement('button');b.type='button';b.className='assistant-open-section';b.textContent='فتح قسم «'+tabNames[tab]+'»';b.addEventListener('click',()=>{const target=document.querySelector('[data-tab="'+tab+'"]');if(target)target.click();else{document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab));window.scrollTo({top:0,behavior:'smooth'})}});el.append(b)}chat.append(el);chat.scrollTop=chat.scrollHeight}
+ function addMsg(text,who,tab){const el=document.createElement('div');el.className='assistant-message '+who;const p=document.createElement('p');p.textContent=text;el.append(p);if(tab&&tabNames[tab]){const b=document.createElement('button');b.type='button';b.className='assistant-open-section';b.textContent='فتح قسم «'+tabNames[tab]+'»';b.addEventListener('click',()=>{const target=document.querySelector('[data-tab="'+tab+'"]');if(target)target.click();else showSharafPanel(tab)});el.append(b)}chat.append(el);chat.scrollTop=chat.scrollHeight}
  function norm(v){return (v||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
  const routes=[
   {tab:'recipes',re:/وصف|طبخ|اكل|طعام|حلويات|مطبخ|كبسه|كبه|تبوله|مقلوبه/},
