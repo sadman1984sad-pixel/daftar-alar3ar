@@ -1,1 +1,1 @@
-sharaf-platform-v71
+const CACHE = "sharaf-platform-v72";
