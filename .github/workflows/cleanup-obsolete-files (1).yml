@@ -25,13 +25,12 @@ jobs:
 
           root = Path('.')
           files = [p for p in root.iterdir() if p.is_file()]
-
-          def version_key(name, pattern):
-              match = re.search(pattern, name, re.IGNORECASE)
-              if not match:
-                  return (-1, -1)
-              parts = match.group(1).split('.')
-              return tuple(int(x) for x in parts)
+def version_key(name, pattern):
+    match = re.search(pattern, name, re.IGNORECASE)
+    if not match or not match.group(1):
+        return (-1,)
+    parts = re.findall(r'\d+', match.group(1))
+    return tuple(int(x) for x in parts) if parts else (-1,)
 
           version_notes = [p for p in files if re.fullmatch(r'VERSION-v\d+(?:\.\d+)?\.txt', p.name, re.IGNORECASE)]
           readme_notes = [p for p in files if re.fullmatch(r'README-v\d+(?:\.\d+)?-AR\.txt', p.name, re.IGNORECASE)]
