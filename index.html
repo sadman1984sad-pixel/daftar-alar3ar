@@ -599,45 +599,6 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
  .brand-title h1{font-size:clamp(23px,7vw,27px) !important}
  .brand-title p{font-size:clamp(16px,4.8vw,19px) !important}
 }
-
-
-/* SHARAF v64 — safe mobile layout; CSS only, no script injection */
-@media screen and (max-width: 700px) {
-  html, body { width:100% !important; min-width:0 !important; max-width:100% !important; overflow-x:hidden !important; }
-  body { padding-bottom:calc(92px + env(safe-area-inset-bottom)) !important; }
-  header { width:100% !important; padding:12px 10px !important; border-radius:0 0 16px 16px !important; }
-  .brand-head { width:100% !important; max-width:100% !important; display:flex !important; align-items:center !important; gap:9px !important; }
-  .brand-logo { width:54px !important; height:54px !important; flex:0 0 54px !important; }
-  .brand-title { min-width:0 !important; max-width:100% !important; }
-  .brand-title h1 { font-size:clamp(19px,5vw,25px) !important; line-height:1.35 !important; white-space:normal !important; overflow-wrap:anywhere !important; }
-  main { width:100% !important; max-width:100% !important; min-width:0 !important; margin:0 auto !important; padding:10px !important; }
-  .ratebox { width:100% !important; max-width:100% !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important; }
-  .rate { min-width:0 !important; padding:8px !important; }
-  .rate strong { font-size:clamp(14px,4vw,18px) !important; overflow-wrap:anywhere !important; }
-  .portal-main-grid, .portal-tools-grid, .home-service-grid, .service-grid { width:100% !important; max-width:100% !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
-  .portal-card, .portal-tool, .service-tile { min-width:0 !important; max-width:100% !important; min-height:112px !important; padding:10px 7px !important; border-radius:14px !important; overflow-wrap:anywhere !important; }
-  .portal-card-icon { font-size:29px !important; line-height:1.1 !important; }
-  .portal-card strong { font-size:13px !important; line-height:1.4 !important; }
-  .portal-card small { font-size:10px !important; line-height:1.4 !important; }
-  .card, .panel, .result, .tablewrap { min-width:0 !important; max-width:100% !important; }
-  .tabs { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
-  .bottom-nav { position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; width:100% !important; max-width:100% !important; z-index:1000 !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important; padding:6px 3px max(7px,env(safe-area-inset-bottom)) !important; }
-  .bottom-nav button { min-width:0 !important; min-height:62px !important; font-size:11px !important; }
-  .bottom-nav button span { font-size:24px !important; }
-  .side-menu-backdrop { position:fixed !important; inset:0 !important; width:100vw !important; height:100dvh !important; z-index:9998 !important; }
-  .side-menu { position:fixed !important; top:0 !important; bottom:0 !important; right:0 !important; left:auto !important; width:min(86vw,350px) !important; max-width:100vw !important; height:100dvh !important; overflow-y:auto !important; z-index:9999 !important; }
-  input, select, textarea, button { max-width:100% !important; }
-  img, svg, video, canvas, iframe { max-width:100% !important; }
-  table { max-width:100% !important; }
-}
-@media screen and (max-width:380px) {
-  main { padding:8px !important; }
-  .portal-main-grid, .portal-tools-grid, .home-service-grid, .service-grid { gap:6px !important; }
-  .portal-card { min-height:104px !important; padding:8px 5px !important; }
-  .portal-card strong { font-size:12px !important; }
-  .portal-card small { font-size:9px !important; }
-}
-
 </style>
 
 </head>
@@ -2599,58 +2560,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>
-<script>
-// SHARAF v61 — Arabic voice lookup for locally saved item prices.
-(function(){
-  const $v=id=>document.getElementById(id);
-  const normalize=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
-  const stop=new Set(['كم','سعر','اسعار','السعر','اريد','اعرض','اعطني','ما','هو','هي','ثمن','ماده','الماده','من','فضلك','لو','سمحت','يا','شرف']);
-  const aliases={'سكر':'سكر','السكر':'سكر','شاي':'شاي','الشاي':'شاي','رز':'ارز','الرز':'ارز','ارز':'ارز','زيت':'زيت','الزيت':'زيت','طحين':'طحين','الطحين':'طحين'};
-  function queryTerms(q){return normalize(q).split(' ').filter(w=>w&&!stop.has(w)).map(w=>aliases[w]||w)}
-  function search(){
-    const input=$v('voicePriceQuery'),status=$v('voicePriceStatus'),box=$v('voicePriceResults');if(!input||!box)return;
-    const raw=input.value.trim();if(!raw){status.textContent='اكتب اسم المادة أو تحدث للبحث عن سعرها.';box.innerHTML='';return}
-    const terms=queryTerms(raw);if(!terms.length)terms.push(normalize(raw));
-    const all=Array.isArray(products)?products:[];
-    const ranked=all.map(p=>{const n=normalize(p.name),score=terms.reduce((a,t)=>a+(n===t?5:n.includes(t)?3:t.includes(n)&&n?1:0),0);return {p,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
-    if(!ranked.length){status.textContent='لم أعثر على مادة مطابقة في قائمة أسعارك المحفوظة.';box.innerHTML='<div class="hint">أضف المادة أولاً من نموذج «إضافة مادة جديدة»، أو جرّب اسماً أقصر. لا يتم اختراع سعر عند عدم وجود سجل.</div>';return}
-    status.textContent='نتائج البحث من قائمة أسعارك المحفوظة على هذا الجهاز:';
-    box.innerHTML=ranked.map(({p})=>{const retail=Number(p.retailSyp||0),usd=Number(p.retailUsd||0),cost=Number(p.purchaseSyp||0),wholesale=Number(p.wholesaleSyp||0);return `<article class="assistant-search-hit"><strong>${safe(p.name)}</strong><div>سعر المبيع: <b>${retail>0?fmtPrice(retail)+' ل.س':'غير محدد'}</b>${usd>0?' · '+fmtPrice(usd)+' $':''}</div><div>سعر الشراء: ${cost>0?fmtPrice(cost)+' ل.س':'غير محدد'}${wholesale>0?' · سعر الجملة: '+fmtPrice(wholesale)+' ل.س':''}</div><small>القسم: ${safe(p.category||'عام')} ${p.notes?' · '+safe(p.notes):''}</small></article>`}).join('');
-  }
-  function safe(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function fmtPrice(n){return Number(n).toLocaleString('ar-SY',{maximumFractionDigits:2})}
-  function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,status=$v('voicePriceStatus');if(!SR){status.textContent='ميزة التعرف الصوتي غير مدعومة في هذا المتصفح. استخدم البحث الكتابي أو افتح المنصة بمتصفح يدعم Speech Recognition.';return}const rec=new SR();rec.lang='ar-SY';rec.interimResults=false;rec.maxAlternatives=3;status.textContent='أستمع الآن… قل اسم المادة أو اسأل عن سعرها.';rec.onresult=e=>{const phrase=e.results?.[0]?.[0]?.transcript||'';$v('voicePriceQuery').value=phrase;search()};rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'لم يُسمح باستخدام الميكروفون. فعّل إذن الميكروفون من إعدادات المتصفح.':'تعذر التقاط الصوت. حاول مجدداً أو استخدم الكتابة.'};rec.onend=()=>{if(status.textContent.includes('أستمع'))status.textContent='انتهى الاستماع. يمكنك إعادة المحاولة.'};try{rec.start()}catch(e){status.textContent='تعذر تشغيل الميكروفون حالياً.'}}
-  document.addEventListener('DOMContentLoaded',()=>{
-    $v('voicePriceSearch')?.addEventListener('click',search);
-    $v('voicePriceMic')?.addEventListener('click',startVoice);
-    $v('voicePriceQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
-  });
-})();
-</script>
-
-
-<script>
-// SHARAF v62 — locally stored market, agriculture, living-cost and small-business tools.
-(function(){
- const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const read=k=>{try{return JSON.parse(localStorage.getItem('sharaf_v62_'+k)||'[]')}catch{return []}}, write=(k,v)=>localStorage.setItem('sharaf_v62_'+k,JSON.stringify(v));
- const fmt=n=>Number(n).toLocaleString('ar-SY',{maximumFractionDigits:2});
- document.querySelectorAll('[data-eco-jump]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.ecoJump)?.scrollIntoView({behavior:'smooth',block:'start'})));
- function renderList(id,key,empty,fields){const el=$(id);if(!el)return;const arr=read(key);el.innerHTML=arr.length?arr.slice().reverse().map((x,i)=>`<article class="assistant-search-hit"><strong>${esc(x.title||x.item)}</strong><div>${fields(x)}</div><small>${esc(x.date||'')}</small><button type="button" class="secondary" data-eco-del="${key}" data-eco-index="${arr.length-1-i}">حذف</button></article>`).join(''):`<p class="hint">${empty}</p>`;}
- document.addEventListener('click',e=>{const b=e.target.closest('[data-eco-del]');if(!b)return;const a=read(b.dataset.ecoDel);a.splice(Number(b.dataset.ecoIndex),1);write(b.dataset.ecoDel,a);renderAll();});
- function renderAll(){renderList('ecoAdsList','ads','لا توجد إعلانات محفوظة.',x=>`${fmt(x.price)} ${esc(x.currency)} · ${esc(x.area)} · ${esc(x.type)}${x.contact?' · تواصل: '+esc(x.contact):''}`);renderList('ecoFarmList','farm','لا توجد سجلات زراعية.',x=>`${fmt(x.price)} / ${esc(x.unit)} · ${esc(x.area)} · ${esc(x.kind)} · المصدر: ${esc(x.source||'غير محدد')}`)}
- $('ecoSaveAd')?.addEventListener('click',()=>{const title=$('ecoAdTitle').value.trim(),price=Number($('ecoAdPrice').value);if(!title||!(price>0)){alert('أدخل اسم المنتج وسعراً صحيحاً.');return}const a=read('ads');a.push({title,price,currency:$('ecoAdCurrency').value,area:$('ecoAdArea').value.trim()||'غير محدد',contact:$('ecoAdContact').value.trim(),type:$('ecoAdType').value,date:new Date().toLocaleString('ar')});write('ads',a);$('ecoAdTitle').value='';$('ecoAdPrice').value='';renderAll();});
- $('ecoSaveFarm')?.addEventListener('click',()=>{const item=$('ecoFarmItem').value.trim(),price=Number($('ecoFarmPrice').value),unit=$('ecoFarmUnit').value.trim();if(!item||!(price>0)||!unit){alert('أدخل المادة والسعر ووحدة القياس.');return}const a=read('farm');a.push({item,price,unit,area:$('ecoFarmArea').value.trim()||'غير محدد',source:$('ecoFarmSource').value.trim(),kind:$('ecoFarmKind').value,date:new Date().toLocaleString('ar')});write('farm',a);$('ecoFarmItem').value='';$('ecoFarmPrice').value='';renderAll();});
- $('ecoConvert')?.addEventListener('click',()=>{const amount=Number($('ecoAmount').value),rate=Number($('ecoRate').value);$('ecoConvertResult').textContent=amount>=0&&rate>0?`${fmt(amount)} دولار ≈ ${fmt(amount*rate)} ليرة سورية حسب سعر الصرف اليدوي الذي أدخلته.`:'أدخل مبلغاً وسعر صرف أكبر من صفر.'});
- $('ecoCalcBusiness')?.addEventListener('click',()=>{const cost=Number($('ecoCost').value),margin=Number($('ecoMargin').value),extra=Number($('ecoExtra').value)||0,qty=Number($('ecoQuantity').value)||0;if(cost<0||margin<0||extra<0||qty<=0){$('ecoBusinessResult').textContent='تحقق من إدخال قيم صحيحة.';return}const unit=cost+extra,price=unit*(1+margin/100);$('ecoBusinessResult').textContent=`تكلفة الوحدة مع الإضافات: ${fmt(unit)} · سعر البيع المقترح: ${fmt(price)} · إجمالي البيع للكمية: ${fmt(price*qty)} · الربح الإجمالي المتوقع: ${fmt((price-unit)*qty)}`});
- $('ecoCalcIndex')?.addEventListener('click',()=>{let list=[];try{if(typeof products!=='undefined'&&Array.isArray(products))list=products}catch{}const rows=list.filter(p=>Number(p.retailSyp)>0).map(p=>({name:p.name,category:p.category||'عام',price:Number(p.retailSyp)}));const el=$('ecoIndexResult'),table=$('ecoBasketTable');if(!rows.length){el.textContent='لا توجد أسعار مبيع مسجلة بعد. أضف أسعار المواد في قسم الأسعار ثم أعد الحساب.';table.innerHTML='';return}const avg=rows.reduce((s,x)=>s+x.price,0)/rows.length;const province=$('ecoProvince').value,key='index_'+province;const base=Number(localStorage.getItem('sharaf_v62_'+key)||0);if(!base){localStorage.setItem('sharaf_v62_'+key,String(avg));el.textContent=`تم تسجيل خط أساس محلي لمحافظة ${province}: ${fmt(avg)} ل.س كمتوسط حسابي للمواد المتاحة (${rows.length} مادة). أعد الحساب لاحقاً لرؤية التغير.`}else{const pct=(avg/base-1)*100;el.textContent=`متوسط المواد المسجلة: ${fmt(avg)} ل.س · خط الأساس: ${fmt(base)} ل.س · التغير منذ خط الأساس: ${pct>0?'+':''}${pct.toFixed(2)}% · عدد المواد: ${rows.length}.`}table.innerHTML='<table><thead><tr><th>المادة</th><th>التصنيف</th><th>السعر المسجل (ل.س)</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${fmt(x.price)}</td></tr>`).join('')+'</tbody></table>';});
- $('ecoResetIndex')?.addEventListener('click',()=>{const key='sharaf_v62_index_'+$('ecoProvince').value;localStorage.removeItem(key);$('ecoIndexResult').textContent='تمت إزالة خط الأساس المحلي. احسب المؤشر لتسجيل خط أساس جديد.'});
- renderAll();
-})();
-</script>
-
-</body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
@@ -2728,6 +2638,57 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  $('planTrip')?.addEventListener('click',()=>{const from=$('tripFrom')?.value,to=$('tripTo')?.value,box=$('tripMapLink');if(!box||!from||!to||from===to)return;const a=encodeURIComponent(from+', سوريا'),b=encodeURIComponent(to+', سوريا');box.innerHTML=`<a href="https://www.google.com/maps/dir/?api=1&origin=${a}&destination=${b}&travelmode=driving" target="_blank" rel="noopener">فتح اتجاهات الرحلة في خرائط Google ↗</a><br><small>الاتجاهات من مزود الخرائط؛ تحقق محلياً من حالة الطريق والمعابر.</small>`});
 })();
 
+</script>
+
+
+
+<script>
+// SHARAF v61 — Arabic voice lookup for locally saved item prices.
+(function(){
+  const $v=id=>document.getElementById(id);
+  const normalize=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+  const stop=new Set(['كم','سعر','اسعار','السعر','اريد','اعرض','اعطني','ما','هو','هي','ثمن','ماده','الماده','من','فضلك','لو','سمحت','يا','شرف']);
+  const aliases={'سكر':'سكر','السكر':'سكر','شاي':'شاي','الشاي':'شاي','رز':'ارز','الرز':'ارز','ارز':'ارز','زيت':'زيت','الزيت':'زيت','طحين':'طحين','الطحين':'طحين'};
+  function queryTerms(q){return normalize(q).split(' ').filter(w=>w&&!stop.has(w)).map(w=>aliases[w]||w)}
+  function search(){
+    const input=$v('voicePriceQuery'),status=$v('voicePriceStatus'),box=$v('voicePriceResults');if(!input||!box)return;
+    const raw=input.value.trim();if(!raw){status.textContent='اكتب اسم المادة أو تحدث للبحث عن سعرها.';box.innerHTML='';return}
+    const terms=queryTerms(raw);if(!terms.length)terms.push(normalize(raw));
+    const all=Array.isArray(products)?products:[];
+    const ranked=all.map(p=>{const n=normalize(p.name),score=terms.reduce((a,t)=>a+(n===t?5:n.includes(t)?3:t.includes(n)&&n?1:0),0);return {p,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+    if(!ranked.length){status.textContent='لم أعثر على مادة مطابقة في قائمة أسعارك المحفوظة.';box.innerHTML='<div class="hint">أضف المادة أولاً من نموذج «إضافة مادة جديدة»، أو جرّب اسماً أقصر. لا يتم اختراع سعر عند عدم وجود سجل.</div>';return}
+    status.textContent='نتائج البحث من قائمة أسعارك المحفوظة على هذا الجهاز:';
+    box.innerHTML=ranked.map(({p})=>{const retail=Number(p.retailSyp||0),usd=Number(p.retailUsd||0),cost=Number(p.purchaseSyp||0),wholesale=Number(p.wholesaleSyp||0);return `<article class="assistant-search-hit"><strong>${safe(p.name)}</strong><div>سعر المبيع: <b>${retail>0?fmtPrice(retail)+' ل.س':'غير محدد'}</b>${usd>0?' · '+fmtPrice(usd)+' $':''}</div><div>سعر الشراء: ${cost>0?fmtPrice(cost)+' ل.س':'غير محدد'}${wholesale>0?' · سعر الجملة: '+fmtPrice(wholesale)+' ل.س':''}</div><small>القسم: ${safe(p.category||'عام')} ${p.notes?' · '+safe(p.notes):''}</small></article>`}).join('');
+  }
+  function safe(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function fmtPrice(n){return Number(n).toLocaleString('ar-SY',{maximumFractionDigits:2})}
+  function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,status=$v('voicePriceStatus');if(!SR){status.textContent='ميزة التعرف الصوتي غير مدعومة في هذا المتصفح. استخدم البحث الكتابي أو افتح المنصة بمتصفح يدعم Speech Recognition.';return}const rec=new SR();rec.lang='ar-SY';rec.interimResults=false;rec.maxAlternatives=3;status.textContent='أستمع الآن… قل اسم المادة أو اسأل عن سعرها.';rec.onresult=e=>{const phrase=e.results?.[0]?.[0]?.transcript||'';$v('voicePriceQuery').value=phrase;search()};rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'لم يُسمح باستخدام الميكروفون. فعّل إذن الميكروفون من إعدادات المتصفح.':'تعذر التقاط الصوت. حاول مجدداً أو استخدم الكتابة.'};rec.onend=()=>{if(status.textContent.includes('أستمع'))status.textContent='انتهى الاستماع. يمكنك إعادة المحاولة.'};try{rec.start()}catch(e){status.textContent='تعذر تشغيل الميكروفون حالياً.'}}
+  document.addEventListener('DOMContentLoaded',()=>{
+    $v('voicePriceSearch')?.addEventListener('click',search);
+    $v('voicePriceMic')?.addEventListener('click',startVoice);
+    $v('voicePriceQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+  });
+})();
+</script>
+
+<script>
+// SHARAF v62 — locally stored market, agriculture, living-cost and small-business tools.
+(function(){
+ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=k=>{try{return JSON.parse(localStorage.getItem('sharaf_v62_'+k)||'[]')}catch{return []}}, write=(k,v)=>localStorage.setItem('sharaf_v62_'+k,JSON.stringify(v));
+ const fmt=n=>Number(n).toLocaleString('ar-SY',{maximumFractionDigits:2});
+ document.querySelectorAll('[data-eco-jump]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.ecoJump)?.scrollIntoView({behavior:'smooth',block:'start'})));
+ function renderList(id,key,empty,fields){const el=$(id);if(!el)return;const arr=read(key);el.innerHTML=arr.length?arr.slice().reverse().map((x,i)=>`<article class="assistant-search-hit"><strong>${esc(x.title||x.item)}</strong><div>${fields(x)}</div><small>${esc(x.date||'')}</small><button type="button" class="secondary" data-eco-del="${key}" data-eco-index="${arr.length-1-i}">حذف</button></article>`).join(''):`<p class="hint">${empty}</p>`;}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-eco-del]');if(!b)return;const a=read(b.dataset.ecoDel);a.splice(Number(b.dataset.ecoIndex),1);write(b.dataset.ecoDel,a);renderAll();});
+ function renderAll(){renderList('ecoAdsList','ads','لا توجد إعلانات محفوظة.',x=>`${fmt(x.price)} ${esc(x.currency)} · ${esc(x.area)} · ${esc(x.type)}${x.contact?' · تواصل: '+esc(x.contact):''}`);renderList('ecoFarmList','farm','لا توجد سجلات زراعية.',x=>`${fmt(x.price)} / ${esc(x.unit)} · ${esc(x.area)} · ${esc(x.kind)} · المصدر: ${esc(x.source||'غير محدد')}`)}
+ $('ecoSaveAd')?.addEventListener('click',()=>{const title=$('ecoAdTitle').value.trim(),price=Number($('ecoAdPrice').value);if(!title||!(price>0)){alert('أدخل اسم المنتج وسعراً صحيحاً.');return}const a=read('ads');a.push({title,price,currency:$('ecoAdCurrency').value,area:$('ecoAdArea').value.trim()||'غير محدد',contact:$('ecoAdContact').value.trim(),type:$('ecoAdType').value,date:new Date().toLocaleString('ar')});write('ads',a);$('ecoAdTitle').value='';$('ecoAdPrice').value='';renderAll();});
+ $('ecoSaveFarm')?.addEventListener('click',()=>{const item=$('ecoFarmItem').value.trim(),price=Number($('ecoFarmPrice').value),unit=$('ecoFarmUnit').value.trim();if(!item||!(price>0)||!unit){alert('أدخل المادة والسعر ووحدة القياس.');return}const a=read('farm');a.push({item,price,unit,area:$('ecoFarmArea').value.trim()||'غير محدد',source:$('ecoFarmSource').value.trim(),kind:$('ecoFarmKind').value,date:new Date().toLocaleString('ar')});write('farm',a);$('ecoFarmItem').value='';$('ecoFarmPrice').value='';renderAll();});
+ $('ecoConvert')?.addEventListener('click',()=>{const amount=Number($('ecoAmount').value),rate=Number($('ecoRate').value);$('ecoConvertResult').textContent=amount>=0&&rate>0?`${fmt(amount)} دولار ≈ ${fmt(amount*rate)} ليرة سورية حسب سعر الصرف اليدوي الذي أدخلته.`:'أدخل مبلغاً وسعر صرف أكبر من صفر.'});
+ $('ecoCalcBusiness')?.addEventListener('click',()=>{const cost=Number($('ecoCost').value),margin=Number($('ecoMargin').value),extra=Number($('ecoExtra').value)||0,qty=Number($('ecoQuantity').value)||0;if(cost<0||margin<0||extra<0||qty<=0){$('ecoBusinessResult').textContent='تحقق من إدخال قيم صحيحة.';return}const unit=cost+extra,price=unit*(1+margin/100);$('ecoBusinessResult').textContent=`تكلفة الوحدة مع الإضافات: ${fmt(unit)} · سعر البيع المقترح: ${fmt(price)} · إجمالي البيع للكمية: ${fmt(price*qty)} · الربح الإجمالي المتوقع: ${fmt((price-unit)*qty)}`});
+ $('ecoCalcIndex')?.addEventListener('click',()=>{let list=[];try{if(typeof products!=='undefined'&&Array.isArray(products))list=products}catch{}const rows=list.filter(p=>Number(p.retailSyp)>0).map(p=>({name:p.name,category:p.category||'عام',price:Number(p.retailSyp)}));const el=$('ecoIndexResult'),table=$('ecoBasketTable');if(!rows.length){el.textContent='لا توجد أسعار مبيع مسجلة بعد. أضف أسعار المواد في قسم الأسعار ثم أعد الحساب.';table.innerHTML='';return}const avg=rows.reduce((s,x)=>s+x.price,0)/rows.length;const province=$('ecoProvince').value,key='index_'+province;const base=Number(localStorage.getItem('sharaf_v62_'+key)||0);if(!base){localStorage.setItem('sharaf_v62_'+key,String(avg));el.textContent=`تم تسجيل خط أساس محلي لمحافظة ${province}: ${fmt(avg)} ل.س كمتوسط حسابي للمواد المتاحة (${rows.length} مادة). أعد الحساب لاحقاً لرؤية التغير.`}else{const pct=(avg/base-1)*100;el.textContent=`متوسط المواد المسجلة: ${fmt(avg)} ل.س · خط الأساس: ${fmt(base)} ل.س · التغير منذ خط الأساس: ${pct>0?'+':''}${pct.toFixed(2)}% · عدد المواد: ${rows.length}.`}table.innerHTML='<table><thead><tr><th>المادة</th><th>التصنيف</th><th>السعر المسجل (ل.س)</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${fmt(x.price)}</td></tr>`).join('')+'</tbody></table>';});
+ $('ecoResetIndex')?.addEventListener('click',()=>{const key='sharaf_v62_index_'+$('ecoProvince').value;localStorage.removeItem(key);$('ecoIndexResult').textContent='تمت إزالة خط الأساس المحلي. احسب المؤشر لتسجيل خط أساس جديد.'});
+ renderAll();
+})();
 </script>
 
 </body></html>
