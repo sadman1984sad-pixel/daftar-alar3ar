@@ -2022,7 +2022,7 @@ footer{
       <p class="hint">أنشئ ملفاً واحداً لنقل بيانات منصة شرف يدوياً بين هاتفين. يتضمن المواد والإعدادات وسجل الأسعار واللغة والمفضلة والبيانات المحفوظة محلياً.</p>
       <div class="row"><button id="shareList">مشاركة قائمة الأسعار</button><button class="secondary" id="whatsappList">إرسال عبر واتساب</button></div>
       <div class="row" style="margin-top:9px"><button class="secondary" id="downloadCsv">تصدير Excel (CSV)</button><button class="secondary" id="downloadPdf">تصدير PDF / طباعة</button></div>
-      <div class="row" style="margin-top:9px"><button id="exportJson">💾 إنشاء نسخة احتياطية كاملة</button><button class="secondary" id="importBtn">📥 اختيار ملف للاستعادة</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+      <div class="row" style="margin-top:9px"><button id="exportJson">💾 تنزيل نسخة احتياطية كاملة</button><button class="secondary" id="exportAutoBackup">🛟 تنزيل آخر نسخة تلقائية</button><button class="secondary" id="importBtn">📥 اختيار ملف للاستعادة</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
       <div id="restorePreview" class="hint" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px">
         <strong>معاينة ملف النسخة الاحتياطية</strong>
         <div id="restoreDetails" style="margin:8px 0"></div>
@@ -2032,7 +2032,7 @@ footer{
         <div class="row"><button id="confirmRestore">تأكيد الاستعادة</button><button id="cancelRestore" class="secondary">إلغاء</button></div>
       </div>
       <div class="hint" id="backupMsg" role="status" aria-live="polite"></div>
-      <p class="hint">ملاحظة: النقل يدوي؛ عند تعديل الأسعار على أحد الهاتفين، أنشئ نسخة جديدة وانقلها إلى الهاتف الآخر.</p>
+      <p class="hint">حماية البيانات: يحتفظ التطبيق تلقائياً بآخر 3 لقطات أمان محلية عند فتحه. هذه اللقطات لا تغني عن تنزيل ملف JSON ونقله خارج الهاتف؛ إلغاء تثبيت التطبيق أو مسح بياناته قد يحذف التخزين المحلي. تحديث ملفات الموقع عبر الرابط نفسه لا يحتاج عادةً إلى إعادة تثبيت APK ولا يمسح بيانات الموقع.</p>
     </div>
   </section>
 
@@ -2133,7 +2133,7 @@ async function repriceProducts(){await migrateUsdBase();const r=rate();if(!(r>0)
 function updatePricePreviews(){const r=rate(),invoice=num('purchaseSyp'),margin=num('profitPercent'),id=$('editId').value?Number($('editId').value):0,old=id?products.find(x=>x.id===id):null,changed=!old||Math.abs(invoice-Number(old.invoicePurchaseSyp??old.purchaseSyp??0))>0.005;const entryRate=old&&!changed?Number(old.purchaseRateAtEntry||r):r;const baseUsd=old&&!changed?Number(old.purchaseUsd||0):(entryRate>0?invoice/entryRate:0);const currentCost=baseUsd*r,currentUsd=r>0?currentCost/r:0;$('purchaseUsdPreview').textContent='قيمة الفاتورة بالدولار وقت الشراء: '+(baseUsd>0?fmt(baseUsd)+' $':'أدخل سعر الصرف أولاً');$('purchaseRatePreview').textContent='سعر الدولار وقت الشراء: '+(entryRate>0?fmt(entryRate)+' ل.س':'—');$('currentUsdPreview').textContent='قيمة الشراء بالدولار حسب الصرف الحالي: '+(r>0&&currentUsd>0?fmt(currentUsd)+' $':'—');$('currentCostPreview').textContent='تكلفة الشراء الحالية بالليرة: '+(r>0&&baseUsd>0?fmt(currentCost)+' ل.س':'—');$('sellSypPreview').value=fmt(currentCost*(1+margin/100))+' ل.س';$('wholesaleSypPreview').textContent='بالليرة السورية: '+(r>0?fmt(num('wholesaleUsd')*r):'أدخل سعر الصرف أولاً')}
 
 function activeType(){return settings.rateType==='official'?'السعر الرسمي':'السوق الموازية'}
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains('safetySnapshots'))d.createObjectStore('safetySnapshots',{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 function tx(mode,fn){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,mode),s=t.objectStore(STORE);fn(s,resolve,reject);t.onerror=()=>reject(t.error)})}
 // SHARAF v40: clear legacy demo products once, then preserve all newly added data.
 async function resetLegacyProductsOnce(){
@@ -2306,6 +2306,8 @@ async function downloadBackup(prefix){
   return payload;
 }
 $('exportJson').onclick=async()=>{try{$('backupMsg').textContent='جارٍ تجهيز النسخة الكاملة والتحقق منها…';await downloadBackup('manual');$('backupMsg').textContent='تم إنشاء النسخة الاحتياطية الكاملة. انقل ملف JSON إلى الهاتف الآخر عبر واتساب أو Bluetooth أو Quick Share.'}catch(err){$('backupMsg').textContent='تعذر إنشاء النسخة: '+err.message}};
+async function saveAutomaticSafetySnapshot(){const payload=await makeBackupPayload();const record={createdAt:payload.createdAt,payload};await new Promise((resolve,reject)=>{const t=db.transaction('safetySnapshots','readwrite'),store=t.objectStore('safetySnapshots');store.add(record);t.oncomplete=resolve;t.onerror=()=>reject(t.error)});await new Promise((resolve,reject)=>{const t=db.transaction('safetySnapshots','readwrite'),store=t.objectStore('safetySnapshots'),r=store.getAll();r.onsuccess=()=>{const rows=r.result.sort((a,b)=>a.id-b.id);rows.slice(0,Math.max(0,rows.length-3)).forEach(x=>store.delete(x.id))};t.oncomplete=resolve;t.onerror=()=>reject(t.error)});return record}
+$('exportAutoBackup').onclick=async()=>{try{$('backupMsg').textContent='جارٍ تجهيز آخر لقطة أمان محفوظة…';const rows=await new Promise((resolve,reject)=>{const t=db.transaction('safetySnapshots','readonly'),r=t.objectStore('safetySnapshots').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});if(!rows.length)throw new Error('لا توجد لقطة تلقائية بعد؛ افتح المنصة واتركها تكمل التحميل أولاً.');const latest=rows.sort((a,b)=>b.id-a.id)[0].payload,checksum=await sha256(JSON.stringify(latest));download('automatic-sharaf-backup-'+new Date(latest.createdAt).toISOString().slice(0,10)+'.json',JSON.stringify({...latest,integrity:{algorithm:'SHA-256',checksum}},null,2),'application/json;charset=utf-8');$('backupMsg').textContent='تم تنزيل آخر لقطة أمان تلقائية. احتفظ بالملف خارج التطبيق.'}catch(err){$('backupMsg').textContent='تعذر تنزيل اللقطة: '+err.message}};
 $('downloadPdf').onclick=()=>{document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='products'));window.print()};
 $('exportHistory').onclick=()=>{const h=getHistory(),rows=[['التاريخ','المادة','التغيير','السعر السابق','السعر الجديد'],...h.map(x=>[new Date(x.date).toLocaleString('ar'),x.name,x.label,x.before,x.after])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('sharaf-price-history.csv',csv,'text/csv;charset=utf-8')};
 $('clearHistory').onclick=()=>{if(confirm('مسح سجل تغييرات الأسعار فقط؟ لن تتأثر المواد والأسعار الحالية.')){putHistory([]);renderHistory()}};
@@ -2605,7 +2607,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSideMenu()});
 document.querySelectorAll('#sideMenu [data-tab]').forEach(b=>b.addEventListener('click',closeSideMenu));
 
 $('printBtn').onclick=()=>window.print();
-(async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};await resetLegacyProductsOnce();applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
+(async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};await resetLegacyProductsOnce();applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();try{await saveAutomaticSafetySnapshot();$('backupMsg').textContent='تم حفظ لقطة أمان تلقائية محلياً. يُنصح بتنزيل نسخة JSON والاحتفاظ بها خارج الهاتف.'}catch(snapshotError){$('backupMsg').textContent='تعذر إنشاء لقطة الأمان التلقائية: '+snapshotError.message}refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
 
 // SHARAF v46 — guided assistant and step-by-step learning workspace.
 (function(){
