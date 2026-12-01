@@ -1,3 +1,4 @@
+
 name: Clean obsolete root files
 
 on:
@@ -9,6 +10,7 @@ permissions:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -16,46 +18,41 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Remove only obsolete version notes and corrupted filenames
+      - name: Remove obsolete version notes
         shell: bash
         run: |
-          python3 <<'PY'
+          python3 - <<'PY'
           from pathlib import Path
           import re
 
-          root = Path('.')
-          files = [p for p in root.iterdir() if p.is_file()]
-def version_key(name, pattern):
-    match = re.search(pattern, name, re.IGNORECASE)
-    if not match or not match.group(1):
-        return (-1,)
-    parts = re.findall(r'\d+', match.group(1))
-    return tuple(int(x) for x in parts) if parts else (-1,)
+          root = Path(".")
+          groups = [
+              re.compile(r"^VERSION-v(\d+)\.txt$", re.I),
+              re.compile(r"^README-v(\d+)-AR\.txt$", re.I),
+          ]
 
-          version_notes = [p for p in files if re.fullmatch(r'VERSION-v\d+(?:\.\d+)?\.txt', p.name, re.IGNORECASE)]
-          readme_notes = [p for p in files if re.fullmatch(r'README-v\d+(?:\.\d+)?-AR\.txt', p.name, re.IGNORECASE)]
-          instruction_notes = [p for p in files if re.fullmatch(r'تعليمات-v\d+(?:\.\d+)?\.txt', p.name)]
-
-          latest_version = max(version_notes, key=lambda p: version_key(p.name, r'VERSION-v([\d.]+)')) if version_notes else None
-          latest_readme = max(readme_notes, key=lambda p: version_key(p.name, r'README-v([\d.]+)-AR')) if readme_notes else None
-          latest_instructions = max(instruction_notes, key=lambda p: version_key(p.name, r'تعليمات-v([\d.]+)')) if instruction_notes else None
-
-          mojibake_markers = ('╪', '鈺', '鬲', '賱', '暘', '毓', '脿', '敇', '樏', '丕賱')
           removed = []
-          for p in files:
-              name = p.name
-              obsolete_version = p in version_notes and p != latest_version
-              obsolete_readme = p in readme_notes and p != latest_readme
-              obsolete_instructions = p in instruction_notes and p != latest_instructions
-              corrupted_name = any(marker in name for marker in mojibake_markers)
-              if obsolete_version or obsolete_readme or obsolete_instructions or corrupted_name:
-                  p.unlink()
-                  removed.append(name)
 
-          print(f'Removed {len(removed)} obsolete or corrupted-name files.')
+          for pattern in groups:
+              matches = []
+              for p in root.iterdir():
+                  if p.is_file():
+                      m = pattern.fullmatch(p.name)
+                      if m:
+                          matches.append((int(m.group(1)), p))
+
+              if matches:
+                  latest = max(v for v, p in matches)
+                  for version, path in matches:
+                      if version < latest:
+                          path.unlink()
+                          removed.append(path.name)
+
+          print("Removed obsolete files:", len(removed))
           for name in removed:
               print(name)
-          print('All application files, images, icons, source code, and unrecognized documents were left untouched.')
+
+          print("Application files and unknown files were preserved.")
           PY
 
       - name: Commit cleanup
@@ -66,6 +63,6 @@ def version_key(name, pattern):
           if git diff --cached --quiet; then
             echo "No obsolete files to remove."
           else
-            git commit -m "Clean obsolete version notes and corrupted filenames"
+            git commit -m "Clean obsolete version notes"
             git push origin main
           fi
