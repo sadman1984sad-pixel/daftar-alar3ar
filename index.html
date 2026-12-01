@@ -531,6 +531,34 @@ main{max-width:1100px!important;padding:14px!important;margin:0 auto!important}
 @media(max-width:700px){body>header{min-height:210px;padding:12px 10px 15px}.dashboard-info-row{grid-template-columns:1fr 1.25fr 1.25fr;gap:6px}.dashboard-info{min-height:76px;padding:7px 4px;gap:4px;flex-direction:column}.dashboard-info .dash-big-icon{font-size:22px}.dashboard-info b{font-size:11px}.dashboard-info small{font-size:9px}.dashboard-section-title h2{font-size:18px}.dashboard-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dashboard-tile{min-height:120px;border-radius:18px}.dashboard-tile>span{font-size:32px}.dashboard-tile strong{font-size:14px}.dashboard-tile small{font-size:10px}.dashboard-panels{grid-template-columns:1fr}.dashboard-panel{padding:11px}.dashboard-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.dashboard-quick-actions button{min-height:96px}.dashboard-quick-actions button b{font-size:10px}.dashboard-quote strong{font-size:16px}.dashboard-all-sections .portal-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:10px!important}}
 @media(max-width:390px){.brand-head{grid-template-columns:52px minmax(0,1fr) 43px!important}.brand-logo{width:50px!important;height:50px!important}.brand-title h1{font-size:23px!important}.brand-title p{font-size:14px!important}.top-icon{width:37px!important;height:37px!important}.dashboard-info-row{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-info b{font-size:10px}.dashboard-info small{font-size:8px}.dashboard-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.bottom-nav button{min-height:61px!important}.bottom-nav button span{font-size:20px!important}.bottom-nav button b{font-size:9px!important}}
 
+
+/* v78: requested dashboard and controls refinements */
+.brand-title h1{font-family:"Cairo","Tajawal","Noto Sans Arabic",sans-serif;font-size:clamp(30px,4.2vw,46px);font-weight:900;letter-spacing:-.7px;line-height:1.2}
+.brand-title p{font-family:"Cairo","Tajawal","Noto Sans Arabic",sans-serif;font-size:clamp(17px,2.1vw,22px);font-weight:700;letter-spacing:0}
+#voicePriceSearch,#voicePriceMic{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;min-width:105px;flex:0 0 auto;padding-inline:16px}
+#voicePriceQuery{min-width:0;flex:1 1 190px}
+@media(max-width:520px){
+ #voicePriceFinder .row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px!important}
+ #voicePriceQuery{grid-column:1/-1;width:100%;min-width:0}
+ #voicePriceSearch,#voicePriceMic{width:100%;min-width:0;white-space:nowrap;padding-inline:10px;font-size:14px}
+ .brand-title h1{font-size:clamp(28px,8vw,36px)}
+ .brand-title p{font-size:16px}
+}
+.dashboard-info.weather{cursor:default}
+.dashboard-info.weather select{display:block;max-width:100%;width:100%;margin-top:5px;font-size:13px;padding:5px 8px}
+.dashboard-info.welcome{display:flex;align-items:center;gap:10px}
+#sharafTickerValue{font-size:clamp(17px,2.4vw,23px);font-weight:900;direction:rtl}
+#sharafTickerLabel{font-size:12px;color:var(--muted)}
+.sharaf-ticker{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sharaf-ticker .ticker-value{font-variant-numeric:tabular-nums}
+.support-sharaf{margin:22px auto 12px;max-width:850px;text-align:center}
+.support-sharaf .support-copy{line-height:1.9}
+.support-sharaf .support-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.support-sharaf .support-qr{max-width:180px;width:100%;height:auto;border-radius:12px}
+.top-icon.notification{font-size:0!important;position:relative}
+.top-icon.notification:before{content:"";display:block;width:19px;height:19px;border:2px solid currentColor;border-radius:10px 10px 4px 4px;position:absolute;left:50%;top:9px;transform:translateX(-50%)}
+.top-icon.notification:after{content:"";display:block;position:absolute;width:7px;height:3px;border-radius:0 0 5px 5px;background:currentColor;left:50%;top:30px;transform:translateX(-50%);box-shadow:0 -22px 0 -1px currentColor}
+
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -1201,7 +1229,7 @@ footer{
     </div>
     <div class="top-actions no-print">
       <button type="button" class="top-icon" id="sideMenuToggle" aria-label="فتح القائمة الجانبية" aria-expanded="false">☰</button>
-      <button type="button" class="top-icon notification" data-tab="notifications" aria-label="الإشعارات" title="مركز الإشعارات">♧</button>
+      <button type="button" class="top-icon notification" data-tab="notifications" aria-label="الإشعارات" title="مركز الإشعارات">🔔</button>
     </div>
   </div>
   <div class="ratebox">
@@ -1290,9 +1318,9 @@ footer{
 <main>
   <section id="home" class="panel active sharaf-dashboard">
     <div class="dashboard-info-row">
-      <button type="button" class="dashboard-info weather" data-tab="weather"><span class="dash-big-icon">🌤️</span><span><b>الطقس والإرشاد</b><small>اختر محافظتك</small></span></button>
+      <div class="dashboard-info weather"><span class="dash-big-icon" id="dashboardWeatherIcon">🌤️</span><span style="min-width:0;flex:1"><b>حالة الطقس الحالية</b><select id="dashboardWeatherCity" aria-label="اختر محافظتك"><option value="damascus">دمشق</option><option value="rif-dimashq">ريف دمشق</option><option value="homs">حمص</option><option value="hama">حماة</option><option value="aleppo">حلب</option><option value="latakia">اللاذقية</option><option value="tartus">طرطوس</option><option value="idlib">إدلب</option><option value="daraa">درعا</option><option value="sweida">السويداء</option><option value="deir-ez-zor">دير الزور</option><option value="raqqa">الرقة</option><option value="hasakah">الحسكة</option><option value="quneitra">القنيطرة</option></select><small id="dashboardWeatherSummary" aria-live="polite">جارٍ تحميل الطقس…</small></span></div>
       <div class="dashboard-info date"><span class="dash-big-icon">📅</span><span><b id="dashboardDate">منصة شرف</b><small id="dashboardHijri">نافذتك إلى العالم</small></span></div>
-      <div class="dashboard-info welcome"><span class="dash-big-icon">👤</span><span><b>مرحباً بك في منصة شرف</b><small>خدمات · أخبار · اقتصاد · معرفة</small></span></div>
+      <div class="dashboard-info welcome"><span class="dash-big-icon">👋</span><span class="sharaf-ticker"><b>مرحباً بك في منصة شرف</b><small id="sharafTickerLabel">مؤشرات وأسعار مختارة</small><strong id="sharafTickerValue" class="ticker-value">أسعار تتجدد باستمرار</strong></span></div>
     </div>
 
     <div class="dashboard-section-title"><h2>أقسام منصة شرف</h2><span>نافذتك إلى العالم</span></div>
@@ -1375,6 +1403,7 @@ footer{
       </div>
     </details>
     <div class="home-payment card"><div class="payment-mark"><strong>شام<br>كاش</strong><span>◆</span></div><div class="payment-copy"><h2>❞ الدفع عبر شام كاش</h2><p>امسح رمز QR لإتمام عملية الدفع عبر تطبيق شام كاش.</p><strong>عبد الرحمن عبد الكريم شرف</strong></div><a href="./sham-cash-qr.jpg" target="_blank" rel="noopener" aria-label="فتح رمز شام كاش"><img src="./sham-cash-qr.jpg" alt="رمز الدفع الحقيقي عبر شام كاش"></a></div>
+    <section class="card support-sharaf" aria-labelledby="supportSharafTitle"><h2 id="supportSharafTitle">❤️ ادعمني</h2><p class="support-copy">إذا وجدت في منصة شرف فائدة، يمكنك دعم استمرارها مادياً عبر شام كاش، أو معنوياً بكلمة طيبة أو بمشاركة المنصة. دعمك اختياري ونقدّره كثيراً.</p><div class="support-actions"><button type="button" id="supportSharafToggle">دعم عبر شام كاش</button><button type="button" class="secondary" id="supportKindWord">كلمة طيبة ❤️</button></div><div id="supportSharafDetails" hidden><p>امسح رمز QR للتحويل عبر شام كاش. شكراً لدعمك.</p><a href="./sham-cash-qr.jpg" target="_blank" rel="noopener"><img class="support-qr" src="./sham-cash-qr.jpg" alt="رمز استقبال الدعم عبر شام كاش"></a><p class="hint">لن يتم تأكيد وصول الحوالة تلقائياً.</p></div><p id="supportKindMessage" class="hint" hidden>شكراً لك على دعمك المعنوي، كلمتك الطيبة تمنحنا دافعاً للاستمرار.</p></section>
     <div class="home-note"><strong>منصة شرف — نافذتك إلى العالم</strong><br>نبدأ من سوريا، ونفتح نافذة على العالم.</div>
   </section>
 
@@ -3176,7 +3205,69 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>\n</body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>\n
+<script id="sharaf-v78-requested-updates">
+(function(){
+ const $=id=>document.getElementById(id);
+ // Sync dashboard governorate selector with the detailed weather section.
+ const coords={
+  damascus:[33.5138,36.2765], 'rif-dimashq':[33.5,36.3],homs:[34.7324,36.7137],hama:[35.1318,36.7578],
+  aleppo:[36.2021,37.1343],latakia:[35.5317,35.7901],tartus:[34.889,35.8866],idlib:[35.9306,36.6339],
+  daraa:[32.6189,36.1021],sweida:[32.7089,36.5695],'deir-ez-zor':[35.3359,40.1408],raqqa:[35.9528,39.0079],
+  hasakah:[36.5024,40.7477],quneitra:[33.125,35.824]
+ };
+ const names={damascus:'دمشق','rif-dimashq':'ريف دمشق',homs:'حمص',hama:'حماة',aleppo:'حلب',latakia:'اللاذقية',tartus:'طرطوس',idlib:'إدلب',daraa:'درعا',sweida:'السويداء','deir-ez-zor':'دير الزور',raqqa:'الرقة',hasakah:'الحسكة',quneitra:'القنيطرة'};
+ const dashboardCity=$('dashboardWeatherCity'), detailCity=$('weatherCity');
+ function syncCity(name){
+  if(detailCity){const opt=[...detailCity.options].find(o=>o.textContent.trim()===name);if(opt)detailCity.value=opt.value}
+  try{localStorage.setItem('sharafDashboardGovernorate',Object.keys(names).find(k=>names[k]===name)||'damascus')}catch(e){}
+ }
+ async function loadDashboardWeather(){
+  if(!dashboardCity)return;
+  const key=dashboardCity.value,pt=coords[key];if(!pt)return;
+  const summary=$('dashboardWeatherSummary'),icon=$('dashboardWeatherIcon');
+  if(summary)summary.textContent='جارٍ تحديث الطقس…';
+  try{
+   const url=`https://api.open-meteo.com/v1/forecast?latitude=${pt[0]}&longitude=${pt[1]}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FDamascus`;
+   const r=await fetch(url);if(!r.ok)throw Error('weather');const d=await r.json(),c=d.current;
+   const code=c.weather_code,desc=code===0?'سماء صافية':code<=3?'غائم جزئياً':code<=48?'ضباب':code<=67?'أمطار':code<=77?'ثلوج':code<=82?'زخات مطر':code<=86?'زخات ثلج':'عواصف رعدية';
+   if(summary)summary.textContent=`${names[key]} · ${Math.round(c.temperature_2m)}° · ${desc}`;
+   if(icon)icon.textContent=code===0?'☀️':code<=3?'🌤️':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=86?'🌦️':'⛈️';
+   syncCity(names[key]);
+  }catch(e){if(summary)summary.textContent='تعذر جلب الطقس؛ تحقق من الاتصال بالإنترنت.'}
+ }
+ if(dashboardCity){
+  try{dashboardCity.value=localStorage.getItem('sharafDashboardGovernorate')||'damascus'}catch(e){}
+  dashboardCity.addEventListener('change',()=>{syncCity(names[dashboardCity.value]);loadDashboardWeather()});
+  syncCity(names[dashboardCity.value]||'دمشق');loadDashboardWeather();setInterval(loadDashboardWeather,15*60*1000);
+ }
+ // Existing rates are shown from the app's own current fields; unknown commodity prices are never fabricated.
+ const ticker=[
+  ['سعر صرف الدولار',()=>($('activeRate')?.textContent||'—') , 'ليرة سورية'],
+  ['الذهب عيار 24',()=>($('gold24')?.textContent||'غير متاح حالياً'),''],
+  ['الذهب عيار 21',()=>($('gold21')?.textContent||'غير متاح حالياً'),''],
+  ['الفضة',()=>($('silverPrice')?.textContent||'غير متاح حالياً'),''],
+  ['البنزين',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق'],
+  ['المازوت',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق'],
+  ['الفيول',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق'],
+  ['النفط الخام',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق']
+ ];
+ let ti=0;function tick(){
+  const item=ticker[ti%ticker.length],label=$('sharafTickerLabel'),value=$('sharafTickerValue');
+  if(label)label.textContent=item[0];
+  if(value){const v=String(item[1]()).trim();value.textContent=v&&v!=='—'?v+(item[2]?' '+item[2]:''):'غير متاح حالياً';}
+  ti++;
+ }
+ tick();setInterval(tick,3000);
+ // Support panel
+ $('supportSharafToggle')?.addEventListener('click',()=>{const el=$('supportSharafDetails');if(el)el.hidden=!el.hidden});
+ $('supportKindWord')?.addEventListener('click',()=>{const el=$('supportKindMessage');if(el)el.hidden=!el.hidden});
+ // Ensure button labels remain intact on narrow devices.
+ ['voicePriceSearch','voicePriceMic'].forEach(id=>{const el=$(id);if(el){el.style.whiteSpace='nowrap';el.style.wordBreak='keep-all';el.style.overflowWrap='normal'}});
+})();
+</script>
+
+</body></html>');w.document.close();w.onload=()=>w.print()});
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
