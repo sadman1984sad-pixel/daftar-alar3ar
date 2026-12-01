@@ -3205,69 +3205,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>\n
-<script id="sharaf-v78-requested-updates">
-(function(){
- const $=id=>document.getElementById(id);
- // Sync dashboard governorate selector with the detailed weather section.
- const coords={
-  damascus:[33.5138,36.2765], 'rif-dimashq':[33.5,36.3],homs:[34.7324,36.7137],hama:[35.1318,36.7578],
-  aleppo:[36.2021,37.1343],latakia:[35.5317,35.7901],tartus:[34.889,35.8866],idlib:[35.9306,36.6339],
-  daraa:[32.6189,36.1021],sweida:[32.7089,36.5695],'deir-ez-zor':[35.3359,40.1408],raqqa:[35.9528,39.0079],
-  hasakah:[36.5024,40.7477],quneitra:[33.125,35.824]
- };
- const names={damascus:'دمشق','rif-dimashq':'ريف دمشق',homs:'حمص',hama:'حماة',aleppo:'حلب',latakia:'اللاذقية',tartus:'طرطوس',idlib:'إدلب',daraa:'درعا',sweida:'السويداء','deir-ez-zor':'دير الزور',raqqa:'الرقة',hasakah:'الحسكة',quneitra:'القنيطرة'};
- const dashboardCity=$('dashboardWeatherCity'), detailCity=$('weatherCity');
- function syncCity(name){
-  if(detailCity){const opt=[...detailCity.options].find(o=>o.textContent.trim()===name);if(opt)detailCity.value=opt.value}
-  try{localStorage.setItem('sharafDashboardGovernorate',Object.keys(names).find(k=>names[k]===name)||'damascus')}catch(e){}
- }
- async function loadDashboardWeather(){
-  if(!dashboardCity)return;
-  const key=dashboardCity.value,pt=coords[key];if(!pt)return;
-  const summary=$('dashboardWeatherSummary'),icon=$('dashboardWeatherIcon');
-  if(summary)summary.textContent='جارٍ تحديث الطقس…';
-  try{
-   const url=`https://api.open-meteo.com/v1/forecast?latitude=${pt[0]}&longitude=${pt[1]}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FDamascus`;
-   const r=await fetch(url);if(!r.ok)throw Error('weather');const d=await r.json(),c=d.current;
-   const code=c.weather_code,desc=code===0?'سماء صافية':code<=3?'غائم جزئياً':code<=48?'ضباب':code<=67?'أمطار':code<=77?'ثلوج':code<=82?'زخات مطر':code<=86?'زخات ثلج':'عواصف رعدية';
-   if(summary)summary.textContent=`${names[key]} · ${Math.round(c.temperature_2m)}° · ${desc}`;
-   if(icon)icon.textContent=code===0?'☀️':code<=3?'🌤️':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=86?'🌦️':'⛈️';
-   syncCity(names[key]);
-  }catch(e){if(summary)summary.textContent='تعذر جلب الطقس؛ تحقق من الاتصال بالإنترنت.'}
- }
- if(dashboardCity){
-  try{dashboardCity.value=localStorage.getItem('sharafDashboardGovernorate')||'damascus'}catch(e){}
-  dashboardCity.addEventListener('change',()=>{syncCity(names[dashboardCity.value]);loadDashboardWeather()});
-  syncCity(names[dashboardCity.value]||'دمشق');loadDashboardWeather();setInterval(loadDashboardWeather,15*60*1000);
- }
- // Existing rates are shown from the app's own current fields; unknown commodity prices are never fabricated.
- const ticker=[
-  ['سعر صرف الدولار',()=>($('activeRate')?.textContent||'—') , 'ليرة سورية'],
-  ['الذهب عيار 24',()=>($('gold24')?.textContent||'غير متاح حالياً'),''],
-  ['الذهب عيار 21',()=>($('gold21')?.textContent||'غير متاح حالياً'),''],
-  ['الفضة',()=>($('silverPrice')?.textContent||'غير متاح حالياً'),''],
-  ['البنزين',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق'],
-  ['المازوت',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق'],
-  ['الفيول',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق'],
-  ['النفط الخام',()=>('غير متاح حالياً'),'بانتظار مصدر موثوق']
- ];
- let ti=0;function tick(){
-  const item=ticker[ti%ticker.length],label=$('sharafTickerLabel'),value=$('sharafTickerValue');
-  if(label)label.textContent=item[0];
-  if(value){const v=String(item[1]()).trim();value.textContent=v&&v!=='—'?v+(item[2]?' '+item[2]:''):'غير متاح حالياً';}
-  ti++;
- }
- tick();setInterval(tick,3000);
- // Support panel
- $('supportSharafToggle')?.addEventListener('click',()=>{const el=$('supportSharafDetails');if(el)el.hidden=!el.hidden});
- $('supportKindWord')?.addEventListener('click',()=>{const el=$('supportKindMessage');if(el)el.hidden=!el.hidden});
- // Ensure button labels remain intact on narrow devices.
- ['voicePriceSearch','voicePriceMic'].forEach(id=>{const el=$(id);if(el){el.style.whiteSpace='nowrap';el.style.wordBreak='keep-all';el.style.overflowWrap='normal'}});
-})();
-</script>
-
-</body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
@@ -3278,7 +3216,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  $v('planTrip')?.addEventListener('click',()=>{$v('tripInfo').textContent=$v('tripFrom').value===$v('tripTo').value?'اختر محافظتين مختلفتين.':'مسار الرحلة المقترح: '+$v('tripFrom').value+' ← '+$v('tripTo').value+'. تحقق من الطريق والوقت والتكلفة وحالة المعابر محلياً قبل الانطلاق.'});
  $v('saveJob')?.addEventListener('click',()=>{if(!$v('jobTitle').value.trim())return alert('أدخل عنوان الفرصة.');add('jobs',{title:$v('jobTitle').value,text:[$v('jobOrg').value,$v('jobPlace').value,$v('jobLink').value].filter(Boolean).join(' — ')});render('jobRecords','jobs','لا توجد فرص محفوظة.')});render('jobRecords','jobs','لا توجد فرص محفوظة.');
  $v('saveEstate')?.addEventListener('click',()=>{if(!$v('estateArea').value.trim()||!$v('estatePrice').value.trim())return alert('أدخل المنطقة والسعر.');add('estate',{title:$v('estateType').value+' — '+$v('estateArea').value,text:'المساحة: '+$v('estateSize').value+' م²؛ السعر: '+$v('estatePrice').value+'؛ '+$v('estateNotes').value});render('estateRecords','estate','لا توجد عروض عقارية محفوظة.')});render('estateRecords','estate','لا توجد عروض عقارية محفوظة.');
- $v('weatherCity')?.addEventListener('change',()=>{$v('weatherInfo').textContent='المحافظة: '+$v('weatherCity').value+'. راقب توقعات الحرارة والهطول والرياح والصقيع من مصدر أرصاد موثوق قبل قرارات الري والرش والحصاد. لا توجد قراءة طقس مباشرة في التطبيق حالياً.'});
+ $v('weatherCity')?.addEventListener('change',()=>{$v('weatherInfo').textContent='تم اختيار '+$v('weatherCity').value+'. يجري تحديث النشرة الجوية المباشرة أعلاه.'});
  $v('calcBudget')?.addEventListener('click',()=>{const a=Number($v('budgetIncome').value)||0,b=Number($v('budgetExpense').value)||0;$v('budgetResult').textContent='الرصيد المتبقي: '+(a-b).toLocaleString('ar-SY')+' — '+(a>=b?'المصروفات ضمن الدخل المدخل.':'المصروفات تتجاوز الدخل المدخل.')});
  $v('addDebt')?.addEventListener('click',()=>{if(!$v('debtName').value.trim()||!$v('debtAmount').value)return alert('أدخل الاسم والمبلغ.');add('debts',{title:$v('debtName').value,text:$v('debtType').value+' — '+$v('debtAmount').value+'؛ '+$v('debtNote').value});render('debtRecords','debts','لا توجد سجلات ديون.')});render('debtRecords','debts','لا توجد سجلات ديون.');
  const docInput=$v('docImages');docInput?.addEventListener('change',()=>{const box=$v('docPreview');box.replaceChildren();[...(docInput.files||[])].forEach(file=>{const url=URL.createObjectURL(file);const img=document.createElement('img');img.src=url;img.alt='معاينة مستند';img.style.cssText='max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:10px';box.append(img)})});$v('printDocs')?.addEventListener('click',()=>{if(!docInput.files?.length)return alert('اختر صورة مستند أولاً.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const imgs=[...docInput.files].map(f=>URL.createObjectURL(f));w.document.write('<html lang="ar"><meta charset="utf-8"><title>مستندات شرف</title><body style="margin:0">'+imgs.map(u=>'<img src="'+u+'" style="display:block;max-width:100%;max-height:98vh;margin:10px auto;page-break-after:always">').join('')+'\n</body></html>');w.document.close();w.onload=()=>w.print()});
@@ -3440,6 +3378,62 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const watchIds=['activeRate','prFajr','prSunrise','prDhuhr','prAsr','prMaghrib','prIsha'];
  if(window.MutationObserver){const mo=new MutationObserver(copyDashboard);watchIds.forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true,characterData:true})})}
  document.getElementById('dashboardShare')?.addEventListener('click',()=>{const text='منصة شرف — نافذتك إلى العالم\nالأخبار والاقتصاد والأسعار والخدمات في مكان واحد\n'+location.href; if(navigator.share){navigator.share({title:'منصة شرف',text,url:location.href}).catch(()=>{})}else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}});
+})();
+</script>
+<script id="sharaf-v79-live-fixes">
+(function(){
+ const $=id=>document.getElementById(id);
+ const coords={
+  damascus:[33.5138,36.2765],'rif-dimashq':[33.5,36.3],homs:[34.7324,36.7137],hama:[35.1318,36.7578],
+  aleppo:[36.2021,37.1343],latakia:[35.5317,35.7901],tartus:[34.889,35.8866],idlib:[35.9306,36.6339],
+  daraa:[32.6189,36.1021],sweida:[32.7089,36.5695],'deir-ez-zor':[35.3359,40.1408],raqqa:[35.9528,39.0079],
+  hasakah:[36.5024,40.7477],quneitra:[33.125,35.824]
+ };
+ const names={damascus:'دمشق','rif-dimashq':'ريف دمشق',homs:'حمص',hama:'حماة',aleppo:'حلب',latakia:'اللاذقية',tartus:'طرطوس',idlib:'إدلب',daraa:'درعا',sweida:'السويداء','deir-ez-zor':'دير الزور',raqqa:'الرقة',hasakah:'الحسكة',quneitra:'القنيطرة'};
+ const dashboard=$('dashboardWeatherCity'),detail=$('weatherCity');
+ const weatherText={0:'سماء صافية',1:'غائم غالباً',2:'غائم جزئياً',3:'غائم',45:'ضباب',48:'ضباب متجمد',51:'رذاذ خفيف',53:'رذاذ متوسط',55:'رذاذ كثيف',61:'مطر خفيف',63:'مطر متوسط',65:'مطر غزير',71:'ثلوج خفيفة',73:'ثلوج متوسطة',75:'ثلوج كثيفة',80:'زخات مطر خفيفة',81:'زخات مطر',82:'زخات مطر غزيرة',95:'عواصف رعدية',96:'عواصف رعدية مع برد',99:'عواصف رعدية قوية'};
+ let weatherRequest=0;
+ function setCity(key){
+  if(!names[key])return;
+  try{localStorage.setItem('sharafDashboardGovernorate',key)}catch(e){}
+  if(dashboard && dashboard.value!==key)dashboard.value=key;
+  if(detail){const option=[...detail.options].find(o=>o.textContent.trim()===names[key]);if(option&&detail.value!==option.value){detail.value=option.value;detail.dispatchEvent(new Event('change',{bubbles:true}));}}
+  loadDashboardWeather(key);
+ }
+ async function loadDashboardWeather(key){
+  key=key||(dashboard?.value||'damascus');const pt=coords[key];if(!pt)return;
+  const request=++weatherRequest,summary=$('dashboardWeatherSummary'),icon=$('dashboardWeatherIcon');
+  if(summary)summary.textContent='جارٍ تحديث الطقس في '+names[key]+'…';
+  try{
+   const url=`https://api.open-meteo.com/v1/forecast?latitude=${pt[0]}&longitude=${pt[1]}&current=temperature_2m,weather_code&timezone=Asia%2FDamascus`;
+   const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
+   const data=await response.json();if(!data.current)throw Error('لا توجد قراءة حالية');if(request!==weatherRequest)return;
+   const c=data.current,desc=weatherText[c.weather_code]||'حالة جوية متغيرة';
+   if(summary)summary.textContent=`${names[key]} · ${Math.round(c.temperature_2m)}°م · ${desc}`;
+   if(icon){const code=c.weather_code;icon.textContent=code===0?'☀️':code<=3?'🌤️':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=86?'🌦️':'⛈️'}
+   try{localStorage.setItem('sharafDashboardWeatherCache',JSON.stringify({key,data,at:Date.now()}))}catch(e){}
+  }catch(e){if(request!==weatherRequest)return;let old=null;try{old=JSON.parse(localStorage.getItem('sharafDashboardWeatherCache')||'null')}catch(x){};
+   if(old?.key===key&&old.data?.current){const c=old.data.current;if(summary)summary.textContent=`${names[key]} · ${Math.round(c.temperature_2m)}°م · ${weatherText[c.weather_code]||'حالة جوية متغيرة'} (آخر قراءة محفوظة)`;}
+   else if(summary)summary.textContent='تعذر جلب الطقس حالياً؛ تحقق من الاتصال.';
+  }
+ }
+ if(dashboard){let saved='damascus';try{saved=localStorage.getItem('sharafDashboardGovernorate')||'damascus'}catch(e){};dashboard.value=coords[saved]?saved:'damascus';dashboard.addEventListener('change',()=>setCity(dashboard.value));}
+ if(detail){detail.addEventListener('change',()=>{const key=Object.keys(names).find(k=>names[k]===detail.value);if(key&&dashboard&&dashboard.value!==key){dashboard.value=key;try{localStorage.setItem('sharafDashboardGovernorate',key)}catch(e){};loadDashboardWeather(key)}})}
+ if(dashboard){const key=dashboard.value; if(detail){const option=[...detail.options].find(o=>o.textContent.trim()===names[key]);if(option)detail.value=option.value;}loadDashboardWeather(key);setInterval(()=>loadDashboardWeather(),15*60*1000)}
+ // Read the exact live values populated by the metals renderer; do not fabricate fuel prices.
+ const ticker=[
+  ['سعر صرف الدولار',()=> $('activeRate')?.textContent||'غير متاح حالياً'],
+  ['الذهب عيار 24',()=> $('gold24Usd')?.textContent||'غير متاح حالياً'],
+  ['الذهب عيار 21',()=> $('gold21Usd')?.textContent||'غير متاح حالياً'],
+  ['الفضة',()=> $('silverUsd')?.textContent||'غير متاح حالياً'],
+  ['البنزين',()=> 'غير متاح حالياً'],['المازوت',()=> 'غير متاح حالياً'],['الفيول',()=> 'غير متاح حالياً'],['النفط الخام',()=> 'غير متاح حالياً']
+ ];let index=0;
+ function updateTicker(){const label=$('sharafTickerLabel'),value=$('sharafTickerValue'),item=ticker[index%ticker.length];if(label)label.textContent=item[0];if(value){const v=String(item[1]()).trim();value.textContent=v&&v!=='—'?v:'غير متاح حالياً'}index++}
+ updateTicker();setInterval(updateTicker,5000);
+ // Support buttons reveal their own content and never navigate away unexpectedly.
+ $('supportSharafToggle')?.addEventListener('click',()=>{const panel=$('supportSharafDetails');if(panel){panel.hidden=!panel.hidden;if(!panel.hidden)panel.scrollIntoView({behavior:'smooth',block:'nearest'});}});
+ $('supportKindWord')?.addEventListener('click',()=>{const message=$('supportKindMessage');if(message){message.hidden=!message.hidden;if(!message.hidden)message.scrollIntoView({behavior:'smooth',block:'nearest'});}});
+ ['voicePriceSearch','voicePriceMic'].forEach(id=>{const el=$(id);if(el){el.style.whiteSpace='nowrap';el.style.wordBreak='keep-all';el.style.overflowWrap='normal'}});
 })();
 </script>
 </body></html>
