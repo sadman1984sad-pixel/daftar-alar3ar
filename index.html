@@ -455,6 +455,17 @@ body[data-theme="light"] .myth-story h3{color:#087eae}
 .calendar-card h3{color:var(--accent,#42bce8)}
 .crop-calendar-list{padding-inline-start:22px;line-height:1.9;margin:8px 0}
 .crop-calendar-list li{margin:5px 0}
+
+/* SHARAF v56 — separated satellite directory and content pickers */
+.plant-picker-wrap,.section-index-wrap{margin:14px 0;padding:13px;border:1px solid #197db4;border-radius:15px;background:linear-gradient(145deg,#0b2b4a,#071a30)}
+.plant-picker-wrap>label,.section-index-wrap>label{display:block;font-weight:800;color:#65def8;margin-bottom:9px;line-height:1.7}
+.plant-selector,.section-index-select{width:100%;min-height:48px;padding:10px 12px;border-radius:11px;border:1px solid #2699d1;background:#04172b;color:#f2fbff;font-size:15px}
+.plant-detail{margin-top:12px}.plant-detail:empty{display:none}.plant-detail .practical-card{border-color:#238ac2}
+.section-index-wrap{padding:10px 12px;margin:10px 0 15px}.section-index-wrap>label{font-size:13px;margin-bottom:5px}.section-index-highlight{outline:2px solid #22c7f0;outline-offset:5px;border-radius:8px}
+body[data-theme="light"] .plant-picker-wrap,body[data-theme="light"] .section-index-wrap{background:#eaf6ff;border-color:#82c5e8}
+body[data-theme="light"] .plant-picker-wrap>label,body[data-theme="light"] .section-index-wrap>label{color:#075783}
+body[data-theme="light"] .plant-selector,body[data-theme="light"] .section-index-select{background:#fff;color:#12344b;border-color:#82c5e8}
+
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -616,6 +627,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     <button type="button" class="side-menu-link" data-tab="shamcash">▣ شام كاش</button>
     <button type="button" class="side-menu-link" data-tab="services">⚙️ شرف الخدمات</button>
     <button type="button" class="side-menu-link" data-tab="telecom">📡 شرف الاتصالات</button>
+    <button type="button" class="side-menu-link" data-tab="satellite">🛰️ ترددات الأقمار الصناعية</button>
     <button type="button" class="side-menu-link" data-tab="assistant">✨ مساعد شرف الذكي</button>
     <button type="button" class="side-menu-link" data-tab="education">🎓 شرف التعليم</button>
     <button type="button" class="side-menu-link" data-tab="mythology">🏺 عالم الأساطير والخيال</button>
@@ -667,6 +679,9 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <button type="button" class="portal-card" data-tab="telecom" data-search="شرف الاتصالات سيريتل MTN باقات تحويل رصيد أسعار أكواد عروض">
           <span class="portal-card-icon">📡</span><strong>شرف الاتصالات</strong><small>باقات وأكواد وأسعار الشركتين</small>
         </button>
+        <button type="button" class="portal-card" data-tab="satellite" data-search="ترددات الأقمار الصناعية نايل سات عربسات بدر قنوات رسيفر">
+          <span class="portal-card-icon">🛰️</span><strong>ترددات الأقمار الصناعية</strong><small>نايل سات وعربسات والقنوات</small>
+        </button>
         <button type="button" class="portal-card" data-tab="assistant" data-search="مساعد شرف الذكي اسأل حل مسائل ترجمة شرح كتابة">
           <span class="portal-card-icon">✨</span><strong>مساعد شرف الذكي</strong><small>اسأل واستفسر واحصل على مساعدة فورية</small>
         </button>
@@ -694,6 +709,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <button type="button" class="portal-tool" data-tab="convert" data-search="محول العملات تحويل"><span>🔄</span>محول العملات</button>
         <button type="button" class="portal-tool" data-tab="backup" data-search="النسخ الاحتياطي نقل البيانات تصدير"><span>💾</span>النسخ ونقل البيانات</button>
         <button type="button" class="portal-tool" data-tab="telecom" data-search="الاتصالات الباقات الرصيد"><span>📡</span>شرف الاتصالات</button>
+        <button type="button" class="portal-tool" data-tab="satellite" data-search="ترددات الأقمار الصناعية"><span>🛰️</span>ترددات الأقمار</button>
         <button type="button" class="portal-tool" data-tab="assistant" data-search="المساعد الذكي"><span>✨</span>مساعد شرف</button>
         <button type="button" class="portal-tool" data-tab="education" data-search="التعليم الرياضيات الفيزياء الكيمياء"><span>🎓</span>شرف التعليم</button>
         <button type="button" class="portal-tool" data-tab="prayer" data-search="أوقات الصلاة مواقيت الصلاة"><span>🕌</span>أوقات الصلاة</button>
@@ -787,6 +803,14 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <a href="https://www.syriatel.sy/" target="_blank" rel="noopener">موقع سيريتل</a>
         <a href="https://imtn.mtnsyr.com/" target="_blank" rel="noopener">بوابة MyMTN</a>
       </div>
+      <p class="sy-directory-note">آخر مراجعة للمصادر: 1 كانون الأول 2026. التحديث التلقائي للعروض غير مفعل حالياً؛ افتح القنوات الرسمية للتأكد من الأسعار الجديدة قبل الشراء. لا تنفذ الأكواد تلقائياً، بل انسخها وافتح تطبيق الاتصال بنفسك.</p>
+    </div>
+  </section>
+
+  <section id="satellite" class="panel">
+    <div class="card sharaf-telecom">
+      <h2>🛰️ دليل ترددات الأقمار الصناعية</h2>
+      <p class="hint">قسم مستقل عن الاتصالات، يضم ترددات الأقمار والقنوات وبيانات الاستقبال ومصادر التحديث.</p>
       <h3>🛰️ دليل ترددات الأقمار الصناعية</h3>
       <p class="hint">ترددات مرجعية لنايل سات/يوتلسات 7° غرباً وعربسات بدر 26° شرقاً. تشمل التردد والاستقطاب ومعدل الترميز وFEC ونظام البث عند توفره. قد تتغير الترددات أو القنوات؛ افحص تاريخ التحديث ومصدر كل سجل قبل ضبط الرسيفر.</p>
       <div class="telecom-tabs" role="group" aria-label="اختيار القمر الصناعي">
@@ -801,7 +825,6 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <a href="https://www.arabsat.com/" target="_blank" rel="noopener">الموقع الرسمي لعربسات</a>
       </div>
       <p class="sy-directory-note">آخر مراجعة لقائمة الأقمار: 1 كانون الأول 2026. هذه قائمة ترددات مرجعية وليست ضماناً لاستمرار كل قناة؛ قد تتطلب بعض الحزم DVB-S2 أو أجهزة تدعم HEVC، وقد تكون القنوات مشفرة.</p>
-      <p class="sy-directory-note">آخر مراجعة للمصادر: 1 كانون الأول 2026. التحديث التلقائي للعروض غير مفعل حالياً؛ افتح القنوات الرسمية للتأكد من الأسعار الجديدة قبل الشراء. لا تنفذ الأكواد تلقائياً، بل انسخها وافتح تطبيق الاتصال بنفسك.</p>
     </div>
   </section>
 
@@ -912,9 +935,14 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
  <div class="card">
   <h2>🌱 متى تزرع؟ — دليلك الزراعي</h2>
   <p class="hint">موسوعة زراعية عملية للمحاصيل والخضار والأشجار والتربة والري والبيوت المحمية والوقاية المتكاملة من الآفات، مبنية على مراجع FAO الإرشادية مع التنبيه إلى اختلاف التطبيق حسب المناخ المحلي.</p>
-  <input id="plantSearch" class="practical-search" placeholder="ابحث عن نبات أو محصول أو زهرة...">
-  <div id="plantFilters" class="practical-filter"></div>
-  <div id="plantGrid" class="practical-grid"></div>
+  <div class="plant-picker-wrap">
+   <label for="plantSelector">اختر نوع النبات أو المحصول لعرض دليل زراعته والعناية به</label>
+   <select id="plantSelector" class="plant-selector"><option value="">اختر نباتاً أو محصولاً...</option></select>
+   <div id="plantDetail" class="plant-detail" aria-live="polite"><p class="hint">اختر اسماً من القائمة لتظهر خطوات الزراعة والاعتناء بالمحصول.</p></div>
+  </div>
+  <input id="plantSearch" class="practical-search" placeholder="ابحث عن نبات أو محصول أو زهرة..." aria-label="ابحث عن نبات" style="display:none">
+  <div id="plantFilters" class="practical-filter" style="display:none"></div>
+  <div id="plantGrid" class="practical-grid" style="display:none"></div>
   <h3>تقويم زراعي شهري إرشادي لسوريا</h3>
   <p class="hint">الجدول مرجعي عام مستند إلى تقويم منظمة الأغذية والزراعة (FAO)، وليس توصية موحدة لكل قرية أو حقل. تتقدم أو تتأخر المواعيد بحسب المنطقة الزراعية والارتفاع والري والأمطار والصنف.</p>
   <div class="practical-filter" id="cropMonthFilters"></div>
@@ -980,6 +1008,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
 <section id="more" class="panel">
     <div class="card"><h2>المزيد من منصة شرف</h2><div class="service-grid compact-services">
       <button class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>الأخبار</strong></button>
+      <button class="service-tile" data-tab="satellite"><span class="tile-icon">🛰️</span><strong>ترددات الأقمار</strong></button>
       <button class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
       <button class="service-tile" data-tab="shamcash"><span class="tile-icon">📲</span><strong>شام كاش</strong></button>
       <button class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
@@ -1772,7 +1801,7 @@ $('printBtn').onclick=()=>window.print();
  const molar={H2O:18.015,CO2:44.01,NaCl:58.44,H2SO4:98.079,CaCO3:100.086,NH3:17.031,CH4:16.043};$('chemSolve')?.addEventListener('click',()=>{$('chemResult').textContent='الكتلة المولية للمركب = '+molar[$('chemCompound').value]+' غرام/مول.'});
  // SHARAF v50 — local cross-platform assistant, section search and direct navigation.
  const chat=$('assistantChat'),input=$('assistantInput');
- const tabNames={home:'الرئيسية',news:'شرف الأخبار',rates:'الاقتصاد والأسواق',products:'الأسعار والتجارة',history:'سجل الأسعار',calc:'الحاسبة والأرباح',convert:'محول العملات',knowledge:'موسوعة هل تعلم',matches:'المباريات',prayer:'أوقات الصلاة',wisdom:'التقويم والحكمة',shamcash:'شام كاش',services:'شرف الخدمات',telecom:'شرف الاتصالات',assistant:'مساعد شرف الذكي',education:'شرف التعليم',mythology:'عالم الأساطير والخيال',poetry:'ديوان الشعر',humanhistory:'تاريخ البشرية والحضارات',secrets:'الروايات والأسرار العالمية',folktales:'حكايات من العالم',recipes:'وصفاتي',planting:'متى تزرع؟',livestock:'تربية الدواجن والحيوانات',backup:'النسخ الاحتياطي ونقل البيانات',notifications:'مركز الإشعارات',more:'المزيد'};
+ const tabNames={home:'الرئيسية',news:'شرف الأخبار',rates:'الاقتصاد والأسواق',products:'الأسعار والتجارة',history:'سجل الأسعار',calc:'الحاسبة والأرباح',convert:'محول العملات',knowledge:'موسوعة هل تعلم',matches:'المباريات',prayer:'أوقات الصلاة',wisdom:'التقويم والحكمة',shamcash:'شام كاش',services:'شرف الخدمات',telecom:'شرف الاتصالات',satellite:'ترددات الأقمار الصناعية',assistant:'مساعد شرف الذكي',education:'شرف التعليم',mythology:'عالم الأساطير والخيال',poetry:'ديوان الشعر',humanhistory:'تاريخ البشرية والحضارات',secrets:'الروايات والأسرار العالمية',folktales:'حكايات من العالم',recipes:'وصفاتي',planting:'متى تزرع؟',livestock:'تربية الدواجن والحيوانات',backup:'النسخ الاحتياطي ونقل البيانات',notifications:'مركز الإشعارات',more:'المزيد'};
  function addMsg(text,who,tab){const el=document.createElement('div');el.className='assistant-message '+who;const p=document.createElement('p');p.textContent=text;el.append(p);if(tab&&tabNames[tab]){const b=document.createElement('button');b.type='button';b.className='assistant-open-section';b.textContent='فتح قسم «'+tabNames[tab]+'»';b.addEventListener('click',()=>{const target=document.querySelector('[data-tab="'+tab+'"]');if(target)target.click();else{document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab));window.scrollTo({top:0,behavior:'smooth'})}});el.append(b)}chat.append(el);chat.scrollTop=chat.scrollHeight}
  function norm(v){return (v||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
  const routes=[
@@ -2204,8 +2233,39 @@ if(monthFilters&&monthGrid){
  drawMonth();
 }
 setup(recipes,'recipeGrid','recipeSearch','recipeFilters','recipe');
-setup(plants,'plantGrid','plantSearch','plantFilters','plant');
+(function setupPlantPicker(){
+ const picker=document.getElementById('plantSelector'),detail=document.getElementById('plantDetail');
+ if(!picker||!detail){setup(plants,'plantGrid','plantSearch','plantFilters','plant');return;}
+ const plantCatalog=[...new Map(plants.map(x=>[x.name,x])).values()];
+ const groups=[...new Set(plantCatalog.map(x=>x.cat))];
+ groups.forEach(group=>{const og=document.createElement('optgroup');og.label=group;plantCatalog.filter(x=>x.cat===group).forEach((plant)=>{const o=document.createElement('option');o.value=plant.name;o.textContent=plant.name;og.append(o)});picker.append(og)});
+ function showPlant(name){detail.replaceChildren();const x=plantCatalog.find(p=>p.name===name);if(!x){const hint=document.createElement('p');hint.className='hint';hint.textContent='اختر اسماً من القائمة لتظهر تفاصيل الزراعة والعناية.';detail.append(hint);return;}
+ const article=document.createElement('article');article.className='practical-card';
+ const title=document.createElement('h3');title.textContent='🌱 '+x.name;
+ const cat=document.createElement('div');cat.className='practical-meta';cat.textContent='التصنيف: '+x.cat;
+ const seasonTitle=document.createElement('h4');seasonTitle.textContent='موعد الزراعة والظروف المناسبة';
+ const season=document.createElement('p');season.textContent=x.season;
+ const careTitle=document.createElement('h4');careTitle.textContent='طريقة الزراعة والاعتناء';
+ const care=document.createElement('p');care.textContent=x.steps;
+ article.append(title,cat,seasonTitle,season,careTitle,care);detail.append(article);
+ }
+ picker.addEventListener('change',()=>showPlant(picker.value));
+
+})();
 setup(animals,'animalGrid','animalSearch','animalFilters','animal');
+
+// A compact contents selector is added to content sections so visitors can jump directly to a topic.
+(function addSectionContentsMenus(){
+ const ids=['news','rates','products','history','calc','convert','knowledge','matches','prayer','wisdom','shamcash','services','telecom','satellite','assistant','education','mythology','poetry','humanhistory','secrets','folktales','recipes','planting','livestock','backup','notifications','more'];
+ ids.forEach(id=>{const panel=document.getElementById(id);if(!panel)return;const card=panel.querySelector(':scope > .card');if(!card)return;
+  const headings=[...card.querySelectorAll('h3')].filter(h=>h.textContent.trim()&&!h.closest('.practical-card')&&!h.closest('.culture-card'));
+  if(headings.length<2)return;
+  const wrap=document.createElement('div');wrap.className='section-index-wrap no-print';const label=document.createElement('label');label.textContent='📚 فهرس محتويات القسم — اختر الموضوع';const select=document.createElement('select');select.className='section-index-select';const first=document.createElement('option');first.value='';first.textContent='اختر موضوعاً للانتقال إليه...';select.append(first);
+  headings.forEach((h,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=h.textContent.trim();select.append(opt);h.id=h.id||('sharaf-'+id+'-topic-'+i)});
+  select.addEventListener('change',()=>{const h=headings[Number(select.value)];if(h){h.scrollIntoView({behavior:'smooth',block:'start'});h.classList.add('section-index-highlight');setTimeout(()=>h.classList.remove('section-index-highlight'),1500)}});
+  wrap.append(label,select);const h2=card.querySelector('h2');if(h2&&h2.nextSibling)h2.parentNode.insertBefore(wrap,h2.nextSibling);else card.prepend(wrap);
+ });
+})();
 })();
 </script>
 

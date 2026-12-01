@@ -1,1 +1,1 @@
-const CACHE = "sharaf-platform-v55";
+const CACHE = "sharaf-platform-v56";
