@@ -319,7 +319,7 @@ footer{padding-bottom:24px;color:#8daecb}
 .knowledge-hero{padding:18px 14px;margin-bottom:14px;border:1px solid #1689d8;border-radius:20px;text-align:center;background:radial-gradient(circle at 50% 0%,#12639a88,transparent 70%),linear-gradient(145deg,#082b52,#06172e)}
 .knowledge-kicker{color:#9edfff;font-size:13px;font-weight:700}.knowledge-hero h2{font-size:clamp(27px,7vw,38px);margin:7px 0;color:#39e2f7}.knowledge-hero p{margin:0;color:#e0efff;line-height:1.8}.knowledge-date{margin-top:9px;color:#8ec9ed;font-size:12px}
 .knowledge-tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:thin}.knowledge-tabs button{flex:0 0 auto;min-width:112px;padding:10px 12px;border-radius:14px;border:1px solid #197ebd;background:#0a2b50;color:#f3f9ff}.knowledge-tabs button.active{background:linear-gradient(135deg,#087bb6,#07508a);border-color:#42dcfa;box-shadow:0 0 12px #13bce955}
-.knowledge-fact{margin-top:8px;padding:18px 15px;border:1px solid #187dbb;border-radius:19px;background:linear-gradient(145deg,#0a294c,#06182f);min-height:205px}.knowledge-fact-meta{display:flex;justify-content:space-between;gap:8px;color:#53dff5;font-size:12px}.knowledge-fact h3{color:#fff;font-size:21px;line-height:1.6;margin:13px 0 8px}.knowledge-body{color:#e0edfb;font-size:16px;line-height:2}.knowledge-english{margin-top:12px;padding:12px;border-radius:12px;background:#09213d;color:#9deaff;direction:ltr;text-align:left;line-height:1.8}.knowledge-source{margin:12px 0 0;color:#9bb9d4;font-size:11px;line-height:1.7}.knowledge-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.knowledge-actions #knowledgeNext{grid-column:1/-1}.knowledge-actions button{min-height:43px;border-radius:13px}.knowledge-note{margin-top:13px;line-height:1.8}
+.knowledge-picker{display:grid;gap:7px;margin:14px 0}.knowledge-picker label{font-weight:700;color:var(--text)}.knowledge-picker select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:var(--surface);color:var(--text);font:inherit}.knowledge-fact{margin-top:8px;padding:18px 15px;border:1px solid #187dbb;border-radius:19px;background:linear-gradient(145deg,#0a294c,#06182f);min-height:205px}.knowledge-fact-meta{display:flex;justify-content:space-between;gap:8px;color:#53dff5;font-size:12px}.knowledge-fact h3{color:#fff;font-size:21px;line-height:1.6;margin:13px 0 8px}.knowledge-body{color:#e0edfb;font-size:16px;line-height:2}.knowledge-english{margin-top:12px;padding:12px;border-radius:12px;background:#09213d;color:#9deaff;direction:ltr;text-align:left;line-height:1.8}.knowledge-source{margin:12px 0 0;color:#9bb9d4;font-size:11px;line-height:1.7}.knowledge-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.knowledge-actions #knowledgeNext{grid-column:1/-1}.knowledge-actions button{min-height:43px;border-radius:13px}.knowledge-note{margin-top:13px;line-height:1.8}
 body[data-theme="light"] .knowledge-hero{background:linear-gradient(145deg,#e5f4ff,#cfe9fb);border-color:#86c1e6}body[data-theme="light"] .knowledge-kicker,body[data-theme="light"] .knowledge-date{color:#24658e}body[data-theme="light"] .knowledge-hero h2{color:#087eae}body[data-theme="light"] .knowledge-hero p{color:#244c70}body[data-theme="light"] .knowledge-tabs button{background:#e6f3ff;color:#174b80;border-color:#9ac8e8}body[data-theme="light"] .knowledge-tabs button.active{background:#1686c5;color:white;border-color:#1686c5}body[data-theme="light"] .knowledge-fact{background:linear-gradient(145deg,#fff,#eaf5ff);border-color:#9ac8e8}body[data-theme="light"] .knowledge-fact h3{color:#174b80}body[data-theme="light"] .knowledge-body{color:#294d70}body[data-theme="light"] .knowledge-english{background:#e1f2ff;color:#155b83}body[data-theme="light"] .knowledge-source{color:#557693}
 @media(max-width:430px){.knowledge-fact{padding:15px 12px}.knowledge-fact h3{font-size:19px}.knowledge-body{font-size:15px}}
 /* Slightly larger Sharaf identity on phones */
@@ -469,6 +469,25 @@ body[data-theme="light"] .plant-selector,body[data-theme="light"] .section-index
 
 /* SHARAF v57 — dropdown topic presentation */
 .sharaf-topic-panel[hidden]{display:none!important}.sharaf-topic-panel{margin:10px 0;padding:2px 0}.sharaf-topic-panel>h2,.sharaf-topic-panel>h3{scroll-margin-top:18px}
+
+/* SHARAF v60 — compact side drawer with grouped platform sections */
+.platform-sections-accordion{border:1px solid #267eae;border-radius:14px;background:#082b4b;overflow:hidden}
+.platform-sections-accordion>summary{list-style:none;cursor:pointer;padding:15px 13px;font-weight:800;color:#e8f8ff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.platform-sections-accordion>summary::-webkit-details-marker,.platform-subgroup>summary::-webkit-details-marker{display:none}
+.platform-sections-accordion>summary:after,.platform-subgroup>summary:after{content:'＋';font-size:17px;color:#5cddf5}
+.platform-sections-accordion[open]>summary:after,.platform-subgroup[open]>summary:after{content:'−'}
+.accordion-hint{font-size:11px;font-weight:400;color:#8fc8e6}
+.platform-sections-body{padding:0 9px 10px;max-height:58vh;overflow-y:auto}
+.platform-subgroup{margin:7px 0;border:1px solid #1c5b83;border-radius:11px;overflow:hidden;background:#0b3155}
+.platform-subgroup>summary{list-style:none;cursor:pointer;padding:12px 10px;color:#bceeff;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.platform-subitems{padding:2px 7px 8px;background:#071f39}
+.platform-subitems .side-menu-link{font-size:13px;padding:10px 11px;margin:5px 0}
+body[data-theme="light"] .platform-sections-accordion{background:#e4f2ff;border-color:#8dc7e8}
+body[data-theme="light"] .platform-sections-accordion>summary{color:#174b76}
+body[data-theme="light"] .platform-subgroup{background:#f4faff;border-color:#b3d8f0}
+body[data-theme="light"] .platform-subgroup>summary{color:#174b76}
+body[data-theme="light"] .platform-subitems{background:#edf6ff}
+
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -616,32 +635,66 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
     <button type="button" class="side-menu-link" data-tab="notifications">🔔 مركز الإشعارات</button>
   </div>
   <div class="side-menu-section">
-    <h3>الوصول السريع إلى الأقسام</h3>
-    <button type="button" class="side-menu-link" data-tab="home">⌂ الرئيسية والمنصة</button>
-    <button type="button" class="side-menu-link" data-tab="news">📰 الأخبار والمعرفة</button>
-    <button type="button" class="side-menu-link" data-tab="products">◆ الأسعار والتجارة</button>
-    <button type="button" class="side-menu-link" data-tab="history">📈 سجل الأسعار</button>
-    <button type="button" class="side-menu-link" data-tab="calc">🧮 الحاسبة</button>
-    <button type="button" class="side-menu-link" data-tab="convert">🔄 محول العملات</button>
-    <button type="button" class="side-menu-link" data-tab="knowledge">🧠 موسوعة هل تعلم</button>
-    <button type="button" class="side-menu-link" data-tab="matches">⚽ المباريات</button>
-    <button type="button" class="side-menu-link" data-tab="prayer">🕌 أوقات الصلاة</button>
-    <button type="button" class="side-menu-link" data-tab="wisdom">🌙 التقويم والحكمة</button>
-    <button type="button" class="side-menu-link" data-tab="shamcash">▣ شام كاش</button>
-    <button type="button" class="side-menu-link" data-tab="services">⚙️ شرف الخدمات</button>
-    <button type="button" class="side-menu-link" data-tab="telecom">📡 شرف الاتصالات</button>
-    <button type="button" class="side-menu-link" data-tab="satellite">🛰️ ترددات الأقمار الصناعية</button>
-    <button type="button" class="side-menu-link" data-tab="assistant">✨ مساعد شرف الذكي</button>
-    <button type="button" class="side-menu-link" data-tab="education">🎓 شرف التعليم</button>
-    <button type="button" class="side-menu-link" data-tab="mythology">🏺 عالم الأساطير والخيال</button>
-    <button type="button" class="side-menu-link" data-tab="poetry">📜 ديوان الشعر</button>
-    <button type="button" class="side-menu-link" data-tab="humanhistory">🌍 تاريخ البشرية والحضارات</button>
-    <button type="button" class="side-menu-link" data-tab="secrets">🗝️ الروايات والأسرار العالمية</button>
-    <button type="button" class="side-menu-link" data-tab="folktales">📖 حكايات من العالم</button>
-    <button type="button" class="side-menu-link" data-tab="recipes">🍲 وصفاتي</button>
-    <button type="button" class="side-menu-link" data-tab="planting">🌱 متى تزرع؟</button>
-    <button type="button" class="side-menu-link" data-tab="livestock">🐓 تربية الدواجن والحيوانات</button>
-    <button type="button" class="side-menu-link" data-tab="more">⠿ المزيد</button>
+    <details class="platform-sections-accordion">
+      <summary>📚 أقسام المنصة <span class="accordion-hint">استعرض الأقسام</span></summary>
+      <div class="platform-sections-body">
+        <details class="platform-subgroup"><summary>🏠 الرئيسية والخدمات العامة</summary><div class="platform-subitems">
+          <button type="button" class="side-menu-link" data-tab="home">⌂ الرئيسية والمنصة</button>
+          <button type="button" class="side-menu-link" data-tab="services">⚙️ شرف الخدمات</button>
+          <button type="button" class="side-menu-link" data-tab="government">🏛️ الخدمات الحكومية السورية</button>
+          <button type="button" class="side-menu-link" data-tab="notifications">🔔 مركز الإشعارات</button>
+          <button type="button" class="side-menu-link" data-tab="more">⠿ المزيد من منصة شرف</button>
+           <button type="button" class="side-menu-link" data-tab="ecosystem">🌐 مركز شرف الموسّع</button>
+        </div></details>
+        <details class="platform-subgroup"><summary>💱 الاقتصاد والأسعار والتجارة</summary><div class="platform-subitems">
+          <button type="button" class="side-menu-link" data-tab="products">◆ الأسعار السورية والفواتير</button>
+          <button type="button" class="side-menu-link" data-tab="worldprices">🌍 الأسعار العالمية والمحلية</button>
+          <button type="button" class="side-menu-link" data-tab="technology">💻 عالم التكنولوجيا والأجهزة</button>
+          <button type="button" class="side-menu-link" data-tab="shopping">🛒 التسوق الذكي ومقارنة الأسعار</button>
+          <button type="button" class="side-menu-link" data-tab="history">📈 سجل تغييرات الأسعار</button>
+          <button type="button" class="side-menu-link" data-tab="rates">💱 أسعار الصرف والذهب والفضة</button>
+          <button type="button" class="side-menu-link" data-tab="convert">🔄 محول العملات</button>
+          <button type="button" class="side-menu-link" data-tab="marketplace">🏪 سوق شرف المحلي</button>
+        </div></details>
+        <details class="platform-subgroup"><summary>📰 الأخبار والمعرفة والثقافة</summary><div class="platform-subitems">
+          <button type="button" class="side-menu-link" data-tab="news">📰 الأخبار</button>
+          <button type="button" class="side-menu-link" data-tab="knowledge">🧠 هل تعلم؟</button>
+          <button type="button" class="side-menu-link" data-tab="wisdom">🌙 التقويم والحكمة</button>
+          <button type="button" class="side-menu-link" data-tab="mythology">🏺 الأساطير والخيال العلمي</button>
+          <button type="button" class="side-menu-link" data-tab="poetry">📜 ديوان الشعر</button>
+          <button type="button" class="side-menu-link" data-tab="humanhistory">🌍 تاريخ البشرية والحضارات</button>
+          <button type="button" class="side-menu-link" data-tab="secrets">🗝️ الروايات والأسرار العالمية</button>
+          <button type="button" class="side-menu-link" data-tab="folktales">📖 حكايات من العالم</button>
+        </div></details>
+        <details class="platform-subgroup"><summary>🎓 التعليم والزراعة والحياة</summary><div class="platform-subitems">
+          <button type="button" class="side-menu-link" data-tab="education">🎓 شرف التعليم</button>
+          <button type="button" class="side-menu-link" data-tab="recipes">🍲 وصفاتي</button>
+          <button type="button" class="side-menu-link" data-tab="planting">🌱 متى تزرع؟</button>
+          <button type="button" class="side-menu-link" data-tab="livestock">🐓 تربية الدواجن والحيوانات</button>
+          <button type="button" class="side-menu-link" data-tab="weather">🌦️ الطقس والإرشاد الزراعي</button>
+        </div></details>
+        <details class="platform-subgroup"><summary>📡 الاتصالات والإعلام والترفيه</summary><div class="platform-subitems">
+          <button type="button" class="side-menu-link" data-tab="telecom">📡 شرف الاتصالات</button>
+          <button type="button" class="side-menu-link" data-tab="satellite">🛰️ ترددات الأقمار الصناعية</button>
+          <button type="button" class="side-menu-link" data-tab="matches">⚽ المباريات</button>
+          <button type="button" class="side-menu-link" data-tab="prayer">🕌 أوقات الصلاة</button>
+          <button type="button" class="side-menu-link" data-tab="shamcash">▣ شام كاش</button>
+        </div></details>
+        <details class="platform-subgroup"><summary>🚗 العمل والسفر والعقارات</summary><div class="platform-subitems">
+          <button type="button" class="side-menu-link" data-tab="transport">🚗 المواصلات والسفر</button>
+          <button type="button" class="side-menu-link" data-tab="jobs">💼 فرص العمل والمنح</button>
+          <button type="button" class="side-menu-link" data-tab="realestate">🏠 العقارات</button>
+        </div></details>
+        <details class="platform-subgroup"><summary>🧰 الأدوات والمساعد الشخصي</summary><div class="platform-subitems">
+          <button type="button" class="side-menu-link" data-tab="assistant">✨ مساعد شرف الذكي</button>
+          <button type="button" class="side-menu-link" data-tab="calc">🧮 الحاسبة</button>
+          <button type="button" class="side-menu-link" data-tab="budget">💰 الميزانية المنزلية</button>
+          <button type="button" class="side-menu-link" data-tab="debts">📒 الديون والمستحقات</button>
+          <button type="button" class="side-menu-link" data-tab="documents">📄 ماسح المستندات</button>
+          <button type="button" class="side-menu-link" data-tab="backup">💾 النسخ الاحتياطي ونقل البيانات</button>
+        </div></details>
+      </div>
+    </details>
   </div>
   <p class="side-menu-footer">منصة شرف — نافذتك إلى العالم</p>
 </aside>
@@ -1014,8 +1067,79 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <button class="service-tile" data-tab="satellite"><span class="tile-icon">🛰️</span><strong>ترددات الأقمار</strong></button>
       <button class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
       <button class="service-tile" data-tab="shamcash"><span class="tile-icon">📲</span><strong>شام كاش</strong></button>
+      <button class="service-tile" data-tab="worldprices"><span class="tile-icon">🌍</span><strong>الأسعار العالمية والمحلية</strong></button>
+      <button class="service-tile" data-tab="technology"><span class="tile-icon">💻</span><strong>عالم التكنولوجيا</strong></button>
+      <button class="service-tile" data-tab="shopping"><span class="tile-icon">🛒</span><strong>التسوق الذكي</strong></button>
+      <button class="service-tile" data-tab="government"><span class="tile-icon">🏛️</span><strong>الخدمات الحكومية</strong></button>
+      <button class="service-tile" data-tab="transport"><span class="tile-icon">🚗</span><strong>المواصلات والسفر</strong></button>
+      <button class="service-tile" data-tab="jobs"><span class="tile-icon">💼</span><strong>العمل والمنح</strong></button>
+      <button class="service-tile" data-tab="realestate"><span class="tile-icon">🏠</span><strong>العقارات</strong></button>
+      <button class="service-tile" data-tab="weather"><span class="tile-icon">🌦️</span><strong>الطقس والإرشاد</strong></button>
+      <button class="service-tile" data-tab="budget"><span class="tile-icon">💰</span><strong>الميزانية المنزلية</strong></button>
+      <button class="service-tile" data-tab="debts"><span class="tile-icon">📒</span><strong>الديون والمستحقات</strong></button>
+      <button class="service-tile" data-tab="documents"><span class="tile-icon">📄</span><strong>ماسح المستندات</strong></button>
+      <button class="service-tile" data-tab="marketplace"><span class="tile-icon">🏪</span><strong>سوق شرف المحلي</strong></button>
       <button class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
+      <button class="service-tile" data-tab="ecosystem"><span class="tile-icon">🌐</span><strong>مركز شرف الموسّع</strong></button>
     </div></div>
+  </section>
+
+  <section id="ecosystem" class="panel">
+    <div class="card" style="border:1px solid #2587d2;background:linear-gradient(135deg,var(--card),var(--soft))">
+      <h2>🌐 مركز شرف الموسّع</h2>
+      <p class="hint">مساحة تجمع أدوات السوق السوري، مؤشر تكلفة المعيشة، الزراعة، المغتربين، التعلم والأعمال. البيانات التي تسجلها هنا تحفظ على هذا الجهاز فقط حتى تتوفر خدمة خادم موثوقة.</p>
+      <div class="service-grid compact-services">
+        <button class="service-tile" type="button" data-eco-jump="ecoIndex">📊 مؤشر أسعار شرف</button>
+        <button class="service-tile" type="button" data-eco-jump="ecoMarket">🛍️ سوق وعروض محلية</button>
+        <button class="service-tile" type="button" data-eco-jump="ecoFarm">🌱 الزراعة والمحاصيل</button>
+        <button class="service-tile" type="button" data-eco-jump="ecoExpat">🌍 خدمات المغتربين</button>
+        <button class="service-tile" type="button" data-eco-jump="ecoLearn">🎓 التعلم والمهارات</button>
+        <button class="service-tile" type="button" data-eco-jump="ecoBusiness">🧾 أدوات الأعمال</button>
+      </div>
+    </div>
+
+    <div class="card" id="ecoIndex">
+      <h2>📊 مؤشر أسعار شرف وسلة المعيشة</h2>
+      <p class="hint">يحسب المؤشر من أسعار البيع المسجلة في قائمة المواد على هذا الهاتف فقط. ليس نشرة رسمية ولا يمثل متوسط السوق السوري. سجّل أسعاراً بتاريخ ومحافظة واضحين قبل الاستنتاج.</p>
+      <div class="grid2"><div><label for="ecoProvince">المحافظة / نطاق الأسعار</label><select id="ecoProvince"><option>غير محدد</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>القنيطرة</option></select><div class="row"><button type="button" id="ecoCalcIndex">حساب المؤشر من أسعاري</button><button type="button" class="secondary" id="ecoResetIndex">إعادة خط الأساس</button></div></div><div class="result" id="ecoIndexResult" aria-live="polite">لم يتم حساب المؤشر بعد.</div></div>
+      <div id="ecoBasketTable" class="tablewrap"></div>
+      <p class="hint">يُنشأ خط أساس محلي عند أول حساب، ثم تظهر نسبة التغير عند إعادة الحساب. لا تخلط أسعار محافظات أو وحدات قياس مختلفة.</p>
+    </div>
+
+    <div class="card" id="ecoMarket">
+      <h2>🛍️ سوق شرف والعروض المحلية</h2>
+      <p class="hint">أضف إعلاناً أو عرضاً تجريبياً ليظهر على جهازك. النشر العام بين المستخدمين يحتاج خادماً ومراجعة وإدارة بلاغات، وهذه النسخة لا ترسل الإعلان إلى الإنترنت.</p>
+      <div class="grid2"><div><label for="ecoAdTitle">اسم المنتج أو العرض</label><input id="ecoAdTitle" maxlength="90" placeholder="مثال: زيت نباتي 1 لتر"></div><div><label for="ecoAdPrice">السعر</label><input id="ecoAdPrice" type="number" min="0" step="any" placeholder="السعر"></div><div><label for="ecoAdCurrency">العملة</label><select id="ecoAdCurrency"><option>ل.س</option><option>دولار</option></select></div><div><label for="ecoAdArea">المحافظة / المنطقة</label><input id="ecoAdArea" maxlength="60" placeholder="مثال: حمص"></div><div><label for="ecoAdContact">وسيلة التواصل (اختياري)</label><input id="ecoAdContact" maxlength="80" placeholder="رقم أو وسيلة تواصل"></div><div><label for="ecoAdType">نوع الإعلان</label><select id="ecoAdType"><option>عرض للبيع</option><option>طلب شراء</option><option>خدمة</option></select></div></div>
+      <button type="button" id="ecoSaveAd">حفظ الإعلان على هذا الجهاز</button><div id="ecoAdsList" class="news-list"></div>
+    </div>
+
+    <div class="card" id="ecoFarm">
+      <h2>🌱 شرف للمزارعين والمحاصيل</h2>
+      <p class="hint">سجل أسعار المحاصيل والمدخلات الزراعية مع المحافظة والوحدة والمصدر. هذه سجلات المستخدم وليست أسعار سوق مباشرة أو توصيات زراعية.</p>
+      <div class="grid2"><div><label for="ecoFarmItem">المحصول أو المادة</label><input id="ecoFarmItem" placeholder="قمح، زيتون، سماد..."></div><div><label for="ecoFarmPrice">السعر</label><input id="ecoFarmPrice" type="number" min="0" step="any"></div><div><label for="ecoFarmUnit">وحدة القياس</label><input id="ecoFarmUnit" placeholder="طن، كيلو، كيس..."></div><div><label for="ecoFarmArea">المحافظة</label><input id="ecoFarmArea" placeholder="المحافظة أو المنطقة"></div><div><label for="ecoFarmSource">المصدر</label><input id="ecoFarmSource" placeholder="سوق، تاجر، فاتورة..."></div><div><label for="ecoFarmKind">التصنيف</label><select id="ecoFarmKind"><option>محاصيل</option><option>خضار وفواكه</option><option>بذور وأسمدة</option><option>أعلاف</option><option>معدات زراعية</option></select></div></div>
+      <button type="button" id="ecoSaveFarm">حفظ سجل زراعي</button><div id="ecoFarmList" class="news-list"></div>
+      <p class="hint">للتشخيص المرضي أو استخدام المبيدات والأدوية البيطرية، استشر مختصاً محلياً واتبع الملصق والتعليمات الرسمية.</p>
+    </div>
+
+    <div class="card" id="ecoExpat">
+      <h2>🌍 خدمات المغتربين وتحويل العملات</h2>
+      <p class="hint">حاسبة تحويل يدوية: أدخل سعر الصرف الذي تحققته بنفسك. لا تعتبر النتيجة عرض تحويل أو سعراً مصرفياً مباشراً.</p>
+      <div class="grid2"><div><label for="ecoAmount">المبلغ</label><input id="ecoAmount" type="number" min="0" step="any" value="100"></div><div><label for="ecoRate">سعر الصرف (ل.س لكل دولار)</label><input id="ecoRate" type="number" min="0" step="any" placeholder="أدخل السعر المتحقق منه"></div></div>
+      <div class="row"><button type="button" id="ecoConvert">احسب التحويل</button></div><div class="result" id="ecoConvertResult" aria-live="polite">أدخل سعر الصرف لحساب القيمة التقريبية.</div>
+      <h3>روابط تحقق ومعلومات</h3><ul><li><a href="https://www.iom.int/" target="_blank" rel="noopener">المنظمة الدولية للهجرة – معلومات عامة</a></li><li><a href="https://www.unhcr.org/" target="_blank" rel="noopener">مفوضية اللاجئين – معلومات وخدمات</a></li><li><a href="https://www.mofa.gov.sy/" target="_blank" rel="noopener">وزارة الخارجية والمغتربين السورية</a> (تحقق من توافر الموقع وتحديثه)</li></ul>
+    </div>
+
+    <div class="card" id="ecoLearn">
+      <h2>🎓 التعلم والمهارات</h2><p class="hint">بوابة مختصرة لمصادر تعلم مفتوحة؛ تختلف شروط التسجيل واللغة وتوافر الدورات حسب الجهة.</p>
+      <div class="service-grid compact-services"><a class="service-tile" href="https://www.khanacademy.org/" target="_blank" rel="noopener">📚 أكاديمية خان</a><a class="service-tile" href="https://www.edx.org/" target="_blank" rel="noopener">🎓 edX</a><a class="service-tile" href="https://www.coursera.org/" target="_blank" rel="noopener">💡 Coursera</a><a class="service-tile" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">💻 freeCodeCamp</a></div>
+    </div>
+
+    <div class="card" id="ecoBusiness">
+      <h2>🧾 أدوات الأعمال الصغيرة</h2><p class="hint">أداة محلية سريعة لحساب هامش الربح وسعر البيع. لا تتضمن ضرائب أو رسوم إلا إذا أدخلتها بنفسك.</p>
+      <div class="grid2"><div><label for="ecoCost">تكلفة الوحدة</label><input id="ecoCost" type="number" min="0" step="any" placeholder="تكلفة الشراء"></div><div><label for="ecoMargin">هامش الربح (%)</label><input id="ecoMargin" type="number" min="0" step="any" value="10"></div><div><label for="ecoExtra">تكاليف إضافية للوحدة</label><input id="ecoExtra" type="number" min="0" step="any" value="0"></div><div><label for="ecoQuantity">الكمية</label><input id="ecoQuantity" type="number" min="0" step="1" value="1"></div></div>
+      <button type="button" id="ecoCalcBusiness">احسب سعر البيع والإجمالي</button><div class="result" id="ecoBusinessResult" aria-live="polite">أدخل التكلفة لحساب السعر المقترح.</div>
+    </div>
+    <div class="card"><h3>🔐 الخصوصية والحدود</h3><p class="hint">الإعلانات والسجلات الزراعية وخط أساس المؤشر تحفظ محلياً في متصفح هذا الجهاز. لا يوجد في هذا الإصدار حساب مستخدم أو نشر عام أو مزامنة سحابية. لا تدخل بيانات شخصية أو مالية حساسة في الإعلانات. ستضاف المشاركة العامة بعد تجهيز خادم آمن ومراجعة المحتوى.</p></div>
   </section>
 
   <nav class="bottom-nav no-print" aria-label="التنقل الرئيسي">
@@ -1027,6 +1151,32 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
   </nav>
 
   <section id="products" class="panel">
+    <div class="card invoice-reader no-print">
+      <h2>📷 قارئ الفواتير والباركود</h2>
+      <p class="hint">صوّر الفاتورة أو اختر صورة واضحة لها. يتعرّف القارئ على أسماء المواد والأسعار، ويمكنه التقاط الباركود إذا كان ظاهراً ومدعوماً في الهاتف. راجع النتائج وصححها قبل إضافتها إلى قائمة الأسعار.</p>
+      <label for="invoiceImage">تصوير الفاتورة أو اختيار صورة</label>
+      <input id="invoiceImage" type="file" accept="image/*" capture="environment">
+      <div class="row"><button type="button" id="readInvoice">قراءة الفاتورة</button><button type="button" class="secondary" id="clearInvoice">مسح النتائج</button></div>
+      <div id="invoiceStatus" class="hint" aria-live="polite">اختر صورة فاتورة للبدء. تتطلب قراءة النص اتصالاً بالإنترنت لتحميل محرك OCR وبيانات اللغة عند أول استخدام.</div>
+      <div id="invoiceBarcode" class="hint"></div>
+      <label for="invoiceOcrText">النص المستخرج (يمكنك تصحيحه يدوياً)</label>
+      <textarea id="invoiceOcrText" rows="5" placeholder="سيظهر هنا النص الذي قرأه القارئ..."></textarea>
+      <div class="row"><button type="button" class="secondary" id="parseInvoice">استخراج المواد والأسعار من النص</button></div>
+      <div id="invoiceReview"></div>
+      <button type="button" id="importInvoiceItems" hidden>إضافة المواد المحددة إلى قسم الأسعار</button>
+      <p class="hint">تنبيه: قد يخطئ التعرف الضوئي في الأرقام أو أسماء المواد، لذلك لا تُحفظ أي مادة قبل مراجعتك. يحتفظ التطبيق بسعر الفاتورة وتاريخها وسجل التغييرات السابق.</p>
+    </div>
+    <div class="card no-print" id="voicePriceFinder" style="border:1px solid #238bd0;background:linear-gradient(135deg,var(--card),var(--soft))">
+      <h2>🎙️ ابحث عن سعر مادة بصوتك أو بالكتابة</h2>
+      <p class="hint">مثلاً قل: «كم سعر السكر؟» أو «أريد سعر الشاي». سيبحث شرف في قائمة المواد والأسعار التي أضفتها إلى المنصة.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <input id="voicePriceQuery" type="search" placeholder="اكتب اسم المادة: السكر، الشاي، الزيت..." aria-label="اسم المادة للبحث عن سعرها" style="flex:1;min-width:180px">
+        <button type="button" id="voicePriceSearch">🔎 اعرض السعر</button>
+        <button type="button" class="secondary" id="voicePriceMic">🎙️ تحدث</button>
+      </div>
+      <p id="voicePriceStatus" class="hint" aria-live="polite">يمكنك البحث كتابةً أو الضغط على الميكروفون والتحدث بالعربية.</p>
+      <div id="voicePriceResults" aria-live="polite"></div>
+    </div>
     <div class="card no-print">
       <div class="row"><h2 id="formTitle">إضافة مادة جديدة</h2><button class="secondary" id="clearForm" type="button">تفريغ الحقول</button></div>
       <input type="hidden" id="editId">
@@ -1067,6 +1217,7 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <button id="saveRates">حفظ أسعار الصرف</button>
       <p class="hint">تبقى قيمة فاتورة الشراء الأصلية محفوظة. عند تغيير سعر الصرف يعيد التطبيق تقييم التكلفة الحالية بالليرة من قيمة الدولار المسجلة وقت الشراء، ثم يحسب سعر المبيع مع الربح.</p>
       <div class="result" id="rateStatus">لم يتم ضبط سعر الصرف بعد.</div>
+      <div class="card" style="margin-top:12px"><div class="row"><strong>جلب سعر الصرف من مصدر خارجي</strong><button type="button" class="secondary" id="refreshLiveRates">تحديث السعر المباشر</button></div><div id="liveRatesStatus" class="hint" aria-live="polite">يمكن جلب السعر الرسمي والسوقي كمؤشر من خدمة LiraScope. راجع النشرة الرسمية قبل اعتماد السعر.</div><p class="hint">المصدر التجميعي: <a href="https://lirascope.syria-cloud.sy/en/api-docs" target="_blank" rel="noopener">توثيق LiraScope API</a> — المصدر الرسمي: <a href="https://cb.gov.sy/" target="_blank" rel="noopener">مصرف سورية المركزي</a>. القيم المستوردة لا تُحفظ ولا يعاد تسعير المواد إلا بعد ضغط «حفظ أسعار الصرف».</p></div>
     </div>
     <div class="card" id="metalsCard">
       <div class="row"><h2>أسعار الذهب والفضة</h2><button class="secondary" type="button" id="refreshMetals">تحديث أسعار المعادن</button></div>
@@ -1163,23 +1314,9 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
         <p>اكتشف كل يوم معلومة جديدة من اللغة والعالم والعلوم والتاريخ والحياة.</p>
         <div class="knowledge-date" id="knowledgeDate"></div>
       </div>
-      <div class="tabs knowledge-tabs" id="knowledgeTabs" role="tablist" aria-label="أبواب هل تعلم">
-        <button class="active" data-knowledge="english" type="button">🇬🇧 الإنجليزية</button>
-        <button data-knowledge="world" type="button">🌍 نوادر العالم</button>
-        <button data-knowledge="rare" type="button">💎 معلومات نادرة</button>
-        <button data-knowledge="today" type="button">📅 حدث اليوم</button>
-        <button data-knowledge="science" type="button">🔬 العلوم</button>
-        <button data-knowledge="space" type="button">🚀 الفضاء</button>
-        <button data-knowledge="human" type="button">🫀 جسم الإنسان</button>
-        <button data-knowledge="history" type="button">🏛️ التاريخ</button>
-        <button data-knowledge="nature" type="button">🐋 الحيوان والطبيعة</button>
-        <button data-knowledge="tech" type="button">⚙️ التكنولوجيا</button>
-        <button data-knowledge="life" type="button">💡 أمور حياتية</button>
-        <button data-knowledge="records" type="button">📊 الأرقام القياسية</button>
-        <button data-knowledge="psychology" type="button">🧠 النفس والسلوك</button>
-        <button data-knowledge="inventions" type="button">🛠️ الاختراعات</button>
-        <button data-knowledge="daily" type="button">✨ معلومة اليوم</button>
-      </div>
+      <div class="knowledge-picker"><label for="knowledgeSelect">اختر موضوعاً من موسوعة هل تعلم</label><select id="knowledgeSelect" aria-label="اختر موضوع هل تعلم">
+        <option value="english">🇬🇧 الإنجليزية</option><option value="world">🌍 نوادر العالم</option><option value="rare">💎 معلومات نادرة</option><option value="today">📅 حدث اليوم</option><option value="science">🔬 العلوم</option><option value="space">🚀 الفضاء</option><option value="human">🫀 جسم الإنسان</option><option value="history">🏛️ التاريخ</option><option value="nature">🐋 الحيوان والطبيعة</option><option value="tech">⚙️ التكنولوجيا</option><option value="life">💡 أمور حياتية</option><option value="records">📊 الأرقام القياسية</option><option value="psychology">🧠 النفس والسلوك</option><option value="inventions">🛠️ الاختراعات</option><option value="daily">✨ معلومة اليوم</option>
+      </select></div>
       <article class="knowledge-fact" aria-live="polite">
         <div class="knowledge-fact-meta"><span id="knowledgeCategory">اللغة الإنجليزية</span><span id="knowledgeCounter">معلومة اليوم</span></div>
         <h3 id="knowledgeTitle">جارٍ تجهيز معلومة اليوم…</h3>
@@ -1268,6 +1405,34 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <p class="hint">اضغط على الرمز لفتحه بالحجم الكامل.</p>
     </div>
   </section>
+
+  <!-- SHARAF v59: expanded independent service sections -->
+  <section id="worldprices" class="panel"><div class="card"><h2>🌍 الأسعار العالمية والمحلية</h2><p class="hint">دليل مستقل للسلع. لا تُعرض أسعار عالمية أو سورية على أنها مباشرة ما لم يتوفر مصدر موثوق وتاريخ تحديث. يمكنك تسجيل عروض الأسعار التي تتحقق منها بنفسك.</p><label for="worldCategory">اختر التصنيف</label><select id="worldCategory"><option value="">اختر التصنيف...</option><option>السكر والمحليات</option><option>الزيوت والدهون</option><option>الحبوب والبقوليات</option><option>الأغذية والمشروبات</option><option>المعادن والطاقة</option></select><label for="worldProduct">اختر المنتج</label><select id="worldProduct"><option value="">اختر التصنيف أولاً</option></select><div id="worldInfo" class="result">اختر منتجاً لعرض وحدة القياس وملاحظات التسعير.</div>
+<div class="row" style="margin-top:12px"><strong>مرجع الأسعار العالمية</strong><button type="button" class="secondary" id="refreshWorldMarket">تحديث بيانات السلع العالمية</button></div><div id="worldMarketStatus" class="hint" aria-live="polite">بيانات شهرية مرجعية من البنك الدولي، وليست أسعاراً لحظية. اضغط للتحديث.</div><div id="worldMarketTable" class="tablewrap"></div><p class="hint">المصدر الأصلي: <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">World Bank Commodity Markets / Pink Sheet</a>. نسخة البيانات المنظمة: <a href="https://aidb.si/d/commodity-prices" target="_blank" rel="noopener">AIDb</a> (ترخيص CC BY 4.0). لا تمثل هذه الأسعار أسعار البيع داخل سوريا.</p><div class="grid2"><div><label>السعر العالمي بالدولار</label><input id="worldUsd" type="number" min="0" step="any" placeholder="أدخل سعراً موثقاً"></div><div><label>السعر المحلي في سوريا</label><input id="worldLocal" type="number" min="0" step="any" placeholder="متوسط السوق السورية"></div><div><label>وحدة القياس</label><input id="worldUnit" placeholder="مثال: طن / كيلو / لتر"></div><div><label>مصدر السعر</label><input id="worldSource" placeholder="اسم المصدر أو رابط مختصر"></div></div><button id="saveWorldPrice">حفظ سجل السعر</button><p id="worldMsg" class="hint" role="status"></p><div id="worldRecords" class="news-list"></div><p class="hint">الأسعار المسجلة هنا محلية على هذا الجهاز، وليست نشرة أسعار رسمية أو بثاً آنياً.</p></div></section>
+
+  <section id="technology" class="panel"><div class="card"><h2>💻 عالم التكنولوجيا والأجهزة</h2><p class="hint">كتالوج تعريفي للأجهزة ومواصفاتها الأساسية. الأسعار تتطلب تحققاً من المتجر والبلد وتاريخ العرض؛ لن نخترع أسعاراً غير موثقة.</p><label for="techCategory">فئة الجهاز</label><select id="techCategory"><option value="">اختر الفئة...</option><option>الهواتف المحمولة</option><option>اللابتوبات</option><option>الكمبيوترات المكتبية</option><option>المعالجات وبطاقات الرسوميات</option><option>الشاشات والملحقات</option></select><label for="techModel">الجهاز أو المكوّن</label><select id="techModel"><option value="">اختر الفئة أولاً</option></select><div id="techDetails" class="result">اختر فئة ثم جهازاً لعرض بطاقة المواصفات.</div><div class="result"><strong>مواقع الشركات المصنعة للتحقق من المواصفات</strong><p><a href="https://www.apple.com/iphone/" target="_blank" rel="noopener">Apple</a> · <a href="https://www.samsung.com/levant/smartphones/" target="_blank" rel="noopener">Samsung</a> · <a href="https://www.mi.com/global/" target="_blank" rel="noopener">Xiaomi</a> · <a href="https://www.dell.com/" target="_blank" rel="noopener">Dell</a> · <a href="https://www.lenovo.com/" target="_blank" rel="noopener">Lenovo</a> · <a href="https://www.hp.com/" target="_blank" rel="noopener">HP</a></p><small>هذه روابط مواصفات الشركات؛ لا توجد واجهة أسعار سورية عامة موثوقة متاحة حالياً.</small></div><div class="grid2"><div><label>السعر العالمي بالدولار (اختياري)</label><input id="techPrice" type="number" min="0" placeholder="سعر موثق"></div><div><label>المصدر وتاريخ التحقق</label><input id="techSource" placeholder="المتجر / الرابط / التاريخ"></div></div><button id="saveTechPrice">حفظ سعر الجهاز</button><p id="techMsg" class="hint"></p><div id="techRecords" class="news-list"></div></div></section>
+
+  <section id="shopping" class="panel"><div class="card"><h2>🛒 دليل التسوق الذكي ومقارنة الأسعار</h2><p class="hint">سجل عروض المتاجر التي تتحقق منها وقارنها. العروض المدخلة يدوياً محلية على الجهاز؛ لا توجد قاعدة موثوقة لأسعار المتاجر السورية على مستوى البلاد.</p><div class="grid2"><div><label>اسم المنتج</label><input id="shopProduct" placeholder="مثال: زيت نباتي 1 لتر"></div><div><label>اسم المتجر</label><input id="shopStore" placeholder="اسم المتجر أو السوق"></div><div><label>السعر</label><input id="shopPrice" type="number" min="0" step="any"></div><div><label>العملة</label><select id="shopCurrency"><option>ل.س</option><option>دولار</option></select></div></div><button id="addShopOffer">إضافة عرض للمقارنة</button><div id="shopOffers" class="news-list"></div><hr><h3>قائمة مشترياتي</h3><div class="row"><input id="shoppingItem" placeholder="أضف احتياجاً للقائمة"><button id="addShoppingItem">إضافة</button></div><ul id="shoppingList"></ul><p class="hint">يمكنك طباعة القائمة أو حفظها محلياً على جهازك.</p><button class="secondary" id="printShopping">طباعة قائمة المشتريات</button></div></section>
+
+  <section id="government" class="panel"><div class="card"><h2>🏛️ دليل الخدمات الحكومية السورية</h2><p class="hint">دليل إرشادي للمعاملات. تختلف المتطلبات والرسوم بحسب الجهة والتحديثات؛ تحقق دائماً من الجهة الرسمية قبل المراجعة أو الدفع.</p><label for="govTopic">اختر نوع الخدمة</label><select id="govTopic"><option value="">اختر الخدمة...</option><option>الوثائق الشخصية والسجل المدني</option><option>جواز السفر والهجرة</option><option>المركبات ورخص القيادة</option><option>السجل التجاري والعمل</option><option>الخدمات الجامعية والتعليمية</option><option>الخدمات العقارية</option></select><div id="govDetails" class="result">اختر الخدمة لعرض قائمة تحضيرية عامة.</div><div class="result"><strong>بوابة الوصول إلى المواقع الرسمية السورية</strong><p><a href="https://sup.sy/ar" target="_blank" rel="noopener">البوابة السورية الموحدة — الوزارات والهيئات والخدمات</a></p><a href="https://cb.gov.sy/" target="_blank" rel="noopener">مصرف سورية المركزي</a> · <a href="https://sana.sy/" target="_blank" rel="noopener">وكالة سانا الرسمية</a></div><p class="hint">لا يحتوي هذا الدليل على رسوم أو مواعيد ثابتة غير متحققة، ولا يمثل جهة حكومية.</p></div></section>
+
+  <section id="transport" class="panel"><div class="card"><h2>🚗 دليل المواصلات والسفر</h2><p class="hint">معلومات تخطيطية للرحلات بين المحافظات. حالة الطرق والمعابر والأسعار تتغير؛ تأكد من الجهات المحلية قبل السفر.</p><div class="grid2"><div><label>من</label><select id="tripFrom"><option>دمشق</option><option>حمص</option><option>حماة</option><option>حلب</option><option>اللاذقية</option><option>طرطوس</option><option>درعا</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>إدلب</option><option>السويداء</option><option>القنيطرة</option></select></div><div><label>إلى</label><select id="tripTo"><option>حمص</option><option>دمشق</option><option>حماة</option><option>حلب</option><option>اللاذقية</option><option>طرطوس</option><option>درعا</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>إدلب</option><option>السويداء</option><option>القنيطرة</option></select></div></div><button id="planTrip">إعداد طلب الرحلة</button><div id="tripInfo" class="result">اختر نقطة الانطلاق والوجهة.</div><div id="tripMapLink" class="hint">بعد اختيار المحافظتين، يمكنك فتح اتجاهات الطريق في خرائط Google.</div><p class="hint">تفتح الأداة اتجاهات الطريق لدى خرائط Google. لا تدّعي المنصة معرفة حالة المعابر أو سلامة الطريق لحظياً.</p></div></section>
+
+  <section id="jobs" class="panel"><div class="card"><h2>💼 دليل فرص العمل والمنح</h2><p class="hint">لوحة لحفظ فرص العمل والتدريب والمنح التي تعثر عليها. تحقق من الجهة المعلنة ولا تدفع رسوماً مقابل وعود التوظيف.</p><div class="grid2"><div><label>عنوان الفرصة</label><input id="jobTitle" placeholder="المسمى الوظيفي أو المنحة"></div><div><label>الجهة المعلنة</label><input id="jobOrg" placeholder="اسم الشركة أو المؤسسة"></div><div><label>المحافظة / النطاق</label><input id="jobPlace" placeholder="سوريا / عن بعد / المحافظة"></div><div><label>رابط التقديم أو المصدر</label><input id="jobLink" placeholder="https://..."></div></div><button id="saveJob">حفظ الفرصة</button><div id="jobRecords" class="news-list"></div><p class="hint">الحفظ محلي على جهازك؛ تُحفظ الفرص محلياً، ويمكن متابعة الروابط الرسمية؛ لا توجد واجهة وطنية مفتوحة موثوقة للوظائف متاحة للربط المباشر.</p></div></section>
+
+  <section id="realestate" class="panel"><div class="card"><h2>🏠 دليل العقارات</h2><p class="hint">سجل عروض البيع والإيجار لمقارنتها. الأسعار المدخلة من المستخدمين وليست متوسطات سوقية موثقة.</p><div class="grid2"><div><label>نوع العرض</label><select id="estateType"><option>إيجار</option><option>بيع</option></select></div><div><label>المنطقة</label><input id="estateArea" placeholder="المدينة والحي"></div><div><label>المساحة م²</label><input id="estateSize" type="number" min="0"></div><div><label>السعر والعملة</label><input id="estatePrice" placeholder="السعر والعملة"></div></div><label>تفاصيل العرض ومصدره</label><textarea id="estateNotes" placeholder="عدد الغرف، الطابق، حالة العقار، وسيلة التواصل أو مصدر الإعلان"></textarea><button id="saveEstate">حفظ العرض</button><div id="estateRecords" class="news-list"></div></div></section>
+
+  <section id="weather" class="panel"><div class="card"><h2>🌦️ الطقس والإرشاد الزراعي</h2><p class="hint">يجمع هذا القسم بين توقعات الطقس من Open-Meteo وإرشادات زراعية عامة. التوقعات نموذجية وقد تختلف عن القياسات المحلية الرسمية.</p><label for="weatherCity">المحافظة</label><select id="weatherCity"><option>دمشق</option><option>ريف دمشق</option><option>حمص</option><option>حماة</option><option>حلب</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>القنيطرة</option></select><div class="row" style="margin-top:12px"><strong>النشرة الجوية المباشرة</strong><button type="button" class="secondary" id="refreshWeather">تحديث الطقس</button></div><div id="weatherLiveStatus" class="hint" aria-live="polite">مصدر التوقعات: Open-Meteo. اختر المحافظة ثم حدّث النشرة.</div><div id="weatherLiveInfo" class="result">لا توجد قراءة طقس محمّلة بعد.</div>
+<div id="weatherInfo" class="result">اختر المحافظة لعرض إرشادات عامة مرتبطة بالطقس والزراعة. يمكن جلب توقعات الطقس من Open-Meteo عند الاتصال بالإنترنت.</div><p class="hint">للقرارات الزراعية، راجع توقعات موثوقة محلية ونشرات الإرشاد الزراعي، ولا تعتمد على هذه الإرشادات وحدها لتوقيت الري أو الرش.</p></div></section>
+
+  <section id="budget" class="panel"><div class="card"><h2>💰 حاسبة الميزانية المنزلية</h2><p class="hint">أدخل الدخل والمصروفات لمعرفة الرصيد المتبقي. الحساب يتم محلياً على جهازك ولا يرسل بياناتك.</p><div class="grid2"><div><label>الدخل الشهري</label><input id="budgetIncome" type="number" min="0"></div><div><label>المصروفات الشهرية</label><input id="budgetExpense" type="number" min="0"></div></div><button id="calcBudget">احسب الميزانية</button><div id="budgetResult" class="result">أدخل الدخل والمصروفات.</div></div></section>
+
+  <section id="debts" class="panel"><div class="card"><h2>📒 دفتر الديون والمستحقات</h2><p class="hint">سجل شخصي محلي للديون والدفعات. احفظ نسخة احتياطية من بياناتك بانتظام.</p><div class="grid2"><div><label>الاسم أو الوصف</label><input id="debtName" placeholder="اسم الشخص أو الجهة"></div><div><label>المبلغ</label><input id="debtAmount" type="number" min="0" step="any"></div><div><label>النوع</label><select id="debtType"><option>لي مستحق</option><option>عليّ مستحق</option></select></div><div><label>ملاحظات</label><input id="debtNote" placeholder="موعد أو تفاصيل"></div></div><button id="addDebt">إضافة سجل</button><div id="debtRecords" class="news-list"></div></div></section>
+
+  <section id="documents" class="panel"><div class="card"><h2>📄 ماسح المستندات</h2><p class="hint">اختر صورة مستند أو التقطها بالكاميرا، ثم استخدم الطباعة واختر «حفظ بتنسيق PDF» من خيارات الطابعة في الهاتف. هذه الأداة لا تستبدل الماسح الضوئي المعتمد ولا تنفذ OCR للمستندات في هذا القسم.</p><label for="docImages">تصوير أو اختيار صور المستند</label><input id="docImages" type="file" accept="image/*" capture="environment" multiple><div id="docPreview" class="news-list"></div><button id="printDocs" class="secondary">طباعة / حفظ الصور PDF</button></div></section>
+
+  <section id="marketplace" class="panel"><div class="card"><h2>🏪 سوق شرف المحلي</h2><p class="hint">دفتر إعلانات تجريبي على هذا الجهاز لعرض المنتجات والخدمات محلياً. ليس سوقاً عاماً ولا يرسل الإعلانات إلى مستخدمين آخرين لعدم وجود خادم أو حسابات بعد.</p><div class="grid2"><div><label>عنوان الإعلان</label><input id="marketTitle" placeholder="مثال: هاتف مستعمل"></div><div><label>التصنيف</label><select id="marketCategory"><option>هواتف وأجهزة</option><option>أثاث ومنزل</option><option>مركبات</option><option>خدمات ومهن</option><option>منتجات متنوعة</option></select></div><div><label>السعر</label><input id="marketPrice" placeholder="السعر والعملة"></div><div><label>المنطقة</label><input id="marketPlace" placeholder="المدينة والحي"></div></div><label>الوصف ووسيلة التواصل</label><textarea id="marketDesc"></textarea><button id="saveMarket">حفظ الإعلان على هذا الجهاز</button><div id="marketRecords" class="news-list"></div></div></section>
+
 </main>
 <footer style="text-align:center;line-height:1.9">منصة شرف — نافذتك إلى العالم<br>جميع الحقوق محفوظة © <span id="copyrightYear"></span><br>تصميم وإنشاء: عبد الرحمن شرف<br>صُنع بعناية لخدمة المستخدمين</footer>
 <script>
@@ -1637,8 +1802,34 @@ const KNOWLEDGE={
 let activeKnowledge='english',knowledgeIndex=0;
 function knowledgeDayIndex(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
 function renderKnowledge(){const group=KNOWLEDGE[activeKnowledge];if(!group)return;const items=group.items;let idx=(knowledgeIndex+Math.abs(knowledgeDayIndex()))%items.length;let fact=items[idx];if(activeKnowledge==='today'){const d=new Date(),dateKey=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const dated=items.findIndex(x=>x.date===dateKey);if(dated>=0){idx=dated;fact=items[dated]}else{idx=-1;fact={title:'أحداث هذا التاريخ قيد الإثراء',body:'نضيف إلى هذا الباب أحداثاً تاريخية موثقة مرتبطة بأيام السنة. اختر باباً آخر الآن، وعد لاحقاً لاكتشاف ما أُضيف.',source:'موسوعة شرف — تُضاف الأحداث بعد التحقق من تواريخها.'}}}$('knowledgeCategory').textContent=group.name;$('knowledgeCounter').textContent=activeKnowledge==='today'?(idx>=0?'حدث موثق لهذا اليوم':'قريباً'):('معلومة '+(idx+1)+' من '+items.length);$('knowledgeTitle').textContent=fact.title;$('knowledgeBody').textContent=fact.body;$('knowledgeEnglish').hidden=!fact.en;$('knowledgeEnglish').textContent=fact.en||'';$('knowledgeSource').textContent=fact.source?'المصدر: '+fact.source:'';$('knowledgeDate').textContent='تاريخ اليوم: '+new Date().toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'});const key=activeKnowledge+':'+idx;const fav=JSON.parse(localStorage.getItem('sharaf_knowledge_favorites')||'[]');$('knowledgeFavorite').textContent=fav.includes(key)?'★ محفوظة في المفضلة':'☆ أضف للمفضلة';}
-document.querySelectorAll('[data-knowledge]').forEach(b=>b.addEventListener('click',()=>{activeKnowledge=b.dataset.knowledge;knowledgeIndex=0;document.querySelectorAll('[data-knowledge]').forEach(x=>x.classList.toggle('active',x===b));renderKnowledge()}));
+$('knowledgeSelect').addEventListener('change',()=>{activeKnowledge=$('knowledgeSelect').value;knowledgeIndex=0;renderKnowledge()});
 $('knowledgeNext').addEventListener('click',()=>{knowledgeIndex++;renderKnowledge()});
+
+// قارئ الفواتير: OCR للنص + التقاط باركود اختياري + مراجعة يدوية قبل الحفظ.
+let invoiceRows=[];
+function normalizeInvoiceDigits(v){return String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٬،]/g,'').replace(/٫/g,'.')}
+function parseInvoiceLines(text){
+  const lines=String(text||'').split(/\n|\r/).map(x=>x.trim()).filter(Boolean),out=[];
+  for(const line of lines){
+    const clean=normalizeInvoiceDigits(line).replace(/\s+/g,' ');
+    const nums=[...clean.matchAll(/(?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d{1,2})?)/g)];
+    if(!nums.length)continue;
+    const last=nums[nums.length-1],price=Number(last[0].replace(/,/g,''));
+    const name=clean.slice(0,last.index).replace(/[|:؛،\-]+$/,'').trim();
+    if(name.length>=2 && price>0 && !/^(المجموع|الإجمالي|الضريبة|الخصم|المدفوع|الباقي|total|tax|discount)/i.test(name))out.push({name,price,checked:true});
+  }
+  return out;
+}
+function renderInvoiceReview(){const host=$('invoiceReview'),btn=$('importInvoiceItems');if(!invoiceRows.length){host.innerHTML='';btn.hidden=true;return}host.innerHTML='<div class="tablewrap"><table><thead><tr><th>اختيار</th><th>اسم المادة</th><th>السعر من الفاتورة</th></tr></thead><tbody>'+invoiceRows.map((r,i)=>`<tr><td><input type="checkbox" data-inv-check="${i}" ${r.checked?'checked':''}></td><td><input type="text" data-inv-name="${i}" value="${esc(r.name)}"></td><td><input type="number" min="0" step="any" data-inv-price="${i}" value="${r.price}"></td></tr>`).join('')+'</tbody></table></div>';btn.hidden=false}
+$('readInvoice').addEventListener('click',async()=>{const file=$('invoiceImage').files?.[0];if(!file){$('invoiceStatus').textContent='اختر صورة الفاتورة أولاً.';return}if(!file.type.startsWith('image/')){$('invoiceStatus').textContent='يرجى اختيار صورة بصيغة مدعومة.';return}$('invoiceStatus').textContent='جارٍ تحميل محرك قراءة الفواتير…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('تعذر تحميل محرك OCR. تحقق من اتصال الإنترنت.'));document.head.appendChild(sc)})} $('invoiceStatus').textContent='جارٍ قراءة الفاتورة؛ قد تستغرق العملية بعض الوقت…';const result=await Tesseract.recognize(file,'ara+eng',{logger:m=>{if(m.status==='recognizing text')$('invoiceStatus').textContent='قراءة النص: '+Math.round((m.progress||0)*100)+'٪'}});$('invoiceOcrText').value=result.data.text||'';invoiceRows=parseInvoiceLines(result.data.text||'');renderInvoiceReview();$('invoiceStatus').textContent='اكتملت القراءة. راجع النص والمواد والأسعار قبل الإضافة.';
+    $('invoiceBarcode').textContent='';if('BarcodeDetector' in window){try{const detector=new BarcodeDetector();const bitmap=await createImageBitmap(file);const codes=await detector.detect(bitmap);if(codes.length)$('invoiceBarcode').textContent='الباركود المكتشف: '+codes.map(x=>x.rawValue).join('، ');else $('invoiceBarcode').textContent='لم يُكتشف باركود في الصورة؛ تمت قراءة نص الفاتورة.'}catch{$('invoiceBarcode').textContent='قراءة الباركود غير مدعومة في هذا المتصفح؛ يمكن متابعة قراءة نص الفاتورة.'}}else $('invoiceBarcode').textContent='المتصفح لا يدعم قراءة الباركود المباشرة؛ تمت قراءة نص الفاتورة.';
+  }catch(e){$('invoiceStatus').textContent='تعذرت قراءة الفاتورة: '+(e.message||'خطأ غير معروف')+'. يمكنك لصق النص يدوياً ثم الضغط على استخراج المواد والأسعار.'}});
+$('parseInvoice').addEventListener('click',()=>{invoiceRows=parseInvoiceLines($('invoiceOcrText').value);renderInvoiceReview();$('invoiceStatus').textContent=invoiceRows.length?'تم استخراج '+invoiceRows.length+' سطراً مرشحاً. تحقق من الأسماء والأسعار.':'لم أتعرف على مواد وأسعار واضحة؛ صحح النص أو أدخل المواد يدوياً.'});
+$('invoiceReview').addEventListener('input',e=>{const t=e.target;if(t.dataset.invName!==undefined)invoiceRows[Number(t.dataset.invName)].name=t.value;if(t.dataset.invPrice!==undefined)invoiceRows[Number(t.dataset.invPrice)].price=Number(t.value)});
+$('invoiceReview').addEventListener('change',e=>{const t=e.target;if(t.dataset.invCheck!==undefined)invoiceRows[Number(t.dataset.invCheck)].checked=t.checked});
+$('importInvoiceItems').addEventListener('click',async()=>{const selected=invoiceRows.filter(x=>x.checked&&x.name.trim()&&Number(x.price)>0);if(!selected.length){$('invoiceStatus').textContent='حدد مادة واحدة على الأقل وتأكد من صحة أسعارها.';return}if(!confirm('سيتم تسجيل '+selected.length+' مادة في قسم الأسعار. هل راجعت الأسماء والأسعار؟'))return;const ex=rate();let added=0,updated=0;for(const row of selected){const name=row.name.trim(),invoiceSyp=Number(row.price);const old=products.find(p=>String(p.name||'').trim().toLowerCase()===name.toLowerCase());const margin=Number(old?.profitPercent??10),purchaseUsd=ex>0?invoiceSyp/ex:0,currentCost=ex>0?purchaseUsd*ex:invoiceSyp,sale=currentCost*(1+margin/100);if(old){logPriceChange(name,'سعر فاتورة جديدة / ل.س',old.invoicePurchaseSyp??old.purchaseSyp,invoiceSyp);logPriceChange(name,'تحديث تكلفة الشراء من قارئ الفاتورة / ل.س',old.purchaseSyp,currentCost);await saveProduct({...old,invoicePurchaseSyp:invoiceSyp,purchaseRateAtEntry:ex||Number(old.purchaseRateAtEntry||0),purchaseBaseInitialized:true,purchaseUsd,purchaseSyp:currentCost,retailSyp:sale,retailUsd:purchaseUsd*(1+margin/100),lastInvoiceDate:new Date().toISOString()});updated++}else{logPriceChange(name,'إضافة من قارئ الفاتورة / ل.س',0,sale);await saveProduct({name,category:'عام',notes:'أضيفت من قارئ الفواتير',invoicePurchaseSyp:invoiceSyp,purchaseRateAtEntry:ex,purchaseBaseInitialized:true,purchaseUsd,purchaseSyp:currentCost,profitPercent:10,retailSyp:sale,retailUsd:purchaseUsd*1.1,wholesaleUsd:0,wholesaleSyp:0,packQty:0,lastInvoiceDate:new Date().toISOString()});added++}}await load();$('invoiceStatus').textContent='تمت الإضافة: '+added+' مادة جديدة، وتحديث '+updated+' مادة موجودة. بقيت السجلات السابقة محفوظة في سجل الأسعار.';invoiceRows=[];renderInvoiceReview()});
+$('clearInvoice').addEventListener('click',()=>{$('invoiceImage').value='';$('invoiceOcrText').value='';$('invoiceStatus').textContent='تم مسح بيانات القراءة.';$('invoiceBarcode').textContent='';invoiceRows=[];renderInvoiceReview()});
+
 $('knowledgeFavorite').addEventListener('click',()=>{const fav=JSON.parse(localStorage.getItem('sharaf_knowledge_favorites')||'[]');const group=KNOWLEDGE[activeKnowledge],idx=(knowledgeIndex+Math.abs(knowledgeDayIndex()))%group.items.length,key=activeKnowledge+':'+idx;const at=fav.indexOf(key);if(at>=0)fav.splice(at,1);else fav.push(key);localStorage.setItem('sharaf_knowledge_favorites',JSON.stringify(fav));renderKnowledge()});
 $('knowledgeShare').addEventListener('click',()=>{const title=$('knowledgeTitle').textContent,body=$('knowledgeBody').textContent,src=$('knowledgeSource').textContent;const msg='هل تعلم؟ — منصة شرف\n'+title+'\n'+body+(src?'\n'+src:'');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')});
 renderKnowledge();
@@ -1804,7 +1995,7 @@ $('printBtn').onclick=()=>window.print();
  const molar={H2O:18.015,CO2:44.01,NaCl:58.44,H2SO4:98.079,CaCO3:100.086,NH3:17.031,CH4:16.043};$('chemSolve')?.addEventListener('click',()=>{$('chemResult').textContent='الكتلة المولية للمركب = '+molar[$('chemCompound').value]+' غرام/مول.'});
  // SHARAF v50 — local cross-platform assistant, section search and direct navigation.
  const chat=$('assistantChat'),input=$('assistantInput');
- const tabNames={home:'الرئيسية',news:'شرف الأخبار',rates:'الاقتصاد والأسواق',products:'الأسعار والتجارة',history:'سجل الأسعار',calc:'الحاسبة والأرباح',convert:'محول العملات',knowledge:'موسوعة هل تعلم',matches:'المباريات',prayer:'أوقات الصلاة',wisdom:'التقويم والحكمة',shamcash:'شام كاش',services:'شرف الخدمات',telecom:'شرف الاتصالات',satellite:'ترددات الأقمار الصناعية',assistant:'مساعد شرف الذكي',education:'شرف التعليم',mythology:'عالم الأساطير والخيال',poetry:'ديوان الشعر',humanhistory:'تاريخ البشرية والحضارات',secrets:'الروايات والأسرار العالمية',folktales:'حكايات من العالم',recipes:'وصفاتي',planting:'متى تزرع؟',livestock:'تربية الدواجن والحيوانات',backup:'النسخ الاحتياطي ونقل البيانات',notifications:'مركز الإشعارات',more:'المزيد'};
+ const tabNames={home:'الرئيسية',news:'شرف الأخبار',rates:'الاقتصاد والأسواق',products:'الأسعار والتجارة',history:'سجل الأسعار',calc:'الحاسبة والأرباح',convert:'محول العملات',knowledge:'موسوعة هل تعلم',matches:'المباريات',prayer:'أوقات الصلاة',wisdom:'التقويم والحكمة',shamcash:'شام كاش',services:'شرف الخدمات',telecom:'شرف الاتصالات',satellite:'ترددات الأقمار الصناعية',assistant:'مساعد شرف الذكي',education:'شرف التعليم',mythology:'عالم الأساطير والخيال',poetry:'ديوان الشعر',humanhistory:'تاريخ البشرية والحضارات',secrets:'الروايات والأسرار العالمية',folktales:'حكايات من العالم',recipes:'وصفاتي',planting:'متى تزرع؟',livestock:'تربية الدواجن والحيوانات',backup:'النسخ الاحتياطي ونقل البيانات',notifications:'مركز الإشعارات',more:'المزيد',worldprices:'الأسعار العالمية والمحلية',technology:'عالم التكنولوجيا',shopping:'دليل التسوق الذكي',government:'الخدمات الحكومية السورية',transport:'المواصلات والسفر',jobs:'فرص العمل والمنح',realestate:'دليل العقارات',weather:'الطقس والإرشاد الزراعي',budget:'الميزانية المنزلية',debts:'الديون والمستحقات',documents:'ماسح المستندات',marketplace:'سوق شرف المحلي'};
  function addMsg(text,who,tab){const el=document.createElement('div');el.className='assistant-message '+who;const p=document.createElement('p');p.textContent=text;el.append(p);if(tab&&tabNames[tab]){const b=document.createElement('button');b.type='button';b.className='assistant-open-section';b.textContent='فتح قسم «'+tabNames[tab]+'»';b.addEventListener('click',()=>{const target=document.querySelector('[data-tab="'+tab+'"]');if(target)target.click();else{document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab));window.scrollTo({top:0,behavior:'smooth'})}});el.append(b)}chat.append(el);chat.scrollTop=chat.scrollHeight}
  function norm(v){return (v||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
  const routes=[
@@ -2341,6 +2532,163 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  });
 })();
 })();
+
+// SHARAF v59 — safe local-first tools and dropdown catalogs.
+(function sharafV59(){
+ const $v=id=>document.getElementById(id);
+ const store=(key)=>{try{return JSON.parse(localStorage.getItem('sharaf_v59_'+key)||'[]')}catch{return []}};
+ const save=(key,data)=>localStorage.setItem('sharaf_v59_'+key,JSON.stringify(data));
+ const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const render=(id,key,empty)=>{const el=$v(id);if(!el)return;const arr=store(key);el.replaceChildren();if(!arr.length){const p=document.createElement('p');p.className='hint';p.textContent=empty;el.append(p);return;}arr.slice().reverse().forEach((x,i)=>{const a=document.createElement('article');a.className='news-item';const h=document.createElement('h3');h.textContent=x.title||x.name||x.product||'سجل';const p=document.createElement('p');p.textContent=x.text||'';const m=document.createElement('div');m.className='news-meta';m.textContent=x.date||'';a.append(h,p,m);el.append(a)})};
+ const add=(key,obj)=>{const a=store(key);a.push({...obj,date:new Date().toLocaleString('ar-SY')});save(key,a)};
+ const world={
+ 'السكر والمحليات':[['السكر الأبيض','طن أو كيلو','تختلف الأسعار حسب المنشأ والتكرير والتسليم'],['السكر الخام','طن','سعر مرجعي للسلعة وليس سعر التجزئة']],
+ 'الزيوت والدهون':[['زيت دوار الشمس','طن أو لتر','تتأثر الأسعار بالمحصول والتكرير والشحن'],['زيت الصويا','طن','سعر جملة مرجعي'],['زيت النخيل','طن','سعر عالمي مرجعي']],
+ 'الحبوب والبقوليات':[['القمح','طن','يختلف حسب الدرجة والمنشأ'],['الذرة','طن','يختلف حسب الاستخدام والرطوبة'],['الأرز','طن أو كيلو','تختلف الأنواع والجودة'],['العدس','طن أو كيلو','حسب اللون والمنشأ'],['الحمص','طن أو كيلو','حسب الحجم والدرجة']],
+ 'الأغذية والمشروبات':[['القهوة','طن أو كيلو','تختلف حسب الصنف والمنشأ'],['الشاي','طن أو كيلو','حسب النوع والمنشأ'],['الكاكاو','طن','سلعة عالمية متقلبة'] ],
+ 'المعادن والطاقة':[['الذهب','أونصة','سعر عالمي مرجعي؛ لا يساوي سعر المشغولات محلياً'],['الفضة','أونصة','سعر عالمي مرجعي'],['النفط الخام','برميل','أسعار مرجعية حسب نوع الخام'] ]};
+ const wc=$v('worldCategory'),wp=$v('worldProduct');
+ wc?.addEventListener('change',()=>{wp.innerHTML='<option value="">اختر المنتج...</option>';(world[wc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];wp.append(o)});$v('worldInfo').textContent='اختر منتجاً لعرض الوحدة والملاحظات.'});
+ wp?.addEventListener('change',()=>{const x=(world[wc.value]||[]).find(z=>z[0]===wp.value);$v('worldInfo').textContent=x?('وحدة القياس المقترحة: '+x[1]+'. '+x[2]+'. أدخل سعراً موثقاً مع المصدر وتاريخ التحقق.'):'اختر منتجاً.'});
+ $v('saveWorldPrice')?.addEventListener('click',()=>{if(!wp.value||!$v('worldSource').value.trim()){ $v('worldMsg').textContent='اختر منتجاً وأدخل مصدر السعر قبل الحفظ.';return;}add('world',{title:wp.value,text:'عالمي: '+($v('worldUsd').value||'غير مدخل')+' دولار؛ محلي: '+($v('worldLocal').value||'غير مدخل')+' ل.س؛ الوحدة: '+$v('worldUnit').value+'؛ المصدر: '+$v('worldSource').value});$v('worldMsg').textContent='تم حفظ سجل السعر محلياً.';render('worldRecords','world','لا توجد سجلات أسعار بعد.')});render('worldRecords','world','لا توجد سجلات أسعار بعد.');
+ const tech={
+ 'الهواتف المحمولة':[['هواتف آيفون','شاشة ومعالج وكاميرات ونظام iOS','اختر الموديل والسعة والمنطقة قبل مقارنة السعر.'],['هواتف سامسونغ','فئات رائدة ومتوسطة واقتصادية بنظام Android','تحقق من رقم الطراز والذاكرة ودعم الشبكات.'],['هواتف شاومي','فئات متعددة ومواصفات متفاوتة','تحقق من النسخة العالمية أو الإقليمية.']],
+ 'اللابتوبات':[['لابتوب للأعمال','المعالج والذاكرة والتخزين والشاشة والبطارية','حدد جيل المعالج والذاكرة القابلة للترقية.'],['لابتوب للألعاب','معالج مركزي وبطاقة رسومية منفصلة وتبريد','قارن قدرة البطاقة الرسومية الفعلية والتبريد.'],['لابتوب خفيف','وزن منخفض وبطارية وشاشة محمولة','تحقق من الوزن والمنافذ وقابلية الصيانة.']],
+ 'الكمبيوترات المكتبية':[['كمبيوتر مكتبي مكتبي','معالج وذاكرة ولوحة أم وتخزين ومزود طاقة','توافق القطع ومصدر الطاقة مهمان.'],['كمبيوتر ألعاب','بطاقة رسومية ومعالج وتبريد وصندوق','قارن الأداء حسب دقة الشاشة والألعاب.']],
+ 'المعالجات وبطاقات الرسوميات':[['معالجات CPU','عدد الأنوية والتردد والمقبس واستهلاك الطاقة','تأكد من توافق المقبس واللوحة الأم.'],['بطاقات GPU','ذاكرة رسومية وأداء واستهلاك وطول البطاقة','قارن الاختبارات المستقلة واستهلاك الطاقة.'],['ذاكرة RAM وSSD','السعة والسرعة والواجهة والتحمل','تحقق من DDR generation وNVMe/SATA.']],
+ 'الشاشات والملحقات':[['الشاشات','الحجم والدقة ومعدل التحديث ونوع اللوحة','تحقق من الدقة والمداخل والسطوع.'],['ملحقات الكمبيوتر','لوحات مفاتيح وفأرات وسماعات وكاميرات','اختر حسب الاستخدام والتوافق.']]};
+ const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
+ $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
+ $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>
+<script>
+// SHARAF v61 — Arabic voice lookup for locally saved item prices.
+(function(){
+  const $v=id=>document.getElementById(id);
+  const normalize=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+  const stop=new Set(['كم','سعر','اسعار','السعر','اريد','اعرض','اعطني','ما','هو','هي','ثمن','ماده','الماده','من','فضلك','لو','سمحت','يا','شرف']);
+  const aliases={'سكر':'سكر','السكر':'سكر','شاي':'شاي','الشاي':'شاي','رز':'ارز','الرز':'ارز','ارز':'ارز','زيت':'زيت','الزيت':'زيت','طحين':'طحين','الطحين':'طحين'};
+  function queryTerms(q){return normalize(q).split(' ').filter(w=>w&&!stop.has(w)).map(w=>aliases[w]||w)}
+  function search(){
+    const input=$v('voicePriceQuery'),status=$v('voicePriceStatus'),box=$v('voicePriceResults');if(!input||!box)return;
+    const raw=input.value.trim();if(!raw){status.textContent='اكتب اسم المادة أو تحدث للبحث عن سعرها.';box.innerHTML='';return}
+    const terms=queryTerms(raw);if(!terms.length)terms.push(normalize(raw));
+    const all=Array.isArray(products)?products:[];
+    const ranked=all.map(p=>{const n=normalize(p.name),score=terms.reduce((a,t)=>a+(n===t?5:n.includes(t)?3:t.includes(n)&&n?1:0),0);return {p,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+    if(!ranked.length){status.textContent='لم أعثر على مادة مطابقة في قائمة أسعارك المحفوظة.';box.innerHTML='<div class="hint">أضف المادة أولاً من نموذج «إضافة مادة جديدة»، أو جرّب اسماً أقصر. لا يتم اختراع سعر عند عدم وجود سجل.</div>';return}
+    status.textContent='نتائج البحث من قائمة أسعارك المحفوظة على هذا الجهاز:';
+    box.innerHTML=ranked.map(({p})=>{const retail=Number(p.retailSyp||0),usd=Number(p.retailUsd||0),cost=Number(p.purchaseSyp||0),wholesale=Number(p.wholesaleSyp||0);return `<article class="assistant-search-hit"><strong>${safe(p.name)}</strong><div>سعر المبيع: <b>${retail>0?fmtPrice(retail)+' ل.س':'غير محدد'}</b>${usd>0?' · '+fmtPrice(usd)+' $':''}</div><div>سعر الشراء: ${cost>0?fmtPrice(cost)+' ل.س':'غير محدد'}${wholesale>0?' · سعر الجملة: '+fmtPrice(wholesale)+' ل.س':''}</div><small>القسم: ${safe(p.category||'عام')} ${p.notes?' · '+safe(p.notes):''}</small></article>`}).join('');
+  }
+  function safe(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function fmtPrice(n){return Number(n).toLocaleString('ar-SY',{maximumFractionDigits:2})}
+  function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,status=$v('voicePriceStatus');if(!SR){status.textContent='ميزة التعرف الصوتي غير مدعومة في هذا المتصفح. استخدم البحث الكتابي أو افتح المنصة بمتصفح يدعم Speech Recognition.';return}const rec=new SR();rec.lang='ar-SY';rec.interimResults=false;rec.maxAlternatives=3;status.textContent='أستمع الآن… قل اسم المادة أو اسأل عن سعرها.';rec.onresult=e=>{const phrase=e.results?.[0]?.[0]?.transcript||'';$v('voicePriceQuery').value=phrase;search()};rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'لم يُسمح باستخدام الميكروفون. فعّل إذن الميكروفون من إعدادات المتصفح.':'تعذر التقاط الصوت. حاول مجدداً أو استخدم الكتابة.'};rec.onend=()=>{if(status.textContent.includes('أستمع'))status.textContent='انتهى الاستماع. يمكنك إعادة المحاولة.'};try{rec.start()}catch(e){status.textContent='تعذر تشغيل الميكروفون حالياً.'}}
+  document.addEventListener('DOMContentLoaded',()=>{
+    $v('voicePriceSearch')?.addEventListener('click',search);
+    $v('voicePriceMic')?.addEventListener('click',startVoice);
+    $v('voicePriceQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+  });
+})();
+</script>
+
+
+<script>
+// SHARAF v62 — locally stored market, agriculture, living-cost and small-business tools.
+(function(){
+ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=k=>{try{return JSON.parse(localStorage.getItem('sharaf_v62_'+k)||'[]')}catch{return []}}, write=(k,v)=>localStorage.setItem('sharaf_v62_'+k,JSON.stringify(v));
+ const fmt=n=>Number(n).toLocaleString('ar-SY',{maximumFractionDigits:2});
+ document.querySelectorAll('[data-eco-jump]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.ecoJump)?.scrollIntoView({behavior:'smooth',block:'start'})));
+ function renderList(id,key,empty,fields){const el=$(id);if(!el)return;const arr=read(key);el.innerHTML=arr.length?arr.slice().reverse().map((x,i)=>`<article class="assistant-search-hit"><strong>${esc(x.title||x.item)}</strong><div>${fields(x)}</div><small>${esc(x.date||'')}</small><button type="button" class="secondary" data-eco-del="${key}" data-eco-index="${arr.length-1-i}">حذف</button></article>`).join(''):`<p class="hint">${empty}</p>`;}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-eco-del]');if(!b)return;const a=read(b.dataset.ecoDel);a.splice(Number(b.dataset.ecoIndex),1);write(b.dataset.ecoDel,a);renderAll();});
+ function renderAll(){renderList('ecoAdsList','ads','لا توجد إعلانات محفوظة.',x=>`${fmt(x.price)} ${esc(x.currency)} · ${esc(x.area)} · ${esc(x.type)}${x.contact?' · تواصل: '+esc(x.contact):''}`);renderList('ecoFarmList','farm','لا توجد سجلات زراعية.',x=>`${fmt(x.price)} / ${esc(x.unit)} · ${esc(x.area)} · ${esc(x.kind)} · المصدر: ${esc(x.source||'غير محدد')}`)}
+ $('ecoSaveAd')?.addEventListener('click',()=>{const title=$('ecoAdTitle').value.trim(),price=Number($('ecoAdPrice').value);if(!title||!(price>0)){alert('أدخل اسم المنتج وسعراً صحيحاً.');return}const a=read('ads');a.push({title,price,currency:$('ecoAdCurrency').value,area:$('ecoAdArea').value.trim()||'غير محدد',contact:$('ecoAdContact').value.trim(),type:$('ecoAdType').value,date:new Date().toLocaleString('ar')});write('ads',a);$('ecoAdTitle').value='';$('ecoAdPrice').value='';renderAll();});
+ $('ecoSaveFarm')?.addEventListener('click',()=>{const item=$('ecoFarmItem').value.trim(),price=Number($('ecoFarmPrice').value),unit=$('ecoFarmUnit').value.trim();if(!item||!(price>0)||!unit){alert('أدخل المادة والسعر ووحدة القياس.');return}const a=read('farm');a.push({item,price,unit,area:$('ecoFarmArea').value.trim()||'غير محدد',source:$('ecoFarmSource').value.trim(),kind:$('ecoFarmKind').value,date:new Date().toLocaleString('ar')});write('farm',a);$('ecoFarmItem').value='';$('ecoFarmPrice').value='';renderAll();});
+ $('ecoConvert')?.addEventListener('click',()=>{const amount=Number($('ecoAmount').value),rate=Number($('ecoRate').value);$('ecoConvertResult').textContent=amount>=0&&rate>0?`${fmt(amount)} دولار ≈ ${fmt(amount*rate)} ليرة سورية حسب سعر الصرف اليدوي الذي أدخلته.`:'أدخل مبلغاً وسعر صرف أكبر من صفر.'});
+ $('ecoCalcBusiness')?.addEventListener('click',()=>{const cost=Number($('ecoCost').value),margin=Number($('ecoMargin').value),extra=Number($('ecoExtra').value)||0,qty=Number($('ecoQuantity').value)||0;if(cost<0||margin<0||extra<0||qty<=0){$('ecoBusinessResult').textContent='تحقق من إدخال قيم صحيحة.';return}const unit=cost+extra,price=unit*(1+margin/100);$('ecoBusinessResult').textContent=`تكلفة الوحدة مع الإضافات: ${fmt(unit)} · سعر البيع المقترح: ${fmt(price)} · إجمالي البيع للكمية: ${fmt(price*qty)} · الربح الإجمالي المتوقع: ${fmt((price-unit)*qty)}`});
+ $('ecoCalcIndex')?.addEventListener('click',()=>{let list=[];try{if(typeof products!=='undefined'&&Array.isArray(products))list=products}catch{}const rows=list.filter(p=>Number(p.retailSyp)>0).map(p=>({name:p.name,category:p.category||'عام',price:Number(p.retailSyp)}));const el=$('ecoIndexResult'),table=$('ecoBasketTable');if(!rows.length){el.textContent='لا توجد أسعار مبيع مسجلة بعد. أضف أسعار المواد في قسم الأسعار ثم أعد الحساب.';table.innerHTML='';return}const avg=rows.reduce((s,x)=>s+x.price,0)/rows.length;const province=$('ecoProvince').value,key='index_'+province;const base=Number(localStorage.getItem('sharaf_v62_'+key)||0);if(!base){localStorage.setItem('sharaf_v62_'+key,String(avg));el.textContent=`تم تسجيل خط أساس محلي لمحافظة ${province}: ${fmt(avg)} ل.س كمتوسط حسابي للمواد المتاحة (${rows.length} مادة). أعد الحساب لاحقاً لرؤية التغير.`}else{const pct=(avg/base-1)*100;el.textContent=`متوسط المواد المسجلة: ${fmt(avg)} ل.س · خط الأساس: ${fmt(base)} ل.س · التغير منذ خط الأساس: ${pct>0?'+':''}${pct.toFixed(2)}% · عدد المواد: ${rows.length}.`}table.innerHTML='<table><thead><tr><th>المادة</th><th>التصنيف</th><th>السعر المسجل (ل.س)</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${fmt(x.price)}</td></tr>`).join('')+'</tbody></table>';});
+ $('ecoResetIndex')?.addEventListener('click',()=>{const key='sharaf_v62_index_'+$('ecoProvince').value;localStorage.removeItem(key);$('ecoIndexResult').textContent='تمت إزالة خط الأساس المحلي. احسب المؤشر لتسجيل خط أساس جديد.'});
+ renderAll();
+})();
+</script>
+
+</body></html>');w.document.close();w.onload=()=>w.print()});
+ const gov={
+ 'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
+ 'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
+ 'المركبات ورخص القيادة':'جهّز وثائق المركبة والهوية وأوراق الفحص أو التأمين حسب نوع المعاملة، وتأكد من المتطلبات الحالية لدى الجهة المختصة.',
+ 'السجل التجاري والعمل':'تختلف المتطلبات حسب النشاط والشكل القانوني والمحافظة؛ اطلب قائمة حديثة من الجهة الرسمية.',
+ 'الخدمات الجامعية والتعليمية':'راجع موقع الجامعة أو وزارة التعليم العالي بشأن التسجيل والأوراق والمواعيد.',
+ 'الخدمات العقارية':'تحقق من بيانات العقار والقيود والوثائق المطلوبة لدى الدوائر العقارية المختصة.'};$v('govTopic')?.addEventListener('change',()=>{$v('govDetails').textContent=gov[$v('govTopic').value]||'اختر خدمة لعرض الإرشادات.'});
+ $v('planTrip')?.addEventListener('click',()=>{$v('tripInfo').textContent=$v('tripFrom').value===$v('tripTo').value?'اختر محافظتين مختلفتين.':'مسار الرحلة المقترح: '+$v('tripFrom').value+' ← '+$v('tripTo').value+'. تحقق من الطريق والوقت والتكلفة وحالة المعابر محلياً قبل الانطلاق.'});
+ $v('saveJob')?.addEventListener('click',()=>{if(!$v('jobTitle').value.trim())return alert('أدخل عنوان الفرصة.');add('jobs',{title:$v('jobTitle').value,text:[$v('jobOrg').value,$v('jobPlace').value,$v('jobLink').value].filter(Boolean).join(' — ')});render('jobRecords','jobs','لا توجد فرص محفوظة.')});render('jobRecords','jobs','لا توجد فرص محفوظة.');
+ $v('saveEstate')?.addEventListener('click',()=>{if(!$v('estateArea').value.trim()||!$v('estatePrice').value.trim())return alert('أدخل المنطقة والسعر.');add('estate',{title:$v('estateType').value+' — '+$v('estateArea').value,text:'المساحة: '+$v('estateSize').value+' م²؛ السعر: '+$v('estatePrice').value+'؛ '+$v('estateNotes').value});render('estateRecords','estate','لا توجد عروض عقارية محفوظة.')});render('estateRecords','estate','لا توجد عروض عقارية محفوظة.');
+ $v('weatherCity')?.addEventListener('change',()=>{$v('weatherInfo').textContent='المحافظة: '+$v('weatherCity').value+'. راقب توقعات الحرارة والهطول والرياح والصقيع من مصدر أرصاد موثوق قبل قرارات الري والرش والحصاد. لا توجد قراءة طقس مباشرة في التطبيق حالياً.'});
+ $v('calcBudget')?.addEventListener('click',()=>{const a=Number($v('budgetIncome').value)||0,b=Number($v('budgetExpense').value)||0;$v('budgetResult').textContent='الرصيد المتبقي: '+(a-b).toLocaleString('ar-SY')+' — '+(a>=b?'المصروفات ضمن الدخل المدخل.':'المصروفات تتجاوز الدخل المدخل.')});
+ $v('addDebt')?.addEventListener('click',()=>{if(!$v('debtName').value.trim()||!$v('debtAmount').value)return alert('أدخل الاسم والمبلغ.');add('debts',{title:$v('debtName').value,text:$v('debtType').value+' — '+$v('debtAmount').value+'؛ '+$v('debtNote').value});render('debtRecords','debts','لا توجد سجلات ديون.')});render('debtRecords','debts','لا توجد سجلات ديون.');
+ const docInput=$v('docImages');docInput?.addEventListener('change',()=>{const box=$v('docPreview');box.replaceChildren();[...(docInput.files||[])].forEach(file=>{const url=URL.createObjectURL(file);const img=document.createElement('img');img.src=url;img.alt='معاينة مستند';img.style.cssText='max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:10px';box.append(img)})});$v('printDocs')?.addEventListener('click',()=>{if(!docInput.files?.length)return alert('اختر صورة مستند أولاً.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const imgs=[...docInput.files].map(f=>URL.createObjectURL(f));w.document.write('<html lang="ar"><meta charset="utf-8"><title>مستندات شرف</title><body style="margin:0">'+imgs.map(u=>'<img src="'+u+'" style="display:block;max-width:100%;max-height:98vh;margin:10px auto;page-break-after:always">').join('')+'</body></html>');w.document.close();w.onload=()=>w.print()});
+ $v('saveMarket')?.addEventListener('click',()=>{if(!$v('marketTitle').value.trim())return alert('أدخل عنوان الإعلان.');add('market',{title:$v('marketTitle').value,text:$v('marketCategory').value+' — '+$v('marketPrice').value+' — '+$v('marketPlace').value+' — '+$v('marketDesc').value});render('marketRecords','market','لا توجد إعلانات محفوظة.')});render('marketRecords','market','لا توجد إعلانات محفوظة.');
+ // Make new section headings discoverable to the local assistant search.
+})();
+
+
+// SHARAF v60 — sourced live data integrations. No fabricated local Syrian retail averages.
+(function(){
+ const $=id=>document.getElementById(id);
+ const fmt=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toLocaleString('ar-SY',{maximumFractionDigits:d}):'—';
+ const cityCoords={
+  'دمشق':[33.5138,36.2765],'ريف دمشق':[33.55,36.37],'حمص':[34.7324,36.7137],
+  'حماة':[35.1318,36.7515],'حلب':[36.2021,37.1343],'اللاذقية':[35.5317,35.7901],
+  'طرطوس':[34.889,35.8866],'إدلب':[35.9306,36.6339],'درعا':[32.6189,36.1021],
+  'السويداء':[32.7089,36.5695],'دير الزور':[35.3359,40.1408],'الرقة':[35.9528,39.0079],
+  'الحسكة':[36.5024,40.7477],'القنيطرة':[33.1259,35.8246]
+ };
+ const weatherText={0:'سماء صافية',1:'غائم جزئياً غالباً',2:'غائم جزئياً',3:'غائم',45:'ضباب',48:'ضباب متجمد',51:'رذاذ خفيف',53:'رذاذ متوسط',55:'رذاذ كثيف',61:'مطر خفيف',63:'مطر متوسط',65:'مطر غزير',71:'ثلوج خفيفة',73:'ثلوج متوسطة',75:'ثلوج كثيفة',80:'زخات مطر خفيفة',81:'زخات مطر',82:'زخات مطر غزيرة',95:'عواصف رعدية',96:'عواصف رعدية مع برد',99:'عواصف رعدية قوية'};
+ async function refreshWeather(){
+  const city=$('weatherCity')?.value||'دمشق',coords=cityCoords[city],status=$('weatherLiveStatus'),box=$('weatherLiveInfo');if(!coords||!status||!box)return;
+  status.textContent='جارٍ جلب توقعات الطقس للمحافظة: '+city+'…';
+  const key='sharaf_weather_'+city;
+  try{
+   if(!navigator.onLine)throw new Error('لا يوجد اتصال بالإنترنت');
+   const u=`https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FDamascus&forecast_days=3`;
+   const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('خدمة الطقس غير متاحة مؤقتاً');const d=await r.json();if(!d.current)throw new Error('لم تصل بيانات الطقس');
+   const out={city,data:d,updatedAt:new Date().toISOString()};localStorage.setItem(key,JSON.stringify(out));renderWeather(out,false);
+  }catch(e){const old=localStorage.getItem(key);if(old){try{renderWeather(JSON.parse(old),true);status.textContent='تعذر التحديث؛ نعرض آخر قراءة محفوظة.';return}catch{}}status.textContent='تعذر جلب الطقس الآن: '+e.message;box.textContent='تحقق من اتصال الإنترنت ثم حاول مجدداً.'}
+ }
+ function renderWeather(o,cached){const d=o.data,c=d.current,days=d.daily||{};const dayRows=(days.time||[]).map((date,i)=>`${date}: العظمى ${fmt(days.temperature_2m_max?.[i],0)}°، الصغرى ${fmt(days.temperature_2m_min?.[i],0)}°، احتمال الهطول ${fmt(days.precipitation_probability_max?.[i]??0,0)}٪`).join('\n');$('weatherLiveInfo').textContent=`${o.city}\n${weatherText[c.weather_code]||'حالة جوية متغيرة'}\nالحرارة: ${fmt(c.temperature_2m,1)}°م — المحسوسة ${fmt(c.apparent_temperature,1)}°م\nالرطوبة: ${fmt(c.relative_humidity_2m,0)}٪ — الرياح: ${fmt(c.wind_speed_10m,1)} كم/ساعة — الهطول الحالي: ${fmt(c.precipitation,1)} مم\n\nتوقعات الأيام القادمة:\n${dayRows}`;$('weatherLiveStatus').textContent=(cached?'آخر تحديث محفوظ: ':'آخر تحديث: ')+new Date(o.updatedAt).toLocaleString('ar-SY')+' — المصدر: Open-Meteo (توقعات نموذجية، وليست محطة رصد محلية).'}
+ $('refreshWeather')?.addEventListener('click',refreshWeather);
+ $('weatherCity')?.addEventListener('change',refreshWeather);
+ document.querySelectorAll('[data-tab="weather"]').forEach(b=>b.addEventListener('click',()=>setTimeout(refreshWeather,0)));
+ document.querySelectorAll('[data-tab="worldprices"]').forEach(b=>b.addEventListener('click',()=>{if(!commodityRows.length)setTimeout(refreshWorldMarket,0)}));
+
+ // Exchange rate aggregator: imported values remain pending until user presses Save Rates.
+ async function refreshLiveRates(){const status=$('liveRatesStatus'),btn=$('refreshLiveRates');if(!status)return;status.textContent='جارٍ جلب السعر الرسمي والسوقي…';if(btn)btn.disabled=true;
+  try{if(!navigator.onLine)throw new Error('لا يوجد اتصال بالإنترنت');const r=await fetch('https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD&lang=ar',{cache:'no-store'});if(!r.ok)throw new Error('مصدر الأسعار غير متاح');const d=await r.json();const official=(d.cbsRates||[]).find(x=>x.currency==='USD');const market=(d.marketRates||[]).find(x=>x.currency==='USD');if(!official&&!market)throw new Error('لم يعثر المصدر على سعر الدولار');if(market?.mid)$('parallelRate').value=market.mid;if(official?.mid)$('officialRate').value=official.mid;const t=market?.timestampUtc||official?.timestampUtc||d.timestampUtc;status.textContent=`تم جلب القيم. السوق: ${market?fmt(market.mid,3)+' ل.س':'غير متاح'} — الرسمي: ${official?fmt(official.mid,3)+' ل.س':'غير متاح'}. وقت بيانات المصدر: ${t?new Date(t).toLocaleString('ar-SY'):'غير محدد'}. اضغط «حفظ أسعار الصرف» لاعتماد الاختيار.`+(d.disclaimer?' '+d.disclaimer:'');
+  }catch(e){status.textContent='تعذر جلب السعر: '+e.message+'. راجع النشرة الرسمية لمصرف سورية المركزي أو أدخل السعر يدوياً.'}finally{if(btn)btn.disabled=false}}
+ $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
+
+ // World Bank Pink Sheet mirror. Monthly benchmark prices, never local Syrian retail prices.
+ const commodityMap={
+  'السكر والمحليات':[['السكر العالمي','sugar_world','دولار/كغ'],['السكر الأمريكي','sugar_us','دولار/كغ'],['السكر الأوروبي','sugar_eu','دولار/كغ']],
+  'الزيوت والدهون':[['زيت دوار الشمس','sunflower_oil','دولار/طن'],['زيت النخيل','palm_oil','دولار/طن'],['زيت الصويا','soybean_oil','دولار/طن'],['زيت جوز الهند','coconut_oil','دولار/طن']],
+  'الحبوب والبقوليات':[['القمح الأمريكي SRW','wheat_us_srw','دولار/طن'],['القمح الأمريكي HRW','wheat_us_hrw','دولار/طن'],['الذرة','maize','دولار/طن'],['الأرز التايلندي 5%','rice_thai_5pct','دولار/طن'],['الشعير','barley','دولار/طن']],
+  'الأغذية والمشروبات':[['القهوة أرابيكا','coffee_arabica','دولار/كغ'],['القهوة روبوستا','coffee_robusta','دولار/كغ'],['الشاي','tea_average','دولار/كغ'],['الكاكاو','cocoa','دولار/كغ'],['لحم البقر','beef','دولار/كغ'],['الدجاج','chicken','دولار/كغ']],
+  'المعادن والطاقة':[['الذهب','gold','دولار/أونصة ترويسية'],['الفضة','silver','دولار/أونصة ترويسية'],['النحاس','copper','دولار/طن'],['النفط برنت','crude_oil_brent','دولار/برميل'],['الألمنيوم','aluminum','دولار/طن']]
+ };
+ let commodityRows=[];
+ function normalRows(x){if(Array.isArray(x))return x;if(Array.isArray(x.data))return x.data;if(Array.isArray(x.rows))return x.rows;if(Array.isArray(x.results))return x.results;return []}
+ function renderCommodities(cached){const cat=$('worldCategory')?.value,items=commodityMap[cat]||Object.values(commodityMap).flat();const rows=commodityRows.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));const latest=rows[0];if(!latest){$('worldMarketTable').textContent='لا توجد بيانات عالمية محمّلة.';return}const chosen=items.filter(x=>Number.isFinite(Number(latest[x[1]])));let html='<table><thead><tr><th>السلعة</th><th>آخر متوسط شهري</th><th>الوحدة</th><th>الشهر</th></tr></thead><tbody>';chosen.forEach(x=>{html+=`<tr><td>${x[0]}</td><td>${fmt(latest[x[1]],3)}</td><td>${x[2]}</td><td>${latest.date||'—'}</td></tr>`});html+='</tbody></table>';$('worldMarketTable').innerHTML=html;$('worldMarketStatus').textContent=(cached?'بيانات محفوظة سابقاً — ':'تم التحميل — ')+'أحدث شهر منشور في الملف: '+(latest.date||'غير محدد')+'. هذه متوسطات شهرية مرجعية عالمية بالدولار وليست أسعاراً يومية أو أسعاراً محلية سورية.';
+  const selected=$('worldProduct')?.value;const item=items.find(x=>x[0]===selected);if(item&&latest[item[1]]!=null){$('worldUsd').value=latest[item[1]];$('worldUnit').value=item[2].replace('دولار/','');$('worldSource').value='World Bank Pink Sheet (متوسط شهري '+latest.date+')';$('worldInfo').textContent='مرجع عالمي شهري: '+fmt(latest[item[1]],3)+' دولار '+item[2]+' — '+latest.date+'. لا يقارن مباشرة بسعر التجزئة المحلي.'}}
+ async function refreshWorldMarket(){const status=$('worldMarketStatus'),btn=$('refreshWorldMarket');if(!status)return;status.textContent='جارٍ جلب البيانات الشهرية للسلع…';if(btn)btn.disabled=true;try{if(!navigator.onLine)throw new Error('لا يوجد اتصال بالإنترنت');const r=await fetch('https://aidb.si/d/commodity-prices.json',{cache:'no-store'});if(!r.ok)throw new Error('تعذر الوصول إلى ملف البيانات');const data=await r.json();const rows=normalRows(data);if(!rows.length)throw new Error('تنسيق البيانات غير متوقع');commodityRows=rows;localStorage.setItem('sharaf_world_commodity_cache',JSON.stringify({rows,updatedAt:new Date().toISOString()}));renderCommodities(false)}catch(e){const old=localStorage.getItem('sharaf_world_commodity_cache');if(old){try{const o=JSON.parse(old);commodityRows=o.rows||[];renderCommodities(true);status.textContent='تعذر التحديث؛ نعرض آخر بيانات محفوظة. '+e.message;return}catch{}}status.textContent='تعذر جلب البيانات العالمية: '+e.message+'. افتح رابط المصدر للتحقق.'}finally{if(btn)btn.disabled=false}}
+ $('refreshWorldMarket')?.addEventListener('click',refreshWorldMarket);
+ $('worldCategory')?.addEventListener('change',()=>{if(commodityRows.length)renderCommodities(false)});
+ $('worldProduct')?.addEventListener('change',()=>{if(commodityRows.length)renderCommodities(false)});
+ // Load cached data immediately; user can refresh to request latest monthly file.
+ try{const c=JSON.parse(localStorage.getItem('sharaf_world_commodity_cache')||'null');if(c?.rows){commodityRows=c.rows;renderCommodities(true)}}catch{}
+
+ // Reliable primary government directory and route planner links; do not claim road conditions.
+ $('planTrip')?.addEventListener('click',()=>{const from=$('tripFrom')?.value,to=$('tripTo')?.value,box=$('tripMapLink');if(!box||!from||!to||from===to)return;const a=encodeURIComponent(from+', سوريا'),b=encodeURIComponent(to+', سوريا');box.innerHTML=`<a href="https://www.google.com/maps/dir/?api=1&origin=${a}&destination=${b}&travelmode=driving" target="_blank" rel="noopener">فتح اتجاهات الرحلة في خرائط Google ↗</a><br><small>الاتجاهات من مزود الخرائط؛ تحقق محلياً من حالة الطريق والمعابر.</small>`});
+})();
+
 </script>
 
 </body></html>
