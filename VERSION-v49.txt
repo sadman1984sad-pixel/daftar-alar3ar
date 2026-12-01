@@ -1,0 +1,26 @@
+منصة شرف — الإصدار v49 الموسوعي الأولي
+الأساس: v48 مع الحفاظ على جميع أقسام المنصة.
+
+وصفاتي:
+- توسعة الوصفات السورية لتشمل أطباقاً من دمشق وريفها وحلب وحمص وحماة والساحل والسويداء والجزيرة وإدلب.
+- إضافة وصفات حلويات شرقية وغربية.
+- المقادير والخطوات والوقت والنصائح، مع تنبيهات سلامة الطعام في وصفات الألبان واللحوم.
+
+متى تزرع؟:
+- إضافة تقويم شهري أولي للمحاصيل السورية مستند إلى تقويم FAO المنشور، مع توضيح أن التوقيت يتغير حسب المنطقة والارتفاع والمطر والري والصنف.
+- إضافة وصف موجز لأربع بيئات زراعية عامة داخل سوريا.
+- لا يمثل التقويم توصية ميدانية دقيقة؛ يجب التحقق من المرشد الزراعي المحلي وتحديثات الطقس.
+
+تربية الدواجن والحيوانات:
+- إضافة جدول متابعة يومي وأسبوعي وشهري وسجل للقطيع.
+- إضافة مبادئ عامة لمراحل الصغار والنمو والإنتاج والعزل والأمن الحيوي.
+- لا تتضمن النسخة جرعات أدوية أو جدول لقاحات موحداً؛ هذه يحددها الطبيب البيطري والسلطة البيطرية حسب المنطقة والمرض واللقاح.
+
+المراجع المرجعية:
+- FAO Syria Crisis Crop Calendar (مرجع تقويمي عام): https://www.fao.org/fileadmin/user_upload/emergencies/docs/1_Syria%20crisis%20crop%20calendar.pdf
+- FAO Crop Calendar: https://cropcalendar.apps.fao.org/
+- FAO Syria agro-ecological zones and farming systems: https://www.fao.org/4/Y4732E/y4732e06.htm
+- FAO poultry management and housing: https://www.fao.org/poultry-production-products/production/management-and-housing/
+- FAO small-scale poultry production: https://www.fao.org/4/y5169e/y5169e05.htm
+- WOAH poultry biosecurity: https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/current/en_chapitre_biosecu_poul_production.pdf
+- Syria FAO livestock support agreement report, Feb 2026: https://sana.sy/en/syria/2297660/
