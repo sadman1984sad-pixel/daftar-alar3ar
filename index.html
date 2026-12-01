@@ -424,6 +424,37 @@ body[data-theme="light"] .practical-meta{color:#496d8c}
 body[data-theme="light"] .practical-filter button{background:#e8f5ff;color:#174768}
 body[data-theme="light"] .practical-warning{background:#fff7e6;color:#684a12}
 
+
+.edu-expansion{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.edu-path-grid,.edu-resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 20px}
+.edu-path,.edu-resource{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(16,65,101,.72),rgba(8,31,54,.9));color:inherit;text-decoration:none;min-width:0}
+.edu-path>span{font-size:25px}.edu-path strong,.edu-resource strong{color:#65dafa;font-size:16px}.edu-path p,.edu-resource span{margin:0;line-height:1.75;font-size:13px;color:var(--text-muted,#c2d7e8)}
+.edu-resource small{color:#83c9e8;font-size:11px;margin-top:auto}.edu-resource:focus,.edu-resource:hover{border-color:#39c8ed;transform:translateY(-1px)}
+.edu-quiz-box,.edu-planner{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0 20px;background:rgba(7,35,59,.55)}
+.edu-quiz-question{font-weight:800;font-size:16px;line-height:1.8;padding:12px 0}.edu-quiz-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:8px 0}
+.edu-quiz-choice{padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(17,70,105,.65);color:inherit;text-align:right}.edu-quiz-choice.selected{border-color:#42d5f5;background:rgba(5,128,169,.45)}.edu-quiz-choice:disabled{opacity:.8}
+.edu-plan-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.edu-plan-item button{padding:5px 9px}.edu-plan-item small{color:#7fdcf4;white-space:nowrap}
+body[data-theme="light"] .edu-path,body[data-theme="light"] .edu-resource,body[data-theme="light"] .edu-quiz-box{background:#f2f8fd;color:#163b57}
+body[data-theme="light"] .edu-path p,body[data-theme="light"] .edu-resource span{color:#34556e}
+body[data-theme="light"] .edu-quiz-choice{background:#e8f4fc;color:#163b57}
+@media(max-width:520px){.edu-path-grid,.edu-resource-grid{grid-template-columns:1fr 1fr}.edu-quiz-choices{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.edu-path-grid,.edu-resource-grid{grid-template-columns:1fr}}
+ 
+.myth-library{margin:18px 0}.myth-label{display:block;font-weight:800;color:#67dcff;margin:0 0 8px}
+.myth-select{width:100%;min-height:50px;border:1px solid #2383b8;border-radius:12px;padding:12px;background:#092542;color:#fff;font:inherit}
+.myth-story{margin-top:16px;padding:18px;border:1px solid #17669b;border-radius:16px;background:linear-gradient(145deg,#0b2b4d,#071a31);line-height:2}
+.myth-story h3{color:#67dcff;margin:0 0 6px}.myth-story .myth-origin{color:#9edcf6;font-size:.92em;margin:0 0 12px}
+.myth-story p{white-space:pre-line;margin:10px 0;color:inherit}.myth-story .myth-lesson{border-top:1px solid #17669b;padding-top:12px;color:#b9e8ff}
+body[data-theme="light"] .myth-select{background:#f5fbff;color:#183753}
+body[data-theme="light"] .myth-story{background:linear-gradient(145deg,#f5fbff,#e7f3ff);color:#24445f}
+body[data-theme="light"] .myth-story h3{color:#087eae}
+
+.month-selector,.month-groups{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.month-selector button,.month-groups button{border:1px solid rgba(75,170,220,.45);border-radius:999px;padding:8px 12px;background:rgba(20,80,120,.18);color:inherit;font:inherit;cursor:pointer}
+.month-selector button.active,.month-groups button.active{background:#087eb5;color:#fff;border-color:#087eb5}
+.calendar-card h3{color:var(--accent,#42bce8)}
+.crop-calendar-list{padding-inline-start:22px;line-height:1.9;margin:8px 0}
+.crop-calendar-list li{margin:5px 0}
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -792,11 +823,11 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
   <section id="education" class="panel">
     <div class="card">
       <h2>🎓 شرف التعليم</h2>
-      <p class="hint">مركز تعليمي قيد البناء وفق بنية الصفوف والمراحل السورية. اختر المرحلة والصف والمادة وموضوع الدرس، ثم جرّب حل المسائل المدعومة خطوة بخطوة. تُراجع مطابقة المحتوى للكتاب الرسمي وطبعة العام الدراسي قبل اعتماده.</p>
+      <p class="hint">مركز تعلم موسّع للمدرسة والجامعة والتعلم الذاتي. اختر المرحلة والصف والمادة والدرس، واستخدم شروح المسائل والاختبارات ومكتبة المصادر وخطة الدراسة اليومية. المحتوى العام لا يُعد بديلاً عن الكتاب الرسمي المعتمد.</p>
       <div class="grid2">
         <div><label for="eduStage">المرحلة الدراسية</label><select id="eduStage"><option>الابتدائية</option><option>الإعدادية</option><option>الثانوية</option><option>الجامعية</option></select></div>
         <div><label for="eduGrade">الصف الدراسي</label><select id="eduGrade"><option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option><option>الصف الرابع</option><option>الصف الخامس</option><option>الصف السادس</option></select></div>
-        <div><label for="eduSubject">المادة</label><select id="eduSubject"><option value="math">الرياضيات</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option></select></div>
+        <div><label for="eduSubject">المادة</label><select id="eduSubject"><option value="math">الرياضيات</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="biology">الأحياء والعلوم</option><option value="geography">الجغرافيا</option><option value="history">التاريخ والحضارات</option><option value="computer">الحاسوب والبرمجة</option></select></div>
         <div><label for="eduLesson">موضوع الدرس</label><select id="eduLesson"><option>اختر الصف والمادة أولاً</option></select></div>
       </div>
       <div id="eduTopics" class="edu-topics"></div>
@@ -820,11 +851,52 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
       <h3>🧪 حاسبة الكتلة المولية</h3>
       <label for="chemCompound">اختر مركباً شائعاً</label><select id="chemCompound"><option value="H2O">الماء H₂O</option><option value="CO2">ثاني أكسيد الكربون CO₂</option><option value="NaCl">كلوريد الصوديوم NaCl</option><option value="H2SO4">حمض الكبريتيك H₂SO₄</option><option value="CaCO3">كربونات الكالسيوم CaCO₃</option><option value="NH3">الأمونيا NH₃</option><option value="CH4">الميثان CH₄</option></select>
       <button type="button" id="chemSolve">احسب الكتلة المولية</button><div id="chemResult" class="result" aria-live="polite">ستظهر الكتلة المولية بوحدة غرام/مول.</div>
-      <p class="sy-directory-note">هذه أدوات تعليمية مساعدة. راجع خطوات الحل والوحدات، وتأكد من مطابقة المنهاج المدرسي المعتمد في بلدك.</p>
+      <div class="edu-expansion">
+        <h3>📚 مكتبة شرف التعليمية الموسّعة</h3>
+        <p class="hint">مسارات تعلم منظمة للمدرسة والجامعة والتعلم الذاتي. المحتوى التمهيدي عام، ولا يُنسب إلى كتاب مدرسي رسمي إلا بعد مطابقة الطبعة والمنهاج.</p>
+        <div class="edu-path-grid" id="eduPathGrid">
+          <article class="edu-path"><span>📝</span><strong>اللغة العربية</strong><p>القراءة والفهم، النحو، الصرف، الإملاء، التعبير والبلاغة.</p></article>
+          <article class="edu-path"><span>🌐</span><strong>اللغة الإنجليزية</strong><p>المفردات والقواعد والاستماع والقراءة والكتابة والمحادثة.</p></article>
+          <article class="edu-path"><span>🧬</span><strong>الأحياء والعلوم</strong><p>الخلية وأجهزة الجسم والوراثة والنبات والبيئة والمنهج العلمي.</p></article>
+          <article class="edu-path"><span>🗺️</span><strong>الجغرافيا</strong><p>الخرائط والمناخ والتضاريس والسكان والموارد والبيئة.</p></article>
+          <article class="edu-path"><span>🏛️</span><strong>التاريخ والحضارات</strong><p>التسلسل الزمني والحضارات القديمة والتاريخ العربي والعالمي.</p></article>
+          <article class="edu-path"><span>💻</span><strong>الحاسوب والبرمجة</strong><p>المهارات الرقمية والخوارزميات والتفكير الحاسوبي وأساسيات البرمجة.</p></article>
+        </div>
+        <h3>🧠 اختبر معلوماتك</h3>
+        <div class="edu-quiz-box">
+          <label for="eduQuizSubject">اختر مجال الاختبار</label>
+          <select id="eduQuizSubject"><option value="math">الرياضيات</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="biology">الأحياء والعلوم</option><option value="geography">الجغرافيا</option><option value="history">التاريخ</option><option value="computer">الحاسوب</option></select>
+          <div id="eduQuizQuestion" class="edu-quiz-question">اختر المادة ثم اضغط «سؤال جديد» لبدء الاختبار.</div>
+          <div id="eduQuizChoices" class="edu-quiz-choices"></div>
+          <div class="row"><button type="button" id="eduQuizNew">سؤال جديد</button><button type="button" class="secondary" id="eduQuizCheck">تحقق من الإجابة</button></div>
+          <div id="eduQuizFeedback" class="result" aria-live="polite">نتيجتك: 0 إجابة صحيحة من 0.</div>
+        </div>
+        <h3>🌍 مصادر تعليمية موثوقة</h3>
+        <div class="edu-resource-grid">
+          <a class="edu-resource" href="https://www.khanacademy.org/" target="_blank" rel="noopener"><strong>Khan Academy</strong><span>دروس وتمارين مجانية في الرياضيات والعلوم والحوسبة والمواد الإنسانية.</span><small>منصة تعليمية غير ربحية</small></a>
+          <a class="edu-resource" href="https://openlearning.unesco.org/" target="_blank" rel="noopener"><strong>UNESCO Open Learning</strong><span>دورات مفتوحة في التعليم والعلوم والثقافة والذكاء الاصطناعي ومحو الأمية الإعلامية.</span><small>منظمة اليونسكو</small></a>
+          <a class="edu-resource" href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener"><strong>British Council – LearnEnglish</strong><span>مواد مجانية لتعلم الإنجليزية حسب المستوى والمهارة.</span><small>المجلس الثقافي البريطاني</small></a>
+          <a class="edu-resource" href="https://phet.colorado.edu/ar/" target="_blank" rel="noopener"><strong>PhET Interactive Simulations</strong><span>محاكاة تفاعلية تساعد على فهم مفاهيم العلوم والرياضيات بالتجربة.</span><small>جامعة كولورادو بولدر</small></a>
+          <a class="edu-resource" href="https://www.edraak.org/" target="_blank" rel="noopener"><strong>إدراك</strong><span>مساقات تعليمية عربية في مجالات أكاديمية ومهنية متنوعة.</span><small>منصة تعليم عربية</small></a>
+          <a class="edu-resource" href="https://openstax.org/" target="_blank" rel="noopener"><strong>OpenStax</strong><span>كتب جامعية مفتوحة ومراجعة في مواد علمية وإنسانية.</span><small>مبادرة جامعة رايس</small></a>
+        </div>
+        <h3>⏱️ منظم الدراسة اليومي</h3>
+        <div class="edu-planner">
+          <div class="grid2"><div><label for="eduPlanSubject">المادة أو المهمة</label><input id="eduPlanSubject" placeholder="مثال: مراجعة قوانين الفيزياء"></div><div><label for="eduPlanMinutes">المدة بالدقائق</label><input id="eduPlanMinutes" type="number" min="5" max="300" value="25"></div></div>
+          <button type="button" id="eduPlanAdd">إضافة إلى خطة اليوم</button>
+          <div id="eduPlanList" class="edu-plan-list"></div>
+          <p class="hint">تُحفظ الخطة على هذا الجهاز فقط باستخدام التخزين المحلي، ويمكن حذف كل مهمة بعد إنجازها.</p>
+        </div>
+      </div>
+      <p class="sy-directory-note">هذه أدوات تعليمية مساعدة وليست بديلاً عن المعلم أو الكتاب المعتمد. تحقق من خطوات الحل والوحدات ومطابقة المنهاج والطبعة الدراسية. تتطلب الروابط الخارجية اتصالاً بالإنترنت.</p>
     </div>
   </section>
 
-<section id="mythology" class="panel"><div class="card"><h2>🏺 عالم الأساطير والغرائب والخيال العلمي</h2><p class="hint">رحلة في الملاحم والأساطير والنبوءات والخيال العلمي. نميّز دائماً بين الموروث الأسطوري والنص الديني والحدث التاريخي الموثق والتنبؤ غير المثبت.</p><input class="culture-search" id="mythSearch" placeholder="ابحث في الأساطير والخيال..."><div id="mythGrid" class="culture-grid"></div><p class="culture-note">النبوءات المنسوبة إلى شخصيات تاريخية لا تُعدّ حقائق أو تنبؤات علمية.</p></div></section>\n<section id="poetry" class="panel"><div class="card"><h2>📜 ديوان الشعر العربي والعالمي</h2><p class="hint">قصائد الحكمة والغزل والرثاء والوطن والفلسفة، مع اسم الشاعر والعصر والبلد ومناسبة القصيدة أو سياقها المعروف.</p><input class="culture-search" id="poetrySearch" placeholder="ابحث باسم الشاعر أو القصيدة أو المناسبة..."><div id="poetryGrid" class="culture-grid"></div><p class="culture-note">نستخدم مقتطفات قصيرة من الشعر القديم المتاح للعموم، ونتجنب نسخ الأعمال الحديثة المحمية.</p></div></section>\n<section id="humanhistory" class="panel"><div class="card"><h2>🌍 تاريخ البشرية وتطور الحضارات</h2><p class="hint">من الروايات الدينية عن آدم وبداية الخلق إلى الأدلة الأثرية وتطور المجتمعات، ثم نشوء الحضارات والإمبراطوريات وتحولاتها وأسباب أفولها.</p><input class="culture-search" id="historySearch" placeholder="ابحث عن حقبة أو حضارة..."><div id="historyGrid" class="culture-grid"></div><p class="culture-note">سنفصل بين الروايات الدينية والتقاليد الثقافية وبين ما تدعمه الأدلة الأثرية والتاريخية.</p></div></section>\n<section id="secrets" class="panel"><div class="card"><h2>🗝️ الروايات السرية والأسرار العالمية</h2><p class="hint">ملفات تاريخية رُفعت عنها السرية، عمليات موثقة، ألغاز لم تُحسم، وشهادات مثيرة للجدل، مع بيان درجة التوثيق.</p><input class="culture-search" id="secretsSearch" placeholder="ابحث في الملفات والأسرار..."><div id="secretsGrid" class="culture-grid"></div><p class="culture-note">كلمة «سري» لا تعني أن كل رواية صحيحة؛ سنميز بين الوثيقة والتحقيق والشهادة والنظرية.</p></div></section>\n<section id="folktales" class="panel"><div class="card"><h2>📖 حكايات من العالم</h2><p class="hint">مكتبة حكايات من آسيا وأفريقيا وأوروبا والعالم العربي والأمريكتين؛ نوضح أصل الحكاية ومصدر تدوينها ونميز التراث الشفهي عن القصة الأدبية المؤلفة.</p><input class="culture-search" id="talesSearch" placeholder="ابحث عن حكاية أو بلد..."><div id="talesGrid" class="culture-grid"></div><p class="culture-note">تُعاد صياغة الحكايات التراثية مع احترام أصولها الثقافية واختلاف رواياتها.</p></div></section>\n  
+<section id="mythology" class="panel"><div class="card"><h2>🏺 عالم الأساطير والغرائب والخيال العلمي</h2><p class="hint">رحلة في الملاحم والأساطير والنبوءات والخيال العلمي. نميّز دائماً بين الموروث الأسطوري والنص الديني والحدث التاريخي الموثق والتنبؤ غير المثبت.</p><div class="myth-library">
+<label for="mythSelect" class="myth-label">اختر أسطورة من الفهرس</label>
+<select id="mythSelect" class="myth-select"><option value="">— اختر الأسطورة لقراءة قصتها كاملة —</option></select>
+<div id="mythStory" class="myth-story" aria-live="polite"><p class="hint">اختر عنواناً من القائمة المنسدلة لتظهر القصة كاملة مع أصلها ودلالتها.</p></div>
+</div><p class="culture-note">النبوءات المنسوبة إلى شخصيات تاريخية لا تُعدّ حقائق أو تنبؤات علمية.</p></div></section>\n<section id="poetry" class="panel"><div class="card"><h2>📜 ديوان الشعر العربي والعالمي</h2><p class="hint">قصائد الحكمة والغزل والرثاء والوطن والفلسفة، مع اسم الشاعر والعصر والبلد ومناسبة القصيدة أو سياقها المعروف.</p><input class="culture-search" id="poetrySearch" placeholder="ابحث باسم الشاعر أو القصيدة أو المناسبة..."><div id="poetryGrid" class="culture-grid"></div><p class="culture-note">نستخدم مقتطفات قصيرة من الشعر القديم المتاح للعموم، ونتجنب نسخ الأعمال الحديثة المحمية.</p></div></section>\n<section id="humanhistory" class="panel"><div class="card"><h2>🌍 تاريخ البشرية وتطور الحضارات</h2><p class="hint">من الروايات الدينية عن آدم وبداية الخلق إلى الأدلة الأثرية وتطور المجتمعات، ثم نشوء الحضارات والإمبراطوريات وتحولاتها وأسباب أفولها.</p><input class="culture-search" id="historySearch" placeholder="ابحث عن حقبة أو حضارة..."><div id="historyGrid" class="culture-grid"></div><p class="culture-note">سنفصل بين الروايات الدينية والتقاليد الثقافية وبين ما تدعمه الأدلة الأثرية والتاريخية.</p></div></section>\n<section id="secrets" class="panel"><div class="card"><h2>🗝️ الروايات السرية والأسرار العالمية</h2><p class="hint">ملفات تاريخية رُفعت عنها السرية، عمليات موثقة، ألغاز لم تُحسم، وشهادات مثيرة للجدل، مع بيان درجة التوثيق.</p><input class="culture-search" id="secretsSearch" placeholder="ابحث في الملفات والأسرار..."><div id="secretsGrid" class="culture-grid"></div><p class="culture-note">كلمة «سري» لا تعني أن كل رواية صحيحة؛ سنميز بين الوثيقة والتحقيق والشهادة والنظرية.</p></div></section>\n<section id="folktales" class="panel"><div class="card"><h2>📖 حكايات من العالم</h2><p class="hint">مكتبة حكايات من آسيا وأفريقيا وأوروبا والعالم العربي والأمريكتين؛ نوضح أصل الحكاية ومصدر تدوينها ونميز التراث الشفهي عن القصة الأدبية المؤلفة.</p><input class="culture-search" id="talesSearch" placeholder="ابحث عن حكاية أو بلد..."><div id="talesGrid" class="culture-grid"></div><p class="culture-note">تُعاد صياغة الحكايات التراثية مع احترام أصولها الثقافية واختلاف رواياتها.</p></div></section>\n  
 <section id="recipes" class="panel">
  <div class="card">
   <h2>🍲 وصفاتي — من المطبخ السوري إلى العالم</h2>
@@ -854,8 +926,30 @@ body[data-theme="light"] .top-icon{background:linear-gradient(145deg,#e8f5ff,#c8
    <article class="practical-card"><h3>الوسط والبادية</h3><p>حمص وحماة والبادية: تفاوت كبير في المطر والحرارة؛ إدارة المياه واختيار الأصناف المتحملة للجفاف عاملان أساسيان.</p></article>
    <article class="practical-card"><h3>الجنوب والمرتفعات</h3><p>دمشق وريفها ودرعا والسويداء والقنيطرة: اختلاف واضح بين السهول والمرتفعات؛ راقبي الصقيع الربيعي ومواعيد الإزهار.</p></article>
   </div>
+  <h3>مناطق الاستقرار الزراعي في سوريا</h3>
+  <p class="hint">تصنيف إرشادي بحسب متوسط الأمطار السنوية كما تعرضه دراسة FAO المرجعية؛ لا يغني عن خريطة التربة والمطر المحلية أو التحديثات المناخية الحديثة.</p>
+  <div class="practical-grid">
+   <article class="practical-card"><h3>المنطقة الأولى</h3><p>أكثر من 350 ملم سنوياً؛ وتضم أجزاء تتجاوز 600 ملم. فرص أفضل للزراعة المطرية، مع اختلافات محلية واضحة.</p></article>
+   <article class="practical-card"><h3>المنطقة الثانية</h3><p>نحو 250–350 ملم؛ تشمل القمح والشعير والبقوليات والمحاصيل الصيفية بحسب عمق التربة وتوزع المطر.</p></article>
+   <article class="practical-card"><h3>المنطقة الثالثة</h3><p>مناطق انتقالية تعتمد بدرجة أكبر على الشعير، وقد تدخل البقوليات في الدورة الزراعية بحسب خصائص الموقع.</p></article>
+   <article class="practical-card"><h3>المنطقة الرابعة</h3><p>نحو 200–250 ملم؛ زراعة مطرية هامشية، ويكون الشعير أو الرعي أكثر ملاءمة في مواقع كثيرة.</p></article>
+   <article class="practical-card"><h3>المنطقة الخامسة</h3><p>البادية والمناطق الجافة، وغالباً لا تناسبها الزراعة المطرية المنتظمة؛ تقتصر الزراعة في بعض المواقع على المناطق المروية قرب مصادر المياه.</p></article>
+  </div>
   <p class="practical-warning">مواعيد الزراعة إرشادية وليست تقويماً ثابتاً لكل مكان. تتغير حسب المحافظة والارتفاع والحرارة والصقيع ونوع التربة والصنف؛ تحقّق من نشرة الأرصاد والإرشاد الزراعي المحلي قبل الزراعة.</p>
-  <div class="directory-links"><a href="https://www.fao.org/plant-production-protection/resources/publications/technical-factsheets-series-on-horticulture-crops-management/en" target="_blank" rel="noopener">FAO — نشرات إدارة محاصيل الخضار والبستنة</a><a href="https://www.fao.org/pest-and-pesticide-management/ipm/integrated-pest-management/en" target="_blank" rel="noopener">FAO — الإدارة المتكاملة للآفات IPM</a><a href="https://www.fao.org/land-water/water/agricultural-water-management/irrigation/3/en" target="_blank" rel="noopener">FAO — إدارة الري والمياه الزراعية</a><a href="https://openknowledge.fao.org/items/7a20fe82-13ce-462c-8476-8267e8a5b71b" target="_blank" rel="noopener">FAO — دليل الآفات والأمراض ذات الأولوية</a></div>
+  <h3>مراجع علمية وإرشادية موثوقة</h3>
+  <p class="hint">روابط لمراجع علمية ومؤسسات بحثية. بعض الأدلة عامة أو قديمة نسبياً؛ استخدمها لفهم المبادئ، وراجع الإرشاد الزراعي المحلي قبل تطبيق توصية على محصولك.</p>
+  <div class="directory-links">
+   <a href="https://cropcalendar.apps.fao.org/?language=ar" target="_blank" rel="noopener">FAO — التقويم العالمي للمحاصيل ومواعيد الزراعة والحصاد</a>
+   <a href="https://www.fao.org/fileadmin/user_upload/emergencies/docs/1_Syria%20crisis%20crop%20calendar.pdf" target="_blank" rel="noopener">FAO — تقويم المحاصيل في سوريا (PDF)</a>
+   <a href="https://www.fao.org/4/Y4732E/y4732e06.htm" target="_blank" rel="noopener">FAO — المناطق الزراعية وأنظمة الزراعة في سوريا</a>
+   <a href="https://www.fao.org/giews/countrybrief/country.jsp?code=syr" target="_blank" rel="noopener">FAO/GIEWS — موجز الأمن الغذائي والمحاصيل في سوريا</a>
+   <a href="https://fews.net/middle-east-and-europe/syria/special-report/december-2025" target="_blank" rel="noopener">FEWS NET — السياق الزراعي والمناخي في سوريا (تقرير 2025)</a>
+   <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/good-farming-practices/en/" target="_blank" rel="noopener">FAO — الممارسات الزراعية الجيدة</a>
+   <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/compendium/tools-guidelines/how-to-ipm/en" target="_blank" rel="noopener">FAO — دليل الإدارة المتكاملة للآفات IPM</a>
+   <a href="https://www.fao.org/plant-production-protection/resources/publications/technical-factsheets-series-on-horticulture-crops-management/en" target="_blank" rel="noopener">FAO — نشرات إدارة محاصيل الخضار والبستنة</a>
+   <a href="https://www.fao.org/family-farming/detail/en/c/298359/" target="_blank" rel="noopener">ICARDA/FAO — حفظ التربة وحصاد المياه في جبال سوريا</a>
+  </div>
+  <p class="practical-warning">تنبيه علمي: لا تعتمد جرعات سماد أو مبيد أو برنامج ري موحداً. يلزم تشخيص الآفة، وتحليل التربة أو المياه عند الحاجة، واتباع بطاقة المبيد المسجل وفترة الأمان وتعليمات السلامة.</p>
  </div>
 </section>
 <section id="livestock" class="panel">
@@ -1604,15 +1698,54 @@ $('printBtn').onclick=()=>window.print();
   transfer.innerHTML='';const tr=document.createElement('article');tr.className='telecom-package';tr.textContent=networkData[active].transfer;transfer.append(tr);
  }
  document.querySelectorAll('#telecom .telecom-tab[data-network]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.network;document.querySelectorAll('#telecom .telecom-tab[data-network]').forEach(x=>x.classList.toggle('active',x===b));renderTelecom()}));renderTelecom();
- // Study helper content
- const topics={math:[['الابتدائية','الجمع والطرح والضرب والقسمة والكسور والهندسة الأساسية'],['الإعدادية','الأعداد النسبية والمعادلات والمتباينات والهندسة والنسب'],['الثانوية','الدوال والنهايات والاشتقاق والتكامل والمثلثات والاحتمالات'],['الجامعية','التفاضل والتكامل والجبر الخطي والمعادلات التفاضلية والإحصاء']],physics:[['الابتدائية','الحركة والقوة والطاقة والحرارة والضوء'],['الإعدادية','السرعة والتسارع وقوانين نيوتن والكهرباء البسيطة'],['الثانوية','الميكانيك والطاقة والكهرباء والمغناطيسية والأمواج'],['الجامعية','الميكانيك الكلاسيكي والكهرباء والمغناطيسية والحرارة والفيزياء الحديثة']],chemistry:[['الابتدائية','المادة وحالاتها والمخاليط والتغيرات الفيزيائية'],['الإعدادية','الذرة والعناصر والمركبات والجدول الدوري والتفاعلات'],['الثانوية','المول والكتلة المولية والمعادلات والروابط والحموض والقواعد'],['الجامعية','الكيمياء العامة والعضوية والتحليلية والاتزان والحركية']]};
+ // SHARAF v52 — expanded learning paths and subject catalogue
+ const topics={
+  math:[['الابتدائية','الأعداد والعمليات والكسور والقياس والهندسة'],['الإعدادية','الأعداد النسبية والمعادلات والمتباينات والهندسة والنسب'],['الثانوية','الدوال والمثلثات والنهايات والاشتقاق والتكامل والاحتمالات'],['الجامعية','التفاضل والتكامل والجبر الخطي والمعادلات التفاضلية والإحصاء']],
+  physics:[['الابتدائية','الحركة والقوة والطاقة والحرارة والضوء'],['الإعدادية','السرعة والتسارع وقوانين نيوتن والكهرباء البسيطة'],['الثانوية','الميكانيك والطاقة والكهرباء والمغناطيسية والأمواج'],['الجامعية','الميكانيك الكلاسيكي والكهرومغناطيسية والديناميكا الحرارية والفيزياء الحديثة']],
+  chemistry:[['الابتدائية','المادة وحالاتها والمخاليط والتغيرات'],['الإعدادية','الذرة والعناصر والمركبات والجدول الدوري والتفاعلات'],['الثانوية','المول والكتلة المولية والمعادلات والروابط والحموض والقواعد'],['الجامعية','الكيمياء العامة والعضوية والتحليلية والاتزان والحركية']],
+  arabic:[['الابتدائية','الحروف والقراءة والفهم وبناء الجملة والإملاء والتعبير'],['الإعدادية','أنواع الجمل والإعراب والمشتقات والإملاء والتعبير'],['الثانوية','النحو والصرف والبلاغة والعروض وتحليل النصوص'],['الجامعية','اللسانيات والنقد الأدبي والبلاغة وتحليل الخطاب']],
+  english:[['الابتدائية','الحروف والأصوات والمفردات والجمل اليومية والقراءة'],['الإعدادية','الأزمنة الأساسية والضمائر والصفات والقراءة والاستماع'],['الثانوية','الأزمنة المتقدمة والكتابة الأكاديمية والقراءة والمحادثة'],['الجامعية','الكتابة الأكاديمية والقواعد المتقدمة والبحث والعرض الشفهي']],
+  biology:[['الابتدائية','الكائنات الحية والنبات والحيوان وأعضاء الجسم'],['الإعدادية','الخلية وأجهزة الجسم والتكاثر والبيئة'],['الثانوية','الوراثة والتطور والتصنيف وأجهزة الجسم والبيئة'],['الجامعية','علم الخلية والوراثة والأحياء الدقيقة والبيئة والفسيولوجيا']],
+  geography:[['الابتدائية','الاتجاهات والخرائط والقارات والمحيطات'],['الإعدادية','التضاريس والمناخ والسكان والموارد الطبيعية'],['الثانوية','الجغرافيا الطبيعية والبشرية والاقتصادية والخرائط'],['الجامعية','نظم المعلومات الجغرافية والاستشعار عن بعد والجغرافيا البشرية']],
+  history:[['الابتدائية','الزمن والتسلسل التاريخي والحضارات القديمة'],['الإعدادية','حضارات الشرق القديم والتاريخ العربي والعالمي'],['الثانوية','العصور الوسطى والحديثة والتاريخ المعاصر ومناهج البحث'],['الجامعية','مصادر التاريخ والنقد التاريخي وتاريخ الحضارات']],
+  computer:[['الابتدائية','أجزاء الحاسوب والاستخدام الآمن والملفات'],['الإعدادية','أنظمة التشغيل والإنترنت والمواطنة الرقمية والخوارزميات'],['الثانوية','أساسيات البرمجة والبيانات والشبكات والأمن الرقمي'],['الجامعية','هياكل البيانات وقواعد البيانات وتطوير الويب والذكاء الاصطناعي']]
+ };
  const lessonCatalog={
   math:{'الابتدائية':['الأعداد والعمليات الأربع','القيمة المنزلية والتقريب','الكسور الاعتيادية والعشرية','القياس والهندسة','المحيط والمساحة'],'الإعدادية':['الأعداد النسبية والحقيقية','التعابير الجبرية','المعادلات والمتباينات','التناسب والنسبة المئوية','الهندسة والمثلثات'],'الثانوية':['المعادلات والمتراجحات','الدوال والتمثيل البياني','المثلثات','النهايات والاشتقاق','التكامل والاحتمالات'],'الجامعية':['التفاضل والتكامل','الجبر الخطي','المعادلات التفاضلية','الإحصاء والاحتمالات']},
   physics:{'الابتدائية':['الحركة والقوة','الضوء والصوت','الحرارة والطاقة'],'الإعدادية':['السرعة والتسارع','قوانين نيوتن','الشغل والاستطاعة','الدارة الكهربائية'],'الثانوية':['الحركة والقوى','الطاقة وحفظها','الكهرباء والمغناطيسية','الأمواج والاهتزازات'],'الجامعية':['الميكانيك','الكهرباء والمغناطيسية','الديناميكا الحرارية','الفيزياء الحديثة']},
-  chemistry:{'الابتدائية':['المادة وحالاتها','المخاليط والتغيرات'],'الإعدادية':['الذرة والعناصر','المركبات والروابط','الجدول الدوري والتفاعلات'],'الثانوية':['المول والكتلة المولية','المعادلات الكيميائية','الحموض والقواعد','الاتزان الكيميائي'],'الجامعية':['الكيمياء العامة','الكيمياء العضوية','الكيمياء التحليلية','الاتزان والحركية']}
+  chemistry:{'الابتدائية':['المادة وحالاتها','المخاليط والتغيرات'],'الإعدادية':['الذرة والعناصر','المركبات والروابط','الجدول الدوري والتفاعلات'],'الثانوية':['المول والكتلة المولية','المعادلات الكيميائية','الحموض والقواعد','الاتزان الكيميائي'],'الجامعية':['الكيمياء العامة','الكيمياء العضوية','الكيمياء التحليلية','الاتزان والحركية']},
+  arabic:{'الابتدائية':['الحروف والقراءة','الجملة الاسمية والفعلية','التاء المربوطة والمفتوحة','التعبير الكتابي'],'الإعدادية':['المبتدأ والخبر','الفاعل والمفعول به','كان وأخواتها','الهمزات والإملاء'],'الثانوية':['النواسخ والإعراب','المشتقات والصرف','البلاغة والصور البيانية','تحليل النص الأدبي'],'الجامعية':['علم اللغة','النقد الأدبي','تحليل الخطاب','العروض والقافية']},
+  english:{'الابتدائية':['Alphabet and sounds','Basic vocabulary','Present simple','Everyday sentences'],'الإعدادية':['Present and past tenses','Pronouns and adjectives','Reading comprehension','Question forms'],'الثانوية':['Conditionals and passive voice','Reported speech','Essay writing','Listening and speaking'],'الجامعية':['Academic writing','Advanced grammar','Research vocabulary','Presentation skills']},
+  biology:{'الابتدائية':['الكائنات الحية','أجزاء النبات','أعضاء جسم الإنسان'],'الإعدادية':['الخلية وأجزاؤها','أجهزة جسم الإنسان','السلاسل الغذائية'],'الثانوية':['الوراثة والحمض النووي','الانقسام الخلوي','التطور والتنوع الحيوي'],'الجامعية':['علم الوراثة','الأحياء الدقيقة','علم وظائف الأعضاء','علم البيئة']},
+  geography:{'الابتدائية':['القارات والمحيطات','الاتجاهات الأصلية','قراءة الخريطة'],'الإعدادية':['التضاريس والمناخ','السكان والهجرة','الموارد الطبيعية'],'الثانوية':['الجغرافيا الطبيعية','الجغرافيا البشرية','الجغرافيا الاقتصادية'],'الجامعية':['نظم المعلومات الجغرافية GIS','الاستشعار عن بعد','التحليل المكاني']},
+  history:{'الابتدائية':['مفهوم الزمن التاريخي','الحضارات القديمة','آثار بلادي'],'الإعدادية':['بلاد الرافدين ومصر القديمة','الحضارة اليونانية والرومانية','التاريخ العربي'],'الثانوية':['العصور الوسطى','العصر الحديث','التاريخ المعاصر'],'الجامعية':['منهج البحث التاريخي','نقد المصادر والوثائق','تاريخ الحضارات']},
+  computer:{'الابتدائية':['مكونات الحاسوب','الملفات والمجلدات','السلامة على الإنترنت'],'الإعدادية':['أنظمة التشغيل','الخوارزميات والمخططات','المواطنة الرقمية'],'الثانوية':['مبادئ البرمجة','المتغيرات والشروط والحلقات','الشبكات والأمن الرقمي'],'الجامعية':['Python ومبادئ البرمجة','هياكل البيانات','قواعد البيانات','مقدمة في الذكاء الاصطناعي']}
  };
- function renderTopics(){const stage=$('eduStage')?.value,sub=$('eduSubject')?.value,root=$('eduTopics'),grade=$('eduGrade'),lesson=$('eduLesson');if(!root)return;const grades={'الابتدائية':['الصف الأول','الصف الثاني','الصف الثالث','الصف الرابع','الصف الخامس','الصف السادس'],'الإعدادية':['الصف السابع','الصف الثامن','الصف التاسع'],'الثانوية':['الصف العاشر','الصف الحادي عشر العلمي','الصف الحادي عشر الأدبي','الصف الثالث الثانوي العلمي','الصف الثالث الثانوي الأدبي'],'الجامعية':['السنة الجامعية الأولى','السنة الجامعية الثانية','السنة الجامعية الثالثة','السنة الجامعية الرابعة']};if(grade){const prior=grade.value;grade.innerHTML='';(grades[stage]||[]).forEach(v=>{const o=document.createElement('option');o.textContent=v;grade.append(o)});if((grades[stage]||[]).includes(prior))grade.value=prior}const names={math:'الرياضيات',physics:'الفيزياء',chemistry:'الكيمياء'};const lessons=lessonCatalog[sub][stage]||[];if(lesson){const prior=lesson.value;lesson.innerHTML='';lessons.forEach(v=>{const o=document.createElement('option');o.textContent=v;lesson.append(o)});if(lessons.includes(prior))lesson.value=prior}root.innerHTML='';const el=document.createElement('article');el.className='edu-topic';const title=document.createElement('strong');title.textContent=names[sub]+' — '+(grade?.value||stage)+' — '+(lesson?.value||'');const p=document.createElement('p');p.textContent='موضوعات تمهيدية مقترحة لهذه المرحلة. ستُربط كل وحدة لاحقاً بنص الدرس وأمثلة وتمارين الكتاب السوري الرسمي بعد توثيق الصف والطبعة.';el.append(title,p);root.append(el)}
+ function renderTopics(){const stage=$('eduStage')?.value,sub=$('eduSubject')?.value,root=$('eduTopics'),grade=$('eduGrade'),lesson=$('eduLesson');if(!root)return;const grades={'الابتدائية':['الصف الأول','الصف الثاني','الصف الثالث','الصف الرابع','الصف الخامس','الصف السادس'],'الإعدادية':['الصف السابع','الصف الثامن','الصف التاسع'],'الثانوية':['الصف العاشر','الصف الحادي عشر العلمي','الصف الحادي عشر الأدبي','الصف الثالث الثانوي العلمي','الصف الثالث الثانوي الأدبي'],'الجامعية':['السنة الجامعية الأولى','السنة الجامعية الثانية','السنة الجامعية الثالثة','السنة الجامعية الرابعة']};if(grade){const prior=grade.value;grade.innerHTML='';(grades[stage]||[]).forEach(v=>{const o=document.createElement('option');o.textContent=v;grade.append(o)});if((grades[stage]||[]).includes(prior))grade.value=prior}const names={math:'الرياضيات',physics:'الفيزياء',chemistry:'الكيمياء',arabic:'اللغة العربية',english:'اللغة الإنجليزية',biology:'الأحياء والعلوم',geography:'الجغرافيا',history:'التاريخ والحضارات',computer:'الحاسوب والبرمجة'};const lessons=lessonCatalog[sub]?.[stage]||[];if(lesson){const prior=lesson.value;lesson.innerHTML='';lessons.forEach(v=>{const o=document.createElement('option');o.textContent=v;lesson.append(o)});if(lessons.includes(prior))lesson.value=prior}root.innerHTML='';const el=document.createElement('article');el.className='edu-topic';const title=document.createElement('strong');title.textContent=names[sub]+' — '+(grade?.value||stage)+' — '+(lesson?.value||'');const p=document.createElement('p');const stageTopics=topics[sub]?.find(x=>x[0]===stage)?.[1]||'';p.textContent='محاور مقترحة: '+stageTopics+'. اختر موضوعاً من القائمة لمتابعة التعلم. المحتوى إرشادي عام وليس نقلاً عن كتاب رسمي.';el.append(title,p);root.append(el)}
  $('eduStage')?.addEventListener('change',renderTopics);$('eduSubject')?.addEventListener('change',renderTopics);$('eduGrade')?.addEventListener('change',renderTopics);$('eduLesson')?.addEventListener('change',renderTopics);renderTopics();
+ // Interactive mini-quiz: authored practice questions with immediate feedback.
+ const quizBank={
+  math:[['ما ناتج 7 × 8؟',['54','56','64','48'],1,'نضرب 7 في 8 فنحصل على 56.'],['إذا كان 25٪ من 200، فما الناتج؟',['25','40','50','75'],2,'25٪ تساوي ربع العدد؛ 200 ÷ 4 = 50.'],['مجموع زوايا المثلث؟',['90°','180°','270°','360°'],1,'مجموع الزوايا الداخلية لأي مثلث يساوي 180 درجة.']],
+  physics:[['ما وحدة قياس القوة في النظام الدولي؟',['الجول','النيوتن','الواط','الأمبير'],1,'تقاس القوة بالنيوتن (N).'],['السرعة تساوي:',['الزمن ÷ المسافة','المسافة × الزمن','المسافة ÷ الزمن','الكتلة × التسارع'],2,'السرعة المتوسطة = المسافة المقطوعة ÷ الزمن.']],
+  chemistry:[['ما الرمز الكيميائي للماء؟',['CO₂','H₂O','O₂','NaCl'],1,'يتكون جزيء الماء من ذرتي هيدروجين وذرة أكسجين.'],['ما العدد الذري للكربون؟',['6','8','12','14'],0,'العدد الذري للكربون هو 6، أي لديه ستة بروتونات.']],
+  arabic:[['أي الكلمات الآتية فعل ماضٍ؟',['يكتب','اكتب','كتب','كاتب'],2,'«كتب» فعل ماضٍ يدل على حدث وقع في الزمن الماضي.'],['ما نوع الجملة «العلمُ نورٌ»؟',['فعلية','اسمية','شرطية','استفهامية'],1,'بدأت الجملة باسم، فهي جملة اسمية.']],
+  english:[['Choose the correct form: She ___ to school every day.',['go','goes','going','gone'],1,'مع الفاعل المفرد الغائب في المضارع البسيط نضيف s للفعل: goes.'],['What is the opposite of “early”?',['Fast','Late','Near','Easy'],1,'عكس early هو late.']],
+  biology:[['ما الوحدة الأساسية لبناء الكائنات الحية؟',['النسيج','العضو','الخلية','الجهاز'],2,'الخلية هي الوحدة البنيوية والوظيفية الأساسية للكائن الحي.'],['أي جزء من النبات يمتص الماء غالباً؟',['الأوراق','الجذور','الأزهار','الثمار'],1,'تمتص الجذور الماء والأملاح المعدنية من التربة.']],
+  geography:[['ما أكبر محيط على الأرض؟',['الأطلسي','الهندي','المتجمد الشمالي','الهادئ'],3,'المحيط الهادئ هو الأكبر مساحة بين محيطات العالم.'],['ما الأداة الأساسية لتمثيل سطح الأرض؟',['الخريطة','الميزان','المجهر','المقياس الحراري'],0,'الخريطة تمثيل مصغر لسطح الأرض أو جزء منه وفق مقياس ورموز.']],
+  history:[['أي حضارة ارتبطت بالكتابة المسمارية في بلاد الرافدين؟',['السومرية','الرومانية','الفينيقية','الإغريقية'],0,'ارتبط أقدم استخدام معروف للكتابة المسمارية بالسومريين في جنوب بلاد الرافدين.'],['ما فائدة الخط الزمني في دراسة التاريخ؟',['قياس الحرارة','ترتيب الأحداث زمنياً','رسم الخرائط','حساب المساحة'],1,'يساعد الخط الزمني على ترتيب الأحداث وفهم تعاقبها ومددها.']],
+  computer:[['ما وظيفة نظام التشغيل؟',['إدارة موارد الحاسوب','زيادة حجم الشاشة','شحن البطارية','تنظيف لوحة المفاتيح'],0,'يدير نظام التشغيل موارد الجهاز ويتيح تشغيل التطبيقات والتعامل مع الملفات.'],['ما المقصود بالخوارزمية؟',['لغة جهاز فقط','خطوات مرتبة لحل مشكلة','نوع شاشة','ملف صورة'],1,'الخوارزمية مجموعة خطوات واضحة ومنتهية لحل مسألة أو تنفيذ مهمة.']]
+ };
+ let currentQuiz=null,quizScore=0,quizAnswered=0,quizSelection=-1;
+ function newQuizQuestion(){const key=$('eduQuizSubject')?.value||'math',arr=quizBank[key]||quizBank.math;currentQuiz=arr[Math.floor(Math.random()*arr.length)];quizSelection=-1;$('eduQuizQuestion').textContent=currentQuiz[0];const root=$('eduQuizChoices');root.innerHTML='';currentQuiz[1].forEach((choice,i)=>{const b=document.createElement('button');b.type='button';b.className='edu-quiz-choice';b.textContent=choice;b.addEventListener('click',()=>{quizSelection=i;root.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});root.append(b)});$('eduQuizFeedback').textContent='نتيجتك: '+quizScore+' إجابة صحيحة من '+quizAnswered+'.'}
+ $('eduQuizNew')?.addEventListener('click',newQuizQuestion);$('eduQuizSubject')?.addEventListener('change',()=>{quizScore=0;quizAnswered=0;newQuizQuestion()});$('eduQuizCheck')?.addEventListener('click',()=>{if(!currentQuiz){$('eduQuizFeedback').textContent='اضغط «سؤال جديد» أولاً.';return}if(quizSelection<0){$('eduQuizFeedback').textContent='اختر إجابة أولاً.';return}const buttons=[...$('eduQuizChoices').querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(i===currentQuiz[2])b.classList.add('selected')});quizAnswered++;if(quizSelection===currentQuiz[2]){quizScore++;$('eduQuizFeedback').textContent='إجابة صحيحة ✓ '+currentQuiz[3]}else{$('eduQuizFeedback').textContent='ليست صحيحة. الإجابة الصحيحة: '+currentQuiz[1][currentQuiz[2]]+'. '+currentQuiz[3]}$('eduQuizFeedback').textContent+=' | النتيجة: '+quizScore+' من '+quizAnswered});
+ // Local-only daily study planner.
+ const planKey='sharafEduPlanV52';let studyPlan=[];try{studyPlan=JSON.parse(localStorage.getItem(planKey)||'[]')}catch{studyPlan=[]}
+ function renderStudyPlan(){const root=$('eduPlanList');if(!root)return;root.innerHTML='';if(!studyPlan.length){root.textContent='لم تضف مهاماً بعد.';return}studyPlan.forEach((item,i)=>{const row=document.createElement('div');row.className='edu-plan-item';const name=document.createElement('span');name.textContent=item.name;const mins=document.createElement('small');mins.textContent=item.minutes+' دقيقة';const done=document.createElement('button');done.type='button';done.className='secondary';done.textContent='حذف';done.addEventListener('click',()=>{studyPlan.splice(i,1);localStorage.setItem(planKey,JSON.stringify(studyPlan));renderStudyPlan()});row.append(name,mins,done);root.append(row)})}
+ $('eduPlanAdd')?.addEventListener('click',()=>{const name=$('eduPlanSubject').value.trim(),minutes=Number($('eduPlanMinutes').value);if(!name){$('eduPlanSubject').focus();return}if(!Number.isInteger(minutes)||minutes<5||minutes>300){$('eduPlanMinutes').focus();return}studyPlan.push({name,minutes});localStorage.setItem(planKey,JSON.stringify(studyPlan));$('eduPlanSubject').value='';renderStudyPlan()});renderStudyPlan();
+ // Only the three implemented numerical solvers are advertised as step-by-step solvers.
+ const numericalSubjects=['math','physics','chemistry'];
+ $('studySolve')?.addEventListener('click',()=>{if(!numericalSubjects.includes($('eduSubject').value)){$('studyResult').textContent='حل المسائل التلقائي لهذه المادة غير مفعّل بعد. استخدم قائمة الدروس والمصادر والاختبارات التفاعلية، وسنضيف شروحاً وتمارين مخصصة لها تدريجياً.';return}$('studyResult').textContent=solveStudyProblem($('studyQuestion').value,$('eduSubject').value)});
+
  // Safe arithmetic parser: accepts only numeric literals, + - * / % ^ and parentheses.
  function calc(expr){if(!/^[0-9+\-*/().%^\s]+$/.test(expr))throw Error('استخدم الأرقام والعمليات الحسابية فقط.');const tokens=expr.match(/\d+(?:\.\d+)?|[()+\-*/%^]/g)||[];let i=0;function primary(){let t=tokens[i++];if(t==='('){let v=add();if(tokens[i++]!==')')throw Error('الأقواس غير متوازنة.');return v}if(t==='-')return -primary();if(t==='+')return primary();if(!t||!/^\d/.test(t))throw Error('تحقق من صيغة المسألة.');return Number(t)}function power(){let v=primary();if(tokens[i]==='^'){i++;v=Math.pow(v,power())}return v}function mul(){let v=power();while(['*','/','%'].includes(tokens[i])){let op=tokens[i++],r=power();v=op==='*'?v*r:op==='/'?v/r:v%r}return v}function add(){let v=mul();while(['+','-'].includes(tokens[i])){let op=tokens[i++],r=mul();v=op==='+'?v+r:v-r}return v}const v=add();if(i!==tokens.length||!Number.isFinite(v))throw Error('تعذر حساب الناتج؛ تحقق من القسمة على صفر وصحة التعبير.');return v}
 
@@ -1630,8 +1763,8 @@ $('printBtn').onclick=()=>window.print();
   if(/مساحة دائرة/.test(q)&&(m=q.match(/(?:نصف قطرها|نصف القطر)\s*(\d+(?:\.\d+)?)/))){const r=Number(m[1]);return `المعطيات: نصف القطر r = ${r}\nالقانون: مساحة الدائرة = π × r²\nالتعويض: A = π × ${r}²\nالنتيجة: A ≈ ${fmt(Math.PI*r*r)} وحدة مربعة.`}
   const e=q.match(/[0-9][0-9\s()+\-*/.%^]*/);if(e&&/[+*/^]/.test(e[0])){try{return `التعبير الحسابي: ${e[0].trim()}\nنراعي ترتيب العمليات: الأقواس ثم الأسس ثم الضرب والقسمة ثم الجمع والطرح.\nالناتج = ${fmt(calc(e[0].trim()))}`}catch{}}
   return 'لم أتعرف على نوع المسألة المدعوم بعد. اكتب السؤال كاملاً وحدد المعطيات والمطلوب والوحدات. لن أخمّن حلاً غير موثوق.'}
- $('studySolve')?.addEventListener('click',()=>{$('studyResult').textContent=solveStudyProblem($('studyQuestion').value,$('eduSubject').value)});
- $('studyExample')?.addEventListener('click',()=>{const ex={math:'حل المعادلة 3x + 4 = 19',physics:'احسب السرعة إذا قطعت سيارة 120 متر خلال 10 ثوانٍ',chemistry:'احسب الكتلة المولية للماء H2O'};$('studyQuestion').value=ex[$('eduSubject').value];$('studyResult').textContent=solveStudyProblem($('studyQuestion').value,$('eduSubject').value)});
+
+ $('studyExample')?.addEventListener('click',()=>{const ex={math:'حل المعادلة 3x + 4 = 19',physics:'احسب السرعة إذا قطعت سيارة 120 متر خلال 10 ثوانٍ',chemistry:'احسب الكتلة المولية للماء H2O',arabic:'أعرب الجملة: العلم نور',english:'Write five sentences about your daily routine.',biology:'ما وظيفة الجذور في النبات؟',geography:'اذكر الفرق بين الطقس والمناخ.',history:'اذكر ميزتين من مميزات الحضارة السومرية.',computer:'اكتب خطوات خوارزمية لحساب مجموع عددين.'};const subject=$('eduSubject').value;$('studyQuestion').value=ex[subject]||'';if(['math','physics','chemistry'].includes(subject))$('studyResult').textContent=solveStudyProblem($('studyQuestion').value,subject);else $('studyResult').textContent='تم تحميل مثال تدريبي. استخدمه للمراجعة أو الاختبار الذاتي؛ الحل التلقائي لهذه المادة غير مفعّل في هذه النسخة بعد.'});
 
  $('mathSolve')?.addEventListener('click',()=>{try{$('mathResult').textContent='الناتج = '+calc($('mathExpression').value)}catch(e){$('mathResult').textContent=e.message}});
  const formula=$('physicsFormula'),a=$('physicsA'),b=$('physicsB');function formulaLabels(){const map={speed:['المسافة (متر)','الزمن (ثانية)','السرعة (متر/ثانية)'],force:['الكتلة (كغ)','التسارع (متر/ثانية²)','القوة (نيوتن)'],density:['الكتلة (غرام)','الحجم (سم³)','الكثافة (غ/سم³)'],ohm:['التيار (أمبير)','المقاومة (أوم)','الجهد (فولت)'],work:['القوة (نيوتن)','الإزاحة (متر)','الشغل (جول)'],power:['الشغل (جول)','الزمن (ثانية)','الاستطاعة (واط)']};const x=map[formula.value];$('physicsALabel').textContent=x[0];$('physicsBLabel').textContent=x[1];$('physicsSolve').textContent='احسب '+x[2]}
@@ -1845,7 +1978,26 @@ tales:[
 };
 function makeCard(x){const a=document.createElement('article');a.className='culture-card';for(const [tag,cls,txt] of [['h3','',x[0]],['div','culture-meta',x[1]],['p','',x[2]],['div','culture-meta',x[3]]]){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;a.append(e)}return a}
 function mount(key,gid,sid){const g=document.getElementById(gid),i=document.getElementById(sid);if(!g)return;function draw(){const q=(i.value||'').toLocaleLowerCase('ar');g.replaceChildren();D[key].filter(x=>x.join(' ').toLocaleLowerCase('ar').includes(q)).forEach(x=>g.append(makeCard(x)));if(!g.children.length){const e=document.createElement('p');e.className='hint';e.textContent='لا توجد نتائج مطابقة.';g.append(e)}}i.addEventListener('input',draw);draw()}
-mount('myth','mythGrid','mythSearch');mount('poetry','poetryGrid','poetrySearch');mount('history','historyGrid','historySearch');mount('secrets','secretsGrid','secretsSearch');mount('tales','talesGrid','talesSearch');
+
+const mythStories = {"ملحمة جلجامش": ["ملحمة من بلاد الرافدين", "في مدينة أوروك يحكم جلجامش، ملك قوي عظيم البأس، لكنه متسلط لا يعرف الاعتدال. يسمع الآلهة شكوى الناس، فيخلقون إنكيدو، رجلاً نشأ في البرية قريباً من الحيوان. يلتقي الاثنان بعد صراع، ثم تتحول المواجهة إلى صداقة عميقة.\n\nينطلق جلجامش وإنكيدو في مغامرات يطلبان فيها المجد، ويواجهان حارس غابة الأرز، ثم يغضبان الآلهة بعد رفض جلجامش عرض عشتار. يُعاقَب إنكيدو بالمرض والموت، فينهار جلجامش أمام حقيقة الفناء. لم يعد يبحث عن بطولة جديدة، بل عن سر الحياة التي لا تنتهي.\n\nيسافر إلى أطراف العالم ويلتقي أوتنابشتم، الناجي من الطوفان الذي نال الخلود. يخبره أن الخلود ليس هبة يسهل امتلاكها، ويخفق جلجامش في اختبار البقاء مستيقظاً. يحصل لاحقاً على نبتة يُقال إنها تجدد الشباب، لكن أفعى تسرقها أثناء استحمامه.\n\nيعود الملك إلى أوروك خالي اليدين من الخلود، لكنه أكثر فهماً لقيمة العمل والمدينة والذكرى والصداقة. تنتهي الرحلة بإدراك أن الإنسان لا يهزم الموت، لكنه يستطيع أن يترك أثراً نافعاً."], "أسطورة إيكاروس": ["اليونان القديمة", "كان ديدالوس صانعاً ومخترعاً بارعاً، فصنع متاهة معقدة بأمر الملك مينوس. وبعد أن وقع في غضب الملك، حُبس مع ابنه إيكاروس في جزيرة كريت، ولم يجدا طريقاً آمناً للهرب عبر البحر أو البر.\n\nفكر ديدالوس في طريق ثالث: السماء. جمع الريش بأحجام مختلفة، وثبته بالشمع والخيوط حتى صنع جناحين لكل منهما. وقبل الإقلاع حذر ابنه من الطيران منخفضاً قرب رذاذ البحر، ولا عالياً جداً حيث حرارة الشمس؛ عليه أن يتبع المسار المعتدل.\n\nطار الاثنان فوق البحر. شعر إيكاروس بالفرح والحرية، وراح يعلو أكثر فأكثر، ناسياً وصية أبيه. اقترب من الشمس، فلان الشمع الذي يربط الريش، وتساقطت الريشات واحدة تلو الأخرى. حاول إيكاروس أن يرفرف بذراعيه، لكنه سقط في البحر وغرق.\n\nواصل ديدالوس طريقه حزيناً حتى بلغ اليابسة. وتُقرأ الحكاية غالباً بوصفها تأملاً في الحماسة التي لا يرافقها تقدير للعواقب، وفي أهمية الإصغاء للنصيحة ومعرفة الحدود."], "أطلانتس": ["الفلسفة اليونانية — رواية أفلاطون", "تظهر أطلانتس في محاورتي أفلاطون «طيماوس» و«كريتياس»، حيث يروي كريتياس قصة جزيرة عظيمة تقع وراء أعمدة هرقل. تصف الرواية أرضاً واسعة غنية بالموارد، تحكمها مدينة منظمة ذات موانئ وقنوات وأسوار، وكان لها نفوذ بحري واسع.\n\nبحسب الحكاية، قُسمت الجزيرة بين أبناء الإله بوسيدون، وكان أول ملوكها أطلس. في البداية حافظ الحكام على الحكمة والاعتدال، لكن الأجيال اللاحقة ابتعدت عن الفضيلة، وازداد طموحها ورغبتها في السيطرة على أراضٍ أخرى.\n\nتقول الرواية إن أثينا القديمة قاومت توسع أطلانتس، ثم جاءت كارثة هائلة في يوم وليلة، فغرقت الجزيرة واختفت في البحر. يقدم أفلاطون القصة ضمن نقاش فلسفي عن المدينة العادلة والفساد السياسي، وليس بوصفها تقريراً أثرياً موثقاً.\n\nبحث الناس لاحقاً عن موقع أطلانتس في أماكن كثيرة، لكن لا يوجد دليل أثري حاسم يثبت وجود الجزيرة كما وصفها النص. لذلك تبقى أطلانتس واحدة من أشهر الحكايات الفلسفية والأسطورية."], "الإلياذة والأوديسة": ["اليونان القديمة — تقليد هوميروس", "تبدأ الإلياذة في أواخر حرب طروادة، لا منذ بدايتها. يغضب أخيل، أعظم مقاتلي اليونان، من القائد أجاممنون فينسحب من القتال. يستمر الصراع حول أسوار طروادة، وتتوالى المبارزات والتدخلات المنسوبة إلى الآلهة، حتى يقتل هيكتور صديق أخيل باتروكلوس.\n\nيعود أخيل إلى المعركة مدفوعاً بالحزن والغضب، ويواجه هيكتور ويقتله. لكن نهاية الملحمة لا تأتي بانتصار احتفالي؛ إذ يستقبل أخيل بريام، والد هيكتور، ويسمح له باستعادة جثمان ابنه. تتحول لحظة العداء إلى مشهد إنساني عن الحداد والرحمة.\n\nأما الأوديسة فتتابع رحلة أوديسيوس الطويلة إلى موطنه إيثاكا بعد سقوط طروادة. يواجه العملاق بوليفيموس، وعواصف البحر، والساحرة سيرسي، وصفارات الحوريات، وإغراءات تؤخر عودته. يستخدم الذكاء والصبر بقدر ما يستخدم القوة.\n\nوعندما يصل أخيراً إلى إيثاكا متنكراً، يجد خاطبين يضغطون على زوجته بينيلوبي ويستهلكون ممتلكاته. يكشف هويته ويستعيد بيته. تجمع الملحمتان بين الحرب والرحلة والحنين والوفاء وثمن الغرور."], "نوستراداموس": ["فرنسا في القرن السادس عشر — تاريخ التنبؤات", "كان ميشيل دي نوسترادام، المعروف بنوستراداموس، طبيباً ومنجماً فرنسياً عاش في القرن السادس عشر. نشر سنة 1555 مجموعة من المقاطع الشعرية الرباعية الغامضة التي جمعها في كتاب اشتهر باسم «النبوءات».\n\nتستخدم المقاطع صوراً وإشارات إلى مدن وحروب وحكام وكوارث، لكنها لا تقدم عادة تواريخ واضحة أو وصفاً مباشراً يسهل اختباره. لهذا وجد القراء اللاحقون فيها مجالاً واسعاً للتأويل، وربطوا أبياتها بأحداث وقعت بعد زمنه.\n\nتنتشر قصص تزعم أنه تنبأ بحروب وثورات وكوارث بعينها، لكن كثيراً من هذه المطابقات يعتمد على ترجمة حرة أو اقتطاع أبيات من سياقها أو تفسيرها بعد وقوع الحدث. كما تنتشر اقتباسات منسوبة إليه لا تثبت في نصوصه الأصلية.\n\nتُدرس شهرته اليوم بوصفها ظاهرة في تاريخ الثقافة والتنجيم والتأويل، لا دليلاً علمياً على القدرة على معرفة المستقبل. والتمييز المهم هو بين النص التاريخي الأصلي والتفسيرات التي أضيفت إليه لاحقاً."], "جول فيرن والخيال العلمي": ["أوروبا في القرن التاسع عشر — أدب الخيال العلمي", "كتب جول فيرن روايات جعلت المعرفة العلمية والجغرافيا والهندسة مادة للمغامرة. في «عشرون ألف فرسخ تحت البحار» يتعرف القراء إلى القبطان نيمو وغواصته نوتيلوس، وفي «رحلة إلى مركز الأرض» يخوض أبطال الرواية رحلة خيالية عبر باطن الكوكب.\n\nوفي «حول العالم في ثمانين يوماً» يقبل فيلياس فوغ رهانا يبدو مستحيلاً، وينطلق مع خادمه باسبارتو في رحلة تعتمد على وسائل النقل الحديثة في عصره، من القطارات والسفن إلى التخطيط الدقيق للوقت. تصبح الرحلة اختباراً للثقة والمثابرة وتبدل العالم بفعل التكنولوجيا.\n\nاستند فيرن إلى معارف عصره، ثم أطلق خياله ليتصور آلات ورحلات ومغامرات لم تكن متاحة آنذاك. بعض أفكاره تشبه تقنيات ظهرت لاحقاً، لكن ذلك لا يجعل الروايات نبوءات علمية حرفية؛ إنها أدب يستكشف الإمكانات والأسئلة التي تثيرها المعرفة.\n\nتكمن أهمية أعماله في الجمع بين التشويق والفضول العلمي، وفي تشجيع القارئ على تخيل العالم بوصفه مجالاً للاكتشاف."]};
+function mountMythology(){
+ const select=document.getElementById('mythSelect'), box=document.getElementById('mythStory');
+ if(!select||!box)return;
+ D.myth.forEach((item,index)=>{const o=document.createElement('option');o.value=String(index);o.textContent=item[0];select.append(o)});
+ function show(){
+  box.replaceChildren();
+  if(select.value===''){const p=document.createElement('p');p.className='hint';p.textContent='اختر عنواناً من القائمة المنسدلة لتظهر القصة كاملة مع أصلها ودلالتها.';box.append(p);return;}
+  const item=D.myth[Number(select.value)], story=mythStories[item[0]];
+  const h=document.createElement('h3');h.textContent=item[0];box.append(h);
+  const origin=document.createElement('div');origin.className='myth-origin';origin.textContent=item[1];box.append(origin);
+  const intro=document.createElement('p');intro.textContent=item[2];box.append(intro);
+  const full=document.createElement('p');full.textContent=story?story[1]:'هذه المادة تعريف موجز، وسيتم استكمال روايتها التفصيلية في تحديث لاحق.';box.append(full);
+  const note=document.createElement('p');note.className='myth-lesson';note.textContent='الأصل والتوثيق: '+item[3]+'\\n\\nقراءة ودلالة: '+(story?story[0]:'تُعرض بوصفها مادة تراثية أو أدبية، لا حقيقة تاريخية مثبتة.');box.append(note);
+ }
+ select.addEventListener('change',show);show();
+}
+mountMythology();
+mount('poetry','poetryGrid','poetrySearch');mount('history','historyGrid','historySearch');mount('secrets','secretsGrid','secretsSearch');mount('tales','talesGrid','talesSearch');
 })();
 </script>
 
@@ -1914,6 +2066,21 @@ const plants=[
 ,{cat:'إدارة التربة والمياه',name:'الري بالتنقيط وترشيد المياه',season:'خلال الموسم بحسب احتياج النبات ومرحلة النمو والطقس ونوع التربة.',steps:'صمم الشبكة وفق تصريف النقاطات وضغط التشغيل والمسافات. افحص الفلاتر بانتظام ونظف الانسدادات. جدْول الري وفق رطوبة منطقة الجذور ومرحلة المحصول، ولا تساوِ بين جميع الحقول. راقب تجمع الأملاح وصرف المياه. توضح FAO أن تحسين إدارة الري وكفاءته عنصر أساسي لمواجهة ضغط المياه. المصدر: FAO Irrigation Management.'}
 ,{cat:'وقاية نبات',name:'الإدارة المتكاملة للآفات IPM',season:'تطبق طوال الموسم، وتبدأ بالوقاية والمراقبة قبل التفكير بالمكافحة الكيميائية.',steps:'راقب الحقل وحدد الآفة بدقة، واستخدم المصائد والفحص الدوري وسجل شدة الإصابة. ابدأ بالممارسات الزراعية والميكانيكية والحيوية المناسبة، وحدد عتبة التدخل. إذا لزم مبيد، اختر منتجاً مسجلاً للمحصول والآفة واتبع الملصق وفترة الأمان ووسائل الوقاية. لا تخلط المبيدات عشوائياً. المصدر: FAO Integrated Pest Management.'}
 
+
+,{cat:'محاصيل',name:'القمح',season:'تقويم FAO لسوريا يضع البذار غالباً في تشرين الأول–تشرين الثاني؛ وقد يمتد في بعض المناطق حتى كانون الأول وفق المطر والارتفاع.',steps:'اختَر صنفاً معتمداً يلائم المنطقة ومقاومة الأمراض المحلية. جهّز مرقد بذار متجانساً، واضبط عمق البذار وكثافته وفق توصية الصنف والمنطقة. راقب الأعشاب والصدأ وأمراض الأوراق مبكراً. لا تضف الآزوت عشوائياً؛ قسّم التسميد بحسب تحليل التربة ومرحلة النمو وتوفر الرطوبة. الحصاد في تقويم FAO السوري غالباً حزيران–تموز. المصدر: FAO Syria Crop Calendar.'}
+,{cat:'محاصيل',name:'الحمص',season:'تقويم FAO السوري يورد نافذة بذار من كانون الثاني إلى آذار والحصاد غالباً أيار–حزيران؛ يتغير ذلك بحسب الصنف والمنطقة.',steps:'استخدم بذاراً سليماً ومعاملة بذور معتمدة عند الحاجة، وراعِ الصرف الجيد وتجنب التغريق. أدخل الحمص في دورة زراعية لتقليل تراكم أمراض التربة، وراقب دودة ثمار الحمص والذبول. تجنب الرش الوقائي غير المبرر، واستند إلى التشخيص والعتبة الاقتصادية.'}
+,{cat:'محاصيل',name:'العدس',season:'تقويم FAO لسوريا يذكر البذار غالباً كانون الثاني–شباط والحصاد أيار–حزيران.',steps:'اختَر صنفاً ملائماً لطول الموسم والرطوبة. جهز تربة جيدة الصرف، وقلل تكرار العدس والبقوليات في القطعة نفسها. راقب الأعشاب في المراحل الأولى، وأعراض الأمراض الفطرية عند الرطوبة العالية. تُحدد جرعات التسميد وفق تحليل التربة، ولا يفترض أن احتياج البقوليات للآزوت يساوي الحبوب.'}
+,{cat:'خضار',name:'الخيار',season:'تقويم FAO لسوريا يورد نافذة زراعة تقريبية من شباط إلى نيسان والحصاد حزيران–تموز؛ الزراعة المحمية لها دورة مختلفة.',steps:'ازرع في تربة دافئة جيدة الصرف، واستخدم بذوراً أو شتلات سليمة. حافظ على رطوبة منتظمة دون تشبع، ووفّر تهوية جيدة في البيوت المحمية. راقب البياض الدقيقي والزغبي والذبابة البيضاء والمنّ، واستعمل المصائد والمراقبة والوقاية المتكاملة قبل المبيدات.'}
+,{cat:'خضار',name:'البندورة',season:'تقويم FAO السوري يذكر زراعة مكشوفة في آذار–نيسان وحصاداً من حزيران إلى تشرين الأول؛ البندورة المحمية لها مواعيد أخرى.',steps:'ابدأ بشتلات سليمة متأقلمة، واغرس بعد انحسار خطر الصقيع. استخدم دعائم وربطاً مناسباً، ونظّم الري لتجنب التذبذب الحاد الذي يسبب تشقق الثمار أو عفن الطرف الزهري. راقب اللفحة والذبابة البيضاء وفيروسات التجعد، وأزل النباتات المصابة وفق الإرشاد المحلي.'}
+,{cat:'خضار',name:'الباذنجان',season:'تقويم FAO السوري يورد زراعة في آذار–نيسان وحصاداً من حزيران إلى آب؛ الموعد يتغير مع الحرارة والصقيع.',steps:'يحتاج إلى جو دافئ وتربة جيدة الصرف. استخدم شتلات سليمة واترك مسافات تسمح بالتهوية. حافظ على رطوبة متوازنة خلال الإزهار والعقد، وراقب ذبابة بيضاء وعناكب حمراء وأعفان الجذور. لا تستخدم مبيداً إلا بعد تحديد الآفة واتباع الملصق وفترة الأمان.'}
+,{cat:'خضار',name:'البطاطا',season:'تقويم FAO لسوريا يورد نافذة زراعة تقريبية شباط–آذار وحصاد حزيران–آب، وقد توجد عروات أخرى حسب المنطقة.',steps:'استخدم تقاوي معتمدة وخالية من الأمراض، ولا تزرع درنات متعفنة. جهز تربة مفككة جيدة الصرف، ونفذ الترديم في التوقيت المناسب. حافظ على انتظام الرطوبة خصوصاً أثناء تكوين الدرنات، وراقب اللفحة والحشرات. لا تعرض الدرنات للضوء بعد الحصاد كي لا تخضر.'}
+,{cat:'أشجار',name:'الزيتون',season:'تقويم FAO يورد الحصاد غالباً تشرين الأول–كانون الأول، بينما مواعيد الغرس والتقليم تختلف بحسب الموقع والصنف.',steps:'اختَر أصنافاً ملائمة للمناخ والتربة، وراعِ التلقيح المتبادل عند الحاجة. لا تفرط في الري أو التسميد الآزوتي. راقب ذبابة الزيتون باستخدام المصائد والرصد، وحدد التدخل وفق كثافة الإصابة ومرحلة الثمار والإرشاد المحلي. احصد في مرحلة تناسب هدف الزيت أو التخليل.'}
+,{cat:'أشجار',name:'الفستق الحلبي',season:'تقويم FAO السوري يذكر حصاداً غالباً آب–تشرين الأول؛ الغرس والتقليم يتبعان الصنف والموقع وفترة السكون.',steps:'اختَر أصولاً وأصنافاً موثوقة ومناسبة للجفاف، وتأكد من وجود أشجار مذكرة متوافقة لتلقيح الإناث. حافظ على تهوية التاج، وراقب الحشرات القشرية وأمراض الجذور. تجنب الإفراط في الري والتسميد، وراعِ ظاهرة المعاومة عند تخطيط الخدمة والإنتاج.'}
+,{cat:'أشجار',name:'العنب',season:'تقويم FAO السوري يورد الحصاد غالباً آب–أيلول؛ موعد التقليم والتربية يختلف باختلاف نظام التربية والصنف.',steps:'وفّر تعريشة قوية وتربة جيدة الصرف. قلّم في السكون وفق نظام التربية، ووازن الحمل الثمري مع قوة النمو. راقب البياض الدقيقي والزغبي والعفن الرمادي، وحسّن التهوية وتجنب بلل الأوراق المطول. اجمع الثمار عند النضج المناسب للاستعمال المقصود.'}
+,{cat:'إدارة التربة والمياه',name:'التسميد المبني على تحليل التربة',season:'يُجرى التحليل قبل تأسيس المحصول أو عند التخطيط لموسم جديد، وتُراجع النتائج عند تغير نظام الزراعة.',steps:'خذ عينات فرعية من مناطق متجانسة في الحقل وبالعمق المناسب، وامزجها في عينة ممثلة. اطلب قياس pH والملوحة والمادة العضوية والعناصر ذات الصلة بالمحصول. حوّل النتائج إلى خطة تسميد مع مهندس زراعي؛ فالاحتياج يختلف باختلاف المحصول والتربة ومياه الري والإنتاج المستهدف.'}
+,{cat:'إدارة التربة والمياه',name:'الدورة الزراعية وتغطية التربة',season:'تخطط قبل الموسم وعلى مدى عدة سنوات، وليس لمحصول واحد فقط.',steps:'بدّل بين محاصيل من عائلات نباتية مختلفة، وأدخل البقوليات أو محاصيل التغطية حيث تناسب المنطقة. تساعد الدورة على كسر دورات بعض الآفات والأمراض وتحسين استخدام المغذيات. حافظ على بقايا نباتية سليمة أو غطاء مناسب لتقليل التعرية وفقد الرطوبة، مع مراعاة مخاطر الآفات المحلية.'}
+,{cat:'زراعة محمية',name:'إدارة الرطوبة والتهوية في البيوت المحمية',season:'تتابع يومياً طوال دورة المحصول، خصوصاً عند الانتقال بين الليل والنهار أو خلال فترات الرطوبة العالية.',steps:'راقب الحرارة والرطوبة النسبية وتكاثف الماء على الغطاء والأوراق. افتح التهوية تدريجياً وفق الظروف الخارجية، وتجنب الري المتأخر الذي يرفع رطوبة الليل. أزل الأجزاء المصابة ونظف الأدوات، ولا تستخدم مبيدات أو مطهرات دون التأكد من ملاءمتها للمحصول ومكان الاستخدام.'}
+
 ];
 const animals=[
 {cat:'دواجن',name:'الدجاج البياض',desc:'وفري حظيرة جافة جيدة التهوية ومحميّة من المفترسات، مع مساحة حركة ومجاثم وأعشاش نظيفة.',feed:'علف متوازن مخصص للدجاج البياض مع ماء نظيف متاح دائماً. لا تعتمدي على بقايا الطعام وحدها، ووفري الكالسيوم وفق عمر الطيور ونظام العلف.',care:'اجمعي البيض يومياً، ونظفي المشارب والمعالف، وراقبي استهلاك الماء والعلف وإنتاج البيض. اعزلي الطيور الجديدة واتبعي برنامج لقاحات يحدده الطبيب البيطري.'},
@@ -1968,23 +2135,74 @@ const satelliteTransponders={
 const satGrid=document.getElementById('satelliteDirectory');
 if(satGrid){let sat='nilesat';const satButtons=[...document.querySelectorAll('[data-sat]')];function drawSat(){satButtons.forEach(b=>b.classList.toggle('active',b.dataset.sat===sat));satGrid.replaceChildren();satelliteTransponders[sat].forEach(t=>{const el=document.createElement('article');el.className='practical-card';const h=document.createElement('h3');h.textContent=t.f+' MHz · '+(t.p==='H'?'أفقي H':'عمودي V');const meta=document.createElement('div');meta.className='practical-meta';meta.textContent='SR '+t.sr+' · FEC '+t.fec+' · '+t.sys;const p=document.createElement('p');p.textContent=t.note;el.append(h,meta,p);satGrid.append(el)});const note=document.createElement('p');note.className='hint';note.textContent='عدد النواقل المعروضة: '+satelliteTransponders[sat].length+' — اضبط LNB على Universal 9750/10600 عادةً لنطاق Ku، ثم نفّذ بحثاً أعمى أو بحث شبكة بحسب جهازك.';satGrid.append(note)}satButtons.forEach(b=>b.addEventListener('click',()=>{sat=b.dataset.sat;drawSat()}));drawSat()}
 
+
 const cropCalendar=[
-{m:1,n:'العدس والحمص',a:'بذار العدس غالباً في كانون الثاني–شباط، والحمص ضمن كانون الثاني–آذار بحسب المنطقة والرطوبة.'},
-{m:2,n:'الخيار والكوسا والبطيخ',a:'قد يبدأ البذار في شباط–نيسان في المناطق الدافئة أو تحت الحماية؛ انتظري دفء التربة في المناطق الأبرد.'},
-{m:3,n:'البندورة والباذنجان والبطاطا',a:'زراعة شتلات أو درنات في آذار–نيسان بحسب خطر الصقيع والمنطقة؛ البطاطا الربيعية غالباً شباط–آذار.'},
-{m:4,n:'القطن والتبغ والفول السوداني',a:'محاصيل صيفية يبدأ بعضها في نيسان–أيار، وفق توفر الري وحرارة التربة.'},
-{m:5,n:'السمسم والبامية',a:'السمسم غالباً حزيران–تموز، والبامية قد تزرع من شباط إلى نيسان؛ تختلف المواعيد حسب المناخ.'},
-{m:6,n:'السمسم والمحاصيل الصيفية',a:'متابعة الري ومكافحة الأعشاب والآفات، وقد يبدأ حصاد بعض الخضار والبطاطا المبكرة.'},
-{m:7,n:'القطن والذرة والمحاصيل الصيفية',a:'مرحلة نمو وري ومتابعة آفات؛ يبدأ حصاد بعض المحاصيل المبكرة حسب المنطقة.'},
-{m:8,n:'تحضير الخضار الخريفية',a:'تجهيز مشاتل وخطط زراعة خريفية، وتقييم توفر المياه والحرارة.'},
-{m:9,n:'الثوم والخس والشعير',a:'الثوم غالباً أيلول–تشرين الأول؛ الشعير قد يبدأ من أيلول إلى تشرين الثاني وفق المنطقة.'},
-{m:10,n:'القمح والشعير والبصل',a:'بذار القمح والشعير غالباً من تشرين الأول إلى كانون الأول، والبصل والثوم في الخريف.'},
-{m:11,n:'القمح والبازلاء',a:'استمرار زراعة الحبوب الشتوية؛ البازلاء غالباً تشرين الثاني–كانون الأول.'},
-{m:12,n:'استكمال الحبوب الشتوية',a:'قد تستمر زراعة القمح والشعير في بعض المناطق؛ لا تؤخري البذار عن النافذة المحلية الموصى بها.'}
+ {name:'القمح',group:'حبوب',sow:[10,11],grow:[1,2,3,4,5,6],harvest:[6,7],note:'توقيت تقريبي؛ يرتبط ببدء الأمطار والصنف والمنطقة.'},
+ {name:'الشعير',group:'حبوب',sow:[9,10,11],grow:[1,2,3,4,5],harvest:[5,6],note:'محصول شتوي، وقد تختلف النافذة في المناطق الجافة.'},
+ {name:'الفول السوداني',group:'بذور زيتية',sow:[3,4],grow:[],harvest:[10,11],note:'يحتاج تربة دافئة وموسماً مناسباً.'},
+ {name:'السمسم',group:'بذور زيتية',sow:[6,7],grow:[7,8,9,10],harvest:[11],note:'محصول صيفي حساس للصقيع.'},
+ {name:'التفاح',group:'أشجار مثمرة',sow:[],grow:[],harvest:[7,8,9,10],note:'موعد القطاف يختلف باختلاف الصنف والارتفاع.'},
+ {name:'المشمش',group:'أشجار مثمرة',sow:[],grow:[],harvest:[6,7],note:'انتبه للصقيع الربيعي أثناء الإزهار.'},
+ {name:'العنب',group:'أشجار مثمرة',sow:[],grow:[],harvest:[8,9],note:'يتغير الموعد حسب الصنف والارتفاع والغرض.'},
+ {name:'الليمون',group:'أشجار مثمرة',sow:[],grow:[],harvest:[1,2,3,4],note:'قد يمتد الإثمار والقطاف في مناطق الساحل.'},
+ {name:'الزيتون',group:'أشجار مثمرة',sow:[],grow:[],harvest:[10,11,12],note:'موعد القطاف يتبع الصنف وهدف الزيت أو التخليل.'},
+ {name:'البرتقال',group:'أشجار مثمرة',sow:[],grow:[],harvest:[1,2,3,4,5],note:'الأصناف المبكرة والمتأخرة تختلف في النضج.'},
+ {name:'الإجاص',group:'أشجار مثمرة',sow:[],grow:[],harvest:[7,8,9],note:'المواعيد تقريبية حسب الصنف والمنطقة.'},
+ {name:'الفستق الحلبي',group:'أشجار مثمرة',sow:[],grow:[],harvest:[8,9,10],note:'تختلف مرحلة القطاف حسب الصنف والمنطقة.'},
+ {name:'الباذنجان',group:'خضار',sow:[3,4],grow:[4,5,6],harvest:[6,7,8],note:'الزراعة المحمية تختلف عن المكشوفة.'},
+ {name:'الخيار',group:'خضار',sow:[2,3,4],grow:[4,5,6],harvest:[6,7],note:'الحرارة والري المنتظم يؤثران في موعد الإنتاج.'},
+ {name:'الحمص',group:'بقوليات',sow:[1,2,3],grow:[],harvest:[5,6],note:'تجنب التغريق وراقب أمراض الجذور والذبول.'},
+ {name:'الملوخية',group:'خضار',sow:[4,5],grow:[5,6,7,8],harvest:[8,9,10],note:'يمكن تكرار القطاف مع استمرار النمو.'},
+ {name:'العدس',group:'بقوليات',sow:[1,2],grow:[2,3,4,5],harvest:[5,6],note:'نافذة البذار تتأثر برطوبة التربة والحرارة.'},
+ {name:'الخس',group:'خضار',sow:[9,10],grow:[],harvest:[2,3,4],note:'يتأثر بسرعة بارتفاع الحرارة؛ توجد عروات أخرى محلية.'},
+ {name:'البامية',group:'خضار',sow:[2,3,4],grow:[4,5,6],harvest:[7,8,9],note:'محصول دافئ، والقطاف المتكرر يشجع استمرار الإنتاج.'},
+ {name:'البازلاء',group:'بقوليات',sow:[11,12],grow:[],harvest:[2,3,4,5],note:'محصول موسم بارد.'},
+ {name:'البطاطا',group:'خضار',sow:[2,3],grow:[],harvest:[6,7,8],note:'التقويم يخص نافذة عامة؛ توجد عروات ومواعيد أخرى حسب المنطقة.'},
+ {name:'القرع والكوسا',group:'خضار',sow:[3,4],grow:[4,5,6],harvest:[6,7,8],note:'تجنب الصقيع ونظم الري خلال الإزهار والعقد.'},
+ {name:'البندورة المكشوفة',group:'خضار',sow:[3,4],grow:[4,5,6],harvest:[6,7,8,9,10],note:'موعد نقل الشتلات يتبع زوال خطر الصقيع.'},
+ {name:'البندورة المحمية',group:'خضار محمية',sow:[8,9],grow:[],harvest:[1,2,3,4,5,11,12],note:'تقويم الزراعة المحمية يختلف باختلاف نوع البيت والتدفئة.'},
+ {name:'البصل',group:'خضار',sow:[10,11],grow:[],harvest:[6,7,8],note:'اختيار الصنف وطول النهار عاملان مهمان.'},
+ {name:'الثوم',group:'خضار',sow:[9,10],grow:[],harvest:[5,6,7],note:'تجفيف الرؤوس وتهويتها بعد الحصاد ضروريان للتخزين.'},
+ {name:'البطيخ الأحمر',group:'خضار',sow:[2,3,4],grow:[],harvest:[5,6,7,8,9,10],note:'تختلف المواعيد حسب الصنف والمنطقة والري.'},
+ {name:'الشمندر السكري الخريفي',group:'محاصيل صناعية',sow:[10,11],grow:[],harvest:[5,6,7,8,9,10],note:'يختلف موعد القلع حسب المنطقة والصنف ومحتوى السكر.'},
+ {name:'الكمون',group:'توابل',sow:[1,2],grow:[],harvest:[5,6],note:'يناسب مواسم باردة نسبياً وتربة جيدة الصرف.'},
+ {name:'الكزبرة',group:'توابل',sow:[1,2],grow:[],harvest:[5,6],note:'توقيت الحصاد يختلف إذا كان الهدف الأوراق أو البذور.'},
+ {name:'التبغ',group:'محاصيل صناعية',sow:[4,5],grow:[5,6],harvest:[7],note:'يلزم اتباع الإرشاد المحلي ومتطلبات التجفيف والمعالجة.'},
+ {name:'القطن',group:'محاصيل صناعية',sow:[4,5],grow:[5,6,7,8,9],harvest:[9,10],note:'يتطلب إدارة دقيقة للمياه والآفات.'}
 ];
 const monthNames=['','كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
-const mf=document.getElementById('cropMonthFilters'),mg=document.getElementById('cropMonthGrid');
-if(mf&&mg){let selectedMonth=new Date().getMonth()+1;function drawMonth(){mf.replaceChildren();cropCalendar.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=monthNames[c.m];b.className=c.m===selectedMonth?'active':'';b.onclick=()=>{selectedMonth=c.m;drawMonth()};mf.append(b)});mg.replaceChildren();const c=cropCalendar.find(x=>x.m===selectedMonth);const el=document.createElement('article');el.className='practical-card';const h=document.createElement('h3');h.textContent=monthNames[c.m]+' — أعمال ومحاصيل مقترحة';const p=document.createElement('p');p.textContent=c.n;const d=document.createElement('p');d.textContent=c.a;el.append(h,p,d);mg.append(el)}drawMonth()}
+const monthFilters=document.getElementById('cropMonthFilters'),monthGrid=document.getElementById('cropMonthGrid');
+if(monthFilters&&monthGrid){
+ let selectedMonth=new Date().getMonth()+1, group='الكل';
+ const groups=['الكل',...new Set(cropCalendar.map(c=>c.group))];
+ function drawMonth(){
+  monthFilters.replaceChildren();
+  const top=document.createElement('div');top.className='month-selector';
+  monthNames.slice(1).forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.className=(i+1===selectedMonth?'active':'');b.onclick=()=>{selectedMonth=i+1;drawMonth()};top.append(b)});
+  const groupRow=document.createElement('div');groupRow.className='month-groups';
+  groups.forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g;b.className=(g===group?'active':'');b.onclick=()=>{group=g;drawMonth()};groupRow.append(b)});
+  monthFilters.append(top,groupRow);
+  monthGrid.replaceChildren();
+  const matching=cropCalendar.filter(c=>group==='الكل'||c.group===group);
+  const blocks=[
+   {key:'sow',title:'مواعيد البذار والغرس',empty:'لا توجد نافذة بذار مسجلة في هذا المرجع لهذا الشهر.'},
+   {key:'grow',title:'فترة النمو',empty:'لا توجد فترة نمو محددة في الجدول المرجعي لهذا الشهر.'},
+   {key:'harvest',title:'مواعيد الحصاد والقطاف',empty:'لا توجد فترة حصاد مسجلة في هذا المرجع لهذا الشهر.'}
+  ];
+  blocks.forEach(block=>{
+   const card=document.createElement('article');card.className='practical-card calendar-card';
+   const h=document.createElement('h3');h.textContent=block.title+' — '+monthNames[selectedMonth];card.append(h);
+   const ul=document.createElement('ul');ul.className='crop-calendar-list';
+   const found=matching.filter(c=>c[block.key].includes(selectedMonth));
+   if(found.length){found.forEach(c=>{const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=c.name+' ('+c.group+')';const note=document.createElement('span');note.textContent=' — '+c.note;li.append(strong,note);ul.append(li)})}
+   else{const li=document.createElement('li');li.textContent=block.empty;ul.append(li)}
+   card.append(ul);monthGrid.append(card);
+  });
+  const note=document.createElement('p');note.className='practical-warning';note.textContent='هذه نوافذ مرجعية عامة مستخلصة من تقويم FAO الخاص بسوريا، وليست تنبؤاً موسمياً آنياً. أظهرت متابعة FAO/GIEWS لموسم 2026 أن تأخر أمطار بداية الموسم ثم وفرتها لاحقاً غيّرا توقيت البذار ونمو الحبوب في مناطق مختلفة؛ لذلك راعِ المنطقة الزراعية وارتفاع الحقل والصنف والمطر والحرارة والصقيع والري، وراجع تحديثات الموسم والإرشاد الزراعي المحلي.';
+  monthGrid.append(note);
+ }
+ drawMonth();
+}
 setup(recipes,'recipeGrid','recipeSearch','recipeFilters','recipe');
 setup(plants,'plantGrid','plantSearch','plantFilters','plant');
 setup(animals,'animalGrid','animalSearch','animalFilters','animal');
