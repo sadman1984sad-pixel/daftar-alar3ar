@@ -466,6 +466,9 @@ body[data-theme="light"] .plant-picker-wrap,body[data-theme="light"] .section-in
 body[data-theme="light"] .plant-picker-wrap>label,body[data-theme="light"] .section-index-wrap>label{color:#075783}
 body[data-theme="light"] .plant-selector,body[data-theme="light"] .section-index-select{background:#fff;color:#12344b;border-color:#82c5e8}
 
+
+/* SHARAF v57 — dropdown topic presentation */
+.sharaf-topic-panel[hidden]{display:none!important}.sharaf-topic-panel{margin:10px 0;padding:2px 0}.sharaf-topic-panel>h2,.sharaf-topic-panel>h3{scroll-margin-top:18px}
 </style>
 
 <style id="sharaf-v33-fixes">
@@ -1828,7 +1831,35 @@ $('printBtn').onclick=()=>window.print();
   {tab:'services',re:/خدمات|دليل الخدمات|مساعده يوميه/}
  ];
  function searchSections(q){const words=norm(q).split(' ').filter(w=>w.length>2);const hits=[];document.querySelectorAll('main .panel').forEach(panel=>{if(panel.id==='assistant'||panel.id==='home')return;const nodes=[...panel.querySelectorAll('h2,h3,h4,p,li,td,.news-item,.edu-topic,.recipe-card,.plant-card')];let best=null;for(const node of nodes){const txt=(node.innerText||node.textContent||'').replace(/\s+/g,' ').trim();if(txt.length<24)continue;const n=norm(txt);let score=0;words.forEach(w=>{if(n.includes(w))score+=w.length>5?3:1});if(score&&(!best||score>best.score))best={score,text:txt.slice(0,260)}}if(best)hits.push({tab:panel.id,...best})});return hits.sort((a,b)=>b.score-a.score).slice(0,3)}
+ function todayInfo(){
+  const now=new Date();
+  const greg=now.toLocaleDateString('ar-SY',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  let hijri='';try{hijri=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+  const key=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const events={
+   '01-01':['1801 — دخول التقويم الميلادي عامه الجديد وفق التقويم الغريغوري الحديث.','1892 — افتتاح جزيرة إليس لاستقبال المهاجرين في نيويورك.'],
+   '02-11':['1979 — انتصار الثورة الإيرانية وإعلان قيام الجمهورية الإسلامية.','1990 — إطلاق سراح نيلسون مانديلا بعد 27 عاماً في السجن.'],
+   '03-08':['1917 — انطلاق احتجاجات نسائية واسعة في بتروغراد خلال الثورة الروسية وفق التقويم الغريغوري.','1975 — احتفال الأمم المتحدة رسمياً باليوم الدولي للمرأة.'],
+   '04-12':['1961 — يوري غاغارين يصبح أول إنسان يسافر إلى الفضاء.','1981 — إطلاق أول مكوك فضائي أمريكي، كولومبيا.'],
+   '05-01':['1886 — إضراب عمال شيكاغو الذي ارتبط بتاريخ عيد العمال العالمي.','1890 — إحياء عيد العمال في عدد من البلدان للمرة الأولى.'],
+   '06-05':['1967 — اندلاع حرب الأيام الستة في الشرق الأوسط.','1972 — انعقاد أول مؤتمر للأمم المتحدة حول البيئة البشرية في ستوكهولم.'],
+   '07-20':['1969 — هبوط أبولو 11 على سطح القمر ومشي نيل أرمسترونغ عليه.','1976 — هبوط مركبة فايكنغ 1 على سطح المريخ.'],
+   '08-13':['1961 — بدء بناء جدار برلين.','1926 — ولادة فيدل كاسترو.'],
+   '09-21':['1937 — نشر رواية الهوبيت للكاتب ج. ر. ر. تولكين.','1981 — استقلال بليز عن المملكة المتحدة.'],
+   '10-24':['1945 — دخول ميثاق الأمم المتحدة حيز التنفيذ.','1929 — الخميس الأسود في بورصة نيويورك ضمن أحداث الكساد الكبير.'],
+   '11-09':['1989 — فتح معابر جدار برلين وبدء انهياره.','1938 — pogrom ليلة الكريستال ضد اليهود في ألمانيا النازية والنمسا.'],
+   '12-01':['1918 — أصبحت آيسلندا دولة ذات سيادة باتحادها مع الدنمارك.','1955 — رفضت روزا باركس التخلي عن مقعدها في حافلة بمدينة مونتغومري، في حدث بارز من حركة الحقوق المدنية الأمريكية.','1959 — توقيع معاهدة أنتاركتيكا لتخصيص القارة للأغراض السلمية والبحث العلمي.','1988 — إحياء اليوم العالمي الأول للإيدز.']
+  };
+  let out='📅 تاريخ اليوم: '+greg+(hijri?'\n🗓️ التاريخ الهجري التقريبي: '+hijri:'');
+  const list=events[key];
+  if(list&&list.length)out+='\n\n🏛️ ماذا حدث في مثل هذا اليوم؟\n'+list.map((x,i)=>(i+1)+'. '+x).join('\n');
+  else out+='\n\n📚 لا تتوفر في قاعدة الأحداث المحلية الحالية أحداث موثقة مضافة لهذا اليوم تحديداً. يمكن توسيع سجل الأحداث التاريخية في تحديث لاحق.';
+  out+='\n\nالمراجع التاريخية للأحداث المختارة: الموسوعة البريطانية، الأرشيف الوطني الأمريكي، أمانة معاهدة أنتاركتيكا، وبرنامج الأمم المتحدة المشترك المعني بفيروس نقص المناعة البشرية/الإيدز (UNAIDS).';
+  out+='\nملاحظة: التاريخ الهجري محسوب تقويمياً وقد يختلف يوماً بحسب الرؤية والتقويم الرسمي في بلدك.';
+  return out;
+ }
  function reply(q){const t=norm(q),mode=$('assistantMode').value,level=$('assistantLevel').value;
+  if(/(ما|كم|شو|ايش)?\s*(تاريخ|تاريخه|اليوم|تاريخ اليوم)|ماذا حدث في مثل هذا اليوم|ما حدث في مثل هذا اليوم|حدث اليوم|مثل هذا اليوم/.test(t))return {text:todayInfo(),tab:null};
   if(mode==='solve'||/حل|احسب|معادله|مساله|نسبه مئويه/.test(t)){const result=solveStudyProblem(q,$('eduSubject').value);if(!/لم اتعرف|لم أتعرف/.test(result))return {text:result,tab:/رياضيات|فيزياء|كيمياء|معادله|مساله/.test(t)?'education':'calc'};}
   if(/نيوتن/.test(t))return {text:'قانون نيوتن الثاني: القوة المحصلة تساوي الكتلة مضروبة بالتسارع. F = m × a. مثال: كتلة 2 كغ وتسارع 3 م/ث²؛ القوة = 6 نيوتن.'+(level==='advanced'?' وحدة القوة هي kg·m/s² وتسمى نيوتن (N).':''),tab:'education'};
   if(/منصه شرف|كيف استخدم|كيف ابدا|الاقسام|دليل المنصه/.test(t))return {text:'أستطيع إرشادك إلى جميع أقسام المنصة. اكتب اسم الخدمة أو الموضوع، أو استخدم أزرار الوصول السريع. تشمل المنصة الأخبار والأسواق والأسعار والاتصالات والتعليم والموسوعات ووصفاتي والزراعة وتربية الحيوانات والنسخ الاحتياطي.',tab:'home'};
@@ -2006,7 +2037,13 @@ tales:[
 ]
 };
 function makeCard(x){const a=document.createElement('article');a.className='culture-card';for(const [tag,cls,txt] of [['h3','',x[0]],['div','culture-meta',x[1]],['p','',x[2]],['div','culture-meta',x[3]]]){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;a.append(e)}return a}
-function mount(key,gid,sid){const g=document.getElementById(gid),i=document.getElementById(sid);if(!g)return;function draw(){const q=(i.value||'').toLocaleLowerCase('ar');g.replaceChildren();D[key].filter(x=>x.join(' ').toLocaleLowerCase('ar').includes(q)).forEach(x=>g.append(makeCard(x)));if(!g.children.length){const e=document.createElement('p');e.className='hint';e.textContent='لا توجد نتائج مطابقة.';g.append(e)}}i.addEventListener('input',draw);draw()}
+function mount(key,gid,sid){const g=document.getElementById(gid),i=document.getElementById(sid);if(!g)return;
+ const label=document.createElement('label');label.textContent='اختر موضوعاً من القائمة لعرض تفاصيله';label.style.display='block';label.style.fontWeight='800';label.style.margin='10px 0 6px';
+ const select=document.createElement('select');select.className='section-index-select';select.innerHTML='<option value="">اختر موضوعاً...</option>';
+ D[key].forEach((x,index)=>{const o=document.createElement('option');o.value=String(index);o.textContent=x[0];select.append(o)});
+ g.parentNode.insertBefore(label,g);g.parentNode.insertBefore(select,g);
+ function draw(){const q=(i?.value||'').toLocaleLowerCase('ar');[...select.options].forEach((o,index)=>{if(index===0)return;const x=D[key][Number(o.value)];o.hidden=!!q&&!x.join(' ').toLocaleLowerCase('ar').includes(q)});g.replaceChildren();const x=select.value===''?null:D[key][Number(select.value)];if(x&&(!q||x.join(' ').toLocaleLowerCase('ar').includes(q)))g.append(makeCard(x));else{const e=document.createElement('p');e.className='hint';e.textContent=q?'لا توجد نتيجة مطابقة للبحث أو لم يتم اختيار موضوع.':'اختر عنواناً من القائمة لقراءة التفاصيل.';g.append(e)}}
+ select.addEventListener('change',draw);i?.addEventListener('input',draw);draw()}
 
 const mythStories = {"ملحمة جلجامش": ["ملحمة من بلاد الرافدين", "في مدينة أوروك يحكم جلجامش، ملك قوي عظيم البأس، لكنه متسلط لا يعرف الاعتدال. يسمع الآلهة شكوى الناس، فيخلقون إنكيدو، رجلاً نشأ في البرية قريباً من الحيوان. يلتقي الاثنان بعد صراع، ثم تتحول المواجهة إلى صداقة عميقة.\n\nينطلق جلجامش وإنكيدو في مغامرات يطلبان فيها المجد، ويواجهان حارس غابة الأرز، ثم يغضبان الآلهة بعد رفض جلجامش عرض عشتار. يُعاقَب إنكيدو بالمرض والموت، فينهار جلجامش أمام حقيقة الفناء. لم يعد يبحث عن بطولة جديدة، بل عن سر الحياة التي لا تنتهي.\n\nيسافر إلى أطراف العالم ويلتقي أوتنابشتم، الناجي من الطوفان الذي نال الخلود. يخبره أن الخلود ليس هبة يسهل امتلاكها، ويخفق جلجامش في اختبار البقاء مستيقظاً. يحصل لاحقاً على نبتة يُقال إنها تجدد الشباب، لكن أفعى تسرقها أثناء استحمامه.\n\nيعود الملك إلى أوروك خالي اليدين من الخلود، لكنه أكثر فهماً لقيمة العمل والمدينة والذكرى والصداقة. تنتهي الرحلة بإدراك أن الإنسان لا يهزم الموت، لكنه يستطيع أن يترك أثراً نافعاً."], "أسطورة إيكاروس": ["اليونان القديمة", "كان ديدالوس صانعاً ومخترعاً بارعاً، فصنع متاهة معقدة بأمر الملك مينوس. وبعد أن وقع في غضب الملك، حُبس مع ابنه إيكاروس في جزيرة كريت، ولم يجدا طريقاً آمناً للهرب عبر البحر أو البر.\n\nفكر ديدالوس في طريق ثالث: السماء. جمع الريش بأحجام مختلفة، وثبته بالشمع والخيوط حتى صنع جناحين لكل منهما. وقبل الإقلاع حذر ابنه من الطيران منخفضاً قرب رذاذ البحر، ولا عالياً جداً حيث حرارة الشمس؛ عليه أن يتبع المسار المعتدل.\n\nطار الاثنان فوق البحر. شعر إيكاروس بالفرح والحرية، وراح يعلو أكثر فأكثر، ناسياً وصية أبيه. اقترب من الشمس، فلان الشمع الذي يربط الريش، وتساقطت الريشات واحدة تلو الأخرى. حاول إيكاروس أن يرفرف بذراعيه، لكنه سقط في البحر وغرق.\n\nواصل ديدالوس طريقه حزيناً حتى بلغ اليابسة. وتُقرأ الحكاية غالباً بوصفها تأملاً في الحماسة التي لا يرافقها تقدير للعواقب، وفي أهمية الإصغاء للنصيحة ومعرفة الحدود."], "أطلانتس": ["الفلسفة اليونانية — رواية أفلاطون", "تظهر أطلانتس في محاورتي أفلاطون «طيماوس» و«كريتياس»، حيث يروي كريتياس قصة جزيرة عظيمة تقع وراء أعمدة هرقل. تصف الرواية أرضاً واسعة غنية بالموارد، تحكمها مدينة منظمة ذات موانئ وقنوات وأسوار، وكان لها نفوذ بحري واسع.\n\nبحسب الحكاية، قُسمت الجزيرة بين أبناء الإله بوسيدون، وكان أول ملوكها أطلس. في البداية حافظ الحكام على الحكمة والاعتدال، لكن الأجيال اللاحقة ابتعدت عن الفضيلة، وازداد طموحها ورغبتها في السيطرة على أراضٍ أخرى.\n\nتقول الرواية إن أثينا القديمة قاومت توسع أطلانتس، ثم جاءت كارثة هائلة في يوم وليلة، فغرقت الجزيرة واختفت في البحر. يقدم أفلاطون القصة ضمن نقاش فلسفي عن المدينة العادلة والفساد السياسي، وليس بوصفها تقريراً أثرياً موثقاً.\n\nبحث الناس لاحقاً عن موقع أطلانتس في أماكن كثيرة، لكن لا يوجد دليل أثري حاسم يثبت وجود الجزيرة كما وصفها النص. لذلك تبقى أطلانتس واحدة من أشهر الحكايات الفلسفية والأسطورية."], "الإلياذة والأوديسة": ["اليونان القديمة — تقليد هوميروس", "تبدأ الإلياذة في أواخر حرب طروادة، لا منذ بدايتها. يغضب أخيل، أعظم مقاتلي اليونان، من القائد أجاممنون فينسحب من القتال. يستمر الصراع حول أسوار طروادة، وتتوالى المبارزات والتدخلات المنسوبة إلى الآلهة، حتى يقتل هيكتور صديق أخيل باتروكلوس.\n\nيعود أخيل إلى المعركة مدفوعاً بالحزن والغضب، ويواجه هيكتور ويقتله. لكن نهاية الملحمة لا تأتي بانتصار احتفالي؛ إذ يستقبل أخيل بريام، والد هيكتور، ويسمح له باستعادة جثمان ابنه. تتحول لحظة العداء إلى مشهد إنساني عن الحداد والرحمة.\n\nأما الأوديسة فتتابع رحلة أوديسيوس الطويلة إلى موطنه إيثاكا بعد سقوط طروادة. يواجه العملاق بوليفيموس، وعواصف البحر، والساحرة سيرسي، وصفارات الحوريات، وإغراءات تؤخر عودته. يستخدم الذكاء والصبر بقدر ما يستخدم القوة.\n\nوعندما يصل أخيراً إلى إيثاكا متنكراً، يجد خاطبين يضغطون على زوجته بينيلوبي ويستهلكون ممتلكاته. يكشف هويته ويستعيد بيته. تجمع الملحمتان بين الحرب والرحلة والحنين والوفاء وثمن الغرور."], "نوستراداموس": ["فرنسا في القرن السادس عشر — تاريخ التنبؤات", "كان ميشيل دي نوسترادام، المعروف بنوستراداموس، طبيباً ومنجماً فرنسياً عاش في القرن السادس عشر. نشر سنة 1555 مجموعة من المقاطع الشعرية الرباعية الغامضة التي جمعها في كتاب اشتهر باسم «النبوءات».\n\nتستخدم المقاطع صوراً وإشارات إلى مدن وحروب وحكام وكوارث، لكنها لا تقدم عادة تواريخ واضحة أو وصفاً مباشراً يسهل اختباره. لهذا وجد القراء اللاحقون فيها مجالاً واسعاً للتأويل، وربطوا أبياتها بأحداث وقعت بعد زمنه.\n\nتنتشر قصص تزعم أنه تنبأ بحروب وثورات وكوارث بعينها، لكن كثيراً من هذه المطابقات يعتمد على ترجمة حرة أو اقتطاع أبيات من سياقها أو تفسيرها بعد وقوع الحدث. كما تنتشر اقتباسات منسوبة إليه لا تثبت في نصوصه الأصلية.\n\nتُدرس شهرته اليوم بوصفها ظاهرة في تاريخ الثقافة والتنجيم والتأويل، لا دليلاً علمياً على القدرة على معرفة المستقبل. والتمييز المهم هو بين النص التاريخي الأصلي والتفسيرات التي أضيفت إليه لاحقاً."], "جول فيرن والخيال العلمي": ["أوروبا في القرن التاسع عشر — أدب الخيال العلمي", "كتب جول فيرن روايات جعلت المعرفة العلمية والجغرافيا والهندسة مادة للمغامرة. في «عشرون ألف فرسخ تحت البحار» يتعرف القراء إلى القبطان نيمو وغواصته نوتيلوس، وفي «رحلة إلى مركز الأرض» يخوض أبطال الرواية رحلة خيالية عبر باطن الكوكب.\n\nوفي «حول العالم في ثمانين يوماً» يقبل فيلياس فوغ رهانا يبدو مستحيلاً، وينطلق مع خادمه باسبارتو في رحلة تعتمد على وسائل النقل الحديثة في عصره، من القطارات والسفن إلى التخطيط الدقيق للوقت. تصبح الرحلة اختباراً للثقة والمثابرة وتبدل العالم بفعل التكنولوجيا.\n\nاستند فيرن إلى معارف عصره، ثم أطلق خياله ليتصور آلات ورحلات ومغامرات لم تكن متاحة آنذاك. بعض أفكاره تشبه تقنيات ظهرت لاحقاً، لكن ذلك لا يجعل الروايات نبوءات علمية حرفية؛ إنها أدب يستكشف الإمكانات والأسئلة التي تثيرها المعرفة.\n\nتكمن أهمية أعماله في الجمع بين التشويق والفضول العلمي، وفي تشجيع القارئ على تخيل العالم بوصفه مجالاً للاكتشاف."]};
 function mountMythology(){
@@ -2121,7 +2158,16 @@ const animals=[
 {cat:'أرانب',name:'الأرانب',desc:'مكان هادئ جيد التهوية ومظلل، مع حماية من الحر الشديد والرطوبة والتيارات الهوائية.',feed:'تبن أو دريس جيد وعلف حبيبي مخصص وماء نظيف باستمرار. أي تغيير في العلف يكون تدريجياً.',care:'نظفي الأقفاص بانتظام وراقبي البراز والشهية والأسنان. تجنبي الإمساك بالأرانب من الأذنين، واطلبي فحصاً بيطرياً عند توقف الأكل أو الإخراج.'}
 ];
 function card(title,meta,body,extra,label){const e=document.createElement('article');e.className='practical-card';const h=document.createElement('h3');h.textContent=title;const m=document.createElement('div');m.className='practical-meta';m.textContent=meta;const p=document.createElement('p');p.textContent=body;e.append(h,m,p);if(extra){const x=document.createElement('p');x.textContent=extra;e.append(x)}if(label){const l=document.createElement('div');l.className='practical-meta';l.textContent=label;e.append(l)}return e}
-function setup(data,gridId,searchId,filtersId,kind){const grid=document.getElementById(gridId),search=document.getElementById(searchId),filters=document.getElementById(filtersId);if(!grid)return;let active='الكل';const cats=['الكل',...new Set(data.map(x=>x.cat))];cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c==='الكل'?'active':'';b.addEventListener('click',()=>{active=c;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));draw()});filters.append(b)});function draw(){const q=(search.value||'').toLocaleLowerCase('ar');grid.replaceChildren();data.filter(x=>(active==='الكل'||x.cat===active)&&JSON.stringify(x).toLocaleLowerCase('ar').includes(q)).forEach(x=>{if(kind==='recipe')grid.append(card(x.name,x.cat+' · '+x.time,x.desc,x.steps,x.tip));else if(kind==='plant')grid.append(card(x.name,x.cat+' · موعد تقريبي: '+x.season,x.steps,'', ''));else grid.append(card(x.name,x.cat,x.desc,'التغذية: '+x.feed,'العناية: '+x.care))});if(!grid.children.length){const p=document.createElement('p');p.className='hint';p.textContent='لا توجد نتائج مطابقة.';grid.append(p)}}search.addEventListener('input',draw);draw()}
+function setup(data,gridId,searchId,filtersId,kind){const grid=document.getElementById(gridId),search=document.getElementById(searchId),filters=document.getElementById(filtersId);if(!grid)return;
+ if((kind==='recipe'||kind==='animal')&&filters){
+  const label=document.createElement('label');label.textContent=kind==='recipe'?'اختر الوصفة لعرض المقادير وطريقة التحضير':'اختر الحيوان أو الطائر لعرض دليل التربية';label.style.display='block';label.style.fontWeight='800';label.style.margin='8px 0';
+  const select=document.createElement('select');select.className='section-index-select';select.innerHTML='<option value="">اختر موضوعاً من القائمة...</option>';
+  [...new Set(data.map(x=>x.cat))].forEach(cat=>{const group=document.createElement('optgroup');group.label=cat;data.filter(x=>x.cat===cat).forEach((item)=>{const o=document.createElement('option');o.value=item.name;o.textContent=item.name;group.append(o)});select.append(group)});
+  filters.replaceChildren(label,select);
+  function show(){grid.replaceChildren();const q=(search?.value||'').toLocaleLowerCase('ar');const item=data.find(x=>x.name===select.value);if(!item||!JSON.stringify(item).toLocaleLowerCase('ar').includes(q)){const p=document.createElement('p');p.className='hint';p.textContent=item?'لا توجد نتائج مطابقة لعبارة البحث.':'اختر موضوعاً من القائمة لتظهر تفاصيله هنا.';grid.append(p);return;}if(kind==='recipe')grid.append(card(item.name,item.cat+' · '+item.time,item.desc,item.steps,item.tip));else grid.append(card(item.name,item.cat,item.desc,'التغذية: '+item.feed,'العناية: '+item.care))}
+  select.addEventListener('change',show);search?.addEventListener('input',show);show();return;
+ }
+ let active='الكل';const cats=['الكل',...new Set(data.map(x=>x.cat))];cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c==='الكل'?'active':'';b.addEventListener('click',()=>{active=c;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));draw()});filters?.append(b)});function draw(){const q=(search?.value||'').toLocaleLowerCase('ar');grid.replaceChildren();data.filter(x=>(active==='الكل'||x.cat===active)&&JSON.stringify(x).toLocaleLowerCase('ar').includes(q)).forEach(x=>{if(kind==='plant')grid.append(card(x.name,x.cat+' · موعد تقريبي: '+x.season,x.steps,'', ''));else grid.append(card(x.name,x.cat,x.desc,'التغذية: '+x.feed,'العناية: '+x.care))});if(!grid.children.length){const p=document.createElement('p');p.className='hint';p.textContent='لا توجد نتائج مطابقة.';grid.append(p)}}search?.addEventListener('input',draw);draw()}
 
 
 const satelliteTransponders={
@@ -2254,16 +2300,44 @@ setup(recipes,'recipeGrid','recipeSearch','recipeFilters','recipe');
 })();
 setup(animals,'animalGrid','animalSearch','animalFilters','animal');
 
-// A compact contents selector is added to content sections so visitors can jump directly to a topic.
+// SHARAF v57 — convert multi-topic sections into dropdown-driven topic views.
 (function addSectionContentsMenus(){
- const ids=['news','rates','products','history','calc','convert','knowledge','matches','prayer','wisdom','shamcash','services','telecom','satellite','assistant','education','mythology','poetry','humanhistory','secrets','folktales','recipes','planting','livestock','backup','notifications','more'];
- ids.forEach(id=>{const panel=document.getElementById(id);if(!panel)return;const card=panel.querySelector(':scope > .card');if(!card)return;
-  const headings=[...card.querySelectorAll('h3')].filter(h=>h.textContent.trim()&&!h.closest('.practical-card')&&!h.closest('.culture-card'));
-  if(headings.length<2)return;
-  const wrap=document.createElement('div');wrap.className='section-index-wrap no-print';const label=document.createElement('label');label.textContent='📚 فهرس محتويات القسم — اختر الموضوع';const select=document.createElement('select');select.className='section-index-select';const first=document.createElement('option');first.value='';first.textContent='اختر موضوعاً للانتقال إليه...';select.append(first);
-  headings.forEach((h,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=h.textContent.trim();select.append(opt);h.id=h.id||('sharaf-'+id+'-topic-'+i)});
-  select.addEventListener('change',()=>{const h=headings[Number(select.value)];if(h){h.scrollIntoView({behavior:'smooth',block:'start'});h.classList.add('section-index-highlight');setTimeout(()=>h.classList.remove('section-index-highlight'),1500)}});
-  wrap.append(label,select);const h2=card.querySelector('h2');if(h2&&h2.nextSibling)h2.parentNode.insertBefore(wrap,h2.nextSibling);else card.prepend(wrap);
+ const ids=['news','rates','products','history','calc','convert','knowledge','matches','prayer','wisdom','shamcash','services','telecom','satellite','education','mythology','poetry','humanhistory','secrets','folktales','recipes','planting','livestock','backup','notifications','more'];
+ ids.forEach(id=>{
+  const panel=document.getElementById(id);if(!panel)return;
+  const card=panel.querySelector(':scope > .card');if(!card)return;
+  // Work on heading groups that share a parent; keep the section title and introductory text visible.
+  const parents=[card,...card.querySelectorAll('div,section,article')];
+  let built=false;
+  parents.forEach(parent=>{
+   if(parent.closest('.practical-card,.culture-card,.news-item,.edu-path,.portal-card,.section-index-wrap'))return;
+   const children=[...parent.children];
+   const hs=children.filter(el=>/^H[23]$/.test(el.tagName)&&el.textContent.trim());
+   if(hs.length<2)return;
+   // The first H2 is usually the section title, not a topic.
+   let topics=hs;
+   if(parent===card&&hs[0].tagName==='H2')topics=hs.slice(1);
+   if(topics.length<2)return;
+   const groups=[];
+   topics.forEach((heading)=>{
+    const nodes=[];let node=heading.nextElementSibling;
+    while(node&&!topics.includes(node)){const next=node.nextElementSibling;nodes.push(node);node=next}
+    if(!nodes.length)return;
+    const wrap=document.createElement('div');wrap.className='sharaf-topic-panel';wrap.hidden=true;
+    heading.parentNode.insertBefore(wrap,heading);wrap.append(heading,...nodes);
+    groups.push({title:heading.textContent.trim(),wrap});
+   });
+   if(groups.length<2)return;
+   const menu=document.createElement('div');menu.className='section-index-wrap no-print';
+   const label=document.createElement('label');label.textContent='📚 اختر الموضوع لعرض تفاصيله';
+   const select=document.createElement('select');select.className='section-index-select';
+   const first=document.createElement('option');first.value='';first.textContent='اختر موضوعاً من القائمة...';select.append(first);
+   groups.forEach((g,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=g.title;select.append(o)});
+   const hint=document.createElement('p');hint.className='hint';hint.textContent='تظهر تفاصيل الموضوع الذي تختاره فقط.';hint.style.margin='8px 0 0';
+   select.addEventListener('change',()=>groups.forEach((g,i)=>{g.wrap.hidden=select.value!==String(i)}));
+   menu.append(label,select,hint);parent.insertBefore(menu,groups[0].wrap);built=true;
+  });
+  // Existing single-topic sections need no artificial menu.
  });
 })();
 })();
