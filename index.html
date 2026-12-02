@@ -1410,8 +1410,8 @@ footer{
 
 
 <style id="sharaf-v97-personal-tools-style">
-/* v97: additive personal workspace; intentionally isolated from existing page layout */
-#sharafV97Launcher{position:fixed;z-index:1200;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:54px;height:54px;border:1px solid #7eb8f3;border-radius:50%;background:linear-gradient(145deg,#1768b5,#0b2e56);color:#fff;font-size:23px;box-shadow:0 5px 20px #06172c55;cursor:pointer}
+/* v98: move personal workspace launcher below notifications; keep all v97 tools intact */
+#sharafV97Launcher{position:relative;z-index:1200;left:auto;bottom:auto;flex:0 0 55px;width:55px;height:55px;min-width:55px;padding:0;border:1px solid #39b9ef;border-radius:50%;background:linear-gradient(145deg,#1768b5,#0b2e56);color:#fff;font-size:23px;box-shadow:0 0 12px #008cff44;cursor:pointer;display:grid;place-items:center}
 #sharafV97Panel{position:fixed;z-index:1201;left:12px;bottom:calc(82px + env(safe-area-inset-bottom));width:min(410px,calc(100vw - 24px));max-height:min(76vh,720px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#14243a);border:1px solid var(--line,#d7e2f0);border-radius:18px;box-shadow:0 18px 55px #06172c55;overflow:hidden;direction:rtl}
 #sharafV97Panel[hidden]{display:none!important}
 #sharafV97Panel .v97-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:linear-gradient(120deg,#0b2e56,#1768b5);color:#fff}
@@ -1432,7 +1432,7 @@ footer{
 #sharafV97Panel .v97-action{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 9px;font-size:12px}
 #sharafV97Panel .v97-empty{padding:20px 8px;text-align:center;color:var(--muted);font-size:13px}
 #sharafV97Panel .v97-save{background:#1768b5;color:white;border:0;border-radius:9px;padding:9px 13px;font-weight:700;margin-top:8px}
-@media(max-width:480px){#sharafV97Launcher{left:12px;bottom:calc(14px + env(safe-area-inset-bottom))}#sharafV97Panel{left:8px;bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100vw - 16px);max-height:78vh}}
+@media(max-width:480px){#sharafV97Panel{left:8px;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100vw - 16px);max-height:78vh}}
 @media print{#sharafV97Launcher,#sharafV97Panel{display:none!important}}
 </style>
 
@@ -1448,6 +1448,7 @@ footer{
     <div class="top-actions no-print">
       <button type="button" class="top-icon" id="sideMenuToggle" aria-label="فتح القائمة الجانبية" aria-expanded="false">☰</button>
       <button type="button" class="top-icon notification" data-tab="notifications" aria-label="الإشعارات" title="مركز الإشعارات">🔔</button>
+      <button id="sharafV97Launcher" class="top-icon sharaf-workspace-launcher no-print" type="button" aria-label="فتح مكتب شرف الشخصي" title="مكتب شرف الشخصي">✦</button>
     </div>
   </div>
   <div class="ratebox">
@@ -3844,7 +3845,7 @@ refreshOfficialMetals();
 })();
 </script>
 
-<button id="sharafV97Launcher" class="no-print" type="button" aria-label="فتح مكتب شرف الشخصي" title="مكتب شرف الشخصي">✦</button>
+<!-- v98: launcher is now placed beneath the notification bell in the header -->
 <aside id="sharafV97Panel" class="no-print" hidden aria-label="مكتب شرف الشخصي">
  <div class="v97-head"><strong>✦ مكتب شرف الشخصي</strong><button class="v97-close" id="sharafV97Close" type="button" aria-label="إغلاق">×</button></div>
  <div class="v97-tabs" role="tablist" aria-label="أدوات المكتب">
