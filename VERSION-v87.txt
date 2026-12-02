@@ -1,6 +1,0 @@
-Sharaf Platform v87
-
-Dashboard layout correction:
-- Weather, date and fuel ticker cards remain side by side on mobile.
-- Main section tiles use a larger two-column mobile layout.
-- Existing sections, colors, navigation and features are preserved.
