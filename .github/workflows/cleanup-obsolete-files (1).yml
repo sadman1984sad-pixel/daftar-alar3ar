@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_cleanup:
-        description: "Confirm deletion of obsolete files"
+        description: "Confirm cleanup"
         required: true
         type: choice
         options:
@@ -35,32 +35,55 @@ jobs:
           import re
 
           root = Path(".")
+          protected = {
+              "index.html",
+              "service-worker.js",
+              "manifest.webmanifest",
+              "VERSION.txt",
+              "INSTALL-AR.txt",
+              "README-AR.txt",
+              "README.txt",
+              "FONT-LINK.txt",
+          }
+
           patterns = [
               r"README-v\d+-AR\.txt",
               r"VERSION-v\d+\.txt",
               r"Sharaf-platform-v\d+.*\.zip",
               r"legacy-file-\d+\.txt",
+              r"تعليمات-v\d+(?:\.\d+)?\.txt",
+              r"تعليمات-النقل-اليدوي-v\d+\.txt",
+              r"تعليمات-التطبيق\.txt",
           ]
 
+          bad_markers = ("Γò", "╪", "鈺", "鬲")
           removed = []
 
           for p in root.iterdir():
-              if not p.is_file():
+              if not p.is_file() or p.name in protected:
                   continue
 
-              if any(re.fullmatch(x, p.name, re.I) for x in patterns):
+              obsolete = any(
+                  re.fullmatch(x, p.name, re.I)
+                  for x in patterns
+              )
+
+              garbled = (
+                  p.suffix.lower() == ".txt"
+                  and any(x in p.name for x in bad_markers)
+              )
+
+              old_cache = p.name == "service-worker-cache-line.txt"
+
+              if obsolete or garbled or old_cache:
                   p.unlink()
                   removed.append(p.name)
 
-          if (root / "service-worker-cache-line.txt").is_file():
-              (root / "service-worker-cache-line.txt").unlink()
-              removed.append("service-worker-cache-line.txt")
-
-          print("Removed files:", len(removed))
+          print("Removed:", len(removed))
           for name in removed:
               print(name)
 
-          print("Application files and folders preserved.")
+          print("Application files preserved.")
           PY
 
       - name: Skip cleanup
@@ -74,6 +97,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Clean obsolete Sharaf release files"
+            git commit -m "Clean obsolete Sharaf files"
             git push origin main
+          else
+            echo "No obsolete files found."
           fi
