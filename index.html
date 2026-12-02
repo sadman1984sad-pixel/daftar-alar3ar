@@ -1632,6 +1632,7 @@ body > header .top-actions #sideMenuToggle {
       <button type="button" class="dashboard-tile" data-tab="services"><span>⚙️</span><strong>أدوات وخدمات</strong><small>حاسبة · تحويلات · QR</small></button>
       <button type="button" class="dashboard-tile" data-tab="more"><span>▦</span><strong>أقسام أخرى</strong><small>المزيد من خدمات شرف</small></button>
       <button type="button" class="dashboard-tile" data-tab="cinema"><span>🎬</span><strong>سينما شرف</strong><small>الأفلام والمسلسلات العالمية والعربية</small></button>
+      <button type="button" class="dashboard-tile" data-tab="sharafmap"><span>🗺️</span><strong>خريطة شرف</strong><small>موقعك والمسافات والطرق</small></button>
     </div>
 
     <div class="dashboard-panels">
@@ -2060,6 +2061,30 @@ body > header .top-actions #sideMenuToggle {
       <button type="button" id="ecoCalcBusiness">احسب سعر البيع والإجمالي</button><div class="result" id="ecoBusinessResult" aria-live="polite">أدخل التكلفة لحساب السعر المقترح.</div>
     </div>
     <div class="card"><h3>🔐 الخصوصية والحدود</h3><p class="hint">الإعلانات والسجلات الزراعية وخط أساس المؤشر تحفظ محلياً في متصفح هذا الجهاز. لا يوجد في هذا الإصدار حساب مستخدم أو نشر عام أو مزامنة سحابية. لا تدخل بيانات شخصية أو مالية حساسة في الإعلانات. ستضاف المشاركة العامة بعد تجهيز خادم آمن ومراجعة المحتوى.</p></div>
+  </section>
+
+
+  <section id="sharafmap" class="panel">
+    <div class="card sharaf-map-card">
+      <h2>🗺️ خريطة شرف — موقعك وطريقك</h2>
+      <p class="hint">استخدم GPS لتحديد موقعك الحالي، ثم أدخل الوجهة لفتح المسار الفعلي والبدائل ووقت الوصول في خرائط Google. لا يتم طلب موقعك إلا عند ضغط الزر.</p>
+      <div class="map-actions"><button type="button" id="sharafLocate">📍 تحديد موقعي الحالي</button><span id="sharafGpsStatus" class="hint" aria-live="polite">لم يتم طلب الموقع بعد.</span></div>
+      <div class="grid2">
+        <div><label for="sharafMapOrigin">نقطة الانطلاق</label><input id="sharafMapOrigin" placeholder="موقعي الحالي أو اكتب مكان الانطلاق"></div>
+        <div><label for="sharafMapDestination">الوجهة</label><input id="sharafMapDestination" placeholder="مدينة، قرية، حي أو عنوان محدد"></div>
+        <div><label for="sharafTravelMode">وسيلة التنقل</label><select id="sharafTravelMode"><option value="driving">🚗 قيادة</option><option value="walking">🚶 مشياً</option><option value="bicycling">🚴 دراجة</option><option value="transit">🚌 مواصلات عامة</option></select></div>
+      </div>
+      <div class="map-actions"><button type="button" id="sharafBuildRoute">🧭 احسب المسار داخل خريطة شرف</button><button type="button" id="sharafClearRoute" class="secondary">مسح المسار</button></div>
+      <div class="sharaf-map-keybox">
+        <label for="sharafMapsApiKey">مفتاح Google Maps Platform (يُحفظ على هذا الجهاز فقط)</label>
+        <div class="map-key-row"><input id="sharafMapsApiKey" type="password" autocomplete="off" placeholder="أدخل مفتاح API المقيّد لموقعك"><button type="button" id="sharafSaveMapsKey">حفظ المفتاح</button></div>
+        <small class="hint">يلزم تفعيل Maps JavaScript API وDirections API في مشروع Google Cloud، مع تقييد المفتاح بنطاق موقعك. لا تضع مفتاحاً غير مقيّد. <a href="https://console.cloud.google.com/google/maps-apis" target="_blank" rel="noopener">إعداد Google Maps Platform</a></small>
+      </div>
+      <div id="sharafMapDistance" class="result" aria-live="polite">أدخل نقطة الانطلاق والوجهة، ثم احسب المسار. ستظهر المسافة ومدة الرحلة والطرق البديلة هنا.</div>
+      <div id="sharafMapRoutes" class="sharaf-map-routes" aria-live="polite"></div>
+      <div class="sharaf-map-frame"><div id="sharafGoogleMap" role="application" aria-label="خريطة تفاعلية لمسار الرحلة"><div class="map-placeholder">🗺️<strong>خريطة شرف</strong><span>ستظهر الخريطة والمسارات هنا بعد إعداد مفتاح Google Maps وحساب الطريق.</span></div></div></div>
+      <p class="hint">تُحسب المسافات والمدد من خدمة Google للمسارات عند توافر الاتصال والمفتاح الصحيح. قد تتغير المدة حسب حركة المرور وتوفر البيانات. GPS يتطلب إذن الموقع واتصالاً آمناً HTTPS.</p>
+    </div>
   </section>
 
   <nav class="bottom-nav no-print" aria-label="التنقل الرئيسي">
@@ -4155,6 +4180,73 @@ refreshOfficialMetals();
  update();
 })();
 </script>
+
+
+<script id="sharaf-v108-map-script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const origin=$('sharafMapOrigin'),destination=$('sharafMapDestination'),mode=$('sharafTravelMode'),status=$('sharafGpsStatus'),distance=$('sharafMapDistance'),mapEl=$('sharafGoogleMap'),routesEl=$('sharafMapRoutes'),keyInput=$('sharafMapsApiKey');
+ if(!origin||!destination||!mode||!status||!distance||!mapEl||!routesEl||!keyInput)return;
+ const KEY_STORE='sharaf_google_maps_api_key_v1'; let coords=null,map=null,directionsService=null,renderers=[],routeData=[],activeRoute=0,loadingPromise=null;
+ const enc=s=>encodeURIComponent(String(s||'').trim());
+ function msg(t){distance.textContent=t;}
+ function modeName(){return ({driving:'القيادة',walking:'المشي',bicycling:'الدراجة',transit:'المواصلات العامة'})[mode.value]||'القيادة';}
+ function clearRenderers(){renderers.forEach(r=>r.setMap(null));renderers=[];}
+ function setPlaceholder(text){mapEl.innerHTML='<div class="map-placeholder">🗺️<strong>خريطة شرف</strong><span>'+text+'</span></div>';}
+ function loadGoogle(){
+   let savedKey='';try{savedKey=localStorage.getItem(KEY_STORE)||'';}catch(e){} const key=(keyInput.value||savedKey||'').trim();
+   if(!key){throw new Error('أدخل مفتاح Google Maps Platform أولاً.');}
+   if(window.google&&google.maps&&google.maps.DirectionsService)return Promise.resolve();
+   if(loadingPromise)return loadingPromise;
+   loadingPromise=new Promise((resolve,reject)=>{
+     const callback='__sharafMapsReady_'+Date.now(); let settled=false;
+     const timer=setTimeout(()=>{if(!settled){settled=true;delete window[callback];loadingPromise=null;reject(new Error('انتهت مهلة تحميل خرائط Google. تحقق من المفتاح والاتصال وتفعيل Maps JavaScript API.'));}},18000);
+     window[callback]=()=>{if(settled)return;settled=true;clearTimeout(timer);delete window[callback];resolve();};
+     const script=document.createElement('script');script.async=true;script.defer=true;
+     script.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);delete window[callback];loadingPromise=null;reject(new Error('تعذر تحميل Google Maps. تحقق من المفتاح وقيود النطاق والفوترة وواجهات API.'));};
+     script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&callback='+callback+'&v=weekly';
+     document.head.appendChild(script);
+   }); return loadingPromise;
+ }
+ function ensureMap(){if(!map){map=new google.maps.Map(mapEl,{center:coords?{lat:coords.lat,lng:coords.lng}:{lat:34.73,lng:36.71},zoom:12,mapTypeControl:true,fullscreenControl:true,streetViewControl:false,gestureHandling:'greedy'});directionsService=new google.maps.DirectionsService();}return map;}
+ function formatDuration(seconds){const m=Math.max(1,Math.round(seconds/60)),h=Math.floor(m/60),r=m%60;return h?`${h} ساعة${r?' و '+r+' دقيقة':''}`:`${m} دقيقة`;}
+ function renderRouteCards(){
+   routesEl.innerHTML='';
+   routeData.forEach((route,i)=>{
+     const leg=route.legs[0],d=leg.distance?.text||'—',t=leg.duration_in_traffic?.text||leg.duration?.text||'—';
+     const b=document.createElement('button');b.type='button';b.className='sharaf-route-option'+(i===activeRoute?' active':'');
+     const summary=route.summary||`المسار ${i+1}`;
+     b.innerHTML=`<strong>${i===0?'المسار المقترح':'المسار البديل '+i}</strong><span>${summary}</span><b>${d} · ${t}</b><small>${leg.start_address||''} ← ${leg.end_address||''}</small>`;
+     b.addEventListener('click',()=>selectRoute(i));routesEl.appendChild(b);
+   });
+ }
+ function selectRoute(i){activeRoute=i;clearRenderers();const renderer=new google.maps.DirectionsRenderer({map:ensureMap(),directions:window.__sharafLastDirections,routeIndex:i,suppressMarkers:false,preserveViewport:false,polylineOptions:{strokeColor:'#1687e8',strokeWeight:6,strokeOpacity:.9}});renderers.push(renderer);renderRouteCards();const r=routeData[i],leg=r.legs[0],dist=leg.distance?.text||'—',duration=leg.duration_in_traffic?.text||leg.duration?.text||'—';const steps=(leg.steps||[]).slice(0,5).map(x=>x.instructions.replace(/<[^>]*>/g,'')).join(' • ');msg(`المسافة: ${dist}  |  الوقت المتوقع: ${duration}  |  وسيلة التنقل: ${modeName()}  |  ${r.summary||'المسار '+(i+1)}. ${steps?'أول التعليمات: '+steps:''}`);}
+ async function calculate(){
+   const dest=destination.value.trim(),from=coords?{lat:coords.lat,lng:coords.lng}:origin.value.trim();
+   if(!dest){msg('يرجى إدخال الوجهة أولاً.');destination.focus();return;}
+   if(!from){msg('حدد موقعك عبر GPS أو اكتب نقطة الانطلاق.');origin.focus();return;}
+   const btn=$('sharafBuildRoute');btn.disabled=true;btn.textContent='جارٍ حساب المسار…';
+   try{
+     await loadGoogle();ensureMap();
+     directionsService.route({origin:from,destination:dest,travelMode:google.maps.TravelMode[mode.value.toUpperCase()],provideRouteAlternatives:true, drivingOptions:mode.value==='driving'?{departureTime:new Date(),trafficModel:google.maps.TrafficModel.BEST_GUESS}:undefined,unitSystem:google.maps.UnitSystem.METRIC},(result,code)=>{
+       btn.disabled=false;btn.textContent='🧭 احسب المسار داخل خريطة شرف';
+       if(code!=='OK'||!result){const explain=({ZERO_RESULTS:'لم يُعثر على طريق بين النقطتين بهذه الوسيلة.',NOT_FOUND:'تعذر العثور على إحدى النقطتين. جرّب كتابة العنوان بصورة أوضح.',REQUEST_DENIED:'رفضت Google الطلب. تحقق من المفتاح وتفعيل Directions API والفوترة وقيود النطاق.',OVER_QUERY_LIMIT:'تم تجاوز حد الطلبات مؤقتاً. حاول لاحقاً.',INVALID_REQUEST:'بيانات الانطلاق أو الوجهة غير صالحة.',UNKNOWN_ERROR:'حدث خطأ مؤقت أثناء حساب الطريق.'})[code]||'تعذر حساب الطريق: '+code;msg(explain);routesEl.innerHTML='';return;}
+       window.__sharafLastDirections=result;routeData=result.routes||[];activeRoute=0;if(!routeData.length){msg('لم تُرجع خدمة الخرائط أي مسار.');return;}renderRouteCards();selectRoute(0);
+     });
+   }catch(e){btn.disabled=false;btn.textContent='🧭 احسب المسار داخل خريطة شرف';msg(e.message||'تعذر تشغيل الخريطة.');}
+ }
+ $('sharafLocate')?.addEventListener('click',()=>{if(!navigator.geolocation){status.textContent='المتصفح لا يدعم تحديد الموقع.';return;}status.textContent='جارٍ طلب إذن الموقع من الجهاز…';navigator.geolocation.getCurrentPosition(pos=>{coords={lat:pos.coords.latitude,lng:pos.coords.longitude};origin.value=coords.lat.toFixed(6)+', '+coords.lng.toFixed(6);status.textContent='تم تحديد موقعك. دقة التقدير الحالية نحو '+Math.round(pos.coords.accuracy||0)+' متر.';if(map){map.setCenter(coords);map.setZoom(15);}msg('تم تحديد موقع الانطلاق. أدخل الوجهة واضغط «احسب المسار».');},err=>{status.textContent=({1:'لم تسمح بإذن الموقع. فعّل إذن الموقع للمتصفح ثم أعد المحاولة.',2:'تعذر تحديد الموقع حالياً. تحقق من GPS والاتصال.',3:'انتهت مهلة تحديد الموقع. حاول مجدداً في مكان مفتوح.'})[err.code]||'تعذر تحديد الموقع.';},{enableHighAccuracy:true,timeout:20000,maximumAge:30000});});
+ $('sharafBuildRoute')?.addEventListener('click',calculate);
+ $('sharafSaveMapsKey')?.addEventListener('click',()=>{const k=keyInput.value.trim();if(!k){msg('أدخل مفتاح API قبل الحفظ.');return;}try{localStorage.setItem(KEY_STORE,k);loadingPromise=null;msg('حُفظ المفتاح على هذا الجهاز. اضغط «احسب المسار» لتحميل الخريطة.');}catch(e){msg('تعذر حفظ المفتاح في تخزين المتصفح.');}});
+ $('sharafClearRoute')?.addEventListener('click',()=>{clearRenderers();routeData=[];routesEl.innerHTML='';window.__sharafLastDirections=null;msg('تم مسح المسار. يمكنك إدخال وجهة جديدة.');});
+ try{keyInput.value=localStorage.getItem(KEY_STORE)||'';}catch(e){}
+ if(!keyInput.value){setPlaceholder('أضف مفتاح Google Maps Platform لتفعيل الخريطة التفاعلية وحساب المسافات والوقت والطرق البديلة داخل المنصة.');}
+})();
+</script>
+
+<style id="sharaf-v108-map-styles">
+.sharaf-map-card .map-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.sharaf-map-card .map-actions .hint{margin:0;flex:1;min-width:180px}.sharaf-map-frame{width:100%;height:clamp(300px,58vh,560px);overflow:hidden;border-radius:18px;border:1px solid #1686c5;background:#071a33;margin-top:14px}.sharaf-map-frame #sharafGoogleMap{width:100%;height:100%}.sharaf-map-card input,.sharaf-map-card select{width:100%}.sharaf-map-keybox{padding:13px;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.map-key-row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.map-key-row input{flex:1;min-width:190px}.map-key-row button{white-space:nowrap}.sharaf-map-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.sharaf-route-option{display:flex;flex-direction:column;gap:6px;text-align:right;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.sharaf-route-option.active{border:2px solid #1687e8;background:var(--soft)}.sharaf-route-option span,.sharaf-route-option small{color:var(--muted);font-size:12px}.sharaf-route-option b{color:#1687e8}.map-placeholder{height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;color:#dcecff;background:radial-gradient(ellipse at center,#153e68,#071a33 72%)}.map-placeholder strong{font-size:22px}.map-placeholder span{max-width:440px;color:#b9cde3;line-height:1.8}@media(max-width:520px){.sharaf-map-card .map-actions button{width:100%}.sharaf-map-frame{height:390px}.map-key-row button{width:100%}.sharaf-map-routes{grid-template-columns:1fr}}
+</style>
 
 </html>
 
