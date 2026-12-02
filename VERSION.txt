@@ -1,5 +1,5 @@
-Sharaf Platform v112 — Phase II: Expanded Historical Encyclopedia
+Sharaf Platform v113 — World Religions & Prophets Encyclopedia
 Built: 2026-12-02
-Base: v111
-History: 88 chronological stations from prehistory to contemporary history. Added 37 new regional dossiers, including a source-linked Syria transition update through November 2026 with expanded geography, rulers, conflicts, key figures, rare stories, economy, culture, knowledge, historical caveats, and direct source links. New quick-focus paths for Syria and the Levant, ancient empires, Africa, the Americas, trade routes, and contemporary history.
+Base: v112
+History: Preserves the 88 chronological stations from v112. Added a comparative world religions encyclopedia with 53 chronological dossiers spanning prehistoric ritual evidence, Mesopotamia, Egypt, Abrahamic traditions, South and East Asian religions, ancient Mediterranean traditions, African and Indigenous traditions, modern religions, comparative religion, Orientalism, atheism, agnosticism, secularism, and contemporary cognitive approaches. Includes two-way contextual navigation between religion dossiers and world history, filters, source links, and methodological distinctions between faith traditions, historical evidence, and scholarly hypotheses.
 Map: Leaflet + OpenStreetMap tiles + Photon geocoding + OpenStreetMap-based routing service.
