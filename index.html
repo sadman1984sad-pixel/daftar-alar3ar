@@ -6,11 +6,12 @@
 <meta name="theme-color" content="#1456a0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
+<link rel="apple-touch-icon" href="./icon-sharaf-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<title>منصة شرف | نافذتك إلى العالم</title>
+<title>شرف – نافذتك إلى العالم</title>
 <style>
 :root{--blue:#102f59;--blue2:#1768b5;--bg:#edf3fb;--card:#fff;--ink:#14243a;--muted:#657891;--line:#d7e2f0;--red:#b42318;--soft:#e5effb}
 body[data-theme="dark"]{--blue:#071a33;--blue2:#155da5;--bg:#07111f;--card:#101f34;--ink:#edf4ff;--muted:#a9bbd3;--line:#263b58;--soft:#142d4b}
@@ -1486,8 +1487,27 @@ body > header .top-actions #sideMenuToggle {
   body > header .top-actions #sideMenuToggle { top: 12px !important; right: 12px !important; }
 }
 </style>
+
+<style id="sharaf-v104-offline-status-style">
+#sharafV104OfflineNotice{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);z-index:1450;width:max-content;
+  max-width:calc(100vw - 28px);padding:9px 14px;border-radius:14px;
+  border:1px solid #39b9ef;background:#082b4bef;color:#f4f9ff;
+  box-shadow:0 8px 24px #0007;font:700 12px/1.55 Tahoma,Arial,sans-serif;
+  text-align:center;direction:rtl;display:none;pointer-events:none
+}
+#sharafV104OfflineNotice[hidden]{display:none!important}
+#sharafV104OfflineNotice strong{color:#70dcff}
+</style>
+
 </head>
 <body>
+
+<div id="sharafV104OfflineNotice" role="status" aria-live="polite" hidden>
+  <strong>وضع عدم الاتصال</strong> — تعمل المنصة بالبيانات المحفوظة؛ تحديث الأخبار والأسعار والخدمات المباشرة يحتاج إلى الإنترنت.
+</div>
+
 <header>
   <div class="brand-head">
     <img class="brand-logo" src="./sharaf-founder-logo.png?v=73" alt="شعار عبد الرحمن شرف" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high">
@@ -3997,10 +4017,14 @@ refreshOfficialMetals();
    else{
      const note=read(KEYS.notes,'');
      body.innerHTML='<div class="v97-hint">ملاحظاتك خاصة بهذا الجهاز ولا تُرسل إلى أي خادم.</div><textarea id="sharafV97Notes" placeholder="اكتب ملاحظاتك أو أفكارك هنا...">'+esc(note)+'</textarea><button class="v97-save" id="sharafV97SaveNotes" type="button">حفظ الملاحظات</button><span id="sharafV97NoteStatus" class="v97-hint" aria-live="polite"></span>';
-     $('sharafV97SaveNotes').addEventListener('click',()=>{$('sharafV97NoteStatus').textContent=write(KEYS.notes,$('sharafV97Notes').value)?'تم حفظ الملاحظات على هذا الجهاز.':'تعذر الحفظ؛ قد تكون مساحة التخزين ممتلئة.';});
+     let noteTimer=null;
+     const noteField=$('sharafV97Notes'),noteStatus=$('sharafV97NoteStatus');
+     const saveNote=()=>{const ok=write(KEYS.notes,noteField.value);noteStatus.textContent=ok?'تم حفظ الملاحظات على هذا الجهاز.':'تعذر الحفظ؛ قد تكون مساحة التخزين ممتلئة.';return ok;};
+     noteField.addEventListener('input',()=>{noteStatus.textContent='جارٍ حفظ التعديلات…';clearTimeout(noteTimer);noteTimer=setTimeout(saveNote,450);});
+     $('sharafV97SaveNotes').addEventListener('click',()=>{clearTimeout(noteTimer);saveNote();});
    }
  }
- function openPanel(){panel.hidden=false;launcher.setAttribute('aria-expanded','true');render();}
+ function openPanel(){panel.hidden=false;launcher.setAttribute('aria-expanded','true');render();if(active==='search')setTimeout(()=>$('sharafV97Search')?.focus(),40);}
  function closePanel(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');}
  launcher.addEventListener('click',()=>panel.hidden?openPanel():closePanel());
  $('sharafV97Close').addEventListener('click',closePanel);
@@ -4017,6 +4041,22 @@ refreshOfficialMetals();
    const title=titleFor(el);if(title)addRecent({...itemFor(el),title});
  },true);
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPanel();active='search';render();$('sharafV97Search')?.focus();}if(e.key==='Escape'&&!panel.hidden)closePanel();});
+})();
+</script>
+
+
+<script id="sharaf-v104-offline-status">
+(()=>{
+ const notice=document.getElementById('sharafV104OfflineNotice');
+ if(!notice)return;
+ const update=()=>{
+   const offline=!navigator.onLine;
+   notice.hidden=!offline;
+   notice.style.display=offline?'block':'none';
+ };
+ window.addEventListener('online',update);
+ window.addEventListener('offline',update);
+ update();
 })();
 </script>
 
