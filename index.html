@@ -1346,6 +1346,64 @@ footer{
 }
 </style>
 <style id="sharaf-v91-market-prices">.sharaf-data-table{width:100%;border-collapse:collapse}.sharaf-data-table th,.sharaf-data-table td{padding:9px 8px;text-align:center;border-bottom:1px solid #1a5278;vertical-align:middle}.sharaf-data-table th{color:#55dff5;background:#08294a;white-space:nowrap}.sharaf-data-table td{color:#e9f7ff;line-height:1.6}.sharaf-data-table small{color:#9fc3dc;font-size:11px}.sharaf-data-table a{color:#55dff5;text-decoration:underline;white-space:nowrap}#officialPricesCard .hint,#officialMetalsCard .hint{line-height:1.8}@media(max-width:600px){.sharaf-data-table th,.sharaf-data-table td{padding:7px 5px;font-size:12px}}</style>
+
+<style id="sharaf-v93-wide-news-card">
+/* v93: give the home news carousel the full dashboard row */
+.dashboard-panels{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  direction:rtl!important;
+  width:100%!important;
+  gap:10px!important;
+  margin:14px 0!important;
+}
+.dashboard-panels>*{direction:rtl!important}
+.dashboard-panel.news-panel{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:14px!important;
+}
+.dashboard-news-heading h3{
+  font-size:clamp(16px,4.2vw,20px)!important;
+  line-height:1.4!important;
+}
+.dashboard-news-story{
+  width:100%!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  padding:14px!important;
+  text-align:right!important;
+}
+.dashboard-news-story strong{
+  font-size:clamp(16px,4.3vw,20px)!important;
+  line-height:1.65!important;
+  display:-webkit-box!important;
+  -webkit-line-clamp:3!important;
+  -webkit-box-orient:vertical!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+}
+.dashboard-news-story p{
+  font-size:clamp(13px,3.5vw,15px)!important;
+  line-height:1.7!important;
+  display:-webkit-box!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+}
+.dashboard-news-source{font-size:12px!important;line-height:1.5!important}
+.dashboard-news-controls{margin:10px 0 4px!important}
+.dashboard-news-dots{flex-wrap:wrap!important}
+@media(max-width:390px){
+  .dashboard-panel.news-panel{padding:11px!important}
+  .dashboard-news-story{padding:12px!important}
+  .dashboard-news-story strong{font-size:16px!important;line-height:1.55!important}
+  .dashboard-news-story p{font-size:13px!important;line-height:1.6!important}
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -1466,12 +1524,6 @@ footer{
     </div>
 
     <div class="dashboard-panels">
-      <div class="dashboard-panel exchange-panel">
-        <h3>💱 أسعار الصرف – حمص (السوق الموازي)</h3>
-        <div class="dashboard-rate-line"><b>سعر الصرف المعتمد</b><strong id="dashboardRate">—</strong></div>
-        <p>الذهب والفضة والعملات والأسعار التفصيلية</p>
-        <button type="button" data-tab="rates">عرض تفاصيل الأسعار ←</button>
-      </div>
       <div class="dashboard-panel news-panel" id="dashboardNewsPanel" aria-live="polite">
         <div class="dashboard-news-heading"><h3>📰 أبرز الأخبار</h3><span id="dashboardNewsCounter">تحديث تلقائي</span></div>
         <a class="dashboard-news-story" id="dashboardNewsStory" href="#news" target="_blank" rel="noopener noreferrer">
