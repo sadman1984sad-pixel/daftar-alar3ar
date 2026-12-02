@@ -4,3 +4,5 @@
 هذه الحزمة مبنية على لوحة الهاتف المصححة v88، مع تحديث ذاكرة التخزين المؤقت من v89.
 تم حذف بطاقة أوقات الصلاة من لوحة الصفحة الرئيسية. بقي قسم أوقات الصلاة المستقل متاحاً ضمن خدمات المنصة.
 تتضمن الحزمة ملفات التشغيل والأيقونات والصور وملف manifest وservice worker فقط، مع أدلة التثبيت والإصدار.
+
+Version 95 adds RT Arabic, TRT Arabic, Turkey Today and CNBC global business/economy news source filters.

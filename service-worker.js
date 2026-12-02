@@ -1,4 +1,4 @@
-const CACHE = "sharaf-platform-v93";
+const CACHE = "sharaf-platform-v95";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-sharaf-192.png", "./icon-sharaf-512.png", "./sharaf-transparent.png", "./sharaf-approved-emblem.png", "./sharaf-founder-logo.png", "./sharaf-world-header.jpg", "./sham-cash-qr.jpg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));

@@ -58,6 +58,10 @@ td .actions{display:flex;gap:5px}td button{padding:7px 9px;font-size:12px}
 .profit-positive{color:#15945b;font-weight:700}.section-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.section-tools>*{flex:1;min-width:130px}footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}.ratebox{grid-template-columns:1fr 1fr}header{padding-top:18px}}
 .news-list{display:grid;gap:10px;margin-top:12px}.news-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.news-item h3{font-size:15px;line-height:1.6;margin:0 0 7px}.news-item p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 8px}.news-meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:7px}.news-item a{color:var(--blue2);font-weight:700;text-decoration:none}.news-item a:hover{text-decoration:underline}#newsTabs{margin:12px 0;flex-wrap:nowrap}#newsTabs button{font-size:12px;padding:9px 11px}
+.news-source-heading{margin:15px 0 7px;font-size:14px;color:var(--muted)}
+.news-source-tabs{display:flex;gap:7px;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 9px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.news-source-tabs button{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px 12px;border:1px solid var(--line);border-radius:20px;background:var(--soft);color:var(--ink)}
+.news-source-tabs button.active{background:linear-gradient(135deg,#087fb9,#07547d);border-color:#35d8f3;color:#fff}
 @media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{display:none!important}#products.panel{display:block!important}.card{border:0;box-shadow:none;padding:0}.tablewrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:5px}}
 
 .match-versus{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:8px;align-items:center;text-align:center}.match-team{min-width:0}.team-profile-trigger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:116px;padding:9px 5px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}.team-crest{width:48px;height:48px;object-fit:contain}.team-country{font-size:19px;line-height:1.1}.team-profile-trigger strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}.team-profile-trigger small{font-size:10px;color:var(--muted);font-weight:400}.team-profile{margin-top:7px;padding:9px;border-radius:9px;background:var(--soft);border:1px solid var(--line);text-align:right;font-size:12px;line-height:1.8}.team-profile-content>strong{display:block;margin-bottom:5px;font-size:13px}.team-profile-facts{display:grid;gap:3px}.team-profile a{color:var(--primary,#2563eb);text-decoration:underline;font-weight:700}.match-score{font-size:19px;text-align:center}.match-state{margin:9px 0 0;font-weight:700}@media(max-width:380px){.match-versus{grid-template-columns:minmax(0,1fr) 55px minmax(0,1fr);gap:4px}.team-crest{width:40px;height:40px}.team-profile-trigger{min-height:108px}.team-profile-trigger strong{font-size:12px}}
@@ -2135,6 +2139,22 @@ footer{
         <button data-news="tech" type="button">💻 التكنولوجيا</button>
         <button data-news="sports" type="button">⚽ الرياضة</button>
       </div>
+      <h3 class="news-source-heading">المصادر الإخبارية</h3>
+      <div class="tabs news-source-tabs" id="newsSourceTabs" role="tablist" aria-label="اختر المصدر الإخباري">
+        <button data-news="all" type="button">🌐 جميع المصادر</button>
+        <button data-news="aljazeera" type="button">الجزيرة</button>
+        <button data-news="cnn_ar" type="button">CNN العربية</button>
+        <button data-news="alarabiya" type="button">العربية</button>
+        <button data-news="alhadath" type="button">الحدث</button>
+        <button data-news="france24" type="button">فرانس 24</button>
+        <button data-news="bbc_en" type="button">BBC English</button>
+        <button data-news="dw" type="button">دويتشه فيله</button>
+        <button data-news="almayadeen" type="button">الميادين</button>
+        <button data-news="rt_ar" type="button">روسيا اليوم RT</button>
+        <button data-news="trt_ar" type="button">TRT عربي</button>
+        <button data-news="turkey_today" type="button">تركيا اليوم</button>
+        <button data-news="cnbc_global" type="button">CNBC الاقتصاد العالمي</button>
+      </div>
       <div id="newsStatus" class="result" aria-live="polite">اضغط «تحديث الأخبار» لجلب أحدث العناوين.</div>
       <div id="newsList" class="news-list"></div>
       <p class="hint">الموجز يجمع عناوين من مصادر متعددة ولا يمثل جهة إخبارية مستقلة. تحقق من الخبر عبر المصدر الأصلي، وقد تختلف التغطية حسب توفر الخلاصات.</p>
@@ -2389,11 +2409,23 @@ const NEWS_FEEDS={
  arab:'(أخبار الوطن العربي OR الشرق الأوسط) (site:aljazeera.net OR site:alarabiya.net OR site:skynewsarabia.com OR site:asharq.com) when:2d',
  world:'(أخبار العالم) (site:bbc.com/arabic OR site:reuters.com OR site:dw.com OR site:france24.com/ar) when:2d',
  tech:'(التكنولوجيا OR الذكاء الاصطناعي) (site:techcrunch.com OR site:theverge.com OR site:technologyreview.com OR site:bbc.com/arabic) when:2d',
- sports:'(أخبار الرياضة OR كرة القدم) (site:beinsports.com OR site:fifa.com OR site:uefa.com OR site:kooora.com) when:2d'
+ sports:'(أخبار الرياضة OR كرة القدم) (site:beinsports.com OR site:fifa.com OR site:uefa.com OR site:kooora.com) when:2d',
+ aljazeera:'(أخبار OR عاجل OR سياسة OR اقتصاد) site:aljazeera.net when:2d',
+ cnn_ar:'(أخبار OR عاجل OR سياسة OR اقتصاد) site:arabic.cnn.com when:2d',
+ alarabiya:'(أخبار OR عاجل OR سياسة OR اقتصاد) site:alarabiya.net when:2d',
+ alhadath:'(أخبار OR عاجل OR سياسة OR اقتصاد) site:alhadath.net when:2d',
+ france24:'(أخبار OR عاجل OR سياسة OR اقتصاد) site:france24.com/ar when:2d',
+ bbc_en:'(world news OR breaking news OR politics OR business) (site:bbc.com/news OR site:bbc.co.uk/news) when:2d',
+ dw:'(أخبار OR سياسة OR اقتصاد) (site:dw.com/ar OR site:dw.com) when:2d',
+ almayadeen:'(أخبار OR عاجل OR سياسة OR اقتصاد) site:almayadeen.net when:2d',
+ rt_ar:'(أخبار OR عاجل OR سياسة OR اقتصاد OR روسيا) site:arabic.rt.com when:2d',
+ trt_ar:'(أخبار OR عاجل OR سياسة OR اقتصاد OR تركيا) site:trt.net.tr/ar when:2d',
+ turkey_today:'(أخبار OR عاجل OR سياسة OR اقتصاد OR تركيا) site:turkeytodey.com when:2d',
+ cnbc_global:'(global economy OR world markets OR business OR finance OR stocks OR energy) site:cnbc.com when:2d'
 };
-NEWS_FEEDS.all='(أخبار سوريا OR أخبار العالم OR أخبار عربية OR اقتصاد OR سياسة) (site:aljazeera.net OR site:alarabiya.net OR site:alhadath.net OR site:bbc.com/arabic OR site:bbc.com/news OR site:cnn.com OR site:rt.com OR site:france24.com/ar OR site:dw.com/ar OR site:sana.sy OR site:enabbaladi.net OR site:almodon.com) when:2d';
+NEWS_FEEDS.all='(أخبار سوريا OR أخبار العالم OR أخبار عربية OR اقتصاد OR سياسة OR world news) (site:aljazeera.net OR site:arabic.cnn.com OR site:alarabiya.net OR site:alhadath.net OR site:bbc.com/arabic OR site:bbc.com/news OR site:france24.com/ar OR site:dw.com/ar OR site:dw.com OR site:almayadeen.net OR site:sana.sy OR site:enabbaladi.net OR site:almodon.com OR site:arabic.rt.com OR site:trt.net.tr/ar OR site:turkeytodey.com OR site:cnbc.com) when:2d';
 let activeNews='syria';
-function newsRssUrl(key){const q=NEWS_FEEDS[key];return 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=ar&gl=SA&ceid=SA:ar'}
+function newsRssUrl(key){const q=NEWS_FEEDS[key],english=key==='bbc_en';return 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+(english?'&hl=en&gl=GB&ceid=GB:en':'&hl=ar&gl=SA&ceid=SA:ar')}
 function cleanNewsText(value){const d=document.createElement('div');d.innerHTML=String(value||'');return (d.textContent||d.innerText||'').replace(/\s+/g,' ').trim().slice(0,360)}
 function parseNewsXml(xml){const doc=new DOMParser().parseFromString(xml,'text/xml');if(doc.querySelector('parsererror'))throw Error('صيغة موجز الأخبار غير صالحة');return [...doc.querySelectorAll('item')].map(n=>({title:n.querySelector('title')?.textContent||'',link:n.querySelector('link')?.textContent||'',description:n.querySelector('description')?.textContent||'',pubDate:n.querySelector('pubDate')?.textContent||'',author:n.querySelector('source')?.textContent||'مصدر إخباري'})).filter(x=>x.title&&x.link)}
 async function fetchNewsItems(key){
