@@ -1,3 +1,5 @@
+Current release: v96 – news reading interaction fix; pauses rotation while interacting and suppresses the long-press context menu on the story link.
+
 منصة شرف – نافذتك إلى العالم
 الإصدار v90 – حزمة نشر كاملة ونظيفة
 

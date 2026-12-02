@@ -2480,13 +2480,22 @@ async function loadDashboardNews(){
 $('dashboardNewsPrev').onclick=()=>dashboardNewsStep(-1);
 $('dashboardNewsNext').onclick=()=>dashboardNewsStep(1);
 const dashboardNewsPanel=$('dashboardNewsPanel');
-dashboardNewsPanel.addEventListener('pointerenter',()=>dashboardNewsPaused=true);
-dashboardNewsPanel.addEventListener('pointerleave',()=>dashboardNewsPaused=false);
-dashboardNewsPanel.addEventListener('pointerdown',()=>dashboardNewsPaused=true);
-dashboardNewsPanel.addEventListener('pointerup',()=>dashboardNewsPaused=false);
-dashboardNewsPanel.addEventListener('pointercancel',()=>dashboardNewsPaused=false);
-dashboardNewsPanel.addEventListener('focusin',()=>dashboardNewsPaused=true);
-dashboardNewsPanel.addEventListener('focusout',()=>dashboardNewsPaused=false);
+let dashboardNewsResumeTimer=null;
+function pauseDashboardNewsForReading(ms=12000){
+ dashboardNewsPaused=true;
+ if(dashboardNewsResumeTimer)clearTimeout(dashboardNewsResumeTimer);
+ dashboardNewsResumeTimer=setTimeout(()=>{dashboardNewsPaused=false;dashboardNewsResumeTimer=null},ms);
+}
+dashboardNewsPanel.addEventListener('pointerenter',()=>{dashboardNewsPaused=true;if(dashboardNewsResumeTimer){clearTimeout(dashboardNewsResumeTimer);dashboardNewsResumeTimer=null}});
+dashboardNewsPanel.addEventListener('pointerleave',()=>{if(!dashboardNewsResumeTimer)dashboardNewsPaused=false});
+dashboardNewsPanel.addEventListener('pointerdown',()=>{dashboardNewsPaused=true;if(dashboardNewsResumeTimer){clearTimeout(dashboardNewsResumeTimer);dashboardNewsResumeTimer=null}});
+dashboardNewsPanel.addEventListener('pointerup',()=>pauseDashboardNewsForReading(12000));
+dashboardNewsPanel.addEventListener('pointercancel',()=>pauseDashboardNewsForReading(3000));
+dashboardNewsPanel.addEventListener('focusin',()=>{dashboardNewsPaused=true;if(dashboardNewsResumeTimer){clearTimeout(dashboardNewsResumeTimer);dashboardNewsResumeTimer=null}});
+dashboardNewsPanel.addEventListener('focusout',()=>pauseDashboardNewsForReading(8000));
+const dashboardNewsStory=$('dashboardNewsStory');
+dashboardNewsStory.addEventListener('click',()=>pauseDashboardNewsForReading(15000));
+dashboardNewsStory.addEventListener('contextmenu',event=>{event.preventDefault();pauseDashboardNewsForReading(15000)});
 loadDashboardNews();
 
 document.querySelectorAll('[data-news]').forEach(b=>b.onclick=()=>{activeNews=b.dataset.news;document.querySelectorAll('[data-news]').forEach(x=>x.classList.toggle('active',x===b));refreshNews()});
