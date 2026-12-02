@@ -1228,11 +1228,21 @@ footer{
 }
 </style>
 
+
+<style id="sharaf-v85-homs-fuel-ticker">
+.dashboard-info-row{align-items:stretch}
+.dashboard-info.fuel-ticker-card{border:1px solid #1687c7;background:linear-gradient(145deg,#0a3559,#061b35);box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004;min-width:0}
+.fuel-ticker-card .dash-big-icon{font-size:30px;color:#51dcf5}
+#sharafTickerLabel{display:block;color:#55dff5;font-weight:800;font-size:12px}
+#sharafTickerValue{display:block;color:#ffe16b;font-size:clamp(17px,4vw,22px);font-weight:900;line-height:1.45;overflow-wrap:anywhere}
+#sharafTickerMeta{display:block;color:#b6d3e8;font-size:10px;line-height:1.5}
+@media(max-width:600px){.dashboard-info-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dashboard-info.weather{grid-column:1/-1}.dashboard-info.date,.dashboard-info.fuel-ticker-card{min-height:94px;padding:9px 7px;gap:6px}.fuel-ticker-card .dash-big-icon{font-size:25px}}
+</style>
 </head>
 <body>
 <header>
   <div class="brand-head">
-    <img class="brand-logo" src="./sharaf-transparent.png?v=85" alt="شعار عبد الرحمن شرف" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high">
+    <img class="brand-logo" src="./sharaf-founder-logo.png?v=73" alt="شعار عبد الرحمن شرف" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high">
     <div class="brand-title">
       <h1><span>منصة</span> <b>شرف</b></h1>
       <p>نافذتك إلى العالم</p>
@@ -1328,23 +1338,11 @@ footer{
 <main>
   <section id="home" class="panel active sharaf-dashboard">
     <div class="dashboard-info-row">
-      <button type="button" class="dashboard-info dashboard-exchange" data-tab="rates" aria-label="فتح شاشة أسعار الصرف"><span class="dash-big-icon">💱</span><span><b>أسعار الصرف – حمص</b><small>السوق الموازي · اضغط للتفاصيل</small><strong id="dashboardRate" class="dashboard-top-rate">—</strong></span></button>
-      <div class="dashboard-info date"><span class="dash-big-icon">📅</span><span><b id="dashboardDate">منصة شرف</b><small id="dashboardHijri">نافذتك إلى العالم</small></span></div>
       <div class="dashboard-info weather"><span class="dash-big-icon" id="dashboardWeatherIcon">🌤️</span><span style="min-width:0;flex:1"><b>حالة الطقس الحالية</b><select id="dashboardWeatherCity" aria-label="اختر محافظتك"><option value="damascus">دمشق</option><option value="rif-dimashq">ريف دمشق</option><option value="homs">حمص</option><option value="hama">حماة</option><option value="aleppo">حلب</option><option value="latakia">اللاذقية</option><option value="tartus">طرطوس</option><option value="idlib">إدلب</option><option value="daraa">درعا</option><option value="sweida">السويداء</option><option value="deir-ez-zor">دير الزور</option><option value="raqqa">الرقة</option><option value="hasakah">الحسكة</option><option value="quneitra">القنيطرة</option></select><small id="dashboardWeatherSummary" aria-live="polite">جارٍ تحميل الطقس…</small></span></div>
-    </div>
-    <div class="dashboard-fuel-wrap" aria-label="أسعار المحروقات من الليرة اليوم">
-      <div class="dashboard-fuel-heading"><strong>⛽ أسعار المحروقات</strong><a href="https://sp-today.com/energy" target="_blank" rel="noopener">المصدر: الليرة اليوم ↗</a></div>
-      <div class="dashboard-fuel-grid" id="dashboardFuelGrid" aria-live="polite">
-        <div class="fuel-price-card"><b>بنزين أوكتان 90</b><strong>جارٍ جلب السعر…</strong><small>ليرة جديدة / ليتر</small></div>
-        <div class="fuel-price-card"><b>بنزين أوكتان 95</b><strong>جارٍ جلب السعر…</strong><small>ليرة جديدة / ليتر</small></div>
-        <div class="fuel-price-card"><b>المازوت</b><strong>جارٍ جلب السعر…</strong><small>ليرة جديدة / ليتر</small></div>
-        <div class="fuel-price-card"><b>الفيول</b><strong>غير متوفر في المصدر حالياً</strong><small>لن نعرض سعراً غير موثق</small></div>
-      </div>
-      <div class="dashboard-fuel-meta" id="dashboardFuelMeta">المصدر: ليرتي · بانتظار أول تحديث</div>
+      <div class="dashboard-info date"><span class="dash-big-icon">📅</span><span><b id="dashboardDate">منصة شرف</b><small id="dashboardHijri">نافذتك إلى العالم</small></span></div>
+      <div class="dashboard-info welcome fuel-ticker-card"><span class="dash-big-icon">⛽</span><span class="sharaf-ticker"><b>أسعار المحروقات في حمص</b><small id="sharafTickerLabel">تحديث تلقائي كل 3 ثوانٍ</small><strong id="sharafTickerValue" class="ticker-value" aria-live="polite">جارٍ تحميل الأسعار…</strong><small id="sharafTickerMeta">بنزين 90 ← بنزين 95 ← مازوت</small></span></div>
     </div>
 
-    <div class="portal-search-wrap dashboard-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="ابحث عن قسم أو خدمة..." aria-label="ابحث عن قسم أو خدمة"></div>
-    <p id="portalSearchStatus" class="portal-search-status" aria-live="polite">ابحث عن أي قسم أو خدمة في منصة شرف</p>
     <div class="dashboard-section-title"><h2>أقسام منصة شرف</h2><span>نافذتك إلى العالم</span></div>
     <div class="dashboard-services">
       <button type="button" class="dashboard-tile" data-tab="products"><span>🪙</span><strong>الأسعار</strong><small>إدارة المواد والمبيعات</small></button>
@@ -1360,6 +1358,22 @@ footer{
     </div>
 
     <div class="dashboard-panels">
+      <div class="dashboard-panel exchange-panel">
+        <h3>💱 أسعار الصرف – حمص (السوق الموازي)</h3>
+        <div class="dashboard-rate-line"><b>سعر الصرف المعتمد</b><strong id="dashboardRate">—</strong></div>
+        <p>الذهب والفضة والعملات والأسعار التفصيلية</p>
+        <button type="button" data-tab="rates">عرض تفاصيل الأسعار ←</button>
+      </div>
+      <div class="dashboard-panel prayer-panel">
+        <h3>🕌 أوقات الصلاة – حمص</h3>
+        <div class="prayer-mini"><span>الفجر</span><b data-copy-from="prFajr">—</b></div>
+        <div class="prayer-mini"><span>الشروق</span><b data-copy-from="prSunrise">—</b></div>
+        <div class="prayer-mini"><span>الظهر</span><b data-copy-from="prDhuhr">—</b></div>
+        <div class="prayer-mini"><span>العصر</span><b data-copy-from="prAsr">—</b></div>
+        <div class="prayer-mini"><span>المغرب</span><b data-copy-from="prMaghrib">—</b></div>
+        <div class="prayer-mini"><span>العشاء</span><b data-copy-from="prIsha">—</b></div>
+        <button type="button" data-tab="prayer">عرض أوقات الصلاة</button>
+      </div>
       <div class="dashboard-panel news-panel">
         <h3>📰 أبرز الأخبار</h3>
         <p>تابع آخر الأخبار السورية والعربية والعالمية والتقنية من قسم شرف الأخبار.</p>
@@ -1381,6 +1395,8 @@ footer{
 
     <details class="dashboard-all-sections">
       <summary>جميع أقسام وخدمات منصة شرف</summary>
+      <div class="portal-search-wrap dashboard-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="ابحث عن قسم أو خدمة..." aria-label="ابحث عن قسم أو خدمة"></div>
+      <p id="portalSearchStatus" class="portal-search-status" aria-live="polite">اختر أحد الأقسام للبدء</p>
       <div class="portal-main-grid" id="portalMainGrid">
         <button type="button" class="portal-card" data-tab="news" data-search="الأخبار سوريا العالم محلي دولي تكنولوجيا اقتصاد"><span class="portal-card-icon">📰</span><strong>شرف الأخبار</strong><small>سوريا والعالم وآخر المستجدات</small></button>
         <button type="button" class="portal-card" data-tab="rates" data-search="الاقتصاد الأسواق العملات الصرف الذهب الفضة أسعار"><span class="portal-card-icon">💱</span><strong>شرف الاقتصاد والأسواق</strong><small>العملات والذهب والأسعار</small></button>
@@ -2534,7 +2550,7 @@ if(portalSearch){
   const status=document.getElementById('portalSearchStatus');
   const empty=document.getElementById('portalNoResults');
   portalSearch.addEventListener('input',()=>{
-    const q=portalSearch.value.trim().toLocaleLowerCase('ar');const sectionDetails=portalSearch.closest('section')?.querySelector('.dashboard-all-sections');if(sectionDetails&&q)sectionDetails.open=true;let shown=0;
+    const q=portalSearch.value.trim().toLocaleLowerCase('ar');let shown=0;
     searchable.forEach(item=>{const hay=(item.dataset.search+' '+item.textContent).toLocaleLowerCase('ar');const match=!q||hay.includes(q);item.hidden=!match;if(match)shown++});
     empty.hidden=shown!==0;status.textContent=q?(shown+' نتيجة مطابقة'): 'اختر أحد الأقسام للبدء';
   });
@@ -3494,100 +3510,63 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  if(dashboard){let saved='damascus';try{saved=localStorage.getItem('sharafDashboardGovernorate')||'damascus'}catch(e){};dashboard.value=coords[saved]?saved:'damascus';dashboard.addEventListener('change',()=>setCity(dashboard.value));}
  if(detail){detail.addEventListener('change',()=>{const key=Object.keys(names).find(k=>names[k]===detail.value);if(key&&dashboard&&dashboard.value!==key){dashboard.value=key;try{localStorage.setItem('sharafDashboardGovernorate',key)}catch(e){};loadDashboardWeather(key)}})}
  if(dashboard){const key=dashboard.value; if(detail){const option=[...detail.options].find(o=>o.textContent.trim()===names[key]);if(option)detail.value=option.value;}loadDashboardWeather(key);setInterval(()=>loadDashboardWeather(),15*60*1000)}
- // Read the exact live values populated by the metals renderer; do not fabricate fuel prices.
+ // Homs rotating market/fuel ticker. Fuel values are read from Lira Today API;
+ // unavailable products (e.g. fuel oil when absent from the feed) are never guessed.
+ // The compact fuel card stays in the dashboard and rotates ONLY these three fuel types.
+ // Do not add exchange rates, gas cylinders, or fuel oil to this ticker.
  const ticker=[
-  ['سعر صرف الدولار',()=> $('activeRate')?.textContent||'غير متاح حالياً'],
-  ['الذهب عيار 24',()=> $('gold24Usd')?.textContent||'غير متاح حالياً'],
-  ['الذهب عيار 21',()=> $('gold21Usd')?.textContent||'غير متاح حالياً'],
-  ['الفضة',()=> $('silverUsd')?.textContent||'غير متاح حالياً'],
-  ['بنزين أوكتان 90',()=> $('fuel-90-value')?.textContent||'غير متاح حالياً'],['بنزين أوكتان 95',()=> $('fuel-95-value')?.textContent||'غير متاح حالياً'],['المازوت',()=> $('fuel-diesel-value')?.textContent||'غير متاح حالياً'],['الفيول',()=> $('fuel-oil-value')?.textContent||'غير متاح حالياً'],['النفط الخام',()=> 'غير متاح حالياً']
- ];let index=0;
- function updateTicker(){const label=$('sharafTickerLabel'),value=$('sharafTickerValue'),item=ticker[index%ticker.length];if(label)label.textContent=item[0];if(value){const v=String(item[1]()).trim();value.textContent=v&&v!=='—'?v:'غير متاح حالياً'}index++}
- updateTicker();setInterval(updateTicker,5000);
+  {label:'بنزين أوكتان 90',code:'benzine-90',unit:'ليرة جديدة / ليتر'},
+  {label:'بنزين أوكتان 95',code:'benzine-95',unit:'ليرة جديدة / ليتر'},
+  {label:'المازوت',code:'diesel',unit:'ليرة جديدة / ليتر'}
+ ];
+ let tickerIndex=0,energyPrices={},energyUpdatedAt='',energySourceState='جارٍ تحميل بيانات الليرة اليوم…';
+ const tickerCacheKey='sharafLiraTodayEnergyV86';
+ function formatTickerPrice(v){if(v===undefined||v===null||v===''||!Number.isFinite(Number(v)))return 'غير متاح حالياً';return Number(v).toLocaleString('en-US',{maximumFractionDigits:2})}
+ function renderRotatingTicker(){
+  const label=$('sharafTickerLabel'),value=$('sharafTickerValue'),meta=$('sharafTickerMeta');
+  const item=ticker[tickerIndex%ticker.length];if(label)label.textContent=item.label;
+  let shown='غير متاح حالياً';
+  if(item.code==='fuel-oil') shown='غير متوفر في المصدر';
+  else if(item.code){const p=energyPrices[item.code];shown=p?formatTickerPrice(p.price):'غير متاح حالياً'}
+  else shown=item.get();
+  if(value)value.textContent=shown;
+  if(meta){
+   const unit=item.unit||'';
+   const date=energyUpdatedAt?new Date(energyUpdatedAt).toLocaleString('ar-SY',{dateStyle:'short',timeStyle:'short'}):'';
+   meta.textContent=(unit?unit+' · ':'')+(date?'آخر تحديث: '+date+' · ':'')+energySourceState;
+  }
+  tickerIndex=(tickerIndex+1)%ticker.length;
+ }
+ async function refreshLiraTodayEnergy(){
+  try{
+   const response=await fetch('https://liraty.com/api/v1/energy',{cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json();
+   const rows=Array.isArray(data.energy)?data.energy:[];
+   if(!rows.length)throw new Error('empty energy feed');
+   const next={};rows.forEach(row=>{if(row&&row.code)next[row.code]=row});
+   energyPrices=next;
+   energyUpdatedAt=rows.map(x=>x.updated_at).filter(Boolean).sort().slice(-1)[0]||new Date().toISOString();
+   energySourceState='المصدر: الليرة اليوم';
+   try{localStorage.setItem(tickerCacheKey,JSON.stringify({energy:energyPrices,updatedAt:energyUpdatedAt}))}catch(e){}
+  }catch(error){
+   if(!Object.keys(energyPrices).length){
+    try{const cached=JSON.parse(localStorage.getItem(tickerCacheKey)||'null');if(cached?.energy){energyPrices=cached.energy;energyUpdatedAt=cached.updatedAt||'';energySourceState='آخر بيانات محفوظة · تعذر الاتصال'}}
+    catch(e){energySourceState='تعذر الاتصال بمصدر الأسعار'}
+   }else energySourceState='آخر بيانات محفوظة · تعذر التحديث';
+  }
+  renderRotatingTicker();
+ }
+ try{const cached=JSON.parse(localStorage.getItem(tickerCacheKey)||'null');if(cached?.energy){energyPrices=cached.energy;energyUpdatedAt=cached.updatedAt||'';energySourceState='آخر بيانات محفوظة'}}catch(e){}
+ renderRotatingTicker();refreshLiraTodayEnergy();
+ setInterval(renderRotatingTicker,3000);
+ setInterval(refreshLiraTodayEnergy,15*60*1000);
  // Support buttons reveal their own content and never navigate away unexpectedly.
  $('supportSharafToggle')?.addEventListener('click',()=>{const panel=$('supportSharafDetails');if(panel){panel.hidden=!panel.hidden;if(!panel.hidden)panel.scrollIntoView({behavior:'smooth',block:'nearest'});}});
  $('supportKindWord')?.addEventListener('click',()=>{const message=$('supportKindMessage');if(message){message.hidden=!message.hidden;if(!message.hidden)message.scrollIntoView({behavior:'smooth',block:'nearest'});}});
  ['voicePriceSearch','voicePriceMic'].forEach(id=>{const el=$(id);if(el){el.style.whiteSpace='nowrap';el.style.wordBreak='keep-all';el.style.overflowWrap='normal'}});
 })();
 </script>
-
-<script>
-/* v85: Prices sourced from SP Today (الليرة اليوم). The public energy page has no documented fuel API, so retain clearly dated source values and attempt a best-effort page refresh where CORS permits. */
-(function(){
-  const SOURCE='https://sp-today.com/energy';
-  const FUEL_OIL_SOURCE='https://sp-today.com/news/syria-fuel-price-increase-september-2026-2';
-  const CACHE_KEY='sharaf_sptoday_fuel_v85';
-  const $=id=>document.getElementById(id);
-  const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
-  const base={
-    '90':{price:185,old:18500,updated:'2026-11-15',unit:'ليرة جديدة / ليتر'},
-    '95':{price:195,old:19500,updated:'2026-11-15',unit:'ليرة جديدة / ليتر'},
-    diesel:{price:150,old:15000,updated:'2026-11-15',unit:'ليرة جديدة / ليتر'},
-    gas:{price:1600,old:160000,updated:'2026-11-15',unit:'ليرة جديدة / جرة 10 كغ'},
-    oil:{price:52800,old:5280000,updated:'2026-09-13',unit:'ليرة جديدة / طن'}
-  };
-  const labels={'90':'بنزين أوكتان 90','95':'بنزين أوكتان 95',diesel:'المازوت',gas:'جرة الغاز (10 كغ)',oil:'الفيول'};
-  function parsePagePrice(text,label){
-    const at=text.indexOf(label); if(at<0)return null;
-    const segment=text.slice(at,at+260);
-    const match=segment.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:ل\.س|SYP)/i);
-    if(!match)return null;
-    const n=Number(match[1].replace(/,/g,''));return n>0?n:null;
-  }
-  function render(data,stale){
-    const grid=$('dashboardFuelGrid');if(!grid)return;
-    grid.replaceChildren();
-    ['90','95','diesel','gas','oil'].forEach(key=>{
-      const item=data[key],card=document.createElement('div');
-      card.className='fuel-price-card'+(stale?' stale':'');
-      const name=document.createElement('b');name.textContent=labels[key];
-      const value=document.createElement('strong');
-      value.id='fuel-'+(key==='90'?'90':key==='95'?'95':key==='diesel'?'diesel':key==='gas'?'gas':'oil')+'-value';
-      value.textContent=fmt(item.price);
-      const unit=document.createElement('small');
-      unit.textContent=item.unit+' · '+fmt(item.old)+' ليرة قديمة';
-      const date=document.createElement('small');
-      date.textContent='آخر سعر منشور: '+(item.updated==='2026-09-13'?'13 أيلول 2026':'15 تشرين الثاني 2026');
-      card.append(name,value,unit,date);grid.append(card);
-    });
-    const meta=$('dashboardFuelMeta');
-    if(meta)meta.textContent='المصدر: الليرة اليوم · أسعار رسمية منشورة · '+(stale?'تعذر التحقق المباشر الآن؛ نعرض آخر بيانات موثقة':'آخر تحقق من صفحة الطاقة')+' · الفيول آخر نشرة منشورة 13/09/2026';
-  }
-  async function load(){
-    let data={...base};
-    try{
-      const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
-      if(cached?.data)data={...data,...cached.data};
-    }catch{}
-    render(data,true);
-    try{
-      const response=await fetch(SOURCE,{cache:'no-store'});
-      if(!response.ok)throw new Error('source unavailable');
-      const markup=await response.text();
-      const doc=new DOMParser().parseFromString(markup,'text/html');
-      const text=(doc.body?.textContent||'').replace(/\s+/g,' ');
-      const candidates={
-        '95':parsePagePrice(text,'بنزين 95'),
-        '90':parsePagePrice(text,'بنزين 90'),
-        diesel:parsePagePrice(text,'مازوت'),
-        gas:parsePagePrice(text,'غاز')
-      };
-      Object.entries(candidates).forEach(([key,price])=>{
-        if(price)data[key]={...data[key],price,old:price*100,updated:'2026-11-15'};
-      });
-      localStorage.setItem(CACHE_KEY,JSON.stringify({data,saved_at:new Date().toISOString()}));
-      render(data,false);
-    }catch(err){
-      // Keep the last documented source values visible; never blank or fabricate a live quote.
-      const meta=$('dashboardFuelMeta');
-      if(meta)meta.textContent='المصدر: الليرة اليوم · تعذر الاتصال المباشر؛ الأسعار المعروضة آخر أسعار موثقة مع تاريخ كل نشرة';
-    }
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
-  setInterval(load,60*60*1000);
-})();
-</script>
-
 </body></html>
 
 
@@ -3595,72 +3574,4 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
 /* v72: use the supplied transparent founder emblem without clipping or an extra frame */
 header .brand-logo{display:block!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 2px 8px #0009)!important;overflow:visible!important;padding:0!important}
 @media(max-width:430px){header .brand-logo{width:82px!important;height:82px!important;max-width:100%!important}}
-
-/* v85: approved spacious mobile dashboard + transparent brand + Liraty fuel feed */
-.brand-logo{content-visibility:visible;object-fit:contain;filter:drop-shadow(0 0 8px #20cfff66)}
-.dashboard-info-row{grid-template-columns:1.1fr 1fr 1.1fr;gap:12px}
-.dashboard-info{min-height:108px;padding:12px 10px}
-.dashboard-info b{font-size:16px}
-.dashboard-info small{font-size:12px}
-.dashboard-info .dash-big-icon{font-size:34px}
-.dashboard-top-rate{display:block;margin-top:5px;color:#4ce1fa;font-size:21px;font-weight:900;direction:rtl}
-.dashboard-fuel-wrap{margin:12px 0 18px;padding:12px;border:1px solid #159bd5;border-radius:20px;background:linear-gradient(145deg,#082e50,#04172d);box-shadow:inset 0 0 18px #009de522,0 5px 14px #0005}
-.dashboard-fuel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#f4fbff}
-.dashboard-fuel-heading strong{font-size:17px}
-.dashboard-fuel-heading a{font-size:12px;color:#67e5ff;text-decoration:none}
-.dashboard-fuel-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.fuel-price-card{min-width:0;padding:10px 7px;border:1px solid #137fb5;border-radius:14px;background:linear-gradient(145deg,#0a3b61,#061c34);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:5px}
-.fuel-price-card b{font-size:13px;color:#eaf8ff;line-height:1.4}
-.fuel-price-card strong{font-size:19px;color:#ffe34f;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
-.fuel-price-card small{font-size:10px;color:#b9d5e9;line-height:1.4}
-.fuel-price-card.unavailable strong{font-size:12px;color:#ffc66b}
-.dashboard-fuel-meta{margin-top:8px;color:#a9cce2;font-size:11px;text-align:center}
-.dashboard-services{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.dashboard-tile{min-height:158px;padding:14px 10px;border-radius:22px}
-.dashboard-tile>span{font-size:43px}
-.dashboard-tile strong{font-size:18px}
-.dashboard-tile small{font-size:13px}
-.dashboard-panels{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dashboard-panel h3{font-size:17px}
-@media(max-width:700px){
- .dashboard-info-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
- .dashboard-info{min-height:112px!important;padding:8px 5px!important;flex-direction:column!important;gap:5px!important}
- .dashboard-info .dash-big-icon{font-size:29px!important}
- .dashboard-info b{font-size:clamp(11px,3vw,14px)!important}
- .dashboard-info small{font-size:10px!important}
- .dashboard-info.weather select{font-size:11px!important;padding:4px!important}
- .dashboard-top-rate{font-size:17px}
- .dashboard-fuel-wrap{padding:9px;margin:10px 0 16px}
- .dashboard-fuel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .fuel-price-card{min-height:82px}
- .fuel-price-card b{font-size:13px}
- .fuel-price-card strong{font-size:18px}
- .dashboard-fuel-heading strong{font-size:15px}
- .dashboard-fuel-heading a{font-size:11px}
- .dashboard-services{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
- .dashboard-tile{min-height:148px!important;padding:12px 8px!important;border-radius:20px!important}
- .dashboard-tile>span{font-size:40px!important}
- .dashboard-tile strong{font-size:17px!important;line-height:1.4}
- .dashboard-tile small{font-size:12px!important;line-height:1.5}
- .dashboard-panels{grid-template-columns:1fr!important}
- .dashboard-panel{padding:13px!important}
- .dashboard-panel h3{font-size:16px!important}
-}
-@media(max-width:390px){
- .dashboard-info-row{gap:5px!important}
- .dashboard-info{min-height:104px!important}
- .dashboard-info b{font-size:10px!important}
- .dashboard-info small{font-size:9px!important}
- .dashboard-top-rate{font-size:15px}
- .dashboard-tile{min-height:138px!important}
- .dashboard-tile strong{font-size:15px!important}
- .dashboard-tile small{font-size:11px!important}
-}
-
-.dashboard-info.dashboard-exchange{width:100%;font:inherit;cursor:pointer}
-.dashboard-info.dashboard-exchange:active{transform:scale(.99)}
-.dashboard-search{margin:12px 0 4px!important}
-.dashboard-search input{font-size:16px!important;min-height:48px}
-#portalSearchStatus{font-size:12px;color:#a9cce2;margin:4px 3px 10px}
-
 </style>
