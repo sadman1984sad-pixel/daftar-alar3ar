@@ -1329,6 +1329,29 @@ footer{
 }
 </style>
 <style id="sharaf-v91-market-prices">.sharaf-data-table{width:100%;border-collapse:collapse}.sharaf-data-table th,.sharaf-data-table td{padding:9px 8px;text-align:center;border-bottom:1px solid #1a5278;vertical-align:middle}.sharaf-data-table th{color:#55dff5;background:#08294a;white-space:nowrap}.sharaf-data-table td{color:#e9f7ff;line-height:1.6}.sharaf-data-table small{color:#9fc3dc;font-size:11px}.sharaf-data-table a{color:#55dff5;text-decoration:underline;white-space:nowrap}#officialPricesCard .hint,#officialMetalsCard .hint{line-height:1.8}@media(max-width:600px){.sharaf-data-table th,.sharaf-data-table td{padding:7px 5px;font-size:12px}}</style>
+<style id="sharaf-v99-news-and-dashboard">
+/* v99: use the previously empty dashboard column and give the news card more room */
+.dashboard-panels{display:grid!important;direction:ltr!important;grid-template-columns:minmax(0,1fr) minmax(0,1.38fr)!important;gap:10px!important}
+.dashboard-panels>*{direction:rtl!important;min-width:0!important}
+.dashboard-panel{min-height:100%!important}
+.dashboard-panel.news-panel{padding:14px!important}
+.dashboard-panel.news-panel h3{font-size:clamp(15px,2.1vw,19px)!important}
+.dashboard-panel.news-panel p{font-size:clamp(12px,1.65vw,14px)!important;line-height:1.8!important}
+.dashboard-news-sources{font-size:10px;line-height:1.7;color:#62dff5;margin:7px 0 3px}
+.news-source-heading{font-size:14px;margin:12px 0 7px;color:var(--text)}
+.news-source-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+.news-source-tabs button{flex:1 1 21%;min-width:75px;padding:8px 9px;min-height:38px;font-size:12px}
+.news-source-tabs button.active{background:var(--blue2);outline:2px solid #7ebaff}
+@media(max-width:520px){
+ .dashboard-panels{grid-template-columns:minmax(0,1fr) minmax(0,1.28fr)!important;gap:7px!important}
+ .dashboard-panel{padding:9px 7px!important}
+ .dashboard-panel.news-panel{padding:10px 9px!important}
+ .dashboard-panel.news-panel h3{font-size:13px!important}
+ .dashboard-panel.news-panel p{font-size:11px!important;line-height:1.65!important}
+ .dashboard-news-sources{font-size:8px}
+ .news-source-tabs button{flex:1 1 28%;font-size:11px;padding:7px 5px}
+}
+</style>
 </head>
 <body>
 <header>
@@ -1457,7 +1480,8 @@ footer{
       </div>
       <div class="dashboard-panel news-panel">
         <h3>📰 أبرز الأخبار</h3>
-        <p>تابع آخر الأخبار السورية والعربية والعالمية والتقنية من قسم شرف الأخبار.</p>
+        <p>تابع أحدث العناوين من الجزيرة وCNN وBBC عربي وروسيا اليوم والعربية والحدث وفرانس 24 ودويتشه فيله.</p>
+        <div class="dashboard-news-sources" aria-label="مصادر الأخبار">الجزيرة · CNN · BBC · RT · العربية · الحدث · France 24 · DW</div>
         <button type="button" data-tab="news">فتح مركز الأخبار ←</button>
       </div>
     </div>
@@ -2049,7 +2073,7 @@ footer{
   <section id="news" class="panel">
     <div class="card">
       <div class="row"><h2>الأخبار المختصرة</h2><button class="secondary" id="refreshNews" type="button">تحديث الأخبار</button></div>
-      <p class="hint">أخبار عربية مختصرة من موجز Google News للأخبار المنشورة في مصادر صحفية. افتح رابط الخبر لقراءة التفاصيل من الموقع الأصلي. يلزم الاتصال بالإنترنت.</p>
+      <p class="hint">موجز عربي يجمع عناوين من مصادر صحفية متعددة. اختر التصنيف أو المصدر، ثم افتح رابط الخبر لقراءة التفاصيل من الموقع الأصلي.</p>
       <div class="tabs" id="newsTabs" role="tablist" aria-label="أقسام الأخبار">
         <button class="active" data-news="syria" type="button">🇸🇾 سوريا</button>
         <button data-news="arab" type="button">🌍 الوطن العربي</button>
@@ -2057,7 +2081,18 @@ footer{
         <button data-news="tech" type="button">💻 التكنولوجيا</button>
         <button data-news="sports" type="button">⚽ الرياضة</button>
       </div>
-      <div id="newsStatus" class="result" aria-live="polite">اضغط «تحديث الأخبار» لجلب أحدث العناوين.</div>
+      <h3 class="news-source-heading">اختر المصدر الإخباري</h3>
+      <div class="tabs news-source-tabs" id="newsSourceTabs" role="tablist" aria-label="مصادر الأخبار">
+        <button data-news="source_aljazeera" type="button">الجزيرة</button>
+        <button data-news="source_cnn" type="button">CNN</button>
+        <button data-news="source_bbc" type="button">BBC عربي</button>
+        <button data-news="source_rt" type="button">روسيا اليوم</button>
+        <button data-news="source_alarabiya" type="button">العربية</button>
+        <button data-news="source_alhadath" type="button">الحدث</button>
+        <button data-news="source_france24" type="button">فرانس 24</button>
+        <button data-news="source_dw" type="button">دويتشه فيله</button>
+      </div>
+      <div id="newsStatus" class="result" aria-live="polite">اختر تصنيفاً أو مصدراً، أو اضغط «تحديث الأخبار» لجلب أحدث العناوين.</div>
       <div id="newsList" class="news-list"></div>
       <p class="hint">الموجز يجمع عناوين من مصادر متعددة ولا يمثل جهة إخبارية مستقلة. تحقق من الخبر عبر المصدر الأصلي، وقد تختلف التغطية حسب توفر الخلاصات.</p>
     </div>
@@ -2284,7 +2319,7 @@ $('saveRates').onclick=async()=>{settings={...settings,rateType:$('rateType').va
 $('rateType').onchange=async()=>{settings.rateType=$('rateType').value;await repriceProducts();localStorage.setItem('daftar_settings',JSON.stringify(settings));updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}$('rateStatus').textContent='تم التبديل وإعادة حساب الأسعار بالليرة وفق التكلفة الثابتة بالدولار.'};
 const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
 const CURRENCY_NAMES={USD:'الدولار الأمريكي',EUR:'اليورو',GBP:'الجنيه الإسترليني',JPY:'الين الياباني',CNY:'اليوان الصيني',TRY:'الليرة التركية',SAR:'الريال السعودي',QAR:'الريال القطري',AED:'الدرهم الإماراتي',KWD:'الدينار الكويتي',BHD:'الدينار البحريني',OMR:'الريال العُماني',JOD:'الدينار الأردني',EGP:'الجنيه المصري',CHF:'الفرنك السويسري',CAD:'الدولار الكندي',DKK:'الكرونة الدنماركية',SEK:'الكرونة السويدية',NOK:'الكرونة النرويجية',AUD:'الدولار الأسترالي',RUB:'الروبل الروسي',IQD:'الدينار العراقي',BRL:'الريال البرازيلي',DZD:'الدينار الجزائري',LYD:'الدينار الليبي',MAD:'الدرهم المغربي',MYR:'الرينغيت الماليزي',NZD:'الدولار النيوزيلندي',SGD:'الدولار السنغافوري',TND:'الدينار التونسي',ZAR:'الراند الجنوب أفريقي'};
-const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v91';
+const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v99';
 async function fetchLiraScopeRates(){const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store'});if(!response.ok)throw new Error('LiraScope HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
 function currencyMid(x){const m=Number(x?.mid);if(m>0)return m;const b=Number(x?.buy),s=Number(x?.sell);return b>0&&s>0?(b+s)/2:0}
 function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);if(!(b>0)&&!(s>0))return '—';const nb=b>0?b:s,ns=s>0?s:b;return `${fmt(nb,3)} / ${fmt(ns,3)} جديدة<br><small>${fmt(nb*100,0)} / ${fmt(ns*100,0)} قديمة</small>`}
@@ -2308,10 +2343,18 @@ async function refreshMetals(){const status=$('metalsStatus');if(!navigator.onLi
 $('refreshMetals').onclick=refreshMetals;
 const NEWS_FEEDS={
  syria:'(سوريا OR دمشق OR حلب OR حمص) (site:sana.sy OR site:enabbaladi.net OR site:almodon.com OR site:alaraby.co.uk) when:2d',
- arab:'(أخبار الوطن العربي OR الشرق الأوسط) (site:aljazeera.net OR site:alarabiya.net OR site:skynewsarabia.com OR site:asharq.com) when:2d',
- world:'(أخبار العالم) (site:bbc.com/arabic OR site:reuters.com OR site:dw.com OR site:france24.com/ar) when:2d',
- tech:'(التكنولوجيا OR الذكاء الاصطناعي) (site:techcrunch.com OR site:theverge.com OR site:technologyreview.com OR site:bbc.com/arabic) when:2d',
- sports:'(أخبار الرياضة OR كرة القدم) (site:beinsports.com OR site:fifa.com OR site:uefa.com OR site:kooora.com) when:2d'
+ arab:'(أخبار الوطن العربي OR الشرق الأوسط) (site:aljazeera.net OR site:alarabiya.net OR site:alhadath.net OR site:arabic.cnn.com OR site:skynewsarabia.com OR site:asharq.com) when:2d',
+ world:'(أخبار العالم) (site:bbc.com/arabic OR site:reuters.com OR site:dw.com/ar OR site:france24.com/ar OR site:arabic.rt.com) when:2d',
+ tech:'(التكنولوجيا OR الذكاء الاصطناعي) (site:techcrunch.com OR site:theverge.com OR site:technologyreview.com OR site:bbc.com/arabic OR site:france24.com/ar) when:2d',
+ sports:'(أخبار الرياضة OR كرة القدم) (site:beinsports.com OR site:fifa.com OR site:uefa.com OR site:kooora.com) when:2d',
+ source_aljazeera:'site:aljazeera.net when:7d',
+ source_cnn:'site:arabic.cnn.com when:7d',
+ source_bbc:'site:bbc.com/arabic when:7d',
+ source_rt:'site:arabic.rt.com when:7d',
+ source_alarabiya:'site:alarabiya.net when:7d',
+ source_alhadath:'site:alhadath.net when:7d',
+ source_france24:'site:france24.com/ar when:7d',
+ source_dw:'site:dw.com/ar when:7d'
 };
 let activeNews='syria';
 function newsRssUrl(key){const q=NEWS_FEEDS[key];return 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=ar&gl=SA&ceid=SA:ar'}
@@ -2333,7 +2376,7 @@ async function fetchNewsItems(key){
  }
  throw lastError||Error('لم تصل أخبار من المصادر');
 }
-function renderNews(items){const list=$('newsList');if(!items?.length){list.innerHTML='<div class="news-item">لا توجد أخبار متاحة حالياً لهذا القسم.</div>';return}list.innerHTML=items.slice(0,18).map(item=>{const title=cleanNewsText(item.title)||'خبر';const desc=cleanNewsText(item.description||item.content);const source=cleanNewsText(item.author||'مصدر الخبر');const date=item.pubDate?new Date(item.pubDate).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'}):'';const url=/^https?:\/\//i.test(item.link||'')?item.link:'#';return `<article class="news-item"><div class="news-meta"><span>${esc(source)}</span>${date?'<span>• '+esc(date)+'</span>':''}</div><h3>${esc(title)}</h3>${desc?'<p>'+esc(desc)+'</p>':''}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">قراءة الخبر من المصدر ↗</a></article>`}).join('')}
+function renderNews(items){const list=$('newsList');if(!items?.length){list.innerHTML='<div class="news-item">لا توجد أخبار متاحة حالياً لهذا القسم.</div>';return}const seen=new Set();items=items.filter(item=>{const key=cleanNewsText(item.title||item.title).toLocaleLowerCase('ar').replace(/[\s\p{P}]+/gu,'');if(!key||seen.has(key))return false;seen.add(key);return true});list.innerHTML=items.slice(0,18).map(item=>{const title=cleanNewsText(item.title)||'خبر';const desc=cleanNewsText(item.description||item.content);const source=cleanNewsText(item.author||'مصدر الخبر');const date=item.pubDate?new Date(item.pubDate).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'}):'';const url=/^https?:\/\//i.test(item.link||'')?item.link:'#';return `<article class="news-item"><div class="news-meta"><span>${esc(source)}</span>${date?'<span>• '+esc(date)+'</span>':''}</div><h3>${esc(title)}</h3>${desc?'<p>'+esc(desc)+'</p>':''}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">قراءة الخبر من المصدر ↗</a></article>`}).join('')}
 async function refreshNews(){const status=$('newsStatus'),key=activeNews;status.textContent='جارٍ جلب الأخبار من المصادر…';$('newsList').innerHTML='';try{if(!navigator.onLine)throw Error('لا يوجد اتصال بالإنترنت');const items=await fetchNewsItems(key);localStorage.setItem('daftar_news_'+key,JSON.stringify({items,updatedAt:new Date().toISOString()}));renderNews(items);status.textContent='تم التحديث: '+new Date().toLocaleString('ar')+' — '+items.length+' عنواناً'}catch(e){const cached=localStorage.getItem('daftar_news_'+key);if(cached){try{const old=JSON.parse(cached);renderNews(old.items||[]);status.textContent='تعذر الاتصال بالمصادر الآن. هذه آخر عناوين محفوظة بتاريخ '+new Date(old.updatedAt).toLocaleString('ar');return}catch{}}status.textContent='تعذر جلب الأخبار من المصادر البديلة. تحقق من الاتصال وحاول لاحقاً.'}}
 document.querySelectorAll('[data-news]').forEach(b=>b.onclick=()=>{activeNews=b.dataset.news;document.querySelectorAll('[data-news]').forEach(x=>x.classList.toggle('active',x===b));refreshNews()});
 $('refreshNews').onclick=refreshNews;
