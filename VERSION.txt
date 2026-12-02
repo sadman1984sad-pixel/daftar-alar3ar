@@ -1,4 +1,5 @@
-Sharaf Platform v109 — Global OpenStreetMap-based Sharaf Map
+Sharaf Platform v111 — Expanded Global History Encyclopedia
 Built: 2026-12-02
-Base: v108
-Map: Leaflet + OpenStreetMap tiles + Photon geocoding + OpenStreetMap-based routing service. No Google Maps API key required.
+Base: v110
+History: 51 chronological stations spanning prehistory to contemporary history; expanded regional coverage across all inhabited continents, with geography, rulers, conflicts, key figures, rare stories, economy, culture and knowledge fields. Search and filter by era and region.
+Map: Leaflet + OpenStreetMap tiles + Photon geocoding + OpenStreetMap-based routing service.
