@@ -1436,6 +1436,39 @@ footer{
 @media print{#sharafV97Launcher,#sharafV97Panel{display:none!important}}
 </style>
 
+
+<style id="sharaf-v100-launcher-position-fix">
+/* v100: final override after all legacy header rules */
+body > header .top-actions #sharafV97Launcher {
+  position: absolute !important;
+  top: 132px !important;
+  left: 16px !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 43px !important;
+  min-width: 43px !important;
+  height: 43px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  z-index: 1300 !important;
+  border: 1.5px solid #279fe5 !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg,#1768b5,#0b2e56) !important;
+  color: #fff !important;
+  font-size: 21px !important;
+  box-shadow: 0 0 12px #008cff66 !important;
+}
+@media (max-width: 430px) {
+  body > header .top-actions #sharafV97Launcher {
+    top: 132px !important;
+    left: 12px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header>
