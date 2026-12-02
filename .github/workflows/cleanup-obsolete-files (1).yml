@@ -1,8 +1,17 @@
 
-name: Clean obsolete root files
+name: Safe Sharaf Repository Cleanup
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm_cleanup:
+        description: "Confirm deletion of obsolete files"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
 
 permissions:
   contents: write
@@ -12,13 +21,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
 
-      - name: Remove obsolete version notes
+      - name: Remove obsolete files
+        if: ${{ inputs.confirm_cleanup == 'yes' }}
         shell: bash
         run: |
           python3 - <<'PY'
@@ -26,43 +35,45 @@ jobs:
           import re
 
           root = Path(".")
-          groups = [
-              re.compile(r"^VERSION-v(\d+)\.txt$", re.I),
-              re.compile(r"^README-v(\d+)-AR\.txt$", re.I),
+          patterns = [
+              r"README-v\d+-AR\.txt",
+              r"VERSION-v\d+\.txt",
+              r"Sharaf-platform-v\d+.*\.zip",
+              r"legacy-file-\d+\.txt",
           ]
 
           removed = []
 
-          for pattern in groups:
-              matches = []
-              for p in root.iterdir():
-                  if p.is_file():
-                      m = pattern.fullmatch(p.name)
-                      if m:
-                          matches.append((int(m.group(1)), p))
+          for p in root.iterdir():
+              if not p.is_file():
+                  continue
 
-              if matches:
-                  latest = max(v for v, p in matches)
-                  for version, path in matches:
-                      if version < latest:
-                          path.unlink()
-                          removed.append(path.name)
+              if any(re.fullmatch(x, p.name, re.I) for x in patterns):
+                  p.unlink()
+                  removed.append(p.name)
 
-          print("Removed obsolete files:", len(removed))
+          if (root / "service-worker-cache-line.txt").is_file():
+              (root / "service-worker-cache-line.txt").unlink()
+              removed.append("service-worker-cache-line.txt")
+
+          print("Removed files:", len(removed))
           for name in removed:
               print(name)
 
-          print("Application files and unknown files were preserved.")
+          print("Application files and folders preserved.")
           PY
 
+      - name: Skip cleanup
+        if: ${{ inputs.confirm_cleanup != 'yes' }}
+        run: echo "Cleanup cancelled."
+
       - name: Commit cleanup
+        if: ${{ inputs.confirm_cleanup == 'yes' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then
-            echo "No obsolete files to remove."
-          else
-            git commit -m "Clean obsolete version notes"
+          if ! git diff --cached --quiet; then
+            git commit -m "Clean obsolete Sharaf release files"
             git push origin main
           fi
