@@ -1528,7 +1528,7 @@ body > header .top-actions #sideMenuToggle {
 
 <header>
   <div class="brand-head">
-    <img class="brand-logo" src="./sharaf-founder-logo.png?v=117" alt="شعار عبد الرحمن شرف" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high">
+    <img class="brand-logo" src="./sharaf-founder-logo.png?v=118" alt="شعار عبد الرحمن شرف" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high">
     <div class="brand-title">
       <h1><span>منصة</span> <b>شرف</b></h1>
       <p>نافذتك إلى العالم</p>
@@ -4572,4 +4572,19 @@ body>header .dashboard-info.date{width:calc(100% - 264px)!important;max-width:90
 /* v72: use the supplied transparent founder emblem without clipping or an extra frame */
 header .brand-logo{display:block!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 2px 8px #0009)!important;overflow:visible!important;padding:0!important}
 @media(max-width:430px){header .brand-logo{width:82px!important;height:82px!important;max-width:100%!important}}
+</style>
+
+<style id="sharaf-v118-weather-under-menu">
+/* v118: place the existing weather widget directly below the hamburger; preserve every other dashboard element. */
+body>header .dashboard-info.weather{
+  left:auto!important;
+  right:12px!important;
+  top:76px!important;
+}
+@media(max-width:520px){
+  body>header .dashboard-info.weather{left:auto!important;right:8px!important;top:70px!important;width:100px!important}
+}
+@media(max-width:370px){
+  body>header .dashboard-info.weather{left:auto!important;right:6px!important;top:68px!important;width:91px!important}
+}
 </style>
