@@ -2253,7 +2253,7 @@ body > header .top-actions #sideMenuToggle {
     <div class="card" id="officialMetalsCard">
       <div class="row"><h2>التسعيرة المحلية الرسمية للذهب والفضة والبلاتين</h2><button class="secondary" type="button" id="refreshOfficialMetals">تحديث التسعيرة المحلية</button></div>
       <div class="tablewrap"><table class="sharaf-data-table" style="min-width:620px"><thead><tr><th>المعدن / العيار</th><th>شراء · ليرة جديدة</th><th>مبيع · ليرة جديدة</th><th>شراء · ليرة قديمة</th><th>مبيع · ليرة قديمة</th></tr></thead><tbody id="officialMetalsRows"><tr><td colspan="5">جارٍ تحميل التسعيرة المحلية…</td></tr></tbody></table></div>
-      <div class="hint" id="officialMetalsStatus">المصدر: <a href="https://pma.gov.sy/prices/bulletin.json" target="_blank" rel="noopener">الهيئة العامة لإدارة المعادن الثمينة</a>.</div>
+      <div class="hint" id="officialMetalsStatus">المصدر: <a href="https://pma.sy/prices/bulletin.json" target="_blank" rel="noopener">الهيئة العامة لإدارة المعادن الثمينة</a>.</div>
     </div>
     <div class="card" id="metalsCard">
       <div class="row"><h2>أسعار الذهب والفضة</h2><button class="secondary" type="button" id="refreshMetals">تحديث أسعار المعادن</button></div>
@@ -4027,7 +4027,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  $v('weatherCity')?.addEventListener('change',()=>{$v('weatherInfo').textContent='تم اختيار '+$v('weatherCity').value+'. يجري تحديث النشرة الجوية المباشرة أعلاه.'});
  $v('calcBudget')?.addEventListener('click',()=>{const a=Number($v('budgetIncome').value)||0,b=Number($v('budgetExpense').value)||0;$v('budgetResult').textContent='الرصيد المتبقي: '+(a-b).toLocaleString('ar-SY')+' — '+(a>=b?'المصروفات ضمن الدخل المدخل.':'المصروفات تتجاوز الدخل المدخل.')});
  $v('addDebt')?.addEventListener('click',()=>{if(!$v('debtName').value.trim()||!$v('debtAmount').value)return alert('أدخل الاسم والمبلغ.');add('debts',{title:$v('debtName').value,text:$v('debtType').value+' — '+$v('debtAmount').value+'؛ '+$v('debtNote').value});render('debtRecords','debts','لا توجد سجلات ديون.')});render('debtRecords','debts','لا توجد سجلات ديون.');
- const docInput=$v('docImages');docInput?.addEventListener('change',()=>{const box=$v('docPreview');box.replaceChildren();[...(docInput.files||[])].forEach(file=>{const url=URL.createObjectURL(file);const img=document.createElement('img');img.src=url;img.alt='معاينة مستند';img.style.cssText='max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:10px';box.append(img)})});$v('printDocs')?.addEventListener('click',()=>{if(!docInput.files?.length)return alert('اختر صورة مستند أولاً.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const imgs=[...docInput.files].map(f=>URL.createObjectURL(f));w.document.write('<html lang="ar"><meta charset="utf-8"><title>مستندات شرف</title><body style="margin:0">'+imgs.map(u=>'<img src="'+u+'" style="display:block;max-width:100%;max-height:98vh;margin:10px auto;page-break-after:always">').join('')+'\n</body></html>');w.document.close();w.onload=()=>w.print()});
+ const docInput=$v('docImages');docInput?.addEventListener('change',()=>{const box=$v('docPreview');box.replaceChildren();[...(docInput.files||[])].forEach(file=>{const url=URL.createObjectURL(file);const img=document.createElement('img');img.src=url;img.alt='معاينة مستند';img.style.cssText='max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:10px';box.append(img)})});$v('printDocs')?.addEventListener('click',()=>{if(!docInput.files?.length)return alert('اختر صورة مستند أولاً.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const imgs=[...docInput.files].map(f=>URL.createObjectURL(f));w.document.write('<html lang="ar"><meta charset="utf-8"><title>مستندات شرف</title><body style="margin:0">'+imgs.map(u=>'<img src="'+u+'" style="display:block;max-width:100%;max-height:98vh;margin:10px auto;page-break-after:always">').join('')+'</body></html>');w.document.close();w.onload=()=>w.print()});
  $v('saveMarket')?.addEventListener('click',()=>{if(!$v('marketTitle').value.trim())return alert('أدخل عنوان الإعلان.');add('market',{title:$v('marketTitle').value,text:$v('marketCategory').value+' — '+$v('marketPrice').value+' — '+$v('marketPlace').value+' — '+$v('marketDesc').value});render('marketRecords','market','لا توجد إعلانات محفوظة.')});render('marketRecords','market','لا توجد إعلانات محفوظة.');
  // Make new section headings discoverable to the local assistant search.
 })();
@@ -4068,7 +4068,7 @@ $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
 try{const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true)}catch{}
 
 
-async function refreshOfficialMetals(){const status=$('officialMetalsStatus'),body=$('officialMetalsRows');if(!body)return;status.textContent='جارٍ جلب التسعيرة من الهيئة العامة لإدارة المعادن الثمينة…';try{const d=await window.sharafFetchJson('https://pma.gov.sy/prices/bulletin.json');const rows=(d.items||[]).map(item=>{const p=(item.prices||[]).find(x=>x.currency_id===1);return p?{name:item.name,buy:p.buy,sale:p.sale,buyOld:p.buy_old,saleOld:p.sale_old,updatedAt:p.updated_at}:null}).filter(Boolean);if(!rows.length)throw Error('لم تصل أسعار المعادن');body.innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');const stamp=d.updated_at||rows.map(x=>x.updatedAt).filter(Boolean).sort().at(-1)||'';status.textContent='آخر تحديث من الهيئة: '+(stamp?new Date(stamp.replace(' ','T')+'+03:00').toLocaleString('ar-SY'):'وقت غير محدد')+' — القيم من نشرة الهيئة المنشورة مباشرة.';try{localStorage.setItem('sharaf_official_metals_v91',JSON.stringify({rows,stamp}))}catch{}}catch(e){try{const c=JSON.parse(localStorage.getItem('sharaf_official_metals_v91')||'null');if(c?.rows?.length){body.innerHTML=c.rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');status.textContent='تعذر التحديث المباشر؛ نعرض آخر تسعيرة محفوظة: '+(c.stamp||'')+' — '+e.message;return}}catch{}status.textContent='تعذر جلب التسعيرة الرسمية: '+e.message}}
+async function refreshOfficialMetals(){const status=$('officialMetalsStatus'),body=$('officialMetalsRows');if(!body)return;status.textContent='جارٍ جلب التسعيرة من الهيئة العامة لإدارة المعادن الثمينة…';try{const d=await window.sharafFetchJson('https://pma.sy/prices/bulletin.json');const rows=(d.items||[]).map(item=>{const p=(item.prices||[]).find(x=>x.currency_id===1);return p?{name:item.name,buy:p.buy,sale:p.sale,buyOld:p.buy_old,saleOld:p.sale_old,updatedAt:p.updated_at}:null}).filter(Boolean);if(!rows.length)throw Error('لم تصل أسعار المعادن');body.innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');const stamp=d.updated_at||rows.map(x=>x.updatedAt).filter(Boolean).sort().at(-1)||'';status.textContent='آخر تحديث من الهيئة: '+(stamp?new Date(stamp.replace(' ','T')+'+03:00').toLocaleString('ar-SY'):'وقت غير محدد')+' — القيم من نشرة الهيئة المنشورة مباشرة.';try{localStorage.setItem('sharaf_official_metals_v91',JSON.stringify({rows,stamp}))}catch{}}catch(e){try{const c=JSON.parse(localStorage.getItem('sharaf_official_metals_v91')||'null');if(c?.rows?.length){body.innerHTML=c.rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');status.textContent='تعذر التحديث المباشر؛ نعرض آخر تسعيرة محفوظة: '+(c.stamp||'')+' — '+e.message;return}}catch{}status.textContent='تعذر جلب التسعيرة الرسمية: '+e.message}}
 $('refreshOfficialMetals')?.addEventListener('click',refreshOfficialMetals);
 refreshOfficialMetals();
 
@@ -4472,6 +4472,31 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 })();
 </script>
 
+
+
+
+
+
+<style id="sharaf-v113-header-weather-final">
+#sharafHeaderMiniRow{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;pointer-events:none!important;z-index:3!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#sharafHeaderMiniRow .dashboard-info{pointer-events:auto!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#sharafHeaderMiniRow .dashboard-info.weather{position:absolute!important;top:76px!important;left:12px!important;right:auto!important;width:clamp(112px,31vw,150px)!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important}
+#sharafHeaderMiniRow .dashboard-info.weather .dash-big-icon{font-size:clamp(28px,8vw,38px)!important;line-height:1!important}
+#sharafHeaderMiniRow .dashboard-info.weather>span:last-child{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important}
+#sharafHeaderMiniRow .dashboard-info.weather b{font-size:clamp(11px,3vw,14px)!important;color:#fff!important}
+#sharafHeaderMiniRow .dashboard-info.weather select{width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:transparent!important;color:#eaf8ff!important;font-size:clamp(10px,2.8vw,13px)!important;text-align:center!important;appearance:none!important}
+#sharafHeaderMiniRow .dashboard-info.weather small{font-size:clamp(9px,2.4vw,11px)!important;color:#7cecff!important;line-height:1.35!important}
+#sharafHeaderMiniRow .dashboard-info.date{position:absolute!important;left:10px!important;right:10px!important;bottom:3px!important;top:auto!important;min-height:30px!important;margin:0!important;padding:0!important;display:flex!important;justify-content:center!important;align-items:center!important}
+#sharafHeaderMiniRow .dashboard-info.date>span:last-child{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:5px!important;width:100%!important}
+#sharafHeaderMiniRow .dashboard-info.date b{font-size:clamp(11px,3.1vw,16px)!important;color:#f4f9ff!important}
+#sharafHeaderMiniRow .dashboard-info.date small{font-size:clamp(9px,2.5vw,13px)!important;color:#c5e7fa!important}
+#sharafHeaderMiniRow .dashboard-info.date b:after{content:' | ';color:#51dff6;margin-inline:4px}
+@media(max-width:600px){body>header .brand-head{min-height:190px!important}body>header{min-height:260px!important;padding-bottom:38px!important}#sharafHeaderMiniRow .dashboard-info.weather{top:72px!important;left:8px!important;width:30vw!important}}
+@media(max-width:380px){#sharafHeaderMiniRow .dashboard-info.weather{top:70px!important;left:5px!important;width:29vw!important}}
+</style>
+<script id="sharaf-v113-rates-autoload">
+(()=>{const run=()=>{const b=document.getElementById('refreshLiveRates');if(b&&!b.disabled)b.click();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,900),{once:true});else setTimeout(run,900);setInterval(()=>{if(document.visibilityState==='visible')run();},60*60*1000);})();
+</script>
 </body>
 <script id="sharaf-v97-personal-tools">
 (()=>{
