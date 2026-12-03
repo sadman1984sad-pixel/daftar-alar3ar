@@ -2521,6 +2521,45 @@ body > header .top-actions #sideMenuToggle {
     <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات المسلسلات من TVmaze، وبيانات الأفلام والشخصيات من Wikidata وويكيميديا كومنز عند توفرها. قد لا تتوفر صورة أو جميع التفاصيل لبعض الأعمال. روابط المشاهدة الرسمية تُعرض فقط عندما يمكن التحقق منها؛ ولا توفر المنصة ملفات أفلام أو روابط مقرصنة.</p></div>
   </section>
 
+
+<style id="sharaf-v113-dashboard-rework">
+#sharafHeaderMiniRow{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr);gap:8px;align-items:stretch;margin:8px 0 12px}
+#sharafHeaderMiniRow .dashboard-info{min-height:64px;padding:7px 10px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+#sharafHeaderMiniRow .dashboard-info b{font-size:12px}#sharafHeaderMiniRow .dashboard-info small{font-size:10px}
+#sharafHeaderMiniRow .weather select{max-width:125px;font-size:11px;padding:3px}
+#sharafProductsTicker{cursor:pointer;border:1px solid #1687c7;background:linear-gradient(145deg,#0a3559,#061b35);box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004;min-width:0;text-align:center}
+#sharafProductsTicker b{display:block;color:#55dff5;font-size:11px}
+#sharafProductsTicker strong{display:block;color:#ffe16b;font-size:clamp(16px,4vw,22px);line-height:1.45}
+#sharafProductsTicker small{display:block;color:#b6d3e8;font-size:10px}
+#sharafProductsTicker:focus{outline:2px solid #55dff5;outline-offset:2px}
+@media(max-width:600px){#sharafHeaderMiniRow{grid-template-columns:1fr 1fr;gap:5px;margin:5px 0 9px}#sharafHeaderMiniRow .dashboard-info{min-height:58px;padding:5px 4px;gap:4px}#sharafHeaderMiniRow .dashboard-info .dash-big-icon{font-size:19px}#sharafHeaderMiniRow .dashboard-info b{font-size:10px}#sharafHeaderMiniRow .dashboard-info small{font-size:8px}#sharafProductsTicker{min-height:94px;padding:8px 5px;display:flex;flex-direction:column;justify-content:center;gap:3px}}
+</style>
+<script id="sharaf-v113-dashboard-rework-script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const header=document.querySelector('body>header');
+ const row=document.querySelector('.dashboard-info-row');
+ const weather=document.querySelector('.dashboard-info.weather');
+ const date=document.querySelector('.dashboard-info.date');
+ const fuel=document.querySelector('.fuel-ticker-card');
+ if(header&&weather&&date){
+   let mini=document.getElementById('sharafHeaderMiniRow');
+   if(!mini){mini=document.createElement('div');mini.id='sharafHeaderMiniRow';mini.setAttribute('aria-label','الطقس والتاريخ اليوم');const brand=header.querySelector('.brand-head');if(brand)brand.insertAdjacentElement('afterend',mini);}
+   mini.append(date,weather);
+ }
+ if(row&&date){
+   const card=document.createElement('button');card.type='button';card.id='sharafProductsTicker';card.className='dashboard-info';card.setAttribute('aria-label','فتح أسعار شرف والمنتج المعروض');
+   card.innerHTML='<b>🛒 أسعار شرف · المواد المحفوظة</b><strong id="sharafProductTickerName">جارٍ تحميل المواد…</strong><small id="sharafProductTickerPrice">تظهر المواد التي حفظتها في قسم الأسعار</small><small id="sharafProductTickerMeta">اضغط لفتح المادة في أسعار شرف</small>';
+   row.insertBefore(card,fuel||row.firstChild);
+   let index=0,current=null;
+   function getItems(){try{return (typeof products!=='undefined'&&Array.isArray(products)?products:[]).filter(p=>p&&String(p.name||'').trim());}catch(e){return []}}
+   function render(){const items=getItems();const name=$('sharafProductTickerName'),price=$('sharafProductTickerPrice'),meta=$('sharafProductTickerMeta');if(!items.length){name.textContent='لا توجد مواد محفوظة بعد';price.textContent='أضف السكر أو الشاي أو أي مادة في أسعار شرف';meta.textContent='ستظهر المواد هنا تلقائياً';current=null;return;}if(index>=items.length)index=0;current=items[index];name.textContent=current.name;const amount=Number(current.retailSyp||current.sellSyp||current.price||0);price.textContent=amount>0?amount.toLocaleString('en-US',{maximumFractionDigits:2})+' ل.س':'السعر غير مسجل';meta.textContent='المادة '+(index+1)+' من '+items.length+' · اضغط لفتح أسعار شرف';index=(index+1)%items.length;}
+   card.addEventListener('click',()=>{const search=$('productSearch')||$('searchProduct')||$('voicePriceQuery');const nav=document.querySelector('[data-tab="products"]');if(nav)nav.click();if(search&&current){search.value=current.name;search.dispatchEvent(new Event('input',{bubbles:true}));} });
+   render();setInterval(render,3000);
+ }
+})();
+</script>
+
 </main>
 <footer style="text-align:center;line-height:1.9">منصة شرف — نافذتك إلى العالم<br>جميع الحقوق محفوظة © <span id="copyrightYear"></span><br>تصميم وإنشاء: عبد الرحمن شرف<br>صُنع بعناية لخدمة المستخدمين</footer>
 <script>
@@ -4106,7 +4145,7 @@ refreshOfficialMetals();
  ];
  let tickerIndex=0;
  function renderRotatingTicker(){const item=ticker[tickerIndex%ticker.length];const label=$('sharafTickerLabel'),value=$('sharafTickerValue'),meta=$('sharafTickerMeta');if(label)label.textContent=item.label;if(value)value.textContent=item.unit.includes('دولار')?Number(item.price).toLocaleString('en-US')+' $':Number(item.price).toLocaleString('en-US')+' جديدة · '+Number(item.old).toLocaleString('en-US')+' قديمة';if(meta)meta.textContent=item.unit+' · '+item.date+' · '+item.source;tickerIndex=(tickerIndex+1)%ticker.length;}
- renderRotatingTicker();setInterval(renderRotatingTicker,4000);
+ renderRotatingTicker();setInterval(renderRotatingTicker,3000);
  // Support buttons reveal their own content and never navigate away unexpectedly.
  $('supportSharafToggle')?.addEventListener('click',()=>{const panel=$('supportSharafDetails');if(panel){panel.hidden=!panel.hidden;if(!panel.hidden)panel.scrollIntoView({behavior:'smooth',block:'nearest'});}});
  $('supportKindWord')?.addEventListener('click',()=>{const message=$('supportKindMessage');if(message){message.hidden=!message.hidden;if(!message.hidden)message.scrollIntoView({behavior:'smooth',block:'nearest'});}});
