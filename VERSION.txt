@@ -1,4 +1,3 @@
-Sharaf Platform v114 — Reading Comfort & Typography
-Built: 2026-12-03
-Base: v113
-Changes: Added platform-wide Arabic typography preferences (Tajawal, IBM Plex Sans Arabic, Noto Sans Arabic, and device font), adjustable text size, softer reading-oriented text colors for dark/light themes, and an immersive news reading mode. Preferences persist locally on the device. All v113 sections and assets are retained.
+Sharaf Platform v115 — Stability, Mobile Tables, Cinema Posters, Homs Weather Dashboard
+
+Built from v114.
