@@ -1519,6 +1519,95 @@ body > header .top-actions #sideMenuToggle {
 <style>
 .match-satellite-guide{margin:.8rem 0;padding:.8rem 1rem;border:1px solid rgba(65,157,205,.28);border-radius:14px;background:rgba(8,35,60,.48);line-height:1.9}.match-satellite-guide ul{margin:.45rem 0;padding-inline-start:1.3rem}.match-satellite-guide li{margin:.25rem 0}.cinema-card-poster{object-fit:cover}.cinema-details .cinema-links a{display:inline-flex;margin:.25rem;padding:.55rem .75rem;border-radius:10px;background:rgba(20,112,170,.18)}
 </style>
+
+<style id="sharaf-v106-cinema-sports">
+.match-reminder-settings,.cinema-search-row,.cinema-filter-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}.match-reminder-settings{padding:12px;border:1px solid var(--line);border-radius:14px}.match-reminder-settings label{font-weight:700}.match-reminder-settings select,.cinema-filter-row select{min-width:120px}.match-reminder-settings button{margin-inline-start:auto}.match-reminder-btn{font-size:.88rem;padding:8px 11px}.match-broadcasts{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface,rgba(127,127,127,.06))}.match-broadcasts summary{cursor:pointer;font-weight:700}.match-broadcast-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.match-broadcast-links a,.cinema-links a{display:inline-flex;padding:7px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--text)}.match-broadcast-note{font-size:.82rem;color:var(--muted);margin:8px 0 0}.cinema-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;background:linear-gradient(120deg,rgba(20,85,150,.22),rgba(24,35,65,.12))}.cinema-hero h2{margin:5px 0;font-size:1.7rem}.cinema-kicker{font-size:.75rem;letter-spacing:.18em;color:var(--accent,#4ea1ff);font-weight:800}.cinema-hero-mark{font-size:4rem;opacity:.8}.cinema-search-row input{flex:1;min-width:180px}.cinema-filter-row select{flex:1}.cinema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px;margin-top:15px}.cinema-card{min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--card,rgba(127,127,127,.05));display:flex;flex-direction:column}.cinema-card-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:linear-gradient(145deg,#14243b,#263d5c);color:#fff}.cinema-card-body{padding:9px;display:flex;flex-direction:column;gap:6px;flex:1}.cinema-card h3{font-size:.95rem;line-height:1.4;margin:0}.cinema-card p{font-size:.8rem;color:var(--muted);margin:0}.cinema-card-actions{display:flex;gap:6px;margin-top:auto;padding-top:6px}.cinema-card-actions button{font-size:.78rem;padding:7px 8px;flex:1}.cinema-details{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px}.cinema-detail-layout{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:15px}.cinema-detail-layout img{width:100%;border-radius:10px;aspect-ratio:2/3;object-fit:cover}.cinema-detail-layout h3{margin:0 0 7px}.cinema-detail-layout p{line-height:1.75}.cinema-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cinema-source-note{margin-top:12px}.cinema-favorite.active{border-color:#d6a43a;color:#d6a43a}@media(max-width:520px){.cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cinema-detail-layout{grid-template-columns:100px 1fr}.cinema-hero-mark{font-size:3rem}.match-reminder-settings button{width:100%;margin:0}}
+</style>
+<style id="sharaf-v116-home-layout">
+/* v116: stable first paint, weather beside the brand, borderless date, and live user-product ticker */
+body>header{position:relative!important;min-height:0!important;padding:14px 12px 16px!important;overflow:hidden!important}
+body>header .brand-head{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:100%!important;max-width:1080px!important;margin:0 auto!important;padding:0 120px!important;text-align:center!important}
+body>header .brand-logo{display:block!important;visibility:visible!important;opacity:1!important;width:88px!important;height:88px!important;flex:0 0 88px!important;object-fit:contain!important;margin:0 auto!important}
+body>header .brand-title{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;text-align:center!important}
+body>header .brand-title h1{font-size:clamp(27px,7vw,38px)!important;line-height:1.2!important;margin:2px 0!important}
+body>header .brand-title p{font-size:clamp(17px,4.5vw,23px)!important;line-height:1.35!important;margin:2px 0 0!important}
+body>header .dashboard-info.weather{position:absolute!important;left:12px!important;right:auto!important;top:76px!important;z-index:4!important;width:clamp(96px,22vw,132px)!important;max-width:132px!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;padding:7px 6px!important;border:1px solid #159bdc!important;border-radius:15px!important;background:#061d36d9!important;box-shadow:0 0 12px #008cff22!important;text-align:center!important}
+body>header .dashboard-info.weather .dash-big-icon{font-size:25px!important;line-height:1!important}
+body>header .dashboard-info.weather>span:last-child{width:100%!important;min-width:0!important;flex:0 1 auto!important}
+body>header .dashboard-info.weather b{font-size:11px!important;line-height:1.3!important}
+body>header .dashboard-info.weather select{width:100%!important;min-width:0!important;max-width:100%!important;margin:3px auto!important;padding:4px 3px!important;font-size:11px!important}
+body>header .dashboard-info.weather small{font-size:9px!important;line-height:1.3!important}
+body>header .dashboard-info.date{display:block!important;width:100%!important;min-height:0!important;margin:8px auto 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important;color:#f3f8ff!important}
+body>header .dashboard-info.date .dash-big-icon{display:none!important}
+body>header .dashboard-info.date>span:last-child{display:block!important;width:100%!important}
+body>header .dashboard-info.date b{display:block!important;font-size:14px!important;line-height:1.45!important;font-weight:800!important}
+body>header .dashboard-info.date small{display:block!important;font-size:11px!important;line-height:1.4!important;color:#a9c4dc!important}
+#home .dashboard-info-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;direction:rtl!important;gap:10px!important;margin:0 0 16px!important;align-items:stretch!important}
+#home .dashboard-info-row>.dashboard-info,#home .dashboard-info-row>.dashboard-sharaf-prices{width:100%!important;min-width:0!important;min-height:138px!important;height:auto!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:10px 8px!important;border-radius:19px!important;text-align:center!important;overflow:hidden!important}
+#home .dashboard-info-row .fuel-ticker-card .sharaf-ticker{width:100%!important;min-width:0!important}
+#home .dashboard-sharaf-prices{border:1px solid #1687c7!important;background:linear-gradient(145deg,#0a3559,#061b35)!important;box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004!important;color:#f5fbff!important;cursor:pointer!important;font:inherit!important}
+#home .dashboard-sharaf-prices:active{transform:scale(.985)}
+#home .dashboard-sharaf-prices .dash-big-icon{font-size:27px!important;line-height:1.1!important}
+#home .dashboard-sharaf-prices strong{font-size:14px!important;line-height:1.35!important}
+#home .dashboard-sharaf-prices .dashboard-product-name{display:block!important;max-width:100%!important;font-size:13px!important;font-weight:800!important;color:#54def4!important;overflow-wrap:anywhere!important}
+#home .dashboard-sharaf-prices .dashboard-product-price{display:block!important;max-width:100%!important;font-size:clamp(15px,4vw,19px)!important;font-weight:900!important;color:#ffe16b!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+#home .dashboard-sharaf-prices small{font-size:10px!important;line-height:1.35!important;color:#b9d7ec!important}
+@media(max-width:520px){
+ body>header{padding:12px 8px 14px!important}
+ body>header .brand-head{padding:0 108px!important}
+ body>header .brand-logo{width:78px!important;height:78px!important;flex-basis:78px!important}
+ body>header .dashboard-info.weather{left:8px!important;top:70px!important;width:100px!important;padding:6px 4px!important}
+ body>header .brand-title h1{font-size:clamp(25px,7vw,32px)!important}
+ body>header .brand-title p{font-size:clamp(16px,4.6vw,20px)!important}
+ body>header .dashboard-info.date{margin-top:7px!important}
+ body>header .dashboard-info.date b{font-size:12px!important}
+ body>header .dashboard-info.date small{font-size:10px!important}
+ #home .dashboard-info-row{gap:7px!important;margin-bottom:12px!important}
+ #home .dashboard-info-row>.dashboard-info,#home .dashboard-info-row>.dashboard-sharaf-prices{min-height:128px!important;padding:8px 5px!important;border-radius:16px!important}
+ #home .dashboard-info-row .dash-big-icon,#home .dashboard-sharaf-prices .dash-big-icon{font-size:24px!important}
+ #home .dashboard-info b,#home .dashboard-sharaf-prices strong{font-size:11px!important;line-height:1.35!important}
+ #home .dashboard-info small,#home .dashboard-sharaf-prices small{font-size:9px!important;line-height:1.35!important}
+ #sharafTickerValue{font-size:clamp(14px,3.8vw,18px)!important;line-height:1.35!important}
+ #home .dashboard-sharaf-prices .dashboard-product-name{font-size:11px!important}
+ #home .dashboard-sharaf-prices .dashboard-product-price{font-size:clamp(14px,3.8vw,17px)!important}
+}
+@media(max-width:370px){
+ body>header .brand-head{padding:0 98px!important}
+ body>header .brand-logo{width:70px!important;height:70px!important;flex-basis:70px!important}
+ body>header .dashboard-info.weather{width:91px!important;left:6px!important;top:68px!important}
+ body>header .dashboard-info.weather b{font-size:10px!important}
+ #home .dashboard-info-row{gap:5px!important}
+ #home .dashboard-info-row>.dashboard-info,#home .dashboard-sharaf-prices{padding:7px 3px!important}
+}
+</style>
+<style id="sharaf-v117-date-safe-area">
+/* Keep the borderless date centered below the brand, clear of the weather card. */
+body>header .dashboard-info.date{width:calc(100% - 264px)!important;max-width:900px!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:520px){body>header .dashboard-info.date{width:calc(100% - 216px)!important;max-width:none!important}}
+@media(max-width:370px){body>header .dashboard-info.date{width:calc(100% - 196px)!important}}
+</style>
+<style id="sharaf-v109-map-styles">
+.sharaf-map-card .map-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.sharaf-map-card .map-actions .hint{margin:0;flex:1;min-width:180px}.sharaf-map-frame{width:100%;height:clamp(300px,58vh,560px);overflow:hidden;border-radius:18px;border:1px solid #1686c5;background:#e7eef5;margin-top:14px}.sharaf-map-frame #sharafGoogleMap{width:100%;height:100%;direction:ltr}.sharaf-map-card input,.sharaf-map-card select{width:100%}.sharaf-map-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.sharaf-route-option{display:flex;flex-direction:column;gap:6px;text-align:right;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.sharaf-route-option.active{border:2px solid #1687e8;background:var(--soft)}.sharaf-route-option b{color:#1687e8}.map-placeholder{height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;color:#dcecff;background:radial-gradient(ellipse at center,#153e68,#071a33 72%)}.map-placeholder strong{font-size:22px}.map-placeholder span{max-width:440px;color:#b9cde3;line-height:1.8}.leaflet-container{font-family:Tahoma,Arial,sans-serif;z-index:1}@media(max-width:520px){.sharaf-map-card .map-actions button{width:100%}.sharaf-map-frame{height:390px}}
+</style>
+<style id="sharaf-v72-founder-logo-fix">
+/* v72: use the supplied transparent founder emblem without clipping or an extra frame */
+header .brand-logo{display:block!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 2px 8px #0009)!important;overflow:visible!important;padding:0!important}
+@media(max-width:430px){header .brand-logo{width:82px!important;height:82px!important;max-width:100%!important}}
+</style>
+<style id="sharaf-v118-weather-under-menu">
+/* v118: place the existing weather widget directly below the hamburger; preserve every other dashboard element. */
+body>header .dashboard-info.weather{
+  left:auto!important;
+  right:12px!important;
+  top:76px!important;
+}
+@media(max-width:520px){
+  body>header .dashboard-info.weather{left:auto!important;right:8px!important;top:70px!important;width:100px!important}
+}
+@media(max-width:370px){
+  body>header .dashboard-info.weather{left:auto!important;right:6px!important;top:68px!important;width:91px!important}
+}
+</style>
 </head>
 <body>
 
@@ -4135,9 +4224,7 @@ refreshOfficialMetals();
  <div class="v97-body" id="sharafV97Body"></div>
 </aside>
 
-<style id="sharaf-v106-cinema-sports">
-.match-reminder-settings,.cinema-search-row,.cinema-filter-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}.match-reminder-settings{padding:12px;border:1px solid var(--line);border-radius:14px}.match-reminder-settings label{font-weight:700}.match-reminder-settings select,.cinema-filter-row select{min-width:120px}.match-reminder-settings button{margin-inline-start:auto}.match-reminder-btn{font-size:.88rem;padding:8px 11px}.match-broadcasts{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface,rgba(127,127,127,.06))}.match-broadcasts summary{cursor:pointer;font-weight:700}.match-broadcast-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.match-broadcast-links a,.cinema-links a{display:inline-flex;padding:7px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--text)}.match-broadcast-note{font-size:.82rem;color:var(--muted);margin:8px 0 0}.cinema-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;background:linear-gradient(120deg,rgba(20,85,150,.22),rgba(24,35,65,.12))}.cinema-hero h2{margin:5px 0;font-size:1.7rem}.cinema-kicker{font-size:.75rem;letter-spacing:.18em;color:var(--accent,#4ea1ff);font-weight:800}.cinema-hero-mark{font-size:4rem;opacity:.8}.cinema-search-row input{flex:1;min-width:180px}.cinema-filter-row select{flex:1}.cinema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px;margin-top:15px}.cinema-card{min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--card,rgba(127,127,127,.05));display:flex;flex-direction:column}.cinema-card-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:linear-gradient(145deg,#14243b,#263d5c);color:#fff}.cinema-card-body{padding:9px;display:flex;flex-direction:column;gap:6px;flex:1}.cinema-card h3{font-size:.95rem;line-height:1.4;margin:0}.cinema-card p{font-size:.8rem;color:var(--muted);margin:0}.cinema-card-actions{display:flex;gap:6px;margin-top:auto;padding-top:6px}.cinema-card-actions button{font-size:.78rem;padding:7px 8px;flex:1}.cinema-details{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px}.cinema-detail-layout{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:15px}.cinema-detail-layout img{width:100%;border-radius:10px;aspect-ratio:2/3;object-fit:cover}.cinema-detail-layout h3{margin:0 0 7px}.cinema-detail-layout p{line-height:1.75}.cinema-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cinema-source-note{margin-top:12px}.cinema-favorite.active{border-color:#d6a43a;color:#d6a43a}@media(max-width:520px){.cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cinema-detail-layout{grid-template-columns:100px 1fr}.cinema-hero-mark{font-size:3rem}.match-reminder-settings button{width:100%;margin:0}}
-</style>
+
 
 
 <script>
@@ -4338,71 +4425,10 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 </script>
 
 
-<style id="sharaf-v116-home-layout">
-/* v116: stable first paint, weather beside the brand, borderless date, and live user-product ticker */
-body>header{position:relative!important;min-height:0!important;padding:14px 12px 16px!important;overflow:hidden!important}
-body>header .brand-head{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:100%!important;max-width:1080px!important;margin:0 auto!important;padding:0 120px!important;text-align:center!important}
-body>header .brand-logo{display:block!important;visibility:visible!important;opacity:1!important;width:88px!important;height:88px!important;flex:0 0 88px!important;object-fit:contain!important;margin:0 auto!important}
-body>header .brand-title{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;text-align:center!important}
-body>header .brand-title h1{font-size:clamp(27px,7vw,38px)!important;line-height:1.2!important;margin:2px 0!important}
-body>header .brand-title p{font-size:clamp(17px,4.5vw,23px)!important;line-height:1.35!important;margin:2px 0 0!important}
-body>header .dashboard-info.weather{position:absolute!important;left:12px!important;right:auto!important;top:76px!important;z-index:4!important;width:clamp(96px,22vw,132px)!important;max-width:132px!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;padding:7px 6px!important;border:1px solid #159bdc!important;border-radius:15px!important;background:#061d36d9!important;box-shadow:0 0 12px #008cff22!important;text-align:center!important}
-body>header .dashboard-info.weather .dash-big-icon{font-size:25px!important;line-height:1!important}
-body>header .dashboard-info.weather>span:last-child{width:100%!important;min-width:0!important;flex:0 1 auto!important}
-body>header .dashboard-info.weather b{font-size:11px!important;line-height:1.3!important}
-body>header .dashboard-info.weather select{width:100%!important;min-width:0!important;max-width:100%!important;margin:3px auto!important;padding:4px 3px!important;font-size:11px!important}
-body>header .dashboard-info.weather small{font-size:9px!important;line-height:1.3!important}
-body>header .dashboard-info.date{display:block!important;width:100%!important;min-height:0!important;margin:8px auto 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important;color:#f3f8ff!important}
-body>header .dashboard-info.date .dash-big-icon{display:none!important}
-body>header .dashboard-info.date>span:last-child{display:block!important;width:100%!important}
-body>header .dashboard-info.date b{display:block!important;font-size:14px!important;line-height:1.45!important;font-weight:800!important}
-body>header .dashboard-info.date small{display:block!important;font-size:11px!important;line-height:1.4!important;color:#a9c4dc!important}
-#home .dashboard-info-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;direction:rtl!important;gap:10px!important;margin:0 0 16px!important;align-items:stretch!important}
-#home .dashboard-info-row>.dashboard-info,#home .dashboard-info-row>.dashboard-sharaf-prices{width:100%!important;min-width:0!important;min-height:138px!important;height:auto!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:10px 8px!important;border-radius:19px!important;text-align:center!important;overflow:hidden!important}
-#home .dashboard-info-row .fuel-ticker-card .sharaf-ticker{width:100%!important;min-width:0!important}
-#home .dashboard-sharaf-prices{border:1px solid #1687c7!important;background:linear-gradient(145deg,#0a3559,#061b35)!important;box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004!important;color:#f5fbff!important;cursor:pointer!important;font:inherit!important}
-#home .dashboard-sharaf-prices:active{transform:scale(.985)}
-#home .dashboard-sharaf-prices .dash-big-icon{font-size:27px!important;line-height:1.1!important}
-#home .dashboard-sharaf-prices strong{font-size:14px!important;line-height:1.35!important}
-#home .dashboard-sharaf-prices .dashboard-product-name{display:block!important;max-width:100%!important;font-size:13px!important;font-weight:800!important;color:#54def4!important;overflow-wrap:anywhere!important}
-#home .dashboard-sharaf-prices .dashboard-product-price{display:block!important;max-width:100%!important;font-size:clamp(15px,4vw,19px)!important;font-weight:900!important;color:#ffe16b!important;line-height:1.4!important;overflow-wrap:anywhere!important}
-#home .dashboard-sharaf-prices small{font-size:10px!important;line-height:1.35!important;color:#b9d7ec!important}
-@media(max-width:520px){
- body>header{padding:12px 8px 14px!important}
- body>header .brand-head{padding:0 108px!important}
- body>header .brand-logo{width:78px!important;height:78px!important;flex-basis:78px!important}
- body>header .dashboard-info.weather{left:8px!important;top:70px!important;width:100px!important;padding:6px 4px!important}
- body>header .brand-title h1{font-size:clamp(25px,7vw,32px)!important}
- body>header .brand-title p{font-size:clamp(16px,4.6vw,20px)!important}
- body>header .dashboard-info.date{margin-top:7px!important}
- body>header .dashboard-info.date b{font-size:12px!important}
- body>header .dashboard-info.date small{font-size:10px!important}
- #home .dashboard-info-row{gap:7px!important;margin-bottom:12px!important}
- #home .dashboard-info-row>.dashboard-info,#home .dashboard-info-row>.dashboard-sharaf-prices{min-height:128px!important;padding:8px 5px!important;border-radius:16px!important}
- #home .dashboard-info-row .dash-big-icon,#home .dashboard-sharaf-prices .dash-big-icon{font-size:24px!important}
- #home .dashboard-info b,#home .dashboard-sharaf-prices strong{font-size:11px!important;line-height:1.35!important}
- #home .dashboard-info small,#home .dashboard-sharaf-prices small{font-size:9px!important;line-height:1.35!important}
- #sharafTickerValue{font-size:clamp(14px,3.8vw,18px)!important;line-height:1.35!important}
- #home .dashboard-sharaf-prices .dashboard-product-name{font-size:11px!important}
- #home .dashboard-sharaf-prices .dashboard-product-price{font-size:clamp(14px,3.8vw,17px)!important}
-}
-@media(max-width:370px){
- body>header .brand-head{padding:0 98px!important}
- body>header .brand-logo{width:70px!important;height:70px!important;flex-basis:70px!important}
- body>header .dashboard-info.weather{width:91px!important;left:6px!important;top:68px!important}
- body>header .dashboard-info.weather b{font-size:10px!important}
- #home .dashboard-info-row{gap:5px!important}
- #home .dashboard-info-row>.dashboard-info,#home .dashboard-sharaf-prices{padding:7px 3px!important}
-}
-</style>
 
 
-<style id="sharaf-v117-date-safe-area">
-/* Keep the borderless date centered below the brand, clear of the weather card. */
-body>header .dashboard-info.date{width:calc(100% - 264px)!important;max-width:900px!important;margin-left:auto!important;margin-right:auto!important}
-@media(max-width:520px){body>header .dashboard-info.date{width:calc(100% - 216px)!important;max-width:none!important}}
-@media(max-width:370px){body>header .dashboard-info.date{width:calc(100% - 196px)!important}}
-</style>
+
+
 </body>
 <script id="sharaf-v97-personal-tools">
 (()=>{
@@ -4561,30 +4587,11 @@ body>header .dashboard-info.date{width:calc(100% - 264px)!important;max-width:90
 })();
 </script>
 
-<style id="sharaf-v109-map-styles">
-.sharaf-map-card .map-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.sharaf-map-card .map-actions .hint{margin:0;flex:1;min-width:180px}.sharaf-map-frame{width:100%;height:clamp(300px,58vh,560px);overflow:hidden;border-radius:18px;border:1px solid #1686c5;background:#e7eef5;margin-top:14px}.sharaf-map-frame #sharafGoogleMap{width:100%;height:100%;direction:ltr}.sharaf-map-card input,.sharaf-map-card select{width:100%}.sharaf-map-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.sharaf-route-option{display:flex;flex-direction:column;gap:6px;text-align:right;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.sharaf-route-option.active{border:2px solid #1687e8;background:var(--soft)}.sharaf-route-option b{color:#1687e8}.map-placeholder{height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;color:#dcecff;background:radial-gradient(ellipse at center,#153e68,#071a33 72%)}.map-placeholder strong{font-size:22px}.map-placeholder span{max-width:440px;color:#b9cde3;line-height:1.8}.leaflet-container{font-family:Tahoma,Arial,sans-serif;z-index:1}@media(max-width:520px){.sharaf-map-card .map-actions button{width:100%}.sharaf-map-frame{height:390px}}
-</style>
+
 
 </html>
 
 
-<style id="sharaf-v72-founder-logo-fix">
-/* v72: use the supplied transparent founder emblem without clipping or an extra frame */
-header .brand-logo{display:block!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 2px 8px #0009)!important;overflow:visible!important;padding:0!important}
-@media(max-width:430px){header .brand-logo{width:82px!important;height:82px!important;max-width:100%!important}}
-</style>
 
-<style id="sharaf-v118-weather-under-menu">
-/* v118: place the existing weather widget directly below the hamburger; preserve every other dashboard element. */
-body>header .dashboard-info.weather{
-  left:auto!important;
-  right:12px!important;
-  top:76px!important;
-}
-@media(max-width:520px){
-  body>header .dashboard-info.weather{left:auto!important;right:8px!important;top:70px!important;width:100px!important}
-}
-@media(max-width:370px){
-  body>header .dashboard-info.weather{left:auto!important;right:6px!important;top:68px!important;width:91px!important}
-}
-</style>
+
+
