@@ -7,12 +7,10 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
 <link rel="apple-touch-icon" href="./icon-sharaf-192.png">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <title>شرف – نافذتك إلى العالم</title>
 <style>
 :root{--blue:#102f59;--blue2:#1768b5;--bg:#edf3fb;--card:#fff;--ink:#14243a;--muted:#657891;--line:#d7e2f0;--red:#b42318;--soft:#e5effb}
@@ -604,6 +602,19 @@ body{font-family:'Cairo',Tahoma,Arial,sans-serif}
 .religion-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;border:1px solid #187eaf;border-radius:16px;background:radial-gradient(circle at 90% 10%,#14547a 0,#092b4a 42%,#06182e 100%);color:#f2fbff}.religion-hero h2{margin:7px 0;color:#6de3ff;font-size:clamp(20px,3vw,28px)}.religion-hero p{line-height:1.9;margin:6px 0;color:#d7eafa}.religion-kicker{font-size:10px;letter-spacing:1.5px;color:#a3d9f5}.religion-hero-icon{font-size:66px;color:#8feaff;opacity:.8}.religion-principles{margin:14px 0;padding:14px;border:1px solid #2786b4;border-radius:14px;background:linear-gradient(145deg,#0a3151,#071a30)}.religion-principles strong{color:#70e1ff}.religion-principles p{line-height:1.95;margin:7px 0 0}.religion-shortcuts{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.religion-shortcuts button{border:1px solid #2876a4;background:#0b2c49;color:#e7f8ff;border-radius:20px;padding:8px 11px;font-weight:800;font-size:12px}.religion-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}.religion-controls label{font-weight:800;font-size:13px;align-self:end}.religion-controls input{grid-column:1/-1}.religion-controls select{width:100%;min-width:0}.religion-resultbar{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:14px 0}.religion-resultbar strong{color:#6de3ff}.religion-timeline{display:grid;gap:12px}.religion-event{border:1px solid var(--line);border-right:4px solid #28a5ce;border-radius:14px;padding:13px;background:linear-gradient(145deg,#092441,#06172c)}.religion-event-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.religion-date{font-weight:900;color:#72e2ff}.religion-tag{border:1px solid #287bb0;border-radius:18px;padding:3px 8px;font-size:11px;color:#c9edff}.religion-event h3{font-size:17px;margin:8px 0;color:#f3faff}.religion-event>p{line-height:1.9;color:#d9eaf6;margin:6px 0}.religion-event details{margin-top:9px;border-top:1px solid #245174;padding-top:8px}.religion-event summary{cursor:pointer;color:#70e2ff;font-weight:800;padding:6px}.religion-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.religion-detail{padding:10px;background:#04172a;border:1px solid #19466c;border-radius:10px}.religion-detail h4{font-size:13px;color:#72dfff;margin:0 0 5px}.religion-detail p{font-size:13px;line-height:1.85;margin:0;color:#e0edf7}.religion-event-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.religion-event-actions button,.religion-crosslink{border:1px solid #287ba8;border-radius:9px;background:#0a3556;color:#eaf8ff;padding:8px 10px;font-weight:800}.religion-source{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;font-size:12px}.religion-source a{color:#8bdfff;text-decoration:underline}.religion-method-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.religion-method-grid article{padding:13px;border:1px solid var(--line);border-radius:13px;background:#071a30}.religion-method-grid h3{color:#73dfff;font-size:15px;margin:0 0 7px}.religion-method-grid p{line-height:1.9;margin:0;color:#d9e8f5;font-size:13px}.religion-empty{padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
 body[data-theme="light"] .religion-principles,body[data-theme="light"] .religion-method-grid article{background:#eaf6ff}body[data-theme="light"] .religion-principles p,body[data-theme="light"] .religion-method-grid p{color:#24445b}body[data-theme="light"] .religion-shortcuts button,body[data-theme="light"] .religion-event-actions button,body[data-theme="light"] .religion-crosslink{background:#e6f5ff;color:#174b76;border-color:#83c5e7}body[data-theme="light"] .religion-event{background:#f5fbff}body[data-theme="light"] .religion-event>p,body[data-theme="light"] .religion-detail p{color:#25445b}body[data-theme="light"] .religion-detail{background:#eaf5fc}body[data-theme="light"] .religion-event h3{color:#174b76}
 @media(max-width:560px){.religion-hero{padding:13px}.religion-hero-icon{font-size:42px}.religion-controls{grid-template-columns:1fr}.religion-controls input{grid-column:auto}.religion-detail-grid,.religion-method-grid{grid-template-columns:1fr}.religion-resultbar{align-items:flex-start;flex-direction:column}}
+
+
+/* v121: compact home exchange-rate selector */
+.home-rate-switch{margin:0 0 16px;padding:14px}
+.home-rate-switch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.home-rate-switch-head strong{color:#45d8f3}
+.home-rate-switch-head span{font-size:12px;color:#9ddcf0}
+.home-rate-switch-values{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.home-rate-option{display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center;min-height:68px;background:#071b2d;border:1px solid #1b6386;color:#e8f8ff}
+.home-rate-option strong{font-size:18px}
+.home-rate-option.active{background:linear-gradient(135deg,#087fba,#07518c);border-color:#45d8f3;box-shadow:0 0 0 2px #45d8f344}
+.home-rate-switch>small{display:block;color:#9db8d0;margin-top:9px;line-height:1.7}
+@media(max-width:360px){.home-rate-option{padding:8px 5px}.home-rate-option strong{font-size:15px}}
 
 </style>
 
@@ -1736,6 +1747,15 @@ body>header .dashboard-info.weather{border:0!important;border-radius:0!important
       </button>
     </div>
 
+    <div class="home-rate-switch card" id="homeRateSwitch" aria-label="تبديل مصدر سعر الصرف">
+      <div class="home-rate-switch-head"><strong>💱 سعر الصرف المعتمد</strong><span id="homeRateCurrent" aria-live="polite">جارٍ تحديد السعر</span></div>
+      <div class="home-rate-switch-values">
+        <button type="button" class="home-rate-option" id="homeParallelRate" data-rate-type="parallel"><span>السوق الموازية</span><strong id="homeParallelValue">—</strong></button>
+        <button type="button" class="home-rate-option" id="homeOfficialRate" data-rate-type="official"><span>السعر الرسمي</span><strong id="homeOfficialValue">—</strong></button>
+      </div>
+      <small>اضغط على أحد السعرين لاعتماده في حسابات المنصة. تبقى القيمتان محفوظتين بصورة مستقلة.</small>
+    </div>
+
     <div class="dashboard-section-title"><h2>أقسام منصة شرف</h2><span>نافذتك إلى العالم</span></div>
     <div class="dashboard-services">
       <button type="button" class="dashboard-tile" data-tab="products"><span>🪙</span><strong>الأسعار</strong><small>إدارة المواد والمبيعات</small></button>
@@ -2707,7 +2727,17 @@ const invoiceSyp=num('purchaseSyp'),margin=num('profitPercent'),ex=rate();
 const id=$('editId').value?Number($('editId').value):undefined;
 const old=id?products.find(x=>x.id===id):null;const changedInvoice=!old||Math.abs(invoiceSyp-Number(old.invoicePurchaseSyp??old.purchaseSyp??0))>0.005;const invoicePurchaseSyp=changedInvoice?invoiceSyp:Number(old.invoicePurchaseSyp??old.purchaseSyp??invoiceSyp);const purchaseRateAtEntry=changedInvoice?ex:Number(old.purchaseRateAtEntry||ex);const purchaseUsd=changedInvoice?(ex>0?invoiceSyp/ex:0):Number(old.purchaseUsd||0);const currentCostSyp=ex>0?purchaseUsd*ex:0;const sale=currentCostSyp*(1+margin/100);if(old){logPriceChange(name,'تكلفة الشراء الحالية / ل.س',old.purchaseSyp,currentCostSyp);logPriceChange(name,'سعر المبيع / ل.س',old.retailSyp,sale);logPriceChange(name,'نسبة الربح %',old.profitPercent??10,margin)}else{logPriceChange(name,'سعر المبيع الأول / ل.س',0,sale)}await saveProduct({...(id?{id}:{}),name,category:$('category').value||'عام',notes:$('notes').value.trim(),invoicePurchaseSyp,purchaseRateAtEntry,purchaseBaseInitialized:true,purchaseSyp:currentCostSyp,purchaseUsd,profitPercent:margin,retailSyp:sale,retailUsd:purchaseUsd*(1+margin/100),wholesaleUsd:num('wholesaleUsd'),wholesaleSyp:ex>0?num('wholesaleUsd')*ex:0,packQty:num('packQty')});clearForm();$('formMsg').textContent='تم حفظ المادة وحساب سعر المبيع حسب نسبة الربح.'};
 $('search').oninput=render;$('categoryFilter').onchange=render;$('purchaseSyp').oninput=updatePricePreviews;$('profitPercent').oninput=updatePricePreviews;$('wholesaleUsd').oninput=updatePricePreviews;
-function updateRateUI(){$('activeRate').textContent=rate()>0?fmt(rate())+' ل.س':'غير محدد';$('activeType').textContent=activeType();$('rateType').value=settings.rateType;$('parallelRate').value=settings.parallelRate||'';$('officialRate').value=settings.officialRate||'';$('rateStatus').textContent='المصدر الحالي: '+activeType()+' — '+(rate()>0?fmt(rate())+' ل.س لكل دولار':'لم يتم إدخال سعر لهذا المصدر')}
+function updateHomeRateSwitch(){
+ const parallel=$('homeParallelValue'),official=$('homeOfficialValue'),current=$('homeRateCurrent');
+ if(!parallel||!official||!current)return;
+ parallel.textContent=Number(settings.parallelRate)>0?fmt(settings.parallelRate)+' ل.س':'غير محدد';
+ official.textContent=Number(settings.officialRate)>0?fmt(settings.officialRate)+' ل.س':'غير محدد';
+ current.textContent='المعتمد حالياً: '+activeType()+' — '+(rate()>0?fmt(rate())+' ل.س لكل دولار':'لم يُحدد السعر');
+ $('homeParallelRate')?.classList.toggle('active',settings.rateType==='parallel');
+ $('homeOfficialRate')?.classList.toggle('active',settings.rateType==='official');
+}
+function updateRateUI(){$('activeRate').textContent=rate()>0?fmt(rate())+' ل.س':'غير محدد';$('activeType').textContent=activeType();$('rateType').value=settings.rateType;$('parallelRate').value=settings.parallelRate||'';$('officialRate').value=settings.officialRate||'';$('rateStatus').textContent='المصدر الحالي: '+activeType()+' — '+(rate()>0?fmt(rate())+' ل.س لكل دولار':'لم يتم إدخال سعر لهذا المصدر');updateHomeRateSwitch()}
+document.querySelectorAll('[data-rate-type]').forEach(button=>button.addEventListener('click',()=>{const type=button.dataset.rateType;if(type===$('rateType').value)return;$('rateType').value=type;$('rateType').dispatchEvent(new Event('change'))}));
 $('saveRates').onclick=async()=>{settings={...settings,rateType:$('rateType').value,parallelRate:num('parallelRate'),officialRate:num('officialRate'),rateSource:'manual'};localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}$('rateStatus').textContent='تم حفظ سعر الصرف وإعادة حساب تكلفة الشراء وسعر المبيع بالليرة السورية وفق التكلفة الثابتة بالدولار.'};
 $('rateType').onchange=async()=>{settings.rateType=$('rateType').value;await repriceProducts();localStorage.setItem('daftar_settings',JSON.stringify(settings));updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}$('rateStatus').textContent='تم التبديل وإعادة حساب الأسعار بالليرة وفق التكلفة الثابتة بالدولار.'};
 const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
@@ -3294,7 +3324,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSideMenu()});
 document.querySelectorAll('#sideMenu [data-tab]').forEach(b=>b.addEventListener('click',closeSideMenu));
 
 $('printBtn').onclick=()=>window.print();
-(async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};await resetLegacyProductsOnce();applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();try{await saveAutomaticSafetySnapshot();$('backupMsg').textContent='تم حفظ لقطة أمان تلقائية محلياً. يُنصح بتنزيل نسخة JSON والاحتفاظ بها خارج الهاتف.'}catch(snapshotError){$('backupMsg').textContent='تعذر إنشاء لقطة الأمان التلقائية: '+snapshotError.message}refreshRates();refreshMetals();refreshPrayerTimes();setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000)}catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
+// Keep first interaction responsive: run non-critical backup and live feeds after the first paint.
+function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.visibilityState==='visible')task();else{const resume=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',resume);task();}};document.addEventListener('visibilitychange',resume);}},delay)}
+(async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};await resetLegacyProductsOnce();applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();
+ scheduleAfterFirstPaint(()=>refreshRates(),900);
+ scheduleAfterFirstPaint(()=>refreshMetals(),1800);
+ scheduleAfterFirstPaint(()=>refreshPrayerTimes(),2700);
+ scheduleAfterFirstPaint(async()=>{try{await saveAutomaticSafetySnapshot();$('backupMsg').textContent='تم حفظ لقطة أمان تلقائية محلياً. يُنصح بتنزيل نسخة JSON والاحتفاظ بها خارج الهاتف.'}catch(snapshotError){$('backupMsg').textContent='تعذر إنشاء لقطة الأمان التلقائية: '+snapshotError.message}},4500);
+ setInterval(()=>{if(document.visibilityState==='visible'){refreshRates();refreshMetals();refreshPrayerTimes()}},60*60*1000);
+ }catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
 
 // SHARAF v46 — guided assistant and step-by-step learning workspace.
 (function(){
@@ -4575,7 +4613,21 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  let coords=null,map=null,routeLayers=[],markers=[],routeData=[],activeRoute=0,lastGeocodeAt=0;
  const msg=t=>distance.textContent=t;
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function initMap(){if(map)return map;if(!window.L){throw new Error('تعذر تحميل مكتبة الخريطة. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.');}map=L.map(mapEl,{zoomControl:true,worldCopyJump:true}).setView([20,0],2);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);return map;}
+ let leafletPromise=null;
+ function loadLeaflet(){
+   if(window.L)return Promise.resolve();
+   if(leafletPromise)return leafletPromise;
+   leafletPromise=new Promise((resolve,reject)=>{
+     if(!document.querySelector('link[data-sharaf-leaflet]')){
+       const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.dataset.sharafLeaflet='1';document.head.appendChild(css);
+     }
+     const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.crossOrigin='anonymous';
+     script.onload=()=>resolve();script.onerror=()=>{leafletPromise=null;reject(new Error('تعذر تحميل مكتبة الخريطة. تحقق من الاتصال وحاول مجدداً.'));};
+     document.head.appendChild(script);
+   });
+   return leafletPromise;
+ }
+ function initMap(){if(map)return map;if(!window.L){throw new Error('مكتبة الخريطة لم تجهز بعد.');}map=L.map(mapEl,{zoomControl:true,worldCopyJump:true}).setView([20,0],2);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);return map;}
  function clearLayers(){routeLayers.forEach(x=>map&&map.removeLayer(x));markers.forEach(x=>map&&map.removeLayer(x));routeLayers=[];markers=[];}
  async function geocode(q){const raw=q.trim();if(!raw)throw new Error('أدخل اسم مدينة أو عنوان.');if(/^[-+]?\d{1,2}(\.\d+)?\s*,\s*[-+]?\d{1,3}(\.\d+)?$/.test(raw)){const a=raw.split(',').map(Number);return {lat:a[0],lon:a[1],name:raw};}const now=Date.now();const wait=Math.max(0,1100-(now-lastGeocodeAt));if(wait)await new Promise(r=>setTimeout(r,wait));lastGeocodeAt=Date.now();const url='https://photon.komoot.io/api/?limit=5&lang=en&q='+encodeURIComponent(raw);const res=await fetch(url,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('تعذر البحث عن المكان حالياً. حاول مرة أخرى.');const data=await res.json();const f=data.features&&data.features[0];if(!f)throw new Error('لم نعثر على المكان. أضف اسم المدينة والدولة لنتيجة أدق.');const c=f.geometry.coordinates,p=f.properties||{};return {lat:c[1],lon:c[0],name:[p.name,p.city,p.state,p.country].filter(Boolean).join('، ')};}
  function profile(){return mode.value==='walking'?'foot':mode.value==='cycling'?'bike':'car';}
@@ -4584,12 +4636,15 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  function fmtTime(sec){const n=Math.max(1,Math.round(sec/60)),h=Math.floor(n/60),m=n%60;return h?(h+' ساعة'+(m?' و '+m+' دقيقة':'')):n+' دقيقة';}
  function drawRoute(i){activeRoute=i;clearLayers();const r=routeData[i],coordsLine=r.geometry.coordinates.map(c=>[c[1],c[0]]);const line=L.polyline(coordsLine,{color:'#1687e8',weight:i===0?7:5,opacity:i===0?.95:.48,dashArray:i===0?null:'8 8'}).addTo(map);routeLayers.push(line);const a=window.__sharafMapOrigin,b=window.__sharafMapDest;markers.push(L.marker([a.lat,a.lon]).addTo(map).bindPopup('نقطة الانطلاق: '+esc(a.name)));markers.push(L.marker([b.lat,b.lon]).addTo(map).bindPopup('الوجهة: '+esc(b.name)));map.fitBounds(line.getBounds(),{padding:[28,28]});msg('المسافة: '+fmt(r.distance)+' | المدة التقديرية: '+fmtTime(r.duration)+' | '+({car:'سيارة',bike:'دراجة',foot:'مشياً'}[profile()]));routesEl.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('active',j===i));}
  function renderRoutes(){routesEl.innerHTML='';routeData.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.className='sharaf-route-option'+(i===0?' active':'');b.innerHTML='<strong>'+(i===0?'المسار المقترح':'المسار البديل '+i)+'</strong><b>'+fmt(r.distance)+' · '+fmtTime(r.duration)+'</b>';b.addEventListener('click',()=>drawRoute(i));routesEl.appendChild(b);});}
- async function calculate(){const btn=$('sharafBuildRoute');btn.disabled=true;btn.textContent='جارٍ البحث وحساب الطريق…';try{initMap();let a;if(coords&&!origin.value.trim()){a={lat:coords.lat,lon:coords.lng,name:'موقعي الحالي'};}else{a=await geocode(origin.value);}const b=await geocode(destination.value);window.__sharafMapOrigin=a;window.__sharafMapDest=b;msg('تم العثور على النقطتين. جارٍ حساب المسارات…');routeData=await getRoutes(a,b);renderRoutes();drawRoute(0);}catch(e){msg(e.message||'تعذر حساب المسار. تحقق من الاتصال وحاول مجدداً.');}finally{btn.disabled=false;btn.textContent='🧭 ابحث عن الوجهة واحسب المسار';}}
- $('sharafLocate')?.addEventListener('click',()=>{if(!navigator.geolocation){status.textContent='المتصفح لا يدعم تحديد الموقع.';return;}status.textContent='جارٍ طلب إذن الموقع من الجهاز…';navigator.geolocation.getCurrentPosition(pos=>{coords={lat:pos.coords.latitude,lng:pos.coords.longitude};origin.value='';status.textContent='تم تحديد موقعك بدقة تقريبية '+Math.round(pos.coords.accuracy||0)+' متر.';try{initMap().setView([coords.lat,coords.lng],14);markers.push(L.marker([coords.lat,coords.lng]).addTo(map).bindPopup('موقعك الحالي').openPopup());}catch(e){msg(e.message);}msg('تم تحديد موقع الانطلاق. أدخل الوجهة ثم احسب المسار.');},err=>{status.textContent=({1:'لم تسمح بإذن الموقع. فعّل إذن الموقع للمتصفح.',2:'تعذر تحديد الموقع. تحقق من GPS والاتصال.',3:'انتهت مهلة تحديد الموقع. حاول مجدداً.'})[err.code]||'تعذر تحديد الموقع.';},{enableHighAccuracy:true,timeout:20000,maximumAge:30000});});
+ async function calculate(){const btn=$('sharafBuildRoute');btn.disabled=true;btn.textContent='جارٍ البحث وحساب الطريق…';try{await loadLeaflet();initMap();let a;if(coords&&!origin.value.trim()){a={lat:coords.lat,lon:coords.lng,name:'موقعي الحالي'};}else{a=await geocode(origin.value);}const b=await geocode(destination.value);window.__sharafMapOrigin=a;window.__sharafMapDest=b;msg('تم العثور على النقطتين. جارٍ حساب المسارات…');routeData=await getRoutes(a,b);renderRoutes();drawRoute(0);}catch(e){msg(e.message||'تعذر حساب المسار. تحقق من الاتصال وحاول مجدداً.');}finally{btn.disabled=false;btn.textContent='🧭 ابحث عن الوجهة واحسب المسار';}}
+ $('sharafLocate')?.addEventListener('click',()=>{if(!navigator.geolocation){status.textContent='المتصفح لا يدعم تحديد الموقع.';return;}status.textContent='جارٍ طلب إذن الموقع من الجهاز…';navigator.geolocation.getCurrentPosition(async pos=>{coords={lat:pos.coords.latitude,lng:pos.coords.longitude};origin.value='';status.textContent='تم تحديد موقعك بدقة تقريبية '+Math.round(pos.coords.accuracy||0)+' متر.';try{await loadLeaflet();initMap().setView([coords.lat,coords.lng],14);markers.push(L.marker([coords.lat,coords.lng]).addTo(map).bindPopup('موقعك الحالي').openPopup());}catch(e){msg(e.message);}msg('تم تحديد موقع الانطلاق. أدخل الوجهة ثم احسب المسار.');},err=>{status.textContent=({1:'لم تسمح بإذن الموقع. فعّل إذن الموقع للمتصفح.',2:'تعذر تحديد الموقع. تحقق من GPS والاتصال.',3:'انتهت مهلة تحديد الموقع. حاول مجدداً.'})[err.code]||'تعذر تحديد الموقع.';},{enableHighAccuracy:true,timeout:20000,maximumAge:30000});});
  $('sharafBuildRoute')?.addEventListener('click',calculate);
  $('sharafClearRoute')?.addEventListener('click',()=>{if(map)clearLayers();routeData=[];routesEl.innerHTML='';msg('تم مسح المسار.');});
- document.querySelectorAll('[data-tab=\"sharafmap\"]').forEach(el=>el.addEventListener('click',()=>setTimeout(()=>{if(map)map.invalidateSize(true);},350)));
- try{initMap();msg('الخريطة جاهزة. ابحث عن مدينة أو حدد موقعك للبدء.');}catch(e){msg(e.message);}
+ document.querySelectorAll('[data-tab=\"sharafmap\"]').forEach(el=>el.addEventListener('click',()=>{
+   msg('جارٍ تحميل الخريطة عند الطلب…');
+   loadLeaflet().then(()=>{initMap();setTimeout(()=>{if(map)map.invalidateSize(true);},350);msg('الخريطة جاهزة. ابحث عن مدينة أو حدد موقعك للبدء.');}).catch(e=>msg(e.message));
+ }));
+ msg('افتح قسم خريطة شرف لتحميل الخريطة عند الحاجة.');
 })();
 </script>
 

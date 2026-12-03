@@ -1,1 +1,1 @@
-Sharaf Platform v120 - weather widget border removal only
+Sharaf Platform v121 - startup performance improvements, lazy map loading, and home exchange-rate switch
