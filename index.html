@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <title>شرف – نافذتك إلى العالم</title>
 <style>
@@ -2329,6 +2330,13 @@ body > header .top-actions #sideMenuToggle {
     <div class="card">
       <div class="row"><h2>الأخبار المختصرة</h2><button class="secondary" id="refreshNews" type="button">تحديث الأخبار</button></div>
       <p class="hint">أخبار عربية مختصرة من موجز Google News للأخبار المنشورة في مصادر صحفية. افتح رابط الخبر لقراءة التفاصيل من الموقع الأصلي. يلزم الاتصال بالإنترنت.</p>
+      <div class="sharaf-reading-tools" aria-label="إعدادات الخط والقراءة">
+        <label for="sharafFontChoice">نوع الخط</label>
+        <select id="sharafFontChoice"><option value="tajawal">تجوال — واضح ومريح</option><option value="ibm">IBM Plex Sans Arabic</option><option value="noto">Noto Sans Arabic</option><option value="system">خط الجهاز</option></select>
+        <label for="sharafFontSize">حجم الخط</label><input id="sharafFontSize" type="range" min="15" max="23" step="1" value="17">
+        <output id="sharafFontSizeValue" for="sharafFontSize">17px</output>
+        <button type="button" id="sharafReadingToggle" class="secondary" aria-pressed="false">📖 تفعيل وضع القراءة</button>
+      </div>
       <div class="tabs" id="newsTabs" role="tablist" aria-label="أقسام الأخبار">
         <button class="active" data-news="syria" type="button">🇸🇾 سوريا</button>
         <button data-news="arab" type="button">🌍 الوطن العربي</button>
@@ -4477,6 +4485,50 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 .sharaf-map-card .map-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.sharaf-map-card .map-actions .hint{margin:0;flex:1;min-width:180px}.sharaf-map-frame{width:100%;height:clamp(300px,58vh,560px);overflow:hidden;border-radius:18px;border:1px solid #1686c5;background:#e7eef5;margin-top:14px}.sharaf-map-frame #sharafGoogleMap{width:100%;height:100%;direction:ltr}.sharaf-map-card input,.sharaf-map-card select{width:100%}.sharaf-map-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.sharaf-route-option{display:flex;flex-direction:column;gap:6px;text-align:right;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.sharaf-route-option.active{border:2px solid #1687e8;background:var(--soft)}.sharaf-route-option b{color:#1687e8}.map-placeholder{height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;color:#dcecff;background:radial-gradient(ellipse at center,#153e68,#071a33 72%)}.map-placeholder strong{font-size:22px}.map-placeholder span{max-width:440px;color:#b9cde3;line-height:1.8}.leaflet-container{font-family:Tahoma,Arial,sans-serif;z-index:1}@media(max-width:520px){.sharaf-map-card .map-actions button{width:100%}.sharaf-map-frame{height:390px}}
 </style>
 
+
+<style id="sharaf-v114-reading-typography">
+:root{--sharaf-reader-font:'Tajawal',sans-serif;--sharaf-reader-size:17px}
+html,body,button,input,select,textarea{font-family:var(--sharaf-reader-font)!important}
+body{font-size:var(--sharaf-reader-size)}
+body[data-theme="dark"]{--ink:#dce7f2;--muted:#b3c2d2;--line:#2b4058}
+body[data-theme="light"]{--ink:#294258;--muted:#5c7185;--line:#c4d5e4}
+body[data-theme="dark"] .news-item p,body[data-theme="dark"] .news-meta{color:#c1cfdd}
+body[data-theme="light"] .news-item p,body[data-theme="light"] .news-meta{color:#526a80}
+.sharaf-reading-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.sharaf-reading-tools label{font-size:13px;font-weight:700;color:var(--ink)}
+.sharaf-reading-tools select{width:auto;min-width:145px;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.sharaf-reading-tools input[type=range]{width:105px;accent-color:#1686c5}
+.sharaf-reading-tools output{font-size:12px;color:var(--muted);min-width:35px}
+.sharaf-reading-tools button{margin:0;padding:9px 12px}
+body.sharaf-reading-mode header,body.sharaf-reading-mode .bottom-nav,body.sharaf-reading-mode footer,body.sharaf-reading-mode main>.panel:not(#news),body.sharaf-reading-mode .side-menu{display:none!important}
+body.sharaf-reading-mode #news{display:block!important;min-height:100vh;padding:12px 10px 35px}
+body.sharaf-reading-mode #news .card{max-width:820px;margin:0 auto;padding:16px;background:var(--bg);border:0;box-shadow:none}
+body.sharaf-reading-mode #news .card>h2,body.sharaf-reading-mode #news .card>.row,body.sharaf-reading-mode #news .card>p.hint,body.sharaf-reading-mode #newsTabs,body.sharaf-reading-mode .news-source-heading,body.sharaf-reading-mode #newsSourceTabs{display:none!important}
+body.sharaf-reading-mode .sharaf-reading-tools{position:sticky;top:0;z-index:20;background:var(--card);box-shadow:0 3px 14px #0002}
+body.sharaf-reading-mode .news-list{gap:18px}
+body.sharaf-reading-mode .news-item{padding:18px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+body.sharaf-reading-mode .news-item h3{font-size:1.35rem;line-height:1.75;letter-spacing:0;color:var(--ink);margin-bottom:12px}
+body.sharaf-reading-mode .news-item p{font-size:1.12rem;line-height:2.05;color:var(--ink);margin:10px 0 14px}
+body.sharaf-reading-mode .news-meta{font-size:.9rem;color:var(--muted)}
+body.sharaf-reading-mode .news-item a{font-size:1rem}
+@media(max-width:520px){.sharaf-reading-tools{gap:7px}.sharaf-reading-tools select{flex:1;min-width:130px}.sharaf-reading-tools button{width:100%}body.sharaf-reading-mode #news{padding:5px}body.sharaf-reading-mode #news .card{padding:9px}body.sharaf-reading-mode .news-item{padding:16px 8px}}
+</style>
+<script id="sharaf-v114-reading-typography-script">
+(()=>{
+ const root=document.documentElement,body=document.body;
+ const fontSelect=document.getElementById('sharafFontChoice'),size=document.getElementById('sharafFontSize'),sizeValue=document.getElementById('sharafFontSizeValue'),toggle=document.getElementById('sharafReadingToggle');
+ if(!fontSelect||!size||!toggle)return;
+ const fonts={tajawal:"'Tajawal',sans-serif",ibm:"'IBM Plex Sans Arabic',sans-serif",noto:"'Noto Sans Arabic',sans-serif",system:"system-ui,'Segoe UI',Tahoma,sans-serif"};
+ let saved={};try{saved=JSON.parse(localStorage.getItem('sharaf_reading_preferences')||'{}')}catch{}
+ function setFont(key){key=fonts[key]?key:'tajawal';root.style.setProperty('--sharaf-reader-font',fonts[key]);fontSelect.value=key;saved.font=key;persist()}
+ function setSize(value){const n=Math.max(15,Math.min(23,Number(value)||17));root.style.setProperty('--sharaf-reader-size',n+'px');size.value=String(n);sizeValue.textContent=n+'px';saved.size=n;persist()}
+ function persist(){try{localStorage.setItem('sharaf_reading_preferences',JSON.stringify(saved))}catch{}}
+ function setReading(on){body.classList.toggle('sharaf-reading-mode',!!on);toggle.setAttribute('aria-pressed',on?'true':'false');toggle.textContent=on?'✕ إغلاق وضع القراءة':'📖 تفعيل وضع القراءة';saved.reading=!!on;persist();}
+ setFont(saved.font||'tajawal');setSize(saved.size||17);setReading(false);
+ fontSelect.addEventListener('change',()=>setFont(fontSelect.value));size.addEventListener('input',()=>setSize(size.value));toggle.addEventListener('click',()=>setReading(!body.classList.contains('sharaf-reading-mode')));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('sharaf-reading-mode'))setReading(false)});
+})();
+</script>
 </html>
 
 
