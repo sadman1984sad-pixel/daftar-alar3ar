@@ -4649,3 +4649,130 @@ body,main,.panel{touch-action:pan-y pinch-zoom;}
 })();
 </script>
 
+
+
+<style id="sharaf-v116-scroll-navigation-recovery">
+/* v116: restore native vertical scrolling in Android browsers/WebView */
+html {
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: auto !important;
+}
+body {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  position: static !important;
+  touch-action: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+body > main, main {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  touch-action: auto !important;
+}
+main > .panel, main > section.panel, .panel.active {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  touch-action: auto !important;
+}
+/* Keep horizontal table swipes without trapping the page vertically */
+.tablewrap {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  touch-action: pan-x pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+/* Lock the background only while the side drawer is visibly open */
+body.menu-open { overflow: hidden !important; }
+</style>
+<script id="sharaf-v116-scroll-navigation-recovery-script">
+(() => {
+  const body = document.body;
+  const main = document.querySelector('body > main, main');
+  if (!body || !main) return;
+
+  // Recover from a stale menu lock left by an interrupted navigation.
+  const drawer = document.getElementById('sideMenu');
+  const backdrop = document.getElementById('sideMenuBackdrop');
+  const drawerActuallyOpen = !!(
+    drawer &&
+    (drawer.classList.contains('open') ||
+     drawer.getAttribute('aria-hidden') === 'false')
+  );
+  if (!drawerActuallyOpen && (!backdrop || backdrop.hidden)) {
+    body.classList.remove('menu-open');
+  }
+
+  // Ensure all content panels remain natural-height scroll content.
+  const panels = () => Array.from(main.querySelectorAll(':scope > .panel'));
+  panels().forEach(panel => {
+    panel.style.setProperty('height', 'auto', 'important');
+    panel.style.setProperty('max-height', 'none', 'important');
+    panel.style.setProperty('overflow', 'visible', 'important');
+  });
+
+  // Use one delegated capture handler so every bottom/sidebar tab remains usable.
+  document.addEventListener('click', event => {
+    const control = event.target && event.target.closest
+      ? event.target.closest('[data-tab]')
+      : null;
+    if (!control) return;
+    const target = control.getAttribute('data-tab');
+    const allPanels = panels();
+    if (!target || !allPanels.some(panel => panel.id === target)) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    allPanels.forEach(panel => {
+      const selected = panel.id === target;
+      panel.classList.toggle('active', selected);
+      panel.hidden = !selected;
+      panel.setAttribute('aria-hidden', selected ? 'false' : 'true');
+    });
+
+    document.querySelectorAll('.bottom-nav [data-tab]').forEach(button => {
+      button.classList.toggle('active', button.getAttribute('data-tab') === target);
+    });
+
+    // Close the drawer when a destination is selected.
+    if (drawer) {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    if (backdrop) backdrop.hidden = true;
+    body.classList.remove('menu-open');
+
+    // Restore the document scroller before moving to the new panel.
+    body.style.removeProperty('overflow');
+    document.documentElement.style.removeProperty('overflow');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    // Preserve existing section-specific refresh behavior where available.
+    try {
+      if (target === 'news' && typeof window.refreshNews === 'function') window.refreshNews();
+      if (target === 'matches' && typeof window.refreshMatches === 'function') window.refreshMatches();
+      if (target === 'cinema' && typeof window.cinemaSearch === 'function') window.cinemaSearch();
+    } catch (_) {}
+  }, true);
+
+  // Some Android webviews retain a stale inline scroll lock after returning from menus.
+  window.addEventListener('pageshow', () => {
+    if (!body.classList.contains('menu-open')) {
+      body.style.removeProperty('overflow');
+      document.documentElement.style.removeProperty('overflow');
+    }
+  });
+})();
+</script>
+
