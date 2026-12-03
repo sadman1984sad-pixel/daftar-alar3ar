@@ -1,0 +1,9 @@
+Sharaf Platform v123 - candidate
+Based on v122 candidate; existing platform files and features retained.
+- Parallel USD buy/sell prices are read from the public SP Today USD page without a developer API key.
+- Official USD buy/sell prices continue to be read from the existing public LiraScope rates endpoint (CBS rates).
+- Market source is explicitly labeled Syria - General; the SP Today page does not publish a separately verifiable Homs quote in the inspected page.
+- Values are converted from new Syrian pounds to old Syrian pounds using the 100:1 factor used by the app.
+- Refresh is attempted automatically after page load and remains manually refreshable.
+- On source failure, the app retains the prior cached display and reports that the update failed; it does not invent a Homs price.
+- No API key or developer account is required. Public HTML is fetched through public CORS proxy services; availability depends on those services.

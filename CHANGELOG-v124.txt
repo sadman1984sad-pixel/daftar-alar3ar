@@ -1,0 +1,5 @@
+Sharaf Platform v124
+- Prevent Android/browser pull-to-refresh from triggering an unintended full-page refresh during vertical overscroll where supported.
+- Persist the last selected platform section and restore it after reload, including when a browser refresh still occurs.
+- Keep ordinary vertical scrolling and section navigation intact.
+- No existing section or feature intentionally removed.

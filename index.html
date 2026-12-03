@@ -1625,6 +1625,10 @@ body>header .dashboard-info.weather{
 body>header .dashboard-info.weather{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}
 </style>
 
+<style id="sharaf-scroll-refresh-fix">
+html,body{overscroll-behavior-y:none}
+main{overscroll-behavior-y:contain}
+</style>
 </head>
 <body>
 
@@ -2357,7 +2361,7 @@ body>header .dashboard-info.weather{border:0!important;border-radius:0!important
       <button id="saveRates">حفظ أسعار الصرف</button>
       <p class="hint">تبقى قيمة فاتورة الشراء الأصلية محفوظة. عند تغيير سعر الصرف يعيد التطبيق تقييم التكلفة الحالية بالليرة من قيمة الدولار المسجلة وقت الشراء، ثم يحسب سعر المبيع مع الربح.</p>
       <div class="result" id="rateStatus">لم يتم ضبط سعر الصرف بعد.</div>
-      <div class="card" style="margin-top:12px"><div class="row"><strong>جلب سعر الصرف من مصدر خارجي</strong><button type="button" class="secondary" id="refreshLiveRates">تحديث السعر المباشر</button></div><div id="liveRatesStatus" class="hint" aria-live="polite">سيتم جلب أسعار العملات الرسمية والسوقية من المصدر المباشر.</div><div class="tablewrap" style="margin-top:10px"><table class="sharaf-data-table" style="min-width:760px"><thead><tr><th>العملة</th><th>النشرة الرسمية: شراء / مبيع</th><th>السوق الموازية: شراء / مبيع</th></tr></thead><tbody id="liveCurrencyRows"><tr><td colspan="3">جارٍ تحميل أسعار العملات…</td></tr></tbody></table></div><p class="hint">المصدر التجميعي: <a href="https://lirascope.syria-cloud.sy/en/api-docs" target="_blank" rel="noopener">LiraScope API</a> — النشرة الرسمية: <a href="https://cb.gov.sy/fx" target="_blank" rel="noopener">مصرف سورية المركزي</a>. يعرض الجدول الليرة الجديدة والقديمة معاً. سعر السوق مرجع سوري عام ولا يعني أنه تسعير خاص بمدينة حمص. لا تُعتمد الأسعار في حساب موادك إلا بعد ضغط «حفظ أسعار الصرف».</p></div>
+      <div class="card" style="margin-top:12px"><div class="row"><strong>جلب سعر الصرف من مصدر خارجي</strong><button type="button" class="secondary" id="refreshLiveRates">تحديث السعر المباشر</button></div><div id="liveRatesStatus" class="hint" aria-live="polite">السوق الموازية من صفحة الليرة اليوم العامة، والسعر الرسمي من بيانات النشرة الرسمية. لا تتوفر حالياً تسعيرة حمص المنفصلة.</div><div class="tablewrap" style="margin-top:10px"><table class="sharaf-data-table" style="min-width:760px"><thead><tr><th>العملة</th><th>النشرة الرسمية: شراء / مبيع</th><th>السوق الموازية: شراء / مبيع</th></tr></thead><tbody id="liveCurrencyRows"><tr><td colspan="3">جارٍ تحميل أسعار العملات…</td></tr></tbody></table></div><p class="hint">المصدر التجميعي: <a href="https://lirascope.syria-cloud.sy/en/api-docs" target="_blank" rel="noopener">LiraScope API</a> — النشرة الرسمية: <a href="https://cb.gov.sy/fx" target="_blank" rel="noopener">مصرف سورية المركزي</a>. يعرض الجدول الليرة الجديدة والقديمة معاً. سعر السوق مرجع سوري عام ولا يعني أنه تسعير خاص بمدينة حمص. لا تُعتمد الأسعار في حساب موادك إلا بعد ضغط «حفظ أسعار الصرف».</p></div>
     </div>
     <div class="card" id="officialPricesCard">
       <div class="row"><h2>أسعار المحروقات والمواد الرسمية في سوريا</h2></div>
@@ -3328,6 +3332,7 @@ if(portalSearch){
 function showSharafPanel(target){
  const panels=[...document.querySelectorAll('main>.panel')];
  if(!panels.some(panel=>panel.id===target))return false;
+ try{localStorage.setItem('sharaf_last_open_panel',target);}catch(e){}
  panels.forEach(panel=>{const selected=panel.id===target;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
  document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===target));
  if(target==='news')refreshNews();
@@ -3336,9 +3341,17 @@ function showSharafPanel(target){
  window.scrollTo({top:0,behavior:'smooth'});
  return true;
 }
-// Keep exactly one section visible, including on the first load and after navigation.
-document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id==='home';panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+// Restore the last open section after a browser refresh (including Android pull-to-refresh).
+let savedPanel='home';
+try{
+ const candidate=localStorage.getItem('sharaf_last_open_panel');
+ if(candidate&&document.querySelector('main>.panel#'+CSS.escape(candidate)))savedPanel=candidate;
+}catch(e){}
+document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id===savedPanel;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===savedPanel));
 document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)));
+// Prevent the browser's pull-to-refresh gesture while preserving normal vertical scrolling.
+
 const sideMenu=$('sideMenu'),sideBackdrop=$('sideMenuBackdrop');
 function closeSideMenu(){sideMenu.classList.remove('open');sideMenu.setAttribute('aria-hidden','true');$('sideMenuToggle').setAttribute('aria-expanded','false');sideBackdrop.hidden=true;document.body.classList.remove('menu-open')}
 function openSideMenu(){sideBackdrop.hidden=false;requestAnimationFrame(()=>sideMenu.classList.add('open'));sideMenu.setAttribute('aria-hidden','false');$('sideMenuToggle').setAttribute('aria-expanded','true');document.body.classList.add('menu-open')}
@@ -4086,8 +4099,54 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  document.querySelectorAll('[data-tab="worldprices"]').forEach(b=>b.addEventListener('click',()=>{if(!commodityRows.length)setTimeout(refreshWorldMarket,0)}));
 
  // Exchange rate aggregator: imported values remain pending until user presses Save Rates.
- async function refreshLiveRates(){const status=$('liveRatesStatus'),btn=$('refreshLiveRates');if(!status)return;status.textContent='جارٍ جلب جميع العملات…';if(btn)btn.disabled=true;try{const d=await fetchLiraScopeRates();saveCurrencyCache(d);renderCurrencyRates(d,false);const official=d.cbsRates?.find(x=>x.currency==='USD'),market=d.marketRates?.find(x=>x.currency==='USD')||d.effectiveRates?.find(x=>x.currency==='USD');[['parallelBuyRate',market?.buy],['parallelSellRate',market?.sell],['officialBuyRate',official?.buy],['officialSellRate',official?.sell]].forEach(([id,value])=>{if(Number(value)>0)$(id).value=fmt(Number(value)*OLD_POUND_FACTOR,3)});status.textContent+=' أدخلنا أسعار الشراء والمبيع للدولار في الحقول بالليرة القديمة؛ اضغط «حفظ أسعار الصرف» لاعتمادها.'}catch(e){const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);status.textContent='تعذر تحديث الأسعار المباشرة: '+e.message+(c?' — تظهر آخر بيانات محفوظة.':'')}finally{if(btn)btn.disabled=false}}
+ async function fetchSpTodayUsd(){
+ const page='https://sp-today.com/currency/us-dollar';
+ const proxies=[
+  u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+  u=>'https://corsproxy.io/?url='+encodeURIComponent(u)
+ ];
+ let lastError=null;
+ for(const proxy of proxies){
+  try{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+   let response;try{response=await fetch(proxy(page),{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const html=await response.text();
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   const text=(doc.body?.textContent||'').replace(/\\s+/g,' ').replace(/,/g,'');
+   const buyMatch=text.match(/شراء\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ل\\.?س\\s*جديدة/i);
+   const sellMatch=text.match(/بيع\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ل\\.?س\\s*جديدة/i);
+   const buy=Number(buyMatch?.[1]),sell=Number(sellMatch?.[1]);
+   if(!(buy>0&&sell>0))throw new Error('لم أستطع قراءة سعري الشراء والمبيع من صفحة المصدر');
+   return {currency:'USD',buy,sell,mid:(buy+sell)/2,source:'SP Today',region:'سوريا - عام',url:page,updatedAt:new Date().toISOString()};
+  }catch(e){lastError=e}
+ }
+ throw lastError||new Error('تعذر الوصول إلى صفحة الليرة اليوم');
+}
+async function refreshLiveRates(){
+ const status=$('liveRatesStatus'),btn=$('refreshLiveRates');if(!status)return;
+ status.textContent='جارٍ جلب سعر السوق من الليرة اليوم والنشرة الرسمية…';if(btn)btn.disabled=true;
+ try{
+  const [sp,officialData]=await Promise.all([fetchSpTodayUsd(),fetchLiraScopeRates()]);
+  const official=officialData.cbsRates?.find(x=>x.currency==='USD');
+  if(!(Number(official?.buy)>0&&Number(official?.sell)>0))throw new Error('لم تتوفر قيمتا الشراء والمبيع الرسميتان');
+  const market={currency:'USD',buy:sp.buy,sell:sp.sell,mid:(sp.buy+sp.sell)/2};
+  const merged={...officialData,marketRates:[...(officialData.marketRates||[]).filter(x=>x.currency!=='USD'),market]};
+  saveCurrencyCache(merged);renderCurrencyRates(merged,false);
+  [['parallelBuyRate',sp.buy],['parallelSellRate',sp.sell],['officialBuyRate',official.buy],['officialSellRate',official.sell]].forEach(([id,value])=>{if(Number(value)>0)$(id).value=fmt(Number(value)*OLD_POUND_FACTOR,3)});
+  settings.parallelBuyRate=sp.buy*OLD_POUND_FACTOR;settings.parallelSellRate=sp.sell*OLD_POUND_FACTOR;
+  settings.officialBuyRate=Number(official.buy)*OLD_POUND_FACTOR;settings.officialSellRate=Number(official.sell)*OLD_POUND_FACTOR;
+  settings.parallelRate=settings.calculationRateSide==='buy'?settings.parallelBuyRate:settings.parallelSellRate;
+  settings.officialRate=settings.calculationRateSide==='buy'?settings.officialBuyRate:settings.officialSellRate;
+  settings.lastRateUpdate=sp.updatedAt;settings.rateSource='SP Today + LiraScope';localStorage.setItem('daftar_settings',JSON.stringify(settings));
+  status.textContent='تم جلب السوق الموازية من الليرة اليوم (سوريا - عام، وليس تسعيرة خاصة بحمص) والسعر الرسمي من بيانات النشرة الرسمية. القيم عُرضت بالليرة القديمة؛ اضغط «حفظ أسعار الصرف» لتطبيقها على الحسابات.';
+ }catch(e){
+  const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);
+  status.textContent='تعذر تحديث أحد المصدرين: '+e.message+(c?' — تظهر آخر بيانات محفوظة دون تغيير أسعار الحسابات.':'');
+ }finally{if(btn)btn.disabled=false}
+}
 $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
+refreshLiveRates(); // تحديث تلقائي غير حاجب لعرض الصفحة
 try{const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true)}catch{}
 
 
