@@ -1,0 +1,5 @@
+v117 final layout refinement:
+- Kept the weather card beside the founder logo and clear of the centered brand.
+- Constrained the borderless date line to the central brand column so it cannot collide with the weather card on narrow phones.
+- Bumped the founder-logo URL version to 117 and the service-worker cache to v117.
+- Retained v116 layout corrections, live product ticker, original v113 sections and application logic.

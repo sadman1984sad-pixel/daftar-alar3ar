@@ -513,7 +513,7 @@ body>header>*{position:relative;z-index:1}
 body>header .ratebox{display:none!important}
 main{max-width:1100px!important;padding:14px!important;margin:0 auto!important}
 #home.sharaf-dashboard{display:block}
-.dashboard-info-row{display:grid;direction:ltr;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}.dashboard-info-row>*{direction:rtl}
+.dashboard-info-row{display:grid;direction:ltr;grid-template-columns:1fr 1.35fr 1.35fr;gap:10px;margin:0 0 18px}.dashboard-info-row>*{direction:rtl}
 .dashboard-info{min-width:0;min-height:84px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px;border:1px solid #087fc2;border-radius:18px;background:linear-gradient(145deg,#082d50ee,#04182eee);box-shadow:inset 0 0 18px #078bd322,0 5px 15px #0005;color:#f5fbff;text-align:center}
 .dashboard-info .dash-big-icon{font-size:28px;flex:0 0 auto}.dashboard-info b,.dashboard-info small{display:block}.dashboard-info b{font-size:15px}.dashboard-info small{font-size:11px;color:#b9d7ec;margin-top:4px}
 .dashboard-section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 12px;padding-bottom:9px;border-bottom:1px solid #14618f}
@@ -1528,7 +1528,7 @@ body > header .top-actions #sideMenuToggle {
 
 <header>
   <div class="brand-head">
-    <img class="brand-logo" src="./sharaf-founder-logo.png?v=115" alt="شعار عبد الرحمن شرف" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high">
+    <img class="brand-logo" src="./sharaf-founder-logo.png?v=117" alt="شعار عبد الرحمن شرف" width="512" height="512" loading="eager" decoding="sync" fetchpriority="high">
     <div class="brand-title">
       <h1><span>منصة</span> <b>شرف</b></h1>
       <p>نافذتك إلى العالم</p>
@@ -1541,6 +1541,8 @@ body > header .top-actions #sideMenuToggle {
       </div>
     </div>
   </div>
+  <div class="dashboard-info weather"><span class="dash-big-icon" id="dashboardWeatherIcon">🌤️</span><span style="min-width:0;flex:1"><b>حالة الطقس الحالية</b><select id="dashboardWeatherCity" aria-label="اختر محافظتك"><option value="damascus">دمشق</option><option value="rif-dimashq">ريف دمشق</option><option value="homs">حمص</option><option value="hama">حماة</option><option value="aleppo">حلب</option><option value="latakia">اللاذقية</option><option value="tartus">طرطوس</option><option value="idlib">إدلب</option><option value="daraa">درعا</option><option value="sweida">السويداء</option><option value="deir-ez-zor">دير الزور</option><option value="raqqa">الرقة</option><option value="hasakah">الحسكة</option><option value="quneitra">القنيطرة</option></select><small id="dashboardWeatherSummary" aria-live="polite">جارٍ تحميل الطقس…</small></span></div>
+  <div class="dashboard-info date"><span class="dash-big-icon">📅</span><span><b id="dashboardDate">منصة شرف</b><small id="dashboardHijri">نافذتك إلى العالم</small></span></div>
   <div class="ratebox">
     <div class="rate rate-source"><small>مصدر السعر المختار</small><strong id="activeType">السوق الموازية</strong></div>
     <div class="rate rate-value"><small>سعر الصرف المعتمد</small><strong id="activeRate">—</strong></div>
@@ -1629,9 +1631,14 @@ body > header .top-actions #sideMenuToggle {
 <main>
   <section id="home" class="panel active sharaf-dashboard">
     <div class="dashboard-info-row">
-      <div class="dashboard-info weather"><span class="dash-big-icon" id="dashboardWeatherIcon">🌤️</span><span style="min-width:0;flex:1"><b>حالة الطقس الحالية</b><select id="dashboardWeatherCity" aria-label="اختر محافظتك"><option value="damascus">دمشق</option><option value="rif-dimashq">ريف دمشق</option><option value="homs">حمص</option><option value="hama">حماة</option><option value="aleppo">حلب</option><option value="latakia">اللاذقية</option><option value="tartus">طرطوس</option><option value="idlib">إدلب</option><option value="daraa">درعا</option><option value="sweida">السويداء</option><option value="deir-ez-zor">دير الزور</option><option value="raqqa">الرقة</option><option value="hasakah">الحسكة</option><option value="quneitra">القنيطرة</option></select><small id="dashboardWeatherSummary" aria-live="polite">جارٍ تحميل الطقس…</small></span></div>
-      <div class="dashboard-info date"><span class="dash-big-icon">📅</span><span><b id="dashboardDate">منصة شرف</b><small id="dashboardHijri">نافذتك إلى العالم</small></span></div>
       <div class="dashboard-info welcome fuel-ticker-card"><span class="dash-big-icon">⛽</span><span class="sharaf-ticker"><b>أسعار المشتقات النفطية الرسمية</b><small id="sharafTickerLabel">جارٍ تحميل قائمة الأسعار</small><strong id="sharafTickerValue" class="ticker-value" aria-live="polite">—</strong><small id="sharafTickerMeta">الأسعار الرسمية المنشورة مع تاريخ كل نشرة</small></span></div>
+      <button type="button" class="dashboard-sharaf-prices" id="dashboardSharafPrices" data-tab="products" aria-label="فتح قسم أسعار شرف وعرض المواد المضافة">
+        <span class="dash-big-icon" aria-hidden="true">🛒</span>
+        <strong>أسعار شرف</strong>
+        <span class="dashboard-product-name" id="dashboardProductName">أسعار المواد المضافة</span>
+        <span class="dashboard-product-price" id="dashboardProductPrice">أضف السكر والشاي وبقية موادك في قسم الأسعار</span>
+        <small id="dashboardProductMeta">تتحدث هذه البطاقة تلقائياً من قائمة موادك</small>
+      </button>
     </div>
 
     <div class="dashboard-section-title"><h2>أقسام منصة شرف</h2><span>نافذتك إلى العالم</span></div>
@@ -2230,7 +2237,7 @@ body > header .top-actions #sideMenuToggle {
       <button id="saveRates">حفظ أسعار الصرف</button>
       <p class="hint">تبقى قيمة فاتورة الشراء الأصلية محفوظة. عند تغيير سعر الصرف يعيد التطبيق تقييم التكلفة الحالية بالليرة من قيمة الدولار المسجلة وقت الشراء، ثم يحسب سعر المبيع مع الربح.</p>
       <div class="result" id="rateStatus">لم يتم ضبط سعر الصرف بعد.</div>
-      <div class="card" style="margin-top:12px"><div class="row"><strong>جلب سعر الصرف من مصدر خارجي</strong><button type="button" class="secondary" id="refreshLiveRates">تحديث السعر المباشر</button></div><div id="liveRatesStatus" class="hint" aria-live="polite">سيتم جلب أسعار العملات الرسمية والسوقية من المصدر المباشر.</div><div class="row" style="align-items:center;gap:10px;margin-top:8px"><label for="currencyMarketCity" style="margin:0">مدينة مرجع السوق:</label><select id="currencyMarketCity" style="max-width:210px"><option value="homs" selected>حمص — إدخال يدوي / مرجع عام</option><option value="damascus">دمشق</option><option value="aleppo">حلب</option><option value="idlib">إدلب</option><option value="hasakah">الحسكة</option></select></div><small class="hint">المصدر ليرتي لا يدرج حمص ضمن المدن التي يوفر لها سعراً محلياً؛ عند اختيار حمص لا ننسب سعر مدينة أخرى إليها.</small><div class="tablewrap" style="margin-top:10px"><table class="sharaf-data-table" style="min-width:760px"><thead><tr><th>العملة</th><th>النشرة الرسمية: شراء / مبيع</th><th>السوق الموازي: شراء / مبيع</th></tr></thead><tbody id="liveCurrencyRows"><tr><td colspan="3">جارٍ تحميل أسعار العملات…</td></tr></tbody></table></div><p class="hint">المصادر: <a href="https://liraty.com/developers" target="_blank" rel="noopener">ليرتي API</a> للمدن المدعومة، و<a href="https://lirascope.syria-cloud.sy/ar/api-docs" target="_blank" rel="noopener">LiraScope API</a> كمصدر بديل — النشرة الرسمية: <a href="https://cb.gov.sy/fx" target="_blank" rel="noopener">مصرف سورية المركزي</a>. يعرض الجدول الليرة الجديدة والقديمة معاً. سعر السوق مرجع سوري عام ولا يعني أنه تسعير خاص بمدينة حمص. لا تُعتمد الأسعار في حساب موادك إلا بعد ضغط «حفظ أسعار الصرف».</p></div>
+      <div class="card" style="margin-top:12px"><div class="row"><strong>جلب سعر الصرف من مصدر خارجي</strong><button type="button" class="secondary" id="refreshLiveRates">تحديث السعر المباشر</button></div><div id="liveRatesStatus" class="hint" aria-live="polite">سيتم جلب أسعار العملات الرسمية والسوقية من المصدر المباشر.</div><div class="tablewrap" style="margin-top:10px"><table class="sharaf-data-table" style="min-width:760px"><thead><tr><th>العملة</th><th>النشرة الرسمية: شراء / مبيع</th><th>السوق الموازي: شراء / مبيع</th></tr></thead><tbody id="liveCurrencyRows"><tr><td colspan="3">جارٍ تحميل أسعار العملات…</td></tr></tbody></table></div><p class="hint">المصدر التجميعي: <a href="https://lirascope.syria-cloud.sy/en/api-docs" target="_blank" rel="noopener">LiraScope API</a> — النشرة الرسمية: <a href="https://cb.gov.sy/fx" target="_blank" rel="noopener">مصرف سورية المركزي</a>. يعرض الجدول الليرة الجديدة والقديمة معاً. سعر السوق مرجع سوري عام ولا يعني أنه تسعير خاص بمدينة حمص. لا تُعتمد الأسعار في حساب موادك إلا بعد ضغط «حفظ أسعار الصرف».</p></div>
     </div>
     <div class="card" id="officialPricesCard">
       <div class="row"><h2>أسعار المحروقات والمواد الرسمية في سوريا</h2></div>
@@ -2578,7 +2585,22 @@ async function resetLegacyProductsOnce(){
 async function load(){products=await tx('readonly',(s,res)=>{const r=s.getAll();r.onsuccess=()=>res(r.result)});render()}
 async function saveProduct(p){await tx('readwrite',(s,res)=>{const r=p.id?s.put(p):s.add(p);r.onsuccess=()=>res()});await load()}
 async function deleteProduct(id){await tx('readwrite',(s,res)=>{const r=s.delete(id);r.onsuccess=()=>res()});await load()}
-function render(){const q=$('search').value.trim().toLowerCase(),cat=$('categoryFilter')?.value||'';const list=products.filter(p=>(p.name||'').toLowerCase().includes(q)&&(!cat||(p.category||'عام')===cat));$('count').textContent=list.length+' مادة';$('productRows').innerHTML=list.length?list.map(p=>{const cost=Number(p.purchaseSyp||0),profit=Number(p.retailSyp||0)-cost;return `<tr><td>${esc(p.category||'عام')}</td><td><b>${esc(p.name)}</b></td><td>${fmt(p.invoicePurchaseSyp??p.purchaseSyp)}</td><td>${fmt(p.purchaseSyp)}</td><td>${fmt(p.purchaseRateAtEntry)}</td><td>${fmt(rate()>0?Number(p.purchaseSyp||0)/rate():0)}</td><td>${fmt(p.profitPercent??10)}%</td><td class="profit-positive">${fmt(profit)}</td><td>${fmt(p.retailSyp)}</td><td>${fmt(p.retailUsd)}</td><td>${fmt(p.wholesaleSyp)}</td><td>${fmt(p.wholesaleUsd)}</td><td>${fmt(p.packQty)}</td><td>${p.packQty>0?fmt(p.wholesaleSyp/p.packQty):'—'}</td><td>${esc(p.notes||'')}</td><td class="no-print"><div class="actions"><button class="secondary" onclick="editProduct(${p.id})">تعديل</button><button class="danger" onclick="removeProduct(${p.id})">حذف</button></div></td></tr>`}).join(''):'<tr><td colspan="15">لا توجد نتائج.</td></tr>';renderHistory()}
+function render(){const q=$('search').value.trim().toLowerCase(),cat=$('categoryFilter')?.value||'';const list=products.filter(p=>(p.name||'').toLowerCase().includes(q)&&(!cat||(p.category||'عام')===cat));$('count').textContent=list.length+' مادة';$('productRows').innerHTML=list.length?list.map(p=>{const cost=Number(p.purchaseSyp||0),profit=Number(p.retailSyp||0)-cost;return `<tr><td>${esc(p.category||'عام')}</td><td><b>${esc(p.name)}</b></td><td>${fmt(p.invoicePurchaseSyp??p.purchaseSyp)}</td><td>${fmt(p.purchaseSyp)}</td><td>${fmt(p.purchaseRateAtEntry)}</td><td>${fmt(rate()>0?Number(p.purchaseSyp||0)/rate():0)}</td><td>${fmt(p.profitPercent??10)}%</td><td class="profit-positive">${fmt(profit)}</td><td>${fmt(p.retailSyp)}</td><td>${fmt(p.retailUsd)}</td><td>${fmt(p.wholesaleSyp)}</td><td>${fmt(p.wholesaleUsd)}</td><td>${fmt(p.packQty)}</td><td>${p.packQty>0?fmt(p.wholesaleSyp/p.packQty):'—'}</td><td>${esc(p.notes||'')}</td><td class="no-print"><div class="actions"><button class="secondary" onclick="editProduct(${p.id})">تعديل</button><button class="danger" onclick="removeProduct(${p.id})">حذف</button></div></td></tr>`}).join(''):'<tr><td colspan="15">لا توجد نتائج.</td></tr>';renderHistory();renderDashboardProductTicker()}
+let dashboardProductTickerIndex=0;
+function renderDashboardProductTicker(advance=false){
+  const nameEl=$('dashboardProductName'),priceEl=$('dashboardProductPrice'),metaEl=$('dashboardProductMeta');
+  if(!nameEl||!priceEl||!metaEl)return;
+  const list=(Array.isArray(products)?products:[]).filter(p=>String(p.name||'').trim());
+  if(!list.length){nameEl.textContent='لا توجد مواد مضافة بعد';priceEl.textContent='أضف السكر أو الشاي من قسم الأسعار';metaEl.textContent='ستظهر المواد هنا تلقائياً بعد حفظها';return;}
+  if(advance)dashboardProductTickerIndex=(dashboardProductTickerIndex+1)%list.length;
+  dashboardProductTickerIndex%=list.length;
+  const p=list[dashboardProductTickerIndex],sale=Number(p.retailSyp||0),cost=Number(p.purchaseSyp||0),price=sale>0?sale:cost;
+  nameEl.textContent=p.name;
+  priceEl.textContent=price>0?fmt(price)+' ل.س':'لم يُحدد السعر بعد';
+  const bits=[p.category||'عام',p.notes||''].filter(Boolean);
+  metaEl.textContent=(dashboardProductTickerIndex+1)+' / '+list.length+(bits.length?' · '+bits.join(' · '):'')+' — اضغط لفتح قائمة الأسعار';
+}
+setInterval(()=>renderDashboardProductTicker(true),4000);
 function renderHistory(){const h=getHistory();const body=$('historyRows');if(!body)return;body.innerHTML=h.length?h.map(x=>`<tr><td>${new Date(x.date).toLocaleString('ar')}</td><td>${esc(x.name)}</td><td>${esc(x.label)}</td><td>${fmt(x.before)}</td><td>${fmt(x.after)}</td></tr>`).join(''):'<tr><td colspan="5">لا توجد تغييرات مسجلة بعد.</td></tr>'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.editProduct=id=>{const p=products.find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('name').value=p.name;$('notes').value=p.notes||'';$('category').value=p.category||'عام';$('purchaseSyp').value=p.invoicePurchaseSyp??p.purchaseSyp??0;$('profitPercent').value=p.profitPercent??10;['wholesaleUsd','packQty'].forEach(k=>$(k).value=p[k]??'');updatePricePreviews();$('formTitle').textContent='تعديل المادة';window.scrollTo({top:0,behavior:'smooth'})}
@@ -2596,75 +2618,14 @@ $('rateType').onchange=async()=>{settings.rateType=$('rateType').value;await rep
 const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
 const CURRENCY_NAMES={USD:'الدولار الأمريكي',EUR:'اليورو',GBP:'الجنيه الإسترليني',JPY:'الين الياباني',CNY:'اليوان الصيني',TRY:'الليرة التركية',SAR:'الريال السعودي',QAR:'الريال القطري',AED:'الدرهم الإماراتي',KWD:'الدينار الكويتي',BHD:'الدينار البحريني',OMR:'الريال العُماني',JOD:'الدينار الأردني',EGP:'الجنيه المصري',CHF:'الفرنك السويسري',CAD:'الدولار الكندي',DKK:'الكرونة الدنماركية',SEK:'الكرونة السويدية',NOK:'الكرونة النرويجية',AUD:'الدولار الأسترالي',RUB:'الروبل الروسي',IQD:'الدينار العراقي',BRL:'الريال البرازيلي',DZD:'الدينار الجزائري',LYD:'الدينار الليبي',MAD:'الدرهم المغربي',MYR:'الرينغيت الماليزي',NZD:'الدولار النيوزيلندي',SGD:'الدولار السنغافوري',TND:'الدينار التونسي',ZAR:'الراند الجنوب أفريقي'};
 const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v91';
-
-const LIRATY_BASE='https://liraty.com/api/v1';
-const LIRATY_CITY_MAP={damascus:'damascus',aleppo:'aleppo',idlib:'idlib',hasakah:'hasakah'};
-async function fetchLiratyRates(){
- const chosen=$('currencyMarketCity')?.value||'homs';
- const city=LIRATY_CITY_MAP[chosen];
- if(!city)throw new Error('مصدر ليرتي لا يوفر حالياً قراءة موثقة لمدينة حمص/المحافظة المختارة؛ لم نعرض سعر مدينة أخرى على أنه سعر حمص');
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
- try{
-  const response=await fetch(`${LIRATY_BASE}/latest?city=${encodeURIComponent(city)}`,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});
-  if(!response.ok)throw new Error('Liraty HTTP '+response.status);
-  const raw=await response.json();
-  if(!Array.isArray(raw.rates)||!raw.rates.length)throw new Error('استجابة ليرتي لا تحتوي جدول العملات');
-  const stamp=raw.updated_at||new Date().toISOString();
-  const marketRates=raw.rates.map(x=>({currency:x.code,buy:Number(x.buy),sell:Number(x.sell),mid:(Number(x.buy)>0&&Number(x.sell)>0?(Number(x.buy)+Number(x.sell))/2:0),timestampUtc:stamp,isCalculated:false}));
-  const cbsRates=raw.official&&Number(raw.official.buy)>0?[{currency:'USD',buy:Number(raw.official.buy),sell:Number(raw.official.sell),mid:(Number(raw.official.buy)+Number(raw.official.sell))/2,timestampUtc:raw.official.updated_at||stamp}]:[];
-  return {cbsRates,marketRates,effectiveRates:marketRates,timestampUtc:stamp,provider:'Liraty',city:raw.city||city,unit:'new'};
- }finally{clearTimeout(timer)}
-}
-async function fetchLiraScopeRates(){
- const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store'});
- if(!response.ok)throw new Error('LiraScope HTTP '+response.status);
- const data=await response.json();
- if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');
- data.provider='LiraScope';data.unit='new';return data;
-}
+async function fetchLiraScopeRates(){const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store'});if(!response.ok)throw new Error('LiraScope HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
 function currencyMid(x){const m=Number(x?.mid);if(m>0)return m;const b=Number(x?.buy),s=Number(x?.sell);return b>0&&s>0?(b+s)/2:0}
 function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);if(!(b>0)&&!(s>0))return '—';const nb=b>0?b:s,ns=s>0?s:b;return `${fmt(nb,3)} / ${fmt(ns,3)} جديدة<br><small>${fmt(nb*100,0)} / ${fmt(ns*100,0)} قديمة</small>`}
-function renderCurrencyRates(data,fromCache=false){
- const body=$('liveCurrencyRows');if(!body)return;
- const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);
- const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];
- const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));
- if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}
- body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');
- const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort(),stamp=stamps.at(-1)||data.timestampUtc||'';
- const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — المصدر: '+(data.provider||'مصدر العملات')+(data.city?' ('+data.city+')':'')+'. الأسعار بالليرة الجديدة والقديمة.';
-}
+function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
 function saveCurrencyCache(data){try{localStorage.setItem(CURRENCY_CACHE_KEY,JSON.stringify({data,updatedAt:new Date().toISOString()}))}catch{}}
 function loadCurrencyCache(){try{const x=JSON.parse(localStorage.getItem(CURRENCY_CACHE_KEY)||'null');return x?.data||null}catch{return null}}
-async function refreshRates(){
- const state=$('networkState');if(!state)return;
- if(!navigator.onLine){state.textContent='لا يوجد اتصال بالإنترنت. سيبقى آخر سعر محفوظ مستخدماً.';const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);return}
- state.textContent='جارٍ جلب أسعار العملات من المصدر…';
- try{
-  let data;
-  try{data=await fetchLiratyRates()}catch(primaryError){
-   // Secondary source is attempted only as a source fallback; never fabricate a city quote.
-   try{data=await fetchLiraScopeRates()}catch(secondaryError){throw new Error(primaryError.message+'؛ المصدر البديل: '+secondaryError.message)}
-  }
-  saveCurrencyCache(data);renderCurrencyRates(data,false);
-  const usdMarket=data.marketRates?.find(x=>x.currency==='USD')||data.effectiveRates?.find(x=>x.currency==='USD');
-  const usdOfficial=data.cbsRates?.find(x=>x.currency==='USD');
-  const parallelNew=currencyMid(usdMarket),officialNew=currencyMid(usdOfficial);
-  if(parallelNew>0)settings.parallelRate=parallelNew*OLD_POUND_FACTOR;
-  if(officialNew>0)settings.officialRate=officialNew*OLD_POUND_FACTOR;
-  if(!(parallelNew>0)&&!(officialNew>0))throw new Error('لا يوجد سعر USD في النشرة أو السوق');
-  settings.lastRateUpdate=usdMarket?.timestampUtc||usdOfficial?.timestampUtc||data.timestampUtc||new Date().toISOString();
-  settings.rateSource=(data.provider||'Liraty')+(data.city?' / '+data.city:'');
-  localStorage.setItem('daftar_settings',JSON.stringify(settings));
-  await repriceProducts();updateRateUI();
-  const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}
-  state.textContent='تم التحديث: '+new Date(settings.lastRateUpdate).toLocaleString('ar-SY')+'. السعر محفوظ بالليرة القديمة داخلياً؛ جدول العملات يعرض الجديدة والقديمة. المصدر: '+settings.rateSource+'.';
- }catch(e){
-  const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);
-  state.textContent='تعذر تحديث المصدر المباشر: '+e.message+'. احتفظنا بآخر بيانات صالحة دون اختراع سعر بديل.';
- }
-}
-$('refreshInfo')?.addEventListener('click',refreshRates);$('refreshLiveRates')?.addEventListener('click',refreshRates);$('currencyMarketCity')?.addEventListener('change',refreshRates);
+async function refreshRates(){const state=$('networkState');if(!navigator.onLine){state.textContent='لا يوجد اتصال بالإنترنت. سيبقى آخر سعر محفوظ مستخدماً.';const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);return}state.textContent='جارٍ جلب النشرة الرسمية وأسعار السوق…';try{const data=await fetchLiraScopeRates();saveCurrencyCache(data);renderCurrencyRates(data,false);const usdMarket=data.marketRates?.find(x=>x.currency==='USD')||data.effectiveRates?.find(x=>x.currency==='USD');const usdOfficial=data.cbsRates?.find(x=>x.currency==='USD');const parallelNew=currencyMid(usdMarket),officialNew=currencyMid(usdOfficial);if(parallelNew>0)settings.parallelRate=parallelNew*OLD_POUND_FACTOR;if(officialNew>0)settings.officialRate=officialNew*OLD_POUND_FACTOR;if(!(parallelNew>0)&&!(officialNew>0))throw new Error('لا يوجد سعر USD في النشرة أو السوق');settings.lastRateUpdate=usdMarket?.timestampUtc||usdOfficial?.timestampUtc||data.timestampUtc||new Date().toISOString();settings.rateSource='LiraScope + CBS';localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}const stamp=new Date(settings.lastRateUpdate).toLocaleString('ar');state.textContent=`تم التحديث: ${stamp}. السوق الموازي: ${parallelNew>0?fmt(parallelNew,3)+' ل.س جديدة ('+fmt(parallelNew*100,0)+' قديمة)':'غير متاح'}؛ الرسمي: ${officialNew>0?fmt(officialNew,3)+' ل.س جديدة ('+fmt(officialNew*100,0)+' قديمة)':'غير متاح'}. سعر التطبيق الداخلي محفوظ بالليرة القديمة.`;$('rateStatus').textContent='تم جلب السعرين من LiraScope ومصرف سورية المركزي، وإعادة حساب الأسعار بالليرة القديمة.'}catch(e){const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);state.textContent='تعذر تحديث المصدر المباشر: '+e.message+'. تم الاحتفاظ بآخر سعر محفوظ دون استبداله بقيمة تقديرية.'}}
+$('refreshInfo').onclick=refreshRates;
 const TROY_OUNCE_GRAMS=31.1035;
 function renderMetals(data,fromCache=false){
   const gold=Number(data.gold?.price),silver=Number(data.silver?.price),r=rate();
@@ -4377,87 +4338,71 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 </script>
 
 
-<style>
-/* Sharaf header weather: anchored directly under the three-line menu on phones */
-header .top-actions{align-items:center}
-header .top-actions .dashboard-info.weather{width:126px;max-width:34vw;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:7px 5px;margin:2px 0 0;border-radius:16px;text-align:center;background:linear-gradient(145deg,#082d50ee,#04182eee);border:1px solid #159bdc;box-shadow:0 0 12px #008cff33}
-header .top-actions .dashboard-info.weather .dash-big-icon{font-size:25px;line-height:1}
-header .top-actions .dashboard-info.weather b{font-size:12px;line-height:1.35}
-header .top-actions .dashboard-info.weather select{font-size:11px;padding:3px 4px;margin-top:3px}
-header .top-actions .dashboard-info.weather small{font-size:10px;line-height:1.3}
-@media(max-width:520px){header .top-actions .dashboard-info.weather{width:112px;max-width:31vw;padding:6px 3px}}
-</style>
-<script>
-(()=>{const w=document.querySelector('.dashboard-info.weather'),a=document.querySelector('header .top-actions'),m=document.getElementById('sideMenuToggle');if(w&&a&&m&&w.parentElement!==a){a.insertBefore(w,m.nextSibling);w.classList.add('header-weather-widget');}})();
-</script>
-
-<style id="sharaf-v115-home-layout">
-/* v115: visual layout refinement; preserves original platform controls and IDs */
-body>header{min-height:0!important;padding:14px 12px 16px!important}
-body>header .brand-head{padding:4px 58px 0!important;gap:5px!important}
-body>header .brand-logo{display:block!important;visibility:visible!important;opacity:1!important;width:104px!important;height:104px!important;flex:0 0 104px!important;object-fit:contain!important}
-body>header .brand-title{display:block!important;visibility:visible!important;opacity:1!important}
-body>header .dashboard-info.date{width:min(100%,520px)!important;min-height:0!important;margin:10px auto 0!important;padding:8px 12px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;border:1px solid #1687c7!important;border-radius:14px!important;background:linear-gradient(145deg,#082d50dd,#04182eee)!important;text-align:center!important}
-body>header .dashboard-info.date .dash-big-icon{font-size:22px!important}
-body>header .dashboard-info.date b{font-size:14px!important}
-body>header .dashboard-info.date small{font-size:11px!important}
-#home .dashboard-info-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0 0 16px!important;direction:rtl!important}
-#home .dashboard-info-row>.dashboard-info{width:100%!important;min-width:0!important;min-height:118px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:10px 8px!important;text-align:center!important;overflow:hidden!important}
-#home .dashboard-info-row .fuel-ticker-card{grid-column:auto!important;grid-row:auto!important}
+<style id="sharaf-v116-home-layout">
+/* v116: stable first paint, weather beside the brand, borderless date, and live user-product ticker */
+body>header{position:relative!important;min-height:0!important;padding:14px 12px 16px!important;overflow:hidden!important}
+body>header .brand-head{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:100%!important;max-width:1080px!important;margin:0 auto!important;padding:0 120px!important;text-align:center!important}
+body>header .brand-logo{display:block!important;visibility:visible!important;opacity:1!important;width:88px!important;height:88px!important;flex:0 0 88px!important;object-fit:contain!important;margin:0 auto!important}
+body>header .brand-title{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;text-align:center!important}
+body>header .brand-title h1{font-size:clamp(27px,7vw,38px)!important;line-height:1.2!important;margin:2px 0!important}
+body>header .brand-title p{font-size:clamp(17px,4.5vw,23px)!important;line-height:1.35!important;margin:2px 0 0!important}
+body>header .dashboard-info.weather{position:absolute!important;left:12px!important;right:auto!important;top:76px!important;z-index:4!important;width:clamp(96px,22vw,132px)!important;max-width:132px!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;padding:7px 6px!important;border:1px solid #159bdc!important;border-radius:15px!important;background:#061d36d9!important;box-shadow:0 0 12px #008cff22!important;text-align:center!important}
+body>header .dashboard-info.weather .dash-big-icon{font-size:25px!important;line-height:1!important}
+body>header .dashboard-info.weather>span:last-child{width:100%!important;min-width:0!important;flex:0 1 auto!important}
+body>header .dashboard-info.weather b{font-size:11px!important;line-height:1.3!important}
+body>header .dashboard-info.weather select{width:100%!important;min-width:0!important;max-width:100%!important;margin:3px auto!important;padding:4px 3px!important;font-size:11px!important}
+body>header .dashboard-info.weather small{font-size:9px!important;line-height:1.3!important}
+body>header .dashboard-info.date{display:block!important;width:100%!important;min-height:0!important;margin:8px auto 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important;color:#f3f8ff!important}
+body>header .dashboard-info.date .dash-big-icon{display:none!important}
+body>header .dashboard-info.date>span:last-child{display:block!important;width:100%!important}
+body>header .dashboard-info.date b{display:block!important;font-size:14px!important;line-height:1.45!important;font-weight:800!important}
+body>header .dashboard-info.date small{display:block!important;font-size:11px!important;line-height:1.4!important;color:#a9c4dc!important}
+#home .dashboard-info-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;direction:rtl!important;gap:10px!important;margin:0 0 16px!important;align-items:stretch!important}
+#home .dashboard-info-row>.dashboard-info,#home .dashboard-info-row>.dashboard-sharaf-prices{width:100%!important;min-width:0!important;min-height:138px!important;height:auto!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:10px 8px!important;border-radius:19px!important;text-align:center!important;overflow:hidden!important}
 #home .dashboard-info-row .fuel-ticker-card .sharaf-ticker{width:100%!important;min-width:0!important}
-#home .dashboard-sharaf-prices{min-width:0;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border:1px solid #1687c7;border-radius:18px;background:linear-gradient(145deg,#0a3559,#061b35);box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004;text-align:center;color:#f5fbff}
-#home .dashboard-sharaf-prices .dash-big-icon{font-size:29px;line-height:1.1}
-#home .dashboard-sharaf-prices strong{font-size:15px;line-height:1.4}
-#home .dashboard-sharaf-prices small{font-size:11px;line-height:1.5;color:#b9d7ec}
-#home .dashboard-sharaf-prices button{width:auto;max-width:100%;margin:2px 0 0;padding:7px 14px;border:1px solid #159bdc;border-radius:11px;background:#07365a;color:#eafaff;font-size:12px}
-#home .dashboard-primary-services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:0 0 12px!important;direction:rtl!important}
-#home .dashboard-primary-services .dashboard-tile{min-width:0!important;min-height:104px!important;padding:8px 5px!important}
-#home .dashboard-primary-services .dashboard-tile>span{font-size:clamp(24px,6vw,34px)!important}
-#home .dashboard-primary-services .dashboard-tile strong{font-size:clamp(10px,2.8vw,14px)!important;line-height:1.35!important}
-#home .dashboard-primary-services .dashboard-tile small{font-size:clamp(8px,2.2vw,10px)!important}
-#home .dashboard-info.weather{grid-column:1/-1!important;width:100%!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:12px!important;margin:5px 0 16px!important;padding:13px 8px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
-#home .dashboard-info.weather .dash-big-icon{font-size:34px!important}
-#home .dashboard-info.weather>span:last-child{width:auto!important;min-width:0!important;flex:0 1 auto!important}
-#home .dashboard-info.weather b{font-size:15px!important}
-#home .dashboard-info.weather select{width:auto!important;min-width:115px!important;max-width:180px!important;margin:4px auto!important;padding:5px 8px!important}
-#home .dashboard-info.weather small{font-size:11px!important}
-#home .dashboard-secondary-services{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important;margin:0 0 16px!important;direction:rtl!important}
-@media(max-width:700px){#home .dashboard-secondary-services{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}}
-@media(max-width:600px){body>header{padding:12px 9px 14px!important}body>header .brand-head{padding:3px 48px 0!important}body>header .brand-logo{width:84px!important;height:84px!important;flex-basis:84px!important}body>header .dashboard-info.date{margin-top:8px!important;padding:7px 8px!important}#home .dashboard-info-row{gap:7px!important;margin-bottom:12px!important}#home .dashboard-info-row>.dashboard-info,#home .dashboard-sharaf-prices{min-height:112px!important;padding:8px 5px!important;border-radius:16px!important}#home .dashboard-info-row .dash-big-icon,#home .dashboard-sharaf-prices .dash-big-icon{font-size:25px!important}#home .dashboard-info b,#home .dashboard-sharaf-prices strong{font-size:11px!important;line-height:1.35!important}#home .dashboard-info small,#home .dashboard-sharaf-prices small{font-size:9px!important;line-height:1.35!important}#sharafTickerValue{font-size:clamp(14px,4vw,18px)!important;line-height:1.35!important}#home .dashboard-primary-services{gap:6px!important}#home .dashboard-primary-services .dashboard-tile{min-height:92px!important;border-radius:16px!important}#home .dashboard-info.weather{margin:4px 0 12px!important;padding:8px 4px!important;gap:8px!important}#home .dashboard-info.weather .dash-big-icon{font-size:29px!important}#home .dashboard-info.weather b{font-size:13px!important}#home .dashboard-info.weather select{min-width:105px!important;font-size:12px!important}#home .dashboard-info.weather small{font-size:10px!important}}
-@media(max-width:350px){body>header .brand-logo{width:74px!important;height:74px!important;flex-basis:74px!important}#home .dashboard-info-row{gap:5px!important}#home .dashboard-info-row>.dashboard-info,#home .dashboard-sharaf-prices{padding:7px 3px!important}#home .dashboard-primary-services .dashboard-tile{padding:6px 3px!important}}
+#home .dashboard-sharaf-prices{border:1px solid #1687c7!important;background:linear-gradient(145deg,#0a3559,#061b35)!important;box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004!important;color:#f5fbff!important;cursor:pointer!important;font:inherit!important}
+#home .dashboard-sharaf-prices:active{transform:scale(.985)}
+#home .dashboard-sharaf-prices .dash-big-icon{font-size:27px!important;line-height:1.1!important}
+#home .dashboard-sharaf-prices strong{font-size:14px!important;line-height:1.35!important}
+#home .dashboard-sharaf-prices .dashboard-product-name{display:block!important;max-width:100%!important;font-size:13px!important;font-weight:800!important;color:#54def4!important;overflow-wrap:anywhere!important}
+#home .dashboard-sharaf-prices .dashboard-product-price{display:block!important;max-width:100%!important;font-size:clamp(15px,4vw,19px)!important;font-weight:900!important;color:#ffe16b!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+#home .dashboard-sharaf-prices small{font-size:10px!important;line-height:1.35!important;color:#b9d7ec!important}
+@media(max-width:520px){
+ body>header{padding:12px 8px 14px!important}
+ body>header .brand-head{padding:0 108px!important}
+ body>header .brand-logo{width:78px!important;height:78px!important;flex-basis:78px!important}
+ body>header .dashboard-info.weather{left:8px!important;top:70px!important;width:100px!important;padding:6px 4px!important}
+ body>header .brand-title h1{font-size:clamp(25px,7vw,32px)!important}
+ body>header .brand-title p{font-size:clamp(16px,4.6vw,20px)!important}
+ body>header .dashboard-info.date{margin-top:7px!important}
+ body>header .dashboard-info.date b{font-size:12px!important}
+ body>header .dashboard-info.date small{font-size:10px!important}
+ #home .dashboard-info-row{gap:7px!important;margin-bottom:12px!important}
+ #home .dashboard-info-row>.dashboard-info,#home .dashboard-info-row>.dashboard-sharaf-prices{min-height:128px!important;padding:8px 5px!important;border-radius:16px!important}
+ #home .dashboard-info-row .dash-big-icon,#home .dashboard-sharaf-prices .dash-big-icon{font-size:24px!important}
+ #home .dashboard-info b,#home .dashboard-sharaf-prices strong{font-size:11px!important;line-height:1.35!important}
+ #home .dashboard-info small,#home .dashboard-sharaf-prices small{font-size:9px!important;line-height:1.35!important}
+ #sharafTickerValue{font-size:clamp(14px,3.8vw,18px)!important;line-height:1.35!important}
+ #home .dashboard-sharaf-prices .dashboard-product-name{font-size:11px!important}
+ #home .dashboard-sharaf-prices .dashboard-product-price{font-size:clamp(14px,3.8vw,17px)!important}
+}
+@media(max-width:370px){
+ body>header .brand-head{padding:0 98px!important}
+ body>header .brand-logo{width:70px!important;height:70px!important;flex-basis:70px!important}
+ body>header .dashboard-info.weather{width:91px!important;left:6px!important;top:68px!important}
+ body>header .dashboard-info.weather b{font-size:10px!important}
+ #home .dashboard-info-row{gap:5px!important}
+ #home .dashboard-info-row>.dashboard-info,#home .dashboard-sharaf-prices{padding:7px 3px!important}
+}
 </style>
-<script id="sharaf-v115-home-layout-script">
-(()=>{
- 'use strict';
- const home=document.getElementById('home'),header=document.querySelector('body>header');
- if(!home||!header)return;
- const brand=header.querySelector('.brand-head'),row=home.querySelector('.dashboard-info-row');
- const date=home.querySelector('.dashboard-info.date'),weather=home.querySelector('.dashboard-info.weather');
- const fuel=home.querySelector('.dashboard-info.fuel-ticker-card'),services=home.querySelector('.dashboard-services');
- if(date&&brand&&date.parentElement!==header)brand.insertAdjacentElement('afterend',date);
- if(row&&fuel)row.appendChild(fuel);
- if(row&&fuel){
-   let prices=home.querySelector('.dashboard-sharaf-prices');
-   if(!prices){
-     prices=document.createElement('div');prices.className='dashboard-sharaf-prices';
-     prices.innerHTML='<span class="dash-big-icon" aria-hidden="true">🛒</span><strong>أسعار شرف</strong><small>أسعار المواد والسلع المحفوظة في منصتك</small><button type="button">عرض وإدارة الأسعار</button>';
-   }
-   const openPrices=prices.querySelector('button');
-   if(openPrices&&!openPrices.dataset.bound){openPrices.dataset.bound='1';openPrices.addEventListener('click',()=>showSharafPanel('products'));}
-   row.appendChild(prices);
- }
- if(services&&weather){
-   weather.classList.remove('header-weather-widget');
-   const tiles=[...services.querySelectorAll(':scope > .dashboard-tile')];
-   const primary=document.createElement('div');primary.className='dashboard-primary-services';
-   const secondary=document.createElement('div');secondary.className='dashboard-secondary-services';
-   tiles.slice(0,3).forEach(tile=>primary.appendChild(tile));
-   tiles.slice(3).forEach(tile=>secondary.appendChild(tile));
-   services.replaceChildren(primary,weather,secondary);
- }
-})();
-</script>
 
+
+<style id="sharaf-v117-date-safe-area">
+/* Keep the borderless date centered below the brand, clear of the weather card. */
+body>header .dashboard-info.date{width:calc(100% - 264px)!important;max-width:900px!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:520px){body>header .dashboard-info.date{width:calc(100% - 216px)!important;max-width:none!important}}
+@media(max-width:370px){body>header .dashboard-info.date{width:calc(100% - 196px)!important}}
+</style>
 </body>
 <script id="sharaf-v97-personal-tools">
 (()=>{

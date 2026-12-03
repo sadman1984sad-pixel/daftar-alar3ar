@@ -1,1 +1,1 @@
-Sharaf Platform v115 — home layout aligned with approved visual reference; core functions retained
+Sharaf Platform v117 - responsive header date clearance and stable home layout

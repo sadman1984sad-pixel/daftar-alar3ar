@@ -1,0 +1,7 @@
+v116 fixes based on the supplied screenshots:
+- Removed the late DOM relocation that caused the old layout to flash before the corrected layout appeared.
+- Placed the weather widget beside the centered logo/title in the header, not above the logo or over the menu.
+- Moved the date into a borderless text row directly below “نافذتك إلى العالم”.
+- Kept official fuel prices and Sharaf user-added products in two equal-width cards.
+- Made the Sharaf prices card rotate through the actual saved products in IndexedDB and open the Products section when tapped.
+- Preserved existing sections, IDs, product storage, pricing calculations, navigation and other feature code.
