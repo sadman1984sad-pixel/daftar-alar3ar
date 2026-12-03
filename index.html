@@ -1519,27 +1519,6 @@ body > header .top-actions #sideMenuToggle {
 <style>
 .match-satellite-guide{margin:.8rem 0;padding:.8rem 1rem;border:1px solid rgba(65,157,205,.28);border-radius:14px;background:rgba(8,35,60,.48);line-height:1.9}.match-satellite-guide ul{margin:.45rem 0;padding-inline-start:1.3rem}.match-satellite-guide li{margin:.25rem 0}.cinema-card-poster{object-fit:cover}.cinema-details .cinema-links a{display:inline-flex;margin:.25rem;padding:.55rem .75rem;border-radius:10px;background:rgba(20,112,170,.18)}
 </style>
-
-<style id="sharaf-v113-weather-under-menu-fix">
-/* Keep the existing live weather widget and its city selector; place it directly below the hamburger. */
-body>header .top-actions #sharafDashboardWeatherDock{
-  position:absolute!important;top:72px!important;right:12px!important;left:auto!important;bottom:auto!important;
-  display:flex!important;align-items:center!important;gap:6px!important;
-  width:168px!important;min-height:58px!important;height:auto!important;
-  padding:7px 8px!important;margin:0!important;box-sizing:border-box!important;
-  border:1.5px solid #279fe5!important;border-radius:16px!important;
-  background:linear-gradient(145deg,rgba(4,31,61,.96),rgba(3,18,39,.94))!important;
-  box-shadow:0 0 13px #008cff35!important;color:#eefaff!important;
-  pointer-events:auto!important;z-index:1310!important;text-align:right!important;
-}
-#sharafDashboardWeatherDock .dash-big-icon{font-size:25px!important;flex:0 0 auto!important}
-#sharafDashboardWeatherDock>span:last-child{min-width:0!important;flex:1 1 auto!important}
-#sharafDashboardWeatherDock b{display:block!important;font-size:11px!important;line-height:1.35!important;white-space:nowrap!important}
-#sharafDashboardWeatherDock select{display:block!important;width:100%!important;max-width:100%!important;margin:3px 0!important;padding:2px 4px!important;font-size:11px!important;min-height:23px!important;background:#071e39!important;color:#eaf8ff!important;border:1px solid #287eaa!important;border-radius:7px!important}
-#sharafDashboardWeatherDock small{display:block!important;font-size:10px!important;line-height:1.35!important;white-space:normal!important}
-@media(max-width:390px){body>header .top-actions #sharafDashboardWeatherDock{top:66px!important;right:9px!important;width:148px!important;min-height:54px!important;padding:5px 6px!important}#sharafDashboardWeatherDock .dash-big-icon{font-size:22px!important}}
-</style>
-
 </head>
 <body>
 
@@ -2614,10 +2593,10 @@ $('search').oninput=render;$('categoryFilter').onchange=render;$('purchaseSyp').
 function updateRateUI(){$('activeRate').textContent=rate()>0?fmt(rate())+' ل.س':'غير محدد';$('activeType').textContent=activeType();$('rateType').value=settings.rateType;$('parallelRate').value=settings.parallelRate||'';$('officialRate').value=settings.officialRate||'';$('rateStatus').textContent='المصدر الحالي: '+activeType()+' — '+(rate()>0?fmt(rate())+' ل.س لكل دولار':'لم يتم إدخال سعر لهذا المصدر')}
 $('saveRates').onclick=async()=>{settings={...settings,rateType:$('rateType').value,parallelRate:num('parallelRate'),officialRate:num('officialRate'),rateSource:'manual'};localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}$('rateStatus').textContent='تم حفظ سعر الصرف وإعادة حساب تكلفة الشراء وسعر المبيع بالليرة السورية وفق التكلفة الثابتة بالدولار.'};
 $('rateType').onchange=async()=>{settings.rateType=$('rateType').value;await repriceProducts();localStorage.setItem('daftar_settings',JSON.stringify(settings));updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}$('rateStatus').textContent='تم التبديل وإعادة حساب الأسعار بالليرة وفق التكلفة الثابتة بالدولار.'};
-const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,TRY,SAR,AED,EGP,IQD&lang=ar';
+const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
 const CURRENCY_NAMES={USD:'الدولار الأمريكي',EUR:'اليورو',GBP:'الجنيه الإسترليني',JPY:'الين الياباني',CNY:'اليوان الصيني',TRY:'الليرة التركية',SAR:'الريال السعودي',QAR:'الريال القطري',AED:'الدرهم الإماراتي',KWD:'الدينار الكويتي',BHD:'الدينار البحريني',OMR:'الريال العُماني',JOD:'الدينار الأردني',EGP:'الجنيه المصري',CHF:'الفرنك السويسري',CAD:'الدولار الكندي',DKK:'الكرونة الدنماركية',SEK:'الكرونة السويدية',NOK:'الكرونة النرويجية',AUD:'الدولار الأسترالي',RUB:'الروبل الروسي',IQD:'الدينار العراقي',BRL:'الريال البرازيلي',DZD:'الدينار الجزائري',LYD:'الدينار الليبي',MAD:'الدرهم المغربي',MYR:'الرينغيت الماليزي',NZD:'الدولار النيوزيلندي',SGD:'الدولار السنغافوري',TND:'الدينار التونسي',ZAR:'الراند الجنوب أفريقي'};
 const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v91';
-async function fetchLiraScopeRates(){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);let response;try{response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}})}catch(e){throw new Error(e.name==='AbortError'?'انتهت مهلة الاتصال بمصدر الصرف':('تعذر الاتصال المباشر بمصدر LiraScope: '+e.message))}finally{clearTimeout(timer)}if(!response.ok)throw new Error('LiraScope HTTP '+response.status+' — لم يُعتمد أي سعر جديد');let data;try{data=await response.json()}catch{throw new Error('استجابة مصدر الصرف ليست JSON صالحاً')}if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
+async function fetchLiraScopeRates(){const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store'});if(!response.ok)throw new Error('LiraScope HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
 function currencyMid(x){const m=Number(x?.mid);if(m>0)return m;const b=Number(x?.buy),s=Number(x?.sell);return b>0&&s>0?(b+s)/2:0}
 function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);if(!(b>0)&&!(s>0))return '—';const nb=b>0?b:s,ns=s>0?s:b;return `${fmt(nb,3)} / ${fmt(ns,3)} جديدة<br><small>${fmt(nb*100,0)} / ${fmt(ns*100,0)} قديمة</small>`}
 function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
@@ -3877,27 +3856,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul>
-<script id="sharaf-v113-weather-relocation">
-(function(){
-  function dockWeather(){
-    const weather=document.querySelector('#home .dashboard-info.weather');
-    const actions=document.querySelector('body>header .top-actions');
-    if(!weather||!actions)return false;
-    weather.id='sharafDashboardWeatherDock';
-    if(weather.parentElement!==actions){
-      const menu=actions.querySelector('#sideMenuToggle');
-      if(menu&&menu.nextSibling)actions.insertBefore(weather,menu.nextSibling);
-      else actions.appendChild(weather);
-    }
-    weather.setAttribute('aria-label','حالة الطقس أسفل زر القائمة');
-    return true;
-  }
-  if(!dockWeather())document.addEventListener('DOMContentLoaded',dockWeather,{once:true});
-})();
-</script>
-
-</body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
@@ -4518,6 +4477,47 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 .sharaf-map-card .map-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.sharaf-map-card .map-actions .hint{margin:0;flex:1;min-width:180px}.sharaf-map-frame{width:100%;height:clamp(300px,58vh,560px);overflow:hidden;border-radius:18px;border:1px solid #1686c5;background:#e7eef5;margin-top:14px}.sharaf-map-frame #sharafGoogleMap{width:100%;height:100%;direction:ltr}.sharaf-map-card input,.sharaf-map-card select{width:100%}.sharaf-map-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.sharaf-route-option{display:flex;flex-direction:column;gap:6px;text-align:right;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.sharaf-route-option.active{border:2px solid #1687e8;background:var(--soft)}.sharaf-route-option b{color:#1687e8}.map-placeholder{height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;color:#dcecff;background:radial-gradient(ellipse at center,#153e68,#071a33 72%)}.map-placeholder strong{font-size:22px}.map-placeholder span{max-width:440px;color:#b9cde3;line-height:1.8}.leaflet-container{font-family:Tahoma,Arial,sans-serif;z-index:1}@media(max-width:520px){.sharaf-map-card .map-actions button{width:100%}.sharaf-map-frame{height:390px}}
 </style>
 
+
+<style id="sharaf-v113-weather-under-menu-fix">
+/* Keep the existing weather widget and its controls directly beneath the hamburger menu. */
+@media (max-width:700px){
+  body>header .top-actions{position:absolute!important;inset:0!important;pointer-events:none!important}
+  body>header #sideMenuToggle{position:absolute!important;top:3px!important;right:0!important;left:auto!important;z-index:8!important;pointer-events:auto!important}
+  body>header .top-actions>.dashboard-info.weather{
+    position:absolute!important;top:56px!important;right:0!important;left:auto!important;
+    width:min(150px,38vw)!important;max-width:150px!important;min-height:0!important;
+    box-sizing:border-box!important;padding:7px 6px!important;margin:0!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:4px!important;text-align:center!important;
+    border:1px solid #159ce3!important;border-radius:17px!important;
+    background:linear-gradient(145deg,#082d50f5,#04182ef5)!important;
+    box-shadow:0 4px 14px #0007!important;pointer-events:auto!important;z-index:7!important;
+  }
+  body>header .top-actions>.dashboard-info.weather .dash-big-icon{font-size:25px!important;line-height:1!important}
+  body>header .top-actions>.dashboard-info.weather b{font-size:11px!important;line-height:1.35!important}
+  body>header .top-actions>.dashboard-info.weather small{font-size:9px!important;line-height:1.3!important}
+  body>header .top-actions>.dashboard-info.weather select{width:100%!important;max-width:100%!important;margin-top:3px!important;font-size:10px!important;padding:3px!important}
+}
+@media (min-width:701px){
+  body>header .top-actions>.dashboard-info.weather{position:absolute!important;top:62px!important;right:0!important;width:165px!important;pointer-events:auto!important}
+}
+</style>
+<script id="sharaf-v113-weather-under-menu-fix-js">
+(function(){
+  function moveExistingWeather(){
+    const weather=document.querySelector('.dashboard-info-row .dashboard-info.weather');
+    const actions=document.querySelector('body>header .top-actions');
+    const menu=document.getElementById('sideMenuToggle');
+    if(!weather||!actions||!menu)return false;
+    if(weather.parentElement!==actions){menu.insertAdjacentElement('afterend',weather);}
+    weather.setAttribute('aria-label','حالة الطقس أسفل زر القائمة');
+    return true;
+  }
+  if(!moveExistingWeather()){
+    document.addEventListener('DOMContentLoaded',moveExistingWeather,{once:true});
+  }
+})();
+</script>
 </html>
 
 
