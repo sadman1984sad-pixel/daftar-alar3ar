@@ -1,1 +1,1 @@
-Sharaf Platform v121 - startup performance improvements, lazy map loading, and home exchange-rate switch
+Sharaf Platform v122 - separate FX buy/sell rates and user-selected calculation side, based on v121 candidate
