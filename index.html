@@ -1519,6 +1519,27 @@ body > header .top-actions #sideMenuToggle {
 <style>
 .match-satellite-guide{margin:.8rem 0;padding:.8rem 1rem;border:1px solid rgba(65,157,205,.28);border-radius:14px;background:rgba(8,35,60,.48);line-height:1.9}.match-satellite-guide ul{margin:.45rem 0;padding-inline-start:1.3rem}.match-satellite-guide li{margin:.25rem 0}.cinema-card-poster{object-fit:cover}.cinema-details .cinema-links a{display:inline-flex;margin:.25rem;padding:.55rem .75rem;border-radius:10px;background:rgba(20,112,170,.18)}
 </style>
+
+<style id="sharaf-v113-weather-under-menu-fix">
+/* Keep the existing live weather widget and its city selector; place it directly below the hamburger. */
+body>header .top-actions #sharafDashboardWeatherDock{
+  position:absolute!important;top:72px!important;right:12px!important;left:auto!important;bottom:auto!important;
+  display:flex!important;align-items:center!important;gap:6px!important;
+  width:168px!important;min-height:58px!important;height:auto!important;
+  padding:7px 8px!important;margin:0!important;box-sizing:border-box!important;
+  border:1.5px solid #279fe5!important;border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(4,31,61,.96),rgba(3,18,39,.94))!important;
+  box-shadow:0 0 13px #008cff35!important;color:#eefaff!important;
+  pointer-events:auto!important;z-index:1310!important;text-align:right!important;
+}
+#sharafDashboardWeatherDock .dash-big-icon{font-size:25px!important;flex:0 0 auto!important}
+#sharafDashboardWeatherDock>span:last-child{min-width:0!important;flex:1 1 auto!important}
+#sharafDashboardWeatherDock b{display:block!important;font-size:11px!important;line-height:1.35!important;white-space:nowrap!important}
+#sharafDashboardWeatherDock select{display:block!important;width:100%!important;max-width:100%!important;margin:3px 0!important;padding:2px 4px!important;font-size:11px!important;min-height:23px!important;background:#071e39!important;color:#eaf8ff!important;border:1px solid #287eaa!important;border-radius:7px!important}
+#sharafDashboardWeatherDock small{display:block!important;font-size:10px!important;line-height:1.35!important;white-space:normal!important}
+@media(max-width:390px){body>header .top-actions #sharafDashboardWeatherDock{top:66px!important;right:9px!important;width:148px!important;min-height:54px!important;padding:5px 6px!important}#sharafDashboardWeatherDock .dash-big-icon{font-size:22px!important}}
+</style>
+
 </head>
 <body>
 
@@ -2253,7 +2274,7 @@ body > header .top-actions #sideMenuToggle {
     <div class="card" id="officialMetalsCard">
       <div class="row"><h2>التسعيرة المحلية الرسمية للذهب والفضة والبلاتين</h2><button class="secondary" type="button" id="refreshOfficialMetals">تحديث التسعيرة المحلية</button></div>
       <div class="tablewrap"><table class="sharaf-data-table" style="min-width:620px"><thead><tr><th>المعدن / العيار</th><th>شراء · ليرة جديدة</th><th>مبيع · ليرة جديدة</th><th>شراء · ليرة قديمة</th><th>مبيع · ليرة قديمة</th></tr></thead><tbody id="officialMetalsRows"><tr><td colspan="5">جارٍ تحميل التسعيرة المحلية…</td></tr></tbody></table></div>
-      <div class="hint" id="officialMetalsStatus">المصدر: <a href="https://pma.sy/prices/bulletin.json" target="_blank" rel="noopener">الهيئة العامة لإدارة المعادن الثمينة</a>.</div>
+      <div class="hint" id="officialMetalsStatus">المصدر: <a href="https://pma.gov.sy/prices/bulletin.json" target="_blank" rel="noopener">الهيئة العامة لإدارة المعادن الثمينة</a>.</div>
     </div>
     <div class="card" id="metalsCard">
       <div class="row"><h2>أسعار الذهب والفضة</h2><button class="secondary" type="button" id="refreshMetals">تحديث أسعار المعادن</button></div>
@@ -2521,140 +2542,6 @@ body > header .top-actions #sideMenuToggle {
     <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات المسلسلات من TVmaze، وبيانات الأفلام والشخصيات من Wikidata وويكيميديا كومنز عند توفرها. قد لا تتوفر صورة أو جميع التفاصيل لبعض الأعمال. روابط المشاهدة الرسمية تُعرض فقط عندما يمكن التحقق منها؛ ولا توفر المنصة ملفات أفلام أو روابط مقرصنة.</p></div>
   </section>
 
-
-<style id="sharaf-v113-dashboard-rework">
-#sharafHeaderMiniRow{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr);gap:8px;align-items:stretch;margin:8px 0 12px}
-#sharafHeaderMiniRow .dashboard-info{min-height:64px;padding:7px 10px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
-#sharafHeaderMiniRow .dashboard-info b{font-size:12px}#sharafHeaderMiniRow .dashboard-info small{font-size:10px}
-#sharafHeaderMiniRow .weather select{max-width:125px;font-size:11px;padding:3px}
-#sharafProductsTicker{cursor:pointer;border:1px solid #1687c7;background:linear-gradient(145deg,#0a3559,#061b35);box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004;min-width:0;text-align:center}
-#sharafProductsTicker b{display:block;color:#55dff5;font-size:11px}
-#sharafProductsTicker strong{display:block;color:#ffe16b;font-size:clamp(16px,4vw,22px);line-height:1.45}
-#sharafProductsTicker small{display:block;color:#b6d3e8;font-size:10px}
-#sharafProductsTicker:focus{outline:2px solid #55dff5;outline-offset:2px}
-@media(max-width:600px){#sharafHeaderMiniRow{grid-template-columns:1fr 1fr;gap:5px;margin:5px 0 9px}#sharafHeaderMiniRow .dashboard-info{min-height:58px;padding:5px 4px;gap:4px}#sharafHeaderMiniRow .dashboard-info .dash-big-icon{font-size:19px}#sharafHeaderMiniRow .dashboard-info b{font-size:10px}#sharafHeaderMiniRow .dashboard-info small{font-size:8px}#sharafProductsTicker{min-height:94px;padding:8px 5px;display:flex;flex-direction:column;justify-content:center;gap:3px}}
-
-/* v113 repair pass: weather/date blend into the existing header artwork */
-#sharafHeaderMiniRow{display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:0 auto 8px!important;padding:0 10px!important;width:100%;background:transparent!important;border:0!important;box-shadow:none!important;position:relative;z-index:2}
-#sharafHeaderMiniRow .dashboard-info{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:2px 4px!important;display:flex;align-items:center;justify-content:center;gap:7px;color:inherit}
-#sharafHeaderMiniRow .dashboard-info.weather,#sharafHeaderMiniRow .dashboard-info.date{max-width:100%;width:auto}
-#sharafHeaderMiniRow .dashboard-info .dash-big-icon{font-size:22px}
-#sharafHeaderMiniRow .dashboard-info b{font-size:12px!important}
-#sharafHeaderMiniRow .dashboard-info small{font-size:10px!important}
-#sharafHeaderMiniRow .weather select{background:transparent!important;border:0!important;color:inherit!important;max-width:105px}
-#officialMetalsCard .tablewrap{overflow-x:auto;max-width:100%}
-@media(max-width:600px){
- #sharafHeaderMiniRow{gap:4px 14px;margin:0 auto 5px!important}
- #sharafHeaderMiniRow .dashboard-info{flex:0 1 auto;min-width:0}
- #sharafHeaderMiniRow .dashboard-info .dash-big-icon{font-size:18px}
- #sharafHeaderMiniRow .dashboard-info b{font-size:10px!important}
- #sharafHeaderMiniRow .dashboard-info small{font-size:9px!important}
- #officialMetalsCard table{min-width:0!important;width:100%!important;table-layout:fixed;font-size:10px}
- #officialMetalsCard th,#officialMetalsCard td{padding:6px 3px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.45}
- #officialMetalsCard h2{font-size:clamp(17px,4.4vw,22px)}
-}
-</style>
-<script id="sharaf-v113-dashboard-rework-script">
-(()=>{
- const $=id=>document.getElementById(id);
- const header=document.querySelector('body>header');
- const row=document.querySelector('.dashboard-info-row');
- const weather=document.querySelector('.dashboard-info.weather');
- const date=document.querySelector('.dashboard-info.date');
- const fuel=document.querySelector('.fuel-ticker-card');
- if(header&&weather&&date){
-   let mini=document.getElementById('sharafHeaderMiniRow');
-   if(!mini){mini=document.createElement('div');mini.id='sharafHeaderMiniRow';mini.setAttribute('aria-label','الطقس والتاريخ اليوم');const brand=header.querySelector('.brand-head');if(brand)brand.insertAdjacentElement('afterend',mini);}
-   mini.append(date,weather);
- }
- if(row&&date){
-   const card=document.createElement('button');card.type='button';card.id='sharafProductsTicker';card.className='dashboard-info';card.setAttribute('aria-label','فتح أسعار شرف والمنتج المعروض');
-   card.innerHTML='<b>🛒 أسعار شرف · المواد المحفوظة</b><strong id="sharafProductTickerName">جارٍ تحميل المواد…</strong><small id="sharafProductTickerPrice">تظهر المواد التي حفظتها في قسم الأسعار</small><small id="sharafProductTickerMeta">اضغط لفتح المادة في أسعار شرف</small>';
-   row.insertBefore(card,fuel||row.firstChild);
-   // Compact gold/silver ticker: reads the existing metals cache only; no invented values.
-   const metalsCard=document.createElement('button');metalsCard.type='button';metalsCard.id='sharafMetalsTicker';metalsCard.className='dashboard-info';metalsCard.setAttribute('aria-label','فتح قسم أسعار الذهب والفضة');
-   metalsCard.innerHTML='<b>🥇 الذهب والفضة</b><strong id="sharafMetalsTickerName">جارٍ تحميل الأسعار…</strong><small id="sharafMetalsTickerValue">من المصدر العالمي</small><small id="sharafMetalsTickerMeta">سعر استرشادي</small>';
-   row.appendChild(metalsCard);
-   let metalsIndex=0;
-   function renderMetalsTicker(){
-     const n=$('sharafMetalsTickerName'),v=$('sharafMetalsTickerValue'),m=$('sharafMetalsTickerMeta');if(!n||!v||!m)return;
-     let cache=null;try{cache=JSON.parse(localStorage.getItem('daftar_metals_cache')||'null')}catch(e){}
-     const list=[{name:'ذهب عيار 24',price:Number(cache?.gold?.price)>0?Number(cache.gold.price)/31.1035:null,unit:'دولار / غرام',stamp:cache?.gold?.updatedAt},{name:'فضة نقاوة 999',price:Number(cache?.silver?.price)>0?Number(cache.silver.price)/31.1035:null,unit:'دولار / غرام',stamp:cache?.silver?.updatedAt}];
-     const item=list[metalsIndex%list.length];n.textContent=item.name;v.textContent=item.price?item.price.toLocaleString('en-US',{maximumFractionDigits:2})+' $ / غرام':'لا تتوفر قراءة محفوظة حالياً';m.textContent=item.stamp?'آخر تحديث المصدر: '+new Date(item.stamp).toLocaleString('ar'):'سعر استرشادي — Gold API';metalsIndex=(metalsIndex+1)%list.length;
-   }
-   metalsCard.addEventListener('click',()=>{const nav=document.querySelector('[data-tab="rates"]');if(nav)nav.click();});
-   renderMetalsTicker();setInterval(renderMetalsTicker,3000);
-   let index=0,current=null;
-   function getItems(){try{return (typeof products!=='undefined'&&Array.isArray(products)?products:[]).filter(p=>p&&String(p.name||'').trim());}catch(e){return []}}
-   function render(){const items=getItems();const name=$('sharafProductTickerName'),price=$('sharafProductTickerPrice'),meta=$('sharafProductTickerMeta');if(!items.length){name.textContent='لا توجد مواد محفوظة بعد';price.textContent='أضف السكر أو الشاي أو أي مادة في أسعار شرف';meta.textContent='ستظهر المواد هنا تلقائياً';current=null;return;}if(index>=items.length)index=0;current=items[index];name.textContent=current.name;const amount=Number(current.retailSyp||current.sellSyp||current.price||0);price.textContent=amount>0?amount.toLocaleString('en-US',{maximumFractionDigits:2})+' ل.س':'السعر غير مسجل';meta.textContent='المادة '+(index+1)+' من '+items.length+' · اضغط لفتح أسعار شرف';index=(index+1)%items.length;}
-   card.addEventListener('click',()=>{const search=$('productSearch')||$('searchProduct')||$('voicePriceQuery');const nav=document.querySelector('[data-tab="products"]');if(nav)nav.click();if(search&&current){search.value=current.name;search.dispatchEvent(new Event('input',{bubbles:true}));} });
-   render();setInterval(render,3000);
- }
-})();
-</script>
-
-
-<style id="sharaf-header-integrated-weather-date-final">
-/* Header-only visual refinement: weather and date are part of the hero, not cards. */
-body>header{position:relative!important;overflow:hidden!important;min-height:0!important;padding:14px 14px 18px!important;background:#03132c url('./sharaf-world-header.jpg') center 52%/cover no-repeat!important;border:0!important;border-bottom:2px solid #087dc2!important;border-radius:0 0 26px 26px!important}
-body>header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#020b1c99 0%,#03132c38 48%,#03132ce0 100%);pointer-events:none}
-body>header>*{position:relative;z-index:1}
-body>header .brand-head{position:relative!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto!important;justify-items:center!important;align-items:center!important;gap:2px!important;min-height:176px!important;margin:0 auto!important;text-align:center!important}
-body>header .brand-logo{grid-column:1!important;grid-row:1!important;width:94px!important;height:94px!important;flex:0 0 94px!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 0 13px #00cfff88)!important;margin:0 auto!important}
-body>header .brand-title{grid-column:1!important;grid-row:2!important;text-align:center!important;min-width:0!important;padding:0!important}
-body>header .brand-title h1{font-size:clamp(25px,7vw,38px)!important;line-height:1.25!important;margin:0!important}
-body>header .brand-title p{font-size:clamp(15px,4vw,21px)!important;margin:3px 0 0!important}
-body>header .top-actions{position:absolute!important;top:12px!important;left:12px!important;right:12px!important;display:flex!important;justify-content:space-between!important;align-items:center!important;z-index:5!important;pointer-events:none}
-body>header .top-actions button{pointer-events:auto}
-#sharafHeaderMiniRow{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;align-items:center!important;margin:0 auto!important;max-width:1050px!important;padding:0 4px!important}
-#sharafHeaderMiniRow .dashboard-info{min-width:0!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;color:#f2f9ff!important}
-#sharafHeaderMiniRow .dashboard-info.weather{position:absolute!important;top:22px!important;left:78px!important;width:min(37vw,170px)!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important}
-#sharafHeaderMiniRow .dashboard-info.weather .dash-big-icon{font-size:36px!important;line-height:1!important}
-#sharafHeaderMiniRow .dashboard-info.weather>span:last-child{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;flex:0 0 auto!important}
-#sharafHeaderMiniRow .dashboard-info.weather b{font-size:13px!important;color:#fff!important}
-#sharafHeaderMiniRow .dashboard-info.weather select{width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:transparent!important;color:#eaf8ff!important;font-size:12px!important;text-align:center!important;appearance:none!important}
-#sharafHeaderMiniRow .dashboard-info.weather small{font-size:11px!important;color:#7cecff!important}
-#sharafHeaderMiniRow .dashboard-info.date{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:12px!important;min-height:34px!important;margin:2px 0 0!important;text-align:center!important}
-#sharafHeaderMiniRow .dashboard-info.date .dash-big-icon{display:none!important}
-#sharafHeaderMiniRow .dashboard-info.date>span:last-child{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important}
-#sharafHeaderMiniRow .dashboard-info.date b{font-size:clamp(12px,3.4vw,17px)!important;color:#f4f9ff!important}
-#sharafHeaderMiniRow .dashboard-info.date small{font-size:clamp(10px,2.8vw,14px)!important;color:#c5e7fa!important}
-#sharafHeaderMiniRow .dashboard-info.date b:after{content:'  |  ';color:#5bdcf5;margin-inline:6px}
-body>header .appearance-row{margin:5px auto 0!important;text-align:center!important}
-body>header .appearance-row button{font-size:10px!important;padding:3px 8px!important;opacity:.75}
-@media(max-width:600px){body>header .brand-head{min-height:174px!important}body>header .brand-logo{width:88px!important;height:88px!important}#sharafHeaderMiniRow .dashboard-info.weather{top:20px!important;left:76px!important;width:34vw!important}#sharafHeaderMiniRow .dashboard-info.weather .dash-big-icon{font-size:32px!important}#sharafHeaderMiniRow .dashboard-info.date{margin-top:0!important;padding:0 2px!important}}
-@media(max-width:380px){body>header .brand-head{min-height:164px!important}#sharafHeaderMiniRow .dashboard-info.weather{top:18px!important;left:68px!important;width:33vw!important}#sharafHeaderMiniRow .dashboard-info.weather b{font-size:11px!important}#sharafHeaderMiniRow .dashboard-info.weather small{font-size:9px!important}#sharafHeaderMiniRow .dashboard-info.date b{font-size:11px!important}#sharafHeaderMiniRow .dashboard-info.date small{font-size:9px!important}}
-
-</style>
-<style id="sharaf-final-dashboard-refinement">
-/* Preserve original brand and behavior; refine only the header and dashboard card layout. */
-#sharafHeaderMiniRow{position:absolute!important;left:0!important;right:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;pointer-events:none!important;z-index:3!important}
-#sharafHeaderMiniRow .dashboard-info{pointer-events:auto!important}
-#sharafHeaderMiniRow .dashboard-info.weather{top:24px!important;left:16px!important;right:auto!important;width:clamp(108px,34vw,170px)!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important}
-#sharafHeaderMiniRow .dashboard-info.weather .dash-big-icon{font-size:clamp(28px,8vw,42px)!important}
-#sharafHeaderMiniRow .dashboard-info.weather>span:last-child{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important}
-#sharafHeaderMiniRow .dashboard-info.weather b{font-size:clamp(11px,3vw,14px)!important}
-#sharafHeaderMiniRow .dashboard-info.weather select{font-size:clamp(11px,3vw,14px)!important;font-weight:800!important}
-#sharafHeaderMiniRow .dashboard-info.weather small{font-size:clamp(9px,2.5vw,12px)!important;line-height:1.35!important}
-#sharafHeaderMiniRow .dashboard-info.date{position:absolute!important;left:10px!important;right:10px!important;bottom:3px!important;top:auto!important;min-height:30px!important;margin:0!important;padding:0!important;display:flex!important;justify-content:center!important;align-items:center!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#sharafHeaderMiniRow .dashboard-info.date>span:last-child{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:5px!important}
-#sharafHeaderMiniRow .dashboard-info.date b{font-size:clamp(11px,3.1vw,16px)!important}
-#sharafHeaderMiniRow .dashboard-info.date small{font-size:clamp(9px,2.5vw,13px)!important}
-#sharafHeaderMiniRow .dashboard-info.date b:after{content:' | ';color:#51dff6;margin-inline:4px}
-body>header{padding-bottom:42px!important;min-height:270px!important}
-.dashboard-info-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}
-#sharafProductsTicker,#sharafMetalsTicker,.fuel-ticker-card{min-width:0!important;min-height:118px!important;padding:10px 7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;text-align:center!important;border:1.5px solid #168bd0!important;border-radius:20px!important;background:linear-gradient(145deg,#082d50ee,#04182eee)!important;box-shadow:inset 0 0 15px #00a6df22,0 4px 12px #0004!important;color:#f5fbff!important}
-#sharafProductsTicker b,#sharafMetalsTicker b{font-size:clamp(10px,2.8vw,14px)!important;color:#55dff5!important;line-height:1.35!important}
-#sharafProductsTicker strong,#sharafMetalsTicker strong{font-size:clamp(12px,3.2vw,17px)!important;color:#ffe16b!important;line-height:1.35!important;overflow-wrap:anywhere!important}
-#sharafProductsTicker small,#sharafMetalsTicker small,.fuel-ticker-card small{font-size:clamp(8px,2.1vw,11px)!important;line-height:1.35!important;overflow-wrap:anywhere!important}
-.fuel-ticker-card .dash-big-icon{font-size:25px!important}
-#sharafTickerLabel{font-size:clamp(9px,2.4vw,12px)!important}
-#sharafTickerValue{font-size:clamp(12px,3.1vw,17px)!important}
-#sharafTickerMeta{font-size:clamp(8px,2vw,10px)!important}
-@media(max-width:430px){body>header{min-height:258px!important;padding-bottom:39px!important}body>header .brand-head{min-height:174px!important}#sharafHeaderMiniRow .dashboard-info.weather{top:20px!important;left:10px!important;width:32vw!important}#sharafHeaderMiniRow .dashboard-info.date{bottom:1px!important}.dashboard-info-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}.dashboard-info-row #sharafProductsTicker,.dashboard-info-row #sharafMetalsTicker,.dashboard-info-row .fuel-ticker-card{min-height:112px!important;padding:7px 4px!important;border-radius:16px!important}}
-@media(max-width:360px){#sharafHeaderMiniRow .dashboard-info.weather{left:7px!important;width:30vw!important}.dashboard-info-row{gap:4px!important}.dashboard-info-row #sharafProductsTicker,.dashboard-info-row #sharafMetalsTicker,.dashboard-info-row .fuel-ticker-card{min-height:106px!important;padding:6px 3px!important}}
-</style>
-
 </main>
 <footer style="text-align:center;line-height:1.9">منصة شرف — نافذتك إلى العالم<br>جميع الحقوق محفوظة © <span id="copyrightYear"></span><br>تصميم وإنشاء: عبد الرحمن شرف<br>صُنع بعناية لخدمة المستخدمين</footer>
 <script>
@@ -2727,20 +2614,10 @@ $('search').oninput=render;$('categoryFilter').onchange=render;$('purchaseSyp').
 function updateRateUI(){$('activeRate').textContent=rate()>0?fmt(rate())+' ل.س':'غير محدد';$('activeType').textContent=activeType();$('rateType').value=settings.rateType;$('parallelRate').value=settings.parallelRate||'';$('officialRate').value=settings.officialRate||'';$('rateStatus').textContent='المصدر الحالي: '+activeType()+' — '+(rate()>0?fmt(rate())+' ل.س لكل دولار':'لم يتم إدخال سعر لهذا المصدر')}
 $('saveRates').onclick=async()=>{settings={...settings,rateType:$('rateType').value,parallelRate:num('parallelRate'),officialRate:num('officialRate'),rateSource:'manual'};localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}$('rateStatus').textContent='تم حفظ سعر الصرف وإعادة حساب تكلفة الشراء وسعر المبيع بالليرة السورية وفق التكلفة الثابتة بالدولار.'};
 $('rateType').onchange=async()=>{settings.rateType=$('rateType').value;await repriceProducts();localStorage.setItem('daftar_settings',JSON.stringify(settings));updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}$('rateStatus').textContent='تم التبديل وإعادة حساب الأسعار بالليرة وفق التكلفة الثابتة بالدولار.'};
-const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
+const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,TRY,SAR,AED,EGP,IQD&lang=ar';
 const CURRENCY_NAMES={USD:'الدولار الأمريكي',EUR:'اليورو',GBP:'الجنيه الإسترليني',JPY:'الين الياباني',CNY:'اليوان الصيني',TRY:'الليرة التركية',SAR:'الريال السعودي',QAR:'الريال القطري',AED:'الدرهم الإماراتي',KWD:'الدينار الكويتي',BHD:'الدينار البحريني',OMR:'الريال العُماني',JOD:'الدينار الأردني',EGP:'الجنيه المصري',CHF:'الفرنك السويسري',CAD:'الدولار الكندي',DKK:'الكرونة الدنماركية',SEK:'الكرونة السويدية',NOK:'الكرونة النرويجية',AUD:'الدولار الأسترالي',RUB:'الروبل الروسي',IQD:'الدينار العراقي',BRL:'الريال البرازيلي',DZD:'الدينار الجزائري',LYD:'الدينار الليبي',MAD:'الدرهم المغربي',MYR:'الرينغيت الماليزي',NZD:'الدولار النيوزيلندي',SGD:'الدولار السنغافوري',TND:'الدينار التونسي',ZAR:'الراند الجنوب أفريقي'};
 const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v91';
-async function sharafFetchJson(url){
- const attempts=[
-  async()=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()},
-  async()=>{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url),{cache:'no-store'});if(!r.ok)throw Error('AllOrigins HTTP '+r.status);return JSON.parse(await r.text())},
-  async()=>{const r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(url),{cache:'no-store'});if(!r.ok)throw Error('CORS proxy HTTP '+r.status);return JSON.parse(await r.text())}
- ];
- let last;for(const attempt of attempts){try{return await attempt()}catch(e){last=e}}
- throw last||Error('تعذر الاتصال بالمصدر');
-}
-window.sharafFetchJson=sharafFetchJson;
-async function fetchLiraScopeRates(){const data=await sharafFetchJson(LIRASCOPE_RATES_URL);if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
+async function fetchLiraScopeRates(){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);let response;try{response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}})}catch(e){throw new Error(e.name==='AbortError'?'انتهت مهلة الاتصال بمصدر الصرف':('تعذر الاتصال المباشر بمصدر LiraScope: '+e.message))}finally{clearTimeout(timer)}if(!response.ok)throw new Error('LiraScope HTTP '+response.status+' — لم يُعتمد أي سعر جديد');let data;try{data=await response.json()}catch{throw new Error('استجابة مصدر الصرف ليست JSON صالحاً')}if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
 function currencyMid(x){const m=Number(x?.mid);if(m>0)return m;const b=Number(x?.buy),s=Number(x?.sell);return b>0&&s>0?(b+s)/2:0}
 function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);if(!(b>0)&&!(s>0))return '—';const nb=b>0?b:s,ns=s>0?s:b;return `${fmt(nb,3)} / ${fmt(ns,3)} جديدة<br><small>${fmt(nb*100,0)} / ${fmt(ns*100,0)} قديمة</small>`}
 function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
@@ -2759,7 +2636,7 @@ function renderMetals(data,fromCache=false){
   $('metalsStatus').textContent=(fromCache?'آخر أسعار محفوظة':'آخر تحديث')+': '+new Date(stamp).toLocaleString('ar')+' — '+(r>0?'تم التحويل بسعر الصرف المعتمد. أدخل/حدّث سعر الصرف للحصول على قيمة محلية أدق.':'أدخل سعر الصرف لعرض المقابل بالليرة السورية.');
 }
 async function refreshMetals(){const status=$('metalsStatus');if(!navigator.onLine){const cached=localStorage.getItem('daftar_metals_cache');if(cached){try{renderMetals(JSON.parse(cached),true);return}catch{}}status.textContent='لا يوجد اتصال بالإنترنت ولا توجد أسعار محفوظة.';return}
- status.textContent='جارٍ جلب أسعار الذهب والفضة…';try{const [gold,silver]=await Promise.all([sharafFetchJson('https://api.gold-api.com/price/XAU'),sharafFetchJson('https://api.gold-api.com/price/XAG')]);const data={gold,silver};renderMetals(data);localStorage.setItem('daftar_metals_cache',JSON.stringify(data));}catch(e){const cached=localStorage.getItem('daftar_metals_cache');if(cached){try{renderMetals(JSON.parse(cached),true);status.textContent+=' — تعذر جلب سعر جديد؛ المعروض آخر سعر محفوظ.';return}catch{}}status.textContent='تعذر جلب أسعار الذهب والفضة الآن. حاول مجدداً لاحقاً.'}}
+ status.textContent='جارٍ جلب أسعار الذهب والفضة…';try{const [g,s]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}),fetch('https://api.gold-api.com/price/XAG',{cache:'no-store'})]);if(!g.ok||!s.ok)throw new Error('تعذر الاتصال بمصدر الأسعار');const [gold,silver]=await Promise.all([g.json(),s.json()]);const data={gold,silver};renderMetals(data);localStorage.setItem('daftar_metals_cache',JSON.stringify(data));}catch(e){const cached=localStorage.getItem('daftar_metals_cache');if(cached){try{renderMetals(JSON.parse(cached),true);status.textContent+=' — تعذر جلب سعر جديد؛ المعروض آخر سعر محفوظ.';return}catch{}}status.textContent='تعذر جلب أسعار الذهب والفضة الآن. حاول مجدداً لاحقاً.'}}
 $('refreshMetals').onclick=refreshMetals;
 const NEWS_FEEDS={
  syria:'(سوريا OR دمشق OR حلب OR حمص) (site:sana.sy OR site:enabbaladi.net OR site:almodon.com OR site:alaraby.co.uk) when:2d',
@@ -3297,19 +3174,9 @@ if(portalSearch){
  healthSearch?.addEventListener('input',renderHealth);renderHealth();
 })();
 
-// Remember the currently open section in this browser tab. A native mobile
-// pull-to-refresh reloads the document; sessionStorage survives that reload.
-const SHARAF_ACTIVE_PANEL_KEY='sharaf_active_panel_v113';
-function getRememberedSharafPanel(){
- try{
-  const remembered=sessionStorage.getItem(SHARAF_ACTIVE_PANEL_KEY);
-  return remembered&&document.getElementById(remembered)?.classList.contains('panel')?remembered:'home';
- }catch(_){return 'home'}
-}
 function showSharafPanel(target){
  const panels=[...document.querySelectorAll('main>.panel')];
  if(!panels.some(panel=>panel.id===target))return false;
- try{sessionStorage.setItem(SHARAF_ACTIVE_PANEL_KEY,target)}catch(_){}
  panels.forEach(panel=>{const selected=panel.id===target;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
  document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===target));
  if(target==='news')refreshNews();
@@ -3318,11 +3185,8 @@ function showSharafPanel(target){
  window.scrollTo({top:0,behavior:'smooth'});
  return true;
 }
-// Restore the last selected section after a browser/page refresh instead of
-// forcing the visitor back to the home panel.
-const initialSharafPanel=getRememberedSharafPanel();
-document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id===initialSharafPanel;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
-document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===initialSharafPanel));
+// Keep exactly one section visible, including on the first load and after navigation.
+document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id==='home';panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
 document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)));
 const sideMenu=$('sideMenu'),sideBackdrop=$('sideMenuBackdrop');
 function closeSideMenu(){sideMenu.classList.remove('open');sideMenu.setAttribute('aria-hidden','true');$('sideMenuToggle').setAttribute('aria-expanded','false');sideBackdrop.hidden=true;document.body.classList.remove('menu-open')}
@@ -4013,7 +3877,27 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul>
+<script id="sharaf-v113-weather-relocation">
+(function(){
+  function dockWeather(){
+    const weather=document.querySelector('#home .dashboard-info.weather');
+    const actions=document.querySelector('body>header .top-actions');
+    if(!weather||!actions)return false;
+    weather.id='sharafDashboardWeatherDock';
+    if(weather.parentElement!==actions){
+      const menu=actions.querySelector('#sideMenuToggle');
+      if(menu&&menu.nextSibling)actions.insertBefore(weather,menu.nextSibling);
+      else actions.appendChild(weather);
+    }
+    weather.setAttribute('aria-label','حالة الطقس أسفل زر القائمة');
+    return true;
+  }
+  if(!dockWeather())document.addEventListener('DOMContentLoaded',dockWeather,{once:true});
+})();
+</script>
+
+</body></html>');w.document.close();w.onload=()=>w.print()});
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
@@ -4027,7 +3911,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  $v('weatherCity')?.addEventListener('change',()=>{$v('weatherInfo').textContent='تم اختيار '+$v('weatherCity').value+'. يجري تحديث النشرة الجوية المباشرة أعلاه.'});
  $v('calcBudget')?.addEventListener('click',()=>{const a=Number($v('budgetIncome').value)||0,b=Number($v('budgetExpense').value)||0;$v('budgetResult').textContent='الرصيد المتبقي: '+(a-b).toLocaleString('ar-SY')+' — '+(a>=b?'المصروفات ضمن الدخل المدخل.':'المصروفات تتجاوز الدخل المدخل.')});
  $v('addDebt')?.addEventListener('click',()=>{if(!$v('debtName').value.trim()||!$v('debtAmount').value)return alert('أدخل الاسم والمبلغ.');add('debts',{title:$v('debtName').value,text:$v('debtType').value+' — '+$v('debtAmount').value+'؛ '+$v('debtNote').value});render('debtRecords','debts','لا توجد سجلات ديون.')});render('debtRecords','debts','لا توجد سجلات ديون.');
- const docInput=$v('docImages');docInput?.addEventListener('change',()=>{const box=$v('docPreview');box.replaceChildren();[...(docInput.files||[])].forEach(file=>{const url=URL.createObjectURL(file);const img=document.createElement('img');img.src=url;img.alt='معاينة مستند';img.style.cssText='max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:10px';box.append(img)})});$v('printDocs')?.addEventListener('click',()=>{if(!docInput.files?.length)return alert('اختر صورة مستند أولاً.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const imgs=[...docInput.files].map(f=>URL.createObjectURL(f));w.document.write('<html lang="ar"><meta charset="utf-8"><title>مستندات شرف</title><body style="margin:0">'+imgs.map(u=>'<img src="'+u+'" style="display:block;max-width:100%;max-height:98vh;margin:10px auto;page-break-after:always">').join('')+'</body></html>');w.document.close();w.onload=()=>w.print()});
+ const docInput=$v('docImages');docInput?.addEventListener('change',()=>{const box=$v('docPreview');box.replaceChildren();[...(docInput.files||[])].forEach(file=>{const url=URL.createObjectURL(file);const img=document.createElement('img');img.src=url;img.alt='معاينة مستند';img.style.cssText='max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:10px';box.append(img)})});$v('printDocs')?.addEventListener('click',()=>{if(!docInput.files?.length)return alert('اختر صورة مستند أولاً.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const imgs=[...docInput.files].map(f=>URL.createObjectURL(f));w.document.write('<html lang="ar"><meta charset="utf-8"><title>مستندات شرف</title><body style="margin:0">'+imgs.map(u=>'<img src="'+u+'" style="display:block;max-width:100%;max-height:98vh;margin:10px auto;page-break-after:always">').join('')+'\n</body></html>');w.document.close();w.onload=()=>w.print()});
  $v('saveMarket')?.addEventListener('click',()=>{if(!$v('marketTitle').value.trim())return alert('أدخل عنوان الإعلان.');add('market',{title:$v('marketTitle').value,text:$v('marketCategory').value+' — '+$v('marketPrice').value+' — '+$v('marketPlace').value+' — '+$v('marketDesc').value});render('marketRecords','market','لا توجد إعلانات محفوظة.')});render('marketRecords','market','لا توجد إعلانات محفوظة.');
  // Make new section headings discoverable to the local assistant search.
 })();
@@ -4068,7 +3952,7 @@ $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
 try{const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true)}catch{}
 
 
-async function refreshOfficialMetals(){const status=$('officialMetalsStatus'),body=$('officialMetalsRows');if(!body)return;status.textContent='جارٍ جلب التسعيرة من الهيئة العامة لإدارة المعادن الثمينة…';try{const d=await window.sharafFetchJson('https://pma.sy/prices/bulletin.json');const rows=(d.items||[]).map(item=>{const p=(item.prices||[]).find(x=>x.currency_id===1);return p?{name:item.name,buy:p.buy,sale:p.sale,buyOld:p.buy_old,saleOld:p.sale_old,updatedAt:p.updated_at}:null}).filter(Boolean);if(!rows.length)throw Error('لم تصل أسعار المعادن');body.innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');const stamp=d.updated_at||rows.map(x=>x.updatedAt).filter(Boolean).sort().at(-1)||'';status.textContent='آخر تحديث من الهيئة: '+(stamp?new Date(stamp.replace(' ','T')+'+03:00').toLocaleString('ar-SY'):'وقت غير محدد')+' — القيم من نشرة الهيئة المنشورة مباشرة.';try{localStorage.setItem('sharaf_official_metals_v91',JSON.stringify({rows,stamp}))}catch{}}catch(e){try{const c=JSON.parse(localStorage.getItem('sharaf_official_metals_v91')||'null');if(c?.rows?.length){body.innerHTML=c.rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');status.textContent='تعذر التحديث المباشر؛ نعرض آخر تسعيرة محفوظة: '+(c.stamp||'')+' — '+e.message;return}}catch{}status.textContent='تعذر جلب التسعيرة الرسمية: '+e.message}}
+async function refreshOfficialMetals(){const status=$('officialMetalsStatus'),body=$('officialMetalsRows');if(!body)return;status.textContent='جارٍ جلب التسعيرة من الهيئة العامة لإدارة المعادن الثمينة…';try{const r=await fetch('https://pma.gov.sy/prices/bulletin.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();const rows=(d.items||[]).map(item=>{const p=(item.prices||[]).find(x=>x.currency_id===1);return p?{name:item.name,buy:p.buy,sale:p.sale,buyOld:p.buy_old,saleOld:p.sale_old,updatedAt:p.updated_at}:null}).filter(Boolean);if(!rows.length)throw Error('لم تصل أسعار المعادن');body.innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');const stamp=d.updated_at||rows.map(x=>x.updatedAt).filter(Boolean).sort().at(-1)||'';status.textContent='آخر تحديث من الهيئة: '+(stamp?new Date(stamp.replace(' ','T')+'+03:00').toLocaleString('ar-SY'):'وقت غير محدد')+' — القيم من نشرة الهيئة المنشورة مباشرة.';try{localStorage.setItem('sharaf_official_metals_v91',JSON.stringify({rows,stamp}))}catch{}}catch(e){try{const c=JSON.parse(localStorage.getItem('sharaf_official_metals_v91')||'null');if(c?.rows?.length){body.innerHTML=c.rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');status.textContent='تعذر التحديث المباشر؛ نعرض آخر تسعيرة محفوظة: '+(c.stamp||'')+' — '+e.message;return}}catch{}status.textContent='تعذر جلب التسعيرة الرسمية: '+e.message}}
 $('refreshOfficialMetals')?.addEventListener('click',refreshOfficialMetals);
 refreshOfficialMetals();
 
@@ -4250,7 +4134,7 @@ refreshOfficialMetals();
  ];
  let tickerIndex=0;
  function renderRotatingTicker(){const item=ticker[tickerIndex%ticker.length];const label=$('sharafTickerLabel'),value=$('sharafTickerValue'),meta=$('sharafTickerMeta');if(label)label.textContent=item.label;if(value)value.textContent=item.unit.includes('دولار')?Number(item.price).toLocaleString('en-US')+' $':Number(item.price).toLocaleString('en-US')+' جديدة · '+Number(item.old).toLocaleString('en-US')+' قديمة';if(meta)meta.textContent=item.unit+' · '+item.date+' · '+item.source;tickerIndex=(tickerIndex+1)%ticker.length;}
- renderRotatingTicker();setInterval(renderRotatingTicker,3000);
+ renderRotatingTicker();setInterval(renderRotatingTicker,4000);
  // Support buttons reveal their own content and never navigate away unexpectedly.
  $('supportSharafToggle')?.addEventListener('click',()=>{const panel=$('supportSharafDetails');if(panel){panel.hidden=!panel.hidden;if(!panel.hidden)panel.scrollIntoView({behavior:'smooth',block:'nearest'});}});
  $('supportKindWord')?.addEventListener('click',()=>{const message=$('supportKindMessage');if(message){message.hidden=!message.hidden;if(!message.hidden)message.scrollIntoView({behavior:'smooth',block:'nearest'});}});
@@ -4472,31 +4356,6 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 })();
 </script>
 
-
-
-
-
-
-<style id="sharaf-v113-header-weather-final">
-#sharafHeaderMiniRow{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;pointer-events:none!important;z-index:3!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#sharafHeaderMiniRow .dashboard-info{pointer-events:auto!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#sharafHeaderMiniRow .dashboard-info.weather{position:absolute!important;top:76px!important;left:12px!important;right:auto!important;width:clamp(112px,31vw,150px)!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important}
-#sharafHeaderMiniRow .dashboard-info.weather .dash-big-icon{font-size:clamp(28px,8vw,38px)!important;line-height:1!important}
-#sharafHeaderMiniRow .dashboard-info.weather>span:last-child{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important}
-#sharafHeaderMiniRow .dashboard-info.weather b{font-size:clamp(11px,3vw,14px)!important;color:#fff!important}
-#sharafHeaderMiniRow .dashboard-info.weather select{width:auto!important;max-width:100%!important;padding:0!important;border:0!important;background:transparent!important;color:#eaf8ff!important;font-size:clamp(10px,2.8vw,13px)!important;text-align:center!important;appearance:none!important}
-#sharafHeaderMiniRow .dashboard-info.weather small{font-size:clamp(9px,2.4vw,11px)!important;color:#7cecff!important;line-height:1.35!important}
-#sharafHeaderMiniRow .dashboard-info.date{position:absolute!important;left:10px!important;right:10px!important;bottom:3px!important;top:auto!important;min-height:30px!important;margin:0!important;padding:0!important;display:flex!important;justify-content:center!important;align-items:center!important}
-#sharafHeaderMiniRow .dashboard-info.date>span:last-child{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:5px!important;width:100%!important}
-#sharafHeaderMiniRow .dashboard-info.date b{font-size:clamp(11px,3.1vw,16px)!important;color:#f4f9ff!important}
-#sharafHeaderMiniRow .dashboard-info.date small{font-size:clamp(9px,2.5vw,13px)!important;color:#c5e7fa!important}
-#sharafHeaderMiniRow .dashboard-info.date b:after{content:' | ';color:#51dff6;margin-inline:4px}
-@media(max-width:600px){body>header .brand-head{min-height:190px!important}body>header{min-height:260px!important;padding-bottom:38px!important}#sharafHeaderMiniRow .dashboard-info.weather{top:72px!important;left:8px!important;width:30vw!important}}
-@media(max-width:380px){#sharafHeaderMiniRow .dashboard-info.weather{top:70px!important;left:5px!important;width:29vw!important}}
-</style>
-<script id="sharaf-v113-rates-autoload">
-(()=>{const run=()=>{const b=document.getElementById('refreshLiveRates');if(b&&!b.disabled)b.click();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,900),{once:true});else setTimeout(run,900);setInterval(()=>{if(document.visibilityState==='visible')run();},60*60*1000);})();
-</script>
 </body>
 <script id="sharaf-v97-personal-tools">
 (()=>{

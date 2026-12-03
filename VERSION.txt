@@ -1,3 +1,5 @@
-Sharaf Platform — v113 repair test
-Base: v113 dashboard-refinement-test
-Changes: resilient JSON fetch fallback; mobile official-metals table fit; integrated weather/date header styling.
+Sharaf Platform v113 — World Religions & Prophets Encyclopedia
+Built: 2026-12-02
+Base: v112
+History: Preserves the 88 chronological stations from v112. Added a comparative world religions encyclopedia with 53 chronological dossiers spanning prehistoric ritual evidence, Mesopotamia, Egypt, Abrahamic traditions, South and East Asian religions, ancient Mediterranean traditions, African and Indigenous traditions, modern religions, comparative religion, Orientalism, atheism, agnosticism, secularism, and contemporary cognitive approaches. Includes two-way contextual navigation between religion dossiers and world history, filters, source links, and methodological distinctions between faith traditions, historical evidence, and scholarly hypotheses.
+Map: Leaflet + OpenStreetMap tiles + Photon geocoding + OpenStreetMap-based routing service.
