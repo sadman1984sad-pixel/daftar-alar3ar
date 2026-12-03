@@ -2329,12 +2329,6 @@ body > header .top-actions #sideMenuToggle {
     <div class="card">
       <div class="row"><h2>الأخبار المختصرة</h2><button class="secondary" id="refreshNews" type="button">تحديث الأخبار</button></div>
       <p class="hint">أخبار عربية مختصرة من موجز Google News للأخبار المنشورة في مصادر صحفية. افتح رابط الخبر لقراءة التفاصيل من الموقع الأصلي. يلزم الاتصال بالإنترنت.</p>
-      <div class="sharaf-reading-tools" role="group" aria-label="إعدادات قراءة الأخبار">
-        <button type="button" id="newsReadingToggle" class="secondary" aria-pressed="false">📖 وضع القراءة</button>
-        <button type="button" id="newsFontDown" class="secondary" aria-label="تصغير خط الأخبار">A−</button>
-        <button type="button" id="newsFontUp" class="secondary" aria-label="تكبير خط الأخبار">A+</button>
-        <button type="button" id="newsLineToggle" class="secondary" aria-pressed="false">↕ تباعد مريح</button>
-      </div>
       <div class="tabs" id="newsTabs" role="tablist" aria-label="أقسام الأخبار">
         <button class="active" data-news="syria" type="button">🇸🇾 سوريا</button>
         <button data-news="arab" type="button">🌍 الوطن العربي</button>
@@ -2605,7 +2599,7 @@ const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v91';
 async function fetchLiraScopeRates(){const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store'});if(!response.ok)throw new Error('LiraScope HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
 function currencyMid(x){const m=Number(x?.mid);if(m>0)return m;const b=Number(x?.buy),s=Number(x?.sell);return b>0&&s>0?(b+s)/2:0}
 function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);if(!(b>0)&&!(s>0))return '—';const nb=b>0?b:s,ns=s>0?s:b;return `${fmt(nb,3)} / ${fmt(ns,3)} جديدة<br><small>${fmt(nb*100,0)} / ${fmt(ns*100,0)} قديمة</small>`}
-function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status){let cachedAt='';if(fromCache){try{const saved=JSON.parse(localStorage.getItem(CURRENCY_CACHE_KEY)||'null');if(saved?.updatedAt)cachedAt=' — حُفظت على هذا الجهاز: '+new Date(saved.updatedAt).toLocaleString('ar-SY')}catch{}}status.textContent=(fromCache?'آخر بيانات محفوظة وليست تحديثاً مباشراً':'تم تحديث أسعار العملات')+(stamp?' — وقت بيانات المصدر: '+new Date(stamp).toLocaleString('ar-SY'):'')+cachedAt+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}}
+function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
 function saveCurrencyCache(data){try{localStorage.setItem(CURRENCY_CACHE_KEY,JSON.stringify({data,updatedAt:new Date().toISOString()}))}catch{}}
 function loadCurrencyCache(){try{const x=JSON.parse(localStorage.getItem(CURRENCY_CACHE_KEY)||'null');return x?.data||null}catch{return null}}
 async function refreshRates(){const state=$('networkState');if(!navigator.onLine){state.textContent='لا يوجد اتصال بالإنترنت. سيبقى آخر سعر محفوظ مستخدماً.';const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);return}state.textContent='جارٍ جلب النشرة الرسمية وأسعار السوق…';try{const data=await fetchLiraScopeRates();saveCurrencyCache(data);renderCurrencyRates(data,false);const usdMarket=data.marketRates?.find(x=>x.currency==='USD')||data.effectiveRates?.find(x=>x.currency==='USD');const usdOfficial=data.cbsRates?.find(x=>x.currency==='USD');const parallelNew=currencyMid(usdMarket),officialNew=currencyMid(usdOfficial);if(parallelNew>0)settings.parallelRate=parallelNew*OLD_POUND_FACTOR;if(officialNew>0)settings.officialRate=officialNew*OLD_POUND_FACTOR;if(!(parallelNew>0)&&!(officialNew>0))throw new Error('لا يوجد سعر USD في النشرة أو السوق');settings.lastRateUpdate=usdMarket?.timestampUtc||usdOfficial?.timestampUtc||data.timestampUtc||new Date().toISOString();settings.rateSource='LiraScope + CBS';localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}const stamp=new Date(settings.lastRateUpdate).toLocaleString('ar');state.textContent=`تم التحديث: ${stamp}. السوق الموازي: ${parallelNew>0?fmt(parallelNew,3)+' ل.س جديدة ('+fmt(parallelNew*100,0)+' قديمة)':'غير متاح'}؛ الرسمي: ${officialNew>0?fmt(officialNew,3)+' ل.س جديدة ('+fmt(officialNew*100,0)+' قديمة)':'غير متاح'}. سعر التطبيق الداخلي محفوظ بالليرة القديمة.`;$('rateStatus').textContent='تم جلب السعرين من LiraScope ومصرف سورية المركزي، وإعادة حساب الأسعار بالليرة القديمة.'}catch(e){const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);state.textContent='تعذر تحديث المصدر المباشر: '+e.message+'. تم الاحتفاظ بآخر سعر محفوظ دون استبداله بقيمة تقديرية.'}}
@@ -2804,7 +2798,7 @@ let cinemaType='movie',cinemaLastResults=[];const CINEMA_FAV_KEY='sharafV105Cine
 function cinemaFavs(){try{return JSON.parse(localStorage.getItem(CINEMA_FAV_KEY)||'[]')}catch{return []}}
 function cinemaIsFav(id){return cinemaFavs().some(x=>x.id===id)}
 function cinemaToggleFav(item){let a=cinemaFavs();if(a.some(x=>x.id===item.id))a=a.filter(x=>x.id!==item.id);else a.unshift(item);localStorage.setItem(CINEMA_FAV_KEY,JSON.stringify(a.slice(0,500)));}
-function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||'';return `<article class="cinema-card">${poster?`<img class="cinema-card-poster" src="${esc(poster)}" alt="ملصق ${esc(item.title)}" loading="lazy" onerror="this.outerHTML='<div class=\"cinema-card-poster cinema-poster-fallback\" role=\"img\" aria-label=\"لا تتوفر صورة\">🎬</div>'">`:`<div class="cinema-card-poster" role="img" aria-label="لا تتوفر صورة">🎬</div>`}<div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div></div></article>`}
+function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||'';return `<article class="cinema-card">${poster?`<img class="cinema-card-poster" src="${esc(poster)}" alt="ملصق ${esc(item.title)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="cinema-card-poster" role="img" aria-label="لا تتوفر صورة">🎬</div>`}<div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div></div></article>`}
 function renderCinema(items){cinemaLastResults=items;$('cinemaResults').innerHTML=items.length?items.map(cinemaCard).join(''):'<div class="news-item">لم نعثر على نتائج مطابقة. جرّب اسماً آخر أو بالإنجليزية.</div>';}
 async function cinemaFetchMovies(){
  const year=$('cinemaYear').value,genre=$('cinemaGenre').value;
@@ -2850,7 +2844,7 @@ $('cinemaSearchBtn')?.addEventListener('click',cinemaSearch);$('cinemaSearch')?.
 document.querySelectorAll('[data-cinema-type]').forEach(b=>b.addEventListener('click',()=>{cinemaType=b.dataset.cinemaType;document.querySelectorAll('[data-cinema-type]').forEach(x=>x.classList.toggle('active',x===b));$('cinemaSearch').placeholder=cinemaType==='person'?'ابحث باسم الممثل أو المخرج…':'ابحث باسم العمل…';if(cinemaType==='favorites')cinemaSearch();else if(cinemaType==='person'){$('cinemaStatus').textContent='ابحث عن الممثلين والشخصيات الفنية.';$('cinemaResults').innerHTML='';}else{ $('cinemaSearch').value='';cinemaLoadFeatured();}}));
 cinemaLoadFeatured();
 async function cinemaWikidataCredits(item){let claims=item.raw?.claims||{};if(!Object.keys(claims).length&&item.id.startsWith('wd-')){try{const rr=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${item.id.slice(3)}&props=claims&languages=ar|en&format=json&origin=*`);const jj=await rr.json();claims=jj.entities?.[item.id.slice(3)]?.claims||{};item.raw={...(item.raw||{}),claims};}catch{}}const ids=[];for(const [prop,label] of [['P161','cast'],['P57','director'],['P136','genre'],['P495','country']]){const arr=(claims[prop]||[]).slice(0,prop==='P161'?8:4).map(c=>c.mainsnak?.datavalue?.value?.id).filter(Boolean);ids.push(...arr)}const unique=[...new Set(ids)].slice(0,20);if(!unique.length)return{};try{const r=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${unique.join('|')}&props=labels&languages=ar|en&format=json&origin=*`);const j=await r.json();const names={};for(const id of unique){const e=j.entities?.[id];names[id]=e?.labels?.ar?.value||e?.labels?.en?.value||id}const out={};for(const [prop,label] of [['P161','الممثلون'],['P57','المخرج'],['P136','النوع'],['P495','بلد الإنتاج']]){const a=(claims[prop]||[]).slice(0,prop==='P161'?8:4).map(c=>names[c.mainsnak?.datavalue?.value?.id]).filter(Boolean);if(a.length)out[label]=a.join('، ')}return out}catch{return{}}}
-$('cinemaResults')?.addEventListener('click',async e=>{const fav=e.target.closest('[data-cinema-fav]');if(fav){const item=cinemaLastResults.find(x=>x.id===fav.dataset.cinemaFav)||cinemaFavs().find(x=>x.id===fav.dataset.cinemaFav);if(item){cinemaToggleFav(item);fav.classList.toggle('active',cinemaIsFav(item.id));fav.textContent=cinemaIsFav(item.id)?'★':'☆';}return}const b=e.target.closest('[data-cinema-open]');if(!b)return;const item=cinemaLastResults.find(x=>x.id===b.dataset.cinemaOpen)||cinemaFavs().find(x=>x.id===b.dataset.cinemaOpen);if(!item)return;const d=$('cinemaDetails');d.hidden=false;d.innerHTML='<p class="hint">جارٍ تجهيز التفاصيل المتاحة…</p>';const credits=item.source==='Wikidata'?await cinemaWikidataCredits(item):{};d.innerHTML=`<div class="cinema-detail-layout">${item.image?`<img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.outerHTML='<div class=\"cinema-poster-fallback\" role=\"img\" aria-label=\"لا تتوفر صورة\">🎬</div>'">`:''}<div><h3>${esc(item.title)}</h3><p><b>النوع:</b> ${esc(item.typeLabel||'—')} · <b>الإصدار:</b> ${esc(item.year||'غير متوفر')}</p><p>${esc(item.description||'لا تتوفر نبذة موثقة في المصدر حالياً.')}</p>${item.genres?`<p><b>التصنيفات:</b> ${esc(item.genres)}</p>`:''}${Object.entries(credits).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}${item.duration?`<p><b>المدة:</b> ${esc(item.duration)} دقيقة تقريباً</p>`:''}<p class="hint">المصدر: ${esc(item.source||'قاعدة البيانات')} — قد لا تتوفر كل البيانات أو الصور.</p><div class="cinema-links"><a href="${esc(item.url||'#')}" target="_blank" rel="noopener noreferrer">صفحة المصدر ↗</a>${item.raw?.externals?.imdb?`<a href="https://www.imdb.com/title/${esc(item.raw.externals.imdb)}/" target="_blank" rel="noopener noreferrer">IMDb ↗</a>`:''}${item.raw?.officialSite?`<a href="${esc(item.raw.officialSite)}" target="_blank" rel="noopener noreferrer">الموقع الرسمي ↗</a>`:''}<a href="https://www.justwatch.com/uk/search?q=${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer">ابحث عن منصة مشاهدة قانونية ↗</a></div></div></div>`;d.scrollIntoView({behavior:'smooth',block:'start'});});
+$('cinemaResults')?.addEventListener('click',async e=>{const fav=e.target.closest('[data-cinema-fav]');if(fav){const item=cinemaLastResults.find(x=>x.id===fav.dataset.cinemaFav)||cinemaFavs().find(x=>x.id===fav.dataset.cinemaFav);if(item){cinemaToggleFav(item);fav.classList.toggle('active',cinemaIsFav(item.id));fav.textContent=cinemaIsFav(item.id)?'★':'☆';}return}const b=e.target.closest('[data-cinema-open]');if(!b)return;const item=cinemaLastResults.find(x=>x.id===b.dataset.cinemaOpen)||cinemaFavs().find(x=>x.id===b.dataset.cinemaOpen);if(!item)return;const d=$('cinemaDetails');d.hidden=false;d.innerHTML='<p class="hint">جارٍ تجهيز التفاصيل المتاحة…</p>';const credits=item.source==='Wikidata'?await cinemaWikidataCredits(item):{};d.innerHTML=`<div class="cinema-detail-layout">${item.image?`<img src="${esc(item.image)}" alt="${esc(item.title)}">`:''}<div><h3>${esc(item.title)}</h3><p><b>النوع:</b> ${esc(item.typeLabel||'—')} · <b>الإصدار:</b> ${esc(item.year||'غير متوفر')}</p><p>${esc(item.description||'لا تتوفر نبذة موثقة في المصدر حالياً.')}</p>${item.genres?`<p><b>التصنيفات:</b> ${esc(item.genres)}</p>`:''}${Object.entries(credits).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}${item.duration?`<p><b>المدة:</b> ${esc(item.duration)} دقيقة تقريباً</p>`:''}<p class="hint">المصدر: ${esc(item.source||'قاعدة البيانات')} — قد لا تتوفر كل البيانات أو الصور.</p><div class="cinema-links"><a href="${esc(item.url||'#')}" target="_blank" rel="noopener noreferrer">صفحة المصدر ↗</a>${item.raw?.externals?.imdb?`<a href="https://www.imdb.com/title/${esc(item.raw.externals.imdb)}/" target="_blank" rel="noopener noreferrer">IMDb ↗</a>`:''}${item.raw?.officialSite?`<a href="${esc(item.raw.officialSite)}" target="_blank" rel="noopener noreferrer">الموقع الرسمي ↗</a>`:''}<a href="https://www.justwatch.com/uk/search?q=${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer">ابحث عن منصة مشاهدة قانونية ↗</a></div></div></div>`;d.scrollIntoView({behavior:'smooth',block:'start'});});
 function calculateExpression(){const e=$('calcExpr').value.replace(/\s/g,'');if(!e){$('calcResult').textContent='0';return}if(!/^[0-9+\-*/().%]+$/.test(e)){$('calcResult').textContent='صيغة غير صالحة';return}try{const v=Function('"use strict";return ('+e.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)')+')')();$('calcResult').textContent=Number.isFinite(v)?fmt(v):'تعذر الحساب'}catch{$('calcResult').textContent='تعذر الحساب'}}
 document.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{$('calcExpr').value+=b.dataset.value;calculateExpression()});
 document.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>{if(b.dataset.calc==='clear'){$('calcExpr').value='';$('calcResult').textContent='0'}else if(b.dataset.calc==='back'){$('calcExpr').value=$('calcExpr').value.slice(0,-1);calculateExpression()}else if(b.dataset.calc==='sqrt'){const v=Number($('calcResult').textContent.replace(/,/g,''));$('calcExpr').value=String(Math.sqrt(v));calculateExpression()}else if(b.dataset.calc==='square'){$('calcExpr').value='('+ $('calcExpr').value +')*('+ $('calcExpr').value +')';calculateExpression()}else calculateExpression()});
@@ -3159,9 +3153,19 @@ if(portalSearch){
  healthSearch?.addEventListener('input',renderHealth);renderHealth();
 })();
 
+// Remember the currently open section in this browser tab. A native mobile
+// pull-to-refresh reloads the document; sessionStorage survives that reload.
+const SHARAF_ACTIVE_PANEL_KEY='sharaf_active_panel_v113';
+function getRememberedSharafPanel(){
+ try{
+  const remembered=sessionStorage.getItem(SHARAF_ACTIVE_PANEL_KEY);
+  return remembered&&document.getElementById(remembered)?.classList.contains('panel')?remembered:'home';
+ }catch(_){return 'home'}
+}
 function showSharafPanel(target){
  const panels=[...document.querySelectorAll('main>.panel')];
  if(!panels.some(panel=>panel.id===target))return false;
+ try{sessionStorage.setItem(SHARAF_ACTIVE_PANEL_KEY,target)}catch(_){}
  panels.forEach(panel=>{const selected=panel.id===target;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
  document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===target));
  if(target==='news')refreshNews();
@@ -3170,8 +3174,11 @@ function showSharafPanel(target){
  window.scrollTo({top:0,behavior:'smooth'});
  return true;
 }
-// Keep exactly one section visible, including on the first load and after navigation.
-document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id==='home';panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+// Restore the last selected section after a browser/page refresh instead of
+// forcing the visitor back to the home panel.
+const initialSharafPanel=getRememberedSharafPanel();
+document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id===initialSharafPanel;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===initialSharafPanel));
 document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)));
 const sideMenu=$('sideMenu'),sideBackdrop=$('sideMenuBackdrop');
 function closeSideMenu(){sideMenu.classList.remove('open');sideMenu.setAttribute('aria-hidden','true');$('sideMenuToggle').setAttribute('aria-expanded','false');sideBackdrop.hidden=true;document.body.classList.remove('menu-open')}
@@ -3862,72 +3869,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul>
-<style id="sharaf-v113-notes-r2">
-/* Cinema details: give Arabic text the full mobile width and keep posters proportionate. */
-.cinema-detail-layout{grid-template-columns:minmax(0,180px) minmax(0,1fr);align-items:start}
-.cinema-detail-layout>div{min-width:0;overflow-wrap:anywhere;word-break:normal}
-.cinema-detail-layout img{max-width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
-.cinema-poster-fallback{display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(145deg,#14243b,#263d5c);color:#fff}
-.sharaf-reading-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0 14px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--surface,rgba(127,127,127,.05))}
-.sharaf-reading-tools button{min-width:42px}
-#newsList.sharaf-reading-mode .news-item{padding:18px 16px;margin:12px 0;border-radius:14px}
-#newsList.sharaf-reading-mode .news-item h3,#newsList.sharaf-reading-mode .news-item p{font-size:var(--sharaf-news-font,17px)!important;line-height:var(--sharaf-news-line,1.9)!important}
-#newsList.sharaf-reading-mode .news-item{max-width:820px;margin-inline:auto}
-#newsList.sharaf-reading-mode .news-item img{max-height:260px;object-fit:cover}
-#newsList.sharaf-reading-mode.sharaf-news-wide-lines .news-item h3,#newsList.sharaf-reading-mode.sharaf-news-wide-lines .news-item p{line-height:2.15!important}
-@media(max-width:600px){.cinema-detail-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.cinema-detail-layout>img{width:min(44vw,170px)!important;margin-inline:auto}.cinema-details{padding:12px!important}.cinema-detail-layout p{font-size:1rem;line-height:1.9!important}.sharaf-reading-tools{gap:5px}.sharaf-reading-tools button{padding:8px 10px}}
-</style>
-<script id="sharaf-v113-news-reading">
-(function(){
- const list=document.getElementById('newsList');
- const toggle=document.getElementById('newsReadingToggle');
- const down=document.getElementById('newsFontDown');
- const up=document.getElementById('newsFontUp');
- const line=document.getElementById('newsLineToggle');
- if(!list||!toggle||!down||!up||!line)return;
- const KEY='sharafNewsReadingPrefsV1';
- let prefs={enabled:false,font:17,wide:false};
- try{prefs={...prefs,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
- prefs.font=Math.max(14,Math.min(23,Number(prefs.font)||17));
- function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){};render()}
- function render(){list.classList.toggle('sharaf-reading-mode',!!prefs.enabled);list.classList.toggle('sharaf-news-wide-lines',!!prefs.wide);list.style.setProperty('--sharaf-news-font',prefs.font+'px');toggle.setAttribute('aria-pressed',String(!!prefs.enabled));toggle.textContent=prefs.enabled?'✓ وضع القراءة مفعّل':'📖 وضع القراءة';line.setAttribute('aria-pressed',String(!!prefs.wide));line.textContent=prefs.wide?'✓ تباعد واسع':'↕ تباعد مريح'}
- toggle.addEventListener('click',()=>{prefs.enabled=!prefs.enabled;save()});
- down.addEventListener('click',()=>{prefs.font=Math.max(14,prefs.font-1);save()});
- up.addEventListener('click',()=>{prefs.font=Math.min(23,prefs.font+1);save()});
- line.addEventListener('click',()=>{prefs.wide=!prefs.wide;save()});
- render();
-})();
-</script>
-
-
-<style id="sharaf-v113-notes-r3-layout">
-/* Keep dashboard cards readable on narrow screens without clipping their contents. */
-.dashboard-info-row>.dashboard-info.date,
-.dashboard-info-row>.dashboard-info.fuel-ticker-card{min-width:0;min-height:154px;height:auto;box-sizing:border-box;overflow:visible;padding:12px 9px}
-.dashboard-info.date>span:last-child,.fuel-ticker-card .sharaf-ticker{min-width:0;width:100%;overflow-wrap:anywhere}
-#dashboardDate{display:block;font-size:clamp(13px,2.4vw,18px);line-height:1.55;white-space:normal}
-#dashboardHijri{display:block;font-size:clamp(11px,2vw,14px);line-height:1.6;white-space:normal}
-#sharafTickerLabel{font-size:clamp(10px,2vw,13px)!important;line-height:1.45!important}
-#sharafTickerValue{font-size:clamp(15px,3vw,22px)!important;line-height:1.55!important;white-space:normal;overflow-wrap:anywhere}
-#sharafTickerMeta{font-size:clamp(9px,1.8vw,11px)!important;line-height:1.5!important;white-space:normal;overflow-wrap:anywhere}
-/* Tables may scroll horizontally inside their own wrapper; vertical page scroll remains native. */
-.tablewrap{max-width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
-.tablewrap table{max-width:none}
-.tablewrap th,.tablewrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
-@media(max-width:700px){
- .dashboard-info-row>.dashboard-info.date,.dashboard-info-row>.dashboard-info.fuel-ticker-card{min-height:150px!important;height:auto!important;padding:10px 6px!important;overflow:visible!important}
- .dashboard-info.date>span:last-child,.fuel-ticker-card .sharaf-ticker{width:100%!important;min-width:0!important}
- #dashboardDate{font-size:clamp(12px,3vw,16px)!important}
- #dashboardHijri{font-size:clamp(10px,2.5vw,13px)!important}
- #sharafTickerLabel{font-size:clamp(9px,2.3vw,11px)!important}
- #sharafTickerValue{font-size:clamp(13px,3.3vw,18px)!important}
- #sharafTickerMeta{font-size:clamp(8px,2vw,10px)!important}
- .tablewrap th,.tablewrap td{padding:9px 8px;min-width:74px}
-}
-</style>
-
-</body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
@@ -4143,7 +4085,7 @@ refreshOfficialMetals();
    else if(summary)summary.textContent='تعذر جلب الطقس حالياً؛ تحقق من الاتصال.';
   }
  }
- if(dashboard){let saved='homs';try{saved=localStorage.getItem('sharafDashboardGovernorate')||'homs'}catch(e){};dashboard.value=coords[saved]?saved:'homs';dashboard.addEventListener('change',()=>setCity(dashboard.value));}
+ if(dashboard){let saved='damascus';try{saved=localStorage.getItem('sharafDashboardGovernorate')||'damascus'}catch(e){};dashboard.value=coords[saved]?saved:'damascus';dashboard.addEventListener('change',()=>setCity(dashboard.value));}
  if(detail){detail.addEventListener('change',()=>{const key=Object.keys(names).find(k=>names[k]===detail.value);if(key&&dashboard&&dashboard.value!==key){dashboard.value=key;try{localStorage.setItem('sharafDashboardGovernorate',key)}catch(e){};loadDashboardWeather(key)}})}
  if(dashboard){const key=dashboard.value; if(detail){const option=[...detail.options].find(o=>o.textContent.trim()===names[key]);if(option)detail.value=option.value;}loadDashboardWeather(key);setInterval(()=>loadDashboardWeather(),15*60*1000)}
  // Homs rotating market/fuel ticker. Fuel values are read from Lira Today API;
