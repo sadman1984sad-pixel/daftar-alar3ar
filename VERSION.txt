@@ -1,1 +1,1 @@
-v113 + dashboard UI update
+Sharaf Platform v115 — home layout aligned with approved visual reference; core functions retained
