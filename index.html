@@ -2533,6 +2533,26 @@ body > header .top-actions #sideMenuToggle {
 #sharafProductsTicker small{display:block;color:#b6d3e8;font-size:10px}
 #sharafProductsTicker:focus{outline:2px solid #55dff5;outline-offset:2px}
 @media(max-width:600px){#sharafHeaderMiniRow{grid-template-columns:1fr 1fr;gap:5px;margin:5px 0 9px}#sharafHeaderMiniRow .dashboard-info{min-height:58px;padding:5px 4px;gap:4px}#sharafHeaderMiniRow .dashboard-info .dash-big-icon{font-size:19px}#sharafHeaderMiniRow .dashboard-info b{font-size:10px}#sharafHeaderMiniRow .dashboard-info small{font-size:8px}#sharafProductsTicker{min-height:94px;padding:8px 5px;display:flex;flex-direction:column;justify-content:center;gap:3px}}
+
+/* v113 repair pass: weather/date blend into the existing header artwork */
+#sharafHeaderMiniRow{display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:0 auto 8px!important;padding:0 10px!important;width:100%;background:transparent!important;border:0!important;box-shadow:none!important;position:relative;z-index:2}
+#sharafHeaderMiniRow .dashboard-info{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:2px 4px!important;display:flex;align-items:center;justify-content:center;gap:7px;color:inherit}
+#sharafHeaderMiniRow .dashboard-info.weather,#sharafHeaderMiniRow .dashboard-info.date{max-width:100%;width:auto}
+#sharafHeaderMiniRow .dashboard-info .dash-big-icon{font-size:22px}
+#sharafHeaderMiniRow .dashboard-info b{font-size:12px!important}
+#sharafHeaderMiniRow .dashboard-info small{font-size:10px!important}
+#sharafHeaderMiniRow .weather select{background:transparent!important;border:0!important;color:inherit!important;max-width:105px}
+#officialMetalsCard .tablewrap{overflow-x:auto;max-width:100%}
+@media(max-width:600px){
+ #sharafHeaderMiniRow{gap:4px 14px;margin:0 auto 5px!important}
+ #sharafHeaderMiniRow .dashboard-info{flex:0 1 auto;min-width:0}
+ #sharafHeaderMiniRow .dashboard-info .dash-big-icon{font-size:18px}
+ #sharafHeaderMiniRow .dashboard-info b{font-size:10px!important}
+ #sharafHeaderMiniRow .dashboard-info small{font-size:9px!important}
+ #officialMetalsCard table{min-width:0!important;width:100%!important;table-layout:fixed;font-size:10px}
+ #officialMetalsCard th,#officialMetalsCard td{padding:6px 3px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.45}
+ #officialMetalsCard h2{font-size:clamp(17px,4.4vw,22px)}
+}
 </style>
 <script id="sharaf-v113-dashboard-rework-script">
 (()=>{
@@ -2710,7 +2730,17 @@ $('rateType').onchange=async()=>{settings.rateType=$('rateType').value;await rep
 const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
 const CURRENCY_NAMES={USD:'الدولار الأمريكي',EUR:'اليورو',GBP:'الجنيه الإسترليني',JPY:'الين الياباني',CNY:'اليوان الصيني',TRY:'الليرة التركية',SAR:'الريال السعودي',QAR:'الريال القطري',AED:'الدرهم الإماراتي',KWD:'الدينار الكويتي',BHD:'الدينار البحريني',OMR:'الريال العُماني',JOD:'الدينار الأردني',EGP:'الجنيه المصري',CHF:'الفرنك السويسري',CAD:'الدولار الكندي',DKK:'الكرونة الدنماركية',SEK:'الكرونة السويدية',NOK:'الكرونة النرويجية',AUD:'الدولار الأسترالي',RUB:'الروبل الروسي',IQD:'الدينار العراقي',BRL:'الريال البرازيلي',DZD:'الدينار الجزائري',LYD:'الدينار الليبي',MAD:'الدرهم المغربي',MYR:'الرينغيت الماليزي',NZD:'الدولار النيوزيلندي',SGD:'الدولار السنغافوري',TND:'الدينار التونسي',ZAR:'الراند الجنوب أفريقي'};
 const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v91';
-async function fetchLiraScopeRates(){const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store'});if(!response.ok)throw new Error('LiraScope HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
+async function sharafFetchJson(url){
+ const attempts=[
+  async()=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()},
+  async()=>{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url),{cache:'no-store'});if(!r.ok)throw Error('AllOrigins HTTP '+r.status);return JSON.parse(await r.text())},
+  async()=>{const r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(url),{cache:'no-store'});if(!r.ok)throw Error('CORS proxy HTTP '+r.status);return JSON.parse(await r.text())}
+ ];
+ let last;for(const attempt of attempts){try{return await attempt()}catch(e){last=e}}
+ throw last||Error('تعذر الاتصال بالمصدر');
+}
+window.sharafFetchJson=sharafFetchJson;
+async function fetchLiraScopeRates(){const data=await sharafFetchJson(LIRASCOPE_RATES_URL);if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
 function currencyMid(x){const m=Number(x?.mid);if(m>0)return m;const b=Number(x?.buy),s=Number(x?.sell);return b>0&&s>0?(b+s)/2:0}
 function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);if(!(b>0)&&!(s>0))return '—';const nb=b>0?b:s,ns=s>0?s:b;return `${fmt(nb,3)} / ${fmt(ns,3)} جديدة<br><small>${fmt(nb*100,0)} / ${fmt(ns*100,0)} قديمة</small>`}
 function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
@@ -2729,7 +2759,7 @@ function renderMetals(data,fromCache=false){
   $('metalsStatus').textContent=(fromCache?'آخر أسعار محفوظة':'آخر تحديث')+': '+new Date(stamp).toLocaleString('ar')+' — '+(r>0?'تم التحويل بسعر الصرف المعتمد. أدخل/حدّث سعر الصرف للحصول على قيمة محلية أدق.':'أدخل سعر الصرف لعرض المقابل بالليرة السورية.');
 }
 async function refreshMetals(){const status=$('metalsStatus');if(!navigator.onLine){const cached=localStorage.getItem('daftar_metals_cache');if(cached){try{renderMetals(JSON.parse(cached),true);return}catch{}}status.textContent='لا يوجد اتصال بالإنترنت ولا توجد أسعار محفوظة.';return}
- status.textContent='جارٍ جلب أسعار الذهب والفضة…';try{const [g,s]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}),fetch('https://api.gold-api.com/price/XAG',{cache:'no-store'})]);if(!g.ok||!s.ok)throw new Error('تعذر الاتصال بمصدر الأسعار');const [gold,silver]=await Promise.all([g.json(),s.json()]);const data={gold,silver};renderMetals(data);localStorage.setItem('daftar_metals_cache',JSON.stringify(data));}catch(e){const cached=localStorage.getItem('daftar_metals_cache');if(cached){try{renderMetals(JSON.parse(cached),true);status.textContent+=' — تعذر جلب سعر جديد؛ المعروض آخر سعر محفوظ.';return}catch{}}status.textContent='تعذر جلب أسعار الذهب والفضة الآن. حاول مجدداً لاحقاً.'}}
+ status.textContent='جارٍ جلب أسعار الذهب والفضة…';try{const [gold,silver]=await Promise.all([sharafFetchJson('https://api.gold-api.com/price/XAU'),sharafFetchJson('https://api.gold-api.com/price/XAG')]);const data={gold,silver};renderMetals(data);localStorage.setItem('daftar_metals_cache',JSON.stringify(data));}catch(e){const cached=localStorage.getItem('daftar_metals_cache');if(cached){try{renderMetals(JSON.parse(cached),true);status.textContent+=' — تعذر جلب سعر جديد؛ المعروض آخر سعر محفوظ.';return}catch{}}status.textContent='تعذر جلب أسعار الذهب والفضة الآن. حاول مجدداً لاحقاً.'}}
 $('refreshMetals').onclick=refreshMetals;
 const NEWS_FEEDS={
  syria:'(سوريا OR دمشق OR حلب OR حمص) (site:sana.sy OR site:enabbaladi.net OR site:almodon.com OR site:alaraby.co.uk) when:2d',
@@ -4038,7 +4068,7 @@ $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
 try{const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true)}catch{}
 
 
-async function refreshOfficialMetals(){const status=$('officialMetalsStatus'),body=$('officialMetalsRows');if(!body)return;status.textContent='جارٍ جلب التسعيرة من الهيئة العامة لإدارة المعادن الثمينة…';try{const r=await fetch('https://pma.gov.sy/prices/bulletin.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();const rows=(d.items||[]).map(item=>{const p=(item.prices||[]).find(x=>x.currency_id===1);return p?{name:item.name,buy:p.buy,sale:p.sale,buyOld:p.buy_old,saleOld:p.sale_old,updatedAt:p.updated_at}:null}).filter(Boolean);if(!rows.length)throw Error('لم تصل أسعار المعادن');body.innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');const stamp=d.updated_at||rows.map(x=>x.updatedAt).filter(Boolean).sort().at(-1)||'';status.textContent='آخر تحديث من الهيئة: '+(stamp?new Date(stamp.replace(' ','T')+'+03:00').toLocaleString('ar-SY'):'وقت غير محدد')+' — القيم من نشرة الهيئة المنشورة مباشرة.';try{localStorage.setItem('sharaf_official_metals_v91',JSON.stringify({rows,stamp}))}catch{}}catch(e){try{const c=JSON.parse(localStorage.getItem('sharaf_official_metals_v91')||'null');if(c?.rows?.length){body.innerHTML=c.rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');status.textContent='تعذر التحديث المباشر؛ نعرض آخر تسعيرة محفوظة: '+(c.stamp||'')+' — '+e.message;return}}catch{}status.textContent='تعذر جلب التسعيرة الرسمية: '+e.message}}
+async function refreshOfficialMetals(){const status=$('officialMetalsStatus'),body=$('officialMetalsRows');if(!body)return;status.textContent='جارٍ جلب التسعيرة من الهيئة العامة لإدارة المعادن الثمينة…';try{const d=await window.sharafFetchJson('https://pma.gov.sy/prices/bulletin.json');const rows=(d.items||[]).map(item=>{const p=(item.prices||[]).find(x=>x.currency_id===1);return p?{name:item.name,buy:p.buy,sale:p.sale,buyOld:p.buy_old,saleOld:p.sale_old,updatedAt:p.updated_at}:null}).filter(Boolean);if(!rows.length)throw Error('لم تصل أسعار المعادن');body.innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');const stamp=d.updated_at||rows.map(x=>x.updatedAt).filter(Boolean).sort().at(-1)||'';status.textContent='آخر تحديث من الهيئة: '+(stamp?new Date(stamp.replace(' ','T')+'+03:00').toLocaleString('ar-SY'):'وقت غير محدد')+' — القيم من نشرة الهيئة المنشورة مباشرة.';try{localStorage.setItem('sharaf_official_metals_v91',JSON.stringify({rows,stamp}))}catch{}}catch(e){try{const c=JSON.parse(localStorage.getItem('sharaf_official_metals_v91')||'null');if(c?.rows?.length){body.innerHTML=c.rows.map(x=>`<tr><td>${x.name}</td><td>${fmt(x.buy,2)}</td><td>${fmt(x.sale,2)}</td><td>${fmt(x.buyOld,2)}</td><td>${fmt(x.saleOld,2)}</td></tr>`).join('');status.textContent='تعذر التحديث المباشر؛ نعرض آخر تسعيرة محفوظة: '+(c.stamp||'')+' — '+e.message;return}}catch{}status.textContent='تعذر جلب التسعيرة الرسمية: '+e.message}}
 $('refreshOfficialMetals')?.addEventListener('click',refreshOfficialMetals);
 refreshOfficialMetals();
 
