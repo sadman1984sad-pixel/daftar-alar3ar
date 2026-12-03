@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <title>شرف – نافذتك إلى العالم</title>
 <style>
@@ -1520,6 +1519,34 @@ body > header .top-actions #sideMenuToggle {
 <style>
 .match-satellite-guide{margin:.8rem 0;padding:.8rem 1rem;border:1px solid rgba(65,157,205,.28);border-radius:14px;background:rgba(8,35,60,.48);line-height:1.9}.match-satellite-guide ul{margin:.45rem 0;padding-inline-start:1.3rem}.match-satellite-guide li{margin:.25rem 0}.cinema-card-poster{object-fit:cover}.cinema-details .cinema-links a{display:inline-flex;margin:.25rem;padding:.55rem .75rem;border-radius:10px;background:rgba(20,112,170,.18)}
 </style>
+
+<style id="sharaf-v113-scroll-baseline-fix">
+/* Conservative scroll repair based strictly on v113; no navigation rewrite. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y pinch-zoom !important;
+  overscroll-behavior-y: contain;
+}
+body { position: static !important; }
+body > main, main {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  touch-action: pan-y pinch-zoom !important;
+}
+main > .panel.active {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  touch-action: pan-y pinch-zoom !important;
+}
+/* Lock the document only while the side drawer is actually open. */
+body.menu-open { overflow: hidden !important; }
+</style>
+
 </head>
 <body>
 
@@ -2330,13 +2357,6 @@ body > header .top-actions #sideMenuToggle {
     <div class="card">
       <div class="row"><h2>الأخبار المختصرة</h2><button class="secondary" id="refreshNews" type="button">تحديث الأخبار</button></div>
       <p class="hint">أخبار عربية مختصرة من موجز Google News للأخبار المنشورة في مصادر صحفية. افتح رابط الخبر لقراءة التفاصيل من الموقع الأصلي. يلزم الاتصال بالإنترنت.</p>
-      <div class="sharaf-reading-tools" aria-label="إعدادات الخط والقراءة">
-        <label for="sharafFontChoice">نوع الخط</label>
-        <select id="sharafFontChoice"><option value="tajawal">تجوال — واضح ومريح</option><option value="ibm">IBM Plex Sans Arabic</option><option value="noto">Noto Sans Arabic</option><option value="system">خط الجهاز</option></select>
-        <label for="sharafFontSize">حجم الخط</label><input id="sharafFontSize" type="range" min="15" max="23" step="1" value="17">
-        <output id="sharafFontSizeValue" for="sharafFontSize">17px</output>
-        <button type="button" id="sharafReadingToggle" class="secondary" aria-pressed="false">📖 تفعيل وضع القراءة</button>
-      </div>
       <div class="tabs" id="newsTabs" role="tablist" aria-label="أقسام الأخبار">
         <button class="active" data-news="syria" type="button">🇸🇾 سوريا</button>
         <button data-news="arab" type="button">🌍 الوطن العربي</button>
@@ -2610,7 +2630,7 @@ function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);
 function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
 function saveCurrencyCache(data){try{localStorage.setItem(CURRENCY_CACHE_KEY,JSON.stringify({data,updatedAt:new Date().toISOString()}))}catch{}}
 function loadCurrencyCache(){try{const x=JSON.parse(localStorage.getItem(CURRENCY_CACHE_KEY)||'null');return x?.data||null}catch{return null}}
-async function refreshRates(){const state=$('networkState');if(!navigator.onLine){state.textContent='لا يوجد اتصال بالإنترنت. سيبقى آخر سعر محفوظ مستخدماً.';const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);return}state.textContent='جارٍ جلب النشرة الرسمية وأسعار السوق…';try{const data=await fetchLiraScopeRates();saveCurrencyCache(data);renderCurrencyRates(data,false);const usdMarket=data.marketRates?.find(x=>x.currency==='USD')||data.effectiveRates?.find(x=>x.currency==='USD');const usdOfficial=data.cbsRates?.find(x=>x.currency==='USD');const parallelNew=currencyMid(usdMarket),officialNew=currencyMid(usdOfficial);if(parallelNew>0)settings.parallelRate=parallelNew*OLD_POUND_FACTOR;if(officialNew>0)settings.officialRate=officialNew*OLD_POUND_FACTOR;if(!(parallelNew>0)&&!(officialNew>0))throw new Error('لا يوجد سعر USD في النشرة أو السوق');settings.lastRateUpdate=usdMarket?.timestampUtc||usdOfficial?.timestampUtc||data.timestampUtc||new Date().toISOString();settings.rateSource='LiraScope + CBS';localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}const stamp=new Date(settings.lastRateUpdate).toLocaleString('ar');state.textContent=`تم التحديث: ${stamp}. السوق الموازي: ${parallelNew>0?fmt(parallelNew,3)+' ل.س جديدة ('+fmt(parallelNew*100,0)+' قديمة)':'غير متاح'}؛ الرسمي: ${officialNew>0?fmt(officialNew,3)+' ل.س جديدة ('+fmt(officialNew*100,0)+' قديمة)':'غير متاح'}. سعر التطبيق الداخلي محفوظ بالليرة القديمة.`;$('rateStatus').textContent='تم جلب السعرين من LiraScope ومصرف سورية المركزي، وإعادة حساب الأسعار بالليرة القديمة.'}catch(e){const c=loadCurrencyCache();if(c){renderCurrencyRates(c,true);const m=c.marketRates?.find(x=>x.currency==='USD')||c.effectiveRates?.find(x=>x.currency==='USD'),o=c.cbsRates?.find(x=>x.currency==='USD');const pm=currencyMid(m),po=currencyMid(o);if(pm>0)settings.parallelRate=pm*OLD_POUND_FACTOR;if(po>0)settings.officialRate=po*OLD_POUND_FACTOR;if(pm>0||po>0){settings.lastRateUpdate=m?.timestampUtc||o?.timestampUtc||c.timestampUtc||settings.lastRateUpdate;settings.rateSource='LiraScope cache';try{localStorage.setItem('daftar_settings',JSON.stringify(settings))}catch{};updateRateUI();if(rate()>0){try{await repriceProducts()}catch{}}}}state.textContent='تعذر تحديث المصدر المباشر: '+e.message+(c?' — تم عرض آخر أسعار ناجحة محفوظة دون استبدالها بتقدير.':' — لا توجد بيانات محفوظة؛ أدخل السعر يدوياً عند توفره.')}}
+async function refreshRates(){const state=$('networkState');if(!navigator.onLine){state.textContent='لا يوجد اتصال بالإنترنت. سيبقى آخر سعر محفوظ مستخدماً.';const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);return}state.textContent='جارٍ جلب النشرة الرسمية وأسعار السوق…';try{const data=await fetchLiraScopeRates();saveCurrencyCache(data);renderCurrencyRates(data,false);const usdMarket=data.marketRates?.find(x=>x.currency==='USD')||data.effectiveRates?.find(x=>x.currency==='USD');const usdOfficial=data.cbsRates?.find(x=>x.currency==='USD');const parallelNew=currencyMid(usdMarket),officialNew=currencyMid(usdOfficial);if(parallelNew>0)settings.parallelRate=parallelNew*OLD_POUND_FACTOR;if(officialNew>0)settings.officialRate=officialNew*OLD_POUND_FACTOR;if(!(parallelNew>0)&&!(officialNew>0))throw new Error('لا يوجد سعر USD في النشرة أو السوق');settings.lastRateUpdate=usdMarket?.timestampUtc||usdOfficial?.timestampUtc||data.timestampUtc||new Date().toISOString();settings.rateSource='LiraScope + CBS';localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}const stamp=new Date(settings.lastRateUpdate).toLocaleString('ar');state.textContent=`تم التحديث: ${stamp}. السوق الموازي: ${parallelNew>0?fmt(parallelNew,3)+' ل.س جديدة ('+fmt(parallelNew*100,0)+' قديمة)':'غير متاح'}؛ الرسمي: ${officialNew>0?fmt(officialNew,3)+' ل.س جديدة ('+fmt(officialNew*100,0)+' قديمة)':'غير متاح'}. سعر التطبيق الداخلي محفوظ بالليرة القديمة.`;$('rateStatus').textContent='تم جلب السعرين من LiraScope ومصرف سورية المركزي، وإعادة حساب الأسعار بالليرة القديمة.'}catch(e){const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);state.textContent='تعذر تحديث المصدر المباشر: '+e.message+'. تم الاحتفاظ بآخر سعر محفوظ دون استبداله بقيمة تقديرية.'}}
 $('refreshInfo').onclick=refreshRates;
 const TROY_OUNCE_GRAMS=31.1035;
 function renderMetals(data,fromCache=false){
@@ -2742,7 +2762,7 @@ function fmtSyriaDate(date){return new Intl.DateTimeFormat('ar-SY',{timeZone:'As
 function matchState(g){const t=g.status?.type||{},state=t.state;if(state==='in')return '🔴 مباشرة الآن'+(g.status?.displayClock?' — '+g.status.displayClock:'');if(state==='post')return 'انتهت المباراة'+(t.shortDetail&& !/^(Final|FT)$/i.test(t.shortDetail)?' — '+t.shortDetail:'');if(t.name?.includes('POSTPONED')||t.description?.includes('Postponed'))return 'مؤجلة';if(t.name?.includes('CANCELED')||t.description?.includes('Canceled'))return 'أُلغيت';return 'لم تبدأ بعد'}
 const TEAM_COUNTRY_FLAGS=[[/England|London|Manchester|Liverpool|Birmingham|Newcastle|Brighton|Leeds|Nottingham|Wolverhampton|West Ham|Tottenham|Chelsea|Arsenal/i,'🏴󠁧󠁢󠁥󠁮󠁧󠁿','إنجلترا'],[/Spain|Madrid|Barcelona|Sevilla|Valencia|Girona|Bilbao|Villarreal/i,'🇪🇸','إسبانيا'],[/Germany|Munich|Dortmund|Leverkusen|Leipzig|Frankfurt|Stuttgart|Freiburg/i,'🇩🇪','ألمانيا'],[/Italy|Milan|Roma|Naples|Turin|Florence|Bologna|Bergamo/i,'🇮🇹','إيطاليا'],[/France|Paris|Marseille|Lyon|Monaco|Lille|Nice|Lens/i,'🇫🇷','فرنسا'],[/Netherlands|Amsterdam|Eindhoven|Rotterdam/i,'🇳🇱','هولندا'],[/Portugal|Lisbon|Porto|Braga/i,'🇵🇹','البرتغال'],[/Turkey|Istanbul/i,'🇹🇷','تركيا'],[/Scotland|Glasgow|Edinburgh/i,'🏴','اسكتلندا']];
 function teamCountry(team,leagueId){const loc=team?.location||team?.name||'';for(const [rx,flag,name] of TEAM_COUNTRY_FLAGS)if(rx.test(loc))return {flag,name};const fallback={'eng.1':['🏴󠁧󠁢󠁥󠁮󠁧󠁿','إنجلترا'],'esp.1':['🇪🇸','إسبانيا'],'esp.copa_del_rey':['🇪🇸','إسبانيا'],'ger.1':['🇩🇪','ألمانيا'],'ita.1':['🇮🇹','إيطاليا'],'fra.1':['🇫🇷','فرنسا']}[leagueId];return fallback?{flag:fallback[0],name:fallback[1]}:{flag:'🌍',name:'غير محدد'};}
-function teamMarkup(team,name,leagueId){const country=teamCountry(team,leagueId),logo=team?.logos?.[0]?.href||team?.logo||'';return `<div class="match-team"><button class="team-profile-trigger" type="button" data-team-id="${esc(team?.id||'')}" data-league-id="${esc(leagueId||'')}" data-team-name="${esc(name)}" data-team-location="${esc(team?.location||'')}" data-team-flag="${esc(country.flag)}" data-team-country="${esc(country.name)}">${logo?`<img class="team-crest" src="${esc(logo)}" alt="شعار ${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=\'cinema-card-poster cinema-poster-fallback\' role=\'img\' aria-label=\'صورة غير متاحة\'>🎬</div>'">`:''}<span class="team-country" title="${esc(country.name)}">${country.flag}</span><strong>${esc(name)}</strong><small>اضغط لنبذة الفريق</small></button><div class="team-profile hidden" aria-live="polite"></div></div>`}
+function teamMarkup(team,name,leagueId){const country=teamCountry(team,leagueId),logo=team?.logos?.[0]?.href||team?.logo||'';return `<div class="match-team"><button class="team-profile-trigger" type="button" data-team-id="${esc(team?.id||'')}" data-league-id="${esc(leagueId||'')}" data-team-name="${esc(name)}" data-team-location="${esc(team?.location||'')}" data-team-flag="${esc(country.flag)}" data-team-country="${esc(country.name)}">${logo?`<img class="team-crest" src="${esc(logo)}" alt="شعار ${esc(name)}" loading="lazy" onerror="this.style.display='none'">`:''}<span class="team-country" title="${esc(country.name)}">${country.flag}</span><strong>${esc(name)}</strong><small>اضغط لنبذة الفريق</small></button><div class="team-profile hidden" aria-live="polite"></div></div>`}
 const MATCH_FAVORITES_KEY='sharafV105MatchFavorites';function getMatchFavorites(){try{return JSON.parse(localStorage.getItem(MATCH_FAVORITES_KEY)||'[]').map(String)}catch{return []}}function toggleMatchFavorite(id){const a=getMatchFavorites(),v=String(id);localStorage.setItem(MATCH_FAVORITES_KEY,JSON.stringify(a.includes(v)?a.filter(x=>x!==v):[...a,v]));}
 function renderMatches(games){const list=$('matchList');if(!games.length){list.innerHTML='<div class="news-item">لا توجد مباريات مسجلة لهذه البطولة في التاريخ المحدد بتوقيت سوريا.</div>';return}list.innerHTML=games.sort((a,b)=>new Date(a.date)-new Date(b.date)).map(g=>{const t=g.status?.type||{},state=matchState(g),live=t.state==='in',hasScore=g.homeScore!==null&&g.homeScore!==undefined&&g.awayScore!==null&&g.awayScore!==undefined,score=hasScore?`<b>${esc(g.homeScore)} - ${esc(g.awayScore)}</b>`:'<b>—</b>';return `<article class="news-item match-card" data-match-id="${esc(g.id||'')}" style="${live?'border:2px solid #d92d20':''}"><div class="news-meta"><span>${esc(g.league)}</span><span>${esc(fmtSyriaDate(g.date))} • ${esc(fmtKickoff(g.date))} بتوقيت سوريا</span></div><div class="match-versus">${teamMarkup(g.homeTeam,g.home,g.leagueId)}<span class="match-score">${score}</span>${teamMarkup(g.awayTeam,g.away,g.leagueId)}</div><p class="match-state" style="color:${live?'#d92d20':'var(--muted)'}">${esc(state)}</p>${g.venue?`<p class="hint">📍 ${esc(g.venue)}</p>`:''}<div class="row"><button class="secondary match-reminder-btn" type="button" data-fav-match="${esc(g.id||'')}">${getMatchFavorites().includes(String(g.id))?'★ ضمن المفضلة':'☆ أضف للمفضلة'}</button><button class="secondary match-reminder-btn" type="button" data-remind-match="${esc(g.id||'')}" data-kickoff="${esc(g.date)}" data-home="${esc(g.home)}" data-away="${esc(g.away)}">🔔 ذكّرني قبل المباراة</button><a class="secondary match-reminder-btn" href="https://www.espn.com/soccer/" target="_blank" rel="noopener noreferrer">تفاصيل ونتائج ESPN ↗</a></div><details class="match-broadcasts"><summary>📺 القنوات وطرق المشاهدة الرسمية</summary><div class="match-broadcast-links"><a href="https://www.bein.com/" target="_blank" rel="noopener noreferrer">beIN SPORTS</a><a href="https://www.tod.tv/" target="_blank" rel="noopener noreferrer">TOD</a><a href="https://ssc.tv/" target="_blank" rel="noopener noreferrer">SSC</a><a href="https://www.dazn.com/" target="_blank" rel="noopener noreferrer">DAZN</a><a href="https://www.skysports.com/" target="_blank" rel="noopener noreferrer">Sky Sports</a><a href="https://www.tntsports.co.uk/" target="_blank" rel="noopener noreferrer">TNT Sports</a></div><div class="match-satellite-guide"><strong>🛰️ الأقمار الصناعية ومناطق البث</strong><ul>
 <li><b>beIN SPORTS:</b> نايل سات 7° غرباً، وسهيل سات 25.5° شرقاً بحسب الباقة والمنطقة.</li>
@@ -2806,7 +2826,7 @@ let cinemaType='movie',cinemaLastResults=[];const CINEMA_FAV_KEY='sharafV105Cine
 function cinemaFavs(){try{return JSON.parse(localStorage.getItem(CINEMA_FAV_KEY)||'[]')}catch{return []}}
 function cinemaIsFav(id){return cinemaFavs().some(x=>x.id===id)}
 function cinemaToggleFav(item){let a=cinemaFavs();if(a.some(x=>x.id===item.id))a=a.filter(x=>x.id!==item.id);else a.unshift(item);localStorage.setItem(CINEMA_FAV_KEY,JSON.stringify(a.slice(0,500)));}
-function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||'';return `<article class="cinema-card">${poster?`<img class="cinema-card-poster" src="${esc(poster)}" alt="ملصق ${esc(item.title)}" loading="lazy" onerror="this.outerHTML='<div class=\'cinema-card-poster cinema-poster-fallback\' role=\'img\' aria-label=\'صورة غير متاحة\'>🎬</div>'">`:`<div class="cinema-card-poster" role="img" aria-label="لا تتوفر صورة">🎬</div>`}<div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div></div></article>`}
+function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||'';return `<article class="cinema-card">${poster?`<img class="cinema-card-poster" src="${esc(poster)}" alt="ملصق ${esc(item.title)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="cinema-card-poster" role="img" aria-label="لا تتوفر صورة">🎬</div>`}<div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div></div></article>`}
 function renderCinema(items){cinemaLastResults=items;$('cinemaResults').innerHTML=items.length?items.map(cinemaCard).join(''):'<div class="news-item">لم نعثر على نتائج مطابقة. جرّب اسماً آخر أو بالإنجليزية.</div>';}
 async function cinemaFetchMovies(){
  const year=$('cinemaYear').value,genre=$('cinemaGenre').value;
@@ -2822,7 +2842,7 @@ async function cinemaFetchMovies(){
 } ORDER BY DESC(?date) LIMIT 60`;
  const url='https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(query);
  const r=await fetch(url,{headers:{Accept:'application/sparql-results+json'},cache:'no-store'});if(!r.ok)throw Error('Wikidata SPARQL');
- const j=await r.json();return (j.results?.bindings||[]).map((b,i)=>({id:'wd-'+b.item.value.split('/').pop(),title:b.itemLabel?.value||'فيلم',year:(b.date?.value||'').slice(0,4),typeLabel:'فيلم',description:b.description?.value||'فيلم سينمائي؛ افتح التفاصيل للاطلاع على البيانات المتاحة.',image:(b.image?.value||'').replace(/^http:\/\//,'https://'),url:b.item.value,source:'Wikidata',raw:{}}));
+ const j=await r.json();return (j.results?.bindings||[]).map((b,i)=>({id:'wd-'+b.item.value.split('/').pop(),title:b.itemLabel?.value||'فيلم',year:(b.date?.value||'').slice(0,4),typeLabel:'فيلم',description:b.description?.value||'فيلم سينمائي؛ افتح التفاصيل للاطلاع على البيانات المتاحة.',image:b.image?.value||'',url:b.item.value,source:'Wikidata',raw:{}}));
 }
 async function cinemaLoadFeatured(){
  const status=$('cinemaStatus');status.textContent='جارٍ تحميل أحدث الأفلام والأعمال المتاحة…';$('cinemaResults').innerHTML='';
@@ -4485,50 +4505,6 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 .sharaf-map-card .map-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.sharaf-map-card .map-actions .hint{margin:0;flex:1;min-width:180px}.sharaf-map-frame{width:100%;height:clamp(300px,58vh,560px);overflow:hidden;border-radius:18px;border:1px solid #1686c5;background:#e7eef5;margin-top:14px}.sharaf-map-frame #sharafGoogleMap{width:100%;height:100%;direction:ltr}.sharaf-map-card input,.sharaf-map-card select{width:100%}.sharaf-map-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.sharaf-route-option{display:flex;flex-direction:column;gap:6px;text-align:right;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.sharaf-route-option.active{border:2px solid #1687e8;background:var(--soft)}.sharaf-route-option b{color:#1687e8}.map-placeholder{height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;color:#dcecff;background:radial-gradient(ellipse at center,#153e68,#071a33 72%)}.map-placeholder strong{font-size:22px}.map-placeholder span{max-width:440px;color:#b9cde3;line-height:1.8}.leaflet-container{font-family:Tahoma,Arial,sans-serif;z-index:1}@media(max-width:520px){.sharaf-map-card .map-actions button{width:100%}.sharaf-map-frame{height:390px}}
 </style>
 
-
-<style id="sharaf-v114-reading-typography">
-:root{--sharaf-reader-font:'Tajawal',sans-serif;--sharaf-reader-size:17px}
-html,body,button,input,select,textarea{font-family:var(--sharaf-reader-font)!important}
-body{font-size:var(--sharaf-reader-size)}
-body[data-theme="dark"]{--ink:#dce7f2;--muted:#b3c2d2;--line:#2b4058}
-body[data-theme="light"]{--ink:#294258;--muted:#5c7185;--line:#c4d5e4}
-body[data-theme="dark"] .news-item p,body[data-theme="dark"] .news-meta{color:#c1cfdd}
-body[data-theme="light"] .news-item p,body[data-theme="light"] .news-meta{color:#526a80}
-.sharaf-reading-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin:12px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
-.sharaf-reading-tools label{font-size:13px;font-weight:700;color:var(--ink)}
-.sharaf-reading-tools select{width:auto;min-width:145px;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
-.sharaf-reading-tools input[type=range]{width:105px;accent-color:#1686c5}
-.sharaf-reading-tools output{font-size:12px;color:var(--muted);min-width:35px}
-.sharaf-reading-tools button{margin:0;padding:9px 12px}
-body.sharaf-reading-mode header,body.sharaf-reading-mode .bottom-nav,body.sharaf-reading-mode footer,body.sharaf-reading-mode main>.panel:not(#news),body.sharaf-reading-mode .side-menu{display:none!important}
-body.sharaf-reading-mode #news{display:block!important;min-height:100vh;padding:12px 10px 35px}
-body.sharaf-reading-mode #news .card{max-width:820px;margin:0 auto;padding:16px;background:var(--bg);border:0;box-shadow:none}
-body.sharaf-reading-mode #news .card>h2,body.sharaf-reading-mode #news .card>.row,body.sharaf-reading-mode #news .card>p.hint,body.sharaf-reading-mode #newsTabs,body.sharaf-reading-mode .news-source-heading,body.sharaf-reading-mode #newsSourceTabs{display:none!important}
-body.sharaf-reading-mode .sharaf-reading-tools{position:sticky;top:0;z-index:20;background:var(--card);box-shadow:0 3px 14px #0002}
-body.sharaf-reading-mode .news-list{gap:18px}
-body.sharaf-reading-mode .news-item{padding:18px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
-body.sharaf-reading-mode .news-item h3{font-size:1.35rem;line-height:1.75;letter-spacing:0;color:var(--ink);margin-bottom:12px}
-body.sharaf-reading-mode .news-item p{font-size:1.12rem;line-height:2.05;color:var(--ink);margin:10px 0 14px}
-body.sharaf-reading-mode .news-meta{font-size:.9rem;color:var(--muted)}
-body.sharaf-reading-mode .news-item a{font-size:1rem}
-@media(max-width:520px){.sharaf-reading-tools{gap:7px}.sharaf-reading-tools select{flex:1;min-width:130px}.sharaf-reading-tools button{width:100%}body.sharaf-reading-mode #news{padding:5px}body.sharaf-reading-mode #news .card{padding:9px}body.sharaf-reading-mode .news-item{padding:16px 8px}}
-</style>
-<script id="sharaf-v114-reading-typography-script">
-(()=>{
- const root=document.documentElement,body=document.body;
- const fontSelect=document.getElementById('sharafFontChoice'),size=document.getElementById('sharafFontSize'),sizeValue=document.getElementById('sharafFontSizeValue'),toggle=document.getElementById('sharafReadingToggle');
- if(!fontSelect||!size||!toggle)return;
- const fonts={tajawal:"'Tajawal',sans-serif",ibm:"'IBM Plex Sans Arabic',sans-serif",noto:"'Noto Sans Arabic',sans-serif",system:"system-ui,'Segoe UI',Tahoma,sans-serif"};
- let saved={};try{saved=JSON.parse(localStorage.getItem('sharaf_reading_preferences')||'{}')}catch{}
- function setFont(key){key=fonts[key]?key:'tajawal';root.style.setProperty('--sharaf-reader-font',fonts[key]);fontSelect.value=key;saved.font=key;persist()}
- function setSize(value){const n=Math.max(15,Math.min(23,Number(value)||17));root.style.setProperty('--sharaf-reader-size',n+'px');size.value=String(n);sizeValue.textContent=n+'px';saved.size=n;persist()}
- function persist(){try{localStorage.setItem('sharaf_reading_preferences',JSON.stringify(saved))}catch{}}
- function setReading(on){body.classList.toggle('sharaf-reading-mode',!!on);toggle.setAttribute('aria-pressed',on?'true':'false');toggle.textContent=on?'✕ إغلاق وضع القراءة':'📖 تفعيل وضع القراءة';saved.reading=!!on;persist();}
- setFont(saved.font||'tajawal');setSize(saved.size||17);setReading(false);
- fontSelect.addEventListener('change',()=>setFont(fontSelect.value));size.addEventListener('input',()=>setSize(size.value));toggle.addEventListener('click',()=>setReading(!body.classList.contains('sharaf-reading-mode')));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('sharaf-reading-mode'))setReading(false)});
-})();
-</script>
 </html>
 
 
@@ -4537,242 +4513,3 @@ body.sharaf-reading-mode .news-item a{font-size:1rem}
 header .brand-logo{display:block!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 2px 8px #0009)!important;overflow:visible!important;padding:0!important}
 @media(max-width:430px){header .brand-logo{width:82px!important;height:82px!important;max-width:100%!important}}
 </style>
-
-
-<style id="sharaf-v115-stability-dashboard-cinema">
-/* v115: prevent browser pull-to-refresh from reloading the app while scrolling a section */
-html,body{overscroll-behavior-y:none!important;overscroll-behavior-x:contain!important;}
-body,main,.panel{touch-action:pan-y pinch-zoom;}
-/* Tables stay inside their cards and can be deliberately swiped horizontally on phones */
-.tablewrap{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;}
-.tablewrap table{width:max-content;min-width:100%;max-width:none;border-collapse:collapse;}
-.tablewrap th,.tablewrap td{white-space:normal;min-width:76px;overflow-wrap:anywhere;}
-/* Dashboard: weather moves to the brand line; date and official fuel price receive the freed space */
-.brand-title{min-width:0!important;}
-.sharaf-header-weather{display:flex!important;align-items:center!important;gap:7px!important;margin-top:5px!important;padding:5px 9px!important;width:max-content!important;max-width:min(100%,290px)!important;border:1px solid #1687c7!important;border-radius:12px!important;background:#062746dd!important;color:#eafaff!important;box-shadow:inset 0 0 10px #00a9dc22!important;direction:rtl!important;}
-.sharaf-header-weather .dash-big-icon{font-size:21px!important;line-height:1!important;}
-.sharaf-header-weather b{display:none!important;}
-.sharaf-header-weather select{display:none!important;}
-.sharaf-header-weather #dashboardWeatherSummary{display:block!important;margin:0!important;color:#d9f3ff!important;font-size:12px!important;line-height:1.45!important;}
-.dashboard-info-row{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;gap:12px!important;}
-.dashboard-info-row>.dashboard-info.date,.dashboard-info-row>.dashboard-info.fuel-ticker-card{min-height:150px!important;padding:14px 12px!important;}
-.dashboard-info-row>.dashboard-info.date b{font-size:clamp(17px,3vw,22px)!important;line-height:1.6!important;}
-.dashboard-info-row>.dashboard-info.date small{font-size:14px!important;line-height:1.7!important;}
-.dashboard-info-row>.dashboard-info.fuel-ticker-card .dash-big-icon{font-size:36px!important;}
-#sharafTickerLabel{font-size:14px!important;line-height:1.5!important;}
-#sharafTickerValue{font-size:clamp(21px,4.5vw,29px)!important;line-height:1.5!important;}
-#sharafTickerMeta{font-size:12px!important;line-height:1.6!important;}
-.cinema-card{min-width:0;overflow:hidden;}
-.cinema-card-poster{display:block;width:100%;height:clamp(190px,34vw,300px);object-fit:cover;object-position:center;background:linear-gradient(145deg,#123a5d,#061b33);}
-.cinema-poster-fallback{display:flex!important;align-items:center;justify-content:center;color:#6de4fa;font-size:54px;background:radial-gradient(ellipse at center,#16466c,#06182d 75%);}
-.cinema-details{margin-top:16px;padding:14px;border:1px solid #1687c7;border-radius:18px;background:linear-gradient(145deg,#0b2c4b,#06182d);color:#eaf4ff;overflow:hidden;}
-.cinema-detail-layout{display:grid;grid-template-columns:minmax(115px,220px) minmax(0,1fr);gap:16px;align-items:start;}
-.cinema-detail-layout>img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;background:#0b2038;}
-.cinema-detail-layout h3{font-size:clamp(20px,4vw,26px);line-height:1.5;color:#55dff5;margin:0 0 10px;}
-.cinema-detail-layout p{font-size:16px;line-height:1.95;color:#d9e6f2;overflow-wrap:anywhere;}
-.cinema-detail-layout p b{color:#75dff5;}
-.cinema-detail-layout .cinema-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
-.cinema-detail-layout .cinema-links a{font-size:14px;}
-@media(max-width:600px){
- .brand-title{display:flex!important;flex-direction:column!important;align-items:center!important;}
- .sharaf-header-weather{max-width:220px!important;margin:4px auto 0!important;padding:4px 8px!important;}
- .sharaf-header-weather #dashboardWeatherSummary{font-size:11px!important;}
- .dashboard-info-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:8px!important;}
- .dashboard-info-row>.dashboard-info.date,.dashboard-info-row>.dashboard-info.fuel-ticker-card{min-height:142px!important;padding:10px 7px!important;}
- .dashboard-info-row>.dashboard-info.date .dash-big-icon{font-size:31px!important;}
- .dashboard-info-row>.dashboard-info.fuel-ticker-card .dash-big-icon{font-size:30px!important;}
- .dashboard-info-row>.dashboard-info b{font-size:14px!important;line-height:1.5!important;}
- .dashboard-info-row>.dashboard-info small{font-size:12px!important;line-height:1.55!important;}
- #sharafTickerValue{font-size:clamp(19px,5vw,25px)!important;}
- .cinema-detail-layout{grid-template-columns:1fr!important;}
- .cinema-detail-layout>img{width:min(70%,240px);max-height:300px;margin:0 auto;}
- .cinema-detail-layout p{font-size:15px;line-height:1.9;}
-}
-</style>
-<script id="sharaf-v115-stability-dashboard-script">
-(()=>{
- const $=id=>document.getElementById(id);
- // Move the existing dashboard weather widget beside the brand slogan; keep the full weather page intact.
- const weather=document.querySelector('#home .dashboard-info.weather');
- const brand=document.querySelector('header .brand-title');
- if(weather&&brand&&!weather.classList.contains('sharaf-header-weather')){
-   weather.classList.remove('dashboard-info','weather');weather.classList.add('sharaf-header-weather');
-   const label=weather.querySelector('b');if(label)label.textContent='طقس حمص';
-   const selector=$('dashboardWeatherCity');if(selector){selector.value='homs';selector.setAttribute('aria-label','مدينة الطقس');}
-   brand.appendChild(weather);
- }
- // Keep Homs as the requested dashboard weather city, while allowing the full weather section to retain its selector.
- const dcity=$('dashboardWeatherCity');
- if(dcity){dcity.value='homs';try{localStorage.setItem('sharafDashboardGovernorate','homs')}catch{};dcity.dispatchEvent(new Event('change',{bubbles:true}));}
- // Retain the currently selected section if a browser/webview still reloads during a downward gesture.
- const original=window.showSharafPanel;
- if(typeof original==='function'){
-   window.showSharafPanel=function(target){try{sessionStorage.setItem('sharaf_last_panel',target)}catch{};return original.apply(this,arguments)};
- }
- function restorePanel(){let target='';try{target=sessionStorage.getItem('sharaf_last_panel')||''}catch{};if(target&&document.querySelector('main>.panel#'+CSS.escape(target))&&typeof window.showSharafPanel==='function'){window.showSharafPanel(target);}}
- window.addEventListener('pageshow',()=>{if(location.hash==='#restore-section')restorePanel()});
- // If this page has just been reloaded, restore the prior section without forcing a scroll to the top.
- try{const target=sessionStorage.getItem('sharaf_last_panel');if(target&&target!=='home'&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
-   const panel=document.querySelector('main>.panel#'+CSS.escape(target));if(panel){document.querySelectorAll('main>.panel').forEach(x=>{const active=x===panel;x.classList.toggle('active',active);x.hidden=!active;x.setAttribute('aria-hidden',String(!active))});document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===target));}
- }}catch{}
- // Ensure cached dashboard weather is immediately visible; then refresh live conditions for Homs.
- try{const old=JSON.parse(localStorage.getItem('sharafDashboardWeatherCache')||'null');if(old?.data?.current){const c=old.data.current,summary=$('dashboardWeatherSummary');if(summary&&old.key==='homs')summary.textContent=`حمص · ${Math.round(c.temperature_2m)}°م · آخر قراءة محفوظة`;}}catch{}
- // Movie cards: query Wikimedia Commons for a poster when Wikidata has no P18 image.
- async function commonsPoster(title){
-   try{const u='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+title+' film poster')+'&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*';
-     const r=await fetch(u,{cache:'force-cache'});if(!r.ok)return '';const j=await r.json();const pages=Object.values(j.query?.pages||{});const best=pages.find(x=>/poster|film|movie|صورة/i.test(x.title||''))||pages[0];return best?.imageinfo?.[0]?.thumburl||best?.imageinfo?.[0]?.url||'';
-   }catch{return ''}
- }
- const oldRender=window.renderCinema;
- if(typeof oldRender==='function'){
-   window.renderCinema=function(items){
-     const safe=(items||[]).map(x=>({...x,image:(x.image||'').replace(/^http:/,'https:')}));
-     oldRender.call(this,safe);
-     safe.filter(x=>!x.image&&x.typeLabel==='فيلم').slice(0,24).forEach(async item=>{
-       const url=await commonsPoster(item.title);if(!url)return;item.image=url;
-       const card=[...document.querySelectorAll('#cinemaResults [data-cinema-open]')].find(b=>b.dataset.cinemaOpen===item.id)?.closest('.cinema-card');
-       if(card){const poster=card.querySelector('.cinema-card-poster');if(poster){const img=document.createElement('img');img.className='cinema-card-poster';img.alt='ملصق '+item.title;img.loading='lazy';img.src=url;img.onerror=()=>{img.replaceWith(Object.assign(document.createElement('div'),{className:'cinema-card-poster cinema-poster-fallback',textContent:'🎬'}))};poster.replaceWith(img)}}
-     });
-   };
- }
- // Improve movie details with a visible poster fallback and expanded readable synopsis.
- const results=$('cinemaResults');
- if(results&&!results.dataset.v115Bound){results.dataset.v115Bound='1';results.addEventListener('click',async e=>{
-   const btn=e.target.closest('[data-cinema-open]');if(!btn)return;
-   setTimeout(()=>{const detail=$('cinemaDetails');if(!detail||detail.hidden)return;const layout=detail.querySelector('.cinema-detail-layout');if(!layout)return;
-     if(!layout.querySelector('img')){const poster=document.createElement('div');poster.className='cinema-card-poster cinema-poster-fallback';poster.textContent='🎬';poster.style.maxWidth='220px';layout.prepend(poster)}
-     detail.scrollIntoView({behavior:'smooth',block:'start'});
-   },80);
- });}
- // Store active tab when a tab control is used; scroll restoration remains browser-native within a section.
- document.querySelectorAll('[data-tab]').forEach(el=>{if(!el.dataset.v115Remember){el.dataset.v115Remember='1';el.addEventListener('click',()=>{try{sessionStorage.setItem('sharaf_last_panel',el.dataset.tab)}catch{}},{capture:true});}});
-})();
-</script>
-
-
-
-<style id="sharaf-v116-scroll-navigation-recovery">
-/* v116: restore native vertical scrolling in Android browsers/WebView */
-html {
-  height: auto !important;
-  min-height: 100% !important;
-  max-height: none !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  touch-action: auto !important;
-}
-body {
-  height: auto !important;
-  min-height: 100vh !important;
-  max-height: none !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  position: static !important;
-  touch-action: auto !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-body > main, main {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  touch-action: auto !important;
-}
-main > .panel, main > section.panel, .panel.active {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  touch-action: auto !important;
-}
-/* Keep horizontal table swipes without trapping the page vertically */
-.tablewrap {
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
-  touch-action: pan-x pan-y !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-/* Lock the background only while the side drawer is visibly open */
-body.menu-open { overflow: hidden !important; }
-</style>
-<script id="sharaf-v116-scroll-navigation-recovery-script">
-(() => {
-  const body = document.body;
-  const main = document.querySelector('body > main, main');
-  if (!body || !main) return;
-
-  // Recover from a stale menu lock left by an interrupted navigation.
-  const drawer = document.getElementById('sideMenu');
-  const backdrop = document.getElementById('sideMenuBackdrop');
-  const drawerActuallyOpen = !!(
-    drawer &&
-    (drawer.classList.contains('open') ||
-     drawer.getAttribute('aria-hidden') === 'false')
-  );
-  if (!drawerActuallyOpen && (!backdrop || backdrop.hidden)) {
-    body.classList.remove('menu-open');
-  }
-
-  // Ensure all content panels remain natural-height scroll content.
-  const panels = () => Array.from(main.querySelectorAll(':scope > .panel'));
-  panels().forEach(panel => {
-    panel.style.setProperty('height', 'auto', 'important');
-    panel.style.setProperty('max-height', 'none', 'important');
-    panel.style.setProperty('overflow', 'visible', 'important');
-  });
-
-  // Use one delegated capture handler so every bottom/sidebar tab remains usable.
-  document.addEventListener('click', event => {
-    const control = event.target && event.target.closest
-      ? event.target.closest('[data-tab]')
-      : null;
-    if (!control) return;
-    const target = control.getAttribute('data-tab');
-    const allPanels = panels();
-    if (!target || !allPanels.some(panel => panel.id === target)) return;
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    allPanels.forEach(panel => {
-      const selected = panel.id === target;
-      panel.classList.toggle('active', selected);
-      panel.hidden = !selected;
-      panel.setAttribute('aria-hidden', selected ? 'false' : 'true');
-    });
-
-    document.querySelectorAll('.bottom-nav [data-tab]').forEach(button => {
-      button.classList.toggle('active', button.getAttribute('data-tab') === target);
-    });
-
-    // Close the drawer when a destination is selected.
-    if (drawer) {
-      drawer.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
-    }
-    if (backdrop) backdrop.hidden = true;
-    body.classList.remove('menu-open');
-
-    // Restore the document scroller before moving to the new panel.
-    body.style.removeProperty('overflow');
-    document.documentElement.style.removeProperty('overflow');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-
-    // Preserve existing section-specific refresh behavior where available.
-    try {
-      if (target === 'news' && typeof window.refreshNews === 'function') window.refreshNews();
-      if (target === 'matches' && typeof window.refreshMatches === 'function') window.refreshMatches();
-      if (target === 'cinema' && typeof window.cinemaSearch === 'function') window.cinemaSearch();
-    } catch (_) {}
-  }, true);
-
-  // Some Android webviews retain a stale inline scroll lock after returning from menus.
-  window.addEventListener('pageshow', () => {
-    if (!body.classList.contains('menu-open')) {
-      body.style.removeProperty('overflow');
-      document.documentElement.style.removeProperty('overflow');
-    }
-  });
-})();
-</script>
-

@@ -1,3 +1,5 @@
-Sharaf Platform v115 — Stability, Mobile Tables, Cinema Posters, Homs Weather Dashboard
-
-Built from v114.
+Sharaf Platform v113 — Scroll Repair Test R1
+Built: 2026-12-03
+Base: v113 (unaltered feature and navigation logic)
+Changes: Conservative CSS-only vertical scrolling repair; no navigation handler rewrite; service-worker cache version isolated for this test.
+Status: Requires on-device verification before further changes.

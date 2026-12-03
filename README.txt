@@ -8,6 +8,3 @@ Current release: v96 – news reading interaction fix; pauses rotation while int
 تتضمن الحزمة ملفات التشغيل والأيقونات والصور وملف manifest وservice worker فقط، مع أدلة التثبيت والإصدار.
 
 Version 95 adds RT Arabic, TRT Arabic, Turkey Today and CNBC global business/economy news source filters.
-
-
-Version 115 adds mobile scroll stability, section restoration, responsive tables, Homs weather in the brand header, larger date/fuel cards, and cinema poster fallbacks.
