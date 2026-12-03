@@ -1626,8 +1626,8 @@ body>header .dashboard-info.weather{border:0!important;border-radius:0!important
 </style>
 
 <style id="sharaf-scroll-refresh-fix">
-html,body{overscroll-behavior-y:none}
-main{overscroll-behavior-y:contain}
+/* v125: keep native vertical scrolling enabled on Android browsers and WebView. */
+html,body,main{overscroll-behavior-y:auto;touch-action:pan-y}
 </style>
 </head>
 <body>

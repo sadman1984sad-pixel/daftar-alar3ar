@@ -1,0 +1,1 @@
+v125: Restore native vertical page scrolling on Android by removing overscroll suppression; retain last-open-section restoration.

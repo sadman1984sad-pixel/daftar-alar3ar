@@ -1,1 +1,1 @@
-Sharaf Platform v124 - prevent pull-to-refresh navigation loss; restore last open section after refresh; preserve normal scrolling.
+v125
