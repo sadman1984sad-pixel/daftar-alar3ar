@@ -3164,15 +3164,41 @@ function download(name,data,type){const a=document.createElement('a'),u=URL.crea
 let pendingRestore=null;
 $('importBtn').onclick=()=>$('importFile').click();
 $('cancelRestore').onclick=()=>{pendingRestore=null;$('restorePreview').style.display='none';$('importFile').value='';$('backupMsg').textContent='تم إلغاء الاستعادة.'};
+function validateBackupData(data){
+  if(!data||data.format!=='sharaf-platform-backup'||data.schemaVersion!==1||!Array.isArray(data.products)||!data.settings||typeof data.settings!=='object'||Array.isArray(data.settings)||!Array.isArray(data.history)||!data.localStorage||typeof data.localStorage!=='object'||Array.isArray(data.localStorage)||data.integrity?.algorithm!=='SHA-256'||typeof data.integrity?.checksum!=='string')throw new Error('صيغة الملف غير مدعومة أو أن الملف غير مكتمل.');
+  if(!data.products.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.name==='string'))throw new Error('تحتوي النسخة على سجل مواد غير صالح.');
+  if(!data.history.every(x=>x&&typeof x==='object'&&typeof x.name==='string'&&typeof x.date==='string'))throw new Error('يحتوي سجل الأسعار على بيانات غير صالحة.');
+  if(!Object.entries(data.localStorage).every(([k,v])=>typeof k==='string'&&typeof v==='string'))throw new Error('تحتوي إعدادات التخزين المحلي على بيانات غير صالحة.');
+}
+function historyEntryKey(x){return [x.date,x.name,x.label,Number(x.before||0),Number(x.after||0)].join('|')}
+async function replaceAllProductsAtomically(items){
+  await new Promise((resolve,reject)=>{
+    const t=db.transaction(STORE,'readwrite'),store=t.objectStore(STORE);
+    t.oncomplete=resolve;t.onerror=()=>reject(t.error||new Error('فشلت معاملة استبدال المواد'));t.onabort=()=>reject(t.error||new Error('أُلغيت معاملة استبدال المواد'));
+    store.clear();
+    for(const item of items)store.put(item);
+  });
+}
+async function mergeProductsAtomically(items){
+  const existing=await tx('readonly',(store,res)=>{const r=store.getAll();r.onsuccess=()=>res(r.result)});
+  const keyOf=x=>String(x.category||'عام').trim().toLowerCase()+'|'+String(x.name||'').trim().toLowerCase();
+  const known=new Set(existing.map(keyOf)),toAdd=[];
+  for(const item of items){const key=keyOf(item);if(known.has(key))continue;const copy={...item};delete copy.id;known.add(key);toAdd.push(copy)}
+  if(toAdd.length)await new Promise((resolve,reject)=>{
+    const t=db.transaction(STORE,'readwrite'),store=t.objectStore(STORE);
+    t.oncomplete=resolve;t.onerror=()=>reject(t.error||new Error('فشلت معاملة دمج المواد'));t.onabort=()=>reject(t.error||new Error('أُلغيت معاملة دمج المواد'));
+    for(const item of toAdd)store.add(item);
+  });
+  return toAdd.length;
+}
 $('importFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
     if(f.size>25*1024*1024)throw new Error('حجم الملف أكبر من 25 ميغابايت.');
     const data=JSON.parse(await f.text());
-    if(data.format!=='sharaf-platform-backup'||data.schemaVersion!==1||!Array.isArray(data.products)||!data.settings||!Array.isArray(data.history)||!data.localStorage||!data.integrity?.checksum)throw new Error('صيغة الملف غير مدعومة أو أن الملف غير مكتمل.');
+    validateBackupData(data);
     const payload={format:data.format,schemaVersion:data.schemaVersion,app:data.app,createdAt:data.createdAt,products:data.products,settings:data.settings,history:data.history,localStorage:data.localStorage};
     if(await sha256(JSON.stringify(payload))!==data.integrity.checksum)throw new Error('فشل فحص سلامة الملف؛ قد يكون تالفاً أو تم تعديله.');
-    if(data.products.some(x=>!x||typeof x!=='object'||typeof x.name!=='string'))throw new Error('تحتوي النسخة على سجل مواد غير صالح.');
     pendingRestore=data;
     $('restoreDetails').textContent='تاريخ النسخة: '+new Date(data.createdAt).toLocaleString('ar')+' — عدد المواد: '+data.products.length+' — سجلات تغييرات الأسعار: '+data.history.length;
     $('restorePreview').style.display='block';
@@ -3188,36 +3214,27 @@ $('confirmRestore').onclick=async()=>{
   try{
     await downloadBackup('before-restore');
     if(mode==='replace'){
-      await tx('readwrite',(store,res,reject)=>{const r=store.clear();r.onsuccess=()=>res();r.onerror=()=>reject(r.error)});
-      for(const item of data.products) await tx('readwrite',(store,res,reject)=>{const r=store.put(item);r.onsuccess=()=>res();r.onerror=()=>reject(r.error)});
+      await replaceAllProductsAtomically(data.products);
       Object.keys(localStorage).forEach(k=>{if(k!=='daftar_pre_restore_backup')localStorage.removeItem(k)});
       for(const [k,v] of Object.entries(data.localStorage))localStorage.setItem(k,v);
       settings={...data.settings};localStorage.setItem('daftar_settings',JSON.stringify(settings));putHistory(data.history);
-      $('backupMsg').textContent='تم استبدال البيانات بنجاح. احتفظنا بملف احتياطي من بيانات هذا الهاتف قبل الاستعادة.';
+      $('backupMsg').textContent='تم استبدال البيانات بنجاح بعد حفظ نسخة أمان سابقة، واستُبدلت المواد ضمن معاملة قاعدة بيانات واحدة.';
     }else{
-      const existing=await tx('readonly',(store,res)=>{const r=store.getAll();r.onsuccess=()=>res(r.result)});
-      const known=new Set(existing.map(x=>(String(x.category||'عام').trim().toLowerCase()+'|'+String(x.name||'').trim().toLowerCase())));
-      let added=0;
-      for(const item of data.products){
-        const key=String(item.category||'عام').trim().toLowerCase()+'|'+String(item.name||'').trim().toLowerCase();
-        if(known.has(key))continue;
-        const copy={...item};delete copy.id;
-        await tx('readwrite',(store,res,reject)=>{const r=store.add(copy);r.onsuccess=()=>res();r.onerror=()=>reject(r.error)});
-        known.add(key);added++;
-      }
+      const added=await mergeProductsAtomically(data.products);
       if(data.settings){settings={...settings,...data.settings};localStorage.setItem('daftar_settings',JSON.stringify(settings))}
-      putHistory([...data.history,...getHistory()]);
-      for(const [k,v] of Object.entries(data.localStorage||{})){
+      const currentHistory=getHistory(),knownHistory=new Set(currentHistory.map(historyEntryKey)),mergedHistory=[...currentHistory];
+      for(const entry of data.history){const key=historyEntryKey(entry);if(!knownHistory.has(key)){knownHistory.add(key);mergedHistory.push(entry)}}
+      putHistory(mergedHistory);
+      for(const [k,v] of Object.entries(data.localStorage)){
         if(k==='daftar_settings'||k==='daftar_price_history_v1'||k==='daftar_pre_restore_backup')continue;
         if(localStorage.getItem(k)===null)localStorage.setItem(k,v);
       }
-      $('backupMsg').textContent='اكتمل الدمج الآمن: أضيفت '+added+' مادة جديدة، وتُركت المواد الموجودة كما هي. تم حفظ نسخة من بيانات الهاتف قبل الدمج.';
+      $('backupMsg').textContent='اكتمل الدمج الآمن: أضيفت '+added+' مادة جديدة، وتُركت المواد الموجودة كما هي، ولم تُكرر سجلات الأسعار المتطابقة.';
     }
     pendingRestore=null;$('restorePreview').style.display='none';await load();updateRateUI();renderHistory();if(typeof applyTheme==='function')applyTheme(settings.theme||'dark');
-  }catch(err){$('backupMsg').textContent='تعذرت الاستعادة: '+err.message+' — لم يكتمل الإجراء.'}
+  }catch(err){$('backupMsg').textContent='تعذرت الاستعادة: '+err.message+' — تحقق من النسخة الاحتياطية قبل إعادة المحاولة.'}
   finally{btn.disabled=false}
 };
-
 function applyTheme(theme){
   theme=theme==='light'?'light':'dark';
   document.body.dataset.theme=theme;
