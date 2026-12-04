@@ -1673,6 +1673,96 @@ body[data-theme="light"] .religion-library-tabs button,body[data-theme="light"] 
 </style><style id="sharaf-v132-cinema-player">
 .cinema-player{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px}.cinema-player h3{margin:0 0 8px}.cinema-player-pick,.cinema-player-online,.cinema-player-subtitle{margin:12px 0}.cinema-player label{display:block;font-weight:700;margin-bottom:6px}.cinema-player input[type=file],.cinema-player input[type=url]{width:100%;max-width:100%;box-sizing:border-box}.cinema-video-wrap{width:100%;margin-top:12px;background:#05080d;border-radius:12px;overflow:hidden;min-height:80px}.cinema-video-wrap video{display:block;width:100%;max-height:70vh;min-height:180px;background:#05080d}.cinema-player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cinema-player-actions button{flex:1;min-width:130px}.cinema-player-status-error{color:#d9534f;font-weight:700}@media(max-width:520px){.cinema-video-wrap video{min-height:190px;max-height:60vh}.cinema-player .cinema-search-row{display:flex;flex-direction:column;align-items:stretch}.cinema-player .cinema-search-row input,.cinema-player .cinema-search-row button{width:100%}}
 </style>
+
+<style id="sharaf-v133-cinema-deluxe">
+/* Sharaf Cinema only — visual layer; existing search, filters, data and player logic remain intact. */
+#cinema{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;scroll-margin-bottom:120px}
+#cinema .cinema-hero{position:relative;isolation:isolate;min-height:205px;padding:22px 24px;border:1px solid rgba(67,190,235,.34);border-radius:22px;background:radial-gradient(ellipse at 78% 20%,rgba(29,151,207,.28),transparent 42%),linear-gradient(125deg,#06182f 0%,#0a3152 54%,#071b35 100%);box-shadow:0 16px 38px rgba(0,12,32,.2);color:#f3fbff}
+#cinema .cinema-hero-copy{position:relative;z-index:2;max-width:78%}
+#cinema .cinema-kicker{color:#66dcf5;font-size:.72rem;letter-spacing:.2em}
+#cinema .cinema-hero h2{font-size:clamp(1.7rem,5vw,2.35rem);font-weight:900;color:#fff;margin:8px 0 6px;text-shadow:0 3px 18px rgba(0,0,0,.28)}
+#cinema .cinema-hero-lead{color:#c5dced;line-height:1.85;margin:0;max-width:580px}
+#cinema .cinema-hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+#cinema .cinema-hero-pills span{font-size:.75rem;color:#d9f7ff;border:1px solid rgba(113,220,247,.28);background:rgba(23,129,174,.2);border-radius:999px;padding:6px 10px}
+#cinema .cinema-hero-art{position:absolute;z-index:1;inset-inline-end:18px;top:14px;width:32%;height:calc(100% - 28px);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#cinema .cinema-reel{position:absolute;font-size:8rem;color:rgba(103,218,245,.13);transform:rotate(-18deg)}
+#cinema .cinema-art-card{position:absolute;display:grid;place-items:center;border:1px solid rgba(170,235,255,.35);box-shadow:0 12px 25px rgba(0,0,0,.3);background:linear-gradient(145deg,#1676a7,#102c50);border-radius:13px;color:#e8fbff}
+#cinema .cinema-art-one{width:66px;height:94px;font-size:2rem;transform:rotate(-13deg) translate(-27px,3px)}
+#cinema .cinema-art-two{width:60px;height:84px;font-size:1.8rem;transform:rotate(12deg) translate(28px,-7px);background:linear-gradient(145deg,#7d4b38,#17395b)}
+#cinema .cinema-art-three{width:43px;height:60px;font-size:1.2rem;transform:rotate(2deg) translate(4px,39px);background:linear-gradient(145deg,#16a0b6,#16446b)}
+#cinema .cinema-hero-glow{position:absolute;z-index:0;width:190px;height:190px;border-radius:50%;background:rgba(26,177,219,.12);filter:blur(36px);inset-inline-end:12%;top:0}
+#cinema .cinema-discovery-card{margin-top:14px;border-radius:19px;border:1px solid rgba(64,164,208,.25);background:linear-gradient(180deg,rgba(15,65,99,.12),rgba(5,29,53,.04))}
+#cinema .cinema-discovery-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}
+#cinema .cinema-section-eyebrow{font-size:.72rem;color:var(--accent,#42bde6);font-weight:800}
+#cinema .cinema-discovery-heading h3{margin:3px 0 0;font-size:1.18rem}
+#cinema .cinema-live-dot{font-size:.72rem;border:1px solid rgba(36,177,142,.35);border-radius:999px;padding:5px 9px;color:#31b99a;white-space:nowrap}
+#cinema .cinema-live-dot:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#31b99a;margin-inline-end:6px;vertical-align:1px}
+#cinema .cinema-types{gap:8px;flex-wrap:wrap}
+#cinema .cinema-types button{border-radius:12px;min-height:43px;padding:9px 14px;transition:transform .18s ease,box-shadow .18s ease}
+#cinema .cinema-types button.active{box-shadow:0 6px 17px rgba(13,132,190,.2);border-color:#28a9d4}
+#cinema .cinema-search-row{gap:9px;align-items:stretch;margin-top:13px}
+#cinema .cinema-search-row input{border-radius:13px;min-height:48px;min-width:0}
+#cinema .cinema-search-row button{border-radius:13px;min-width:76px}
+#cinema .cinema-filter-row{gap:9px;margin-top:10px}
+#cinema .cinema-filter-row select{border-radius:13px;min-height:46px}
+#cinema #cinemaStatus{line-height:1.8;margin:13px 2px}
+#cinema .cinema-grid{gap:13px}
+#cinema .cinema-card{border-radius:16px;border-color:rgba(74,157,199,.28);box-shadow:0 7px 18px rgba(0,0,0,.08);transition:transform .18s ease,box-shadow .18s ease}
+#cinema .cinema-card:active{transform:scale(.985)}
+#cinema .cinema-card-poster{background:linear-gradient(145deg,#102b49,#17618a)}
+#cinema .cinema-card-body{padding:11px}
+#cinema .cinema-card h3{line-height:1.5}
+#cinema .cinema-card-actions button{border-radius:10px;min-height:38px}
+#cinema .cinema-details{border-radius:17px;overflow:hidden}
+#cinema .cinema-player{margin-top:17px;padding:17px;border-radius:20px;border:1px solid rgba(62,171,215,.36);background:radial-gradient(ellipse at 100% 0,rgba(25,132,178,.16),transparent 42%),linear-gradient(150deg,rgba(7,39,67,.98),rgba(5,24,45,.98));color:#eaf7ff;box-shadow:0 14px 30px rgba(0,10,28,.16)}
+#cinema .cinema-player h3{font-size:1.28rem;color:#65def4;margin:0 0 9px}
+#cinema .cinema-player .hint{color:#b9d1e3;line-height:1.8}
+#cinema .cinema-player label{color:#d9f1fc;font-size:.92rem}
+#cinema .cinema-player input[type=file]{display:block;padding:9px;border:1px solid rgba(76,175,218,.42);border-radius:13px;background:rgba(3,21,40,.55);color:#e8f6ff;min-height:48px}
+#cinema .cinema-player input[type=file]::file-selector-button{border:0;border-radius:10px;padding:10px 14px;margin-inline-end:10px;background:linear-gradient(135deg,#159bc7,#12639b);color:white;font-weight:800;cursor:pointer}
+#cinema .cinema-player input[type=url]{min-height:47px;border-radius:12px;background:rgba(3,21,40,.65);color:#fff;border:1px solid rgba(76,175,218,.42)}
+#cinema .cinema-player button{border-radius:12px;min-height:43px}
+#cinema .cinema-video-wrap{border:1px solid rgba(76,175,218,.3);border-radius:15px;min-height:0;box-shadow:0 8px 22px rgba(0,0,0,.24)}
+#cinema .cinema-video-wrap video{min-height:0;max-height:62vh;aspect-ratio:16/9}
+#cinema .cinema-player-actions button{background:rgba(19,103,149,.42);border:1px solid rgba(96,198,229,.35);color:#eafaff}
+#cinema .cinema-source-note{border-radius:16px}
+@media(max-width:560px){
+ #cinema{padding-bottom:calc(148px + env(safe-area-inset-bottom,0px))!important}
+ #cinema .cinema-hero{min-height:190px;padding:18px 16px;border-radius:18px}
+ #cinema .cinema-hero-copy{max-width:100%;padding-inline-end:70px}
+ #cinema .cinema-hero-lead{font-size:.88rem;line-height:1.75}
+ #cinema .cinema-hero-art{inset-inline-end:2px;width:27%;opacity:.78}
+ #cinema .cinema-art-one{width:48px;height:72px;font-size:1.5rem;transform:rotate(-13deg) translate(-17px,2px)}
+ #cinema .cinema-art-two{width:43px;height:64px;font-size:1.3rem;transform:rotate(12deg) translate(18px,-5px)}
+ #cinema .cinema-art-three{width:34px;height:48px;transform:rotate(2deg) translate(2px,30px)}
+ #cinema .cinema-reel{font-size:6rem}
+ #cinema .cinema-hero-pills{gap:5px}
+ #cinema .cinema-hero-pills span{font-size:.67rem;padding:5px 7px}
+ #cinema .cinema-discovery-card{padding:12px}
+ #cinema .cinema-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cinema .cinema-types button{width:100%;font-size:.88rem;padding:9px 6px}
+ #cinema .cinema-search-row{display:flex;flex-direction:row;align-items:stretch}
+ #cinema .cinema-search-row input{flex:1;width:1%;font-size:.9rem}
+ #cinema .cinema-search-row button{width:auto;min-width:66px;padding-inline:12px}
+ #cinema .cinema-filter-row{display:grid;grid-template-columns:1fr 1fr}
+ #cinema .cinema-player{padding:13px}
+ #cinema .cinema-player .cinema-search-row{flex-direction:column}
+ #cinema .cinema-player .cinema-search-row input,#cinema .cinema-player .cinema-search-row button{width:100%}
+ #cinema .cinema-player input[type=file]::file-selector-button{max-width:100%;padding:9px 10px}
+ #cinema .cinema-video-wrap video{min-height:0;max-height:48vh}
+ #cinema .cinema-player-actions{display:grid;grid-template-columns:1fr 1fr}
+ #cinema .cinema-player-actions button{min-width:0;font-size:.82rem}
+}
+@media(hover:hover){#cinema .cinema-card:hover{transform:translateY(-3px);box-shadow:0 13px 26px rgba(0,0,0,.15)}}
+body[data-theme="light"] #cinema .cinema-hero{color:#f3fbff}
+body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
+</style>
+<style id="sharaf-v137-cinema-watch-links">
+#cinema .cinema-card-watch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+#cinema .cinema-card-watch a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:36px;padding:6px 7px;border-radius:9px;border:1px solid rgba(65,170,210,.34);background:rgba(16,111,157,.12);color:var(--text);font-size:.76rem;font-weight:700;text-decoration:none;line-height:1.45}
+#cinema .cinema-card-watch a:active{transform:scale(.98)}
+@media(max-width:360px){#cinema .cinema-card-watch{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -2732,8 +2822,16 @@ body[data-theme="light"] .religion-library-tabs button,body[data-theme="light"] 
 
 
   <section id="cinema" class="panel">
-    <div class="cinema-hero card"><div><span class="cinema-kicker">SHARAF CINEMA</span><h2>🎬 سينما شرف</h2><p>مكتبة للبحث واكتشاف الأفلام والمسلسلات العربية والعالمية، مع صور وبيانات من مصادرها.</p></div><div class="cinema-hero-mark">🎞️</div></div>
-    <div class="card">
+    <div class="cinema-hero card">
+      <div class="cinema-hero-copy"><span class="cinema-kicker">SHARAF ORIGINAL · CINEMA</span><h2>سينما شرف</h2>
+        <p class="cinema-hero-lead">اكتشف الأفلام العربية والعالمية، وشاهد المقاطع الدعائية وابحث عن طرق المشاهدة الرسمية، مع أولوية للأعمال المترجمة والمدبلجة للعربية.</p>
+        <div class="cinema-hero-pills"><span>🎬 أفلام عربية وعالمية</span><span>▶️ إعلانات رسمية</span><span>🌐 ترجمة ودبلجة عربية</span></div>
+      </div>
+      <div class="cinema-hero-art" aria-hidden="true"><span class="cinema-reel">✦</span><span class="cinema-art-card cinema-art-one">🎞️</span><span class="cinema-art-card cinema-art-two">🍿</span><span class="cinema-art-card cinema-art-three">▶</span></div>
+      <div class="cinema-hero-glow" aria-hidden="true"></div>
+    </div>
+    <div class="card cinema-discovery-card">
+      <div class="cinema-discovery-heading"><div><span class="cinema-section-eyebrow">اختر ما يناسب مزاجك</span><h3>اكتشف مكتبة شرف</h3></div><span class="cinema-live-dot">مكتبة مفتوحة</span></div>
       <div class="section-tools cinema-types" id="cinemaTypeFilters"><button class="active" type="button" data-cinema-type="movie">الأفلام</button><button type="button" data-cinema-type="series">المسلسلات</button><button type="button" data-cinema-type="person">الممثلون والمخرجون</button><button type="button" data-cinema-type="favorites">مكتبتي المفضلة</button></div>
       <div class="cinema-search-row"><input id="cinemaSearch" type="search" placeholder="ابحث باسم الفيلم أو المسلسل أو الممثل أو المخرج…" autocomplete="off"><button type="button" id="cinemaSearchBtn">بحث</button></div>
       <div class="cinema-filter-row"><select id="cinemaGenre"><option value="">كل الأنواع</option><option>Action</option><option>Drama</option><option>Comedy</option><option>Thriller</option><option>Science-Fiction</option><option>Romance</option><option>Documentary</option><option>Animation</option></select><select id="cinemaYear"><option value="">كل السنوات</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2020">2020</option></select></div>
@@ -2761,7 +2859,7 @@ body[data-theme="light"] .religion-library-tabs button,body[data-theme="light"] 
         <p class="hint">يحفظ المشغّل موضع التوقف على هذا الجهاز عند تشغيل الفيديو وإيقافه. استكمال التشغيل يعتمد على أن يسمح ملف الفيديو أو مصدره بالوصول إليه.</p>
       </section>
     </div>
-    <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات المسلسلات من TVmaze، وبيانات الأفلام والشخصيات من Wikidata وويكيميديا كومنز عند توفرها. قد لا تتوفر صورة أو جميع التفاصيل لبعض الأعمال. روابط المشاهدة الرسمية تُعرض فقط عندما يمكن التحقق منها؛ ولا توفر المنصة ملفات أفلام أو روابط مقرصنة.</p></div>
+    <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات الأفلام من Wikidata وبيانات المسلسلات من TVmaze، والصور من ويكيميديا عند توفرها. لكل عمل روابط للبحث عن المقطع الدعائي الرسمي وطرق المشاهدة المرخصة، مع تضمين كلمات البحث الخاصة بالترجمة أو الدبلجة العربية. نتائج البحث قد تختلف حسب بلدك واشتراكك؛ لا تعرض المنصة روابط مقرصنة ولا تدّعي توفر فيلم قبل التحقق منه لدى مزود الخدمة.</p></div>
   </section>
 
 </main>
@@ -3078,7 +3176,9 @@ let cinemaType='movie',cinemaLastResults=[];const CINEMA_FAV_KEY='sharafV105Cine
 function cinemaFavs(){try{return JSON.parse(localStorage.getItem(CINEMA_FAV_KEY)||'[]')}catch{return []}}
 function cinemaIsFav(id){return cinemaFavs().some(x=>x.id===id)}
 function cinemaToggleFav(item){let a=cinemaFavs();if(a.some(x=>x.id===item.id))a=a.filter(x=>x.id!==item.id);else a.unshift(item);localStorage.setItem(CINEMA_FAV_KEY,JSON.stringify(a.slice(0,500)));}
-function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||'';return `<article class="cinema-card">${poster?`<img class="cinema-card-poster" src="${esc(poster)}" alt="ملصق ${esc(item.title)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="cinema-card-poster" role="img" aria-label="لا تتوفر صورة">🎬</div>`}<div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div></div></article>`}
+function cinemaTrailerSearchUrl(item){return 'https://www.youtube.com/results?search_query='+encodeURIComponent((item.title||'')+' '+(item.year||'')+' official trailer') }
+function cinemaLegalSearchUrl(item){return 'https://www.google.com/search?q='+encodeURIComponent('مشاهدة '+(item.title||'')+' '+(item.year||'')+' بشكل قانوني رسمي ترجمة عربية مدبلج Shahid Netflix Prime Video OSN STARZPLAY Apple TV') }
+function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||'';return `<article class="cinema-card">${poster?`<img class="cinema-card-poster" src="${esc(poster)}" alt="ملصق ${esc(item.title)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="cinema-card-poster" role="img" aria-label="لا تتوفر صورة">🎬</div>`}<div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div><div class="cinema-card-watch"><a href="${esc(cinemaTrailerSearchUrl(item))}" target="_blank" rel="noopener noreferrer">▶ الإعلان</a><a href="${esc(cinemaLegalSearchUrl(item))}" target="_blank" rel="noopener noreferrer">مشاهدة قانونية</a></div></div></article>`}
 function renderCinema(items){cinemaLastResults=items;$('cinemaResults').innerHTML=items.length?items.map(cinemaCard).join(''):'<div class="news-item">لم نعثر على نتائج مطابقة. جرّب اسماً آخر أو بالإنجليزية.</div>';}
 async function cinemaFetchMovies(){
  const year=$('cinemaYear').value,genre=$('cinemaGenre').value;
@@ -3096,17 +3196,52 @@ async function cinemaFetchMovies(){
  const r=await fetch(url,{headers:{Accept:'application/sparql-results+json'},cache:'no-store'});if(!r.ok)throw Error('Wikidata SPARQL');
  const j=await r.json();return (j.results?.bindings||[]).map((b,i)=>({id:'wd-'+b.item.value.split('/').pop(),title:b.itemLabel?.value||'فيلم',year:(b.date?.value||'').slice(0,4),typeLabel:'فيلم',description:b.description?.value||'فيلم سينمائي؛ افتح التفاصيل للاطلاع على البيانات المتاحة.',image:b.image?.value||'',url:b.item.value,source:'Wikidata',raw:{}}));
 }
+// Curated starter library: keeps Cinema useful when public metadata APIs are unavailable.
+const CINEMA_STARTER_LIBRARY=[
+ {id:'starter-message',title:'الرسالة',year:'1976',typeLabel:'فيلم عربي',country:'ليبي / عالمي',genres:'تاريخي، دراما',description:'عمل تاريخي عالمي يتناول بدايات الإسلام؛ تتوفر معلوماته وإعلاناته عبر مصادر عامة.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-theeb',title:'ذيب',year:'2014',typeLabel:'فيلم عربي',country:'الأردن',genres:'مغامرة، دراما',description:'رحلة فتى بدوي في صحراء الحجاز خلال الحرب العالمية الأولى.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-omar',title:'عمر',year:'2013',typeLabel:'فيلم عربي',country:'فلسطين',genres:'دراما، تشويق',description:'دراما فلسطينية تتناول الصداقة والاختيارات الصعبة تحت الاحتلال.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-wadjda',title:'وجدة',year:'2012',typeLabel:'فيلم عربي',country:'السعودية',genres:'دراما',description:'حكاية فتاة تحلم بامتلاك دراجة في مجتمعها.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-blue-elephant',title:'الفيل الأزرق',year:'2014',typeLabel:'فيلم عربي',country:'مصر',genres:'غموض، تشويق',description:'طبيب نفسي يعود إلى عمله ويواجه قضية غامضة تقوده إلى أسرار معقدة.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-casablanca',title:'Casablanca',year:'1942',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'رومانسية، دراما',description:'كلاسيكية سينمائية تدور أحداثها في مدينة الدار البيضاء خلال الحرب العالمية الثانية.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-inception',title:'Inception',year:'2010',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، تشويق',description:'فريق متخصص يدخل عوالم الأحلام لتنفيذ مهمة معقدة.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-interstellar',title:'Interstellar',year:'2014',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'رحلة فضائية للبحث عن مستقبل للبشرية.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-shawshank',title:'The Shawshank Redemption',year:'1994',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'دراما',description:'قصة صداقة وأمل وصمود داخل السجن.',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-dune2',title:'Dune: Part Two',year:'2024',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'استكمال ملحمة أراكيس وصراع القوى على مستقبل الكوكب.',source:'مكتبة شرف الافتتاحية'}
+];
 async function cinemaLoadFeatured(){
- const status=$('cinemaStatus');status.textContent='جارٍ تحميل أحدث الأفلام والأعمال المتاحة…';$('cinemaResults').innerHTML='';
+ const status=$('cinemaStatus');
+ if(cinemaType==='movie'){
+  // Render the bundled catalogue first: the cinema must never depend on an external API to show films.
+  renderCinema(CINEMA_STARTER_LIBRARY);
+  status.textContent='تظهر الآن مكتبة شرف الافتتاحية. جارٍ محاولة جلب أفلام إضافية…';
+  try{
+   const liveItems=await Promise.race([
+    cinemaFetchMovies(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('Cinema metadata timeout')),9000))
+   ]);
+   if(Array.isArray(liveItems)&&liveItems.length){
+    renderCinema(liveItems);
+    status.textContent=`تُعرض ${liveItems.length} نتيجة من المكتبة المفتوحة. يمكنك أيضاً البحث عن الإعلان والمشاهدة القانونية لكل فيلم.`;
+   }else{
+    status.textContent=`تُعرض أفلام مكتبة شرف الافتتاحية (${CINEMA_STARTER_LIBRARY.length} أفلام). لم تُرجع الخدمة الخارجية نتائج إضافية حالياً.`;
+   }
+  }catch(err){
+   status.textContent=`تُعرض أفلام مكتبة شرف الافتتاحية (${CINEMA_STARTER_LIBRARY.length} أفلام). تعذر تحديث القائمة من المصدر الخارجي، ويمكنك استخدام البحث لاحقاً.`;
+  }
+  return;
+ }
+ status.textContent='جارٍ تحميل القائمة…';$('cinemaResults').innerHTML='';
  try{
-  let items=[];
   if(cinemaType==='series'){
    const r=await fetch('https://api.tvmaze.com/shows?page=0',{cache:'no-store'});if(!r.ok)throw Error('TVmaze');const data=await r.json();
-   items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
+   let items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
    const y=$('cinemaYear').value,g=$('cinemaGenre').value;items=items.filter(x=>(!y||x.year===y)&&(!g||(x.genres||'').toLowerCase().includes(g.toLowerCase())));
-  }else if(cinemaType==='movie'){items=await cinemaFetchMovies();}
-  renderCinema(items);status.textContent=`تُعرض ${items.length} نتيجة من المكتبة المفتوحة. اختر عملاً لعرض التفاصيل والروابط المتاحة.`;
- }catch(err){status.textContent='تعذر تحميل القائمة التلقائية الآن. يمكنك استخدام البحث بالاسم أو إعادة المحاولة.';$('cinemaResults').innerHTML='<button type="button" id="cinemaRetry">إعادة تحميل المكتبة</button>';$('cinemaRetry')?.addEventListener('click',cinemaLoadFeatured);}
+   renderCinema(items);status.textContent=`تُعرض ${items.length} نتيجة من قاعدة بيانات المسلسلات.`;
+  }else{
+   status.textContent='اختر نوع البحث أو اكتب اسم العمل.';
+  }
+ }catch(err){status.textContent='تعذر تحميل القائمة التلقائية الآن. تحقق من الاتصال وحاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">تعذر تحميل النتائج. يمكنك إعادة المحاولة عند توفر الاتصال.</div>';}
 }
 async function cinemaSearch(){
  const q=$('cinemaSearch').value.trim(),status=$('cinemaStatus');$('cinemaDetails').hidden=true;
@@ -3124,7 +3259,7 @@ $('cinemaSearchBtn')?.addEventListener('click',cinemaSearch);$('cinemaSearch')?.
 document.querySelectorAll('[data-cinema-type]').forEach(b=>b.addEventListener('click',()=>{cinemaType=b.dataset.cinemaType;document.querySelectorAll('[data-cinema-type]').forEach(x=>x.classList.toggle('active',x===b));$('cinemaSearch').placeholder=cinemaType==='person'?'ابحث باسم الممثل أو المخرج…':'ابحث باسم العمل…';if(cinemaType==='favorites')cinemaSearch();else if(cinemaType==='person'){$('cinemaStatus').textContent='ابحث عن الممثلين والشخصيات الفنية.';$('cinemaResults').innerHTML='';}else{ $('cinemaSearch').value='';cinemaLoadFeatured();}}));
 cinemaLoadFeatured();
 async function cinemaWikidataCredits(item){let claims=item.raw?.claims||{};if(!Object.keys(claims).length&&item.id.startsWith('wd-')){try{const rr=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${item.id.slice(3)}&props=claims&languages=ar|en&format=json&origin=*`);const jj=await rr.json();claims=jj.entities?.[item.id.slice(3)]?.claims||{};item.raw={...(item.raw||{}),claims};}catch{}}const ids=[];for(const [prop,label] of [['P161','cast'],['P57','director'],['P136','genre'],['P495','country']]){const arr=(claims[prop]||[]).slice(0,prop==='P161'?8:4).map(c=>c.mainsnak?.datavalue?.value?.id).filter(Boolean);ids.push(...arr)}const unique=[...new Set(ids)].slice(0,20);if(!unique.length)return{};try{const r=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${unique.join('|')}&props=labels&languages=ar|en&format=json&origin=*`);const j=await r.json();const names={};for(const id of unique){const e=j.entities?.[id];names[id]=e?.labels?.ar?.value||e?.labels?.en?.value||id}const out={};for(const [prop,label] of [['P161','الممثلون'],['P57','المخرج'],['P136','النوع'],['P495','بلد الإنتاج']]){const a=(claims[prop]||[]).slice(0,prop==='P161'?8:4).map(c=>names[c.mainsnak?.datavalue?.value?.id]).filter(Boolean);if(a.length)out[label]=a.join('، ')}return out}catch{return{}}}
-$('cinemaResults')?.addEventListener('click',async e=>{const fav=e.target.closest('[data-cinema-fav]');if(fav){const item=cinemaLastResults.find(x=>x.id===fav.dataset.cinemaFav)||cinemaFavs().find(x=>x.id===fav.dataset.cinemaFav);if(item){cinemaToggleFav(item);fav.classList.toggle('active',cinemaIsFav(item.id));fav.textContent=cinemaIsFav(item.id)?'★':'☆';}return}const b=e.target.closest('[data-cinema-open]');if(!b)return;const item=cinemaLastResults.find(x=>x.id===b.dataset.cinemaOpen)||cinemaFavs().find(x=>x.id===b.dataset.cinemaOpen);if(!item)return;const d=$('cinemaDetails');d.hidden=false;d.innerHTML='<p class="hint">جارٍ تجهيز التفاصيل المتاحة…</p>';const credits=item.source==='Wikidata'?await cinemaWikidataCredits(item):{};d.innerHTML=`<div class="cinema-detail-layout">${item.image?`<img src="${esc(item.image)}" alt="${esc(item.title)}">`:''}<div><h3>${esc(item.title)}</h3><p><b>النوع:</b> ${esc(item.typeLabel||'—')} · <b>الإصدار:</b> ${esc(item.year||'غير متوفر')}</p><p>${esc(item.description||'لا تتوفر نبذة موثقة في المصدر حالياً.')}</p>${item.genres?`<p><b>التصنيفات:</b> ${esc(item.genres)}</p>`:''}${Object.entries(credits).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}${item.duration?`<p><b>المدة:</b> ${esc(item.duration)} دقيقة تقريباً</p>`:''}<p class="hint">المصدر: ${esc(item.source||'قاعدة البيانات')} — قد لا تتوفر كل البيانات أو الصور.</p><div class="cinema-links"><a href="${esc(item.url||'#')}" target="_blank" rel="noopener noreferrer">صفحة المصدر ↗</a>${item.raw?.externals?.imdb?`<a href="https://www.imdb.com/title/${esc(item.raw.externals.imdb)}/" target="_blank" rel="noopener noreferrer">IMDb ↗</a>`:''}${item.raw?.officialSite?`<a href="${esc(item.raw.officialSite)}" target="_blank" rel="noopener noreferrer">الموقع الرسمي ↗</a>`:''}<a href="https://www.justwatch.com/uk/search?q=${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer">ابحث عن منصة مشاهدة قانونية ↗</a></div></div></div>`;d.scrollIntoView({behavior:'smooth',block:'start'});});
+$('cinemaResults')?.addEventListener('click',async e=>{const fav=e.target.closest('[data-cinema-fav]');if(fav){const item=cinemaLastResults.find(x=>x.id===fav.dataset.cinemaFav)||cinemaFavs().find(x=>x.id===fav.dataset.cinemaFav);if(item){cinemaToggleFav(item);fav.classList.toggle('active',cinemaIsFav(item.id));fav.textContent=cinemaIsFav(item.id)?'★':'☆';}return}const b=e.target.closest('[data-cinema-open]');if(!b)return;const item=cinemaLastResults.find(x=>x.id===b.dataset.cinemaOpen)||cinemaFavs().find(x=>x.id===b.dataset.cinemaOpen);if(!item)return;const d=$('cinemaDetails');d.hidden=false;d.innerHTML='<p class="hint">جارٍ تجهيز التفاصيل المتاحة…</p>';const credits=item.source==='Wikidata'?await cinemaWikidataCredits(item):{};d.innerHTML=`<div class="cinema-detail-layout">${item.image?`<img src="${esc(item.image)}" alt="${esc(item.title)}">`:''}<div><h3>${esc(item.title)}</h3><p><b>النوع:</b> ${esc(item.typeLabel||'—')} · <b>الإصدار:</b> ${esc(item.year||'غير متوفر')}</p><p>${esc(item.description||'لا تتوفر نبذة موثقة في المصدر حالياً.')}</p>${item.genres?`<p><b>التصنيفات:</b> ${esc(item.genres)}</p>`:''}${Object.entries(credits).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}${item.duration?`<p><b>المدة:</b> ${esc(item.duration)} دقيقة تقريباً</p>`:''}<p class="hint">المصدر: ${esc(item.source||'قاعدة البيانات')} — قد لا تتوفر كل البيانات أو الصور.</p><div class="cinema-links"><a href="${esc(item.url||'#')}" target="_blank" rel="noopener noreferrer">صفحة المصدر ↗</a>${item.raw?.externals?.imdb?`<a href="https://www.imdb.com/title/${esc(item.raw.externals.imdb)}/" target="_blank" rel="noopener noreferrer">IMDb ↗</a>`:''}${item.raw?.officialSite?`<a href="${esc(item.raw.officialSite)}" target="_blank" rel="noopener noreferrer">الموقع الرسمي ↗</a>`:''}<a href="${esc(cinemaTrailerSearchUrl(item))}" target="_blank" rel="noopener noreferrer">المقطع الدعائي على YouTube ↗</a><a href="${esc(cinemaLegalSearchUrl(item))}" target="_blank" rel="noopener noreferrer">ابحث عن مشاهدة رسمية مع ترجمة/دبلجة عربية ↗</a></div></div></div>`;d.scrollIntoView({behavior:'smooth',block:'start'});});
 function calculateExpression(){const e=$('calcExpr').value.replace(/\s/g,'');if(!e){$('calcResult').textContent='0';return}if(!/^[0-9+\-*/().%]+$/.test(e)){$('calcResult').textContent='صيغة غير صالحة';return}try{const v=Function('"use strict";return ('+e.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)')+')')();$('calcResult').textContent=Number.isFinite(v)?fmt(v):'تعذر الحساب'}catch{$('calcResult').textContent='تعذر الحساب'}}
 document.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{$('calcExpr').value+=b.dataset.value;calculateExpression()});
 document.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>{if(b.dataset.calc==='clear'){$('calcExpr').value='';$('calcResult').textContent='0'}else if(b.dataset.calc==='back'){$('calcExpr').value=$('calcExpr').value.slice(0,-1);calculateExpression()}else if(b.dataset.calc==='sqrt'){const v=Number($('calcResult').textContent.replace(/,/g,''));$('calcExpr').value=String(Math.sqrt(v));calculateExpression()}else if(b.dataset.calc==='square'){$('calcExpr').value='('+ $('calcExpr').value +')*('+ $('calcExpr').value +')';calculateExpression()}else calculateExpression()});
@@ -4224,7 +4359,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul><script id="sharaf-v130-religion-library">
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
 (()=>{'use strict';const root=document.getElementById('religionKnowledgeLibrary');if(!root)return;
 const D={
 texts:[
@@ -4291,7 +4426,7 @@ let active='texts';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<
 function render(){const q=(document.getElementById('v130LibrarySearch')?.value||'').trim().toLowerCase();const arr=(D[active]||[]).filter(x=>x.join(' ').toLowerCase().includes(q));const box=document.getElementById('v130LibraryContent');if(!box)return;box.innerHTML=arr.length?'<div class="v130-library-grid">'+arr.map(x=>'<article class="v130-library-item"><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p><small>'+esc(x[2]||'مادة موسوعية')+'</small>'+(x[3]&&/^https:\/\//.test(x[3])?'<br><a href="'+esc(x[3])+'" target="_blank" rel="noopener noreferrer">فتح المصدر الخارجي ↗</a>':'')+'</article>').join('')+'</div>':'<div class="v130-empty">لا توجد نتائج مطابقة في هذا القسم.</div>';}
 root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.v130Tab;root.querySelectorAll('[data-v130-tab]').forEach(x=>x.classList.toggle('active',x===b));render();}));document.getElementById('v130LibrarySearch')?.addEventListener('input',render);render();
 })();
-<\/script></body></html>');w.document.close();w.onload=()=>w.print()});
+
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
