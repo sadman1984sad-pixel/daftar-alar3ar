@@ -1673,6 +1673,91 @@ body[data-theme="light"] .religion-library-tabs button,body[data-theme="light"] 
 </style><style id="sharaf-v132-cinema-player">
 .cinema-player{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px}.cinema-player h3{margin:0 0 8px}.cinema-player-pick,.cinema-player-online,.cinema-player-subtitle{margin:12px 0}.cinema-player label{display:block;font-weight:700;margin-bottom:6px}.cinema-player input[type=file],.cinema-player input[type=url]{width:100%;max-width:100%;box-sizing:border-box}.cinema-video-wrap{width:100%;margin-top:12px;background:#05080d;border-radius:12px;overflow:hidden;min-height:80px}.cinema-video-wrap video{display:block;width:100%;max-height:70vh;min-height:180px;background:#05080d}.cinema-player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cinema-player-actions button{flex:1;min-width:130px}.cinema-player-status-error{color:#d9534f;font-weight:700}@media(max-width:520px){.cinema-video-wrap video{min-height:190px;max-height:60vh}.cinema-player .cinema-search-row{display:flex;flex-direction:column;align-items:stretch}.cinema-player .cinema-search-row input,.cinema-player .cinema-search-row button{width:100%}}
 </style>
+
+<style id="sharaf-v133-cinema-deluxe">
+/* Sharaf Cinema only — visual layer; existing search, filters, data and player logic remain intact. */
+#cinema{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;scroll-margin-bottom:120px}
+#cinema .cinema-hero{position:relative;isolation:isolate;min-height:205px;padding:22px 24px;border:1px solid rgba(67,190,235,.34);border-radius:22px;background:radial-gradient(ellipse at 78% 20%,rgba(29,151,207,.28),transparent 42%),linear-gradient(125deg,#06182f 0%,#0a3152 54%,#071b35 100%);box-shadow:0 16px 38px rgba(0,12,32,.2);color:#f3fbff}
+#cinema .cinema-hero-copy{position:relative;z-index:2;max-width:78%}
+#cinema .cinema-kicker{color:#66dcf5;font-size:.72rem;letter-spacing:.2em}
+#cinema .cinema-hero h2{font-size:clamp(1.7rem,5vw,2.35rem);font-weight:900;color:#fff;margin:8px 0 6px;text-shadow:0 3px 18px rgba(0,0,0,.28)}
+#cinema .cinema-hero-lead{color:#c5dced;line-height:1.85;margin:0;max-width:580px}
+#cinema .cinema-hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+#cinema .cinema-hero-pills span{font-size:.75rem;color:#d9f7ff;border:1px solid rgba(113,220,247,.28);background:rgba(23,129,174,.2);border-radius:999px;padding:6px 10px}
+#cinema .cinema-hero-art{position:absolute;z-index:1;inset-inline-end:18px;top:14px;width:32%;height:calc(100% - 28px);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#cinema .cinema-reel{position:absolute;font-size:8rem;color:rgba(103,218,245,.13);transform:rotate(-18deg)}
+#cinema .cinema-art-card{position:absolute;display:grid;place-items:center;border:1px solid rgba(170,235,255,.35);box-shadow:0 12px 25px rgba(0,0,0,.3);background:linear-gradient(145deg,#1676a7,#102c50);border-radius:13px;color:#e8fbff}
+#cinema .cinema-art-one{width:66px;height:94px;font-size:2rem;transform:rotate(-13deg) translate(-27px,3px)}
+#cinema .cinema-art-two{width:60px;height:84px;font-size:1.8rem;transform:rotate(12deg) translate(28px,-7px);background:linear-gradient(145deg,#7d4b38,#17395b)}
+#cinema .cinema-art-three{width:43px;height:60px;font-size:1.2rem;transform:rotate(2deg) translate(4px,39px);background:linear-gradient(145deg,#16a0b6,#16446b)}
+#cinema .cinema-hero-glow{position:absolute;z-index:0;width:190px;height:190px;border-radius:50%;background:rgba(26,177,219,.12);filter:blur(36px);inset-inline-end:12%;top:0}
+#cinema .cinema-discovery-card{margin-top:14px;border-radius:19px;border:1px solid rgba(64,164,208,.25);background:linear-gradient(180deg,rgba(15,65,99,.12),rgba(5,29,53,.04))}
+#cinema .cinema-discovery-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}
+#cinema .cinema-section-eyebrow{font-size:.72rem;color:var(--accent,#42bde6);font-weight:800}
+#cinema .cinema-discovery-heading h3{margin:3px 0 0;font-size:1.18rem}
+#cinema .cinema-live-dot{font-size:.72rem;border:1px solid rgba(36,177,142,.35);border-radius:999px;padding:5px 9px;color:#31b99a;white-space:nowrap}
+#cinema .cinema-live-dot:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#31b99a;margin-inline-end:6px;vertical-align:1px}
+#cinema .cinema-types{gap:8px;flex-wrap:wrap}
+#cinema .cinema-types button{border-radius:12px;min-height:43px;padding:9px 14px;transition:transform .18s ease,box-shadow .18s ease}
+#cinema .cinema-types button.active{box-shadow:0 6px 17px rgba(13,132,190,.2);border-color:#28a9d4}
+#cinema .cinema-search-row{gap:9px;align-items:stretch;margin-top:13px}
+#cinema .cinema-search-row input{border-radius:13px;min-height:48px;min-width:0}
+#cinema .cinema-search-row button{border-radius:13px;min-width:76px}
+#cinema .cinema-filter-row{gap:9px;margin-top:10px}
+#cinema .cinema-filter-row select{border-radius:13px;min-height:46px}
+#cinema #cinemaStatus{line-height:1.8;margin:13px 2px}
+#cinema .cinema-grid{gap:13px}
+#cinema .cinema-card{border-radius:16px;border-color:rgba(74,157,199,.28);box-shadow:0 7px 18px rgba(0,0,0,.08);transition:transform .18s ease,box-shadow .18s ease}
+#cinema .cinema-card:active{transform:scale(.985)}
+#cinema .cinema-card-poster{background:linear-gradient(145deg,#102b49,#17618a)}
+#cinema .cinema-card-body{padding:11px}
+#cinema .cinema-card h3{line-height:1.5}
+#cinema .cinema-card-actions button{border-radius:10px;min-height:38px}
+#cinema .cinema-details{border-radius:17px;overflow:hidden}
+#cinema .cinema-player{margin-top:17px;padding:17px;border-radius:20px;border:1px solid rgba(62,171,215,.36);background:radial-gradient(ellipse at 100% 0,rgba(25,132,178,.16),transparent 42%),linear-gradient(150deg,rgba(7,39,67,.98),rgba(5,24,45,.98));color:#eaf7ff;box-shadow:0 14px 30px rgba(0,10,28,.16)}
+#cinema .cinema-player h3{font-size:1.28rem;color:#65def4;margin:0 0 9px}
+#cinema .cinema-player .hint{color:#b9d1e3;line-height:1.8}
+#cinema .cinema-player label{color:#d9f1fc;font-size:.92rem}
+#cinema .cinema-player input[type=file]{display:block;padding:9px;border:1px solid rgba(76,175,218,.42);border-radius:13px;background:rgba(3,21,40,.55);color:#e8f6ff;min-height:48px}
+#cinema .cinema-player input[type=file]::file-selector-button{border:0;border-radius:10px;padding:10px 14px;margin-inline-end:10px;background:linear-gradient(135deg,#159bc7,#12639b);color:white;font-weight:800;cursor:pointer}
+#cinema .cinema-player input[type=url]{min-height:47px;border-radius:12px;background:rgba(3,21,40,.65);color:#fff;border:1px solid rgba(76,175,218,.42)}
+#cinema .cinema-player button{border-radius:12px;min-height:43px}
+#cinema .cinema-video-wrap{border:1px solid rgba(76,175,218,.3);border-radius:15px;min-height:0;box-shadow:0 8px 22px rgba(0,0,0,.24)}
+#cinema .cinema-video-wrap video{min-height:0;max-height:62vh;aspect-ratio:16/9}
+#cinema .cinema-player-actions button{background:rgba(19,103,149,.42);border:1px solid rgba(96,198,229,.35);color:#eafaff}
+#cinema .cinema-source-note{border-radius:16px}
+@media(max-width:560px){
+ #cinema{padding-bottom:calc(148px + env(safe-area-inset-bottom,0px))!important}
+ #cinema .cinema-hero{min-height:190px;padding:18px 16px;border-radius:18px}
+ #cinema .cinema-hero-copy{max-width:100%;padding-inline-end:70px}
+ #cinema .cinema-hero-lead{font-size:.88rem;line-height:1.75}
+ #cinema .cinema-hero-art{inset-inline-end:2px;width:27%;opacity:.78}
+ #cinema .cinema-art-one{width:48px;height:72px;font-size:1.5rem;transform:rotate(-13deg) translate(-17px,2px)}
+ #cinema .cinema-art-two{width:43px;height:64px;font-size:1.3rem;transform:rotate(12deg) translate(18px,-5px)}
+ #cinema .cinema-art-three{width:34px;height:48px;transform:rotate(2deg) translate(2px,30px)}
+ #cinema .cinema-reel{font-size:6rem}
+ #cinema .cinema-hero-pills{gap:5px}
+ #cinema .cinema-hero-pills span{font-size:.67rem;padding:5px 7px}
+ #cinema .cinema-discovery-card{padding:12px}
+ #cinema .cinema-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cinema .cinema-types button{width:100%;font-size:.88rem;padding:9px 6px}
+ #cinema .cinema-search-row{display:flex;flex-direction:row;align-items:stretch}
+ #cinema .cinema-search-row input{flex:1;width:1%;font-size:.9rem}
+ #cinema .cinema-search-row button{width:auto;min-width:66px;padding-inline:12px}
+ #cinema .cinema-filter-row{display:grid;grid-template-columns:1fr 1fr}
+ #cinema .cinema-player{padding:13px}
+ #cinema .cinema-player .cinema-search-row{flex-direction:column}
+ #cinema .cinema-player .cinema-search-row input,#cinema .cinema-player .cinema-search-row button{width:100%}
+ #cinema .cinema-player input[type=file]::file-selector-button{max-width:100%;padding:9px 10px}
+ #cinema .cinema-video-wrap video{min-height:0;max-height:48vh}
+ #cinema .cinema-player-actions{display:grid;grid-template-columns:1fr 1fr}
+ #cinema .cinema-player-actions button{min-width:0;font-size:.82rem}
+}
+@media(hover:hover){#cinema .cinema-card:hover{transform:translateY(-3px);box-shadow:0 13px 26px rgba(0,0,0,.15)}}
+body[data-theme="light"] #cinema .cinema-hero{color:#f3fbff}
+body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
+</style>
+
 </head>
 <body>
 
@@ -2732,8 +2817,16 @@ body[data-theme="light"] .religion-library-tabs button,body[data-theme="light"] 
 
 
   <section id="cinema" class="panel">
-    <div class="cinema-hero card"><div><span class="cinema-kicker">SHARAF CINEMA</span><h2>🎬 سينما شرف</h2><p>مكتبة للبحث واكتشاف الأفلام والمسلسلات العربية والعالمية، مع صور وبيانات من مصادرها.</p></div><div class="cinema-hero-mark">🎞️</div></div>
-    <div class="card">
+    <div class="cinema-hero card">
+      <div class="cinema-hero-copy"><span class="cinema-kicker">SHARAF ORIGINAL · CINEMA</span><h2>سينما شرف</h2>
+        <p class="cinema-hero-lead">حكايات تستحق المشاهدة… اكتشف عالماً من الأفلام والمسلسلات والنجوم.</p>
+        <div class="cinema-hero-pills"><span>🎬 أفلام مختارة</span><span>📺 مسلسلات</span><span>⭐ مكتبتك الخاصة</span></div>
+      </div>
+      <div class="cinema-hero-art" aria-hidden="true"><span class="cinema-reel">✦</span><span class="cinema-art-card cinema-art-one">🎞️</span><span class="cinema-art-card cinema-art-two">🍿</span><span class="cinema-art-card cinema-art-three">▶</span></div>
+      <div class="cinema-hero-glow" aria-hidden="true"></div>
+    </div>
+    <div class="card cinema-discovery-card">
+      <div class="cinema-discovery-heading"><div><span class="cinema-section-eyebrow">اختر ما يناسب مزاجك</span><h3>اكتشف مكتبة شرف</h3></div><span class="cinema-live-dot">مكتبة مفتوحة</span></div>
       <div class="section-tools cinema-types" id="cinemaTypeFilters"><button class="active" type="button" data-cinema-type="movie">الأفلام</button><button type="button" data-cinema-type="series">المسلسلات</button><button type="button" data-cinema-type="person">الممثلون والمخرجون</button><button type="button" data-cinema-type="favorites">مكتبتي المفضلة</button></div>
       <div class="cinema-search-row"><input id="cinemaSearch" type="search" placeholder="ابحث باسم الفيلم أو المسلسل أو الممثل أو المخرج…" autocomplete="off"><button type="button" id="cinemaSearchBtn">بحث</button></div>
       <div class="cinema-filter-row"><select id="cinemaGenre"><option value="">كل الأنواع</option><option>Action</option><option>Drama</option><option>Comedy</option><option>Thriller</option><option>Science-Fiction</option><option>Romance</option><option>Documentary</option><option>Animation</option></select><select id="cinemaYear"><option value="">كل السنوات</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2020">2020</option></select></div>
@@ -2760,6 +2853,7 @@ body[data-theme="light"] .religion-library-tabs button,body[data-theme="light"] 
         <div class="cinema-player-actions"><button type="button" class="secondary" id="cinemaFullscreen">ملء الشاشة</button><button type="button" class="secondary" id="cinemaForgetProgress">مسح موضع الاستكمال</button></div>
         <p class="hint">يحفظ المشغّل موضع التوقف على هذا الجهاز عند تشغيل الفيديو وإيقافه. استكمال التشغيل يعتمد على أن يسمح ملف الفيديو أو مصدره بالوصول إليه.</p>
       </section>
+
     </div>
     <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات المسلسلات من TVmaze، وبيانات الأفلام والشخصيات من Wikidata وويكيميديا كومنز عند توفرها. قد لا تتوفر صورة أو جميع التفاصيل لبعض الأعمال. روابط المشاهدة الرسمية تُعرض فقط عندما يمكن التحقق منها؛ ولا توفر المنصة ملفات أفلام أو روابط مقرصنة.</p></div>
   </section>
@@ -5133,6 +5227,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
  window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
 })();
+
 </script>
 
 
