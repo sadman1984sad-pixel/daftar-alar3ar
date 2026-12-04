@@ -1,3 +1,5 @@
+Current repository build: v129 — interactive comparative world-religions lab.
+
 Current release: v96 – news reading interaction fix; pauses rotation while interacting and suppresses the long-press context menu on the story link.
 
 منصة شرف – نافذتك إلى العالم
