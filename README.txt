@@ -1,12 +1,6 @@
-Current repository build: v129 — interactive comparative world-religions lab.
+Sharaf Platform — Your window to the world
+Local reference package v136 — 5 December 2026.
+Built from main/v135 with the approved cinema-only visual layer from test-v133-cinema-deluxe. Not published to GitHub.
+Read PROJECT-RECORD-AR.txt and INSTALL-AR.txt before use. Back up app data as JSON before updating.
 
-Current release: v96 – news reading interaction fix; pauses rotation while interacting and suppresses the long-press context menu on the story link.
-
-منصة شرف – نافذتك إلى العالم
-الإصدار v90 – حزمة نشر كاملة ونظيفة
-
-هذه الحزمة مبنية على لوحة الهاتف المصححة v88، مع تحديث ذاكرة التخزين المؤقت من v89.
-تم حذف بطاقة أوقات الصلاة من لوحة الصفحة الرئيسية. بقي قسم أوقات الصلاة المستقل متاحاً ضمن خدمات المنصة.
-تتضمن الحزمة ملفات التشغيل والأيقونات والصور وملف manifest وservice worker فقط، مع أدلة التثبيت والإصدار.
-
-Version 95 adds RT Arabic, TRT Arabic, Turkey Today and CNBC global business/economy news source filters.
+Version v137: Sharaf Cinema now includes official trailer search links and legal viewing discovery links, prioritizing Arabic subtitles/dubbing. Search results do not guarantee regional availability.
