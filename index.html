@@ -3224,7 +3224,7 @@ $('confirmRestore').onclick=async()=>{
       if(data.settings){settings={...settings,...data.settings};localStorage.setItem('daftar_settings',JSON.stringify(settings))}
       const currentHistory=getHistory(),knownHistory=new Set(currentHistory.map(historyEntryKey)),mergedHistory=[...currentHistory];
       for(const entry of data.history){const key=historyEntryKey(entry);if(!knownHistory.has(key)){knownHistory.add(key);mergedHistory.push(entry)}}
-      putHistory(mergedHistory);
+      mergedHistory.sort((a,b)=>new Date(b.date).getTime()-new Date(a.date).getTime());putHistory(mergedHistory);
       for(const [k,v] of Object.entries(data.localStorage)){
         if(k==='daftar_settings'||k==='daftar_price_history_v1'||k==='daftar_pre_restore_backup')continue;
         if(localStorage.getItem(k)===null)localStorage.setItem(k,v);
