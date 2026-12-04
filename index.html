@@ -4259,7 +4259,7 @@ let active='texts';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<
 function render(){const q=(document.getElementById('v130LibrarySearch')?.value||'').trim().toLowerCase();const arr=(D[active]||[]).filter(x=>x.join(' ').toLowerCase().includes(q));const box=document.getElementById('v130LibraryContent');if(!box)return;box.innerHTML=arr.length?'<div class="v130-library-grid">'+arr.map(x=>'<article class="v130-library-item"><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p><small>'+esc(x[2]||'مادة موسوعية')+'</small>'+(x[3]&&/^https:\/\//.test(x[3])?'<br><a href="'+esc(x[3])+'" target="_blank" rel="noopener noreferrer">فتح المصدر الخارجي ↗</a>':'')+'</article>').join('')+'</div>':'<div class="v130-empty">لا توجد نتائج مطابقة في هذا القسم.</div>';}
 root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.v130Tab;root.querySelectorAll('[data-v130-tab]').forEach(x=>x.classList.toggle('active',x===b));render();}));document.getElementById('v130LibrarySearch')?.addEventListener('input',render);render();
 })();
-</script></body></html>');w.document.close();w.onload=()=>w.print()});
+<\/script></body></html>');w.document.close();w.onload=()=>w.print()});
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
