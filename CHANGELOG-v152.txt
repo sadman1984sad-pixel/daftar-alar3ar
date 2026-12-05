@@ -5,7 +5,7 @@ Scope: Cinema Sharaf only; no intentional changes to other sections.
 
 Cinema playback changes:
 - Keep the global film discovery catalogue separate from the free-to-watch catalogue.
-- Change the global catalogue action to honestly check for free licensed playback rather than promising every commercial title will play.
+- Change the global catalogue action to search for free licensed playback; when the title has no matching open source, route the user to free alternatives in the same broad genre rather than showing a false play-success message.
 - Expand Internet Archive licence recognition to CC BY / CC BY-SA 2.0, 2.5, 3.0 and 4.0, plus public-domain Mark/CC0 records.
 - Accept MP4 and WebM files from the open-library metadata search.
 - Extend the internal player to accept direct HLS M3U8 sources, using native playback where available and hls.js as a fallback.
