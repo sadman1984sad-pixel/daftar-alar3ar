@@ -5510,7 +5510,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  const escapeQ=q=>String(q||'').replace(/[\\:*?"<>|]/g,' ').trim();
  grid.addEventListener('click',async event=>{
   const button=event.target.closest('[data-cinema-play]');if(!button)return;
-  const item=(window.cinemaLastResults||[]).find(x=>String(x.id)===button.dataset.cinemaPlay);
+  const item=cinemaLastResults.find(x=>String(x.id)===button.dataset.cinemaPlay);
   if(!item)return;
   const title=escapeQ(item.title);if(!title)return;
   button.disabled=true;const original=button.textContent;button.textContent='جارٍ تجهيز التشغيل…';
