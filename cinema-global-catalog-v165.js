@@ -68,7 +68,7 @@ function filtered(){
 }
 function render(){
  const grid=$('shgcGrid');if(!grid)return;const list=filtered();
- if(!list.length){grid.innerHTML='<div class="shgc-empty">لا توجد نتائج مطابقة ضمن البيانات المتاحة. جرّب دولة أو سنة أخرى، أو غيّر عبارة البحث.</div>';return}
+ if(!list.length){grid.innerHTML='<div class="shgc-empty">لا توجد نتائج مطابقة ضمن البيانات المتاحة. جرّب دولة أو سنة أخرى، أو غيّر عبارة البحث.</div>';const more=$('shgcMore');if(more)more.hidden=true;return}
  grid.innerHTML=list.slice(0,shownCount).map(x=>{const i=items.indexOf(x),poster=posterUrl(x.poster),year=yearOf(x.date)||'السنة غير متاحة';return '<article class="shgc-card">'+(poster?'<img loading="lazy" src="'+esc(poster)+'" alt="'+esc(x.title)+'" onerror="this.remove()">':'<div class="shgc-no-poster">🎬</div>')+'<div class="shgc-card-body"><h4>'+esc(x.title)+'</h4><p>'+year+' · '+esc(x.countries.slice(0,2).join('، ')||'دولي')+'</p>'+(x.genres.length?'<small>'+esc(x.genres.slice(0,2).join(' · '))+'</small>':'')+(x.directors.length?'<small>إخراج: '+esc(x.directors.slice(0,2).join('، '))+'</small>':'')+'<button type="button" data-shgc-links="'+i+'">خيارات المشاهدة القانونية</button></div></article>'}).join('');const more=$('shgcMore');if(more){more.hidden=list.length<=shownCount;more.textContent='عرض المزيد · '+Math.max(0,list.length-shownCount)+' عمل إضافي';}
 }
 async function load(force){
