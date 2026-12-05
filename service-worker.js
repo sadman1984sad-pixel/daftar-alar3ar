@@ -1,9 +1,9 @@
-const CACHE = "sharaf-platform-v157";
+const CACHE = "sharaf-platform-v158";
 const CORE = [
   "./",
   "./index.html",
-  "./cinema-live-tv-v157.js",
-  "./cinema-live-tv-v157.css",
+  "./cinema-live-tv-v157.js?v=158",
+  "./cinema-live-tv-v157.css?v=158",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
@@ -48,18 +48,15 @@ self.addEventListener("fetch", event => {
   if (LIVE_HOSTS.has(url.hostname)) return;
 
   if (request.mode === "navigate") {
-    // Show the last cached app immediately; refresh it in the background.
-    const refresh = fetch(new Request(request, { cache: "no-store" })).then(response => {
-      if (response && response.ok) {
-        const copy = response.clone();
-        return caches.open(CACHE).then(cache => cache.put("./index.html", copy)).then(() => response);
-      }
-      return response;
-    });
-
-    event.waitUntil(refresh.then(() => undefined).catch(() => undefined));
+    // Network-first navigation: prevent stale cached HTML from masking releases.
     event.respondWith(
-      caches.match("./index.html").then(cached => cached || refresh.catch(() => caches.match("./index.html")))
+      fetch(new Request(request, { cache: "no-store" })).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE).then(cache => cache.put("./index.html", copy)));
+        }
+        return response;
+      }).catch(() => caches.match("./index.html"))
     );
     return;
   }
