@@ -3248,7 +3248,7 @@ async function cinemaFindPlayableArchive(q=''){
  const clean=String(q||'').trim();
  const terms=clean?clean.replace(/[^\p{L}\p{N}\s-]/gu,' ').trim().split(/\s+/).filter(Boolean):[];
  const titleQuery=terms.length?' AND title:('+terms.map(w=>'"'+w.replace(/"/g,'')+'"').join(' AND ')+')':'';
- const params=new URLSearchParams({q:'mediatype:movies'+titleQuery,fl:'identifier,title,year,description',rows:clean?'45':'60',page:'1',output:'json',sort:'downloads desc'});
+ const params=new URLSearchParams({q:'mediatype:movies AND licenseurl:*'+titleQuery,fl:'identifier,title,year,description',rows:clean?'45':'60',page:'1',output:'json','sort[]':'-downloads'});
  const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{cache:'no-store'});
  if(!response.ok)throw new Error('Archive search unavailable');
  const docs=(await response.json()).response?.docs||[];
@@ -3258,7 +3258,7 @@ async function cinemaFindPlayableArchive(q=''){
    if(!mr.ok)return null;
    const data=await mr.json(),meta=data.metadata||{};
    const license=String(meta.licenseurl||meta.license||'').toLowerCase();
-   const allowed=/(creativecommons\.org\/(licenses\/(by|by-sa|by-nd)|publicdomain\/(zero|mark))\/|creativecommons\.org\/publicdomain\/zero\/)/i.test(license);
+   const allowed=/creativecommons\.org\/(licenses\/(by|by-sa|by-nc|by-nc-sa|by-nd|by-nc-nd|zero)|publicdomain\/(zero|mark))\//i.test(license);
    if(!allowed)return null;
    const files=Array.isArray(data.files)?data.files:[];
    const videos=files.filter(file=>{
@@ -3273,10 +3273,10 @@ async function cinemaFindPlayableArchive(q=''){
     return {url:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+String(file.name).split('/').map(encodeURIComponent).join('/'),quality:height>=2000?'4K':height?height+'p':ext,height,size:Number(file.size)||0,sizeLabel:Number(file.size)?(Number(file.size)/1073741824).toFixed(2)+' GB':''};
    }).sort((a,b)=>b.height-a.height||b.size-a.size);
    const subtitles=files.filter(file=>/\.(vtt|srt)$/i.test(file.name||'')).map(file=>{
-    const name=String(file.name),arabic=/\b(ar|ara|arabic)\b/i.test(name),english=/\b(en|eng|english)\b/i.test(name);
+    const name=String(file.name),arabic=/(^|[._-])(ar|ara|arabic)([._-]|$)/i.test(name),english=/(^|[._-])(en|eng|english)([._-]|$)/i.test(name);
     return {url:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+name.split('/').map(encodeURIComponent).join('/'),label:arabic?'العربية':english?'English':'ترجمة متاحة'};
    });
-   return {id:'ia-'+doc.identifier,title:meta.title||doc.title||doc.identifier,year:String(meta.year||doc.year||'').slice(0,4),typeLabel:'فيلم قابل للتشغيل',description:String(meta.description||doc.description||'فيلم متاح ضمن أرشيف الإنترنت بترخيص يسمح بإعادة عرضه').replace(/<[^>]*>/g,' ').slice(0,240),image:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier),url:'https://archive.org/details/'+encodeURIComponent(doc.identifier),source:'Internet Archive · '+license,playableSources:sources,subtitles,raw:{identifier:doc.identifier,license}};
+   return {id:'ia-'+doc.identifier,title:meta.title||doc.title||doc.identifier,year:String(meta.year||doc.year||'').slice(0,4),typeLabel:'فيلم قابل للتشغيل',genres:Array.isArray(meta.subject)?meta.subject.join('، '):String(meta.subject||''),description:String(meta.description||doc.description||'فيلم متاح ضمن أرشيف الإنترنت بترخيص يسمح بإعادة عرضه').replace(/<[^>]*>/g,' ').slice(0,240),image:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier),url:'https://archive.org/details/'+encodeURIComponent(doc.identifier),source:'Internet Archive · '+license,playableSources:sources,subtitles,raw:{identifier:doc.identifier,license}};
   }catch{return null}
  }));
  return checked.filter(Boolean);
@@ -5400,7 +5400,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  video.addEventListener('timeupdate',()=>{if(video.currentTime>0)saveProgress()});video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);window.addEventListener('pagehide',saveProgress);
  document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
  document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
- window.sharafCinemaPlay=async(src,key,label,subtitleUrl='')=>{setSubtitle(null);await start(src,'archive:'+key,label,false);if(subtitleUrl){try{const response=await fetch(subtitleUrl);if(!response.ok)throw new Error('Subtitle unavailable');let body=await response.text();if(/\.srt(?:$|\?)/i.test(subtitleUrl)){body='WEBVTT\n\n'+body.replace(/^\d+\s*$/gm,'').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2');}subtitleObjectUrl=URL.createObjectURL(new Blob([body],{type:'text/vtt'}));const track=document.createElement('track');track.kind='subtitles';track.label=/\b(ar|ara|arabic)\b/i.test(subtitleUrl)?'العربية':'English / متاحة';track.srclang=/\b(ar|ara|arabic)\b/i.test(subtitleUrl)?'ar':'en';track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);track.track.mode='showing';setStatus('بدأ تشغيل الفيديو وتم تحميل ملف الترجمة.');}catch{setStatus('الفيديو يعمل، لكن تعذر تحميل ملف الترجمة من المصدر.',true)}}};
+ window.sharafCinemaPlay=async(src,key,label,subtitleUrl='')=>{setSubtitle(null);await start(src,'archive:'+key,label,false);if(subtitleUrl){try{const response=await fetch(subtitleUrl);if(!response.ok)throw new Error('Subtitle unavailable');let body=await response.text();if(/\.srt(?:$|\?)/i.test(subtitleUrl)){body='WEBVTT\n\n'+body.replace(/^\d+\s*$/gm,'').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2');}subtitleObjectUrl=URL.createObjectURL(new Blob([body],{type:'text/vtt'}));const track=document.createElement('track');track.kind='subtitles';track.label=/(^|[._-])(ar|ara|arabic)([._-]|$)/i.test(subtitleUrl)?'العربية':'English / متاحة';track.srclang=/(^|[._-])(ar|ara|arabic)([._-]|$)/i.test(subtitleUrl)?'ar':'en';track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);track.track.mode='showing';setStatus('بدأ تشغيل الفيديو وتم تحميل ملف الترجمة.');}catch{setStatus('الفيديو يعمل، لكن تعذر تحميل ملف الترجمة من المصدر.',true)}}};
 window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
 })();
 
