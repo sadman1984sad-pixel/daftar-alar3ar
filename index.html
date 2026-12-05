@@ -3199,7 +3199,7 @@ function cinemaFavs(){try{return JSON.parse(localStorage.getItem(CINEMA_FAV_KEY)
 function cinemaIsFav(id){return cinemaFavs().some(x=>x.id===id)}
 function cinemaToggleFav(item){let a=cinemaFavs();if(a.some(x=>x.id===item.id))a=a.filter(x=>x.id!==item.id);else a.unshift(item);localStorage.setItem(CINEMA_FAV_KEY,JSON.stringify(a.slice(0,500)));}
 function cinemaTrailerSearchUrl(item){return 'https://www.youtube.com/results?search_query='+encodeURIComponent((item.title||'')+' '+(item.year||'')+' official trailer') }
-function cinemaLegalSearchUrl(item){return 'https://www.justwatch.com/us/search?q='+encodeURIComponent((item.title||'')+' '+(item.year||'')) }
+function cinemaLegalSearchUrl(item){return 'https://www.justwatch.com/search?q='+encodeURIComponent((item.title||'')+' '+(item.year||'')) }
 function cinemaPosterArt(item){
  const title=String(item.title||'سينما شرف').replace(/[&<>"]/g,'');
  const year=String(item.year||'').replace(/[^0-9]/g,'');
