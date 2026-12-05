@@ -84,8 +84,8 @@
     v.onerror=()=>status('تعذر التشغيل. قد يكون المصدر متوقفاً أو يمنع CORS أو لا يدعم المتصفح صيغته.',true);
   }
   function switchTab(tab){
-    const discovery=document.querySelector('#cinema .cinema-discovery-card'),oldPlayer=document.querySelector('#cinema .cinema-player'),tv=$('cinemaLiveTV'),sources=$('cinemaTVSources');
-    if(discovery)discovery.hidden=tab==='live'||tab==='sources';if(oldPlayer)oldPlayer.hidden=tab==='live'||tab==='sources';if(tv)tv.hidden=tab!=='live';if(sources)sources.hidden=tab!=='sources';
+    const discovery=document.querySelector('#cinema .cinema-discovery-card'),oldPlayer=document.querySelector('#cinema .cinema-player'),tv=$('cinemaLiveTV'),sources=$('cinemaTVSources'),openFilms=$('sharafArchiveCinema171');
+    if(discovery)discovery.hidden=tab==='live'||tab==='sources';if(oldPlayer)oldPlayer.hidden=tab==='live'||tab==='sources';if(openFilms)openFilms.hidden=tab==='live'||tab==='sources';if(tv)tv.hidden=tab!=='live';if(sources)sources.hidden=tab!=='sources';
     document.querySelectorAll('[data-sharaf-cinema-tab]').forEach(b=>b.classList.toggle('active',b.dataset.sharafCinemaTab===tab));
     (tab==='live'?tv:tab==='sources'?sources:discovery)?.scrollIntoView({behavior:'smooth',block:'start'});
   }
