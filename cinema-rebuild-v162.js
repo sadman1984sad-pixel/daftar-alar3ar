@@ -64,7 +64,7 @@
     try{
      const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier),{cache:'no-store'});if(!r.ok)return null;
      const meta=await r.json(),m=meta.metadata||{},lic=String(m.licenseurl||m.license_url||d.licenseurl||'');
-     const allowed=/creativecommons\.org\/licenses\/(by|by-sa|by-nd)\/(2\.0|2\.5|3\.0|4\.0)|creativecommons\.org\/publicdomain\/(mark|zero)\/1\.0/i.test(lic);
+     const lowerLic=lic.toLowerCase();const allowed=lowerLic.includes('creativecommons.org/licenses/by/')||lowerLic.includes('creativecommons.org/licenses/by-sa/')||lowerLic.includes('creativecommons.org/licenses/by-nd/')||lowerLic.includes('creativecommons.org/publicdomain/mark/1.0')||lowerLic.includes('creativecommons.org/publicdomain/zero/1.0');
      if(!allowed)return null;
      const files=Array.isArray(meta.files)?meta.files:[];
      const vids=files.filter(f=>/\.(mp4|webm)$/i.test(f.name||'')&&!f.private&&/mpeg4|h\.264|webm|vp8|vp9|video/i.test(String(f.format||'')+' '+String(f.name||'')));
