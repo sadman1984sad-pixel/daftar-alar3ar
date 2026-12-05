@@ -2039,7 +2039,23 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 }
 </style>
 
-</head>
+<style id="sharaf-cinema-rebuild-v158">
+#cinema .cinema-redesign-hero{background:radial-gradient(ellipse at 78% 28%,#54211f 0%,#241516 38%,#09090b 78%)!important}
+#cinema .cinema-discovery-card{background:linear-gradient(150deg,#171514,#0b0b0d)!important;border-color:#80683f!important}
+#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cinema .cinema-card{display:flex;flex-direction:column;min-width:0;background:linear-gradient(160deg,#202126,#101115 72%,#090a0c)!important;border:1px solid #675438!important;box-shadow:0 8px 22px #0009!important}
+#cinema .cinema-card-poster{height:clamp(170px,54vw,245px)!important;object-fit:cover;background:#151515}
+#cinema .cinema-card-body{display:flex;flex:1;flex-direction:column;gap:5px;padding:11px!important}
+#cinema .cinema-card-body h3{font-size:14px!important;min-height:2.8em;line-height:1.5}
+#cinema .cinema-card-body p{font-size:11px!important;line-height:1.65}
+#cinema .cinema-card-actions{margin-top:auto;padding-top:7px}
+#cinema .cinema-card-watch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+#cinema .cinema-card-watch a{font-size:10px!important;text-align:center;padding:7px 4px!important}
+#cinema .cinema-card button[data-cinema-direct-play]{background:linear-gradient(135deg,#d5ad68,#98703b)!important;color:#100d08!important;font-weight:900;border-color:#f0d39d!important}
+#cinema .cinema-redesign-categories button.active{background:linear-gradient(135deg,#d5ad68,#98703b)!important;color:#120d07!important;border-color:#f0d39d!important}
+#cinema .cinema-source-note{margin:14px 12px}
+@media(min-width:700px){#cinema .cinema-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#cinema .cinema-card-poster{height:260px!important}}
+</style></head>
 <body>
 
 <div id="sharafV104OfflineNotice" role="status" aria-live="polite" hidden>
@@ -3646,16 +3662,19 @@ async function cinemaFetchPlayableArchive(query='',limit=18){
 async function cinemaLoadFeatured(){
  const status=$('cinemaStatus');
  if(cinemaType==='movie'){
-  renderCinema([]);
-  status.textContent='جارٍ التحقق من ملفات الفيديو المباشرة والتراخيص…';
+  const year=$('cinemaYear').value,genre=$('cinemaGenre').value;
+  const local=CINEMA_STARTER_LIBRARY.filter(x=>(!year||x.year===year)&&(!genre||((x.genres||'')+' '+(x.typeLabel||'')).toLowerCase().includes(genre.toLowerCase())));
+  renderCinema(local);
+  status.textContent='مكتبة شرف: '+local.length+' أفلام معروضة. جارٍ التحقق من مكتبة الأفلام المفتوحة لإضافة نسخ قابلة للتشغيل…';
+  cinemaResolveStarterPosters();
   try{
-   const playable=await cinemaFetchPlayableArchive('',18);
-   renderCinema(playable);
-   status.textContent=playable.length?'تُعرض '+playable.length+' أفلام بعد التحقق من ملف الفيديو المباشر والترخيص. اضغط «تشغيل داخل شرف».':'لم تتوفر حالياً ملفات فيديو مباشرة أمكن التحقق منها. أعد المحاولة لاحقاً.';
-  }catch(error){
-   renderCinema([]);
-   status.textContent='تعذر التحقق من مصادر التشغيل حالياً؛ لم نعرض أفلاماً غير مؤكدة. تحقق من الاتصال ثم أعد المحاولة.';
-  }
+   const verified=await Promise.all(CINEMA_PLAYABLE_SEEDS.map(seed=>cinemaVerifyArchiveRecord(seed)));
+   const playable=verified.filter(Boolean);
+   const merged=[...playable,...local.filter(x=>!playable.some(p=>p.title.toLowerCase()===x.title.toLowerCase()))];
+   const filtered=merged.filter(x=>(!year||x.year===year)&&(!genre||((x.genres||'')+' '+(x.typeLabel||'')).toLowerCase().includes(genre.toLowerCase())));
+   renderCinema(filtered);
+   status.textContent='مكتبة شرف تعرض '+filtered.length+' أعمال؛ منها '+playable.length+' أفلام مفتوحة تم التحقق من ملفات تشغيلها وترخيصها. بقية العناوين معلومات وروابط للمشاهدة الرسمية.';
+  }catch(error){status.textContent='مكتبة شرف تعرض '+local.length+' أفلام معلوماتية. تعذر التحقق من النسخ المفتوحة حالياً؛ أعد المحاولة لاحقاً.';}
   return;
  }
  status.textContent='جارٍ تحميل القائمة…';$('cinemaResults').innerHTML='';
@@ -3664,10 +3683,8 @@ async function cinemaLoadFeatured(){
    const r=await fetch('https://api.tvmaze.com/shows?page=0',{cache:'no-store'});if(!r.ok)throw Error('TVmaze');const data=await r.json();
    let items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
    const y=$('cinemaYear').value,g=$('cinemaGenre').value;items=items.filter(x=>(!y||x.year===y)&&(!g||(x.genres||'').toLowerCase().includes(g.toLowerCase())));
-   renderCinema(items);status.textContent=`تُعرض ${items.length} نتيجة من قاعدة بيانات المسلسلات.`;
-  }else{
-   status.textContent='اختر نوع البحث أو اكتب اسم العمل.';
-  }
+   renderCinema(items);status.textContent='تُعرض '+items.length+' نتيجة من قاعدة بيانات المسلسلات.';
+  }else{status.textContent='اكتب اسم الممثل أو المخرج للبحث.';}
  }catch(err){status.textContent='تعذر تحميل القائمة التلقائية الآن. تحقق من الاتصال وحاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">تعذر تحميل النتائج. يمكنك إعادة المحاولة عند توفر الاتصال.</div>';}
 }
 async function cinemaSearch(){
@@ -3676,15 +3693,34 @@ async function cinemaSearch(){
  if(!q){return cinemaLoadFeatured()}
  status.textContent='جارٍ البحث في المصادر المفتوحة…';$('cinemaResults').innerHTML='';
  try{let items=[];
- if(cinemaType==='series'){const r=await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.show||{};return{id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
- else if(cinemaType==='person'){const r=await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.person||{};return{id:'person-'+z.id,title:z.name||'—',year:z.country?.name||'',typeLabel:'شخصية فنية',description:z.birthday?'تاريخ الميلاد: '+z.birthday:'',image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
- else {items=await cinemaFetchPlayableArchive(q,20);}
- const genre=$('cinemaGenre').value,year=$('cinemaYear').value;if(genre)items=items.filter(x=>(x.genres||'').toLowerCase().includes(genre.toLowerCase()));if(year)items=items.filter(x=>x.year===year);renderCinema(items);status.textContent=`عُثر على ${items.length} نتيجة.`;
- }catch(err){status.textContent='تعذر الاتصال بمصدر المكتبة الآن. حاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">لم يتم تحميل النتائج.</div>';}
+ if(cinemaType==='series'){const r=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q));if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.show||{};return{id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
+ else if(cinemaType==='person'){const r=await fetch('https://api.tvmaze.com/search/people?q='+encodeURIComponent(q));if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.person||{};return{id:'person-'+z.id,title:z.name||'—',year:z.country?.name||'',typeLabel:'شخصية فنية',description:z.birthday?'تاريخ الميلاد: '+z.birthday:'',image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
+ else {
+  const local=CINEMA_STARTER_LIBRARY.filter(x=>(x.title+' '+x.year+' '+x.country+' '+x.genres).toLowerCase().includes(q.toLowerCase()));
+  const remote=await cinemaFetchPlayableArchive(q,12);
+  items=[...remote,...local.filter(x=>!remote.some(r=>r.title.toLowerCase()===x.title.toLowerCase()))];
+ }
+ const genre=$('cinemaGenre').value,year=$('cinemaYear').value;
+ if(genre)items=items.filter(x=>((x.genres||'')+' '+(x.typeLabel||'')).toLowerCase().includes(genre.toLowerCase()));
+ if(year)items=items.filter(x=>x.year===year);
+ renderCinema(items);
+ status.textContent=items.length?'عُثر على '+items.length+' نتيجة. تظهر علامة التشغيل فقط للنسخ التي تم التحقق من ترخيصها وملفها المباشر.':'لم نعثر على نتائج لهذا البحث. جرّب الاسم بالإنجليزية أو كلمة أقصر.';
+ }catch(err){status.textContent='تعذر الاتصال بمصدر المكتبة الآن. تُعرض مكتبة شرف الافتتاحية عند إعادة التحميل.';$('cinemaResults').innerHTML='<div class="news-item">لم يتم تحميل نتائج البحث. حاول مجدداً.</div>';}
 }
 $('cinemaSearchBtn')?.addEventListener('click',cinemaSearch);$('cinemaSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')cinemaSearch()});$('cinemaGenre')?.addEventListener('change',()=>cinemaSearch());$('cinemaYear')?.addEventListener('change',()=>cinemaSearch());
 document.querySelectorAll('[data-cinema-type]').forEach(b=>b.addEventListener('click',()=>{cinemaType=b.dataset.cinemaType;document.querySelectorAll('[data-cinema-type]').forEach(x=>x.classList.toggle('active',x===b));$('cinemaSearch').placeholder=cinemaType==='person'?'ابحث باسم الممثل أو المخرج…':'ابحث باسم العمل…';if(cinemaType==='favorites')cinemaSearch();else if(cinemaType==='person'){$('cinemaStatus').textContent='ابحث عن الممثلين والشخصيات الفنية.';$('cinemaResults').innerHTML='';}else{ $('cinemaSearch').value='';cinemaLoadFeatured();}}));
+document.querySelectorAll('[data-cinema-pick]').forEach(button=>button.addEventListener('click',()=>{
+ const genre=button.dataset.cinemaPick||'';
+ $('cinemaGenre').value=genre;
+ document.querySelectorAll('[data-cinema-pick]').forEach(x=>x.classList.toggle('active',x===button));
+ cinemaType='movie';
+ document.querySelectorAll('[data-cinema-type]').forEach(x=>x.classList.toggle('active',x.dataset.cinemaType==='movie'));
+ $('cinemaSearch').value='';
+ cinemaLoadFeatured();
+ $('cinemaResults')?.scrollIntoView({behavior:'smooth',block:'start'});
+}));
 cinemaLoadFeatured();
+cinemaResolveStarterPosters();
 // v155 direct playback for verified catalogue records.
 $('cinemaResults')?.addEventListener('click',e=>{
  const button=e.target.closest('[data-cinema-direct-play]');if(!button)return;
