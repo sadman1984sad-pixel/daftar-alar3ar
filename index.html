@@ -5644,9 +5644,9 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  const continueBox=document.getElementById('cinemaContinue');
  const readLast=()=>{try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null')}catch{return null}};
  const renderContinue=()=>{const last=readLast();if(!continueBox)return;if(!last?.src||!last?.key){continueBox.hidden=true;return;}continueBox.hidden=false;document.getElementById('cinemaContinueTitle').textContent=last.label||'آخر مشاهدة';const saved=readProgress()[last.progressKey];const stamp=saved?.time?'متابعة من '+Math.floor(saved.time/60)+' دقيقة تقريباً':'ابدأ من البداية';document.getElementById('cinemaContinueMeta').textContent=stamp+' · محفوظ على هذا الجهاز';};
- renderContinue();
  const setStatus=(message,isError=false)=>{status.textContent=message;status.classList.toggle('cinema-player-status-error',isError)};
  const readProgress=()=>{try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')}catch{return {}}};
+ renderContinue();
  const saveProgress=()=>{if(!currentKey||!Number.isFinite(video.currentTime))return;try{const all=readProgress();if(video.duration&&video.currentTime>=video.duration-3)delete all[currentKey];else all[currentKey]={time:video.currentTime,updated:Date.now()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));renderContinue();}catch{}};
  const loadHlsLibrary=()=>new Promise((resolve,reject)=>{if(window.Hls)return resolve(window.Hls);const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';script.async=true;script.onload=()=>window.Hls?resolve(window.Hls):reject(new Error('تعذر تهيئة مشغّل HLS.'));script.onerror=()=>reject(new Error('تعذر تحميل دعم بث HLS.'));document.head.appendChild(script);});
  const resetQuality=(hint)=>{if(qualitySelect){qualitySelect.innerHTML='<option value="-1">تلقائية — أفضل جودة متاحة</option>';qualitySelect.disabled=true;}if(qualityHint)qualityHint.textContent=hint||'يعتمد اختيار الجودة على خيارات مصدر الفيديو.';};
