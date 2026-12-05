@@ -84,23 +84,11 @@
  function installArchiveDiscovery(){
   if(typeof window.cinemaFetchPlayableArchive!=='function')return;
   window.cinemaFetchPlayableArchive=discoverArchive;
-  const oldLoad=window.cinemaLoadFeatured;
-  if(typeof oldLoad==='function'){
-   window.cinemaLoadFeatured=async function(){
-    if(window.cinemaType!=='movie'&&typeof window.cinemaType!=='undefined')return oldLoad();
-    const status=$('#cinemaStatus'),starter=window.CINEMA_SHARAF_FEATURED||[];
-    if(status)status.textContent='جارٍ البحث عن أفلام مجانية مرخّصة والتحقق من ملفات الفيديو…';
-    try{
-     const archive=await discoverArchive('',72);
-     const all=[...starter,...archive],seen=new Set(),items=all.filter(x=>{const k=(x.title||'').toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
-     if(typeof window.renderCinema==='function')window.renderCinema(items);
-     if(status)status.textContent='تم العثور على '+items.length+' عملاً قابلاً للفحص. التشغيل متاح فقط للملفات المباشرة التي اجتازت التحقق؛ قد تختلف النتائج حسب توفر الأرشيف والاتصال.';
-    }catch(e){
-     if(status)status.textContent='تعذر الاتصال بمكتبة Internet Archive الآن. الأعمال الخمسة الأساسية فقط متاحة حالياً؛ أعد المحاولة عند استقرار الاتصال.';
-    }
-   };
-   window.setTimeout(()=>window.cinemaLoadFeatured(),900);
-  }
+  // The original catalogue renderer and search handlers remain in place; only
+  // the source-discovery function is replaced with the broader verified query.
+  window.setTimeout(()=>{
+   if(typeof window.cinemaLoadFeatured==='function')window.cinemaLoadFeatured();
+  },900);
  }
  function boot(){
   if(!setupLayout())return false;
