@@ -3715,23 +3715,23 @@ function cinemaGenreMatches(item,genre){
 }
 
 async function cinemaLoadFeatured(){
- const status=$('cinemaStatus'),year=$('cinemaYear').value,genre=$('cinemaGenre').value;
+ const status=$('cinemaStatus'),year=$('cinemaYear').value,genre=$('cinemaGenre').value,hasYear=!!year&&year!=='0'&&year!=='all';
  if(cinemaType==='movie'){
   const starter=CINEMA_SHARAF_FEATURED.slice();
-  renderCinema(starter.filter(x=>(!year||x.year===year)&&cinemaGenreMatches(x,genre)));
+  renderCinema(starter.filter(x=>(!hasYear||x.year===year)&&cinemaGenreMatches(x,genre)));
   status.textContent='جارٍ تحميل مكتبة الأفلام المجانية والتحقق من الترخيص وملفات التشغيل…';
   try{
    const archive=await cinemaFetchPlayableArchive('',48);
    const merged=[...starter,...archive.filter(x=>!starter.some(s=>s.title.toLowerCase()===x.title.toLowerCase()))];
-   const yearFiltered=merged.filter(x=>!year||x.year===year);
+   const yearFiltered=merged.filter(x=>!hasYear||x.year===year);
    let filtered=yearFiltered.filter(x=>cinemaGenreMatches(x,genre));
    let note='';
    if(!filtered.length&&yearFiltered.length){filtered=yearFiltered;note=' — لم تتوفر بيانات نوع كافية، لذلك أظهرنا كل النتائج المتاحة بدلاً من صفحة فارغة.';}
-   if(!filtered.length&&!year){filtered=starter;note=' — تعذر تحميل المكتبة الخارجية مؤقتاً؛ هذه قائمة الأفلام المفتوحة المتاحة حالياً.';}
+   if(!filtered.length&&!hasYear){filtered=starter;note=' — تعذر تحميل المكتبة الخارجية مؤقتاً؛ هذه قائمة الأفلام المفتوحة المتاحة حالياً.';}
    renderCinema(filtered);
    status.textContent='مكتبة شرف: '+filtered.length+' عملاً مجانياً مرخصاً، منها '+filtered.filter(x=>!!x.playbackUrl).length+' أعمال لها ملف تشغيل مباشر تم التحقق منه.'+note;
   }catch(error){
-   const fallback=starter.filter(x=>!year||x.year===year);
+   const fallback=starter.filter(x=>!hasYear||x.year===year);
    renderCinema(fallback);
    status.textContent='تعذر الاتصال بمكتبة الأفلام المفتوحة. نعرض '+fallback.length+' أفلام مفتوحة مرخصة مع تشغيل مباشر؛ أعد المحاولة لاحقاً.';
   }
