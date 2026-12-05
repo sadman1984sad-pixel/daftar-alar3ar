@@ -61,7 +61,7 @@
       status('تعذر تحديث دليل القنوات التلقائي؛ بقيت القنوات الأساسية. يمكنك إعادة المحاولة لاحقاً أو فتح المصدر الرسمي.',true);
     }
   }
-  function youtubeId(url){try{const u=new URL(url);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(u.searchParams.get('v'))return u.searchParams.get('v');const m=u.pathname.match(/\/embed\/([^/]+)/);return m?m[1]:'';}catch{return '';}}
+  function youtubeId(url){try{const u=new URL(url);const hosts=['youtu.be','youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'];if(!hosts.includes(u.hostname.toLowerCase()))return '';if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(u.searchParams.get('v'))return u.searchParams.get('v');const m=u.pathname.match(/\\/embed\\/([^/]+)/);return m?m[1]:'';}catch{return '';}}
   function playChannel(c){
     if(!c)return;stopPlayer();$('cinemaTVNowTitle').textContent=c.name;$('cinemaTVNowMeta').textContent=c.lang+' · '+c.group;
     const u=safeUrl(c.url);if(!u){status('رابط القناة غير صالح.',true);return;}
