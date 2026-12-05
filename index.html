@@ -3160,7 +3160,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube · الإعلانات الرسمية</a>
  </div>
  <p class="hint">هذه روابط لمصادر خارجية مستقلة. توفر الفيلم وخيارات الترجمة والأسعار تختلف حسب البلد والاشتراك.</p>
-</div><div class="cinema-filter-row"><select id="cinemaGenre"><option value="">كل الأنواع</option><option>Action</option><option>Drama</option><option>Comedy</option><option>Thriller</option><option>Science-Fiction</option><option>Romance</option><option>Documentary</option><option>Animation</option></select><select id="cinemaYear"><option value="">كل السنوات (1980–2026)</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option></select></div>
+</div><div class="cinema-free-library-banner"><strong>مكتبة مجانية مرخّصة</strong> — نعرض الأفلام التي تسمح تراخيصها بإعادة المشاهدة والمشاركة، ونفعّل التشغيل داخل شرف فقط عند التحقق من ملف الفيديو والترخيص. قد لا تتضمن المكتبة أحدث الأفلام التجارية أو المسلسلات المحمية بحقوق البث.</div><div class="cinema-filter-row"><select id="cinemaGenre" aria-label="تصنيف الأفلام"><option value="">كل الأنواع</option><option value="action">حركة ومغامرة</option><option value="drama">دراما</option><option value="comedy">كوميديا</option><option value="thriller">تشويق وغموض</option><option value="science fiction">خيال علمي وفانتازيا</option><option value="romance">رومانسي</option><option value="documentary">وثائقي</option><option value="animation">رسوم متحركة</option></select><select id="cinemaYear"><option value="">كل السنوات (1980–2026)</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option></select></div>
       <p class="hint" id="cinemaStatus" aria-live="polite">ابحث عن فيلم أو مسلسل أو شخصية سينمائية. تتوفر بيانات الأعمال بحسب تغطية المصادر المفتوحة.</p>
       <section class="cinema-continue" id="cinemaContinue" hidden aria-label="متابعة المشاهدة"><div class="cinema-continue-copy"><span>▶ متابعة المشاهدة</span><strong id="cinemaContinueTitle"></strong><small id="cinemaContinueMeta">آخر عمل شاهدته</small></div><div class="cinema-continue-actions"><button type="button" id="cinemaContinuePlay">متابعة</button><button type="button" class="secondary" id="cinemaContinueClear">إزالة</button></div></section>
       <div id="cinemaResults" class="cinema-grid"></div>
@@ -3671,15 +3671,29 @@ async function cinemaVerifyArchiveRecord(record){
   return {id:'playable-'+record.id,title:m.title||record.title||record.id,year:String(m.year||record.year||'').slice(0,4),typeLabel:'فيلم مجاني مرخّص',genres:genreText||'Public Domain, Open Film',description:'نسخة فيديو مباشرة من Internet Archive؛ تم التحقق من ملف الفيديو وبيانات الترخيص قبل إظهار زر التشغيل.',image:'https://archive.org/services/img/'+encodeURIComponent(record.id),source:'Internet Archive',url:'https://archive.org/details/'+encodeURIComponent(record.id),playbackUrl:first.url,playbackOptions,subtitles,license:m.licenseurl||m.license_url||m.rights||'Open license',duration:runtime};
  }catch{return null}
 }
-async function cinemaFetchPlayableArchive(query='',limit=30){
+async function cinemaFetchPlayableArchive(query='',limit=36){
  const clean=String(query||'').replace(/[^a-zA-Z0-9\u0600-\u06FF\s'-]/g,' ').replace(/\s+/g,' ').trim().slice(0,90);
- const expression=clean?'mediatype:movies AND title:('+clean+')':'mediatype:movies';
- const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent(expression)+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&sort[]='+encodeURIComponent('downloads desc')+'&rows='+(clean?80:300)+'&page=1&output=json';
- const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('تعذر الاتصال بمكتبة الأفلام المفتوحة.');
- const docs=(await response.json()).response?.docs||[],results=[],seen=new Set();
- for(let i=0;i<docs.length&&results.length<limit;i+=10){
-  const batch=await Promise.all(docs.slice(i,i+10).map(d=>cinemaVerifyArchiveRecord({id:d.identifier,title:d.title,year:d.year})));
-  for(const item of batch.filter(Boolean)){if(!seen.has(item.id)){seen.add(item.id);results.push(item)}}
+ const licenseQueries=[
+  'mediatype:movies AND (licenseurl:*creativecommons.org/licenses/by/4.0* OR licenseurl:*creativecommons.org/licenses/by/3.0* OR licenseurl:*creativecommons.org/licenses/by/2.5* OR licenseurl:*creativecommons.org/licenses/by-sa* OR licenseurl:*creativecommons.org/licenses/by-nd* OR licenseurl:*creativecommons.org/publicdomain*)',
+  'mediatype:movies AND licenseurl:*creativecommons.org*',
+  'mediatype:movies AND licenseurl:*publicdomain*'
+ ];
+ const searches=licenseQueries.map(expression=>clean?'('+expression+') AND title:('+clean+')':expression);
+ const requests=await Promise.all(searches.map(async q=>{
+  const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&sort[]='+encodeURIComponent('downloads desc')+'&rows=120&page=1&output=json';
+  const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('تعذر الاتصال بمكتبة الأفلام المفتوحة.');
+  return (await response.json()).response?.docs||[];
+ }));
+ const docs=[],seenIds=new Set();
+ for(const list of requests)for(const d of list){if(d.identifier&&!seenIds.has(d.identifier)){seenIds.add(d.identifier);docs.push(d)}}
+ const results=[],seenTitles=new Set();
+ for(let i=0;i<docs.length&&results.length<limit;i+=12){
+  const batch=await Promise.all(docs.slice(i,i+12).map(d=>cinemaVerifyArchiveRecord({id:d.identifier,title:d.title,year:d.year})));
+  for(const item of batch.filter(Boolean)){
+   const key=item.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+   if(!seenTitles.has(key)){seenTitles.add(key);results.push(item)}
+  }
  }
  return results.slice(0,limit);
 }
@@ -3688,7 +3702,7 @@ function cinemaGenreMatches(item,genre){
  const text=String([item.genres,item.description,item.typeLabel].join(' ')).toLowerCase();
  const groups={
   action:['action','adventure','war','western','martial','قتال','حركة','مغامرة','حرب'],
-  drama:['drama','romance','family','دراما','رومانسي','عائلي'],
+  drama:['drama','family','دراما','عائلي'],
   comedy:['comedy','humor',' كوميديا','كوميدي'],
   thriller:['thriller','mystery','crime','suspense','تشويق','غموض','جريمة'],
   'science fiction':['science fiction','sci-fi','fantasy','خيال علمي','فانتازيا'],
@@ -3701,22 +3715,25 @@ function cinemaGenreMatches(item,genre){
 }
 
 async function cinemaLoadFeatured(){
- const status=$('cinemaStatus'),year=$('cinemaYear').value,genre=$('cinemaGenre').value;
+ const status=$('cinemaStatus'),year=$('cinemaYear').value,genre=$('cinemaGenre').value,hasYear=!!year&&year!=='0'&&year!=='all';
  if(cinemaType==='movie'){
-  const starter=CINEMA_SHARAF_FEATURED.filter(x=>(!year||year==='0'||year==='all'||x.year===year)&&cinemaGenreMatches(x,genre));
-  renderCinema(starter);
-  status.textContent='جارٍ توسيع المكتبة المجانية والتحقق من تراخيص وملفات التشغيل…';
+  const starter=CINEMA_SHARAF_FEATURED.slice();
+  renderCinema(starter.filter(x=>(!hasYear||x.year===year)&&cinemaGenreMatches(x,genre)));
+  status.textContent='جارٍ تحميل مكتبة الأفلام المجانية والتحقق من الترخيص وملفات التشغيل…';
   try{
-   const archive=await cinemaFetchPlayableArchive('',36);
+   const archive=await cinemaFetchPlayableArchive('',48);
    const merged=[...starter,...archive.filter(x=>!starter.some(s=>s.title.toLowerCase()===x.title.toLowerCase()))];
-   const yearFiltered=merged.filter(x=>!year||year==='0'||year==='all'||x.year===year);
+   const yearFiltered=merged.filter(x=>!hasYear||x.year===year);
    let filtered=yearFiltered.filter(x=>cinemaGenreMatches(x,genre));
-   let categoryNote='';
-   if(genre&&!filtered.length&&!year){filtered=yearFiltered;categoryNote=' لم تتوفر بيانات نوع كافية لبعض المواد، لذلك أظهرنا المكتبة العامة بدلاً من ترك النتائج فارغة.';}
+   let note='';
+   if(!filtered.length&&yearFiltered.length){filtered=yearFiltered;note=' — لم تتوفر بيانات نوع كافية، لذلك أظهرنا كل النتائج المتاحة بدلاً من صفحة فارغة.';}
+   if(!filtered.length&&!hasYear){filtered=starter;note=' — تعذر تحميل المكتبة الخارجية مؤقتاً؛ هذه قائمة الأفلام المفتوحة المتاحة حالياً.';}
    renderCinema(filtered);
-   status.textContent='مكتبة شرف: '+filtered.length+' عملاً مجانياً مع ملفات تشغيل مباشرة وبيانات ترخيص معلنة من المصدر.'+categoryNote+' اختر عملاً واضغط تشغيل.';
+   status.textContent='مكتبة شرف: '+filtered.length+' عملاً مجانياً مرخصاً، منها '+filtered.filter(x=>!!x.playbackUrl).length+' أعمال لها ملف تشغيل مباشر تم التحقق منه.'+note;
   }catch(error){
-   status.textContent='تعذر تحديث مكتبة Internet Archive الآن. نعرض '+starter.length+' أعمال افتتاحية مرخّصة؛ أعد المحاولة لاحقاً.';
+   const fallback=starter.filter(x=>!hasYear||x.year===year);
+   renderCinema(fallback);
+   status.textContent='تعذر الاتصال بمكتبة الأفلام المفتوحة. نعرض '+fallback.length+' أفلام مفتوحة مرخصة مع تشغيل مباشر؛ أعد المحاولة لاحقاً.';
   }
   return;
  }
@@ -3724,9 +3741,9 @@ async function cinemaLoadFeatured(){
  try{
   if(cinemaType==='series'){
    const r=await fetch('https://api.tvmaze.com/shows?page=0',{cache:'no-store'});if(!r.ok)throw Error('TVmaze');const data=await r.json();
-   let items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل · معلومات فقط',genres:(z.genres||[]).join(', '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
+   let items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل · بيانات فقط',genres:(z.genres||[]).join(', '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
    const y=$('cinemaYear').value,g=$('cinemaGenre').value;items=items.filter(x=>(!y||x.year===y)&&cinemaGenreMatches(x,g));
-   renderCinema(items);status.textContent='تُعرض '+items.length+' بطاقة معلومات للمسلسلات؛ لا يظهر زر التشغيل إلا للمحتوى المرخّص ذي الملف المباشر.';
+   renderCinema(items);status.textContent='تُعرض '+items.length+' نتيجة معلوماتية للمسلسلات؛ لا يظهر زر تشغيل إلا لمحتوى مرخص متاح مباشرة.';
   }else{status.textContent='اكتب اسم الممثل أو المخرج للبحث.';}
  }catch(err){status.textContent='تعذر تحميل القائمة التلقائية الآن. تحقق من الاتصال وحاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">تعذر تحميل النتائج. يمكنك إعادة المحاولة عند توفر الاتصال.</div>';}
 }
