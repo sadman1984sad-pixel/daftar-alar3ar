@@ -102,3 +102,5 @@
  #cinema .cinema-player-subtitle{padding-inline:0!important}
  #cinema .cinema-player-subtitle input[type=file]{font-size:12px!important}
 }
+
+#cinemaLiveTV .sh-tv-now a{display:inline-flex!important;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border-radius:10px;background:#8b1724;color:#fff!important;text-decoration:none!important;font-weight:800;white-space:normal;text-align:center}
