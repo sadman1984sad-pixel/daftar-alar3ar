@@ -3264,7 +3264,7 @@ async function cinemaFindPlayableArchive(q=''){
    const videos=files.filter(file=>{
     const name=String(file.name||'');
     const format=String(file.format||'');
-    return /\.(mp4|webm|ogv)$/i.test(name)&&!file.private&&!file.source?.includes('original')?false:/\.(mp4|webm|ogv)$/i.test(name)&&!file.private&&/(mpeg4|h\.264|webm|ogg video|video)/i.test(format+' '+name);
+    return /\.(mp4|webm|ogv)$/i.test(name)&&!file.private&&/(mpeg4|h\.264|webm|ogg video|video)/i.test(format+' '+name);
    });
    if(!videos.length)return null;
    const sources=videos.map(file=>{
