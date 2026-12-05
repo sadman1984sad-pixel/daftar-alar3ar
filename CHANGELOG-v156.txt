@@ -1,0 +1,25 @@
+Sharaf Platform — v156
+Date: 2026-12-05
+Base: current main v153, preserving all existing platform sections and current Cinema Sharaf styling.
+
+Cinema Sharaf improvements:
+- Keep the independent dark cinematic identity and existing catalogue, favorites, search, trailer/provider references, and in-section player.
+- Verify Internet Archive item licensing and direct video files before offering a work for in-section playback.
+- Detect all available MP4/WebM versions for a verified work and expose a separate quality selector in the player, ordered by resolution and file size.
+- Keep HLS adaptive quality selection for streams that expose multiple HLS levels.
+- Detect Arabic and English VTT/SRT subtitle files attached to an open-licensed source; convert SRT captions to WebVTT for browser playback.
+- Add a source-subtitle selector alongside the existing local Arabic/English VTT upload controls.
+- Route catalogue cards, licensed-library results, and title-based licensed matches through the same in-section player API.
+- Keep the test clip, fullscreen playback, resume position, and local subtitle support.
+- Expand recognized unchanged-use licences to include CC BY-ND alongside CC BY, CC BY-SA, and public-domain/CC0 declarations.
+- Update the service-worker cache namespace to v156.
+
+Rights and availability:
+- Only offer full-video playback when the source declares a recognized open licence/public-domain status and exposes a direct video file.
+- Commercial copyrighted works without an authorized open copy remain discoverable through official-provider/search references; no DRM bypass, pirated sources, or unofficial streams are added.
+- Automatic speech translation is not included; Arabic/English subtitle choices are shown only when subtitle files exist, with local VTT upload still available.
+
+Validation:
+- All 15 inline JavaScript blocks passed syntax compilation.
+- New player controls and IDs are present and unique.
+- Actual network/codec playback and subtitle synchronization still require a real Android-device test; host CORS, file availability, and codec support can vary.
