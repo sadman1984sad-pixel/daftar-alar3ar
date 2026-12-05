@@ -69,11 +69,11 @@ function sparql(q){
  const type=kind==='movie'?'Q11424':'Q5398426',term=q.trim().replace(/["\\]/g,' ').slice(0,90);
  const labelFilter=term?'FILTER(CONTAINS(LCASE(STR(?filmLabel)),LCASE("'+term+'")))':'';
  const year=$('shgcYear')?.value||'',country=$('shgcCountry')?.value||'',genre=$('shgcGenre')?.value||'';
- const yearFilter=year==='classic'?'FILTER(YEAR(?date)<1980)':(/^\\d{4}$/.test(year)?'FILTER(YEAR(?date)='+year+')':'');
- const countryTerms={'مصر':'Egypt','الهند':'India','كوريا':'Korea','اليابان':'Japan','تركيا':'Turkey','فرنسا':'France','الولايات المتحدة':'United States','الصين':'China','بريطانيا':'United Kingdom','ألمانيا':'Germany','إيطاليا':'Italy','إسبانيا':'Spain','روسيا':'Russia'};
- const genreTerms={'أكشن':'action','دراما':'drama','كوميديا':'comedy','تشويق':'thriller','خيال علمي':'science fiction','رومانسي':'romance','وثائقي':'documentary','رسوم متحركة':'animation','مغامرة':'adventure','تاريخي':'historical','رعب':'horror'};
- const countryFilter=country?'FILTER(CONTAINS(LCASE(STR(?countryLabel)),LCASE("'+(countryTerms[country]||country)+'")))':'';
- const genreFilter=genre?'FILTER(CONTAINS(LCASE(STR(?genreLabel)),LCASE("'+(genreTerms[genre]||genre)+'")))':'';
+ const yearFilter=year==='classic'?'FILTER(YEAR(?date)<1980)':(/^\d{4}$/.test(year)?'FILTER(YEAR(?date)='+year+')':'');
+ const countryTerms={'مصر':'egypt|مصر','الهند':'india|الهند','كوريا':'korea|كوريا','اليابان':'japan|اليابان','تركيا':'turkey|türkiye|تركيا','فرنسا':'france|فرنسا','الولايات المتحدة':'united states|usa|أمريكا|الولايات المتحدة','الصين':'china|الصين','بريطانيا':'united kingdom|uk|britain|المملكة المتحدة','ألمانيا':'germany|ألمانيا','إيطاليا':'italy|إيطاليا','إسبانيا':'spain|إسبانيا','روسيا':'russia|روسيا'};
+ const genreTerms={'أكشن':'action|أكشن','دراما':'drama|دراما','كوميديا':'comedy|كوميديا','تشويق':'thriller|mystery|تشويق|غموض','خيال علمي':'science fiction|sci.?fi|خيال علمي','رومانسي':'romance|romantic|رومانسي','وثائقي':'documentary|وثائقي','رسوم متحركة':'animation|animated|رسوم متحركة','مغامرة':'adventure|مغامرة','تاريخي':'historical|history|تاريخي','رعب':'horror|رعب'};
+ const countryFilter=country?'FILTER(REGEX(LCASE(STR(?countryLabel)),"'+(countryTerms[country]||country)+'"))':'';
+ const genreFilter=genre?'FILTER(REGEX(LCASE(STR(?genreLabel)),"'+(genreTerms[genre]||genre)+'"))':'';
  return 'SELECT ?film ?filmLabel (SAMPLE(?date) AS ?date) (SAMPLE(?poster) AS ?poster) (SAMPLE(?countryLabel) AS ?countryLabel) (SAMPLE(?genreLabel) AS ?genreLabel) WHERE { ?film wdt:P31 wd:'+type+'; wdt:P577 ?date. OPTIONAL {?film wdt:P18 ?poster.} OPTIONAL {?film wdt:P495 ?country.} OPTIONAL {?film wdt:P136 ?genre.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en,fr,tr,hi,ko,ja,zh,ru". } '+labelFilter+' '+yearFilter+' '+countryFilter+' '+genreFilter+' } GROUP BY ?film ?filmLabel ORDER BY DESC(?date) LIMIT 500';
 }
 async function fetchRows(q,signal){
