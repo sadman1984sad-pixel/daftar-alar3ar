@@ -93,14 +93,6 @@
  function boot(){
   if(!setupLayout())return false;
   installArchiveDiscovery();
-  const search=$('#cinemaSearch'),searchBtn=$('#cinemaSearchBtn'),status=$('#cinemaStatus');
-  if(searchBtn&&!searchBtn.dataset.shc162){searchBtn.dataset.shc162='1';searchBtn.addEventListener('click',async()=>{
-   const q=search?.value.trim();if(!q)return;
-   if(window.cinemaType!=='movie')return;
-   if(status)status.textContent='جارٍ البحث عن '+q+' في أرشيف الأفلام المرخّصة…';
-   try{const items=await discoverArchive(q,48);if(typeof window.renderCinema==='function')window.renderCinema(items);if(status)status.textContent=items.length+' نتيجة لها ملفات فيديو وترخيص مفتوح.';}
-   catch(e){if(status)status.textContent='تعذر إكمال البحث الآن؛ تحقق من الاتصال وحاول لاحقاً.';}
-  });}
   return true;
  }
  let tries=0;const timer=setInterval(()=>{tries++;if(boot()||tries>35)clearInterval(timer);},250);
