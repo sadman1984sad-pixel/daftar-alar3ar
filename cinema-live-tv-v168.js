@@ -69,7 +69,7 @@
     if(/\.(m3u8|mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){ $('cinemaTVUrl').value=u.href; $('cinemaTVCustomName').value=c.name; playDirect(); return; }
     const id=youtubeId(u.href);
     if(id){frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';stage.dataset.mode='frame';status('مشغل YouTube الرسمي داخل القسم إذا كان التضمين متاحاً.');return;}
-    stage.dataset.mode='empty';status('هذه الجهة لا توفر تضميناً مؤكداً داخل شرف. افتح البث من زر «فتح المصدر الرسمي»؛ لن نعرض صفحة محظورة داخل المشغل كأنها بث مباشر.');
+    stage.dataset.mode='empty';status('هذا الناشر لا يسمح بتضمين البث داخل شرف. جارٍ فتح صفحة البث الرسمية خارج المشغل.');try{const win=window.open(u.href,'_blank','noopener,noreferrer');if(!win)status('منع المتصفح فتح نافذة جديدة. استخدم زر «فتح المصدر الرسمي» أسفل اسم القناة.',true);}catch{status('استخدم زر «فتح المصدر الرسمي» لفتح البث لدى الناشر.',true);}
   }
   async function loadHls(){if(window.Hls)return window.Hls;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});return window.Hls;}
   async function playDirect(){
