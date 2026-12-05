@@ -3730,7 +3730,7 @@ async function cinemaFetchPlayableArchive(query='',limit=36){
 }
 async function cinemaFetchWikidataFilms(query='film',limit=30){
  const term=String(query||'film').trim().slice(0,100)||'film';
- const language=/[\\u0600-\\u06FF]/.test(term)?'ar':'en';
+ const language=/[\u0600-\u06FF]/.test(term)?'ar':'en';
  const api='https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term)+'&language='+language+'&uselang='+language+'&type=item&limit='+Math.min(50,Math.max(1,limit))+'&format=json&origin=*';
  const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});
  if(!response.ok)throw new Error('Wikidata search unavailable');
@@ -3742,7 +3742,7 @@ async function cinemaFetchWikidataFilms(query='film',limit=30){
  try{const detail=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(ids.join('|'))+'&props=claims&format=json&origin=*',{cache:'no-store'});if(detail.ok)entities=(await detail.json()).entities||{};}catch{}
  return hits.map(hit=>{
   const claims=entities[hit.id]?.claims||{},date=claims.P577?.[0]?.mainsnak?.datavalue?.value?.time||'';
-  const year=(String(date).match(/[+-](\\d{4})-/)||[])[1]||'',file=claims.P18?.[0]?.mainsnak?.datavalue?.value||'';
+  const year=(String(date).match(/[+-](\d{4})-/)||[])[1]||'',file=claims.P18?.[0]?.mainsnak?.datavalue?.value||'';
   const image=typeof file==='string'?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=500':'';
   return {id:'wd-'+hit.id,title:hit.label||hit.id,year,typeLabel:'بيانات فيلم · معلومات تعريفية',genres:'فيلم',description:String(hit.description||'بيانات تعريفية من ويك بيانات').slice(0,240),image,source:'Wikidata',url:'https://www.wikidata.org/wiki/'+hit.id,raw:entities[hit.id]||{}};
  });
