@@ -2080,6 +2080,54 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 </style>  <link rel="stylesheet" href="./cinema-live-tv-v160.css?v=160">
   <script src="./cinema-live-tv-v160.js?v=160" defer></script>
 <link rel="stylesheet" href="./cinema-rebuild-v162.css?v=164">
+
+<style id="sharaf-cinema-mobile-hotfix-v166">
+/* Mobile repair: keep subtitle controls full-width and prevent vertical letter wrapping. */
+#cinema .cinema-player-subtitle,
+#cinema .cinema-player-quality,
+#cinema .cinema-player-pick,
+#cinema .cinema-player-online{display:block!important;width:100%;min-width:0;max-width:100%}
+#cinema .cinema-player-subtitle .cinema-search-row,
+#cinema .cinema-player-quality .cinema-search-row,
+#cinema .cinema-player-pick .cinema-search-row,
+#cinema .cinema-player-online .cinema-search-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:7px!important;width:100%!important;min-width:0!important;margin:10px 0!important
+}
+#cinema .cinema-player-subtitle label,
+#cinema .cinema-player-quality label,
+#cinema .cinema-player-pick label,
+#cinema .cinema-player-online label{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+ writing-mode:horizontal-tb!important;transform:none!important;line-height:1.7!important
+}
+#cinema .cinema-player-subtitle input[type=file],
+#cinema .cinema-player-subtitle select,
+#cinema .cinema-player-quality select,
+#cinema .cinema-player-online input,
+#cinema .cinema-player-pick input{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;white-space:normal!important
+}
+#cinema .cinema-player-subtitle>label:first-child{margin-bottom:12px!important;font-size:17px!important}
+#cinema .cinema-player-subtitle .hint{display:block;width:100%;line-height:1.8;overflow-wrap:anywhere}
+#cinema .sh-tv-stage iframe{display:none!important}
+#cinema .sh-tv-stage[data-mode="frame"] iframe{display:block!important}
+#cinema .sh-tv-stage video{display:none!important}
+#cinema .sh-tv-stage[data-mode="video"] video{display:block!important}
+#cinema .sh-tv-stage[data-mode="empty"] iframe,
+#cinema .sh-tv-stage[data-mode="empty"] video{display:none!important}
+#cinema .sh-tv-stage[data-mode="empty"] .sh-tv-placeholder{display:flex!important}
+#cinema .sh-tv-stage[data-mode="frame"] .sh-tv-placeholder,
+#cinema .sh-tv-stage[data-mode="video"] .sh-tv-placeholder{display:none!important}
+@media(max-width:600px){
+ #cinema .cinema-player{margin:12px 0!important;padding:12px!important;overflow:hidden!important}
+ #cinema .cinema-player-subtitle{width:100%!important;min-width:0!important}
+ #cinema .cinema-player-subtitle *{max-width:100%;box-sizing:border-box}
+}
+</style>
+
 </head>
 <body>
 
