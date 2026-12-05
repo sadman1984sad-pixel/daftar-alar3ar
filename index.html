@@ -3232,12 +3232,49 @@ const CINEMA_STARTER_LIBRARY=[
  {id:'starter-shawshank',title:'The Shawshank Redemption',year:'1994',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'دراما',description:'قصة صداقة وأمل وصمود داخل السجن.',image:'',source:'مكتبة شرف الافتتاحية'},
  {id:'starter-dune2',title:'Dune: Part Two',year:'2024',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'استكمال ملحمة أراكيس وصراع القوى على مستقبل الكوكب.',image:'',source:'مكتبة شرف الافتتاحية'}
 ];
+async function cinemaResolveStarterPosters(){
+ const terms={
+  'starter-message':'The Message 1976 film',
+  'starter-theeb':'Theeb 2014 film',
+  'starter-omar':'Omar 2013 film',
+  'starter-wadjda':'Wadjda 2012 film',
+  'starter-blue-elephant':'The Blue Elephant 2014 film',
+  'starter-casablanca':'Casablanca 1942 film',
+  'starter-inception':'Inception 2010 film',
+  'starter-interstellar':'Interstellar 2014 film',
+  'starter-shawshank':'The Shawshank Redemption 1994 film',
+  'starter-dune2':'Dune Part Two 2024 film'
+ };
+ try{
+  const found=await Promise.all(Object.entries(terms).map(async([id,term])=>{
+   const url='https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term)+'&language=en&uselang=en&type=item&limit=5&format=json&origin=*';
+   const r=await fetch(url,{cache:'no-store'});if(!r.ok)return null;
+   const j=await r.json();const hit=(j.search||[]).find(x=>/film|movie/i.test(x.description||''));
+   return hit?{id,qid:hit.id}:null;
+  }));
+  const ids=found.filter(Boolean);
+  if(!ids.length)return;
+  const url='https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+ids.map(x=>x.qid).join('|')+'&props=claims&format=json&origin=*';
+  const response=await fetch(url,{cache:'no-store'});if(!response.ok)return;
+  const data=await response.json();let changed=false;
+  for(const entry of ids){
+   const claim=data.entities?.[entry.qid]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+   const item=CINEMA_STARTER_LIBRARY.find(x=>x.id===entry.id);
+   if(item&&typeof claim==='string'&&claim.trim()){
+    item.image='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(claim)+'?width=600';
+    changed=true;
+   }
+  }
+  if(changed&&cinemaType==='movie'&&cinemaLastResults.some(x=>String(x.id).startsWith('starter-')))renderCinema(cinemaLastResults);
+ }catch(e){/* local Sharaf poster art remains visible when Wikimedia is unavailable */}
+}
 async function cinemaLoadFeatured(){
  const status=$('cinemaStatus');
  if(cinemaType==='movie'){
   // Render the bundled catalogue first: the cinema must never depend on an external API to show films.
   renderCinema(CINEMA_STARTER_LIBRARY);
-  status.textContent='تظهر الآن مكتبة شرف الافتتاحية. جارٍ محاولة جلب أفلام إضافية…';
+  cinemaResolveStarterPosters();
+  status.textContent='تظهر الآن مكتبة شرف الافتتاحية. جارٍ محاولة جلب أغلفة أصلية من ويكيميديا وأفلام إضافية…';
   try{
    const liveItems=await Promise.race([
     cinemaFetchMovies(),
