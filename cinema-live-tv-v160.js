@@ -31,7 +31,7 @@
     try{
       const response=await fetch('https://broadcastatlas.com/official.m3u',{cache:'no-store'});
       if(!response.ok)throw new Error('HTTP '+response.status);
-      const playlist=await response.text(),lines=playlist.split(/\\r?\\n/),parsed=[];
+      const playlist=await response.text(),lines=playlist.split(String.fromCharCode(10)),parsed=[];
       let meta='';
       const category=value=>{
         const x=String(value||'').toLowerCase();
