@@ -3205,11 +3205,12 @@ function renderCinema(items){
 }
 async function cinemaFetchMovies(){
  const year=$('cinemaYear').value,genre=$('cinemaGenre').value;
- const minYear=year?Number(year):new Date().getFullYear()-2;
+ const minYear=year?Number(year):1900;
  const genreFilter=genre?`?item wdt:P136/wdt:P279* ?genre . ?genre rdfs:label ?genreLabel . FILTER(LANG(?genreLabel)="en") FILTER(CONTAINS(LCASE(?genreLabel), "${genre.toLowerCase().replace(/[^a-z-]/g,'')}"))`:'';
- const query=`SELECT DISTINCT ?item ?itemLabel ?date ?image ?description WHERE {
+ const query=`SELECT DISTINCT ?item ?itemLabel ?date ?poster ?image ?description WHERE {
  ?item wdt:P31/wdt:P279* wd:Q11424; wdt:P577 ?date .
  FILTER(YEAR(?date) >= ${minYear} && YEAR(?date) <= ${new Date().getFullYear()+1})
+ OPTIONAL { ?item wdt:P3383 ?poster . }
  OPTIONAL { ?item wdt:P18 ?image . }
  OPTIONAL { ?item schema:description ?description . FILTER(LANG(?description)="en") }
  ${genreFilter}
@@ -3217,7 +3218,7 @@ async function cinemaFetchMovies(){
 } ORDER BY DESC(?date) LIMIT 60`;
  const url='https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(query);
  const r=await fetch(url,{headers:{Accept:'application/sparql-results+json'},cache:'no-store'});if(!r.ok)throw Error('Wikidata SPARQL');
- const j=await r.json();return (j.results?.bindings||[]).map((b,i)=>({id:'wd-'+b.item.value.split('/').pop(),title:b.itemLabel?.value||'فيلم',year:(b.date?.value||'').slice(0,4),typeLabel:'فيلم',description:b.description?.value||'فيلم سينمائي؛ افتح التفاصيل للاطلاع على البيانات المتاحة.',image:b.image?.value||'',url:b.item.value,source:'Wikidata',raw:{}}));
+ const j=await r.json();return (j.results?.bindings||[]).map(b=>({id:'wd-'+b.item.value.split('/').pop(),title:b.itemLabel?.value||'فيلم',year:(b.date?.value||'').slice(0,4),typeLabel:'فيلم',description:b.description?.value||'فيلم سينمائي؛ افتح التفاصيل للاطلاع على البيانات المتاحة.',image:b.poster?.value||b.image?.value||'',url:b.item.value,source:'Wikidata',raw:{}}));
 }
 // Curated starter library: keeps Cinema useful when public metadata APIs are unavailable.
 const CINEMA_STARTER_LIBRARY=[
@@ -3258,7 +3259,7 @@ async function cinemaResolveStarterPosters(){
   const response=await fetch(url,{cache:'no-store'});if(!response.ok)return;
   const data=await response.json();let changed=false;
   for(const entry of ids){
-   const claim=data.entities?.[entry.qid]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+   const claims=data.entities?.[entry.qid]?.claims||{};const claim=claims.P3383?.[0]?.mainsnak?.datavalue?.value||claims.P18?.[0]?.mainsnak?.datavalue?.value;
    const item=CINEMA_STARTER_LIBRARY.find(x=>x.id===entry.id);
    if(item&&typeof claim==='string'&&claim.trim()){
     item.image='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(claim)+'?width=600';
@@ -3281,10 +3282,10 @@ async function cinemaLoadFeatured(){
     new Promise((_,reject)=>setTimeout(()=>reject(new Error('Cinema metadata timeout')),9000))
    ]);
    if(Array.isArray(liveItems)&&liveItems.length){
-    const withPosters=liveItems.filter(item=>item.image&&/^https?:\/\//i.test(item.image));
-    const merged=[...CINEMA_STARTER_LIBRARY,...withPosters].slice(0,60);
+    const merged=[...CINEMA_STARTER_LIBRARY,...liveItems].filter((item,index,all)=>all.findIndex(x=>x.id===item.id)===index).slice(0,60);
     renderCinema(merged);
-    status.textContent='تُعرض '+merged.length+' فيلماً؛ أضيفت '+withPosters.length+' نتيجة خارجية ذات صورة، وتبقى مكتبة شرف ظاهرة دائماً.';
+    const realPosters=merged.filter(item=>item.image&&/^https?:\/\//i.test(item.image)).length;
+    status.textContent='تُعرض '+merged.length+' فيلماً داخل سينما شرف؛ '+realPosters+' منها لها صور من المصدر، وتظهر بطاقة فنية بديلة عند غياب الملصق.';
    }else{
     status.textContent=`تُعرض أفلام مكتبة شرف الافتتاحية (${CINEMA_STARTER_LIBRARY.length} أفلام). لم تُرجع الخدمة الخارجية نتائج إضافية حالياً.`;
    }
@@ -3313,7 +3314,7 @@ async function cinemaSearch(){
  try{let items=[];
  if(cinemaType==='series'){const r=await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.show||{};return{id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
  else if(cinemaType==='person'){const r=await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.person||{};return{id:'person-'+z.id,title:z.name||'—',year:z.country?.name||'',typeLabel:'شخصية فنية',description:z.birthday?'تاريخ الميلاد: '+z.birthday:'',image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
- else {const url=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=ar&uselang=ar&type=item&limit=30&format=json&origin=*`;const r=await fetch(url);if(!r.ok)throw Error('Wikidata');const data=await r.json();let hits=(data.search||[]).filter(x=>/film|movie|فيلم|cinema/i.test((x.description||'')+' '+(x.label||'')));if(!hits.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&uselang=en&type=item&limit=30&format=json&origin=*`);if(er.ok){const ej=await er.json();hits=(ej.search||[]).filter(x=>/film|movie|cinema/i.test((x.description||'')+' '+(x.label||'')));}}const ids=hits.slice(0,20).map(x=>x.id);if(ids.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=claims&languages=ar|en&format=json&origin=*`);const ej=await er.json();items=hits.slice(0,20).map(x=>{const z=ej.entities?.[x.id]||{},cl=z.claims||{},val=p=>cl[p]?.[0]?.mainsnak?.datavalue?.value;const date=val('P577'),img=val('P18');return{id:'wd-'+x.id,title:x.label,year:date?.time?.slice(1,5)||'',typeLabel:'فيلم',description:x.description||'',image:img?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(img):'',url:'https://www.wikidata.org/wiki/'+x.id,source:'Wikidata',raw:z}})}}
+ else {const url=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=ar&uselang=ar&type=item&limit=30&format=json&origin=*`;const r=await fetch(url);if(!r.ok)throw Error('Wikidata');const data=await r.json();let hits=(data.search||[]).filter(x=>/film|movie|فيلم|cinema/i.test((x.description||'')+' '+(x.label||'')));if(!hits.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&uselang=en&type=item&limit=30&format=json&origin=*`);if(er.ok){const ej=await er.json();hits=(ej.search||[]).filter(x=>/film|movie|cinema/i.test((x.description||'')+' '+(x.label||'')));}}const ids=hits.slice(0,20).map(x=>x.id);if(ids.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=claims&languages=ar|en&format=json&origin=*`);const ej=await er.json();items=hits.slice(0,20).map(x=>{const z=ej.entities?.[x.id]||{},cl=z.claims||{},val=p=>cl[p]?.[0]?.mainsnak?.datavalue?.value;const date=val('P577'),img=val('P3383')||val('P18');return{id:'wd-'+x.id,title:x.label,year:date?.time?.slice(1,5)||'',typeLabel:'فيلم',description:x.description||'',image:img?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(img):'',url:'https://www.wikidata.org/wiki/'+x.id,source:'Wikidata',raw:z}})}}
  const genre=$('cinemaGenre').value,year=$('cinemaYear').value;if(genre)items=items.filter(x=>(x.genres||'').toLowerCase().includes(genre.toLowerCase()));if(year)items=items.filter(x=>x.year===year);renderCinema(items);status.textContent=`عُثر على ${items.length} نتيجة.`;
  }catch(err){status.textContent='تعذر الاتصال بمصدر المكتبة الآن. حاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">لم يتم تحميل النتائج.</div>';}
 }
