@@ -3703,13 +3703,13 @@ function cinemaGenreMatches(item,genre){
 async function cinemaLoadFeatured(){
  const status=$('cinemaStatus'),year=$('cinemaYear').value,genre=$('cinemaGenre').value;
  if(cinemaType==='movie'){
-  const starter=CINEMA_SHARAF_FEATURED.filter(x=>(!year||x.year===year)&&cinemaGenreMatches(x,genre));
+  const starter=CINEMA_SHARAF_FEATURED.filter(x=>(!year||year==='0'||year==='all'||x.year===year)&&cinemaGenreMatches(x,genre));
   renderCinema(starter);
   status.textContent='جارٍ توسيع المكتبة المجانية والتحقق من تراخيص وملفات التشغيل…';
   try{
    const archive=await cinemaFetchPlayableArchive('',36);
    const merged=[...starter,...archive.filter(x=>!starter.some(s=>s.title.toLowerCase()===x.title.toLowerCase()))];
-   const yearFiltered=merged.filter(x=>!year||x.year===year);
+   const yearFiltered=merged.filter(x=>!year||year==='0'||year==='all'||x.year===year);
    let filtered=yearFiltered.filter(x=>cinemaGenreMatches(x,genre));
    let categoryNote='';
    if(genre&&!filtered.length&&!year){filtered=yearFiltered;categoryNote=' لم تتوفر بيانات نوع كافية لبعض المواد، لذلك أظهرنا المكتبة العامة بدلاً من ترك النتائج فارغة.';}
@@ -3747,7 +3747,7 @@ async function cinemaSearch(){
    const r=await fetch('https://api.tvmaze.com/search/people?q='+encodeURIComponent(q));if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.person||{};return{id:'person-'+z.id,title:z.name||'—',year:z.country?.name||'',typeLabel:'شخصية فنية',description:z.birthday?'تاريخ الميلاد: '+z.birthday:'',image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}});
   }
   const genre=$('cinemaGenre').value,year=$('cinemaYear').value;
-  const yearFiltered=items.filter(x=>!year||x.year===year);
+  const yearFiltered=items.filter(x=>!year||year==='0'||year==='all'||x.year===year);
   items=yearFiltered.filter(x=>!genre||cinemaGenreMatches(x,genre));
   let categoryNote='';
   if(genre&&!items.length&&!year){items=yearFiltered;categoryNote=' لم تتوفر بيانات نوع دقيقة لكل النتائج، فعرضنا النتائج المطابقة للاسم.';}
