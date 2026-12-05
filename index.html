@@ -1778,6 +1778,52 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 #cinema .cinema-card-watch a:active{transform:scale(.98)}
 @media(max-width:360px){#cinema .cinema-card-watch{grid-template-columns:1fr}}
 </style>
+<style id="sharaf-cinema-premium-v148">
+#cinema{--cinema-gold:#e7c77b;--cinema-ink:#050b14;--cinema-panel:#0b1726;--cinema-line:rgba(220,190,120,.22)}
+#cinema .cinema-hero{position:relative;isolation:isolate;min-height:290px;padding:clamp(20px,4vw,36px);border:1px solid var(--cinema-line);border-radius:24px;background:radial-gradient(ellipse at 82% 18%,rgba(27,113,151,.32),transparent 35%),radial-gradient(ellipse at 10% 100%,rgba(181,133,54,.16),transparent 38%),linear-gradient(125deg,#050b14 0%,#0a1a2c 54%,#101b2a 100%);box-shadow:0 18px 48px rgba(0,0,0,.24)}
+#cinema .cinema-hero:after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.045);border-radius:17px;pointer-events:none;z-index:-1}
+#cinema .cinema-hero-copy{position:relative;z-index:2;max-width:680px}
+#cinema .cinema-kicker{color:var(--cinema-gold);letter-spacing:.22em;font-size:.7rem}
+#cinema .cinema-hero h2{font-size:clamp(2rem,7vw,3.35rem);line-height:1.12;color:#fff;letter-spacing:-.04em;margin:10px 0}
+#cinema .cinema-hero-lead{max-width:600px;color:#d0dbe7;line-height:1.95;font-size:1rem}
+#cinema .cinema-hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#cinema .cinema-hero-pills span{padding:7px 11px;border:1px solid rgba(231,199,123,.2);border-radius:999px;background:rgba(255,255,255,.045);color:#e6edf5;font-size:.78rem}
+#cinema .cinema-hero-art{opacity:.82;transform:scale(1.13);transform-origin:center}
+#cinema .cinema-reel{color:var(--cinema-gold)!important;text-shadow:0 0 32px rgba(231,199,123,.4)}
+#cinema .cinema-art-card{box-shadow:0 18px 35px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.2)}
+#cinema .cinema-quick-picks{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:18px}
+#cinema .cinema-quick-picks>span{font-size:.76rem;color:#aab8c8;margin-inline-end:3px}
+#cinema .cinema-quick-picks button{min-height:36px;padding:7px 11px;border:1px solid rgba(231,199,123,.28);border-radius:999px;background:rgba(231,199,123,.09);color:#f4dfae;font-size:.78rem}
+#cinema .cinema-quick-picks button:active{transform:scale(.97);background:rgba(231,199,123,.2)}
+#cinema .cinema-discovery-card{margin-top:16px;padding:clamp(13px,3vw,22px);border:1px solid var(--cinema-line);border-radius:21px;background:linear-gradient(160deg,rgba(13,28,44,.96),rgba(7,16,27,.96));box-shadow:0 12px 30px rgba(0,0,0,.12)}
+#cinema .cinema-section-eyebrow{color:var(--cinema-gold);letter-spacing:.04em}
+#cinema .cinema-discovery-heading h3{color:var(--text);font-size:1.3rem}
+#cinema .cinema-live-dot{border-color:rgba(231,199,123,.28);color:var(--cinema-gold)}
+#cinema .cinema-types{display:flex;gap:7px;overflow-x:auto;flex-wrap:nowrap;padding:3px 1px 9px;scrollbar-width:thin}
+#cinema .cinema-types button{flex:0 0 auto;min-width:88px;border:1px solid var(--cinema-line);background:rgba(255,255,255,.035);color:var(--text)}
+#cinema .cinema-types button.active{background:linear-gradient(135deg,#d9b66d,#f2dfaa);color:#17202b;border-color:#e8c77d;box-shadow:0 5px 16px rgba(206,164,82,.2)}
+#cinema .cinema-search-row input{min-height:48px;border:1px solid rgba(231,199,123,.25);border-radius:13px;background:rgba(0,0,0,.22)}
+#cinema .cinema-search-row button{min-height:48px;border-radius:13px;background:linear-gradient(135deg,#d4ad61,#f0d99c);color:#18202a;font-weight:800}
+#cinema .cinema-filter-row select{min-height:44px;border-radius:12px;background:var(--card)}
+#cinema .cinema-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
+#cinema .cinema-card{border:1px solid rgba(231,199,123,.17);border-radius:15px;background:linear-gradient(180deg,rgba(20,35,51,.96),rgba(8,18,30,.98));box-shadow:0 9px 22px rgba(0,0,0,.16);transition:transform .2s ease,border-color .2s ease}
+#cinema .cinema-card:active{transform:scale(.975);border-color:rgba(231,199,123,.5)}
+#cinema .cinema-card-poster{aspect-ratio:2/3;background:linear-gradient(145deg,#172b40,#091522);object-position:center}
+#cinema .cinema-card-body{padding:11px}
+#cinema .cinema-card h3{color:#f4f0e8;font-size:.94rem}
+#cinema .cinema-card p{color:#aab8c8;line-height:1.6}
+#cinema .cinema-card-actions button{min-height:38px;border-radius:10px}
+#cinema .cinema-card-watch{gap:5px}
+#cinema .cinema-card-watch a{flex:1 1 40%;border-radius:9px;border-color:rgba(231,199,123,.17);background:rgba(231,199,123,.06);color:#e7d4a8;font-size:.72rem}
+#cinema .cinema-details{border:1px solid var(--cinema-line);border-radius:17px;background:#0b1726}
+#cinema .cinema-player{border:1px solid rgba(231,199,123,.28);border-radius:20px;background:radial-gradient(ellipse at 90% 0,rgba(26,110,150,.22),transparent 45%),linear-gradient(145deg,#071321,#0b1c2d)}
+#cinema .cinema-player h3{color:var(--cinema-gold)}
+#cinema .cinema-open-library{border:1px solid var(--cinema-line);border-radius:18px;background:linear-gradient(145deg,rgba(13,28,44,.94),rgba(7,16,27,.96))}
+#cinema .cinema-open-library h3{color:var(--cinema-gold)}
+#cinema .cinema-source-note{border:1px solid rgba(231,199,123,.14);border-radius:15px}
+@media(max-width:600px){#cinema .cinema-hero{min-height:0;padding:19px 15px;border-radius:19px}#cinema .cinema-hero-art{position:absolute;inset-inline-end:-20px;top:15px;opacity:.22;transform:scale(.82)}#cinema .cinema-hero-copy{max-width:100%}#cinema .cinema-hero-lead{font-size:.9rem;max-width:95%}#cinema .cinema-quick-picks{gap:6px}#cinema .cinema-quick-picks button{font-size:.73rem;padding:6px 9px}#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(prefers-reduced-motion:reduce){#cinema .cinema-card,#cinema .cinema-quick-picks button{transition:none}}
+</style>
 </head>
 <body>
 
@@ -2841,6 +2887,14 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <div class="cinema-hero-copy"><span class="cinema-kicker">SHARAF ORIGINAL · CINEMA</span><h2>سينما شرف</h2>
         <p class="cinema-hero-lead">اكتشف الأفلام العربية والعالمية، وشاهد المقاطع الدعائية وابحث عن طرق المشاهدة الرسمية، مع أولوية للأعمال المترجمة والمدبلجة للعربية.</p>
         <div class="cinema-hero-pills"><span>🎬 أفلام عربية وعالمية</span><span>▶️ إعلانات رسمية</span><span>🌐 ترجمة ودبلجة عربية</span></div>
+        <div class="cinema-quick-picks" aria-label="استكشف حسب التصنيف">
+          <span>ابدأ من هنا</span>
+          <button type="button" data-cinema-pick="أفلام عربية">السينما العربية</button>
+          <button type="button" data-cinema-pick="أفلام عالمية">أفلام عالمية</button>
+          <button type="button" data-cinema-pick="أفلام وثائقية">وثائقيات</button>
+          <button type="button" data-cinema-pick="أفلام خيال علمي">خيال علمي</button>
+          <button type="button" data-cinema-pick="أفلام كوميدية">كوميديا</button>
+        </div>
       </div>
       <div class="cinema-hero-art" aria-hidden="true"><span class="cinema-reel">✦</span><span class="cinema-art-card cinema-art-one">🎞️</span><span class="cinema-art-card cinema-art-two">🍿</span><span class="cinema-art-card cinema-art-three">▶</span></div>
       <div class="cinema-hero-glow" aria-hidden="true"></div>
@@ -5444,6 +5498,23 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   const player=document.getElementById('cinemaVideo');player?.scrollIntoView({behavior:'smooth',block:'center'});
   status.textContent='تم إرسال الملف المرخّص إلى مشغّل سينما شرف الداخلي.';
  });
+})();
+
+// Sharaf Cinema v148: quick discovery controls; keep all existing catalogue/player handlers intact.
+(()=> {
+ const picks=document.querySelectorAll('#cinema [data-cinema-pick]');
+ picks.forEach(button=>button.addEventListener('click',()=>{
+  const field=document.getElementById('cinemaSearch');
+  const searchButton=document.getElementById('cinemaSearchBtn');
+  if(!field||!searchButton)return;
+  if(typeof cinemaType!=='undefined')cinemaType='movie';
+  document.querySelectorAll('#cinema [data-cinema-type]').forEach(x=>x.classList.toggle('active',x.dataset.cinemaType==='movie'));
+  field.value=button.dataset.cinemaPick||'';
+  document.getElementById('cinemaGenre').value='';
+  document.getElementById('cinemaYear').value='';
+  searchButton.click();
+  document.getElementById('cinemaSearch').scrollIntoView({behavior:'smooth',block:'center'});
+ }));
 })();
 </script>
 
