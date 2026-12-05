@@ -1,1 +1,1 @@
-v160
+v168\nSharaf Cinema mobile subtitle and live-TV hardening\nAdds a cache-busted live-TV player that embeds only verified YouTube URLs, opens other broadcaster pages through the official-source link, and forces full-width horizontal subtitle controls on narrow Android screens. Global cinema catalogue remains v167. Device runtime verification still required.\n
