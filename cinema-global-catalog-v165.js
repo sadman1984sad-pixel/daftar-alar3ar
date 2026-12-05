@@ -6,7 +6,7 @@ if(window.__SHARAF_GLOBAL_CINEMA_V165__)return;window.__SHARAF_GLOBAL_CINEMA_V16
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CACHE_KEY='sharaf_global_cinema_v165_cache',CACHE_TTL=24*60*60*1000;
-let kind='movie',items=[],busy=false;
+let kind='movie',items=[],busy=false,shownCount=48;
 const countryPatterns=[
  ['مصر',/Egypt|مصر/i],['الهند',/India|الهند/i],['كوريا',/South Korea|Korea|كوريا/i],
  ['اليابان',/Japan|اليابان/i],['تركيا',/Turkey|Türkiye|تركيا/i],['فرنسا',/France|فرنسا/i],
@@ -22,14 +22,15 @@ function ui(){
  '<div class="shgc-search"><input id="shgcQuery" type="search" placeholder="ابحث باسم الفيلم أو المسلسل..." autocomplete="off"><button type="button" id="shgcSearch">بحث</button></div>'+
  '<div class="shgc-filters"><select id="shgcCountry" aria-label="الدولة"><option value="">كل دول العالم</option>'+countryPatterns.map(x=>'<option value="'+esc(x[0])+'">'+esc(x[0])+'</option>').join('')+'</select><select id="shgcYear" aria-label="سنة الإنتاج"><option value="">كل السنوات</option>'+Array.from({length:2027-1890},(_,i)=>2026-i).map(y=>'<option value="'+y+'">'+y+'</option>').join('')+'</select><button type="button" id="shgcLatest" class="shgc-secondary">أحدث الإضافات</button></div></div>'+
  '<p id="shgcStatus" class="shgc-status" role="status" aria-live="polite">جارٍ تحميل أحدث الأعمال الموثقة في قاعدة البيانات العالمية…</p>'+
- '<div id="shgcGrid" class="shgc-grid"></div>'+
+ '<div id="shgcGrid" class="shgc-grid"></div><button type="button" id="shgcMore" class="shgc-more" hidden>عرض المزيد</button>'+
  '<div class="shgc-foot"><strong>أين تشاهد؟</strong><p>بيانات الفيلم لا تعني أن الفيديو متاح للتشغيل. افتح روابط المنصات الرسمية للتحقق من التوفر والاشتراك في بلدك. الأفلام المجانية تظهر في المكتبة المرخّصة أدناه فقط بعد التحقق من حقوقها وملفاتها.</p><div class="shgc-sources"><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">بيانات Wikidata</a><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">صور Wikimedia</a><a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a></div></div>';
  results.insertAdjacentElement('afterend',section);
  $('shgcSearch').addEventListener('click',()=>load(true));
  $('shgcQuery').addEventListener('keydown',e=>{if(e.key==='Enter')load(true)});
  $('shgcLatest').addEventListener('click',()=>{$('shgcQuery').value='';$('shgcCountry').value='';$('shgcYear').value='';load(true)});
- $('shgcCountry').addEventListener('change',render);
- $('shgcYear').addEventListener('change',render);
+ $('shgcCountry').addEventListener('change',()=>{shownCount=48;render()});
+ $('shgcYear').addEventListener('change',()=>{shownCount=48;render()});
+ $('shgcMore').addEventListener('click',()=>{shownCount+=48;render()});
  section.querySelectorAll('[data-shgc-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.shgcKind;section.querySelectorAll('[data-shgc-kind]').forEach(x=>x.classList.toggle('active',x===b));load(true)}));
  $('shgcGrid').addEventListener('click',e=>{const b=e.target.closest('[data-shgc-links]');if(!b)return;const item=items[Number(b.dataset.shgcLinks)];if(!item)return;const q=encodeURIComponent(item.title);const links=[
   ['JustWatch','https://www.justwatch.com/us/search?q='+q],
@@ -68,7 +69,7 @@ function filtered(){
 function render(){
  const grid=$('shgcGrid');if(!grid)return;const list=filtered();
  if(!list.length){grid.innerHTML='<div class="shgc-empty">لا توجد نتائج مطابقة ضمن البيانات المتاحة. جرّب دولة أو سنة أخرى، أو غيّر عبارة البحث.</div>';return}
- grid.innerHTML=list.slice(0,48).map(x=>{const i=items.indexOf(x),poster=posterUrl(x.poster),year=yearOf(x.date)||'السنة غير متاحة';return '<article class="shgc-card">'+(poster?'<img loading="lazy" src="'+esc(poster)+'" alt="'+esc(x.title)+'" onerror="this.remove()">':'<div class="shgc-no-poster">🎬</div>')+'<div class="shgc-card-body"><h4>'+esc(x.title)+'</h4><p>'+year+' · '+esc(x.countries.slice(0,2).join('، ')||'دولي')+'</p>'+(x.genres.length?'<small>'+esc(x.genres.slice(0,2).join(' · '))+'</small>':'')+(x.directors.length?'<small>إخراج: '+esc(x.directors.slice(0,2).join('، '))+'</small>':'')+'<button type="button" data-shgc-links="'+i+'">خيارات المشاهدة القانونية</button></div></article>'}).join('');
+ grid.innerHTML=list.slice(0,shownCount).map(x=>{const i=items.indexOf(x),poster=posterUrl(x.poster),year=yearOf(x.date)||'السنة غير متاحة';return '<article class="shgc-card">'+(poster?'<img loading="lazy" src="'+esc(poster)+'" alt="'+esc(x.title)+'" onerror="this.remove()">':'<div class="shgc-no-poster">🎬</div>')+'<div class="shgc-card-body"><h4>'+esc(x.title)+'</h4><p>'+year+' · '+esc(x.countries.slice(0,2).join('، ')||'دولي')+'</p>'+(x.genres.length?'<small>'+esc(x.genres.slice(0,2).join(' · '))+'</small>':'')+(x.directors.length?'<small>إخراج: '+esc(x.directors.slice(0,2).join('، '))+'</small>':'')+'<button type="button" data-shgc-links="'+i+'">خيارات المشاهدة القانونية</button></div></article>'}).join('');const more=$('shgcMore');if(more){more.hidden=list.length<=shownCount;more.textContent='عرض المزيد · '+Math.max(0,list.length-shownCount)+' عمل إضافي';}
 }
 async function load(force){
  if(busy)return;const status=$('shgcStatus');if(!status)return;busy=true;
@@ -79,7 +80,7 @@ async function load(force){
  status.textContent=query?'جارٍ البحث في قاعدة بيانات الأفلام العالمية…':'جارٍ تحديث أحدث الأعمال المسجلة عالمياً…';
  try{
   const fresh=await fetchRows(query);if(!fresh.length){if(!items.length)status.textContent='لم تصل نتائج من قاعدة البيانات. تحقق من الاتصال وحاول مجدداً.';else status.textContent='لم تظهر نتائج جديدة؛ نعرض آخر بيانات محفوظة.';return}
-  items=fresh;try{localStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),items}))}catch{}
+  items=fresh;shownCount=48;try{localStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),items}))}catch{}
   render();status.textContent='تم تحميل '+items.length+' عملاً من قاعدة بيانات Wikidata. البيانات تعريفية وليست روابط فيديو مباشر.';
  }catch(error){status.textContent=items.length?'تعذر التحديث الآن؛ نعرض البيانات المحفوظة.':'تعذر الاتصال بقاعدة البيانات العالمية. أعد المحاولة عند توفر الإنترنت.';console.warn('Sharaf global cinema catalogue:',error)}
  finally{busy=false}
