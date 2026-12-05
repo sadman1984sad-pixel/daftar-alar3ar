@@ -1790,6 +1790,45 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 #cinema .cinema-player-actions button{background:#292d35;color:#fff;border:1px solid #4b505a}#cinema .cinema-player-status-error{color:#ff9c9c}
 @media(max-width:480px){#cinema{padding:8px;border-radius:16px}#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#cinema .cinema-card-actions{flex-wrap:wrap}#cinema .cinema-card-actions button{flex:1;min-width:0;font-size:11px;padding:8px 5px}}
 </style>
+
+<style id="sharaf-cinema-mobile-layout-hotfix">
+/* Mobile-only cinema layout repair: keep text horizontal, cards contained and controls tappable. */
+#cinema{width:100%;max-width:100%;min-width:0;overflow-x:clip;box-sizing:border-box}
+#cinema *{box-sizing:border-box;writing-mode:horizontal-tb;word-break:normal;overflow-wrap:anywhere}
+#cinema .cinema-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px;min-height:0;padding:18px;border-radius:18px}
+#cinema .cinema-hero-copy{width:100%;max-width:100%;min-width:0;padding:0}
+#cinema .cinema-hero h2{display:block;width:100%;font-size:clamp(1.65rem,7vw,2.25rem);line-height:1.35;white-space:normal;overflow-wrap:normal}
+#cinema .cinema-hero-lead{display:block;width:100%;max-width:none;font-size:1rem;line-height:1.8;white-space:normal}
+#cinema .cinema-hero-pills{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:7px}
+#cinema .cinema-hero-art{inset-inline-end:8px;top:8px;width:25%;height:calc(100% - 16px);opacity:.35}
+#cinema .cinema-discovery-heading{min-width:0;flex-wrap:wrap}
+#cinema .cinema-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}
+#cinema .cinema-types button{width:100%;min-width:0;white-space:normal;line-height:1.4}
+#cinema .cinema-search-row{display:flex;flex-direction:row;align-items:stretch;width:100%;min-width:0}
+#cinema .cinema-search-row input{flex:1 1 0;width:1%;min-width:0}
+#cinema .cinema-search-row button{flex:0 0 auto;max-width:38%;white-space:normal;line-height:1.35}
+#cinema .cinema-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}
+#cinema .cinema-filter-row select{width:100%;min-width:0}
+#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}
+#cinema .cinema-card{min-width:0;width:100%}
+#cinema .cinema-card-actions{display:flex;flex-wrap:wrap}
+#cinema .cinema-card-actions button{flex:1 1 90px;min-width:0;white-space:normal;line-height:1.35}
+#cinema .cinema-detail-layout{grid-template-columns:minmax(0,104px) minmax(0,1fr);min-width:0}
+#cinema .cinema-detail-layout>*{min-width:0}
+#cinema .cinema-player,#cinema .cinema-archive-search,#cinema .cinema-licensed-play{width:100%;min-width:0;max-width:100%}
+#cinema .cinema-player .cinema-search-row{flex-direction:column}
+#cinema .cinema-player .cinema-search-row input,#cinema .cinema-player .cinema-search-row button{width:100%;max-width:none}
+@media(max-width:380px){
+ #cinema{padding:7px}
+ #cinema .cinema-hero{padding:15px 12px}
+ #cinema .cinema-hero-art{display:none}
+ #cinema .cinema-hero h2{font-size:1.55rem}
+ #cinema .cinema-hero-lead{font-size:.92rem}
+ #cinema .cinema-search-row button{max-width:34%;padding-inline:8px;font-size:.82rem}
+ #cinema .cinema-detail-layout{grid-template-columns:84px minmax(0,1fr);gap:10px}
+}
+</style>
+
 </head>
 <body>
 
