@@ -5647,8 +5647,8 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  };
  qualitySelect?.addEventListener('change',()=>{if(!currentHls)return;const value=Number(qualitySelect.value);currentHls.currentLevel=Number.isInteger(value)?value:-1;});
  fileQualitySelect?.addEventListener('change',()=>{const option=currentFileOptions[Number(fileQualitySelect.value)];if(option?.url)start(option.url,'catalog:'+currentFileKey,currentFileLabel);});
- remoteSubtitleSelect?.addEventListener('change',()=>{const value=remoteSubtitleSelect.value;if(value===''){clearRemoteTrack();return;}loadRemoteSubtitle(Number(value));});
- subtitleSelect?.addEventListener('change',applySubtitle);
+ remoteSubtitleSelect?.addEventListener('change',()=>{const value=remoteSubtitleSelect.value;if(value===''){clearRemoteTrack();return;}if(subtitleSelect)subtitleSelect.value='off';applySubtitle();loadRemoteSubtitle(Number(value));});
+ subtitleSelect?.addEventListener('change',()=>{if(subtitleSelect.value!=='off'){clearRemoteTrack();if(remoteSubtitleSelect)remoteSubtitleSelect.value='';}applySubtitle();});
  arInput?.addEventListener('change',()=>{if(video.currentSrc){prepareSubtitles();setStatus('تم تحديث ملف الترجمة العربية.');}});
  enInput?.addEventListener('change',()=>{if(video.currentSrc){prepareSubtitles();setStatus('تم تحديث ملف الترجمة الإنجليزية.');}});
  window.SharafCinemaPlayer={
