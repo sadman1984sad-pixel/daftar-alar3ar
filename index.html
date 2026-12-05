@@ -1686,7 +1686,7 @@ body[data-theme="light"] .religion-library-v130{background:#edf8ff;color:#174b76
 body[data-theme="light"] .religion-library-tabs button,body[data-theme="light"] .v130-library-item{background:#e5f4fd;color:#174b76;border-color:#a1cde3}body[data-theme="light"] .v130-library-item p{color:#25445b}body[data-theme="light"] .v130-library-item h4{color:#17618e}body[data-theme="light"] .v130-library-item a{color:#075b91}body[data-theme="light"] .religion-library-v130 input{background:#fff;color:#173b56;border-color:#a1cde3}
 @media(max-width:560px){.religion-library-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.v130-library-grid{grid-template-columns:1fr}}
 </style><style id="sharaf-v132-cinema-player">
-.cinema-player{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px}.cinema-player h3{margin:0 0 8px}.cinema-player-pick,.cinema-player-online,.cinema-player-subtitle{margin:12px 0}.cinema-player label{display:block;font-weight:700;margin-bottom:6px}.cinema-player input[type=file],.cinema-player input[type=url]{width:100%;max-width:100%;box-sizing:border-box}.cinema-video-wrap{width:100%;margin-top:12px;background:#05080d;border-radius:12px;overflow:hidden;min-height:80px}.cinema-video-wrap video{display:block;width:100%;max-height:70vh;min-height:180px;background:#05080d}.cinema-player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cinema-player-actions button{flex:1;min-width:130px}.cinema-player-status-error{color:#d9534f;font-weight:700}@media(max-width:520px){.cinema-video-wrap video{min-height:190px;max-height:60vh}.cinema-player .cinema-search-row{display:flex;flex-direction:column;align-items:stretch}.cinema-player .cinema-search-row input,.cinema-player .cinema-search-row button{width:100%}}
+.cinema-player{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px}.cinema-player h3{margin:0 0 8px}.cinema-player-pick,.cinema-player-online,.cinema-player-subtitle,.cinema-player-quality{margin:12px 0}.cinema-player label{display:block;font-weight:700;margin-bottom:6px}.cinema-player-quality select,.cinema-player-subtitle select{width:100%;max-width:100%;box-sizing:border-box;padding:10px;border-radius:9px}.cinema-player input[type=file],.cinema-player input[type=url]{width:100%;max-width:100%;box-sizing:border-box}.cinema-video-wrap{width:100%;margin-top:12px;background:#05080d;border-radius:12px;overflow:hidden;min-height:80px}.cinema-video-wrap video{display:block;width:100%;max-height:70vh;min-height:180px;background:#05080d}.cinema-player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cinema-player-actions button{flex:1;min-width:130px}.cinema-player-status-error{color:#d9534f;font-weight:700}@media(max-width:520px){.cinema-video-wrap video{min-height:190px;max-height:60vh}.cinema-player .cinema-search-row{display:flex;flex-direction:column;align-items:stretch}.cinema-player .cinema-search-row input,.cinema-player .cinema-search-row button{width:100%}}
 </style>
 
 <style id="sharaf-v133-cinema-deluxe">
@@ -3034,9 +3034,16 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <div class="cinema-search-row"><input id="cinemaVideoUrl" type="url" inputmode="url" placeholder="https://example.com/movie.mp4"><button type="button" id="cinemaPlayUrl">تشغيل الرابط</button></div>
         </div>
         <div class="cinema-player-subtitle">
-          <label for="cinemaSubtitleFile">ملف الترجمة (VTT) — اختر اللغة</label>
-          <div class="cinema-search-row"><select id="cinemaSubtitleLang" aria-label="لغة الترجمة"><option value="ar">العربية</option><option value="en">English</option></select><input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt"></div>
-          <p class="hint">يمكنك إرفاق ملف ترجمة عربي أو إنجليزي متوافق مع الفيديو. لا يتم إنشاء الترجمة تلقائياً.</p>
+          <label>الترجمة المصاحبة للفيلم</label>
+          <div class="cinema-search-row"><label for="cinemaSubtitleFile">ملف الترجمة العربية (VTT)</label><input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt"></div>
+          <div class="cinema-search-row"><label for="cinemaSubtitleEnglishFile">ملف الترجمة الإنجليزية (VTT)</label><input id="cinemaSubtitleEnglishFile" type="file" accept=".vtt,text/vtt"></div>
+          <div class="cinema-search-row"><label for="cinemaSubtitleSelect">لغة العرض</label><select id="cinemaSubtitleSelect" aria-label="اختيار لغة الترجمة"><option value="off">إيقاف الترجمة</option><option value="ar">العربية</option><option value="en">English</option></select></div>
+          <p class="hint">يمكن تحميل ملفي الترجمة معاً والتبديل بين العربية والإنجليزية أثناء المشاهدة. يتطلب ذلك ملفات VTT متزامنة مع نسخة الفيلم.</p>
+        </div>
+        <div class="cinema-player-quality">
+          <label for="cinemaQualitySelect">جودة العرض</label>
+          <select id="cinemaQualitySelect" aria-label="اختيار جودة الفيديو"><option value="-1">تلقائية — أفضل جودة متاحة</option></select>
+          <p class="hint" id="cinemaQualityHint">تظهر الجودات التي يوفرها مصدر الفيديو. اختيار الجودة اليدوي متاح مع مصادر HLS الداعمة.</p>
         </div>
         <div id="cinemaPlayerStatus" class="hint" aria-live="polite">لم يتم اختيار فيديو بعد.</div>
         <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
@@ -5573,47 +5580,40 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  }));
  msg('افتح قسم خريطة شرف لتحميل الخريطة عند الحاجة.');
 })();
-// Sharaf Cinema player: local videos and direct, authorized HTTPS media URLs.
+// Sharaf Cinema v154: in-section playback, HLS quality selection and dual-language VTT tracks.
 (()=>{
- const video=document.getElementById('cinemaVideo');
- const localInput=document.getElementById('cinemaLocalVideo');
- const urlInput=document.getElementById('cinemaVideoUrl');
- const subtitleInput=document.getElementById('cinemaSubtitleFile');
- const subtitleLang=document.getElementById('cinemaSubtitleLang');
- const status=document.getElementById('cinemaPlayerStatus');
+ const video=document.getElementById('cinemaVideo'),localInput=document.getElementById('cinemaLocalVideo'),urlInput=document.getElementById('cinemaVideoUrl');
+ const arInput=document.getElementById('cinemaSubtitleFile'),enInput=document.getElementById('cinemaSubtitleEnglishFile'),subtitleSelect=document.getElementById('cinemaSubtitleSelect');
+ const qualitySelect=document.getElementById('cinemaQualitySelect'),qualityHint=document.getElementById('cinemaQualityHint'),status=document.getElementById('cinemaPlayerStatus');
  if(!video||!localInput||!urlInput||!status)return;
- const PROGRESS_KEY='sharafCinemaPlaybackProgressV132';
- let currentKey='',currentObjectUrl='',subtitleObjectUrl='',currentHls=null;
- const loadHlsLibrary=()=>new Promise((resolve,reject)=>{if(window.Hls)return resolve(window.Hls);const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';script.async=true;script.onload=()=>window.Hls?resolve(window.Hls):reject(new Error('تعذر تهيئة مشغّل HLS.'));script.onerror=()=>reject(new Error('تعذر تحميل دعم البث المباشر HLS.'));document.head.appendChild(script);});
+ const PROGRESS_KEY='sharafCinemaPlaybackProgressV154';
+ let currentKey='',currentObjectUrl='',subtitleUrls=[],currentHls=null;
  const setStatus=(message,isError=false)=>{status.textContent=message;status.classList.toggle('cinema-player-status-error',isError)};
  const readProgress=()=>{try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')}catch{return {}}};
  const saveProgress=()=>{if(!currentKey||!Number.isFinite(video.currentTime))return;try{const all=readProgress();if(video.duration&&video.currentTime>=video.duration-3)delete all[currentKey];else all[currentKey]={time:video.currentTime,updated:Date.now()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));}catch{}};
- const makeKey=(source)=>'v132:'+source;
- const start=(source,key,label,isLocal=false)=>{
-  saveProgress();if(currentHls){currentHls.destroy();currentHls=null;}currentKey=makeKey(key);const saved=readProgress()[currentKey];
-  video.pause();video.onerror=null;video.onloadedmetadata=null;video.removeAttribute('src');video.load();
-  video.onloadedmetadata=()=>{
-   if(saved&&Number.isFinite(saved.time)&&saved.time>0&&(!video.duration||saved.time<video.duration-2)){try{video.currentTime=saved.time;setStatus('تم استكمال المشاهدة من موضع التوقف السابق: '+Math.floor(saved.time/60)+' دقيقة.')}catch{}}
-   video.play().then(()=>setStatus('يعمل الآن داخل مشغّل سينما شرف: '+label)).catch(()=>setStatus('تم تحميل الفيديو. اضغط ▶ داخل المشغّل لبدء المشاهدة.'));
-  };
-  video.onerror=()=>setStatus('تعذر تحميل الفيديو من المصدر أو أن صيغته غير مدعومة. جرّب مصدراً آخر مرخّصاً.',true);
-  setStatus('جارٍ تحميل الفيديو داخل سينما شرف…');
-  if(/\.m3u8(?:$|\?)/i.test(source)){
-   if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=source;video.load();}
-   else loadHlsLibrary().then(Hls=>{if(!Hls.isSupported()){setStatus('هذا الجهاز لا يدعم صيغة البث HLS داخل المتصفح.',true);return;}currentHls=new Hls({enableWorker:true,lowLatencyMode:false});currentHls.loadSource(source);currentHls.attachMedia(video);currentHls.on(Hls.Events.ERROR,(_event,data)=>{if(data.fatal)setStatus('تعذر تشغيل بث HLS من المصدر. تحقق من الرابط أو جرّب نسخة أخرى.',true);});}).catch(error=>setStatus(error.message||'تعذر تشغيل بث HLS.',true));
-  }else{video.src=source;video.load();}
+ const loadHlsLibrary=()=>new Promise((resolve,reject)=>{if(window.Hls)return resolve(window.Hls);const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';script.async=true;script.onload=()=>window.Hls?resolve(window.Hls):reject(new Error('تعذر تهيئة مشغّل HLS.'));script.onerror=()=>reject(new Error('تعذر تحميل دعم بث HLS.'));document.head.appendChild(script);});
+ const resetQuality=(hint)=>{if(qualitySelect){qualitySelect.innerHTML='<option value="-1">تلقائية — أفضل جودة متاحة</option>';qualitySelect.disabled=true;}if(qualityHint)qualityHint.textContent=hint||'يعتمد اختيار الجودة على خيارات مصدر الفيديو.';};
+ const setQualityLevels=(levels)=>{if(!qualitySelect)return;qualitySelect.innerHTML='<option value="-1">تلقائية — أفضل جودة متاحة</option>';(levels||[]).forEach((level,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=level.height?level.height+'p':(level.bitrate?Math.round(level.bitrate/1000)+' kbps':'جودة '+(index+1));qualitySelect.appendChild(option);});qualitySelect.disabled=!(levels||[]).length;if(qualityHint)qualityHint.textContent=levels?.length?'اختر الجودة المناسبة أو اترك الاختيار تلقائياً.':'المصدر لا يوفّر جودات متعددة.';};
+ const clearSubtitles=()=>{video.querySelectorAll('track[data-sharaf-subtitle]').forEach(track=>track.remove());subtitleUrls.forEach(url=>URL.revokeObjectURL(url));subtitleUrls=[];if(subtitleSelect)subtitleSelect.value='off';};
+ const addSubtitle=(file,lang)=>{if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة '+(lang==='ar'?'العربية':'الإنجليزية')+' يجب أن يكون بصيغة VTT.',true);return;}const url=URL.createObjectURL(file);subtitleUrls.push(url);const track=document.createElement('track');track.kind='subtitles';track.label=lang==='ar'?'العربية':'English';track.srclang=lang;track.src=url;track.dataset.sharafSubtitle=lang;track.default=false;video.appendChild(track);};
+ const applySubtitle=()=>{const choice=subtitleSelect?.value||'off';Array.from(video.textTracks||[]).forEach(track=>{if(track.kind==='subtitles')track.mode=track.language===choice&&choice!=='off'?'showing':'disabled';});};
+ const prepareSubtitles=()=>{clearSubtitles();addSubtitle(arInput?.files?.[0],'ar');addSubtitle(enInput?.files?.[0],'en');if(subtitleSelect){if(!arInput?.files?.[0]&&enInput?.files?.[0])subtitleSelect.value='en';else if(arInput?.files?.[0])subtitleSelect.value='ar';}applySubtitle();};
+ const start=(source,key,label)=>{saveProgress();if(currentHls){currentHls.destroy();currentHls=null;}resetQuality('جارٍ قراءة خيارات الجودة من المصدر…');currentKey='v154:'+key;const saved=readProgress()[currentKey];video.pause();video.onerror=null;video.onloadedmetadata=null;video.removeAttribute('src');video.load();video.onloadedmetadata=()=>{if(saved&&Number.isFinite(saved.time)&&saved.time>0&&(!video.duration||saved.time<video.duration-2)){try{video.currentTime=saved.time;setStatus('استُكملت المشاهدة من موضع التوقف السابق.');}catch{}}applySubtitle();video.play().then(()=>setStatus('يعمل الآن داخل مشغّل سينما شرف: '+label)).catch(()=>setStatus('تم تحميل الفيديو داخل المشغّل. اضغط زر التشغيل ▶ لبدء المشاهدة.'));};video.onerror=()=>setStatus('تعذر تحميل الفيديو. قد يكون الرابط غير مباشر أو محجوباً أو بصيغة غير مدعومة.',true);setStatus('جارٍ تحميل الفيديو داخل مشغّل سينما شرف…');
+  if(/\.m3u8(?:$|[?#])/i.test(source)){if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=source;video.load();resetQuality('المتصفح يشغّل HLS الأصلي؛ التحكم اليدوي بالجودة قد لا يكون متاحاً على هذا الجهاز.');}else loadHlsLibrary().then(Hls=>{if(!Hls.isSupported())throw new Error('هذا الجهاز لا يدعم بث HLS داخل المتصفح.');currentHls=new Hls({enableWorker:true,lowLatencyMode:false,capLevelToPlayerSize:true});currentHls.on(Hls.Events.MANIFEST_PARSED,(_event,data)=>{setQualityLevels(data.levels||[]);applySubtitle();});currentHls.on(Hls.Events.ERROR,(_event,data)=>{if(data.fatal)setStatus('تعذر تشغيل البث من المصدر. تحقق من الرابط أو جرّب مصدراً مرخصاً آخر.',true);});currentHls.loadSource(source);currentHls.attachMedia(video);}).catch(error=>setStatus(error.message||'تعذر تشغيل بث HLS.',true));}
+  else{video.src=source;video.load();resetQuality('هذا الملف يوفّر جودة واحدة فقط. يلزم مصدر متعدد الجودات أو HLS لإتاحة الاختيار اليدوي.');}
  };
- const setSubtitle=(file)=>{if(subtitleObjectUrl){URL.revokeObjectURL(subtitleObjectUrl);subtitleObjectUrl=''}video.querySelectorAll('track[data-sharaf-subtitle]').forEach(t=>t.remove());if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة يجب أن يكون بصيغة VTT.',true);return}const lang=subtitleLang?.value==='en'?'en':'ar';subtitleObjectUrl=URL.createObjectURL(file);const track=document.createElement('track');track.kind='subtitles';track.label=lang==='en'?'English':'العربية';track.srclang=lang;track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);};
- window.SharafCinemaPlayer={play:(source,label)=>{let parsed;try{parsed=new URL(source)}catch{setStatus('رابط الفيديو غير صالح.',true);return false}if(parsed.protocol!=='https:'||! /\.(mp4|webm|ogv|ogg|m3u8)(?:$|[?#])/i.test(parsed.pathname+parsed.search)){setStatus('المصدر ليس رابط فيديو مباشر HTTPS مدعوماً.',true);return false}const subtitle=subtitleInput?.files?.[0];if(subtitle)setSubtitle(subtitle);start(parsed.href,'catalog:'+parsed.href,label||parsed.hostname);return true;}};
- localInput.addEventListener('change',()=>{const file=localInput.files&&localInput.files[0];if(!file)return;if(!file.type.startsWith('video/')){setStatus('الملف المختار ليس ملف فيديو صالحاً.',true);return}if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=''}currentObjectUrl=URL.createObjectURL(file);setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(currentObjectUrl,'local:'+file.name+':'+file.size+':'+file.lastModified,file.name,true);});
- document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let parsed;try{parsed=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return}if(parsed.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return}if(!/\.(mp4|webm|ogv|ogg|m3u8)(?:$|\?)/i.test(parsed.pathname+parsed.search)){setStatus('أدخل رابط ملف فيديو مباشر مثل MP4 أو WebM أو قائمة HLS بصيغة M3U8. روابط صفحات المشاهدة العادية لا تعمل كمصدر فيديو مباشر.',true);return}setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(parsed.href,'url:'+parsed.href,parsed.hostname);});
- subtitleInput?.addEventListener('change',()=>{if(video.src&&subtitleInput.files&&subtitleInput.files[0]){setSubtitle(subtitleInput.files[0]);setStatus('تم إرفاق ملف الترجمة. فعّل «الترجمة» من إعدادات مشغل الفيديو إذا لم تظهر تلقائياً.')}});
- video.addEventListener('timeupdate',()=>{if(video.currentTime>0)saveProgress()});video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);window.addEventListener('pagehide',saveProgress);
- document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
- document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
- window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
+ qualitySelect?.addEventListener('change',()=>{if(!currentHls)return;const value=Number(qualitySelect.value);currentHls.currentLevel=Number.isInteger(value)?value:-1;});
+ subtitleSelect?.addEventListener('change',applySubtitle);
+ arInput?.addEventListener('change',()=>{if(video.currentSrc){prepareSubtitles();setStatus('تم تحديث ملف الترجمة العربية.');}});
+ enInput?.addEventListener('change',()=>{if(video.currentSrc){prepareSubtitles();setStatus('تم تحديث ملف الترجمة الإنجليزية.');}});
+ window.SharafCinemaPlayer={play:(source,label)=>{let parsed;try{parsed=new URL(source)}catch{setStatus('رابط الفيديو غير صالح.',true);return false;}if(parsed.protocol!=='https:'||! /\.(mp4|webm|ogv|ogg|m3u8)(?:$|[?#])/i.test(parsed.pathname+parsed.search)){setStatus('المصدر ليس رابط فيديو مباشر HTTPS مدعوماً (MP4 أو WebM أو HLS).',true);return false;}prepareSubtitles();start(parsed.href,'catalog:'+parsed.href,label||parsed.hostname);return true;}};
+ localInput.addEventListener('change',()=>{const file=localInput.files?.[0];if(!file)return;if(!file.type.startsWith('video/')){setStatus('الملف المختار ليس فيديو صالحاً.',true);return;}if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(file);prepareSubtitles();start(currentObjectUrl,'local:'+file.name+':'+file.size+':'+file.lastModified,file.name);});
+ document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let parsed;try{parsed=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return;}if(parsed.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return;}if(!/\.(mp4|webm|ogv|ogg|m3u8)(?:$|[?#])/i.test(parsed.pathname+parsed.search)){setStatus('أدخل رابط ملف فيديو مباشر MP4 أو WebM أو قائمة HLS بصيغة M3U8؛ روابط صفحات المشاهدة لا تعمل كمصدر مباشر.',true);return;}prepareSubtitles();start(parsed.href,'url:'+parsed.href,parsed.hostname);});
+ video.addEventListener('timeupdate',()=>{if(video.currentTime>0)saveProgress();});video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);window.addEventListener('pagehide',saveProgress);
+ document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true);}catch{setStatus('تعذر تفعيل ملء الشاشة.',true);}});
+ document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return;}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.');}catch{setStatus('تعذر تحديث التخزين المحلي.',true);}});
+ window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);subtitleUrls.forEach(url=>URL.revokeObjectURL(url));if(currentHls)currentHls.destroy();});
 })();
-
 // Sharaf Cinema v147: discover openly licensed public-domain / Creative Commons films.
 // Playback stays in the existing in-section HTML5 player; no DRM bypass or unofficial sources.
 (()=>{
