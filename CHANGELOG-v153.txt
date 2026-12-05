@@ -1,0 +1,23 @@
+Sharaf Platform — v153 candidate
+Date: 2026-12-05
+Base: cinema-comprehensive-playback-v152 (7 commits ahead of main v146)
+Scope: Cinema Sharaf only. No intended changes to any other platform section.
+
+Cinema playback improvements:
+- Expose a single in-section player API so movie catalogue cards and the free licensed library start playback through the same player path.
+- Stop overwriting the player's actual loading/error status with a premature success message.
+- Show a direct MP4/WebM file link beside each verified Internet Archive result, as well as the in-section Play button and source/licence details.
+- Expand Internet Archive discovery from 18 to 50 indexed results and inspect up to 24 metadata records to improve the chance of finding a playable open-licensed copy.
+- Sanitize user search text before sending it to the Archive search endpoint.
+- Apply the same CC BY / CC BY-SA 2.0, 2.5, 3.0 and 4.0 plus Public Domain Mark/CC0 recognition to title-based matching.
+- Keep the in-section test clip and route it through the shared player API.
+- Bump the service-worker cache namespace to v153.
+
+Rights and availability:
+- Only sources whose metadata declares an allowed open licence or public-domain status are offered as in-section full-video playback.
+- Commercial copyrighted films without an authorized open copy remain discoverable with official provider/search links; the platform does not bypass DRM or provide pirated streams.
+- Actual playback still depends on each host's file availability, codec, range support and browser policy. Test on the target Android device before treating all sources as verified.
+
+Validation:
+- Static source checks: replacement anchors unique, required player API and direct-link UI present, version/cache namespace aligned.
+- Real Android playback/network tests remain to be completed by the user on the published site.
