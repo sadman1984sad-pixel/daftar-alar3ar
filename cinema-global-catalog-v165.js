@@ -44,7 +44,7 @@ function sparql(query){
  const type=kind==='movie'?'Q11424':'Q5398426';
  const q=query.trim();
  const filter=q?'FILTER(CONTAINS(LCASE(STR(?filmLabel)),LCASE("'+q.replace(/["\\]/g,' ')+'")))':'';
- return 'SELECT ?film ?filmLabel ?date ?poster ?countryLabel ?genreLabel ?directorLabel WHERE { ?film wdt:P31 wd:'+type+'; wdt:P577 ?date. OPTIONAL {?film wdt:P18 ?poster.} OPTIONAL {?film wdt:P495 ?country.} OPTIONAL {?film wdt:P136 ?genre.} OPTIONAL {?film wdt:P57 ?director.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en,fr,tr,hi,ko,ja,zh,ru". } '+filter+' } ORDER BY DESC(?date) LIMIT 160';
+ return 'SELECT ?film ?filmLabel ?date (SAMPLE(?poster) AS ?poster) (SAMPLE(?countryLabel) AS ?countryLabel) (SAMPLE(?genreLabel) AS ?genreLabel) (SAMPLE(?directorLabel) AS ?directorLabel) WHERE { ?film wdt:P31 wd:'+type+'; wdt:P577 ?date. OPTIONAL {?film wdt:P18 ?poster.} OPTIONAL {?film wdt:P495 ?country.} OPTIONAL {?film wdt:P136 ?genre.} OPTIONAL {?film wdt:P57 ?director.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en,fr,tr,hi,ko,ja,zh,ru". } '+filter+' } GROUP BY ?film ?filmLabel ?date ORDER BY DESC(?date) LIMIT 160';
 }
 function mergeRows(rows){
  const map=new Map();
