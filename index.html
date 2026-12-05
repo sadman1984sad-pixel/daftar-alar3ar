@@ -3728,6 +3728,25 @@ async function cinemaFetchPlayableArchive(query='',limit=36){
  }
  return results.slice(0,limit);
 }
+async function cinemaFetchWikidataFilms(query='film',limit=30){
+ const term=String(query||'film').trim().slice(0,100)||'film';
+ const language=/[\\u0600-\\u06FF]/.test(term)?'ar':'en';
+ const api='https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term)+'&language='+language+'&uselang='+language+'&type=item&limit='+Math.min(50,Math.max(1,limit))+'&format=json&origin=*';
+ const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});
+ if(!response.ok)throw new Error('Wikidata search unavailable');
+ const data=await response.json();
+ const hits=(data.search||[]).filter(x=>/(film|movie|motion picture|feature film|short film|animated film|فيلم|سينما)/i.test(String(x.description||''))).slice(0,limit);
+ if(!hits.length)return [];
+ const ids=hits.map(x=>x.id).filter(Boolean);
+ let entities={};
+ try{const detail=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(ids.join('|'))+'&props=claims&format=json&origin=*',{cache:'no-store'});if(detail.ok)entities=(await detail.json()).entities||{};}catch{}
+ return hits.map(hit=>{
+  const claims=entities[hit.id]?.claims||{},date=claims.P577?.[0]?.mainsnak?.datavalue?.value?.time||'';
+  const year=(String(date).match(/[+-](\\d{4})-/)||[])[1]||'',file=claims.P18?.[0]?.mainsnak?.datavalue?.value||'';
+  const image=typeof file==='string'?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=500':'';
+  return {id:'wd-'+hit.id,title:hit.label||hit.id,year,typeLabel:'بيانات فيلم · معلومات تعريفية',genres:'فيلم',description:String(hit.description||'بيانات تعريفية من ويك بيانات').slice(0,240),image,source:'Wikidata',url:'https://www.wikidata.org/wiki/'+hit.id,raw:entities[hit.id]||{}};
+ });
+}
 function cinemaYearMatches(item,year){const y=String(year??'').trim().toLowerCase();if(!y||y==='0'||y==='all')return true;if(y==='classic')return Number(item.year)>0&&Number(item.year)<1980;return String(item.year||'')===y;}
 function cinemaGenreMatches(item,genre){
  if(!genre)return true;
@@ -3752,20 +3771,19 @@ async function cinemaLoadFeatured(){
   const dedupe=list=>list.filter((x,i)=>list.findIndex(y=>y.id===x.id||String(y.title||'').toLowerCase()===String(x.title||'').toLowerCase())===i);
   const base=dedupe([...(CINEMA_SHARAF_FEATURED||[]),...(CINEMA_STARTER_LIBRARY||[])]);
   const matches=x=>cinemaYearMatches(x,year)&&cinemaGenreMatches(x,genre);
-  let visible=base.filter(matches),note='';
-  if(!visible.length&&(year||genre)){visible=base;note=' لا توجد أعمال مطابقة تماماً لهذه السنة والتصنيف في البيانات المتاحة؛ عرضنا المكتبة بدلاً من ترك الصفحة فارغة.';}
-  renderCinema(visible);
-  status.textContent='مكتبة شرف: جارٍ تحديث الفهرس المفتوح… تظهر معلومات الأعمال أولاً، ولا يتاح التشغيل الداخلي إلا للنسخ المرخّصة ذات ملف مباشر.'+note;
-  const requests=await Promise.allSettled([cinemaFetchCuratedArchive(),cinemaFetchPlayableArchive('',48)]);
+  renderCinema(base.filter(matches).length?base.filter(matches):base);
+  status.textContent='جارٍ تحديث مكتبة الأفلام وبيانات الأعمال من المصادر المفتوحة…';
+  const requests=await Promise.allSettled([cinemaFetchCuratedArchive(),cinemaFetchPlayableArchive('',24),cinemaFetchWikidataFilms('film',30)]);
   const curated=requests[0].status==='fulfilled'?requests[0].value:[];
-  const archive=requests[1].status==='fulfilled'?requests[1].value:[];
-  const all=dedupe([...base,...curated,...archive]);
-  let filtered=all.filter(matches);
-  if(!filtered.length&&(year||genre)){const yearOnly=all.filter(x=>cinemaYearMatches(x,year));filtered=yearOnly.length?yearOnly:all;note=' لا توجد نتائج مطابقة للفلاتر المحددة؛ عُرضت الأعمال المتاحة بدلاً من إظهار صفحة فارغة.';}
-  if(!filtered.length)filtered=base;
-  renderCinema(filtered);
-  const playable=filtered.filter(x=>!!x.playbackUrl).length,failed=requests.every(x=>x.status==='rejected');
-  status.textContent='مكتبة شرف: '+filtered.length+' عملاً؛ منها '+playable+' أعمال لها تشغيل داخلي مباشر وبيانات ترخيص. '+(failed?'تعذر تحديث المصادر الخارجية الآن، وتظهر القائمة الأساسية.':'تم تحديث المصادر المفتوحة.')+note;
+  const playable=requests[1].status==='fulfilled'?requests[1].value:[];
+  const metadata=requests[2].status==='fulfilled'?requests[2].value:[];
+  const all=dedupe([...base,...curated,...playable,...metadata]);
+  let filtered=all.filter(matches),note='';
+  if(!filtered.length&&(year||genre)){filtered=all;note=' لا توجد نتائج دقيقة للفلاتر؛ عرضنا الأعمال المتاحة.';}
+  renderCinema(filtered.length?filtered:base);
+  const count=filtered.length||base.length,playableCount=filtered.filter(x=>!!x.playbackUrl).length;
+  const liveSources=requests.filter(x=>x.status==='fulfilled').length;
+  status.textContent='مكتبة شرف: '+count+' عملاً وبيانات تعريفية من المصادر المفتوحة؛ '+playableCount+' نسخة فقط قابلة للتشغيل الداخلي بعد التحقق من الترخيص. تم تحديث '+liveSources+' مصادر من أصل 3.'+note;
   return;
  }
  status.textContent='جارٍ تحميل القائمة…';$('cinemaResults').innerHTML='';
@@ -3788,10 +3806,14 @@ async function cinemaSearch(){
  try{
   let items=[];
   if(cinemaType==='movie'){
-   const curated=await cinemaFetchCuratedArchive();
-   const starter=[...CINEMA_SHARAF_FEATURED,...CINEMA_STARTER_LIBRARY,...curated].filter(x=>(x.title+' '+x.year+' '+x.genres+' '+x.description+' '+(x.director||'')).toLowerCase().includes(q.toLowerCase()));
-   const archive=await cinemaFetchPlayableArchive(q,24);
-   const combined=[...starter,...archive];items=combined.filter((x,i)=>combined.findIndex(y=>y.id===x.id||y.title.toLowerCase()===x.title.toLowerCase())===i);
+   const requests=await Promise.allSettled([cinemaFetchCuratedArchive(),cinemaFetchPlayableArchive(q,18),cinemaFetchWikidataFilms(q,30)]);
+   const curated=requests[0].status==='fulfilled'?requests[0].value:[];
+   const playable=requests[1].status==='fulfilled'?requests[1].value:[];
+   const metadata=requests[2].status==='fulfilled'?requests[2].value:[];
+   const local=[...CINEMA_SHARAF_FEATURED,...CINEMA_STARTER_LIBRARY].filter(x=>(x.title+' '+x.year+' '+x.genres+' '+x.description+' '+(x.director||'')).toLowerCase().includes(q.toLowerCase()));
+   const combined=[...local,...curated,...playable,...metadata];
+   items=combined.filter((x,i)=>combined.findIndex(y=>y.id===x.id||String(y.title||'').toLowerCase()===String(x.title||'').toLowerCase())===i);
+   if(!items.length&&requests.every(x=>x.status==='rejected'))throw new Error('تعذر الاتصال بمصادر بيانات الأفلام.');
   }else if(cinemaType==='series'){
    const r=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q));if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.show||{};return{id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل · معلومات فقط',genres:(z.genres||[]).join(', '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}});
   }else if(cinemaType==='person'){
