@@ -3522,39 +3522,44 @@ async function cinemaSearch(){
 $('cinemaSearchBtn')?.addEventListener('click',cinemaSearch);$('cinemaSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')cinemaSearch()});$('cinemaGenre')?.addEventListener('change',()=>cinemaSearch());$('cinemaYear')?.addEventListener('change',()=>cinemaSearch());
 document.querySelectorAll('[data-cinema-type]').forEach(b=>b.addEventListener('click',()=>{cinemaType=b.dataset.cinemaType;document.querySelectorAll('[data-cinema-type]').forEach(x=>x.classList.toggle('active',x===b));$('cinemaSearch').placeholder=cinemaType==='person'?'ابحث باسم الممثل أو المخرج…':'ابحث باسم العمل…';if(cinemaType==='favorites')cinemaSearch();else if(cinemaType==='person'){$('cinemaStatus').textContent='ابحث عن الممثلين والشخصيات الفنية.';$('cinemaResults').innerHTML='';}else{ $('cinemaSearch').value='';cinemaLoadFeatured();}}));
 cinemaLoadFeatured();
-// v149: connect film cards to the in-section player when a verified open-license file exists.
+// v151: search Archive.org for openly licensed playable files, not just MP4.
 async function cinemaFindLicensedPlayback(item){
  const title=String(item.title||'').trim();if(!title)return null;
- const cleanTitle=title.replace(/[(){}\[\]^"~*?:\\/]/g,' ').replace(/\s+/g,' ').trim();
- const query='mediatype:movies AND title:('+cleanTitle+')';
- const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=12&page=1&output=json';
- const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('تعذر الاتصال بمكتبة الأفلام المفتوحة.');
- const data=await response.json(),docs=data.response?.docs||[];
- const checked=await Promise.all(docs.slice(0,10).map(async doc=>{
-  try{
-   const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier),{cache:'no-store'});if(!r.ok)return null;
-   const meta=await r.json(),m=meta.metadata||{},license=m.licenseurl||m.license_url||'',rights=String(m.rights||'');
-   const permitted=/creativecommons\.org\/(licenses\/(by|by-sa)\/4\.0|publicdomain\/(mark|zero)\/1\.0)/i.test(String(license))||(/public domain/i.test(rights)&&/public domain/i.test(String(m.description||'')));
-   if(!permitted)return null;
-   const files=Array.isArray(meta.files)?meta.files:[];
-   const file=files.find(x=>/\.mp4$/i.test(x.name||'')&&/mpeg4|h\.264|video/i.test(String(x.format||'')));
-   if(!file)return null;
-   return {id:doc.identifier,file:file.name,title:m.title||doc.title||title,license:license||rights};
-  }catch{return null}
- }));
- return checked.find(Boolean)||null;
+ const clean=title.replace(/[(){}\[\]^"~*?:\\/]/g,' ').replace(/\s+/g,' ').trim();
+ const queries=[ 'mediatype:movies AND title:('+clean+')', 'mediatype:movies AND title:('+clean.split(' ').filter(x=>x.length>2).join(' AND ')+')' ];
+ const seen=new Set();
+ for(const q of queries){
+  const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=20&page=1&output=json';
+  const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)continue;
+  const docs=(await response.json()).response?.docs||[];
+  const checked=await Promise.all(docs.slice(0,12).map(async doc=>{
+   if(seen.has(doc.identifier))return null;seen.add(doc.identifier);
+   try{
+    const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier),{cache:'no-store'});if(!r.ok)return null;
+    const meta=await r.json(),m=meta.metadata||{},license=String(m.licenseurl||m.license_url||''),rights=String(m.rights||''),desc=String(m.description||'');
+    const permitted=/creativecommons\.org\/(licenses\/(by|by-sa)\/(1\.0|2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i.test(license)||/creativecommons\.org\/publicdomain\/zero/i.test(license)||(/public domain/i.test(rights)&&/public domain/i.test(desc));
+    if(!permitted)return null;
+    const files=(Array.isArray(meta.files)?meta.files:[]).filter(x=>/\.(mp4|webm|ogv|ogg|m3u8)$/i.test(x.name||'')&&!/private|encrypted/i.test(String(x.source||'')+' '+String(x.format||'')));
+    files.sort((a,b)=>{const rank=x=>/\.mp4$/i.test(x.name)?0:/\.webm$/i.test(x.name)?1:/\.ogv$/i.test(x.name)?2:/\.m3u8$/i.test(x.name)?3:4;return rank(a)-rank(b)});
+    const file=files.find(x=>Number(x.size||0)>50000)||files[0];if(!file)return null;
+    return {id:doc.identifier,file:file.name,title:m.title||doc.title||title,license:license||rights,format:(file.name.split('.').pop()||'').toUpperCase()};
+   }catch{return null}
+  }));
+  const found=checked.find(Boolean);if(found)return found;
+ }
+ return null;
 }
 $('cinemaResults')?.addEventListener('click',async e=>{
  const button=e.target.closest('[data-cinema-play]');if(!button)return;
  const item=cinemaLastResults.find(x=>x.id===button.dataset.cinemaPlay);if(!item)return;
- button.disabled=true;const status=$('cinemaStatus');status.textContent='جارٍ البحث عن نسخة مرخّصة قابلة للتشغيل داخل شرف…';
+ button.disabled=true;const status=$('cinemaStatus');status.textContent='جارٍ التحقق من نسخة مجانية مرخّصة وصيغة فيديو قابلة للتشغيل…';
  try{
   const match=await cinemaFindLicensedPlayback(item);
-  if(!match){status.textContent='لم نعثر على نسخة MP4 بترخيص مفتوح واضح لهذا الفيلم. يمكنك استخدام روابط المشاهدة الرسمية في بطاقة الفيلم.';return;}
-  const safeFilePath=match.file.split('/').map(part=>encodeURIComponent(part)).join('/');const url='https://archive.org/download/'+encodeURIComponent(match.id)+'/'+safeFilePath;
+  if(!match){status.textContent='لا تتوفر نسخة مجانية مرخّصة مؤكدة لهذا العنوان حالياً. بقي الفيلم في دليل الاكتشاف، ويمكنك فتح قسم «مكتبة المشاهدة المجانية المرخّصة» لاختيار فيلم متاح للتشغيل.';return;}
+  const path=match.file.split('/').map(encodeURIComponent).join('/'),url='https://archive.org/download/'+encodeURIComponent(match.id)+'/'+path;
   $('cinemaVideoUrl').value=url;$('cinemaPlayUrl').click();
   document.querySelector('.cinema-player')?.scrollIntoView({behavior:'smooth',block:'center'});
-  status.textContent='تم العثور على نسخة مرخّصة من '+match.title+' وإرسالها إلى مشغّل شرف.';
+  status.textContent='عُثر على ملف '+match.format+' ببيانات ترخيص معلنة: '+match.title+'. يجري فتحه في المشغّل.';
  }catch(error){status.textContent=error.message||'تعذر البحث عن نسخة قابلة للتشغيل الآن.'}
  finally{button.disabled=false}
 });
@@ -5571,72 +5576,67 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  }));
  msg('افتح قسم خريطة شرف لتحميل الخريطة عند الحاجة.');
 })();
-// Sharaf Cinema player: local videos and direct, authorized HTTPS media URLs.
+// Sharaf Cinema player v151: direct MP4/WebM/OGV and HLS playback, subtitles, and resume.
 (()=>{
- const video=document.getElementById('cinemaVideo');
- const localInput=document.getElementById('cinemaLocalVideo');
- const urlInput=document.getElementById('cinemaVideoUrl');
- const subtitleInput=document.getElementById('cinemaSubtitleFile');
- const subtitleLang=document.getElementById('cinemaSubtitleLang');
- const status=document.getElementById('cinemaPlayerStatus');
+ const video=document.getElementById('cinemaVideo'),localInput=document.getElementById('cinemaLocalVideo'),urlInput=document.getElementById('cinemaVideoUrl'),subtitleInput=document.getElementById('cinemaSubtitleFile'),subtitleLang=document.getElementById('cinemaSubtitleLang'),status=document.getElementById('cinemaPlayerStatus');
  if(!video||!localInput||!urlInput||!status)return;
- const PROGRESS_KEY='sharafCinemaPlaybackProgressV132';
- let currentKey='',currentObjectUrl='',subtitleObjectUrl='';
- const setStatus=(message,isError=false)=>{status.textContent=message;status.classList.toggle('cinema-player-status-error',isError)};
+ const PROGRESS_KEY='sharafCinemaPlaybackProgressV151';
+ let currentKey='',currentObjectUrl='',subtitleObjectUrl='',activeHls=null,hlsPromise=null;
+ const setStatus=(m,e=false)=>{status.textContent=m;status.classList.toggle('cinema-player-status-error',e)};
  const readProgress=()=>{try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')}catch{return {}}};
- const saveProgress=()=>{if(!currentKey||!Number.isFinite(video.currentTime))return;try{const all=readProgress();if(video.duration&&video.currentTime>=video.duration-3)delete all[currentKey];else all[currentKey]={time:video.currentTime,updated:Date.now()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));}catch{}};
- const makeKey=(source)=>'v132:'+source;
- const start=(source,key,label,isLocal=false)=>{
-  saveProgress();currentKey=makeKey(key);const saved=readProgress()[currentKey];
-  video.pause();video.onerror=null;video.onloadedmetadata=null;video.removeAttribute('src');video.load();
-  video.onloadedmetadata=()=>{
-   if(saved&&Number.isFinite(saved.time)&&saved.time>0&&(!video.duration||saved.time<video.duration-2)){try{video.currentTime=saved.time;setStatus('تم استكمال المشاهدة من موضع التوقف السابق: '+Math.floor(saved.time/60)+' دقيقة.')}catch{}}
-   video.play().then(()=>setStatus('يعمل الآن داخل مشغّل سينما شرف: '+label)).catch(()=>setStatus('تم تحميل الفيديو. اضغط ▶ داخل المشغّل لبدء المشاهدة.'));
-  };
-  video.onerror=()=>setStatus('تعذر تحميل ملف الفيديو من المصدر. قد يكون الملف محذوفاً أو يمنع المصدر البث المباشر؛ جرّب نسخة أخرى مرخّصة.',true);
-  setStatus('جارٍ تحميل الفيديو داخل سينما شرف…');video.src=source;video.load();
+ const saveProgress=()=>{if(!currentKey||!Number.isFinite(video.currentTime))return;try{const all=readProgress();if(video.duration&&video.currentTime>=video.duration-3)delete all[currentKey];else all[currentKey]={time:video.currentTime,updated:Date.now()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(all))}catch{}};
+ const makeKey=s=>'v151:'+s;
+ const loadHls=()=>{if(window.Hls)return Promise.resolve(window.Hls);if(hlsPromise)return hlsPromise;hlsPromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js';sc.crossOrigin='anonymous';sc.onload=()=>window.Hls?resolve(window.Hls):reject(new Error('تعذر تهيئة مشغل HLS.'));sc.onerror=()=>{hlsPromise=null;reject(new Error('تعذر تحميل دعم HLS؛ تحقق من الاتصال.'))};document.head.appendChild(sc)});return hlsPromise};
+ const setSubtitle=file=>{if(subtitleObjectUrl){URL.revokeObjectURL(subtitleObjectUrl);subtitleObjectUrl=''}video.querySelectorAll('track[data-sharaf-subtitle]').forEach(t=>t.remove());if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة يجب أن يكون بصيغة VTT.',true);return}const lang=subtitleLang?.value==='en'?'en':'ar';subtitleObjectUrl=URL.createObjectURL(file);const track=document.createElement('track');track.kind='subtitles';track.label=lang==='en'?'English':'العربية';track.srclang=lang;track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track)};
+ const start=async(source,key,label)=>{
+  saveProgress();currentKey=makeKey(key);const saved=readProgress()[currentKey];video.pause();if(activeHls){activeHls.destroy();activeHls=null}video.onerror=null;video.onloadedmetadata=null;video.removeAttribute('src');video.load();
+  const restore=()=>{if(saved&&Number.isFinite(saved.time)&&saved.time>0&&(!video.duration||saved.time<video.duration-2)){try{video.currentTime=saved.time;setStatus('استكمال المشاهدة من موضع التوقف السابق: '+Math.floor(saved.time/60)+' دقيقة.')}catch{}}};
+  const begin=()=>{restore();video.play().then(()=>setStatus('يعمل الآن داخل مشغّل سينما شرف: '+label)).catch(()=>setStatus('تم تحميل الفيديو. اضغط زر التشغيل داخل المشغّل لبدء المشاهدة.'))};
+  video.onloadedmetadata=begin;video.onerror=()=>setStatus('تعذر تشغيل المصدر. قد يكون الرابط محذوفاً أو يتطلب صلاحيات أو يمنع البث عبر المتصفح (CORS). جرّب مصدراً آخر.',true);
+  setStatus('جارٍ تحميل الفيديو داخل سينما شرف…');
+  if(/\.m3u8(?:$|[?#])/i.test(source)){
+   if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=source;video.load();return}
+   const Hls=await loadHls();if(!Hls.isSupported())throw new Error('هذا الجهاز لا يدعم تشغيل HLS داخل المتصفح. جرّب نسخة MP4 أو WebM.');activeHls=new Hls({enableWorker:true,lowLatencyMode:false});activeHls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)setStatus('تعذر تشغيل بث HLS من المصدر. تحقق من صلاحية الرابط أو جرّب نسخة أخرى.',true)});activeHls.on(Hls.Events.MANIFEST_PARSED,()=>{if(!video.paused) return;begin()});activeHls.loadSource(source);activeHls.attachMedia(video);return;
+  }
+  video.src=source;video.load();
  };
- const setSubtitle=(file)=>{if(subtitleObjectUrl){URL.revokeObjectURL(subtitleObjectUrl);subtitleObjectUrl=''}video.querySelectorAll('track[data-sharaf-subtitle]').forEach(t=>t.remove());if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة يجب أن يكون بصيغة VTT.',true);return}const lang=subtitleLang?.value==='en'?'en':'ar';subtitleObjectUrl=URL.createObjectURL(file);const track=document.createElement('track');track.kind='subtitles';track.label=lang==='en'?'English':'العربية';track.srclang=lang;track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);};
- localInput.addEventListener('change',()=>{const file=localInput.files&&localInput.files[0];if(!file)return;if(!file.type.startsWith('video/')){setStatus('الملف المختار ليس ملف فيديو صالحاً.',true);return}if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=''}currentObjectUrl=URL.createObjectURL(file);setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(currentObjectUrl,'local:'+file.name+':'+file.size+':'+file.lastModified,file.name,true);});
- document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let parsed;try{parsed=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return}if(parsed.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return}if(!/\.(mp4|webm|ogv|ogg)(?:$|\?)/i.test(parsed.pathname+parsed.search)){setStatus('أدخل رابط ملف فيديو مباشر مثل MP4 أو WebM. روابط صفحات المشاهدة العادية لا تعمل كمصدر فيديو مباشر.',true);return}setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(parsed.href,'url:'+parsed.href,parsed.hostname);});
- subtitleInput?.addEventListener('change',()=>{if(video.src&&subtitleInput.files&&subtitleInput.files[0]){setSubtitle(subtitleInput.files[0]);setStatus('تم إرفاق ملف الترجمة. فعّل «الترجمة» من إعدادات مشغل الفيديو إذا لم تظهر تلقائياً.')}});
+ localInput.addEventListener('change',()=>{const file=localInput.files&&localInput.files[0];if(!file)return;if(!file.type.startsWith('video/')){setStatus('الملف المختار ليس ملف فيديو صالحاً.',true);return}if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(file);setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(currentObjectUrl,'local:'+file.name+':'+file.size+':'+file.lastModified,file.name).catch(e=>setStatus(e.message,true))});
+ document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let u;try{u=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return}if(u.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return}if(!/\.(mp4|webm|ogv|ogg|m3u8)$/i.test(u.pathname)){setStatus('الرابط ليس ملف فيديو مباشراً مدعوماً. الصيغ المدعومة: MP4 وWebM وOGV وHLS (M3U8). روابط صفحات المشاهدة لا تعمل كرابط فيديو.',true);return}setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(u.href,'url:'+u.href,u.hostname).catch(e=>setStatus(e.message||'تعذر تشغيل الفيديو.',true))});
+ subtitleInput?.addEventListener('change',()=>{if((video.currentSrc||video.src)&&subtitleInput.files&&subtitleInput.files[0]){setSubtitle(subtitleInput.files[0]);setStatus('تم إرفاق الترجمة. اختر مسار الترجمة من إعدادات المشغّل إذا لم تظهر تلقائياً.')}});
  video.addEventListener('timeupdate',()=>{if(video.currentTime>0)saveProgress()});video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);window.addEventListener('pagehide',saveProgress);
  document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
  document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
- window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
+ window.addEventListener('beforeunload',()=>{saveProgress();if(activeHls)activeHls.destroy();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
 })();
 
-// Sharaf Cinema v147: discover openly licensed public-domain / Creative Commons films.
-// Playback stays in the existing in-section HTML5 player; no DRM bypass or unofficial sources.
+// Sharaf Cinema v151: open-license catalogue accepts MP4, WebM, OGV and HLS files.
 (()=>{
- const input=document.getElementById('cinemaOpenSearch'),button=document.getElementById('cinemaOpenSearchBtn');
- const status=document.getElementById('cinemaOpenStatus'),results=document.getElementById('cinemaOpenResults');
+ const input=document.getElementById('cinemaOpenSearch'),button=document.getElementById('cinemaOpenSearchBtn'),status=document.getElementById('cinemaOpenStatus'),results=document.getElementById('cinemaOpenResults');
  if(!input||!button||!status||!results)return;
- const allowedLicense=u=>/creativecommons\.org\/(licenses\/(by|by-sa)\/4\.0|publicdomain\/(mark|zero)\/1\.0)/i.test(String(u||''));
  const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const search=async()=>{
   const q=input.value.trim();if(!q){status.textContent='اكتب عنواناً أو كلمة بحث أولاً.';return}
-  button.disabled=true;results.innerHTML='';status.textContent='جارٍ البحث والتحقق من بيانات الترخيص وصيغ الفيديو…';
+  button.disabled=true;results.innerHTML='';status.textContent='جارٍ البحث والتحقق من الترخيص وملفات الفيديو…';
   try{
-   const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+q+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=18&page=1&output=json';
+   const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+q+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=24&page=1&output=json';
    const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw Error('تعذر الوصول إلى فهرس المكتبة المفتوحة');
-   const data=await response.json(),docs=data.response?.docs||[];
-   const checked=await Promise.all(docs.slice(0,12).map(async item=>{
+   const docs=(await response.json()).response?.docs||[];
+   const checked=await Promise.all(docs.slice(0,18).map(async item=>{
     try{
      const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(item.identifier),{cache:'no-store'});if(!r.ok)return null;
-     const meta=await r.json(),m=meta.metadata||{},license=m.licenseurl||m.license_url||'';
-     const rights=String(m.rights||'');
-     if(!allowedLicense(license)&&!(/public domain/i.test(rights)&&/public domain/i.test(String(m.description||''))))return null;
-     const files=Array.isArray(meta.files)?meta.files:[];
-     const video=files.find(x=>/\.mp4$/i.test(x.name||'')&&(/mpeg4|h\.264|video/i.test(String(x.format||''))));
-     if(!video)return null;
-     return {id:item.identifier,title:m.title||item.title||item.identifier,year:m.year||item.year||'',license,rights,video:video.name};
+     const meta=await r.json(),m=meta.metadata||{},license=String(m.licenseurl||m.license_url||''),rights=String(m.rights||''),desc=String(m.description||'');
+     const permitted=/creativecommons\.org\/(licenses\/(by|by-sa)\/(1\.0|2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i.test(license)||(/public domain/i.test(rights)&&/public domain/i.test(desc));
+     if(!permitted)return null;
+     const files=(Array.isArray(meta.files)?meta.files:[]).filter(x=>/\.(mp4|webm|ogv|ogg|m3u8)$/i.test(x.name||''));
+     files.sort((a,b)=>{const rank=x=>/\.mp4$/i.test(x.name)?0:/\.webm$/i.test(x.name)?1:/\.ogv$/i.test(x.name)?2:/\.m3u8$/i.test(x.name)?3:4;return rank(a)-rank(b)});
+     const file=files.find(x=>Number(x.size||0)>50000)||files[0];if(!file)return null;
+     return {id:item.identifier,title:m.title||item.title||item.identifier,year:m.year||item.year||'',license:license||rights,video:file.name,format:(file.name.split('.').pop()||'').toUpperCase()};
     }catch{return null}
    }));
-   const found=checked.filter(Boolean).slice(0,8);
-   if(!found.length){status.textContent='لم نعثر على نتيجة تجمع بين ترخيص واضح وملف MP4 مباشر لهذه الكلمة. جرّب عنواناً آخر أو وثائقياً كلاسيكياً.';return}
-   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><img class="cinema-card-poster" src="https://archive.org/services/img/'+encodeURIComponent(x.id)+'" alt="غلاف '+safe(x.title)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
-   results._sharafItems=found;status.textContent='تم التحقق من '+found.length+' عمل/أعمال ذات ترخيص معلن وملف MP4. اضغط تشغيل داخل شرف.';
+   const found=checked.filter(Boolean).slice(0,10);
+   if(!found.length){status.textContent='لم نعثر على نتيجة تجمع بين ترخيص معلن وملف فيديو مدعوم. جرّب عنواناً آخر أو وثائقياً أو فيلماً كلاسيكياً.';return}
+   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><img class="cinema-card-poster" src="https://archive.org/services/img/'+encodeURIComponent(x.id)+'" alt="غلاف '+safe(x.title)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive · '+safe(x.format)+'</p><p>ترخيص معلن: '+safe(x.license)+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
+   results._sharafItems=found;status.textContent='تم العثور على '+found.length+' أعمال لها بيانات ترخيص معلنة وملفات فيديو. قد يختلف التشغيل حسب الصيغة وسياسة المصدر.';
   }catch(error){status.textContent=(error&&error.message)||'تعذر إكمال البحث حالياً. حاول لاحقاً.'}
   finally{button.disabled=false}
  };
@@ -5645,11 +5645,8 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   const b=e.target.closest('[data-open-archive]');if(!b)return;
   const item=results._sharafItems?.[Number(b.dataset.openArchive)];if(!item)return;
   const url='https://archive.org/download/'+encodeURIComponent(item.id)+'/'+item.video.split('/').map(encodeURIComponent).join('/');
-  const field=document.getElementById('cinemaVideoUrl'),play=document.getElementById('cinemaPlayUrl');
-  if(!field||!play){status.textContent='مشغّل الفيديو غير متاح حالياً.';return}
-  field.value=url;play.click();
-  const player=document.getElementById('cinemaVideo');player?.scrollIntoView({behavior:'smooth',block:'center'});
-  status.textContent='تم إرسال الملف المرخّص إلى مشغّل سينما شرف الداخلي.';
+  const field=document.getElementById('cinemaVideoUrl'),play=document.getElementById('cinemaPlayUrl');if(!field||!play){status.textContent='مشغّل الفيديو غير متاح حالياً.';return}
+  field.value=url;play.click();document.getElementById('cinemaVideo')?.scrollIntoView({behavior:'smooth',block:'center'});status.textContent='تم إرسال ملف '+item.format+' إلى مشغّل سينما شرف.';
  });
 })();
 
