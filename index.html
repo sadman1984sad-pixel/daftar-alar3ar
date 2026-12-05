@@ -5598,7 +5598,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   };
   video.onerror=()=>setStatus('تعذر تحميل الفيديو من المصدر أو أن صيغته غير مدعومة. جرّب مصدراً آخر مرخّصاً.',true);
   setStatus('جارٍ تحميل الفيديو داخل سينما شرف…');
-  if(/\\.m3u8(?:$|\\?)/i.test(source)){
+  if(/\.m3u8(?:$|\?)/i.test(source)){
    if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=source;video.load();}
    else loadHlsLibrary().then(Hls=>{if(!Hls.isSupported()){setStatus('هذا الجهاز لا يدعم صيغة البث HLS داخل المتصفح.',true);return;}currentHls=new Hls({enableWorker:true,lowLatencyMode:false});currentHls.loadSource(source);currentHls.attachMedia(video);currentHls.on(Hls.Events.ERROR,(_event,data)=>{if(data.fatal)setStatus('تعذر تشغيل بث HLS من المصدر. تحقق من الرابط أو جرّب نسخة أخرى.',true);});}).catch(error=>setStatus(error.message||'تعذر تشغيل بث HLS.',true));
   }else{video.src=source;video.load();}
