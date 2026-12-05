@@ -1,4 +1,4 @@
-/* Sharaf Cinema v169 — restored live TV integration */
+/* Sharaf Cinema v171 — verified HLS live channels */
 (() => {
   'use strict';
   let CHANNELS = [
@@ -10,7 +10,9 @@
     {id:'sky-ar',name:'سكاي نيوز عربية',group:'أخبار',lang:'العربية',url:'https://www.skynewsarabia.com/live'},
     {id:'trt-ar',name:'TRT عربي',group:'أخبار',lang:'العربية',url:'https://www.trtarabi.com/live'},
     {id:'lc-doc',name:'الوثائقية - الجزيرة',group:'وثائقي',lang:'العربية',url:'https://www.aljazeera.net/video'},
-    {id:'aj-doc',name:'Al Jazeera Documentary',group:'وثائقي',lang:'العربية',url:'https://doc.aljazeera.net/'}
+    {id:'aj-doc',name:'Al Jazeera Documentary',group:'وثائقي',lang:'العربية',url:'https://doc.aljazeera.net/'},
+    {id:'fr24-ar-live',name:'فرانس 24 العربية — بث مباشر',group:'أخبار',lang:'العربية',url:'https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8'},
+    {id:'dw-ar-live',name:'DW عربية — بث مباشر',group:'أخبار',lang:'العربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8'}
   ];
   const $ = id => document.getElementById(id);
   const safeUrl = value => { try { const u=new URL(String(value).trim()); return u.protocol==='https:'?u:null; } catch { return null; } };
@@ -82,8 +84,8 @@
     v.onerror=()=>status('تعذر التشغيل. قد يكون المصدر متوقفاً أو يمنع CORS أو لا يدعم المتصفح صيغته.',true);
   }
   function switchTab(tab){
-    const discovery=document.querySelector('#cinema .cinema-discovery-card'),oldPlayer=document.querySelector('#cinema .cinema-player'),tv=$('cinemaLiveTV'),sources=$('cinemaTVSources');
-    if(discovery)discovery.hidden=tab==='live'||tab==='sources';if(oldPlayer)oldPlayer.hidden=tab==='live'||tab==='sources';if(tv)tv.hidden=tab!=='live';if(sources)sources.hidden=tab!=='sources';
+    const discovery=document.querySelector('#cinema .cinema-discovery-card'),oldPlayer=document.querySelector('#cinema .cinema-player'),tv=$('cinemaLiveTV'),sources=$('cinemaTVSources'),openFilms=$('sharafArchiveCinema171');
+    if(discovery)discovery.hidden=tab==='live'||tab==='sources';if(oldPlayer)oldPlayer.hidden=tab==='live'||tab==='sources';if(openFilms)openFilms.hidden=tab==='live'||tab==='sources';if(tv)tv.hidden=tab!=='live';if(sources)sources.hidden=tab!=='sources';
     document.querySelectorAll('[data-sharaf-cinema-tab]').forEach(b=>b.classList.toggle('active',b.dataset.sharafCinemaTab===tab));
     (tab==='live'?tv:tab==='sources'?sources:discovery)?.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -104,7 +106,7 @@
     $('cinemaTVPlayDirect').addEventListener('click',playDirect);
     $('cinemaTVSaveChannel').addEventListener('click',()=>{const name=$('cinemaTVCustomName').value.trim(),url=safeUrl($('cinemaTVUrl').value);if(!name||!url){status('أدخل اسم القناة ورابط HTTPS صالحاً.',true);return;}custom.push({id:'custom-'+Date.now(),name,url:url.href,group:'قنواتي',lang:'حسب المصدر'});try{localStorage.setItem(STORE,JSON.stringify(custom));}catch{}activeFilter='الكل';renderChannels();status('حُفظت القناة على هذا الجهاز. اخترها من دليل القنوات.');});
     renderChannels();
-    loadOfficialPlaylist();
+    status('القنوات المباشرة الجاهزة: فرانس 24 العربية وDW عربية. اختر قناة لبدء البث.');
   }
   function safeMount(){try{mount();}catch(error){console.error('Sharaf Cinema v160 mount error:',error);const panel=$('cinema');if(panel&&!$('cinemaLiveTV')){const note=document.createElement('p');note.className='sh-tv-status is-error';note.textContent='تعذر تحميل واجهة القنوات. أعد تحميل الصفحة مرة واحدة.';panel.prepend(note);}}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{safeMount();window.setTimeout(safeMount,500);},{once:true});

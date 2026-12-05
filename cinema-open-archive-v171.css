@@ -1,0 +1,19 @@
+/* Sharaf Cinema v171 open-film shelf */
+#sharafArchiveCinema171{margin:16px 12px;padding:16px;border:1px solid #80683f;border-radius:18px;background:linear-gradient(145deg,#111b2b,#0b101a);color:#f3ead8}
+#sharafArchiveCinema171 .shac-head span{color:#66d8e8;font-size:11px;letter-spacing:2px;font-weight:800}
+#sharafArchiveCinema171 h3{color:#ead2a2;font-size:21px;margin:7px 0}
+#sharafArchiveCinema171 p,#sharafArchiveCinema171 small{color:#b9c3d0;line-height:1.8}
+#sharafArchiveCinema171 .shac-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:14px 0}
+#sharafArchiveCinema171 input{min-width:0;width:100%;box-sizing:border-box;padding:13px;border:1px solid #52647c;border-radius:12px;background:#101c2e;color:#fff}
+#sharafArchiveCinema171 button{padding:11px 14px;border:1px solid #b99760;border-radius:11px;background:#263e5d;color:#fff;font-weight:700}
+#sharafArchiveCinema171 .shac-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#sharafArchiveCinema171 .shac-card{min-width:0;padding:11px;border:1px solid #34445a;border-radius:12px;background:#101a29;display:grid;gap:8px}
+#sharafArchiveCinema171 .shac-card strong{color:#f0d7a5;line-height:1.5}
+#sharafArchiveCinema171 .shac-card small{font-size:11px}
+#sharafArchiveCinema171 .shac-card a,#sharafArchiveCinema171 .shac-links a{color:#78d5e5;font-size:12px}
+#sharafArchiveCinema171 .shac-player{margin-top:15px;padding-top:13px;border-top:1px solid #39485c}
+#sharafArchiveCinema171 video{display:block;width:100%;max-height:65vh;min-height:180px;background:#000;border-radius:12px}
+#sharafArchiveCinema171 .shac-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:420px){#sharafArchiveCinema171 .shac-results{grid-template-columns:1fr}}
+
+#sharafArchiveCinema171 .shac-card img{width:100%;height:145px;object-fit:cover;border-radius:8px;background:#05080e}
