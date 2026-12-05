@@ -1828,6 +1828,44 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 #cinema .cinema-open-library .cinema-card-poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#101b2a}
 @media(prefers-reduced-motion:reduce){#cinema .cinema-card,#cinema .cinema-quick-picks button{transition:none}}
 </style>
+<style id="sharaf-cinema-identity-v149">
+/* Independent Sharaf Cinema identity — all rules are scoped to #cinema. */
+#cinema{--cinema-bg:#090714;--cinema-panel:#151027;--cinema-panel2:#1d1535;--cinema-line:rgba(160,115,255,.38);--cinema-violet:#a879ff;--cinema-cyan:#54e6e0;--cinema-text:#f5f0ff;--cinema-muted:#c0b6d6;background:radial-gradient(ellipse at 50% 0%,rgba(99,55,158,.18),transparent 42%),linear-gradient(180deg,#0b0817 0%,#080d19 62%,#090714 100%);color:var(--cinema-text);border-radius:24px;padding:12px 10px calc(150px + env(safe-area-inset-bottom,0px));}
+#cinema .card,#cinema .cinema-discovery-card,#cinema .cinema-open-library,#cinema .cinema-source-note{background:linear-gradient(145deg,rgba(29,21,53,.97),rgba(12,13,30,.98));border:1px solid var(--cinema-line);box-shadow:0 16px 38px rgba(0,0,0,.28);color:var(--cinema-text)}
+#cinema .cinema-hero{border:1px solid rgba(84,230,224,.42);background:radial-gradient(ellipse at 82% 18%,rgba(168,121,255,.35),transparent 39%),radial-gradient(ellipse at 12% 100%,rgba(84,230,224,.14),transparent 40%),linear-gradient(130deg,#100a20,#21123a 58%,#0b1c2a);box-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 0 35px rgba(168,121,255,.08)}
+#cinema .cinema-kicker,#cinema .cinema-section-eyebrow{color:var(--cinema-cyan);letter-spacing:.14em}
+#cinema .cinema-hero h2{color:#fff;text-shadow:0 0 25px rgba(168,121,255,.55)}
+#cinema .cinema-hero-lead,#cinema .cinema-card p,#cinema .hint{color:var(--cinema-muted)}
+#cinema .cinema-hero-pills span{border-color:rgba(84,230,224,.34);background:rgba(84,230,224,.08);color:#d9fffc}
+#cinema .cinema-reel{color:var(--cinema-violet)!important;text-shadow:0 0 35px rgba(168,121,255,.65)}
+#cinema .cinema-art-card{background:linear-gradient(145deg,#7041aa,#172c49);border-color:rgba(84,230,224,.5)}
+#cinema .cinema-quick-picks button{border:1px solid rgba(168,121,255,.5);background:rgba(168,121,255,.13);color:#e9ddff}
+#cinema .cinema-quick-picks button:active{background:rgba(84,230,224,.18)}
+#cinema .cinema-discovery-heading h3,#cinema .cinema-open-library h3,#cinema .cinema-player h3{color:#f7f1ff}
+#cinema .cinema-live-dot{border-color:rgba(84,230,224,.4);color:var(--cinema-cyan)}
+#cinema .cinema-types button{border:1px solid rgba(168,121,255,.38);background:rgba(255,255,255,.045);color:#e9e1f7}
+#cinema .cinema-types button.active{background:linear-gradient(135deg,#8154ca,#b28aff);border-color:#c4a4ff;color:#fff;box-shadow:0 6px 20px rgba(126,79,197,.32)}
+#cinema .cinema-search-row input,#cinema .cinema-filter-row select,#cinema .cinema-player select{background:#0b0b1b!important;border:1px solid rgba(168,121,255,.48)!important;color:#f6f0ff!important;border-radius:13px}
+#cinema .cinema-search-row input::placeholder{color:#9589ae}
+#cinema .cinema-search-row button,#cinema .cinema-card-actions button:not(.secondary){background:linear-gradient(135deg,#7950bd,#aa79f4)!important;color:#fff!important;border:1px solid rgba(204,174,255,.55)!important;box-shadow:0 5px 16px rgba(126,79,197,.25)}
+#cinema .cinema-card{background:linear-gradient(180deg,#211735,#100f20);border:1px solid rgba(168,121,255,.34);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+#cinema .cinema-card h3{color:#fff}
+#cinema .cinema-card-poster{background:linear-gradient(145deg,#39245b,#0d2635)}
+#cinema .cinema-card-watch a{background:rgba(84,230,224,.07);border-color:rgba(84,230,224,.28);color:#a8fff8}
+#cinema .cinema-details{background:#151027;border:1px solid var(--cinema-line);color:var(--cinema-text)}
+#cinema .cinema-player{background:radial-gradient(ellipse at 100% 0,rgba(168,121,255,.22),transparent 45%),linear-gradient(145deg,#17102a,#0b1322);border:1px solid rgba(84,230,224,.38);color:var(--cinema-text)}
+#cinema .cinema-player h3{color:var(--cinema-cyan)}
+#cinema .cinema-player label{color:#e9e0f7}
+#cinema .cinema-player input[type=file],#cinema .cinema-player input[type=url]{background:#0b0b1b;color:#f6f0ff;border:1px solid rgba(168,121,255,.45)}
+#cinema .cinema-player input[type=file]::file-selector-button{background:linear-gradient(135deg,#7950bd,#168d9b);color:white}
+#cinema .cinema-video-wrap{border:1px solid rgba(84,230,224,.35);box-shadow:0 0 28px rgba(84,230,224,.08)}
+#cinema .cinema-player-actions button{background:rgba(168,121,255,.16);border:1px solid rgba(168,121,255,.42);color:#f4eaff}
+#cinema .cinema-source-note{color:var(--cinema-text)}
+#cinema .cinema-source-note strong{color:var(--cinema-cyan)}
+#cinema a{color:#8df5ed}
+body[data-theme="light"] #cinema{background:linear-gradient(180deg,#100b1e,#0b1220);color:#f5f0ff}
+@media(max-width:600px){#cinema{padding-inline:7px;border-radius:17px}#cinema .cinema-hero{background-position:center}#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+</style>
 </head>
 <body>
 
@@ -5458,37 +5496,43 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
 })();
 
-// Sharaf Cinema v147: discover openly licensed public-domain / Creative Commons films.
-// Playback stays in the existing in-section HTML5 player; no DRM bypass or unofficial sources.
+// Sharaf Cinema v149: search public-domain / Creative Commons films with a title-first fallback.
 (()=>{
  const input=document.getElementById('cinemaOpenSearch'),button=document.getElementById('cinemaOpenSearchBtn');
  const status=document.getElementById('cinemaOpenStatus'),results=document.getElementById('cinemaOpenResults');
  if(!input||!button||!status||!results)return;
- const allowedLicense=u=>/creativecommons\.org\/(licenses\/(by|by-sa)\/4\.0|publicdomain\/(mark|zero)\/1\.0)/i.test(String(u||''));
+ const allowedLicense=u=>/creativecommons\.org\/(licenses\/(by|by-sa)\/(3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i.test(String(u||''));
  const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const search=async()=>{
   const q=input.value.trim();if(!q){status.textContent='اكتب عنواناً أو كلمة بحث أولاً.';return}
-  button.disabled=true;results.innerHTML='';status.textContent='جارٍ البحث والتحقق من بيانات الترخيص وصيغ الفيديو…';
+  button.disabled=true;results.innerHTML='';status.textContent='جارٍ البحث في العناوين وفحص الترخيص وملفات الفيديو…';
   try{
-   const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+q+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=18&page=1&output=json';
-   const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw Error('تعذر الوصول إلى فهرس المكتبة المفتوحة');
-   const data=await response.json(),docs=data.response?.docs||[];
-   const checked=await Promise.all(docs.slice(0,12).map(async item=>{
+   const queries=['mediatype:movies AND title:('+q+')','mediatype:movies AND ('+q+')'];
+   let docs=[];
+   for(const query of queries){
+    const params=new URLSearchParams();params.set('q',query);['identifier','title','year'].forEach(x=>params.append('fl[]',x));params.set('rows','30');params.set('page','1');params.set('output','json');
+    const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
+    if(!response.ok)throw Error('تعذر الوصول إلى فهرس Internet Archive');
+    const data=await response.json();docs=data.response?.docs||[];if(docs.length)break;
+   }
+   const unique=[...new Map(docs.map(x=>[x.identifier,x])).values()].slice(0,24);
+   const checked=await Promise.all(unique.map(async item=>{
     try{
      const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(item.identifier),{cache:'no-store'});if(!r.ok)return null;
      const meta=await r.json(),m=meta.metadata||{},license=m.licenseurl||m.license_url||'';
      const rights=String(m.rights||'');
-     if(!allowedLicense(license)&&!(/public domain/i.test(rights)&&/public domain/i.test(String(m.description||''))))return null;
+     const isPublicDomain=/public domain/i.test(rights)||/creativecommons\.org\/publicdomain\/(mark|zero)\/1\.0/i.test(license);
+     if(!allowedLicense(license)&&!isPublicDomain)return null;
      const files=Array.isArray(meta.files)?meta.files:[];
-     const video=files.find(x=>/\.mp4$/i.test(x.name||'')&&(/mpeg4|h\.264|video/i.test(String(x.format||''))));
+     const video=files.filter(x=>/\.mp4$/i.test(x.name||'')&&(!x.source||x.source==='original'||x.source==='derivative')).sort((x,y)=>(Number(y.size)||0)-(Number(x.size)||0))[0];
      if(!video)return null;
      return {id:item.identifier,title:m.title||item.title||item.identifier,year:m.year||item.year||'',license,rights,video:video.name};
     }catch{return null}
    }));
-   const found=checked.filter(Boolean).slice(0,8);
-   if(!found.length){status.textContent='لم نعثر على نتيجة تجمع بين ترخيص واضح وملف MP4 مباشر لهذه الكلمة. جرّب عنواناً آخر أو وثائقياً كلاسيكياً.';return}
-   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><img class="cinema-card-poster" src="https://archive.org/services/img/'+encodeURIComponent(x.id)+'" alt="غلاف '+safe(x.title)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
-   results._sharafItems=found;status.textContent='تم التحقق من '+found.length+' عمل/أعمال ذات ترخيص معلن وملف MP4. اضغط تشغيل داخل شرف.';
+   const found=checked.filter(Boolean).slice(0,12);
+   if(!found.length){status.textContent='لم نعثر على عمل يطابق البحث مع ترخيص معلن وملف MP4. جرّب كتابة العنوان بالإنجليزية أو البحث عن فيلم كلاسيكي/وثائقي.';return}
+   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><img class="cinema-card-poster" src="https://archive.org/services/img/'+encodeURIComponent(x.id)+'" alt="غلاف '+safe(x.title)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>بيان الحقوق: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تحقق من الترخيص وصفحة المصدر ↗</a></p></div></article>').join('');
+   results._sharafItems=found;status.textContent='عُثر على '+found.length+' عمل/أعمال تتضمن بيانات حقوق مقبولة وملف MP4. قد يختلف التشغيل حسب إتاحة الملف في بلدك.';
   }catch(error){status.textContent=(error&&error.message)||'تعذر إكمال البحث حالياً. حاول لاحقاً.'}
   finally{button.disabled=false}
  };
@@ -5500,11 +5544,10 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   const field=document.getElementById('cinemaVideoUrl'),play=document.getElementById('cinemaPlayUrl');
   if(!field||!play){status.textContent='مشغّل الفيديو غير متاح حالياً.';return}
   field.value=url;play.click();
-  const player=document.getElementById('cinemaVideo');player?.scrollIntoView({behavior:'smooth',block:'center'});
-  status.textContent='تم إرسال الملف المرخّص إلى مشغّل سينما شرف الداخلي.';
+  document.getElementById('cinemaVideo')?.scrollIntoView({behavior:'smooth',block:'center'});
+  status.textContent='جارٍ فتح ملف العمل في مشغّل سينما شرف الداخلي.';
  });
 })();
-
 // Sharaf Cinema v148: quick genre filters use the catalogue's real genre query.
 (()=> {
  const picks=document.querySelectorAll('#cinema [data-cinema-pick]');
