@@ -1,0 +1,40 @@
+/* Sharaf Cinema v167 — mobile-first cinematic catalogue */
+#sharafGlobalCinemaCatalog{margin:14px 12px;padding:15px;direction:rtl;color:#f4f7fb;border:1px solid #31577a;border-radius:20px;background:linear-gradient(155deg,#10243c,#071321 76%);box-shadow:0 12px 30px #0006}
+#sharafGlobalCinemaCatalog *{box-sizing:border-box;min-width:0}
+#sharafGlobalCinemaCatalog .shgc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#sharafGlobalCinemaCatalog .shgc-kicker{font-size:10px;letter-spacing:1.5px;color:#66d9f4;font-weight:900}
+#sharafGlobalCinemaCatalog h3{font-size:21px;line-height:1.5;margin:5px 0;color:#fff}
+#sharafGlobalCinemaCatalog p{font-size:12px;line-height:1.8;color:#b7c9da;margin:5px 0}
+#sharafGlobalCinemaCatalog .shgc-live{white-space:nowrap;padding:6px 9px;border:1px solid #397ca6;border-radius:30px;color:#75e5f6;font-size:10px}
+#sharafGlobalCinemaCatalog .shgc-controls{display:grid;gap:10px;margin:15px 0}
+#sharafGlobalCinemaCatalog .shgc-kind{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sharafGlobalCinemaCatalog button,#sharafGlobalCinemaCatalog select,#sharafGlobalCinemaCatalog input{width:100%;min-width:0;min-height:44px;border:1px solid #345b7d;border-radius:11px;background:#0a192b;color:#f4f8fc;padding:10px;font:inherit}
+#sharafGlobalCinemaCatalog button{font-size:12px;font-weight:800;background:linear-gradient(135deg,#176ca3,#10466e)}
+#sharafGlobalCinemaCatalog .shgc-kind button.active{background:linear-gradient(135deg,#148cb8,#12507e);border-color:#62dff4}
+#sharafGlobalCinemaCatalog .shgc-search{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:8px}
+#sharafGlobalCinemaCatalog .shgc-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#sharafGlobalCinemaCatalog .shgc-filters select{font-size:12px;padding:8px 5px}
+#sharafGlobalCinemaCatalog .shgc-status-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sharafGlobalCinemaCatalog .shgc-status{flex:1 1 180px;padding:10px;border:1px solid #254765;border-radius:11px;background:#091a2b}
+#sharafGlobalCinemaCatalog .shgc-retry{width:auto;padding-inline:14px}
+#sharafGlobalCinemaCatalog .shgc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:13px}
+#sharafGlobalCinemaCatalog .shgc-card{min-width:0;overflow:hidden;border:1px solid #294a68;border-radius:15px;background:#0b1b2d;display:flex;flex-direction:column}
+#sharafGlobalCinemaCatalog .shgc-card>img,#sharafGlobalCinemaCatalog .shgc-no-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:linear-gradient(145deg,#1b3853,#091321);display:grid;place-items:center;color:#65d9f0;font-size:36px}
+#sharafGlobalCinemaCatalog .shgc-card-body{display:flex;flex:1;flex-direction:column;gap:7px;padding:10px}
+#sharafGlobalCinemaCatalog .shgc-card h4{font-size:13px;line-height:1.6;margin:0;color:#fff;overflow-wrap:anywhere}
+#sharafGlobalCinemaCatalog .shgc-card p,#sharafGlobalCinemaCatalog .shgc-card small{font-size:10px;line-height:1.6;color:#adc1d4;margin:0}
+#sharafGlobalCinemaCatalog .shgc-card button{margin-top:auto;font-size:10px;padding:9px 5px;min-height:39px}
+#sharafGlobalCinemaCatalog .shgc-empty{grid-column:1/-1;text-align:center;padding:22px 12px;color:#bfd0df;line-height:1.9}
+#sharafGlobalCinemaCatalog .shgc-more{margin-top:13px}
+#sharafGlobalCinemaCatalog .shgc-foot{margin-top:15px;padding-top:12px;border-top:1px solid #29435d}
+#sharafGlobalCinemaCatalog .shgc-foot strong,#sharafGlobalCinemaCatalog .shgc-detail strong{color:#78e3f4}
+#sharafGlobalCinemaCatalog .shgc-sources,#sharafGlobalCinemaCatalog .shgc-detail>div{display:flex;flex-wrap:wrap;gap:7px}
+#sharafGlobalCinemaCatalog .shgc-sources a,#sharafGlobalCinemaCatalog .shgc-detail a{padding:8px 10px;border:1px solid #315b7c;border-radius:9px;background:#0b2944;color:#b9eafa;text-decoration:none;font-size:11px}
+#sharafGlobalCinemaCatalog .shgc-detail{margin:12px 0;padding:13px;border:1px solid #47789a;border-radius:14px;background:#0b2035}
+#sharafGlobalCinemaCatalog .shgc-detail p{margin:7px 0}
+#cinema .cinema-player .cinema-search-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%;min-width:0}
+#cinema .cinema-player .cinema-search-row label{display:block!important;flex:none!important;width:100%!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.7!important}
+#cinema .cinema-player .cinema-search-row input,#cinema .cinema-player .cinema-search-row select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
+#cinema .cinema-player .cinema-player-subtitle{display:grid;gap:9px}
+@media(min-width:680px){#sharafGlobalCinemaCatalog .shgc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#sharafGlobalCinemaCatalog{padding:20px}}
+@media(max-width:390px){#sharafGlobalCinemaCatalog{margin-inline:8px;padding:11px}#sharafGlobalCinemaCatalog .shgc-filters{grid-template-columns:1fr 1fr}#sharafGlobalCinemaCatalog #shgcGenre{grid-column:1/-1}}
