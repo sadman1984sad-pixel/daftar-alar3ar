@@ -4127,7 +4127,7 @@ $('knowledgeShare').addEventListener('click',()=>{const title=$('knowledgeTitle'
 renderKnowledge();
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').then(reg=>reg.update()).catch(()=>{}));
 }
 $('copyrightYear').textContent=new Date().getFullYear();
 // v42: live search across the main portal sections and available tools.
