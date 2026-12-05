@@ -32,6 +32,7 @@
     if(!c)return;stopPlayer();$('cinemaTVNowTitle').textContent=c.name;$('cinemaTVNowMeta').textContent=c.lang+' · '+c.group;
     const u=safeUrl(c.url);if(!u){status('رابط القناة غير صالح.',true);return;}
     const frame=$('cinemaTVFrame'),stage=$('cinemaTVStage'),open=$('cinemaTVOpenOfficial');open.href=u.href;open.hidden=false;
+    if(/\\.(m3u8|mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){ $('cinemaTVUrl').value=u.href; $('cinemaTVCustomName').value=c.name; playDirect(); return; }
     const id=youtubeId(u.href);
     if(id){frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';stage.dataset.mode='frame';status('مشغل YouTube الرسمي داخل القسم إذا كان التضمين متاحاً.');return;}
     frame.src=u.href;stage.dataset.mode='frame';status('جارٍ فتح مشغل الجهة الرسمية. إذا منع الموقع التضمين، استخدم زر «فتح المصدر الرسمي».');
