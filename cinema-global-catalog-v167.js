@@ -89,7 +89,7 @@ async function fetchRows(q,signal){
 }
 function filtered(){
  const c=$('shgcCountry')?.value||'',g=$('shgcGenre')?.value||'',y=$('shgcYear')?.value||'';
- return items.filter(x=>(!c||countryRx[c]?.test(x.countries.join(' ')))&&(!g||genreRx[g]?.test(x.genres.join(' ')))&&(!y||y==='classic'?(!y||yearOf(x.date)<1980):yearOf(x.date)===Number(y)));
+ return items.filter(x=>(!c||countryRx[c]?.test(x.countries.join(' ')))&&(!g||genreRx[g]?.test(x.genres.join(' ')))&&(!y||(y==='classic'?yearOf(x.date)<1980:yearOf(x.date)===Number(y))));
 }
 function posterUrl(file){if(!file)return '';const name=String(file).split('/').pop();return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name)+'?width=480'}
 function render(){
