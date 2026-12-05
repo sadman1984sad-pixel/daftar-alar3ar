@@ -3248,7 +3248,7 @@ async function cinemaFindPlayableArchive(q=''){
  const clean=String(q||'').trim();
  const terms=clean?clean.replace(/[^\p{L}\p{N}\s-]/gu,' ').trim().split(/\s+/).filter(Boolean):[];
  const titleQuery=terms.length?' AND title:('+terms.map(w=>'"'+w.replace(/"/g,'')+'"').join(' AND ')+')':'';
- const params=new URLSearchParams({q:'mediatype:movies AND licenseurl:*'+titleQuery,fl:'identifier,title,year,description',rows:clean?'45':'60',page:'1',output:'json','sort[]':'-downloads'});
+ const params=new URLSearchParams({q:'mediatype:movies AND (licenseurl:*creativecommons.org* OR licenseurl:*publicdomain*)'+titleQuery,fl:'identifier,title,year,description',rows:clean?'45':'60',page:'1',output:'json','sort[]':'-downloads'});
  const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{cache:'no-store'});
  if(!response.ok)throw new Error('Archive search unavailable');
  const docs=(await response.json()).response?.docs||[];
