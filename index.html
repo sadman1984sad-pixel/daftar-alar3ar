@@ -5692,10 +5692,9 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  results.addEventListener('click',e=>{
   const b=e.target.closest('[data-open-archive]');if(!b)return;
   const item=results._sharafItems?.[Number(b.dataset.openArchive)];if(!item)return;
-  const url='https://archive.org/download/'+encodeURIComponent(item.id)+'/'+item.video.split('/').map(encodeURIComponent).join('/');
   const playerApi=window.SharafCinemaPlayer;
   if(!playerApi?.play){status.textContent='مشغّل الفيديو غير جاهز. أعد تحميل القسم وحاول مجدداً.';return}
-  const started=playerApi.playVariants&&item.playbackOptions?.length?playerApi.playVariants(item.playbackOptions,item.title,item.subtitles,item.id):playerApi.play(url,item.title);
+  const started=playerApi.playVariants&&item.playbackOptions?.length?playerApi.playVariants(item.playbackOptions,item.title,item.subtitles,item.id):playerApi.play(item.playbackUrl,item.title);
   if(!started)return;
   const player=document.getElementById('cinemaVideo');player?.scrollIntoView({behavior:'smooth',block:'center'});
   status.textContent='تم اختيار الملف المرخّص. اختر الجودة والترجمة من أدوات المشغّل.';
