@@ -1,25 +1,25 @@
 Sharaf Platform — v156
 Date: 2026-12-05
-Base: current main v153, preserving all existing platform sections and current Cinema Sharaf styling.
+Base: current main v153. Scope: Cinema Sharaf only; all other platform sections and their current behavior are retained.
 
-Cinema Sharaf improvements:
-- Keep the independent dark cinematic identity and existing catalogue, favorites, search, trailer/provider references, and in-section player.
-- Verify Internet Archive item licensing and direct video files before offering a work for in-section playback.
-- Detect all available MP4/WebM versions for a verified work and expose a separate quality selector in the player, ordered by resolution and file size.
-- Keep HLS adaptive quality selection for streams that expose multiple HLS levels.
-- Detect Arabic and English VTT/SRT subtitle files attached to an open-licensed source; convert SRT captions to WebVTT for browser playback.
+Cinema Sharaf — Oscar-style in-section viewing:
+- Preserve the independent black-and-gold cinematic design, catalogue, categories, search, favorites, source guide, and shared in-section player.
+- Verify each Internet Archive record's declared licence and direct video files before presenting it as playable.
+- Detect all available MP4/WebM files for a verified work and expose a dedicated version-quality selector in the player, ordered by resolution and file size.
+- Retain adaptive HLS quality selection where the stream exposes multiple levels.
+- Detect Arabic and English VTT/SRT subtitle files supplied with the source; convert SRT to WebVTT for browser playback.
 - Add a source-subtitle selector alongside the existing local Arabic/English VTT upload controls.
-- Route catalogue cards, licensed-library results, and title-based licensed matches through the same in-section player API.
-- Keep the test clip, fullscreen playback, resume position, and local subtitle support.
-- Expand recognized unchanged-use licences to include CC BY-ND alongside CC BY, CC BY-SA, and public-domain/CC0 declarations.
+- Route catalogue cards, title-based licensed matches, the open-library search results, and the test clip through the same in-section player API.
+- Keep fullscreen playback and local resume-position saving; prevent stale quality/subtitle selections when switching to a local file or manual URL.
 - Update the service-worker cache namespace to v156.
 
-Rights and availability:
-- Only offer full-video playback when the source declares a recognized open licence/public-domain status and exposes a direct video file.
-- Commercial copyrighted works without an authorized open copy remain discoverable through official-provider/search references; no DRM bypass, pirated sources, or unofficial streams are added.
-- Automatic speech translation is not included; Arabic/English subtitle choices are shown only when subtitle files exist, with local VTT upload still available.
+Rights and limitations:
+- Full-video playback is offered only when the source declares a recognized open licence/public-domain status and provides a direct supported video file.
+- Commercial copyrighted titles without an authorized open copy remain discoverable through official-provider/search references. No DRM bypass, pirated sources, or unofficial streams are added.
+- Automatic speech translation is not included. Arabic/English choices appear only when matching subtitle files are available; local VTT files can also be loaded manually.
+- Real playback still depends on host availability, CORS, codecs, range requests, and the Android WebView.
 
 Validation:
-- All 15 inline JavaScript blocks passed syntax compilation.
-- New player controls and IDs are present and unique.
-- Actual network/codec playback and subtitle synchronization still require a real Android-device test; host CORS, file availability, and codec support can vary.
+- All 15 inline JavaScript blocks passed syntax compilation after the changes.
+- New quality/subtitle controls have unique IDs; no duplicate HTML IDs were found.
+- Actual Android-device playback and subtitle-sync testing remains required before calling every source production-verified.
