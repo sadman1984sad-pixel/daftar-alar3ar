@@ -1,0 +1,34 @@
+/* Sharaf Cinema v165 — global catalogue */
+#sharafGlobalCinemaCatalog{margin:14px 12px;padding:15px;border:1px solid #34353b;border-radius:19px;background:linear-gradient(155deg,#15161b,#08090c);color:#f5f5f6;direction:rtl}
+#sharafGlobalCinemaCatalog .shgc-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#sharafGlobalCinemaCatalog .shgc-kicker{font-size:10px;letter-spacing:1.8px;color:#e7bb76;font-weight:900}
+#sharafGlobalCinemaCatalog h3{font-size:21px;margin:5px 0;color:#fff}
+#sharafGlobalCinemaCatalog p{font-size:12px;line-height:1.8;color:#aaa;margin:5px 0}
+#sharafGlobalCinemaCatalog .shgc-live{white-space:nowrap;padding:6px 9px;border:1px solid #695335;border-radius:30px;color:#e5c28c;font-size:10px}
+#sharafGlobalCinemaCatalog .shgc-controls{display:grid;gap:9px;margin:13px 0}
+#sharafGlobalCinemaCatalog .shgc-kind{display:flex;gap:7px}
+#sharafGlobalCinemaCatalog button,#sharafGlobalCinemaCatalog select,#sharafGlobalCinemaCatalog input{min-width:0;border:1px solid #49413a;border-radius:10px;background:#111318;color:#fff;padding:10px;font:inherit}
+#sharafGlobalCinemaCatalog button{font-size:12px;font-weight:800;background:linear-gradient(135deg,#a83238,#64191f)}
+#sharafGlobalCinemaCatalog .shgc-kind button{flex:1;background:#202126}
+#sharafGlobalCinemaCatalog .shgc-kind button.active{background:#a70d19;border-color:#e64b55}
+#sharafGlobalCinemaCatalog .shgc-search{display:flex;gap:7px}
+#sharafGlobalCinemaCatalog .shgc-search input{flex:1;width:100%}
+#sharafGlobalCinemaCatalog .shgc-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:7px}
+#sharafGlobalCinemaCatalog .shgc-secondary{background:#292a30}
+#sharafGlobalCinemaCatalog .shgc-status{padding:9px 10px;border:1px solid #34353b;border-radius:10px;background:#0d0e12}
+#sharafGlobalCinemaCatalog .shgc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#sharafGlobalCinemaCatalog .shgc-card{min-width:0;overflow:hidden;border:1px solid #373840;border-radius:13px;background:#111319;display:flex;flex-direction:column}
+#sharafGlobalCinemaCatalog .shgc-card>img,#sharafGlobalCinemaCatalog .shgc-no-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:linear-gradient(145deg,#1d2736,#101116);display:grid;place-items:center;color:#d7b77c;font-size:35px}
+#sharafGlobalCinemaCatalog .shgc-card-body{display:flex;flex:1;flex-direction:column;gap:6px;padding:9px}
+#sharafGlobalCinemaCatalog .shgc-card h4{font-size:13px;line-height:1.55;margin:0;color:#fff}
+#sharafGlobalCinemaCatalog .shgc-card p,#sharafGlobalCinemaCatalog .shgc-card small{font-size:10px;line-height:1.6;color:#b8b5b0;margin:0}
+#sharafGlobalCinemaCatalog .shgc-card button{margin-top:auto;font-size:10px;padding:9px 5px}
+#sharafGlobalCinemaCatalog .shgc-empty{grid-column:1/-1;text-align:center;padding:22px;color:#aaa}
+#sharafGlobalCinemaCatalog .shgc-foot{margin-top:14px;padding-top:12px;border-top:1px solid #303138}
+#sharafGlobalCinemaCatalog .shgc-sources,#sharafGlobalCinemaCatalog .shgc-detail>div{display:flex;flex-wrap:wrap;gap:7px}
+#sharafGlobalCinemaCatalog .shgc-sources a,#sharafGlobalCinemaCatalog .shgc-detail a{padding:8px 10px;border:1px solid #5c4b35;border-radius:9px;background:#211d18;color:#e7c68e;text-decoration:none;font-size:11px}
+#sharafGlobalCinemaCatalog .shgc-detail{margin-top:12px;padding:12px;border:1px solid #76603f;border-radius:13px;background:#171513}
+#sharafGlobalCinemaCatalog .shgc-detail strong{color:#f0d39e}
+#sharafGlobalCinemaCatalog .shgc-detail p{margin:7px 0}
+@media(min-width:680px){#sharafGlobalCinemaCatalog .shgc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:390px){#sharafGlobalCinemaCatalog .shgc-filters{grid-template-columns:1fr 1fr}#sharafGlobalCinemaCatalog #shgcLatest{grid-column:1/-1}}
