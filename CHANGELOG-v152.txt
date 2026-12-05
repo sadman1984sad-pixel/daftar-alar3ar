@@ -1,0 +1,20 @@
+Sharaf Platform — v152 candidate
+Date: 2026-12-05
+Base: main (current v151 code state)
+Scope: Cinema Sharaf only; no intentional changes to other sections.
+
+Cinema playback changes:
+- Keep the global film discovery catalogue separate from the free-to-watch catalogue.
+- Change the global catalogue action to search for free licensed playback; when the title has no matching open source, route the user to free alternatives in the same broad genre rather than showing a false play-success message.
+- Expand Internet Archive licence recognition to CC BY / CC BY-SA 2.0, 2.5, 3.0 and 4.0, plus public-domain Mark/CC0 records.
+- Accept MP4 and WebM files from the open-library metadata search.
+- Extend the internal player to accept direct HLS M3U8 sources, using native playback where available and hls.js as a fallback.
+- Add an in-section player test using the Elephants Dream MP4 example documented by MDN.
+- Bump the service-worker cache namespace to v152 to prevent stale player code.
+
+Known limits / test requirements:
+- This is an unmerged candidate branch and is not published to main/GitHub Pages.
+- A valid film catalogue record is not proof of a playable stream; only verified direct media sources should be offered for playback.
+- HLS playback depends on the stream's CORS, codec and host configuration.
+- Arabic/English subtitle upload remains available through local VTT files; automatic subtitle availability depends on each source.
+- Must be tested on Android phone: Elephants Dream test clip, Archive search result, MP4/WebM, HLS if available, subtitles, fullscreen, resume, and unaffected platform sections before merge/publish.
