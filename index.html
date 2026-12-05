@@ -4093,6 +4093,7 @@ mount('poetry','poetryGrid','poetrySearch');mount('secrets','secretsGrid','secre
 
 
 <script>
+
 // SHARAF v48 — practical reference content. Seasonal advice is deliberately regional and conditional.
 (function(){
 const recipes=[
@@ -4393,9 +4394,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul>');
-</script>
-<script id="sharaf-v130-religion-library">
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
 (()=>{'use strict';const root=document.getElementById('religionKnowledgeLibrary');if(!root)return;
 const D={
 texts:[
@@ -4462,7 +4461,7 @@ let active='texts';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<
 function render(){const q=(document.getElementById('v130LibrarySearch')?.value||'').trim().toLowerCase();const arr=(D[active]||[]).filter(x=>x.join(' ').toLowerCase().includes(q));const box=document.getElementById('v130LibraryContent');if(!box)return;box.innerHTML=arr.length?'<div class="v130-library-grid">'+arr.map(x=>'<article class="v130-library-item"><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p><small>'+esc(x[2]||'مادة موسوعية')+'</small>'+(x[3]&&/^https:\/\//.test(x[3])?'<br><a href="'+esc(x[3])+'" target="_blank" rel="noopener noreferrer">فتح المصدر الخارجي ↗</a>':'')+'</article>').join('')+'</div>':'<div class="v130-empty">لا توجد نتائج مطابقة في هذا القسم.</div>';}
 root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.v130Tab;root.querySelectorAll('[data-v130-tab]').forEach(x=>x.classList.toggle('active',x===b));render();}));document.getElementById('v130LibrarySearch')?.addEventListener('input',render);render();
 })();
-<\/script></body></html>');w.document.close();w.onload=()=>w.print()});
+
  const gov={
  'الوثائق الشخصية والسجل المدني':'جهّز بياناتك الشخصية والوثائق الأصلية والنسخ المطلوبة، وتحقق من الجهة المختصة والرسوم قبل المراجعة. تختلف الإجراءات حسب نوع الوثيقة ومكان القيد.',
  'جواز السفر والهجرة':'تحقق من شروط الحجز والوثائق والرسوم ومواعيد العمل من الجهة الرسمية قبل السفر أو الدفع.',
@@ -4514,52 +4513,70 @@ root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',(
  // Exchange rate aggregator: imported values remain pending until user presses Save Rates.
  async function fetchSpTodayUsd(){
  const page='https://sp-today.com/currency/us-dollar';
- const proxies=[
+ const readers=[
   u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
-  u=>'https://corsproxy.io/?url='+encodeURIComponent(u)
+  u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
+  u=>'https://r.jina.ai/http://sp-today.com/currency/us-dollar'
  ];
  let lastError=null;
- for(const proxy of proxies){
+ for(const reader of readers){
   try{
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-   let response;try{response=await fetch(proxy(page),{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+   let response;try{response=await fetch(reader(page),{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}
    if(!response.ok)throw new Error('HTTP '+response.status);
-   const html=await response.text();
-   const doc=new DOMParser().parseFromString(html,'text/html');
-   const text=(doc.body?.textContent||'').replace(/\\s+/g,' ').replace(/,/g,'');
-   const buyMatch=text.match(/شراء\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ل\\.?س\\s*جديدة/i);
-   const sellMatch=text.match(/بيع\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ل\\.?س\\s*جديدة/i);
-   const buy=Number(buyMatch?.[1]),sell=Number(sellMatch?.[1]);
-   if(!(buy>0&&sell>0))throw new Error('لم أستطع قراءة سعري الشراء والمبيع من صفحة المصدر');
-   return {currency:'USD',buy,sell,mid:(buy+sell)/2,source:'SP Today',region:'سوريا - عام',url:page,updatedAt:new Date().toISOString()};
+   const raw=await response.text();
+   const doc=new DOMParser().parseFromString(raw,'text/html');
+   const text=(doc.body?.textContent||raw).replace(/&nbsp;/g,' ').replace(/\s+/g,' ').replace(/,/g,'');
+   const extract=(label)=>{
+    const patterns=[
+     new RegExp(label+'\\s*([0-9]+(?:\\.[0-9]+)?)\\s*(?:ل\\s*\\.?\\s*س\\s*)?جديدة','i'),
+     new RegExp(label+'\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ليرة\\s*(?:سورية\\s*)?جديدة','i'),
+     new RegExp(label+'[\\s\\S]{0,100}?([0-9]+(?:\\.[0-9]+)?)\\s*ل\\s*\\.?\\s*س\\s*جديدة','i')
+    ];
+    for(const re of patterns){const m=text.match(re);if(m)return Number(m[1])}
+    return 0;
+   };
+   const buy=extract('شراء'),sell=extract('بيع');
+   if(!(buy>=50&&buy<=1000&&sell>=50&&sell<=1000&&sell>=buy))throw new Error('تعذر استخراج سعرَي الشراء والمبيع الجديدين من صفحة الليرة اليوم');
+   return {currency:'USD',buy,sell,mid:(buy+sell)/2,source:'الليرة اليوم',region:'سوريا - عام',url:page,updatedAt:new Date().toISOString()};
   }catch(e){lastError=e}
  }
  throw lastError||new Error('تعذر الوصول إلى صفحة الليرة اليوم');
 }
 async function refreshLiveRates(){
  const status=$('liveRatesStatus'),btn=$('refreshLiveRates');if(!status)return;
- status.textContent='جارٍ جلب سعر السوق من الليرة اليوم والنشرة الرسمية…';if(btn)btn.disabled=true;
+ status.textContent='جارٍ جلب سعر السوق الموازي من الليرة اليوم…';if(btn)btn.disabled=true;
  try{
-  const [sp,officialData]=await Promise.all([fetchSpTodayUsd(),fetchLiraScopeRates()]);
-  const official=officialData.cbsRates?.find(x=>x.currency==='USD');
-  if(!(Number(official?.buy)>0&&Number(official?.sell)>0))throw new Error('لم تتوفر قيمتا الشراء والمبيع الرسميتان');
-  const market={currency:'USD',buy:sp.buy,sell:sp.sell,mid:(sp.buy+sp.sell)/2};
-  const merged={...officialData,marketRates:[...(officialData.marketRates||[]).filter(x=>x.currency!=='USD'),market]};
+  const sp=await fetchSpTodayUsd();
+  let officialData=null,officialError=null;
+  try{officialData=await fetchLiraScopeRates()}catch(e){officialError=e}
+  const cached=loadCurrencyCache();
+  const official=(officialData?.cbsRates||cached?.cbsRates||[]).find(x=>x.currency==='USD');
+  const previousMarket=(officialData?.marketRates||cached?.marketRates||[]).filter(x=>x.currency!=='USD');
+  const market={currency:'USD',buy:sp.buy,sell:sp.sell,mid:(sp.buy+sp.sell)/2,timestampUtc:sp.updatedAt};
+  const merged={...(officialData||cached||{}),cbsRates:officialData?.cbsRates||cached?.cbsRates||[],marketRates:[...previousMarket,market],timestampUtc:sp.updatedAt};
   saveCurrencyCache(merged);renderCurrencyRates(merged,false);
-  [['parallelBuyRate',sp.buy],['parallelSellRate',sp.sell],['officialBuyRate',official.buy],['officialSellRate',official.sell]].forEach(([id,value])=>{if(Number(value)>0)$(id).value=fmt(Number(value)*OLD_POUND_FACTOR,3)});
+  [['parallelBuyRate',sp.buy],['parallelSellRate',sp.sell]].forEach(([id,value])=>{const el=$(id);if(el)el.value=fmt(value*OLD_POUND_FACTOR,3)});
   settings.parallelBuyRate=sp.buy*OLD_POUND_FACTOR;settings.parallelSellRate=sp.sell*OLD_POUND_FACTOR;
-  settings.officialBuyRate=Number(official.buy)*OLD_POUND_FACTOR;settings.officialSellRate=Number(official.sell)*OLD_POUND_FACTOR;
-  settings.parallelRate=settings.calculationRateSide==='buy'?settings.parallelBuyRate:settings.parallelSellRate;
-  settings.officialRate=settings.calculationRateSide==='buy'?settings.officialBuyRate:settings.officialSellRate;
-  settings.lastRateUpdate=sp.updatedAt;settings.rateSource='SP Today + LiraScope';localStorage.setItem('daftar_settings',JSON.stringify(settings));
-  status.textContent='تم جلب السوق الموازية من الليرة اليوم (سوريا - عام، وليس تسعيرة خاصة بحمص) والسعر الرسمي من بيانات النشرة الرسمية. القيم عُرضت بالليرة القديمة؛ اضغط «حفظ أسعار الصرف» لتطبيقها على الحسابات.';
+  if(Number(official?.buy)>0&&Number(official?.sell)>0){
+   [['officialBuyRate',official.buy],['officialSellRate',official.sell]].forEach(([id,value])=>{const el=$(id);if(el)el.value=fmt(Number(value)*OLD_POUND_FACTOR,3)});
+   settings.officialBuyRate=Number(official.buy)*OLD_POUND_FACTOR;settings.officialSellRate=Number(official.sell)*OLD_POUND_FACTOR;
+  }
+  normalizeRateSettings();
+  settings.lastRateUpdate=sp.updatedAt;settings.rateSource='الليرة اليوم'+(official?' + النشرة الرسمية':'');
+  localStorage.setItem('daftar_settings',JSON.stringify(settings));
+  await repriceProducts();updateRateUI();
+  const stamp=new Date(sp.updatedAt).toLocaleString('ar-SY');
+  status.textContent='تم تحديث السوق الموازي من الليرة اليوم: شراء '+fmt(sp.buy,3)+' ومبيع '+fmt(sp.sell,3)+' ليرة جديدة ('+fmt(sp.buy*100,0)+' / '+fmt(sp.sell*100,0)+' قديمة). آخر تحديث: '+stamp+'.'+(official?' تم تحديث السعر الرسمي أيضاً.':officialError?' تعذر تحديث الرسمي، فاحتفظنا بآخر قيمة رسمية محفوظة.':'');
+  $('networkState').textContent=status.textContent;
  }catch(e){
-  const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);
-  status.textContent='تعذر تحديث أحد المصدرين: '+e.message+(c?' — تظهر آخر بيانات محفوظة دون تغيير أسعار الحسابات.':'');
+  const cached=loadCurrencyCache();if(cached)renderCurrencyRates(cached,true);
+  status.textContent='لم ينجح جلب سعر الليرة اليوم: '+e.message+(cached?' — بقيت آخر بيانات محفوظة دون استبدالها.':'');
  }finally{if(btn)btn.disabled=false}
 }
 $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
-refreshLiveRates(); // تحديث تلقائي غير حاجب لعرض الصفحة
+refreshLiveRates(); // تحديث فوري عند فتح الصفحة
+setInterval(()=>{if(document.visibilityState==='visible')refreshLiveRates()},5*60*1000); // تحديث كل خمس دقائق أثناء استخدام المنصة
 try{const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true)}catch{}
 
 
@@ -4590,9 +4607,78 @@ refreshOfficialMetals();
  $('planTrip')?.addEventListener('click',()=>{const from=$('tripFrom')?.value,to=$('tripTo')?.value,box=$('tripMapLink');if(!box||!from||!to||from===to)return;const a=encodeURIComponent(from+', سوريا'),b=encodeURIComponent(to+', سوريا');box.innerHTML=`<a href="https://www.google.com/maps/dir/?api=1&origin=${a}&destination=${b}&travelmode=driving" target="_blank" rel="noopener">فتح اتجاهات الرحلة في خرائط Google ↗</a><br><small>الاتجاهات من مزود الخرائط؛ تحقق محلياً من حالة الطريق والمعابر.</small>`});
 })();
 
+
 </script>
 
+<script id="sharaf-v130-religion-library">
 
+(()=>{'use strict';const root=document.getElementById('religionKnowledgeLibrary');if(!root)return;
+const D={
+texts:[
+['القرآن الكريم','النص المركزي في الإسلام، ويُدرس عبر علوم التفسير والقراءات وتاريخ المصحف. عند الاقتباس تُذكر السورة والآية ونوع الترجمة أو التفسير.','الإسلام · نص ديني','https://quran.com/'],
+['التناخ / الكتاب العبري','مجموعة أسفار مقدسة في اليهودية؛ تُدرس أقسامها وتاريخ تدوينها وتقاليد تفسيرها المتعددة.','اليهودية · نص ديني','https://www.sefaria.org/'],
+['الكتاب المقدس المسيحي','يتكوّن من العهدين القديم والجديد، وتختلف قائمة الأسفار بين بعض الكنائس والتقاليد.','المسيحية · نص ديني','https://www.biblegateway.com/'],
+['الأڤستا','مجموعة نصوص مقدسة للزرادشتية، ذات طبقات لغوية وتاريخ نقل ودراسة متخصص.','الزرادشتية · نصوص','https://www.avesta.org/'],
+['الفيدا','مجموعة نصوص قديمة ذات مكانة مركزية في تقاليد هندوسية، وتضم طبقات وأنواعاً أدبية مختلفة.','الهندوسية · نصوص','https://www.sacred-texts.com/hin/'],
+['السوترا البوذية','مجموعات واسعة من النصوص والخطابات المنسوبة إلى بوذا أو تقاليد تعليمه؛ تختلف المجموعات بين المدارس.','البوذية · نصوص','https://suttacentral.net/'],
+['النصوص الطاوية','من النصوص المعروفة داوديجينغ وتشوانغ تسي، وتُقرأ ضمن تاريخ الفكر الصيني ومدارسه.','الطاوية · فلسفة','https://ctext.org/']],
+archaeology:[
+['مخطوطات البحر الميت','مخطوطات عُثر عليها في كهوف قرب قمران، مهمة لدراسة نصوص يهودية قديمة وتاريخ انتقال النصوص.','مخطوطات','https://www.deadseascrolls.org.il/'],
+['نقوش بلاد الرافدين','النقوش المسمارية الملكية والدينية والإدارية مصادر أولية لفهم مجتمعات الرافدين ضمن سياقها.','نقوش وآثار','https://www.britishmuseum.org/'],
+['آثار المعابد المصرية','تساعد العمارة والنقوش واللقى في دراسة الطقوس والمعتقدات المصرية القديمة، مع مراعاة سياق الاكتشاف.','مصر القديمة','https://www.metmuseum.org/'],
+['مخطوطات نجع حمادي','مجموعة نصوص قبطية اكتُشفت في مصر، مهمة لدراسة تنوع المسيحية القديمة والتيارات الغنوصية.','مخطوطات','https://www.britishmuseum.org/'],
+['نقوش أشوكا','نقوش ملكية من شبه القارة الهندية ترتبط بسياسة أشوكا ورعايته للبوذية، وتُقرأ بوصفها وثائق ذات خطاب ملكي.','جنوب آسيا','https://www.britishmuseum.org/'],
+['نصوص أوغاريت','تقدم النصوص واللقى الأوغاريتية شواهد على لغة ومعتقدات ومجتمع الساحل السوري في العصر البرونزي المتأخر.','الساحل السوري','https://www.unesco.org/en']],
+places:[
+['القدس','مدينة ذات مكانة دينية وتاريخية لدى اليهودية والمسيحية والإسلام؛ تختلف دلالات المواقع بحسب التقليد.','متعددة التقاليد','https://whc.unesco.org/'],
+['مكة المكرمة','أقدس مدينة في الإسلام، وترتبط بالكعبة والحج والعمرة؛ يميّز العرض بين المعلومة الدينية والبحث التاريخي.','السعودية · الإسلام','https://www.britannica.com/place/Mecca'],
+['الفاتيكان وكنيسة القديس بطرس','مركز مهم في الكاثوليكية وموقع ديني وفني وتاريخي، مع فصل المكانة العقائدية عن التاريخ المعماري.','الفاتيكان · المسيحية','https://www.vatican.va/'],
+['بود غايا','موقع يرتبط في التقاليد البوذية ببلوغ سيدهارتا غوتاما الاستنارة، وهو مقصد حج بوذي.','الهند · البوذية','https://whc.unesco.org/'],
+['فارناسي','مدينة هندية مقدسة لدى تقاليد هندوسية، ولها تاريخ ديني وفلسفي وثقافي متنوع.','الهند · الهندوسية','https://www.britannica.com/place/Varanasi'],
+['مواقع التراث الزرادشتي','توجد مواقع مرتبطة بالزرادشتية في إيران وآسيا الوسطى؛ يجب توثيق كل موقع باسمه وسياقه.','إيران وآسيا الوسطى','https://whc.unesco.org/']],
+rituals:[
+['رمضان وعيد الفطر','شهر صيام في الإسلام يتبعه عيد الفطر؛ تختلف بعض التفاصيل الفقهية والعادات بين المجتمعات.','الإسلام','https://www.britannica.com/topic/Ramadan'],
+['عيد الفصح المسيحي','عيد مركزي مرتبط بقيامة يسوع بحسب الإيمان المسيحي، وتختلف التواريخ والطقوس بين الكنائس.','المسيحية','https://www.britannica.com/topic/Easter-holiday'],
+['بيساح / الفصح اليهودي','عيد يهودي يستذكر الخروج من مصر وفق الرواية التوراتية، وله قراءات وطقوس خاصة.','اليهودية','https://www.myjewishlearning.com/'],
+['ديوالي','مهرجان واسع الانتشار في جنوب آسيا، تحتفل به جماعات وتقاليد مختلفة بمعانٍ وقصص متنوعة.','جنوب آسيا','https://www.britannica.com/topic/Diwali-Hindu-festival'],
+['ويساك','مناسبة مهمة في تقاليد بوذية عديدة، وتختلف طريقة إحيائها وتحديد تاريخها بين البلدان والمدارس.','البوذية','https://www.un.org/en/observances/vesak-day'],
+['النوروز','رأس سنة تقليدي تحتفل به شعوب متعددة، وله صلات ثقافية وتاريخية متفاوتة بالتقاليد الإيرانية.','ثقافات متعددة','https://ich.unesco.org/']],
+thinkers:[
+['موسى بن ميمون','فيلسوف وطبيب يهودي من العصور الوسطى، من أشهر أعماله دلالة الحائرين.','فلسفة يهودية','https://plato.stanford.edu/'],
+['أبو حامد الغزالي','عالم مسلم كتب في الفقه والكلام والتصوف والفلسفة، وتُدرس أعماله ضمن سياقها التاريخي.','فكر إسلامي','https://plato.stanford.edu/'],
+['توما الأكويني','فيلسوف ولاهوتي مسيحي من العصور الوسطى، ارتبط اسمه بالمدرسية.','فلسفة مسيحية','https://plato.stanford.edu/'],
+['ناغارجونا','فيلسوف بوذي ارتبط بمدرسة المادياماكا، وتُدرس نصوصه في تاريخ الفلسفة البوذية.','فلسفة بوذية','https://plato.stanford.edu/'],
+['كونفوشيوس','مفكر صيني قديم أثرت تعاليمه في الأخلاق والسياسة والتعليم والتقاليد الكونفوشيوسية.','فكر صيني','https://plato.stanford.edu/'],
+['ابن رشد','فيلسوف أندلسي كتب شروحاً لأرسطو وأعمالاً في الفلسفة والفقه، وأثر في الفكرين العربي والأوروبي.','فلسفة أندلسية','https://plato.stanford.edu/']],
+schools:[
+['المدارس اليهودية','تقاليد تفسيرية وفقهية وفلسفية متعددة؛ ينبغي تحديد العصر والمنطقة والنص عند وصف أي مدرسة.','اليهودية'],
+['الكاثوليكية والأرثوذكسية والبروتستانتية','تقاليد مسيحية كبرى لها تاريخ ومؤسسات ولاهوت وطقوس مختلفة، وداخل كل منها تنوع واسع.','المسيحية'],
+['السنّة والشيعة والإباضية','تقاليد إسلامية تاريخية متعددة، مع مدارس فقهية وكلامية داخلها؛ لا تختزل في موقف واحد.','الإسلام'],
+['ثيرافادا وماهايانا وفاجرايانا','عائلات واسعة في البوذية، تختلف في النصوص والممارسات والتاريخ، مع تنوع داخلي كبير.','البوذية'],
+['مدارس الفلسفة الهندية','تشمل مدارس آستكا وناستكا وغيرها، وتختلف في مصادر المعرفة والذات والتحرر والواقع.','الهند'],
+['مدارس الفكر الصيني','منها الكونفوشيوسية والطاوية ومدارس أخرى تداخلت تاريخياً في الثقافة والممارسة.','الصين']],
+glossary:[
+['الوحي','مصطلح ديني يشير إلى تواصل إلهي أو كشف مقدس بحسب اعتقاد التقليد؛ تختلف تعريفاته بين الأديان.','مصطلح لاهوتي'],
+['النبوة','مفهوم حاضر في تقاليد معينة، لكنه ليس مشتركاً بين كل الأديان ولا يحمل معنى واحداً.','مصطلح ديني'],
+['التناسخ','تصورات عن انتقال أو تكرر الولادة في تقاليد فلسفية ودينية متعددة، مع اختلافات جوهرية.','مصطلح مقارن'],
+['الكَرْما','مفهوم يرتبط بالفعل ونتائجه في تقاليد هندية، ولا يصح اختزاله في معنى واحد لكل المدارس.','مصطلح هندي'],
+['الخلاص والتحرر','تصورات مختلفة للنجاة أو التحرر الروحي؛ يجب شرح كل تصور ضمن تقليده الخاص.','مصطلح مقارن'],
+['الأسطورة','مصطلح بحثي للسرديات المؤسسة والرمزية، ولا يعني بالضرورة أن أتباع التقليد يعدّون روايتهم خرافة.','مصطلح أكاديمي'],
+['الطقس','فعل أو أفعال منظمة ذات معنى ديني أو اجتماعي، تتغير أشكالها ودلالاتها بين المجتمعات.','مصطلح أنثروبولوجي']],
+sources:[
+['موسوعة ستانفورد للفلسفة','مقالات أكاديمية في الفلسفة والفكر الديني، مناسبة كبداية للموضوعات الفلسفية.','مرجع أكاديمي','https://plato.stanford.edu/'],
+['اليونسكو للتراث العالمي','قاعدة مواقع التراث العالمي ومعلومات الحماية والسياق الثقافي والتاريخي.','مؤسسة دولية','https://whc.unesco.org/'],
+['المتحف البريطاني','مجموعات ومقالات عن آثار ومخطوطات وحضارات متعددة.','متحف ومجموعات','https://www.britishmuseum.org/'],
+['متحف المتروبوليتان','مقالات ومجموعات فنية وأثرية تساعد في فهم السياق التاريخي للقطع.','متحف ومجموعات','https://www.metmuseum.org/'],
+['مكتبة الكونغرس','مجموعات رقمية ومواد مرجعية ومخطوطات وصور تاريخية.','مكتبة وطنية','https://www.loc.gov/'],
+['موسوعة إيرانيكا','مرجع متخصص في تاريخ وثقافة إيران والعالم الإيراني، بما في ذلك الزرادشتية.','موسوعة أكاديمية','https://iranicaonline.org/'],
+['موسوعة بريتانيكا','مدخل تمهيدي عام؛ يُستحسن تتبع إحالاته إلى دراسات متخصصة ومصادر أولية.','مرجع عام','https://www.britannica.com/']]
+};
+let active='texts';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const q=(document.getElementById('v130LibrarySearch')?.value||'').trim().toLowerCase();const arr=(D[active]||[]).filter(x=>x.join(' ').toLowerCase().includes(q));const box=document.getElementById('v130LibraryContent');if(!box)return;box.innerHTML=arr.length?'<div class="v130-library-grid">'+arr.map(x=>'<article class="v130-library-item"><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p><small>'+esc(x[2]||'مادة موسوعية')+'</small>'+(x[3]&&/^https:\/\//.test(x[3])?'<br><a href="'+esc(x[3])+'" target="_blank" rel="noopener noreferrer">فتح المصدر الخارجي ↗</a>':'')+'</article>').join('')+'</div>':'<div class="v130-empty">لا توجد نتائج مطابقة في هذا القسم.</div>';}
+root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.v130Tab;root.querySelectorAll('[data-v130-tab]').forEach(x=>x.classList.toggle('active',x===b));render();}));document.getElementById('v130LibrarySearch')?.addEventListener('input',render);render();
+})();
+</script>
 
 <script>
 // SHARAF v61 — Arabic voice lookup for locally saved item prices.
