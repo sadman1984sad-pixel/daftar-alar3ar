@@ -2079,7 +2079,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 @media(min-width:700px){#cinema .cinema-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>  <link rel="stylesheet" href="./cinema-live-tv-v160.css?v=160">
   <script src="./cinema-live-tv-v160.js?v=160" defer></script>
-<link rel="stylesheet" href="./cinema-rebuild-v162.css?v=163">
+<link rel="stylesheet" href="./cinema-rebuild-v162.css?v=164">
 </head>
 <body>
 
@@ -3749,36 +3749,36 @@ function cinemaGenreMatches(item,genre){
 async function cinemaLoadFeatured(){
  const status=$('cinemaStatus'),year=$('cinemaYear').value,genre=$('cinemaGenre').value;
  if(cinemaType==='movie'){
-  const starter=CINEMA_SHARAF_FEATURED.slice();
-  renderCinema(starter.filter(x=>cinemaYearMatches(x,year)&&cinemaGenreMatches(x,genre)));
-  status.textContent='جارٍ توسيع مكتبة شرف المجانية والتحقق من ملفات التشغيل والتراخيص…';
-  try{
-   const curated=await cinemaFetchCuratedArchive();let archive=[];
-   try{archive=await cinemaFetchPlayableArchive('',48)}catch(error){}
-   const combined=[...starter,...curated,...archive];
-   const all=combined.filter((x,i)=>combined.findIndex(y=>y.id===x.id||y.title.toLowerCase()===x.title.toLowerCase())===i);
-   const yearFiltered=all.filter(x=>cinemaYearMatches(x,year));
-   let filtered=yearFiltered.filter(x=>cinemaGenreMatches(x,genre)),note='';
-   if(!filtered.length&&yearFiltered.length){filtered=yearFiltered;note=' — لم تتوفر بيانات نوع كافية لبعض العناوين، لذلك عرضنا بقية المكتبة بدلاً من صفحة فارغة.';}
-   if(!filtered.length&&!year){filtered=starter;note=' — تعذر تحميل بعض المصادر الخارجية مؤقتاً.';}
-   renderCinema(filtered);
-   status.textContent='مكتبة شرف: '+filtered.length+' عملاً مجانياً. يظهر التشغيل فقط للأعمال التي لديها ملف فيديو مباشر وترخيص معلن تم التحقق منه.'+note;
-  }catch(error){
-   const fallback=starter.filter(x=>cinemaYearMatches(x,year));
-   renderCinema(fallback);
-   status.textContent='تعذر الاتصال بالمكتبة المفتوحة حالياً. نعرض '+fallback.length+' أعمال مفتوحة من القائمة الأساسية؛ أعد المحاولة لاحقاً.';
-  }
+  const dedupe=list=>list.filter((x,i)=>list.findIndex(y=>y.id===x.id||String(y.title||'').toLowerCase()===String(x.title||'').toLowerCase())===i);
+  const base=dedupe([...(CINEMA_SHARAF_FEATURED||[]),...(CINEMA_STARTER_LIBRARY||[])]);
+  const matches=x=>cinemaYearMatches(x,year)&&cinemaGenreMatches(x,genre);
+  let visible=base.filter(matches),note='';
+  if(!visible.length&&(year||genre)){visible=base;note=' لا توجد أعمال مطابقة تماماً لهذه السنة والتصنيف في البيانات المتاحة؛ عرضنا المكتبة بدلاً من ترك الصفحة فارغة.';}
+  renderCinema(visible);
+  status.textContent='مكتبة شرف: جارٍ تحديث الفهرس المفتوح… تظهر معلومات الأعمال أولاً، ولا يتاح التشغيل الداخلي إلا للنسخ المرخّصة ذات ملف مباشر.'+note;
+  const requests=await Promise.allSettled([cinemaFetchCuratedArchive(),cinemaFetchPlayableArchive('',48)]);
+  const curated=requests[0].status==='fulfilled'?requests[0].value:[];
+  const archive=requests[1].status==='fulfilled'?requests[1].value:[];
+  const all=dedupe([...base,...curated,...archive]);
+  let filtered=all.filter(matches);
+  if(!filtered.length&&(year||genre)){const yearOnly=all.filter(x=>cinemaYearMatches(x,year));filtered=yearOnly.length?yearOnly:all;note=' لا توجد نتائج مطابقة للفلاتر المحددة؛ عُرضت الأعمال المتاحة بدلاً من إظهار صفحة فارغة.';}
+  if(!filtered.length)filtered=base;
+  renderCinema(filtered);
+  const playable=filtered.filter(x=>!!x.playbackUrl).length,failed=requests.every(x=>x.status==='rejected');
+  status.textContent='مكتبة شرف: '+filtered.length+' عملاً؛ منها '+playable+' أعمال لها تشغيل داخلي مباشر وبيانات ترخيص. '+(failed?'تعذر تحديث المصادر الخارجية الآن، وتظهر القائمة الأساسية.':'تم تحديث المصادر المفتوحة.')+note;
   return;
  }
  status.textContent='جارٍ تحميل القائمة…';$('cinemaResults').innerHTML='';
  try{
   if(cinemaType==='series'){
    const r=await fetch('https://api.tvmaze.com/shows?page=0',{cache:'no-store'});if(!r.ok)throw Error('TVmaze');const data=await r.json();
-   let items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل · بيانات فقط',genres:(z.genres||[]).join(', '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
-   const y=$('cinemaYear').value,g=$('cinemaGenre').value;items=items.filter(x=>cinemaYearMatches(x,y)&&cinemaGenreMatches(x,g));
-   renderCinema(items);status.textContent='هذه بيانات تعريفية للمسلسلات وليست روابط تشغيل. لا يظهر تشغيل إلا عند توفر نسخة مجانية مرخّصة ومباشرة.';
-  }else{status.textContent='اكتب اسم الممثل أو المخرج للبحث.';}
- }catch(err){status.textContent='تعذر تحميل القائمة التلقائية الآن. تحقق من الاتصال وحاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">تعذر تحميل النتائج. يمكنك إعادة المحاولة عند توفر الاتصال.</div>';}
+   const all=data.filter(x=>x.image).slice(0,100).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل · بيانات تعريفية',genres:(z.genres||[]).join(', '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
+   let items=all.filter(x=>cinemaYearMatches(x,year)&&cinemaGenreMatches(x,genre)),note='';
+   if(!items.length&&(year||genre)){items=all;note=' لا توجد نتائج مطابقة للفلاتر؛ نعرض المسلسلات المتاحة.';}
+   renderCinema(items);status.textContent='المسلسلات: '+items.length+' نتيجة. هذه بيانات تعريفية وروابط للمصادر، وليست ادعاءً بتوفر تشغيل مجاني.'+note;
+  }else if(cinemaType==='favorites'){const items=cinemaFavs();renderCinema(items);status.textContent='الأعمال التي حفظتها في مكتبتك على هذا الجهاز.';}
+  else{status.textContent='اكتب اسم الممثل أو المخرج للبحث.';}
+ }catch(error){status.textContent='تعذر الاتصال بمصدر البيانات الآن. يمكنك إعادة المحاولة؛ لم نحذف المكتبة المحلية.';renderCinema([]);}
 }
 async function cinemaSearch(){
  const q=$('cinemaSearch').value.trim(),status=$('cinemaStatus');$('cinemaDetails').hidden=true;
@@ -3789,7 +3789,7 @@ async function cinemaSearch(){
   let items=[];
   if(cinemaType==='movie'){
    const curated=await cinemaFetchCuratedArchive();
-   const starter=[...CINEMA_SHARAF_FEATURED,...curated].filter(x=>(x.title+' '+x.year+' '+x.genres+' '+x.description+' '+(x.director||'')).toLowerCase().includes(q.toLowerCase()));
+   const starter=[...CINEMA_SHARAF_FEATURED,...CINEMA_STARTER_LIBRARY,...curated].filter(x=>(x.title+' '+x.year+' '+x.genres+' '+x.description+' '+(x.director||'')).toLowerCase().includes(q.toLowerCase()));
    const archive=await cinemaFetchPlayableArchive(q,24);
    const combined=[...starter,...archive];items=combined.filter((x,i)=>combined.findIndex(y=>y.id===x.id||y.title.toLowerCase()===x.title.toLowerCase())===i);
   }else if(cinemaType==='series'){
@@ -3798,10 +3798,11 @@ async function cinemaSearch(){
    const r=await fetch('https://api.tvmaze.com/search/people?q='+encodeURIComponent(q));if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.person||{};return{id:'person-'+z.id,title:z.name||'—',year:z.country?.name||'',typeLabel:'شخصية فنية',description:z.birthday?'تاريخ الميلاد: '+z.birthday:'',image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}});
   }
   const genre=$('cinemaGenre').value,year=$('cinemaYear').value;
+  const unfiltered=items.slice();
   const yearFiltered=items.filter(x=>cinemaYearMatches(x,year));
   items=yearFiltered.filter(x=>!genre||cinemaGenreMatches(x,genre));
   let categoryNote='';
-  if(genre&&!items.length&&!year){items=yearFiltered;categoryNote=' لم تتوفر بيانات نوع دقيقة لكل النتائج، فعرضنا النتائج المطابقة للاسم.';}
+  if(!items.length&&(year||genre)){items=yearFiltered.length?yearFiltered:unfiltered;categoryNote=' لا توجد نتائج دقيقة بهذه الفلاتر؛ عرضنا نتائج الاسم بدلاً من صفحة فارغة.';}
   renderCinema(items);
   status.textContent=items.length?'عُثر على '+items.length+' نتيجة. زر التشغيل متاح فقط للنسخ التي لديها ملف فيديو مباشر وبيانات ترخيص مفتوح معلنة.'+categoryNote:'لم نعثر على نتيجة. جرّب اسماً بالإنجليزية أو أزل عوامل التصفية.';
  }catch(err){status.textContent='تعذر البحث في المكتبة حالياً. تحقق من الاتصال وحاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">تعذر تحميل نتائج البحث.</div>';}
@@ -5980,7 +5981,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 
 
 
-<script src="./cinema-rebuild-v162.js?v=163" defer></script>
+<script src="./cinema-rebuild-v162.js?v=164" defer></script>
 </html>
 
 

@@ -101,3 +101,35 @@
 #cinema .shc163-free,#cinema .shc163-sources{margin-top:12px}
 @media(min-width:600px){#cinema .shc163-nav{grid-template-columns:repeat(7,minmax(0,1fr))}#cinema #cinemaResults.cinema-grid,#cinema #cinemaOpenResults.cinema-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:380px){#cinema .shc163-nav{grid-template-columns:repeat(3,minmax(0,1fr))}#cinema .cinema-types{grid-template-columns:repeat(2,minmax(0,1fr))}#cinema .cinema-redesign-feature{padding:14px!important}}
+
+/* Sharaf Cinema v164 — mobile-first presentation */
+#cinema.panel{background:#070a12!important;color:#f4f0e8!important;overflow:visible!important;padding:0 0 26px!important}
+#cinema .cinema-hero{display:block!important;margin:0 0 10px!important}
+#cinema .shc164-nav{position:sticky;top:0;z-index:12;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 12px;margin:0 0 14px;background:#0b1526;border-top:1px solid #23405e;border-bottom:1px solid #23405e}
+#cinema .shc164-nav button{min-width:0;padding:11px 4px;border-radius:11px;background:#18263b;border:1px solid #344a68;color:#e7edf8;font-size:12px;font-weight:850;white-space:normal}
+#cinema .shc164-nav button.active{background:#d72d3b;border-color:#ff6870;color:#fff}
+#cinema .cinema-redesign-categories{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:7px!important;padding:10px 0!important}
+#cinema .cinema-redesign-categories button{flex:1 1 auto!important;min-width:76px!important}
+#cinema .cinema-discovery-card{margin:0 10px 14px!important;padding:14px!important;border-radius:18px!important;background:#0e1726!important;border:1px solid #30435e!important}
+#cinema .cinema-types{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+#cinema .cinema-types button{min-width:0!important;white-space:normal!important;line-height:1.45}
+#cinema .cinema-search-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+#cinema .cinema-search-row input{min-width:0!important;width:100%!important}
+#cinema .cinema-filter-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#cinema .cinema-filter-row select{min-width:0!important;width:100%!important}
+#cinema #cinemaResults.cinema-grid,#cinema #cinemaOpenResults.cinema-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#cinema .cinema-card{min-width:0!important;overflow:hidden!important;border:1px solid #344966!important;border-radius:14px!important;background:#152238!important}
+#cinema .cinema-card-poster{display:block!important;width:100%!important;aspect-ratio:2/3!important;object-fit:cover!important;background:#172a43!important}
+#cinema .cinema-card-body{padding:10px!important;min-width:0!important}
+#cinema .cinema-card-body h3{font-size:14px!important;line-height:1.5!important}
+#cinema .cinema-card-body p{font-size:11px!important;line-height:1.65!important}
+#cinema .cinema-card-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+#cinema .cinema-card-actions button{flex:1 1 auto!important;min-width:0!important;font-size:11px!important;padding:8px 6px!important}
+#cinema .cinema-card-watch{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+#cinema .cinema-card-watch a{font-size:10px!important}
+#cinema #cinemaStatus{line-height:1.8!important;color:#c4d1e2!important}
+#cinema .shc164-retry{display:block;width:100%;margin:8px 0 12px;padding:11px;border:1px solid #bd9b60;border-radius:10px;background:#263b59;color:#fff;font-weight:800}
+#cinema .cinema-player,#cinema #cinemaOpenLibrary{margin:12px 10px!important}
+#cinema .cinema-video-wrap video,#cinema video{width:100%!important;max-height:58vh!important;background:#000!important}
+@media(min-width:640px){#cinema .shc164-nav{grid-template-columns:repeat(6,minmax(0,1fr))}#cinema #cinemaResults.cinema-grid,#cinema #cinemaOpenResults.cinema-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:370px){#cinema .shc164-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#cinema .cinema-redesign-feature{grid-template-columns:minmax(0,1fr)!important}#cinema .cinema-redesign-art{display:none!important}}
