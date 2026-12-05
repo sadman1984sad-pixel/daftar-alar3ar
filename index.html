@@ -1778,6 +1778,56 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 #cinema .cinema-card-watch a:active{transform:scale(.98)}
 @media(max-width:360px){#cinema .cinema-card-watch{grid-template-columns:1fr}}
 </style>
+<style id="sharaf-cinema-premium-v148">
+#cinema{--cinema-gold:#e7c77b;--cinema-ink:#050b14;--cinema-panel:#0b1726;--cinema-line:rgba(220,190,120,.22)}
+#cinema .cinema-hero{position:relative;isolation:isolate;min-height:290px;padding:clamp(20px,4vw,36px);border:1px solid var(--cinema-line);border-radius:24px;background:radial-gradient(ellipse at 82% 18%,rgba(27,113,151,.32),transparent 35%),radial-gradient(ellipse at 10% 100%,rgba(181,133,54,.16),transparent 38%),linear-gradient(125deg,#050b14 0%,#0a1a2c 54%,#101b2a 100%);box-shadow:0 18px 48px rgba(0,0,0,.24)}
+#cinema .cinema-hero:after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.045);border-radius:17px;pointer-events:none;z-index:-1}
+#cinema .cinema-hero-copy{position:relative;z-index:2;max-width:680px}
+#cinema .cinema-kicker{color:var(--cinema-gold);letter-spacing:.22em;font-size:.7rem}
+#cinema .cinema-hero h2{font-size:clamp(2rem,7vw,3.35rem);line-height:1.12;color:#fff;letter-spacing:-.04em;margin:10px 0}
+#cinema .cinema-hero-lead{max-width:600px;color:#d0dbe7;line-height:1.95;font-size:1rem}
+#cinema .cinema-hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#cinema .cinema-hero-pills span{padding:7px 11px;border:1px solid rgba(231,199,123,.2);border-radius:999px;background:rgba(255,255,255,.045);color:#e6edf5;font-size:.78rem}
+#cinema .cinema-hero-art{opacity:.82;transform:scale(1.13);transform-origin:center}
+#cinema .cinema-reel{color:var(--cinema-gold)!important;text-shadow:0 0 32px rgba(231,199,123,.4)}
+#cinema .cinema-art-card{box-shadow:0 18px 35px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.2)}
+#cinema .cinema-quick-picks{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:18px}
+#cinema .cinema-quick-picks>span{font-size:.76rem;color:#aab8c8;margin-inline-end:3px}
+#cinema .cinema-quick-picks button{min-height:36px;padding:7px 11px;border:1px solid rgba(231,199,123,.28);border-radius:999px;background:rgba(231,199,123,.09);color:#f4dfae;font-size:.78rem}
+#cinema .cinema-quick-picks button:active{transform:scale(.97);background:rgba(231,199,123,.2)}
+#cinema .cinema-discovery-card{margin-top:16px;padding:clamp(13px,3vw,22px);border:1px solid var(--cinema-line);border-radius:21px;background:linear-gradient(160deg,rgba(13,28,44,.96),rgba(7,16,27,.96));box-shadow:0 12px 30px rgba(0,0,0,.12)}
+#cinema .cinema-section-eyebrow{color:var(--cinema-gold);letter-spacing:.04em}
+#cinema .cinema-discovery-heading h3{color:var(--text);font-size:1.3rem}
+#cinema .cinema-live-dot{border-color:rgba(231,199,123,.28);color:var(--cinema-gold)}
+#cinema .cinema-types{display:flex;gap:7px;overflow-x:auto;flex-wrap:nowrap;padding:3px 1px 9px;scrollbar-width:thin}
+#cinema .cinema-types button{flex:0 0 auto;min-width:88px;border:1px solid var(--cinema-line);background:rgba(255,255,255,.035);color:var(--text)}
+#cinema .cinema-types button.active{background:linear-gradient(135deg,#d9b66d,#f2dfaa);color:#17202b;border-color:#e8c77d;box-shadow:0 5px 16px rgba(206,164,82,.2)}
+#cinema .cinema-search-row input{min-height:48px;border:1px solid rgba(231,199,123,.25);border-radius:13px;background:rgba(0,0,0,.22)}
+#cinema .cinema-search-row button{min-height:48px;border-radius:13px;background:linear-gradient(135deg,#d4ad61,#f0d99c);color:#18202a;font-weight:800}
+#cinema .cinema-filter-row select{min-height:44px;border-radius:12px;background:var(--card)}
+#cinema .cinema-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
+#cinema .cinema-card{border:1px solid rgba(231,199,123,.17);border-radius:15px;background:linear-gradient(180deg,rgba(20,35,51,.96),rgba(8,18,30,.98));box-shadow:0 9px 22px rgba(0,0,0,.16);transition:transform .2s ease,border-color .2s ease}
+#cinema .cinema-card:active{transform:scale(.975);border-color:rgba(231,199,123,.5)}
+#cinema .cinema-card-poster{aspect-ratio:2/3;background:linear-gradient(145deg,#172b40,#091522);object-position:center}
+#cinema .cinema-card-body{padding:11px}
+#cinema .cinema-card h3{color:#f4f0e8;font-size:.94rem}
+#cinema .cinema-card p{color:#aab8c8;line-height:1.6}
+#cinema .cinema-card-actions button{min-height:38px;border-radius:10px}
+#cinema .cinema-card-watch{gap:5px}
+#cinema .cinema-card-watch a{flex:1 1 40%;border-radius:9px;border-color:rgba(231,199,123,.17);background:rgba(231,199,123,.06);color:#e7d4a8;font-size:.72rem}
+#cinema .cinema-details{border:1px solid var(--cinema-line);border-radius:17px;background:#0b1726}
+#cinema .cinema-player{border:1px solid rgba(231,199,123,.28);border-radius:20px;background:radial-gradient(ellipse at 90% 0,rgba(26,110,150,.22),transparent 45%),linear-gradient(145deg,#071321,#0b1c2d)}
+#cinema .cinema-player h3{color:var(--cinema-gold)}
+#cinema .cinema-open-library{border:1px solid var(--cinema-line);border-radius:18px;background:linear-gradient(145deg,rgba(13,28,44,.94),rgba(7,16,27,.96))}
+#cinema .cinema-open-library h3{color:var(--cinema-gold)}
+#cinema .cinema-source-note{border:1px solid rgba(231,199,123,.14);border-radius:15px}
+@media(max-width:600px){#cinema .cinema-hero{min-height:0;padding:19px 15px;border-radius:19px}#cinema .cinema-hero-art{position:absolute;inset-inline-end:-20px;top:15px;opacity:.22;transform:scale(.82)}#cinema .cinema-hero-copy{max-width:100%}#cinema .cinema-hero-lead{font-size:.9rem;max-width:95%}#cinema .cinema-quick-picks{gap:6px}#cinema .cinema-quick-picks button{font-size:.73rem;padding:6px 9px}#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+#cinema .cinema-player-subtitle .cinema-search-row{align-items:center}
+#cinema .cinema-player-subtitle select{min-width:112px;min-height:44px;padding:8px 10px;border:1px solid rgba(231,199,123,.25);border-radius:11px;background:var(--card);color:var(--text)}
+#cinema .cinema-player-subtitle input[type=file]{min-width:0;flex:1}
+#cinema .cinema-open-library .cinema-card-poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#101b2a}
+@media(prefers-reduced-motion:reduce){#cinema .cinema-card,#cinema .cinema-quick-picks button{transition:none}}
+</style>
 </head>
 <body>
 
@@ -2841,6 +2891,14 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <div class="cinema-hero-copy"><span class="cinema-kicker">SHARAF ORIGINAL · CINEMA</span><h2>سينما شرف</h2>
         <p class="cinema-hero-lead">اكتشف الأفلام العربية والعالمية، وشاهد المقاطع الدعائية وابحث عن طرق المشاهدة الرسمية، مع أولوية للأعمال المترجمة والمدبلجة للعربية.</p>
         <div class="cinema-hero-pills"><span>🎬 أفلام عربية وعالمية</span><span>▶️ إعلانات رسمية</span><span>🌐 ترجمة ودبلجة عربية</span></div>
+        <div class="cinema-quick-picks" aria-label="استكشف حسب النوع">
+          <span>اختر نوع الفيلم</span>
+          <button type="button" data-cinema-pick="Action">أكشن</button>
+          <button type="button" data-cinema-pick="Drama">دراما</button>
+          <button type="button" data-cinema-pick="Comedy">كوميديا</button>
+          <button type="button" data-cinema-pick="Science-Fiction">خيال علمي</button>
+          <button type="button" data-cinema-pick="Documentary">وثائقيات</button>
+        </div>
       </div>
       <div class="cinema-hero-art" aria-hidden="true"><span class="cinema-reel">✦</span><span class="cinema-art-card cinema-art-one">🎞️</span><span class="cinema-art-card cinema-art-two">🍿</span><span class="cinema-art-card cinema-art-three">▶</span></div>
       <div class="cinema-hero-glow" aria-hidden="true"></div>
@@ -2874,8 +2932,9 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <div class="cinema-search-row"><input id="cinemaVideoUrl" type="url" inputmode="url" placeholder="https://example.com/movie.mp4"><button type="button" id="cinemaPlayUrl">تشغيل الرابط</button></div>
         </div>
         <div class="cinema-player-subtitle">
-          <label for="cinemaSubtitleFile">ملف ترجمة اختياري (VTT)</label>
-          <input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt">
+          <label for="cinemaSubtitleFile">ملف الترجمة (VTT) — اختر اللغة</label>
+          <div class="cinema-search-row"><select id="cinemaSubtitleLang" aria-label="لغة الترجمة"><option value="ar">العربية</option><option value="en">English</option></select><input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt"></div>
+          <p class="hint">يمكنك إرفاق ملف ترجمة عربي أو إنجليزي متوافق مع الفيديو. لا يتم إنشاء الترجمة تلقائياً.</p>
         </div>
         <div id="cinemaPlayerStatus" class="hint" aria-live="polite">لم يتم اختيار فيديو بعد.</div>
         <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
@@ -5380,6 +5439,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  const localInput=document.getElementById('cinemaLocalVideo');
  const urlInput=document.getElementById('cinemaVideoUrl');
  const subtitleInput=document.getElementById('cinemaSubtitleFile');
+ const subtitleLang=document.getElementById('cinemaSubtitleLang');
  const status=document.getElementById('cinemaPlayerStatus');
  if(!video||!localInput||!urlInput||!status)return;
  const PROGRESS_KEY='sharafCinemaPlaybackProgressV132';
@@ -5388,8 +5448,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  const readProgress=()=>{try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')}catch{return {}}};
  const saveProgress=()=>{if(!currentKey||!Number.isFinite(video.currentTime))return;try{const all=readProgress();if(video.duration&&video.currentTime>=video.duration-3)delete all[currentKey];else all[currentKey]={time:video.currentTime,updated:Date.now()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));}catch{}};
  const makeKey=(source)=>'v132:'+source;
- const setSubtitle=(file)=>{if(subtitleObjectUrl){URL.revokeObjectURL(subtitleObjectUrl);subtitleObjectUrl=''}video.querySelectorAll('track[data-sharaf-subtitle]').forEach(t=>t.remove());if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة يجب أن يكون بصيغة VTT.',true);return}subtitleObjectUrl=URL.createObjectURL(file);const track=document.createElement('track');track.kind='subtitles';track.label='العربية';track.srclang='ar';track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);};
- const start=(src,key,label,isLocal=false)=>{saveProgress();video.pause();if(currentObjectUrl&&currentObjectUrl!==src){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=''}if(isLocal)currentObjectUrl=src;else currentObjectUrl='';currentKey=makeKey(key);video.removeAttribute('src');video.load();video.src=src;video.load();setStatus('تم تحميل '+label+' — جارٍ تجهيز التشغيل…');video.onloadedmetadata=()=>{const saved=readProgress()[currentKey];if(saved&&Number.isFinite(saved.time)&&saved.time>5&&(!video.duration||saved.time<video.duration-3)){video.currentTime=saved.time;setStatus('تم العثور على موضع سابق؛ يمكنك متابعة المشاهدة من حيث توقفت.')}else setStatus('الفيديو جاهز للتشغيل.');};video.onerror=()=>setStatus('تعذر تشغيل هذا الملف أو الرابط. قد يكون الترميز غير مدعوم أو يتطلب المصدر صلاحيات/حماية خاصة.',true);};
+ const setSubtitle=(file)=>{if(subtitleObjectUrl){URL.revokeObjectURL(subtitleObjectUrl);subtitleObjectUrl=''}video.querySelectorAll('track[data-sharaf-subtitle]').forEach(t=>t.remove());if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة يجب أن يكون بصيغة VTT.',true);return}const lang=subtitleLang?.value==='en'?'en':'ar';subtitleObjectUrl=URL.createObjectURL(file);const track=document.createElement('track');track.kind='subtitles';track.label=lang==='en'?'English':'العربية';track.srclang=lang;track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);};
  localInput.addEventListener('change',()=>{const file=localInput.files&&localInput.files[0];if(!file)return;if(!file.type.startsWith('video/')){setStatus('الملف المختار ليس ملف فيديو صالحاً.',true);return}if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=''}currentObjectUrl=URL.createObjectURL(file);setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(currentObjectUrl,'local:'+file.name+':'+file.size+':'+file.lastModified,file.name,true);});
  document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let parsed;try{parsed=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return}if(parsed.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return}if(!/\.(mp4|webm|ogv|ogg)(?:$|\?)/i.test(parsed.pathname+parsed.search)){setStatus('أدخل رابط ملف فيديو مباشر مثل MP4 أو WebM. روابط صفحات المشاهدة العادية لا تعمل كمصدر فيديو مباشر.',true);return}setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(parsed.href,'url:'+parsed.href,parsed.hostname);});
  subtitleInput?.addEventListener('change',()=>{if(video.src&&subtitleInput.files&&subtitleInput.files[0]){setSubtitle(subtitleInput.files[0]);setStatus('تم إرفاق ملف الترجمة. فعّل «الترجمة» من إعدادات مشغل الفيديو إذا لم تظهر تلقائياً.')}});
@@ -5428,7 +5487,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
    }));
    const found=checked.filter(Boolean).slice(0,8);
    if(!found.length){status.textContent='لم نعثر على نتيجة تجمع بين ترخيص واضح وملف MP4 مباشر لهذه الكلمة. جرّب عنواناً آخر أو وثائقياً كلاسيكياً.';return}
-   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
+   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><img class="cinema-card-poster" src="https://archive.org/services/img/'+encodeURIComponent(x.id)+'" alt="غلاف '+safe(x.title)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
    results._sharafItems=found;status.textContent='تم التحقق من '+found.length+' عمل/أعمال ذات ترخيص معلن وملف MP4. اضغط تشغيل داخل شرف.';
   }catch(error){status.textContent=(error&&error.message)||'تعذر إكمال البحث حالياً. حاول لاحقاً.'}
   finally{button.disabled=false}
@@ -5444,6 +5503,24 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   const player=document.getElementById('cinemaVideo');player?.scrollIntoView({behavior:'smooth',block:'center'});
   status.textContent='تم إرسال الملف المرخّص إلى مشغّل سينما شرف الداخلي.';
  });
+})();
+
+// Sharaf Cinema v148: quick genre filters use the catalogue's real genre query.
+(()=> {
+ const picks=document.querySelectorAll('#cinema [data-cinema-pick]');
+ picks.forEach(button=>button.addEventListener('click',()=>{
+  const field=document.getElementById('cinemaSearch');
+  const genre=document.getElementById('cinemaGenre');
+  const year=document.getElementById('cinemaYear');
+  if(!field||!genre||!year)return;
+  if(typeof cinemaType!=='undefined')cinemaType='movie';
+  document.querySelectorAll('#cinema [data-cinema-type]').forEach(x=>x.classList.toggle('active',x.dataset.cinemaType==='movie'));
+  field.value='';
+  genre.value=button.dataset.cinemaPick||'';
+  year.value='';
+  if(typeof cinemaLoadFeatured==='function')cinemaLoadFeatured();
+  document.getElementById('cinemaResults')?.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
 })();
 </script>
 
