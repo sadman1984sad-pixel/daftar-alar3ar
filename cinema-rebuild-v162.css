@@ -133,3 +133,25 @@
 #cinema .cinema-video-wrap video,#cinema video{width:100%!important;max-height:58vh!important;background:#000!important}
 @media(min-width:640px){#cinema .shc164-nav{grid-template-columns:repeat(6,minmax(0,1fr))}#cinema #cinemaResults.cinema-grid,#cinema #cinemaOpenResults.cinema-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:370px){#cinema .shc164-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#cinema .cinema-redesign-feature{grid-template-columns:minmax(0,1fr)!important}#cinema .cinema-redesign-art{display:none!important}}
+
+
+/* v165 hotfix: prevent narrow mobile file controls and merge the two cinema navigation systems. */
+#cinema .shc164-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;min-width:0!important}
+#cinema .shc164-nav button{min-width:0!important;white-space:normal!important;line-height:1.35!important;overflow-wrap:anywhere}
+#cinema .cinema-player,#cinema .cinema-player-subtitle,#cinema .cinema-player-subtitle .cinema-search-row{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#cinema .cinema-player-subtitle .cinema-search-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:7px!important;overflow:visible!important}
+#cinema .cinema-player-subtitle .cinema-search-row label{display:block!important;width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important;line-height:1.5!important}
+#cinema .cinema-player-subtitle input[type=file],#cinema .cinema-player-subtitle select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#cinema .cinema-player-subtitle input[type=file]{direction:ltr!important;text-align:left!important;padding:10px!important;min-height:48px!important;font-size:13px!important}
+#cinema .cinema-player-subtitle .cinema-search-row input[type=file]::file-selector-button{max-width:55%;white-space:normal}
+#cinema .sh-tv-layout,#cinema .sh-tv-guide,#cinema .sh-tv-screen-card{min-width:0!important}
+#cinema .sh-tv-stage iframe,#cinema .sh-tv-stage video{max-width:100%!important}
+@media(max-width:390px){#cinema .shc164-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}#cinema .cinema-player-subtitle input[type=file]{font-size:12px!important}}
+\n
+/* v166: force horizontal mobile subtitle controls and prevent Arabic labels collapsing into a vertical rail. */
+#cinema .cinema-player-subtitle{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;direction:rtl!important}
+#cinema .cinema-player-subtitle .cinema-search-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;align-items:stretch!important;justify-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;direction:rtl!important;overflow:visible!important}
+#cinema .cinema-player-subtitle .cinema-search-row>label{display:block!important;position:static!important;float:none!important;grid-column:1!important;width:100%!important;min-width:0!important;max-width:100%!important;flex:none!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;line-height:1.6!important;text-align:right!important}
+#cinema .cinema-player-subtitle .cinema-search-row>input[type=file],#cinema .cinema-player-subtitle .cinema-search-row>select{display:block!important;grid-column:1!important;position:static!important;float:none!important;width:100%!important;min-width:0!important;max-width:100%!important;flex:none!important;box-sizing:border-box!important;writing-mode:horizontal-tb!important;direction:ltr!important}
+#cinema .cinema-player-subtitle input[type=file]::file-selector-button{max-width:52%!important;white-space:normal!important;line-height:1.3!important}
+#cinema .sh-tv-filters #cinemaTVReload{background:#24364d!important;border-color:#7187a5!important;color:#fff!important}

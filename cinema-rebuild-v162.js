@@ -3,10 +3,11 @@
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
  function init(){const root=$('#cinema');if(!root)return false;if(root.dataset.shc164==='ready')return true;
   const hero=$('.cinema-hero',root),discovery=$('.cinema-discovery-card',root),results=$('#cinemaResults',root);if(!hero||!discovery||!results)return false;
-  root.dataset.shc164='ready';const nav=document.createElement('nav');nav.className='shc164-nav';nav.setAttribute('aria-label','تنقل سينما شرف');
-  nav.innerHTML='<button type="button" data-go="home" class="active">الرئيسية</button><button type="button" data-go="movies">الأفلام</button><button type="button" data-go="series">المسلسلات</button><button type="button" data-go="people">الممثلون</button><button type="button" data-go="player">المشغّل</button><button type="button" data-go="free">المكتبة المجانية</button>';
-  hero.insertAdjacentElement('afterend',nav);
-  function activate(tab){$$('button[data-go]',nav).forEach(b=>b.classList.toggle('active',b.dataset.go===tab));
+  root.dataset.shc164='ready';const nav=$('.shc164-nav,.sh-cinema-tabs',root)||document.createElement('nav');nav.classList.add('shc164-nav','sh-cinema-tabs');nav.setAttribute('aria-label','تنقل سينما شرف');
+  if(!nav.querySelector('[data-go="home"]'))nav.insertAdjacentHTML('afterbegin','<button type="button" data-go="home" data-sharaf-cinema-tab="home" class="active">الرئيسية</button><button type="button" data-go="movies" data-sharaf-cinema-tab="movies">الأفلام</button><button type="button" data-go="series" data-sharaf-cinema-tab="series">المسلسلات</button><button type="button" data-go="people">الممثلون</button><button type="button" data-go="player">المشغّل</button><button type="button" data-go="free">المكتبة المجانية</button>');
+  if(!nav.isConnected)hero.insertAdjacentElement('afterend',nav);
+  function activate(tab){$('button[data-go]',nav).forEach(b=>b.classList.toggle('active',b.dataset.go===tab));
+   if(tab==='live'||tab==='sources'){const live=$('#cinemaLiveTV',root),sources=$('#cinemaTVSources',root),player=$('.cinema-player',root);if(discovery)discovery.hidden=true;if(player)player.hidden=true;if(live)live.hidden=tab!=='live';if(sources)sources.hidden=tab!=='sources';return;}
    if(tab==='home'){hero.scrollIntoView({behavior:'smooth',block:'start'});return;}
    if(['movies','series','people'].includes(tab)){const type=tab==='movies'?'movie':tab==='series'?'series':'person';const button=$('[data-cinema-type="'+type+'"]',discovery);if(button)button.click();
     if(tab==='movies'){const y=$('#cinemaYear',discovery),g=$('#cinemaGenre',discovery),q=$('#cinemaSearch',discovery);if(y)y.value='';if(g)g.value='';if(q)q.value='';}
