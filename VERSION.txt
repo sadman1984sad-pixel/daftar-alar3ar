@@ -1,3 +1,1 @@
-v166
-Sharaf Cinema mobile hotfix
-Fix subtitle controls collapsing vertically on mobile; hide blocked non-embeddable channel pages inside the player.
+v167\nSharaf Cinema global discovery rebuild\nPromote the global catalogue, hide the broken legacy search controls, add country/year/genre filters and retry/cache handling, and repair mobile subtitle layout. Metadata discovery is separate from verified free playback.\n
