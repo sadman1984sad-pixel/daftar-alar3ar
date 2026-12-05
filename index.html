@@ -3024,9 +3024,9 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <div id="cinemaDetails" class="cinema-details" hidden></div>
       <section class="cinema-player card" aria-labelledby="cinemaPlayerTitle">
         <h3 id="cinemaPlayerTitle">▶️ مشغّل سينما شرف</h3>
-        <p class="hint">شغّل ملف MP4 من هاتفك، أو أدخل رابط فيديو مباشر من مصدر يملك حق عرضه. لا تستضيف المنصة الأفلام ولا تتجاوز أنظمة الحماية وحقوق البث.</p>
+        <p class="hint">شغّل ملف فيديو من هاتفك، أو رابطاً مباشراً بصيغة MP4 أو WebM أو OGV أو HLS من مصدر يملك حق عرضه. لا تستضيف المنصة الأفلام ولا تتجاوز أنظمة الحماية وحقوق البث.</p>
         <div class="cinema-player-pick">
-          <label for="cinemaLocalVideo">اختيار فيلم من الهاتف (MP4)</label>
+          <label for="cinemaLocalVideo">اختيار فيديو من الهاتف</label>
           <input id="cinemaLocalVideo" type="file" accept="video/mp4,video/*">
         </div>
         <div class="cinema-player-online">
@@ -5596,7 +5596,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   setStatus('جارٍ تحميل الفيديو داخل سينما شرف…');
   if(/\.m3u8(?:$|[?#])/i.test(source)){
    if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=source;video.load();return}
-   const Hls=await loadHls();if(!Hls.isSupported())throw new Error('هذا الجهاز لا يدعم تشغيل HLS داخل المتصفح. جرّب نسخة MP4 أو WebM.');activeHls=new Hls({enableWorker:true,lowLatencyMode:false});activeHls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)setStatus('تعذر تشغيل بث HLS من المصدر. تحقق من صلاحية الرابط أو جرّب نسخة أخرى.',true)});activeHls.on(Hls.Events.MANIFEST_PARSED,()=>{if(!video.paused) return;begin()});activeHls.loadSource(source);activeHls.attachMedia(video);return;
+   const Hls=await loadHls();if(!Hls.isSupported())throw new Error('هذا الجهاز لا يدعم تشغيل HLS داخل المتصفح. جرّب نسخة MP4 أو WebM.');activeHls=new Hls({enableWorker:true,lowLatencyMode:false});activeHls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)setStatus('تعذر تشغيل بث HLS من المصدر. تحقق من صلاحية الرابط أو جرّب نسخة أخرى.',true)});/* loadedmetadata starts playback after HLS attaches its first media segment */activeHls.loadSource(source);activeHls.attachMedia(video);return;
   }
   video.src=source;video.load();
  };
