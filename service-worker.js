@@ -1,4 +1,4 @@
-const CACHE = "sharaf-platform-v146";
+const CACHE = "sharaf-platform-v147";
 const CORE = [
   "./",
   "./index.html",
@@ -20,7 +20,7 @@ const LIVE_HOSTS = new Set([
   "site.api.espn.com", "lirascope.syria-cloud.sy", "pma.gov.sy",
   "api.open-meteo.com", "aidb.si", "query.wikidata.org", "api.tvmaze.com",
   "maps.googleapis.com", "maps.gstatic.com", "maps.google.com", "unpkg.com",
-  "tile.openstreetmap.org", "photon.komoot.io", "routing.openstreetmap.de"
+  "tile.openstreetmap.org", "photon.komoot.io", "routing.openstreetmap.de", "archive.org"
 ]);
 
 self.addEventListener("install", event => {
