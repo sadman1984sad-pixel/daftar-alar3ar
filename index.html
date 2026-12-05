@@ -3623,13 +3623,24 @@ async function cinemaVerifyArchiveRecord(record){
   return {id:'playable-'+record.id,title:m.title||record.title||record.id,year:String(m.year||record.year||'').slice(0,4),typeLabel:'فيلم قابل للتشغيل',genres:'سينما مفتوحة مرخّصة',description:'تم التحقق من وجود ملف فيديو مباشر وبيانات ترخيص مفتوح قبل عرضه.',image:'https://archive.org/services/img/'+encodeURIComponent(record.id),source:'Internet Archive',url:'https://archive.org/details/'+encodeURIComponent(record.id),playbackUrl:first.url,playbackOptions,subtitles,license:m.licenseurl||m.license_url||m.rights||''};
  }catch{return null}
 }
-async function cinemaFetchPlayableArchive(query='',limit=12){
- if(!query){const checked=await Promise.all(CINEMA_PLAYABLE_SEEDS.map(cinemaVerifyArchiveRecord));return checked.filter(Boolean).slice(0,limit);}
+async function cinemaFetchPlayableArchive(query='',limit=18){
+ if(!query){
+  // Build a larger featured catalogue from Archive.org, then verify each record's direct video and open licence.
+  const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&sort[]='+encodeURIComponent('downloads desc')+'&rows=120&page=1&output=json';
+  const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('تعذر الاتصال بمكتبة الأفلام المفتوحة.');
+  const docs=(await response.json()).response?.docs||[];
+  const results=[];
+  for(let i=0;i<docs.length&&results.length<limit;i+=12){
+   const batch=await Promise.all(docs.slice(i,i+12).map(d=>cinemaVerifyArchiveRecord({id:d.identifier,title:d.title,year:d.year})));
+   results.push(...batch.filter(Boolean));
+  }
+  return results.slice(0,limit);
+ }
  const clean=String(query).replace(/[^a-zA-Z0-9\u0600-\u06FF\s'-]/g,' ').replace(/\s+/g,' ').trim().slice(0,90);if(!clean)return [];
- const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND title:('+clean+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=30&page=1&output=json';
+ const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND title:('+clean+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=60&page=1&output=json';
  const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('تعذر الاتصال بمكتبة الأفلام المفتوحة.');
  const docs=(await response.json()).response?.docs||[];
- const checked=await Promise.all(docs.slice(0,18).map(d=>cinemaVerifyArchiveRecord({id:d.identifier,title:d.title,year:d.year})));
+ const checked=await Promise.all(docs.slice(0,30).map(d=>cinemaVerifyArchiveRecord({id:d.identifier,title:d.title,year:d.year})));
  return checked.filter(Boolean).slice(0,limit);
 }
 async function cinemaLoadFeatured(){
@@ -3638,7 +3649,7 @@ async function cinemaLoadFeatured(){
   renderCinema([]);
   status.textContent='جارٍ التحقق من ملفات الفيديو المباشرة والتراخيص…';
   try{
-   const playable=await cinemaFetchPlayableArchive('',12);
+   const playable=await cinemaFetchPlayableArchive('',18);
    renderCinema(playable);
    status.textContent=playable.length?'تُعرض '+playable.length+' أفلام بعد التحقق من ملف الفيديو المباشر والترخيص. اضغط «تشغيل داخل شرف».':'لم تتوفر حالياً ملفات فيديو مباشرة أمكن التحقق منها. أعد المحاولة لاحقاً.';
   }catch(error){
