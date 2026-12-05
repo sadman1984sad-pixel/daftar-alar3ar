@@ -45,7 +45,7 @@
       for(const line of lines){
         if(line.startsWith('#EXTINF')){meta=line;continue;}
         const url=line.trim();
-        if(!url||url.startsWith('#')||!/^https:\\/\\//i.test(url)||!meta)continue;
+        if(!url||url.startsWith('#')||!url.toLowerCase().startsWith('https://')||!meta)continue;
         const name=(meta.split(',').slice(1).join(',').trim()||'قناة مباشرة');
         const attr=(key)=>{const m=meta.match(new RegExp(key+'="([^"]*)"','i'));return m?m[1]:'';};
         const id=attr('tvg-id')||('official-'+parsed.length);
