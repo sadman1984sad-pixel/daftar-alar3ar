@@ -21,7 +21,7 @@ async function search(){
  const q=$('shacQuery').value.trim(),status=$('shacStatus'),results=$('shacResults');
  status.textContent='جارٍ البحث في مكتبة الأفلام المرخّصة…';results.innerHTML='';
  const clauses=['mediatype:movies','licenseurl:*publicdomain*'];
- if(q)clauses.push('title:('+q.replace(/[+\-!(){}\[\]^"~*?:\\/]/g,' ').trim().split(/\s+/).filter(Boolean).map(x=>'"'+x+'"').join(' AND ')+')');
+ if(q)clauses.push('title:('+q.replace(/[^a-zA-Z0-9\u0600-\u06FF\s]/g,' ').trim().split(/\s+/).filter(Boolean).map(x=>'"'+x+'"').join(' AND ')+')');
  const params=new URLSearchParams();params.set('q',clauses.join(' AND '));
  ['identifier','title','year','licenseurl','description'].forEach(f=>params.append('fl[]',f));
  params.set('rows','30');params.set('page','1');params.set('output','json');
@@ -30,7 +30,7 @@ async function search(){
   if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json(),docs=(data.response?.docs||[]).filter(x=>x.identifier&&String(x.licenseurl||'').toLowerCase().includes('publicdomain'));
   if(!docs.length){status.textContent='لم يعثر المصدر على أفلام مطابقة موسومة بترخيص الملكية العامة. جرّب عنواناً آخر أو اترك البحث فارغاً.';return}
-  results.innerHTML=docs.map(x=>'<article class="shac-card"><strong>'+esc(x.title||x.identifier)+'</strong><small>'+(x.year?esc(x.year):'السنة غير متاحة')+' · ملكية عامة وفق بيانات المصدر</small><button type="button" data-ia-id="'+esc(x.identifier)+'" data-title="'+esc(x.title||x.identifier)+'">تشغيل داخل سينما شرف</button><a href="https://archive.org/details/'+encodeURIComponent(x.identifier)+'" target="_blank" rel="noopener noreferrer">تفاصيل الترخيص والملفات</a></article>').join('');
+  results.innerHTML=docs.map(x=>'<article class="shac-card"><img loading="lazy" src="https://archive.org/services/img/'+encodeURIComponent(x.identifier)+'" alt=""><strong>'+esc(x.title||x.identifier)+'</strong><small>'+(x.year?esc(x.year):'السنة غير متاحة')+' · ملكية عامة وفق بيانات المصدر</small><button type="button" data-ia-id="'+esc(x.identifier)+'" data-title="'+esc(x.title||x.identifier)+'">تشغيل داخل سينما شرف</button><a href="https://archive.org/details/'+encodeURIComponent(x.identifier)+'" target="_blank" rel="noopener noreferrer">تفاصيل الترخيص والملفات</a></article>').join('');
   status.textContent='عُثر على '+docs.length+' نتيجة مرخّصة في فهرس Internet Archive.';
  }catch(err){status.textContent='تعذر الاتصال بمكتبة Internet Archive. تحقق من الإنترنت ثم أعد المحاولة.';console.warn('Sharaf open cinema:',err)}
 }
