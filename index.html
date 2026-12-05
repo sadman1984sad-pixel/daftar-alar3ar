@@ -1557,6 +1557,12 @@ body > header .top-actions #sideMenuToggle {
 <style>
 .match-satellite-guide{margin:.8rem 0;padding:.8rem 1rem;border:1px solid rgba(65,157,205,.28);border-radius:14px;background:rgba(8,35,60,.48);line-height:1.9}.match-satellite-guide ul{margin:.45rem 0;padding-inline-start:1.3rem}.match-satellite-guide li{margin:.25rem 0}.cinema-card-poster{object-fit:cover}.cinema-details .cinema-links a{display:inline-flex;margin:.25rem;padding:.55rem .75rem;border-radius:10px;background:rgba(20,112,170,.18)}
 </style>
+<style id="sharaf-cinema-open-library-v147">
+.cinema-open-library{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:15px}
+.cinema-open-library h3{margin-top:0}
+.cinema-open-library .cinema-card{min-height:160px}
+.cinema-open-library .cinema-card-actions button{width:100%}
+</style>
 <style id="sharaf-cinema-source-hub-v146">
 .cinema-source-hub{margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,rgba(22,89,150,.12),rgba(20,35,60,.08))}
 .cinema-source-hub-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
@@ -2877,6 +2883,14 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
         <p class="hint">يحفظ المشغّل موضع التوقف على هذا الجهاز عند تشغيل الفيديو وإيقافه. استكمال التشغيل يعتمد على أن يسمح ملف الفيديو أو مصدره بالوصول إليه.</p>
       </section>
     </div>
+<section class="card cinema-open-library" id="cinemaOpenLibrary" aria-labelledby="cinemaOpenLibraryTitle">
+ <h3 id="cinemaOpenLibraryTitle">🎞️ مكتبة المشاهدة المجانية المرخّصة</h3>
+ <p class="hint">ابحث عن أعمال متاحة للعامة أو بترخيص مفتوح من Internet Archive. لا تظهر هنا إلا المواد التي تتضمن بيانات ترخيص واضحة، وقد يختلف توفر التشغيل حسب صيغة الملف وبلدك.</p>
+ <div class="cinema-search-row"><input id="cinemaOpenSearch" type="search" placeholder="ابحث عن فيلم كلاسيكي أو وثائقي…"><button type="button" id="cinemaOpenSearchBtn">بحث وتشغيل</button></div>
+ <p class="hint" id="cinemaOpenStatus" aria-live="polite">اكتب كلمة بحث لعرض الأعمال المجانية ذات الترخيص المعلن.</p>
+ <div id="cinemaOpenResults" class="cinema-grid"></div>
+ <p class="hint">المصدر: Internet Archive. نعرض رابط التشغيل داخل مشغّل شرف عند توفر ملف MP4 وترخيص واضح؛ صفحة المصدر متاحة للتحقق من شروط الاستخدام.</p>
+</section>
     <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات الأفلام من Wikidata وبيانات المسلسلات من TVmaze، والصور من ويكيميديا عند توفرها. لكل عمل روابط للبحث عن المقطع الدعائي الرسمي وطرق المشاهدة المرخصة، مع تضمين كلمات البحث الخاصة بالترجمة أو الدبلجة العربية. نتائج البحث قد تختلف حسب بلدك واشتراكك؛ لا تعرض المنصة روابط مقرصنة ولا تدّعي توفر فيلم قبل التحقق منه لدى مزود الخدمة.</p></div>
   </section>
 
@@ -5383,6 +5397,53 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
  document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
  window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
+})();
+
+// Sharaf Cinema v147: discover openly licensed public-domain / Creative Commons films.
+// Playback stays in the existing in-section HTML5 player; no DRM bypass or unofficial sources.
+(()=>{
+ const input=document.getElementById('cinemaOpenSearch'),button=document.getElementById('cinemaOpenSearchBtn');
+ const status=document.getElementById('cinemaOpenStatus'),results=document.getElementById('cinemaOpenResults');
+ if(!input||!button||!status||!results)return;
+ const allowedLicense=u=>/creativecommons\.org\/(licenses\/(by|by-sa)\/4\.0|publicdomain\/(mark|zero)\/1\.0)/i.test(String(u||''));
+ const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const search=async()=>{
+  const q=input.value.trim();if(!q){status.textContent='اكتب عنواناً أو كلمة بحث أولاً.';return}
+  button.disabled=true;results.innerHTML='';status.textContent='جارٍ البحث والتحقق من بيانات الترخيص وصيغ الفيديو…';
+  try{
+   const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+q+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=18&page=1&output=json';
+   const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw Error('تعذر الوصول إلى فهرس المكتبة المفتوحة');
+   const data=await response.json(),docs=data.response?.docs||[];
+   const checked=await Promise.all(docs.slice(0,12).map(async item=>{
+    try{
+     const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(item.identifier),{cache:'no-store'});if(!r.ok)return null;
+     const meta=await r.json(),m=meta.metadata||{},license=m.licenseurl||m.license_url||'';
+     const rights=String(m.rights||'');
+     if(!allowedLicense(license)&&!(/public domain/i.test(rights)&&/public domain/i.test(String(m.description||''))))return null;
+     const files=Array.isArray(meta.files)?meta.files:[];
+     const video=files.find(x=>/\.mp4$/i.test(x.name||'')&&(/mpeg4|h\.264|video/i.test(String(x.format||''))));
+     if(!video)return null;
+     return {id:item.identifier,title:m.title||item.title||item.identifier,year:m.year||item.year||'',license,rights,video:video.name};
+    }catch{return null}
+   }));
+   const found=checked.filter(Boolean).slice(0,8);
+   if(!found.length){status.textContent='لم نعثر على نتيجة تجمع بين ترخيص واضح وملف MP4 مباشر لهذه الكلمة. جرّب عنواناً آخر أو وثائقياً كلاسيكياً.';return}
+   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
+   results._sharafItems=found;status.textContent='تم التحقق من '+found.length+' عمل/أعمال ذات ترخيص معلن وملف MP4. اضغط تشغيل داخل شرف.';
+  }catch(error){status.textContent=(error&&error.message)||'تعذر إكمال البحث حالياً. حاول لاحقاً.'}
+  finally{button.disabled=false}
+ };
+ button.addEventListener('click',search);input.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+ results.addEventListener('click',e=>{
+  const b=e.target.closest('[data-open-archive]');if(!b)return;
+  const item=results._sharafItems?.[Number(b.dataset.openArchive)];if(!item)return;
+  const url='https://archive.org/download/'+encodeURIComponent(item.id)+'/'+item.video.split('/').map(encodeURIComponent).join('/');
+  const field=document.getElementById('cinemaVideoUrl'),play=document.getElementById('cinemaPlayUrl');
+  if(!field||!play){status.textContent='مشغّل الفيديو غير متاح حالياً.';return}
+  field.value=url;play.click();
+  const player=document.getElementById('cinemaVideo');player?.scrollIntoView({behavior:'smooth',block:'center'});
+  status.textContent='تم إرسال الملف المرخّص إلى مشغّل سينما شرف الداخلي.';
+ });
 })();
 </script>
 
