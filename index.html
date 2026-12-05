@@ -1866,6 +1866,11 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 body[data-theme="light"] #cinema{background:linear-gradient(180deg,#100b1e,#0b1220);color:#f5f0ff}
 @media(max-width:600px){#cinema{padding-inline:7px;border-radius:17px}#cinema .cinema-hero{background-position:center}#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 </style>
+<style id="sharaf-cinema-card-play-v150">
+#cinema .cinema-card-actions [data-cinema-play]{background:linear-gradient(120deg,#19a6a0,#7950bd);color:#fff;border:1px solid rgba(133,255,242,.5);font-weight:800}
+#cinema .cinema-card-actions [data-cinema-play]:disabled{opacity:.65}
+#cinema .cinema-card{cursor:default}
+</style>
 </head>
 <body>
 
@@ -3320,7 +3325,7 @@ function cinemaPosterArt(item){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[0]+'"/></linearGradient><radialGradient id="r"><stop stop-color="'+p[2]+'" stop-opacity=".85"/><stop offset="1" stop-color="'+p[2]+'" stop-opacity="0"/></radialGradient></defs><rect width="600" height="900" fill="url(#g)"/><circle cx="430" cy="285" r="245" fill="url(#r)"/><path d="M0 620 Q150 470 300 620 T600 590 V900 H0Z" fill="#07101f" opacity=".58"/><path d="M0 700 L180 500 L310 670 L455 460 L600 650 V900 H0Z" fill="'+p[0]+'" opacity=".65"/><g fill="none" stroke="'+p[2]+'" opacity=".55"><circle cx="300" cy="350" r="205" stroke-width="2"/><circle cx="300" cy="350" r="175" stroke-width="1"/><path d="M65 350H535 M300 115V585" stroke-width="1"/></g><text x="300" y="95" text-anchor="middle" fill="'+p[2]+'" font-size="24" letter-spacing="8" font-family="Arial,sans-serif">SHARAF CINEMA</text><text x="300" y="735" text-anchor="middle" fill="#fff" font-size="48" font-weight="700" font-family="Arial,sans-serif">'+safeTitle+'</text><text x="300" y="790" text-anchor="middle" fill="'+p[2]+'" font-size="25" font-family="Arial,sans-serif">'+year+'</text><text x="300" y="850" text-anchor="middle" fill="#dbeafe" font-size="18" font-family="Arial,sans-serif">ILLUSTRATED COLLECTION</text></svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
-function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||cinemaPosterArt(item),fallback=cinemaPosterArt(item);return `<article class="cinema-card"><img class="cinema-card-poster" src="${esc(poster)}" data-fallback="${esc(fallback)}" alt="غلاف ${esc(item.title)}" loading="lazy"><div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div><div class="cinema-card-watch"><a href="${esc(cinemaTrailerSearchUrl(item))}" target="_blank" rel="noopener noreferrer">▶ الإعلان</a><a href="${esc(cinemaLegalSearchUrl(item))}" target="_blank" rel="noopener noreferrer">مشاهدة قانونية</a><a href="https://www.themoviedb.org/search?query=${encodeURIComponent(item.title||"")}" target="_blank" rel="noopener noreferrer">TMDB</a><a href="https://www.imdb.com/find/?q=${encodeURIComponent(item.title||"")}" target="_blank" rel="noopener noreferrer">IMDb</a></div></div></article>`}
+function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||cinemaPosterArt(item),fallback=cinemaPosterArt(item);return `<article class="cinema-card" data-cinema-title="${esc(item.title)}"><img class="cinema-card-poster" src="${esc(poster)}" data-fallback="${esc(fallback)}" alt="غلاف ${esc(item.title)}" loading="lazy"><div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-play="${esc(item.id)}">▶ تشغيل داخل شرف</button><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div><div class="cinema-card-watch"><a href="${esc(cinemaTrailerSearchUrl(item))}" target="_blank" rel="noopener noreferrer">▶ الإعلان</a><a href="${esc(cinemaLegalSearchUrl(item))}" target="_blank" rel="noopener noreferrer">خيارات المشاهدة المرخصة</a><a href="https://www.themoviedb.org/search?query=${encodeURIComponent(item.title||"")}" target="_blank" rel="noopener noreferrer">TMDB</a><a href="https://www.imdb.com/find/?q=${encodeURIComponent(item.title||"")}" target="_blank" rel="noopener noreferrer">IMDb</a></div></div></article>`}
 function renderCinema(items){
  cinemaLastResults=items;
  $('cinemaResults').innerHTML=items.length?items.map(cinemaCard).join(''):'<div class="news-item">لم نعثر على نتائج مطابقة. جرّب اسماً آخر أو بالإنجليزية.</div>';
@@ -5494,6 +5499,53 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
  document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
  window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
+})();
+
+
+// v150: a movie-card click resolves a verified open-license MP4 and hands it to the built-in player.
+(()=>{
+ const grid=document.getElementById('cinemaResults'),status=document.getElementById('cinemaStatus');
+ if(!grid)return;
+ const allowedLicense=u=>/creativecommons\.org\/(licenses\/(by|by-sa)\/(3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i.test(String(u||''));
+ const escapeQ=q=>String(q||'').replace(/[\\:*?"<>|]/g,' ').trim();
+ grid.addEventListener('click',async event=>{
+  const button=event.target.closest('[data-cinema-play]');if(!button)return;
+  const item=(window.cinemaLastResults||[]).find(x=>String(x.id)===button.dataset.cinemaPlay);
+  if(!item)return;
+  const title=escapeQ(item.title);if(!title)return;
+  button.disabled=true;const original=button.textContent;button.textContent='جارٍ تجهيز التشغيل…';
+  if(status)status.textContent='نفحص توفر نسخة فيديو مباشرة وبيانات الترخيص لهذا العمل…';
+  try{
+   const q='mediatype:movies AND title:('+title+')';
+   const params=new URLSearchParams({q,rows:'12',page:'1',output:'json'});['identifier','title','year'].forEach(v=>params.append('fl[]',v));
+   const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw Error('تعذر الوصول إلى فهرس الأعمال المفتوحة');
+   const data=await response.json(),docs=data.response?.docs||[];
+   const candidates=docs.filter(d=>String(d.title||'').toLowerCase().includes(title.toLowerCase())||title.toLowerCase().includes(String(d.title||'').toLowerCase()));
+   let playable=null;
+   for(const candidate of candidates.slice(0,8)){
+    const mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(candidate.identifier),{cache:'no-store'});if(!mr.ok)continue;
+    const meta=await mr.json(),m=meta.metadata||{},license=m.licenseurl||m.license_url||'',rights=String(m.rights||'');
+    const permitted=allowedLicense(license)||/public domain/i.test(rights);
+    if(!permitted)continue;
+    const files=(meta.files||[]).filter(file=>/\.mp4$/i.test(file.name||'')&&!file.private).sort((a,b)=>(Number(b.size)||0)-(Number(a.size)||0));
+    if(files.length){playable={id:candidate.identifier,file:files[0].name,title:m.title||candidate.title,license:license||rights};break}
+   }
+   if(!playable){
+    if(status)status.textContent='هذا العنوان معروض في دليل الأفلام، لكن لم نعثر الآن على ملف تشغيل مباشر بترخيص معلن. لن نعرض زر تشغيل وهمياً أو مصدراً غير مرخص.';
+    return;
+   }
+   const url='https://archive.org/download/'+encodeURIComponent(playable.id)+'/'+playable.file.split('/').map(encodeURIComponent).join('/');
+   const field=document.getElementById('cinemaVideoUrl'),play=document.getElementById('cinemaPlayUrl'),video=document.getElementById('cinemaVideo');
+   if(!field||!play||!video)throw Error('مشغل شرف غير متاح');
+   field.value=url;play.click();
+   document.getElementById('cinemaVideo')?.scrollIntoView({behavior:'smooth',block:'center'});
+   const tryPlay=()=>video.play().catch(()=>{if(status)status.textContent='تم تجهيز الفيلم داخل مشغل شرف. اضغط زر التشغيل ▶ في المشغل لبدء العرض.'});
+   video.addEventListener('loadedmetadata',tryPlay,{once:true});
+   if(status)status.textContent='تم العثور على ملف مرخص؛ يجري فتحه داخل مشغل سينما شرف.';
+  }catch(error){if(status)status.textContent=error.message||'تعذر تجهيز هذا الفيلم حالياً.'}
+  finally{button.disabled=false;button.textContent=original}
+ });
 })();
 
 // Sharaf Cinema v149: search public-domain / Creative Commons films with a title-first fallback.
