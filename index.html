@@ -2877,8 +2877,14 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <label for="cinemaSubtitleFile">ملف ترجمة اختياري (VTT)</label>
           <input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt">
         </div>
+        <div class="cinema-embed-source">
+          <label for="cinemaEmbedUrl">رابط مشاهدة مضمّن من YouTube أو Vimeo</label>
+          <div class="cinema-search-row"><input id="cinemaEmbedUrl" type="url" inputmode="url" placeholder="ألصق رابط الفيديو أو الإعلان الرسمي هنا"><button type="button" id="cinemaEmbedPlay">عرض داخل شرف</button></div>
+          <p class="hint">يعمل التضمين عندما يسمح صاحب الفيديو بذلك. يمكن استخدام روابط YouTube وVimeo القابلة للتضمين، أما الملفات المباشرة والمواد المرخّصة فتعمل في المشغّل أدناه.</p>
+        </div>
         <div id="cinemaPlayerStatus" class="hint" aria-live="polite">لم يتم اختيار فيديو بعد.</div>
-        <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
+        <div id="cinemaEmbedFrameWrap" class="cinema-video-wrap" hidden><iframe id="cinemaEmbedFrame" title="مشغل سينما شرف المضمّن" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000"></iframe></div>
+        <div class="cinema-video-wrap" id="cinemaNativeFrameWrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
         <div class="cinema-player-actions"><button type="button" class="secondary" id="cinemaFullscreen">ملء الشاشة</button><button type="button" class="secondary" id="cinemaForgetProgress">مسح موضع الاستكمال</button></div>
         <p class="hint">يحفظ المشغّل موضع التوقف على هذا الجهاز عند تشغيل الفيديو وإيقافه. استكمال التشغيل يعتمد على أن يسمح ملف الفيديو أو مصدره بالوصول إليه.</p>
       </section>
@@ -2889,7 +2895,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
  <div class="cinema-search-row"><input id="cinemaOpenSearch" type="search" placeholder="ابحث عن فيلم كلاسيكي أو وثائقي…"><button type="button" id="cinemaOpenSearchBtn">بحث وتشغيل</button></div>
  <p class="hint" id="cinemaOpenStatus" aria-live="polite">اكتب كلمة بحث لعرض الأعمال المجانية ذات الترخيص المعلن.</p>
  <div id="cinemaOpenResults" class="cinema-grid"></div>
- <p class="hint">المصدر: Internet Archive. نعرض رابط التشغيل داخل مشغّل شرف عند توفر ملف MP4 وترخيص واضح؛ صفحة المصدر متاحة للتحقق من شروط الاستخدام.</p>
+ <p class="hint">المصادر: Internet Archive للأعمال المفتوحة المرخّصة، وYouTube وVimeo للفيديوهات التي يسمح أصحابها بالتضمين. التشغيل يتم داخل مشغّل سينما شرف، وقد يمنع بعض الناشرين التضمين أو يقيّدونه جغرافياً.</p>
 </section>
     <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات الأفلام من Wikidata وبيانات المسلسلات من TVmaze، والصور من ويكيميديا عند توفرها. لكل عمل روابط للبحث عن المقطع الدعائي الرسمي وطرق المشاهدة المرخصة، مع تضمين كلمات البحث الخاصة بالترجمة أو الدبلجة العربية. نتائج البحث قد تختلف حسب بلدك واشتراكك؛ لا تعرض المنصة روابط مقرصنة ولا تدّعي توفر فيلم قبل التحقق منه لدى مزود الخدمة.</p></div>
   </section>
@@ -5406,11 +5412,53 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let parsed;try{parsed=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return}if(parsed.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return}if(!/\.(mp4|webm|ogv|ogg)(?:$|\?)/i.test(parsed.pathname+parsed.search)){setStatus('أدخل رابط ملف فيديو مباشر مثل MP4 أو WebM. روابط صفحات المشاهدة العادية لا تعمل كمصدر فيديو مباشر.',true);return}setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(parsed.href,'url:'+parsed.href,parsed.hostname);});
  subtitleInput?.addEventListener('change',()=>{if(video.src&&subtitleInput.files&&subtitleInput.files[0]){setSubtitle(subtitleInput.files[0]);setStatus('تم إرفاق ملف الترجمة. فعّل «الترجمة» من إعدادات مشغل الفيديو إذا لم تظهر تلقائياً.')}});
  video.addEventListener('timeupdate',()=>{if(video.currentTime>0)saveProgress()});video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);window.addEventListener('pagehide',saveProgress);
- document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
+ document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{const target=document.getElementById('cinemaEmbedFrameWrap')?.hidden?video:document.getElementById('cinemaEmbedFrameWrap');if(target.requestFullscreen)await target.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
  document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
  window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
 })();
 
+// Sharaf Cinema v149: official provider embeds inside the cinema section.
+(()=>{
+ const input=document.getElementById('cinemaEmbedUrl'),button=document.getElementById('cinemaEmbedPlay');
+ const frame=document.getElementById('cinemaEmbedFrame'),wrap=document.getElementById('cinemaEmbedFrameWrap');
+ const nativeWrap=document.getElementById('cinemaNativeFrameWrap'),video=document.getElementById('cinemaVideo');
+ const status=document.getElementById('cinemaPlayerStatus');
+ if(!input||!button||!frame||!wrap||!nativeWrap||!video||!status)return;
+ const embedUrl=(raw)=>{
+  let u;try{u=new URL(raw.trim())}catch{return null}
+  if(u.protocol!=='https:')return null;
+  const host=u.hostname.toLowerCase().replace(/^www\./,'');
+  if(host==='youtube.com'||host==='m.youtube.com'||host==='youtube-nocookie.com'||host==='youtu.be'){
+   let id='';
+   if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';
+   else if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
+   else {const m=u.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{6,})/);id=m?.[1]||''}
+   return /^[A-Za-z0-9_-]{6,}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0':null;
+  }
+  if(host==='vimeo.com'||host==='player.vimeo.com'){
+   const m=u.pathname.match(/(?:^|\/)video\/(\d+)|\/(\d+)(?:$|\/)/);
+   const id=m?.[1]||m?.[2]||'';
+   return /^\d{5,}$/.test(id)?'https://player.vimeo.com/video/'+id+'?dnt=1&title=0&byline=0&portrait=0':null;
+  }
+  return null;
+ };
+ const stopEmbed=()=>{frame.src='about:blank';wrap.hidden=true;};
+ button.addEventListener('click',()=>{
+  const src=embedUrl(input.value);
+  if(!src){status.textContent='الرابط غير مدعوم. استخدم رابط فيديو YouTube أو Vimeo صحيحاً مع السماح بالتضمين.';status.classList.add('cinema-player-status-error');return}
+  video.pause();video.removeAttribute('src');video.load();
+  nativeWrap.hidden=true;wrap.hidden=false;frame.src=src;
+  status.classList.remove('cinema-player-status-error');
+  status.textContent='تم فتح مشغّل المصدر داخل سينما شرف. إذا رفض المصدر التضمين فجرّب رابطاً يسمح صاحبه بالمشاهدة المضمّنة.';
+  wrap.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ const restoreNative=()=>{stopEmbed();nativeWrap.hidden=false};
+ document.getElementById('cinemaPlayUrl')?.addEventListener('click',restoreNative);
+ document.getElementById('cinemaLocalVideo')?.addEventListener('change',restoreNative);
+ document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!wrap.hidden)restoreNative()});
+ window.addEventListener('pagehide',stopEmbed);
+})();
+ 
 // Sharaf Cinema v147: discover openly licensed public-domain / Creative Commons films.
 // Playback stays in the existing in-section HTML5 player; no DRM bypass or unofficial sources.
 (()=>{
