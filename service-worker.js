@@ -1,4 +1,4 @@
-const CACHE = "sharaf-platform-v141";
+const CACHE = "sharaf-platform-v142";
 const CORE = [
   "./",
   "./index.html",

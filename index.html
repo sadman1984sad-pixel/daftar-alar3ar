@@ -2980,7 +2980,11 @@ function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);
 function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
 function saveCurrencyCache(data){try{localStorage.setItem(CURRENCY_CACHE_KEY,JSON.stringify({data,updatedAt:new Date().toISOString()}))}catch{}}
 function loadCurrencyCache(){try{const x=JSON.parse(localStorage.getItem(CURRENCY_CACHE_KEY)||'null');return x?.data||null}catch{return null}}
-async function refreshRates(){const state=$('networkState');if(!navigator.onLine){state.textContent='لا يوجد اتصال بالإنترنت. سيبقى آخر سعر محفوظ مستخدماً.';const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);return}state.textContent='جارٍ جلب النشرة الرسمية وأسعار السوق…';try{const data=await fetchLiraScopeRates();saveCurrencyCache(data);renderCurrencyRates(data,false);const usdMarket=data.marketRates?.find(x=>x.currency==='USD')||data.effectiveRates?.find(x=>x.currency==='USD');const usdOfficial=data.cbsRates?.find(x=>x.currency==='USD');const parallelBuy=Number(usdMarket?.buy||0),parallelSell=Number(usdMarket?.sell||0),officialBuy=Number(usdOfficial?.buy||0),officialSell=Number(usdOfficial?.sell||0);const parallelNew=currencyMid(usdMarket),officialNew=currencyMid(usdOfficial);if(parallelBuy>0)settings.parallelBuyRate=parallelBuy*OLD_POUND_FACTOR;if(parallelSell>0)settings.parallelSellRate=parallelSell*OLD_POUND_FACTOR;if(officialBuy>0)settings.officialBuyRate=officialBuy*OLD_POUND_FACTOR;if(officialSell>0)settings.officialSellRate=officialSell*OLD_POUND_FACTOR;if(!(parallelNew>0)&&!(officialNew>0))throw new Error('لا يوجد سعر USD في النشرة أو السوق');normalizeRateSettings();settings.lastRateUpdate=usdMarket?.timestampUtc||usdOfficial?.timestampUtc||data.timestampUtc||new Date().toISOString();settings.rateSource='LiraScope + CBS';localStorage.setItem('daftar_settings',JSON.stringify(settings));await repriceProducts();updateRateUI();const mc=localStorage.getItem('daftar_metals_cache');if(mc){try{renderMetals(JSON.parse(mc),true)}catch{}}const stamp=new Date(settings.lastRateUpdate).toLocaleString('ar');state.textContent=`تم التحديث: ${stamp}. السوق الموازي: ${parallelNew>0?fmt(parallelNew,3)+' ل.س جديدة ('+fmt(parallelNew*100,0)+' قديمة)':'غير متاح'}؛ الرسمي: ${officialNew>0?fmt(officialNew,3)+' ل.س جديدة ('+fmt(officialNew*100,0)+' قديمة)':'غير متاح'}. سعر التطبيق الداخلي محفوظ بالليرة القديمة.`;$('rateStatus').textContent='تم جلب السعرين من LiraScope ومصرف سورية المركزي، وإعادة حساب الأسعار بالليرة القديمة.'}catch(e){const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);state.textContent='تعذر تحديث المصدر المباشر: '+e.message+'. تم الاحتفاظ بآخر سعر محفوظ دون استبداله بقيمة تقديرية.'}}
+async function refreshRates(){
+ if(!navigator.onLine){const state=$('networkState');state.textContent='لا يوجد اتصال بالإنترنت. سيبقى آخر سعر محفوظ مستخدماً.';const cached=loadCurrencyCache();if(cached)renderCurrencyRates(cached,true);return}
+ await refreshLiveRates();
+ const state=$('networkState');if(state&&$('liveRatesStatus'))state.textContent=$('liveRatesStatus').textContent;
+}
 $('refreshInfo').onclick=refreshRates;
 const TROY_OUNCE_GRAMS=31.1035;
 function renderMetals(data,fromCache=false){
@@ -3187,8 +3191,18 @@ function cinemaPosterArt(item){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[0]+'"/></linearGradient><radialGradient id="r"><stop stop-color="'+p[2]+'" stop-opacity=".85"/><stop offset="1" stop-color="'+p[2]+'" stop-opacity="0"/></radialGradient></defs><rect width="600" height="900" fill="url(#g)"/><circle cx="430" cy="285" r="245" fill="url(#r)"/><path d="M0 620 Q150 470 300 620 T600 590 V900 H0Z" fill="#07101f" opacity=".58"/><path d="M0 700 L180 500 L310 670 L455 460 L600 650 V900 H0Z" fill="'+p[0]+'" opacity=".65"/><g fill="none" stroke="'+p[2]+'" opacity=".55"><circle cx="300" cy="350" r="205" stroke-width="2"/><circle cx="300" cy="350" r="175" stroke-width="1"/><path d="M65 350H535 M300 115V585" stroke-width="1"/></g><text x="300" y="95" text-anchor="middle" fill="'+p[2]+'" font-size="24" letter-spacing="8" font-family="Arial,sans-serif">SHARAF CINEMA</text><text x="300" y="735" text-anchor="middle" fill="#fff" font-size="48" font-weight="700" font-family="Arial,sans-serif">'+safeTitle+'</text><text x="300" y="790" text-anchor="middle" fill="'+p[2]+'" font-size="25" font-family="Arial,sans-serif">'+year+'</text><text x="300" y="850" text-anchor="middle" fill="#dbeafe" font-size="18" font-family="Arial,sans-serif">ILLUSTRATED COLLECTION</text></svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
-function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||cinemaPosterArt(item);return `<article class="cinema-card"><img class="cinema-card-poster" src="${esc(poster)}" alt="غلاف ${esc(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='${cinemaPosterArt(item)}'"><div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div><div class="cinema-card-watch"><a href="${esc(cinemaTrailerSearchUrl(item))}" target="_blank" rel="noopener noreferrer">▶ الإعلان</a><a href="${esc(cinemaLegalSearchUrl(item))}" target="_blank" rel="noopener noreferrer">مشاهدة قانونية</a></div></div></article>`}
-function renderCinema(items){cinemaLastResults=items;$('cinemaResults').innerHTML=items.length?items.map(cinemaCard).join(''):'<div class="news-item">لم نعثر على نتائج مطابقة. جرّب اسماً آخر أو بالإنجليزية.</div>';}
+function cinemaCard(item){const fav=cinemaIsFav(item.id),poster=item.image||cinemaPosterArt(item),fallback=cinemaPosterArt(item);return `<article class="cinema-card"><img class="cinema-card-poster" src="${esc(poster)}" data-fallback="${esc(fallback)}" alt="غلاف ${esc(item.title)}" loading="lazy"><div class="cinema-card-body"><h3>${esc(item.title)}</h3><p>${esc([item.year,item.typeLabel,item.country].filter(Boolean).join(' • '))}</p><p>${esc(item.genres||item.description||'لا تتوفر نبذة مختصرة')}</p><div class="cinema-card-actions"><button type="button" data-cinema-open="${esc(item.id)}">التفاصيل</button><button type="button" class="secondary cinema-favorite ${fav?'active':''}" data-cinema-fav="${esc(item.id)}">${fav?'★':'☆'}</button></div><div class="cinema-card-watch"><a href="${esc(cinemaTrailerSearchUrl(item))}" target="_blank" rel="noopener noreferrer">▶ الإعلان</a><a href="${esc(cinemaLegalSearchUrl(item))}" target="_blank" rel="noopener noreferrer">مشاهدة قانونية</a></div></div></article>`}
+function renderCinema(items){
+ cinemaLastResults=items;
+ $('cinemaResults').innerHTML=items.length?items.map(cinemaCard).join(''):'<div class="news-item">لم نعثر على نتائج مطابقة. جرّب اسماً آخر أو بالإنجليزية.</div>';
+ $('cinemaResults').querySelectorAll('img.cinema-card-poster').forEach(img=>{
+  img.addEventListener('error',()=>{
+   if(img.dataset.fallbackApplied==='1')return;
+   img.dataset.fallbackApplied='1';
+   img.src=img.dataset.fallback||'';
+  },{once:true});
+ });
+}
 async function cinemaFetchMovies(){
  const year=$('cinemaYear').value,genre=$('cinemaGenre').value;
  const minYear=year?Number(year):new Date().getFullYear()-2;
@@ -3230,8 +3244,10 @@ async function cinemaLoadFeatured(){
     new Promise((_,reject)=>setTimeout(()=>reject(new Error('Cinema metadata timeout')),9000))
    ]);
    if(Array.isArray(liveItems)&&liveItems.length){
-    renderCinema(liveItems);
-    status.textContent=`تُعرض ${liveItems.length} نتيجة من المكتبة المفتوحة. يمكنك أيضاً البحث عن الإعلان والمشاهدة القانونية لكل فيلم.`;
+    const withPosters=liveItems.filter(item=>item.image&&/^https?:\/\//i.test(item.image));
+    const merged=[...CINEMA_STARTER_LIBRARY,...withPosters].slice(0,60);
+    renderCinema(merged);
+    status.textContent='تُعرض '+merged.length+' فيلماً؛ أضيفت '+withPosters.length+' نتيجة خارجية ذات صورة، وتبقى مكتبة شرف ظاهرة دائماً.';
    }else{
     status.textContent=`تُعرض أفلام مكتبة شرف الافتتاحية (${CINEMA_STARTER_LIBRARY.length} أفلام). لم تُرجع الخدمة الخارجية نتائج إضافية حالياً.`;
    }
@@ -4497,17 +4513,26 @@ root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',(
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
    let response;try{response=await fetch(proxy(page),{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}
    if(!response.ok)throw new Error('HTTP '+response.status);
-   const html=await response.text();
-   const doc=new DOMParser().parseFromString(html,'text/html');
-   const text=(doc.body?.textContent||'').replace(/\\s+/g,' ').replace(/,/g,'');
-   const buyMatch=text.match(/شراء\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ل\\.?س\\s*جديدة/i);
-   const sellMatch=text.match(/بيع\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ل\\.?س\\s*جديدة/i);
+   const pageHtml=await response.text();
+   const doc=new DOMParser().parseFromString(pageHtml,'text/html');
+   const text=(doc.body?.textContent||'').replace(/\s+/g,' ').replace(/,/g,'');
+   const buyMatch=text.match(/شراء\s*([0-9]+(?:\.[0-9]+)?)\s*ل\s*\.?\s*س\s*جديدة/i);
+   const sellMatch=text.match(/بيع\s*([0-9]+(?:\.[0-9]+)?)\s*ل\s*\.?\s*س\s*جديدة/i);
    const buy=Number(buyMatch?.[1]),sell=Number(sellMatch?.[1]);
-   if(!(buy>0&&sell>0))throw new Error('لم أستطع قراءة سعري الشراء والمبيع من صفحة المصدر');
-   return {currency:'USD',buy,sell,mid:(buy+sell)/2,source:'SP Today',region:'سوريا - عام',url:page,updatedAt:new Date().toISOString()};
+   if(!(buy>0&&sell>0))throw new Error('لم أستطع قراءة سعري الشراء والمبيع من صفحة الليرة اليوم');
+   return {currency:'USD',buy,sell,mid:(buy+sell)/2,source:'الليرة اليوم',region:'سوريا - عام',url:page,updatedAt:new Date().toISOString()};
   }catch(e){lastError=e}
  }
- throw lastError||new Error('تعذر الوصول إلى صفحة الليرة اليوم');
+ try{
+  const response=await fetch('https://liraty.com/api/v1/latest?city=damascus',{cache:'no-store'});
+  if(!response.ok)throw new Error('Liraty HTTP '+response.status);
+  const data=await response.json();
+  const usd=(data.rates||[]).find(x=>x.code==='USD');
+  const buy=Number(usd?.buy),sell=Number(usd?.sell);
+  if(!(buy>0&&sell>0))throw new Error('لم تتوفر أسعار الدولار في المصدر الاحتياطي');
+  return {currency:'USD',buy,sell,mid:(buy+sell)/2,source:'Liraty (احتياطي)',region:'دمشق',url:'https://liraty.com/api/v1/latest?city=damascus',updatedAt:data.updated_at||new Date().toISOString()};
+ }catch(e){lastError=e}
+ throw lastError||new Error('تعذر الوصول إلى الليرة اليوم والمصدر الاحتياطي');
 }
 async function refreshLiveRates(){
  const status=$('liveRatesStatus'),btn=$('refreshLiveRates');if(!status)return;
@@ -4522,17 +4547,22 @@ async function refreshLiveRates(){
   [['parallelBuyRate',sp.buy],['parallelSellRate',sp.sell],['officialBuyRate',official.buy],['officialSellRate',official.sell]].forEach(([id,value])=>{if(Number(value)>0)$(id).value=fmt(Number(value)*OLD_POUND_FACTOR,3)});
   settings.parallelBuyRate=sp.buy*OLD_POUND_FACTOR;settings.parallelSellRate=sp.sell*OLD_POUND_FACTOR;
   settings.officialBuyRate=Number(official.buy)*OLD_POUND_FACTOR;settings.officialSellRate=Number(official.sell)*OLD_POUND_FACTOR;
-  settings.parallelRate=settings.calculationRateSide==='buy'?settings.parallelBuyRate:settings.parallelSellRate;
-  settings.officialRate=settings.calculationRateSide==='buy'?settings.officialBuyRate:settings.officialSellRate;
-  settings.lastRateUpdate=sp.updatedAt;settings.rateSource='SP Today + LiraScope';localStorage.setItem('daftar_settings',JSON.stringify(settings));
-  status.textContent='تم جلب السوق الموازية من الليرة اليوم (سوريا - عام، وليس تسعيرة خاصة بحمص) والسعر الرسمي من بيانات النشرة الرسمية. القيم عُرضت بالليرة القديمة؛ اضغط «حفظ أسعار الصرف» لتطبيقها على الحسابات.';
+  normalizeRateSettings();
+  settings.lastRateUpdate=sp.updatedAt||new Date().toISOString();
+  settings.rateSource=sp.source+' + النشرة الرسمية';
+  localStorage.setItem('daftar_settings',JSON.stringify(settings));
+  await repriceProducts();updateRateUI();
+  const stamp=new Date(settings.lastRateUpdate).toLocaleString('ar-SY');
+  status.textContent='تم التحديث تلقائياً من '+sp.source+' — شراء: '+fmt(sp.buy,3)+' ومبيع: '+fmt(sp.sell,3)+' ليرة جديدة ('+fmt(sp.buy*100,0)+' / '+fmt(sp.sell*100,0)+' قديمة). آخر تحديث: '+stamp+'.';
+  $('networkState').textContent=status.textContent;
  }catch(e){
-  const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true);
-  status.textContent='تعذر تحديث أحد المصدرين: '+e.message+(c?' — تظهر آخر بيانات محفوظة دون تغيير أسعار الحسابات.':'');
+  const cached=loadCurrencyCache();if(cached)renderCurrencyRates(cached,true);
+  status.textContent='تعذر تحديث المصدر المباشر: '+e.message+(cached?' — تم الاحتفاظ بآخر بيانات محفوظة.':'');
  }finally{if(btn)btn.disabled=false}
 }
 $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
-refreshLiveRates(); // تحديث تلقائي غير حاجب لعرض الصفحة
+refreshLiveRates(); // تحديث فوري عند فتح الصفحة
+setInterval(()=>{if(document.visibilityState==='visible')refreshLiveRates()},5*60*1000); // تحديث كل خمس دقائق أثناء استخدام المنصة
 try{const c=loadCurrencyCache();if(c)renderCurrencyRates(c,true)}catch{}
 
 
