@@ -3037,13 +3037,19 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <label>الترجمة المصاحبة للفيلم</label>
           <div class="cinema-search-row"><label for="cinemaSubtitleFile">ملف الترجمة العربية (VTT)</label><input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt"></div>
           <div class="cinema-search-row"><label for="cinemaSubtitleEnglishFile">ملف الترجمة الإنجليزية (VTT)</label><input id="cinemaSubtitleEnglishFile" type="file" accept=".vtt,text/vtt"></div>
-          <div class="cinema-search-row"><label for="cinemaSubtitleSelect">لغة العرض</label><select id="cinemaSubtitleSelect" aria-label="اختيار لغة الترجمة"><option value="off">إيقاف الترجمة</option><option value="ar">العربية</option><option value="en">English</option></select></div>
-          <p class="hint">يمكن تحميل ملفي الترجمة معاً والتبديل بين العربية والإنجليزية أثناء المشاهدة. يتطلب ذلك ملفات VTT متزامنة مع نسخة الفيلم.</p>
+          <div class="cinema-search-row"><label for="cinemaSubtitleSelect">لغة الملفات المحلية</label><select id="cinemaSubtitleSelect" aria-label="اختيار لغة الترجمة المحلية"><option value="off">إيقاف الترجمة المحلية</option><option value="ar">العربية</option><option value="en">English</option></select></div>
+          <div class="cinema-search-row" id="cinemaRemoteSubtitleWrap" hidden><label for="cinemaRemoteSubtitleSelect">ترجمة مرفقة بالمصدر</label><select id="cinemaRemoteSubtitleSelect" aria-label="اختيار ترجمة المصدر"><option value="">بدون ترجمة من المصدر</option></select></div>
+          <p class="hint">يمكنك تحميل ملفات VTT محلية أو اختيار ترجمة VTT/SRT المتاحة مع نسخة الفيلم من المصدر. الترجمة الآلية للصوت غير مفعّلة.</p>
         </div>
         <div class="cinema-player-quality">
           <label for="cinemaQualitySelect">جودة العرض</label>
           <select id="cinemaQualitySelect" aria-label="اختيار جودة الفيديو"><option value="-1">تلقائية — أفضل جودة متاحة</option></select>
           <p class="hint" id="cinemaQualityHint">تظهر الجودات التي يوفرها مصدر الفيديو. اختيار الجودة اليدوي متاح مع مصادر HLS الداعمة.</p>
+        </div>
+        <div class="cinema-player-quality" id="cinemaFileQualityWrap" hidden>
+          <label for="cinemaFileQualitySelect">جودة نسخة الفيلم</label>
+          <select id="cinemaFileQualitySelect" aria-label="اختيار نسخة الفيلم"></select>
+          <p class="hint">تظهر هنا نسخ الفيديو المختلفة التي يوفرها المصدر نفسه.</p>
         </div>
         <div id="cinemaPlayerStatus" class="hint" aria-live="polite">لم يتم اختيار فيديو بعد.</div>
         <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
@@ -3488,17 +3494,28 @@ const CINEMA_PLAYABLE_SEEDS=[
 ];
 function cinemaAllowedOpenLicense(meta){
  const m=meta?.metadata||{},license=String(m.licenseurl||m.license_url||''),rights=String(m.rights||''),description=String(m.description||'');
- return /creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i.test(license)||(/public domain/i.test(rights)&&/public domain/i.test(description));
+ return /creativecommons\.org\/(licenses\/(by|by-sa|by-nd)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i.test(license)||(/public domain/i.test(rights)&&/public domain/i.test(description));
 }
 async function cinemaVerifyArchiveRecord(record){
  try{
   const response=await fetch('https://archive.org/metadata/'+encodeURIComponent(record.id),{cache:'no-store'});if(!response.ok)return null;
   const meta=await response.json(),m=meta.metadata||{};if(!cinemaAllowedOpenLicense(meta))return null;
-  const files=Array.isArray(meta.files)?meta.files:[];let file=record.file?files.find(x=>x.name===record.file):null;
-  if(!file)file=files.find(x=>/\.(mp4|webm)$/i.test(x.name||'')&&/mpeg4|h\.264|webm|vp8|vp9|video/i.test(String(x.format||'')));
-  if(!file||!/\.(mp4|webm)$/i.test(file.name||''))return null;
-  const url='https://archive.org/download/'+encodeURIComponent(record.id)+'/'+file.name.split('/').map(encodeURIComponent).join('/');
-  return {id:'playable-'+record.id,title:m.title||record.title||record.id,year:String(m.year||record.year||'').slice(0,4),typeLabel:'فيلم قابل للتشغيل',genres:'سينما مفتوحة مرخّصة',description:'ملف فيديو مباشر تم التحقق من وجوده ومن بيانات الترخيص قبل عرضه.',image:'https://archive.org/services/img/'+encodeURIComponent(record.id),source:'Internet Archive',url:'https://archive.org/details/'+encodeURIComponent(record.id),playbackUrl:url,license:m.licenseurl||m.license_url||m.rights||''};
+  const files=Array.isArray(meta.files)?meta.files:[];
+  const videos=files.filter(file=>/\.(mp4|webm)$/i.test(file.name||'')&&!file.private&&/mpeg4|h\.264|webm|vp8|vp9|video/i.test(String(file.format||'')+' '+String(file.name||'')));
+  if(!videos.length)return null;
+  const playbackOptions=videos.map(file=>{
+   const height=Number(file.height)||Number((String(file.name).match(/(2160|1440|1080|720|480|360)p/i)||[])[1])||0;
+   const size=Number(file.size)||0,ext=(String(file.name).match(/\.(mp4|webm)$/i)||[])[1]?.toUpperCase()||'VIDEO';
+   const url='https://archive.org/download/'+encodeURIComponent(record.id)+'/'+String(file.name).split('/').map(encodeURIComponent).join('/');
+   return {url,height,size,quality:height>=2000?'4K':height?height+'p':ext,sizeLabel:size?(size/1073741824).toFixed(2)+' GB':''};
+  }).sort((a,b)=>b.height-a.height||b.size-a.size);
+  const subtitles=files.filter(file=>/\.(vtt|srt)$/i.test(file.name||'')).map(file=>{
+   const name=String(file.name),arabic=/(^|[._-])(ar|ara|arabic)([._-]|$)/i.test(name),english=/(^|[._-])(en|eng|english)([._-]|$)/i.test(name);
+   const url='https://archive.org/download/'+encodeURIComponent(record.id)+'/'+name.split('/').map(encodeURIComponent).join('/');
+   return {url,label:arabic?'العربية':english?'English':'ترجمة متاحة',lang:arabic?'ar':'en'};
+  });
+  const first=playbackOptions[0];
+  return {id:'playable-'+record.id,title:m.title||record.title||record.id,year:String(m.year||record.year||'').slice(0,4),typeLabel:'فيلم قابل للتشغيل',genres:'سينما مفتوحة مرخّصة',description:'تم التحقق من وجود ملف فيديو مباشر وبيانات ترخيص مفتوح قبل عرضه.',image:'https://archive.org/services/img/'+encodeURIComponent(record.id),source:'Internet Archive',url:'https://archive.org/details/'+encodeURIComponent(record.id),playbackUrl:first.url,playbackOptions,subtitles,license:m.licenseurl||m.license_url||m.rights||''};
  }catch{return null}
 }
 async function cinemaFetchPlayableArchive(query='',limit=12){
@@ -3558,7 +3575,8 @@ $('cinemaResults')?.addEventListener('click',e=>{
  const item=cinemaLastResults.find(x=>x.id===button.dataset.cinemaDirectPlay);if(!item?.playbackUrl)return;
  const player=window.SharafCinemaPlayer;
  if(!player?.play){$('cinemaStatus').textContent='مشغّل الفيديو غير جاهز. أعد تحميل القسم.';return;}
- if(player.play(item.playbackUrl,item.title)){$('cinemaVideo')?.scrollIntoView({behavior:'smooth',block:'center'});$('cinemaStatus').textContent='تم إرسال الملف المباشر إلى مشغّل سينما شرف.';}
+ const started=player.playVariants&&item.playbackOptions?.length?player.playVariants(item.playbackOptions,item.title,item.subtitles,item.id):player.play(item.playbackUrl,item.title);
+ if(started){$('cinemaVideo')?.scrollIntoView({behavior:'smooth',block:'center'});$('cinemaStatus').textContent='تم إرسال النسخة المتاحة إلى مشغّل سينما شرف؛ اختر الجودة والترجمة من أدوات المشغّل.';}
 });
 // v149: connect film cards to the in-section player when a verified open-license file exists.
 async function cinemaFindLicensedPlayback(item){
@@ -3567,19 +3585,8 @@ async function cinemaFindLicensedPlayback(item){
  const query='mediatype:movies AND title:('+cleanTitle+')';
  const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=40&page=1&output=json';
  const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('تعذر الاتصال بمكتبة الأفلام المفتوحة.');
- const data=await response.json(),docs=data.response?.docs||[];
- const checked=await Promise.all(docs.slice(0,10).map(async doc=>{
-  try{
-   const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier),{cache:'no-store'});if(!r.ok)return null;
-   const meta=await r.json(),m=meta.metadata||{},license=m.licenseurl||m.license_url||'',rights=String(m.rights||'');
-   const permitted=/creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i.test(String(license))||(/public domain/i.test(rights)&&/public domain/i.test(String(m.description||'')));
-   if(!permitted)return null;
-   const files=Array.isArray(meta.files)?meta.files:[];
-   const file=files.find(x=>/\.(mp4|webm)$/i.test(x.name||'')&&/mpeg4|h\.264|webm|vp8|vp9|video/i.test(String(x.format||'')));
-   if(!file)return null;
-   return {id:doc.identifier,file:file.name,title:m.title||doc.title||title,license:license||rights};
-  }catch{return null}
- }));
+ const docs=(await response.json()).response?.docs||[];
+ const checked=await Promise.all(docs.slice(0,10).map(doc=>cinemaVerifyArchiveRecord({id:doc.identifier,title:doc.title,year:doc.year})));
  return checked.find(Boolean)||null;
 }
 $('cinemaResults')?.addEventListener('click',async e=>{
@@ -3589,10 +3596,11 @@ $('cinemaResults')?.addEventListener('click',async e=>{
  try{
   const match=await cinemaFindLicensedPlayback(item);
   if(!match){status.textContent='لم نعثر على نسخة مرخّصة قابلة للتشغيل لهذا العنوان. نبحث الآن عن بدائل مجانية من النوع نفسه في مكتبة المشاهدة.';const openInput=$('cinemaOpenSearch'),openButton=$('cinemaOpenSearchBtn'),openLibrary=$('cinemaOpenLibrary');if(openInput&&openButton){const genres=String(item.genres||'').toLowerCase();const fallbackQuery=genres.includes('documentary')?'documentary':genres.includes('animation')?'animation':genres.includes('science')?'science fiction':genres.includes('drama')?'drama':'short film';openInput.value=fallbackQuery;openButton.click();openLibrary?.scrollIntoView({behavior:'smooth',block:'start'});}return;}
-  const safeFilePath=match.file.split('/').map(part=>encodeURIComponent(part)).join('/');const url='https://archive.org/download/'+encodeURIComponent(match.id)+'/'+safeFilePath;
-  $('cinemaVideoUrl').value=url;$('cinemaPlayUrl').click();
+  const playerApi=window.SharafCinemaPlayer;
+  const started=playerApi?.playVariants&&match.playbackOptions?.length?playerApi.playVariants(match.playbackOptions,match.title,match.subtitles,match.id):playerApi?.play(match.playbackUrl,match.title);
+  if(!started)return;
   document.querySelector('.cinema-player')?.scrollIntoView({behavior:'smooth',block:'center'});
-  status.textContent='تم العثور على نسخة مرخّصة من '+match.title+' وإرسالها إلى مشغّل شرف.';
+  status.textContent='تم العثور على نسخة مرخّصة من '+match.title+'؛ اختر الجودة والترجمة من أدوات المشغّل.';
  }catch(error){status.textContent=error.message||'تعذر البحث عن نسخة قابلة للتشغيل الآن.'}
  finally{button.disabled=false}
 });
