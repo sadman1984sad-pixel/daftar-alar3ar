@@ -3247,7 +3247,7 @@ async function cinemaFetchMovies(){
  OPTIONAL { ?item schema:description ?description . FILTER(LANG(?description)="en") }
  ${genreFilter}
  SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en". }
-} ORDER BY DESC(?date) LIMIT 60`;
+} ORDER BY DESC(?date) LIMIT 100`;
  const url='https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(query);
  const r=await fetch(url,{headers:{Accept:'application/sparql-results+json'},cache:'no-store'});if(!r.ok)throw Error('Wikidata SPARQL');
  const j=await r.json();return (j.results?.bindings||[]).map(b=>({id:'wd-'+b.item.value.split('/').pop(),title:b.itemLabel?.value||'فيلم',year:(b.date?.value||'').slice(0,4),typeLabel:'فيلم',description:b.description?.value||'فيلم سينمائي؛ افتح التفاصيل للاطلاع على البيانات المتاحة.',image:b.poster?.value||b.image?.value||'',url:b.item.value,source:'Wikidata',raw:{}}));
@@ -3263,7 +3263,19 @@ const CINEMA_STARTER_LIBRARY=[
  {id:'starter-inception',title:'Inception',year:'2010',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، تشويق',description:'فريق متخصص يدخل عوالم الأحلام لتنفيذ مهمة معقدة.',image:'',source:'مكتبة شرف الافتتاحية'},
  {id:'starter-interstellar',title:'Interstellar',year:'2014',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'رحلة فضائية للبحث عن مستقبل للبشرية.',image:'',source:'مكتبة شرف الافتتاحية'},
  {id:'starter-shawshank',title:'The Shawshank Redemption',year:'1994',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'دراما',description:'قصة صداقة وأمل وصمود داخل السجن.',image:'',source:'مكتبة شرف الافتتاحية'},
- {id:'starter-dune2',title:'Dune: Part Two',year:'2024',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'استكمال ملحمة أراكيس وصراع القوى على مستقبل الكوكب.',image:'',source:'مكتبة شرف الافتتاحية'}
+ {id:'starter-dune2',title:'Dune: Part Two',year:'2024',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'استكمال ملحمة أراكيس وصراع القوى على مستقبل الكوكب.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-godfather',title:'The Godfather',year:'1972',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'جريمة، دراما',description:'ملحمة عائلية عن السلطة والولاء وتحولات عائلة كورليوني.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-pulp-fiction',title:'Pulp Fiction',year:'1994',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'جريمة، دراما',description:'حكايات متشابكة في عالم الجريمة بلوس أنجلوس.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-dark-knight',title:'The Dark Knight',year:'2008',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'أكشن، جريمة',description:'مواجهة بين حارس مدينة غوثام ومجرم يهدد استقرارها.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-spirited-away',title:'Spirited Away',year:'2001',typeLabel:'فيلم رسوم متحركة',country:'اليابان',genres:'أنيميشن، مغامرة، فانتازيا',description:'فتاة تدخل عالماً غريباً وتحاول إنقاذ والديها والعودة إلى عالمها.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-parasite',title:'Parasite',year:'2019',typeLabel:'فيلم أجنبي',country:'كوريا الجنوبية',genres:'دراما، تشويق',description:'تتقاطع حياة عائلتين من طبقتين اجتماعيتين مختلفتين.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-gladiator',title:'Gladiator',year:'2000',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'تاريخي، أكشن',description:'قائد روماني يسعى لاستعادة كرامته وسط صراعات الإمبراطورية.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-cinema-paradiso',title:'Cinema Paradiso',year:'1988',typeLabel:'فيلم أجنبي',country:'إيطاليا',genres:'دراما، رومانسية',description:'حنين إلى السينما والصداقة والذكريات في بلدة إيطالية.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-pianist',title:'The Pianist',year:'2002',typeLabel:'فيلم أجنبي',country:'فرنسا، بولندا',genres:'تاريخي، دراما',description:'سيرة موسيقي بولندي يحاول النجاة خلال الحرب العالمية الثانية.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-lion-king',title:'The Lion King',year:'1994',typeLabel:'فيلم رسوم متحركة',country:'الولايات المتحدة',genres:'أنيميشن، مغامرة',description:'رحلة سيمبا لاستعادة مكانه في دائرة الحياة.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-capernaum',title:'كفرناحوم',year:'2018',typeLabel:'فيلم عربي',country:'لبنان',genres:'دراما',description:'حكاية طفل يواجه ظروفاً قاسية ويطالب بالعدالة والحياة الكريمة.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-day-of-judgment',title:'يوم الدين',year:'2018',typeLabel:'فيلم عربي',country:'مصر',genres:'دراما، رحلة',description:'رحلة إنسانية عبر مصر بحثاً عن العائلة والانتماء.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-sea-messages',title:'رسائل البحر',year:'2010',typeLabel:'فيلم عربي',country:'مصر',genres:'دراما',description:'طبيب شاب يبحث عن بداية مختلفة في مدينة الإسكندرية.',image:'',source:'مكتبة شرف الافتتاحية'}
 ];
 async function cinemaResolveStarterPosters(){
  const terms={
@@ -3322,7 +3334,7 @@ async function cinemaLoadFeatured(){
     new Promise((_,reject)=>setTimeout(()=>reject(new Error('Cinema metadata timeout')),9000))
    ]);
    if(Array.isArray(liveItems)&&liveItems.length){
-    const merged=[...CINEMA_STARTER_LIBRARY,...liveItems].filter((item,index,all)=>all.findIndex(x=>x.id===item.id)===index).slice(0,60);
+    const merged=[...CINEMA_STARTER_LIBRARY,...liveItems].filter((item,index,all)=>all.findIndex(x=>x.id===item.id)===index).slice(0,100);
     renderCinema(merged);
     const realPosters=merged.filter(item=>item.image&&/^https?:\/\//i.test(item.image)).length;
     status.textContent='تُعرض '+merged.length+' فيلماً داخل سينما شرف؛ '+realPosters+' منها لها صور من المصدر، وتظهر بطاقة فنية بديلة عند غياب الملصق.';
@@ -3338,7 +3350,7 @@ async function cinemaLoadFeatured(){
  try{
   if(cinemaType==='series'){
    const r=await fetch('https://api.tvmaze.com/shows?page=0',{cache:'no-store'});if(!r.ok)throw Error('TVmaze');const data=await r.json();
-   let items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
+   let items=data.filter(x=>x.image).slice(0,100).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
    const y=$('cinemaYear').value,g=$('cinemaGenre').value;items=items.filter(x=>(!y||x.year===y)&&(!g||(x.genres||'').toLowerCase().includes(g.toLowerCase())));
    renderCinema(items);status.textContent=`تُعرض ${items.length} نتيجة من قاعدة بيانات المسلسلات.`;
   }else{
@@ -3354,7 +3366,7 @@ async function cinemaSearch(){
  try{let items=[];
  if(cinemaType==='series'){const r=await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.show||{};return{id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
  else if(cinemaType==='person'){const r=await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.person||{};return{id:'person-'+z.id,title:z.name||'—',year:z.country?.name||'',typeLabel:'شخصية فنية',description:z.birthday?'تاريخ الميلاد: '+z.birthday:'',image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
- else {const url=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=ar&uselang=ar&type=item&limit=30&format=json&origin=*`;const r=await fetch(url);if(!r.ok)throw Error('Wikidata');const data=await r.json();let hits=(data.search||[]).filter(x=>/film|movie|فيلم|cinema/i.test((x.description||'')+' '+(x.label||'')));if(!hits.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&uselang=en&type=item&limit=30&format=json&origin=*`);if(er.ok){const ej=await er.json();hits=(ej.search||[]).filter(x=>/film|movie|cinema/i.test((x.description||'')+' '+(x.label||'')));}}const ids=hits.slice(0,20).map(x=>x.id);if(ids.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=claims&languages=ar|en&format=json&origin=*`);const ej=await er.json();items=hits.slice(0,20).map(x=>{const z=ej.entities?.[x.id]||{},cl=z.claims||{},val=p=>cl[p]?.[0]?.mainsnak?.datavalue?.value;const date=val('P577'),img=val('P3383')||val('P18');return{id:'wd-'+x.id,title:x.label,year:date?.time?.slice(1,5)||'',typeLabel:'فيلم',description:x.description||'',image:img?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(img):'',url:'https://www.wikidata.org/wiki/'+x.id,source:'Wikidata',raw:z}})}}
+ else {const url=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=ar&uselang=ar&type=item&limit=50&format=json&origin=*`;const r=await fetch(url);if(!r.ok)throw Error('Wikidata');const data=await r.json();let hits=(data.search||[]).filter(x=>/film|movie|فيلم|cinema/i.test((x.description||'')+' '+(x.label||'')));if(!hits.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&uselang=en&type=item&limit=30&format=json&origin=*`);if(er.ok){const ej=await er.json();hits=(ej.search||[]).filter(x=>/film|movie|cinema/i.test((x.description||'')+' '+(x.label||'')));}}const ids=hits.slice(0,40).map(x=>x.id);if(ids.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=claims&languages=ar|en&format=json&origin=*`);const ej=await er.json();items=hits.slice(0,40).map(x=>{const z=ej.entities?.[x.id]||{},cl=z.claims||{},val=p=>cl[p]?.[0]?.mainsnak?.datavalue?.value;const date=val('P577'),img=val('P3383')||val('P18');return{id:'wd-'+x.id,title:x.label,year:date?.time?.slice(1,5)||'',typeLabel:'فيلم',description:x.description||'',image:img?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(img):'',url:'https://www.wikidata.org/wiki/'+x.id,source:'Wikidata',raw:z}})}}
  const genre=$('cinemaGenre').value,year=$('cinemaYear').value;if(genre)items=items.filter(x=>(x.genres||'').toLowerCase().includes(genre.toLowerCase()));if(year)items=items.filter(x=>x.year===year);renderCinema(items);status.textContent=`عُثر على ${items.length} نتيجة.`;
  }catch(err){status.textContent='تعذر الاتصال بمصدر المكتبة الآن. حاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">لم يتم تحميل النتائج.</div>';}
 }
