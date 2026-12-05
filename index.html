@@ -2887,13 +2887,13 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <div class="cinema-hero-copy"><span class="cinema-kicker">SHARAF ORIGINAL · CINEMA</span><h2>سينما شرف</h2>
         <p class="cinema-hero-lead">اكتشف الأفلام العربية والعالمية، وشاهد المقاطع الدعائية وابحث عن طرق المشاهدة الرسمية، مع أولوية للأعمال المترجمة والمدبلجة للعربية.</p>
         <div class="cinema-hero-pills"><span>🎬 أفلام عربية وعالمية</span><span>▶️ إعلانات رسمية</span><span>🌐 ترجمة ودبلجة عربية</span></div>
-        <div class="cinema-quick-picks" aria-label="استكشف حسب التصنيف">
-          <span>ابدأ من هنا</span>
-          <button type="button" data-cinema-pick="أفلام عربية">السينما العربية</button>
-          <button type="button" data-cinema-pick="أفلام عالمية">أفلام عالمية</button>
-          <button type="button" data-cinema-pick="أفلام وثائقية">وثائقيات</button>
-          <button type="button" data-cinema-pick="أفلام خيال علمي">خيال علمي</button>
-          <button type="button" data-cinema-pick="أفلام كوميدية">كوميديا</button>
+        <div class="cinema-quick-picks" aria-label="استكشف حسب النوع">
+          <span>اختر نوع الفيلم</span>
+          <button type="button" data-cinema-pick="Action">أكشن</button>
+          <button type="button" data-cinema-pick="Drama">دراما</button>
+          <button type="button" data-cinema-pick="Comedy">كوميديا</button>
+          <button type="button" data-cinema-pick="Science-Fiction">خيال علمي</button>
+          <button type="button" data-cinema-pick="Documentary">وثائقيات</button>
         </div>
       </div>
       <div class="cinema-hero-art" aria-hidden="true"><span class="cinema-reel">✦</span><span class="cinema-art-card cinema-art-one">🎞️</span><span class="cinema-art-card cinema-art-two">🍿</span><span class="cinema-art-card cinema-art-three">▶</span></div>
@@ -2928,8 +2928,9 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <div class="cinema-search-row"><input id="cinemaVideoUrl" type="url" inputmode="url" placeholder="https://example.com/movie.mp4"><button type="button" id="cinemaPlayUrl">تشغيل الرابط</button></div>
         </div>
         <div class="cinema-player-subtitle">
-          <label for="cinemaSubtitleFile">ملف ترجمة اختياري (VTT)</label>
-          <input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt">
+          <label for="cinemaSubtitleFile">ملف الترجمة (VTT) — اختر اللغة</label>
+          <div class="cinema-search-row"><select id="cinemaSubtitleLang" aria-label="لغة الترجمة"><option value="ar">العربية</option><option value="en">English</option></select><input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt"></div>
+          <p class="hint">يمكنك إرفاق ملف ترجمة عربي أو إنجليزي متوافق مع الفيديو. لا يتم إنشاء الترجمة تلقائياً.</p>
         </div>
         <div id="cinemaPlayerStatus" class="hint" aria-live="polite">لم يتم اختيار فيديو بعد.</div>
         <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
@@ -5434,6 +5435,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  const localInput=document.getElementById('cinemaLocalVideo');
  const urlInput=document.getElementById('cinemaVideoUrl');
  const subtitleInput=document.getElementById('cinemaSubtitleFile');
+ const subtitleLang=document.getElementById('cinemaSubtitleLang');
  const status=document.getElementById('cinemaPlayerStatus');
  if(!video||!localInput||!urlInput||!status)return;
  const PROGRESS_KEY='sharafCinemaPlaybackProgressV132';
@@ -5442,8 +5444,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  const readProgress=()=>{try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')}catch{return {}}};
  const saveProgress=()=>{if(!currentKey||!Number.isFinite(video.currentTime))return;try{const all=readProgress();if(video.duration&&video.currentTime>=video.duration-3)delete all[currentKey];else all[currentKey]={time:video.currentTime,updated:Date.now()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));}catch{}};
  const makeKey=(source)=>'v132:'+source;
- const setSubtitle=(file)=>{if(subtitleObjectUrl){URL.revokeObjectURL(subtitleObjectUrl);subtitleObjectUrl=''}video.querySelectorAll('track[data-sharaf-subtitle]').forEach(t=>t.remove());if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة يجب أن يكون بصيغة VTT.',true);return}subtitleObjectUrl=URL.createObjectURL(file);const track=document.createElement('track');track.kind='subtitles';track.label='العربية';track.srclang='ar';track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);};
- const start=(src,key,label,isLocal=false)=>{saveProgress();video.pause();if(currentObjectUrl&&currentObjectUrl!==src){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=''}if(isLocal)currentObjectUrl=src;else currentObjectUrl='';currentKey=makeKey(key);video.removeAttribute('src');video.load();video.src=src;video.load();setStatus('تم تحميل '+label+' — جارٍ تجهيز التشغيل…');video.onloadedmetadata=()=>{const saved=readProgress()[currentKey];if(saved&&Number.isFinite(saved.time)&&saved.time>5&&(!video.duration||saved.time<video.duration-3)){video.currentTime=saved.time;setStatus('تم العثور على موضع سابق؛ يمكنك متابعة المشاهدة من حيث توقفت.')}else setStatus('الفيديو جاهز للتشغيل.');};video.onerror=()=>setStatus('تعذر تشغيل هذا الملف أو الرابط. قد يكون الترميز غير مدعوم أو يتطلب المصدر صلاحيات/حماية خاصة.',true);};
+ const setSubtitle=(file)=>{if(subtitleObjectUrl){URL.revokeObjectURL(subtitleObjectUrl);subtitleObjectUrl=''}video.querySelectorAll('track[data-sharaf-subtitle]').forEach(t=>t.remove());if(!file)return;if(!/\.vtt$/i.test(file.name)){setStatus('ملف الترجمة يجب أن يكون بصيغة VTT.',true);return}const lang=subtitleLang?.value==='en'?'en':'ar';subtitleObjectUrl=URL.createObjectURL(file);const track=document.createElement('track');track.kind='subtitles';track.label=lang==='en'?'English':'العربية';track.srclang=lang;track.src=subtitleObjectUrl;track.default=true;track.dataset.sharafSubtitle='1';video.appendChild(track);};
  localInput.addEventListener('change',()=>{const file=localInput.files&&localInput.files[0];if(!file)return;if(!file.type.startsWith('video/')){setStatus('الملف المختار ليس ملف فيديو صالحاً.',true);return}if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=''}currentObjectUrl=URL.createObjectURL(file);setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(currentObjectUrl,'local:'+file.name+':'+file.size+':'+file.lastModified,file.name,true);});
  document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let parsed;try{parsed=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return}if(parsed.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return}if(!/\.(mp4|webm|ogv|ogg)(?:$|\?)/i.test(parsed.pathname+parsed.search)){setStatus('أدخل رابط ملف فيديو مباشر مثل MP4 أو WebM. روابط صفحات المشاهدة العادية لا تعمل كمصدر فيديو مباشر.',true);return}setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(parsed.href,'url:'+parsed.href,parsed.hostname);});
  subtitleInput?.addEventListener('change',()=>{if(video.src&&subtitleInput.files&&subtitleInput.files[0]){setSubtitle(subtitleInput.files[0]);setStatus('تم إرفاق ملف الترجمة. فعّل «الترجمة» من إعدادات مشغل الفيديو إذا لم تظهر تلقائياً.')}});
@@ -5482,7 +5483,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
    }));
    const found=checked.filter(Boolean).slice(0,8);
    if(!found.length){status.textContent='لم نعثر على نتيجة تجمع بين ترخيص واضح وملف MP4 مباشر لهذه الكلمة. جرّب عنواناً آخر أو وثائقياً كلاسيكياً.';return}
-   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
+   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><img class="cinema-card-poster" src="https://archive.org/services/img/'+encodeURIComponent(x.id)+'" alt="غلاف '+safe(x.title)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
    results._sharafItems=found;status.textContent='تم التحقق من '+found.length+' عمل/أعمال ذات ترخيص معلن وملف MP4. اضغط تشغيل داخل شرف.';
   }catch(error){status.textContent=(error&&error.message)||'تعذر إكمال البحث حالياً. حاول لاحقاً.'}
   finally{button.disabled=false}
@@ -5500,20 +5501,21 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  });
 })();
 
-// Sharaf Cinema v148: quick discovery controls; keep all existing catalogue/player handlers intact.
+// Sharaf Cinema v148: quick genre filters use the catalogue's real genre query.
 (()=> {
  const picks=document.querySelectorAll('#cinema [data-cinema-pick]');
  picks.forEach(button=>button.addEventListener('click',()=>{
   const field=document.getElementById('cinemaSearch');
-  const searchButton=document.getElementById('cinemaSearchBtn');
-  if(!field||!searchButton)return;
+  const genre=document.getElementById('cinemaGenre');
+  const year=document.getElementById('cinemaYear');
+  if(!field||!genre||!year)return;
   if(typeof cinemaType!=='undefined')cinemaType='movie';
   document.querySelectorAll('#cinema [data-cinema-type]').forEach(x=>x.classList.toggle('active',x.dataset.cinemaType==='movie'));
-  field.value=button.dataset.cinemaPick||'';
-  document.getElementById('cinemaGenre').value='';
-  document.getElementById('cinemaYear').value='';
-  searchButton.click();
-  document.getElementById('cinemaSearch').scrollIntoView({behavior:'smooth',block:'center'});
+  field.value='';
+  genre.value=button.dataset.cinemaPick||'';
+  year.value='';
+  if(typeof cinemaLoadFeatured==='function')cinemaLoadFeatured();
+  document.getElementById('cinemaResults')?.scrollIntoView({behavior:'smooth',block:'start'});
  }));
 })();
 </script>
