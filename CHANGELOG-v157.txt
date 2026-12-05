@@ -1,0 +1,19 @@
+Sharaf Platform — v157
+Date: 2026-12-05
+Base: current main v156; changes are limited to Cinema Sharaf.
+
+Cinema Sharaf:
+- Added a black/red streaming-style navigation for home, films, series, live channels, and viewing sources.
+- Added a dedicated in-section live TV panel with official broadcaster directory, search, category filters, favorites, and local channel saving.
+- Added an in-section player for HTTPS HLS (.m3u8), MP4, WebM, and official YouTube video embeds when the provider permits playback.
+- Added official broadcaster page fallback when iframe embedding is blocked.
+- Added a legal viewing-source directory for Internet Archive, Wikimedia Commons, Library of Congress, YouTube, JustWatch, and TMDB.
+- Added new JS/CSS assets to the service-worker precache and moved cache namespace to v157.
+
+Rights and limitations:
+- Channel directory links point to broadcaster websites. Whether a broadcaster allows in-page embedding is controlled by that broadcaster; the official-source button remains available.
+- The player accepts only HTTPS links and does not bypass DRM, subscriptions, geo-restrictions, or content protections.
+- Commercial films and paid-service catalogues remain discoverable via official provider/search links; they cannot all be played inside a third-party player.
+
+Validation:
+- GitHub integration commits were created on a separate branch. Browser/device playback and full PWA regression tests are still required before production approval.
