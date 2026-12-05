@@ -1,3 +1,3 @@
-v165
-Sharaf Cinema global discovery catalogue
-Metadata: Wikidata; posters: Wikimedia Commons; legal provider search links only.
+v166
+Sharaf Cinema mobile hotfix
+Fix subtitle controls collapsing vertically on mobile; hide blocked non-embeddable channel pages inside the player.
