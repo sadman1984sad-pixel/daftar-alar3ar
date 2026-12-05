@@ -3818,7 +3818,7 @@ document.querySelectorAll('[data-cinema-pick]').forEach(button=>button.addEventL
  cinemaLoadFeatured();
  $('cinemaResults')?.scrollIntoView({behavior:'smooth',block:'start'});
 }));
-cinemaLoadFeatured();
+// v162 starts the catalogue after installing the expanded verified-source loader.
 cinemaResolveStarterPosters();
 // v155 direct playback for verified catalogue records.
 $('cinemaResults')?.addEventListener('click',e=>{
