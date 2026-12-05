@@ -43,7 +43,7 @@ function mount(){
  $('shgcSearch').addEventListener('click',()=>load(true));
  $('shgcRetry').addEventListener('click',()=>load(true));
  $('shgcQuery').addEventListener('keydown',e=>{if(e.key==='Enter')load(true)});
- ['shgcCountry','shgcYear','shgcGenre'].forEach(id=>$(id).addEventListener('change',()=>{shown=24;render()}));
+ ['shgcCountry','shgcYear','shgcGenre'].forEach(id=>$(id).addEventListener('change',()=>{shown=24;load(true)}));
  $('shgcMore').addEventListener('click',()=>{shown+=24;render()});
  panel.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;panel.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));load(true)}));
  $('shgcGrid').addEventListener('click',e=>{
@@ -68,9 +68,13 @@ function yearOf(v){const m=String(v||'').match(/^(\d{4})/);return m?Number(m[1])
 function sparql(q){
  const type=kind==='movie'?'Q11424':'Q5398426',term=q.trim().replace(/["\\]/g,' ').slice(0,90);
  const labelFilter=term?'FILTER(CONTAINS(LCASE(STR(?filmLabel)),LCASE("'+term+'")))':'';
- const year=$('shgcYear')?.value||'';
+ const year=$('shgcYear')?.value||'',country=$('shgcCountry')?.value||'',genre=$('shgcGenre')?.value||'';
  const yearFilter=year==='classic'?'FILTER(YEAR(?date)<1980)':(/^\d{4}$/.test(year)?'FILTER(YEAR(?date)='+year+')':'');
- return 'SELECT ?film ?filmLabel (SAMPLE(?date) AS ?date) (SAMPLE(?poster) AS ?poster) (SAMPLE(?countryLabel) AS ?countryLabel) (SAMPLE(?genreLabel) AS ?genreLabel) WHERE { ?film wdt:P31 wd:'+type+'; wdt:P577 ?date. OPTIONAL {?film wdt:P18 ?poster.} OPTIONAL {?film wdt:P495 ?country.} OPTIONAL {?film wdt:P136 ?genre.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en,fr,tr,hi,ko,ja,zh,ru". } '+labelFilter+' '+yearFilter+' } GROUP BY ?film ?filmLabel ORDER BY DESC(?date) LIMIT 180';
+ const countryTerms={'مصر':'egypt|مصر','الهند':'india|الهند','كوريا':'korea|كوريا','اليابان':'japan|اليابان','تركيا':'turkey|türkiye|تركيا','فرنسا':'france|فرنسا','الولايات المتحدة':'united states|usa|أمريكا|الولايات المتحدة','الصين':'china|الصين','بريطانيا':'united kingdom|uk|britain|المملكة المتحدة','ألمانيا':'germany|ألمانيا','إيطاليا':'italy|إيطاليا','إسبانيا':'spain|إسبانيا','روسيا':'russia|روسيا'};
+ const genreTerms={'أكشن':'action|أكشن','دراما':'drama|دراما','كوميديا':'comedy|كوميديا','تشويق':'thriller|mystery|تشويق|غموض','خيال علمي':'science fiction|sci.?fi|خيال علمي','رومانسي':'romance|romantic|رومانسي','وثائقي':'documentary|وثائقي','رسوم متحركة':'animation|animated|رسوم متحركة','مغامرة':'adventure|مغامرة','تاريخي':'historical|history|تاريخي','رعب':'horror|رعب'};
+ const countryFilter=country?'FILTER(REGEX(LCASE(STR(?countryLabel)),"'+(countryTerms[country]||country)+'"))':'';
+ const genreFilter=genre?'FILTER(REGEX(LCASE(STR(?genreLabel)),"'+(genreTerms[genre]||genre)+'"))':'';
+ return 'SELECT ?film ?filmLabel (SAMPLE(?date) AS ?date) (SAMPLE(?poster) AS ?poster) (SAMPLE(?countryLabel) AS ?countryLabel) (SAMPLE(?genreLabel) AS ?genreLabel) WHERE { ?film wdt:P31 wd:'+type+'; wdt:P577 ?date. OPTIONAL {?film wdt:P18 ?poster.} OPTIONAL {?film wdt:P495 ?country.} OPTIONAL {?film wdt:P136 ?genre.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en,fr,tr,hi,ko,ja,zh,ru". } '+labelFilter+' '+yearFilter+' '+countryFilter+' '+genreFilter+' } GROUP BY ?film ?filmLabel ORDER BY DESC(?date) LIMIT 500';
 }
 async function fetchRows(q,signal){
  const endpoint='https://query.wikidata.org/sparql?query='+encodeURIComponent(sparql(q))+'&format=json';
@@ -104,7 +108,7 @@ function render(){
 }
 async function load(force){
  if(busy)return;const status=$('shgcStatus');if(!status)return;
- busy=true;const seq=++requestNo,q=$('shgcQuery')?.value.trim()||'',key=CACHE+'_'+kind+'_'+q.toLocaleLowerCase()+'_'+($('shgcYear')?.value||'');
+ busy=true;const seq=++requestNo,q=$('shgcQuery')?.value.trim()||'',key=CACHE+'_'+kind+'_'+q.toLocaleLowerCase()+'_'+($('shgcYear')?.value||'')+'_'+($('shgcCountry')?.value||'')+'_'+($('shgcGenre')?.value||'');
  $('shgcRetry').hidden=true;
  try{
   const raw=localStorage.getItem(key);if(raw){const saved=JSON.parse(raw);if(Array.isArray(saved.items)){items=saved.items;render();if(Date.now()-saved.at<TTL&&!force){status.textContent='عُرضت بيانات محفوظة من الفهرس العالمي · '+items.length+' عملاً · آخر تحديث '+new Date(saved.at).toLocaleString('ar');busy=false;return}}}
