@@ -2877,8 +2877,14 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <label for="cinemaSubtitleFile">ملف ترجمة اختياري (VTT)</label>
           <input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt">
         </div>
+        <div class="cinema-embed-source">
+          <label for="cinemaEmbedUrl">رابط مشاهدة مضمّن من YouTube أو Vimeo</label>
+          <div class="cinema-search-row"><input id="cinemaEmbedUrl" type="url" inputmode="url" placeholder="ألصق رابط الفيديو أو الإعلان الرسمي هنا"><button type="button" id="cinemaEmbedPlay">عرض داخل شرف</button></div>
+          <p class="hint">يعمل التضمين عندما يسمح صاحب الفيديو بذلك. يمكن استخدام روابط YouTube وVimeo القابلة للتضمين، أما الملفات المباشرة والمواد المرخّصة فتعمل في المشغّل أدناه.</p>
+        </div>
         <div id="cinemaPlayerStatus" class="hint" aria-live="polite">لم يتم اختيار فيديو بعد.</div>
-        <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
+        <div id="cinemaEmbedFrameWrap" class="cinema-video-wrap" hidden><iframe id="cinemaEmbedFrame" title="مشغل سينما شرف المضمّن" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000"></iframe></div>
+        <div class="cinema-video-wrap" id="cinemaNativeFrameWrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
         <div class="cinema-player-actions"><button type="button" class="secondary" id="cinemaFullscreen">ملء الشاشة</button><button type="button" class="secondary" id="cinemaForgetProgress">مسح موضع الاستكمال</button></div>
         <p class="hint">يحفظ المشغّل موضع التوقف على هذا الجهاز عند تشغيل الفيديو وإيقافه. استكمال التشغيل يعتمد على أن يسمح ملف الفيديو أو مصدره بالوصول إليه.</p>
       </section>
@@ -2889,7 +2895,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
  <div class="cinema-search-row"><input id="cinemaOpenSearch" type="search" placeholder="ابحث عن فيلم كلاسيكي أو وثائقي…"><button type="button" id="cinemaOpenSearchBtn">بحث وتشغيل</button></div>
  <p class="hint" id="cinemaOpenStatus" aria-live="polite">اكتب كلمة بحث لعرض الأعمال المجانية ذات الترخيص المعلن.</p>
  <div id="cinemaOpenResults" class="cinema-grid"></div>
- <p class="hint">المصدر: Internet Archive. نعرض رابط التشغيل داخل مشغّل شرف عند توفر ملف MP4 وترخيص واضح؛ صفحة المصدر متاحة للتحقق من شروط الاستخدام.</p>
+ <p class="hint">المصادر: Internet Archive للأعمال المفتوحة المرخّصة، وYouTube وVimeo للفيديوهات التي يسمح أصحابها بالتضمين. التشغيل يتم داخل مشغّل سينما شرف، وقد يمنع بعض الناشرين التضمين أو يقيّدونه جغرافياً.</p>
 </section>
     <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات الأفلام من Wikidata وبيانات المسلسلات من TVmaze، والصور من ويكيميديا عند توفرها. لكل عمل روابط للبحث عن المقطع الدعائي الرسمي وطرق المشاهدة المرخصة، مع تضمين كلمات البحث الخاصة بالترجمة أو الدبلجة العربية. نتائج البحث قد تختلف حسب بلدك واشتراكك؛ لا تعرض المنصة روابط مقرصنة ولا تدّعي توفر فيلم قبل التحقق منه لدى مزود الخدمة.</p></div>
   </section>
@@ -3247,7 +3253,7 @@ async function cinemaFetchMovies(){
  OPTIONAL { ?item schema:description ?description . FILTER(LANG(?description)="en") }
  ${genreFilter}
  SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en". }
-} ORDER BY DESC(?date) LIMIT 60`;
+} ORDER BY DESC(?date) LIMIT 100`;
  const url='https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(query);
  const r=await fetch(url,{headers:{Accept:'application/sparql-results+json'},cache:'no-store'});if(!r.ok)throw Error('Wikidata SPARQL');
  const j=await r.json();return (j.results?.bindings||[]).map(b=>({id:'wd-'+b.item.value.split('/').pop(),title:b.itemLabel?.value||'فيلم',year:(b.date?.value||'').slice(0,4),typeLabel:'فيلم',description:b.description?.value||'فيلم سينمائي؛ افتح التفاصيل للاطلاع على البيانات المتاحة.',image:b.poster?.value||b.image?.value||'',url:b.item.value,source:'Wikidata',raw:{}}));
@@ -3263,7 +3269,19 @@ const CINEMA_STARTER_LIBRARY=[
  {id:'starter-inception',title:'Inception',year:'2010',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، تشويق',description:'فريق متخصص يدخل عوالم الأحلام لتنفيذ مهمة معقدة.',image:'',source:'مكتبة شرف الافتتاحية'},
  {id:'starter-interstellar',title:'Interstellar',year:'2014',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'رحلة فضائية للبحث عن مستقبل للبشرية.',image:'',source:'مكتبة شرف الافتتاحية'},
  {id:'starter-shawshank',title:'The Shawshank Redemption',year:'1994',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'دراما',description:'قصة صداقة وأمل وصمود داخل السجن.',image:'',source:'مكتبة شرف الافتتاحية'},
- {id:'starter-dune2',title:'Dune: Part Two',year:'2024',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'استكمال ملحمة أراكيس وصراع القوى على مستقبل الكوكب.',image:'',source:'مكتبة شرف الافتتاحية'}
+ {id:'starter-dune2',title:'Dune: Part Two',year:'2024',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'خيال علمي، مغامرة',description:'استكمال ملحمة أراكيس وصراع القوى على مستقبل الكوكب.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-godfather',title:'The Godfather',year:'1972',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'جريمة، دراما',description:'ملحمة عائلية عن السلطة والولاء وتحولات عائلة كورليوني.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-pulp-fiction',title:'Pulp Fiction',year:'1994',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'جريمة، دراما',description:'حكايات متشابكة في عالم الجريمة بلوس أنجلوس.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-dark-knight',title:'The Dark Knight',year:'2008',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'أكشن، جريمة',description:'مواجهة بين حارس مدينة غوثام ومجرم يهدد استقرارها.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-spirited-away',title:'Spirited Away',year:'2001',typeLabel:'فيلم رسوم متحركة',country:'اليابان',genres:'أنيميشن، مغامرة، فانتازيا',description:'فتاة تدخل عالماً غريباً وتحاول إنقاذ والديها والعودة إلى عالمها.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-parasite',title:'Parasite',year:'2019',typeLabel:'فيلم أجنبي',country:'كوريا الجنوبية',genres:'دراما، تشويق',description:'تتقاطع حياة عائلتين من طبقتين اجتماعيتين مختلفتين.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-gladiator',title:'Gladiator',year:'2000',typeLabel:'فيلم أجنبي',country:'الولايات المتحدة',genres:'تاريخي، أكشن',description:'قائد روماني يسعى لاستعادة كرامته وسط صراعات الإمبراطورية.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-cinema-paradiso',title:'Cinema Paradiso',year:'1988',typeLabel:'فيلم أجنبي',country:'إيطاليا',genres:'دراما، رومانسية',description:'حنين إلى السينما والصداقة والذكريات في بلدة إيطالية.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-pianist',title:'The Pianist',year:'2002',typeLabel:'فيلم أجنبي',country:'فرنسا، بولندا',genres:'تاريخي، دراما',description:'سيرة موسيقي بولندي يحاول النجاة خلال الحرب العالمية الثانية.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-lion-king',title:'The Lion King',year:'1994',typeLabel:'فيلم رسوم متحركة',country:'الولايات المتحدة',genres:'أنيميشن، مغامرة',description:'رحلة سيمبا لاستعادة مكانه في دائرة الحياة.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-capernaum',title:'كفرناحوم',year:'2018',typeLabel:'فيلم عربي',country:'لبنان',genres:'دراما',description:'حكاية طفل يواجه ظروفاً قاسية ويطالب بالعدالة والحياة الكريمة.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-day-of-judgment',title:'يوم الدين',year:'2018',typeLabel:'فيلم عربي',country:'مصر',genres:'دراما، رحلة',description:'رحلة إنسانية عبر مصر بحثاً عن العائلة والانتماء.',image:'',source:'مكتبة شرف الافتتاحية'},
+ {id:'starter-sea-messages',title:'رسائل البحر',year:'2010',typeLabel:'فيلم عربي',country:'مصر',genres:'دراما',description:'طبيب شاب يبحث عن بداية مختلفة في مدينة الإسكندرية.',image:'',source:'مكتبة شرف الافتتاحية'}
 ];
 async function cinemaResolveStarterPosters(){
  const terms={
@@ -3322,7 +3340,7 @@ async function cinemaLoadFeatured(){
     new Promise((_,reject)=>setTimeout(()=>reject(new Error('Cinema metadata timeout')),9000))
    ]);
    if(Array.isArray(liveItems)&&liveItems.length){
-    const merged=[...CINEMA_STARTER_LIBRARY,...liveItems].filter((item,index,all)=>all.findIndex(x=>x.id===item.id)===index).slice(0,60);
+    const merged=[...CINEMA_STARTER_LIBRARY,...liveItems].filter((item,index,all)=>all.findIndex(x=>x.id===item.id)===index).slice(0,100);
     renderCinema(merged);
     const realPosters=merged.filter(item=>item.image&&/^https?:\/\//i.test(item.image)).length;
     status.textContent='تُعرض '+merged.length+' فيلماً داخل سينما شرف؛ '+realPosters+' منها لها صور من المصدر، وتظهر بطاقة فنية بديلة عند غياب الملصق.';
@@ -3338,7 +3356,7 @@ async function cinemaLoadFeatured(){
  try{
   if(cinemaType==='series'){
    const r=await fetch('https://api.tvmaze.com/shows?page=0',{cache:'no-store'});if(!r.ok)throw Error('TVmaze');const data=await r.json();
-   let items=data.filter(x=>x.image).slice(0,60).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
+   let items=data.filter(x=>x.image).slice(0,100).map(z=>({id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}));
    const y=$('cinemaYear').value,g=$('cinemaGenre').value;items=items.filter(x=>(!y||x.year===y)&&(!g||(x.genres||'').toLowerCase().includes(g.toLowerCase())));
    renderCinema(items);status.textContent=`تُعرض ${items.length} نتيجة من قاعدة بيانات المسلسلات.`;
   }else{
@@ -3354,7 +3372,7 @@ async function cinemaSearch(){
  try{let items=[];
  if(cinemaType==='series'){const r=await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.show||{};return{id:'tvmaze-'+z.id,title:z.name||'—',year:(z.premiered||'').slice(0,4),typeLabel:'مسلسل',genres:(z.genres||[]).join('، '),description:(z.summary||'').replace(/<[^>]*>/g,' ').slice(0,180),image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
  else if(cinemaType==='person'){const r=await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(q)}`);if(!r.ok)throw Error('TVmaze');const data=await r.json();items=data.map(x=>{const z=x.person||{};return{id:'person-'+z.id,title:z.name||'—',year:z.country?.name||'',typeLabel:'شخصية فنية',description:z.birthday?'تاريخ الميلاد: '+z.birthday:'',image:z.image?.original||z.image?.medium||'',url:z.url,source:'TVmaze',raw:z}})}
- else {const url=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=ar&uselang=ar&type=item&limit=30&format=json&origin=*`;const r=await fetch(url);if(!r.ok)throw Error('Wikidata');const data=await r.json();let hits=(data.search||[]).filter(x=>/film|movie|فيلم|cinema/i.test((x.description||'')+' '+(x.label||'')));if(!hits.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&uselang=en&type=item&limit=30&format=json&origin=*`);if(er.ok){const ej=await er.json();hits=(ej.search||[]).filter(x=>/film|movie|cinema/i.test((x.description||'')+' '+(x.label||'')));}}const ids=hits.slice(0,20).map(x=>x.id);if(ids.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=claims&languages=ar|en&format=json&origin=*`);const ej=await er.json();items=hits.slice(0,20).map(x=>{const z=ej.entities?.[x.id]||{},cl=z.claims||{},val=p=>cl[p]?.[0]?.mainsnak?.datavalue?.value;const date=val('P577'),img=val('P3383')||val('P18');return{id:'wd-'+x.id,title:x.label,year:date?.time?.slice(1,5)||'',typeLabel:'فيلم',description:x.description||'',image:img?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(img):'',url:'https://www.wikidata.org/wiki/'+x.id,source:'Wikidata',raw:z}})}}
+ else {const url=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=ar&uselang=ar&type=item&limit=50&format=json&origin=*`;const r=await fetch(url);if(!r.ok)throw Error('Wikidata');const data=await r.json();let hits=(data.search||[]).filter(x=>/film|movie|فيلم|cinema/i.test((x.description||'')+' '+(x.label||'')));if(!hits.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&uselang=en&type=item&limit=30&format=json&origin=*`);if(er.ok){const ej=await er.json();hits=(ej.search||[]).filter(x=>/film|movie|cinema/i.test((x.description||'')+' '+(x.label||'')));}}const ids=hits.slice(0,40).map(x=>x.id);if(ids.length){const er=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=claims&languages=ar|en&format=json&origin=*`);const ej=await er.json();items=hits.slice(0,40).map(x=>{const z=ej.entities?.[x.id]||{},cl=z.claims||{},val=p=>cl[p]?.[0]?.mainsnak?.datavalue?.value;const date=val('P577'),img=val('P3383')||val('P18');return{id:'wd-'+x.id,title:x.label,year:date?.time?.slice(1,5)||'',typeLabel:'فيلم',description:x.description||'',image:img?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(img):'',url:'https://www.wikidata.org/wiki/'+x.id,source:'Wikidata',raw:z}})}}
  const genre=$('cinemaGenre').value,year=$('cinemaYear').value;if(genre)items=items.filter(x=>(x.genres||'').toLowerCase().includes(genre.toLowerCase()));if(year)items=items.filter(x=>x.year===year);renderCinema(items);status.textContent=`عُثر على ${items.length} نتيجة.`;
  }catch(err){status.textContent='تعذر الاتصال بمصدر المكتبة الآن. حاول مجدداً.';$('cinemaResults').innerHTML='<div class="news-item">لم يتم تحميل النتائج.</div>';}
 }
@@ -5394,11 +5412,53 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  document.getElementById('cinemaPlayUrl')?.addEventListener('click',()=>{const raw=urlInput.value.trim();let parsed;try{parsed=new URL(raw)}catch{setStatus('أدخل رابط فيديو صحيحاً يبدأ بـ https://',true);return}if(parsed.protocol!=='https:'){setStatus('لأمان التصفح، يقبل المشغّل روابط HTTPS فقط.',true);return}if(!/\.(mp4|webm|ogv|ogg)(?:$|\?)/i.test(parsed.pathname+parsed.search)){setStatus('أدخل رابط ملف فيديو مباشر مثل MP4 أو WebM. روابط صفحات المشاهدة العادية لا تعمل كمصدر فيديو مباشر.',true);return}setSubtitle(subtitleInput.files&&subtitleInput.files[0]);start(parsed.href,'url:'+parsed.href,parsed.hostname);});
  subtitleInput?.addEventListener('change',()=>{if(video.src&&subtitleInput.files&&subtitleInput.files[0]){setSubtitle(subtitleInput.files[0]);setStatus('تم إرفاق ملف الترجمة. فعّل «الترجمة» من إعدادات مشغل الفيديو إذا لم تظهر تلقائياً.')}});
  video.addEventListener('timeupdate',()=>{if(video.currentTime>0)saveProgress()});video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);window.addEventListener('pagehide',saveProgress);
- document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
+ document.getElementById('cinemaFullscreen')?.addEventListener('click',async()=>{try{const target=document.getElementById('cinemaEmbedFrameWrap')?.hidden?video:document.getElementById('cinemaEmbedFrameWrap');if(target.requestFullscreen)await target.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else setStatus('ملء الشاشة غير مدعوم في هذا المتصفح.',true)}catch{setStatus('تعذر تفعيل ملء الشاشة.',true)}});
  document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!currentKey){setStatus('اختر فيديو أولاً.');return}const all=readProgress();delete all[currentKey];try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all));setStatus('تم مسح موضع الاستكمال لهذا الفيديو.')}catch{setStatus('تعذر تحديث التخزين المحلي.',true)}});
  window.addEventListener('beforeunload',()=>{saveProgress();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);if(subtitleObjectUrl)URL.revokeObjectURL(subtitleObjectUrl)});
 })();
 
+// Sharaf Cinema v149: official provider embeds inside the cinema section.
+(()=>{
+ const input=document.getElementById('cinemaEmbedUrl'),button=document.getElementById('cinemaEmbedPlay');
+ const frame=document.getElementById('cinemaEmbedFrame'),wrap=document.getElementById('cinemaEmbedFrameWrap');
+ const nativeWrap=document.getElementById('cinemaNativeFrameWrap'),video=document.getElementById('cinemaVideo');
+ const status=document.getElementById('cinemaPlayerStatus');
+ if(!input||!button||!frame||!wrap||!nativeWrap||!video||!status)return;
+ const embedUrl=(raw)=>{
+  let u;try{u=new URL(raw.trim())}catch{return null}
+  if(u.protocol!=='https:')return null;
+  const host=u.hostname.toLowerCase().replace(/^www\./,'');
+  if(host==='youtube.com'||host==='m.youtube.com'||host==='youtube-nocookie.com'||host==='youtu.be'){
+   let id='';
+   if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';
+   else if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
+   else {const m=u.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{6,})/);id=m?.[1]||''}
+   return /^[A-Za-z0-9_-]{6,}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0':null;
+  }
+  if(host==='vimeo.com'||host==='player.vimeo.com'){
+   const m=u.pathname.match(/(?:^|\/)video\/(\d+)|\/(\d+)(?:$|\/)/);
+   const id=m?.[1]||m?.[2]||'';
+   return /^\d{5,}$/.test(id)?'https://player.vimeo.com/video/'+id+'?dnt=1&title=0&byline=0&portrait=0':null;
+  }
+  return null;
+ };
+ const stopEmbed=()=>{frame.src='about:blank';wrap.hidden=true;};
+ button.addEventListener('click',()=>{
+  const src=embedUrl(input.value);
+  if(!src){status.textContent='الرابط غير مدعوم. استخدم رابط فيديو YouTube أو Vimeo صحيحاً مع السماح بالتضمين.';status.classList.add('cinema-player-status-error');return}
+  video.pause();video.removeAttribute('src');video.load();
+  nativeWrap.hidden=true;wrap.hidden=false;frame.src=src;
+  status.classList.remove('cinema-player-status-error');
+  status.textContent='تم فتح مشغّل المصدر داخل سينما شرف. إذا رفض المصدر التضمين فجرّب رابطاً يسمح صاحبه بالمشاهدة المضمّنة.';
+  wrap.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ const restoreNative=()=>{stopEmbed();nativeWrap.hidden=false};
+ document.getElementById('cinemaPlayUrl')?.addEventListener('click',restoreNative);
+ document.getElementById('cinemaLocalVideo')?.addEventListener('change',restoreNative);
+ document.getElementById('cinemaForgetProgress')?.addEventListener('click',()=>{if(!wrap.hidden)restoreNative()});
+ window.addEventListener('pagehide',stopEmbed);
+})();
+ 
 // Sharaf Cinema v147: discover openly licensed public-domain / Creative Commons films.
 // Playback stays in the existing in-section HTML5 player; no DRM bypass or unofficial sources.
 (()=>{
@@ -5411,24 +5471,24 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   const q=input.value.trim();if(!q){status.textContent='اكتب عنواناً أو كلمة بحث أولاً.';return}
   button.disabled=true;results.innerHTML='';status.textContent='جارٍ البحث والتحقق من بيانات الترخيص وصيغ الفيديو…';
   try{
-   const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+q+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=18&page=1&output=json';
+   const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+q+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&rows=50&page=1&output=json';
    const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw Error('تعذر الوصول إلى فهرس المكتبة المفتوحة');
    const data=await response.json(),docs=data.response?.docs||[];
-   const checked=await Promise.all(docs.slice(0,12).map(async item=>{
+   const checked=await Promise.all(docs.slice(0,30).map(async item=>{
     try{
      const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(item.identifier),{cache:'no-store'});if(!r.ok)return null;
      const meta=await r.json(),m=meta.metadata||{},license=m.licenseurl||m.license_url||'';
      const rights=String(m.rights||'');
      if(!allowedLicense(license)&&!(/public domain/i.test(rights)&&/public domain/i.test(String(m.description||''))))return null;
      const files=Array.isArray(meta.files)?meta.files:[];
-     const video=files.find(x=>/\.mp4$/i.test(x.name||'')&&(/mpeg4|h\.264|video/i.test(String(x.format||''))));
+     const video=files.find(x=>/\.(mp4|webm)$/i.test(x.name||'')&&(/mpeg4|webm|h\.264|video/i.test(String(x.format||''))));
      if(!video)return null;
-     return {id:item.identifier,title:m.title||item.title||item.identifier,year:m.year||item.year||'',license,rights,video:video.name};
+     return {id:item.identifier,title:m.title||item.title||item.identifier,year:m.year||item.year||'',license,rights,video:video.name,poster:'https://archive.org/services/img/'+encodeURIComponent(item.identifier)};
     }catch{return null}
    }));
-   const found=checked.filter(Boolean).slice(0,8);
+   const found=checked.filter(Boolean).slice(0,16);
    if(!found.length){status.textContent='لم نعثر على نتيجة تجمع بين ترخيص واضح وملف MP4 مباشر لهذه الكلمة. جرّب عنواناً آخر أو وثائقياً كلاسيكياً.';return}
-   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
+   results.innerHTML=found.map((x,i)=>'<article class="cinema-card"><img class="cinema-card-poster" src="'+safe(x.poster)+'" alt="غلاف '+safe(x.title)+'" loading="lazy"><div class="cinema-card-body"><h3>'+safe(x.title)+'</h3><p>'+safe(x.year)+' · Internet Archive</p><p>ترخيص معلن: '+safe(x.license||x.rights||'Public Domain')+'</p><div class="cinema-card-actions"><button type="button" data-open-archive="'+i+'">▶ تشغيل داخل شرف</button></div><p><a href="https://archive.org/details/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">تفاصيل المصدر والترخيص ↗</a></p></div></article>').join('');
    results._sharafItems=found;status.textContent='تم التحقق من '+found.length+' عمل/أعمال ذات ترخيص معلن وملف MP4. اضغط تشغيل داخل شرف.';
   }catch(error){status.textContent=(error&&error.message)||'تعذر إكمال البحث حالياً. حاول لاحقاً.'}
   finally{button.disabled=false}
