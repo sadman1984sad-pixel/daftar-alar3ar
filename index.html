@@ -5627,7 +5627,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   const q=input.value.trim();if(!q){status.textContent='اكتب عنواناً أو كلمة بحث أولاً.';return}
   button.disabled=true;results.innerHTML='';status.textContent='جارٍ البحث والتحقق من بيانات الترخيص وصيغ الفيديو…';
   try{
-   const searchTerm=q.replace(/[+\\-&|!(){}\\[\\]^\"~*?:\\\\/]/g,' ').replace(/\\s+/g,' ').trim().slice(0,100);if(!searchTerm){status.textContent='اكتب عنواناً أو كلمة بحث واضحة.';return}const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+searchTerm+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&fl[]='+encodeURIComponent('licenseurl')+'&rows=50&page=1&output=json';
+   const searchTerm=q.replace(/[^a-zA-Z0-9\u0600-\u06FF\s'-]/g,' ').replace(/\s+/g,' ').trim().slice(0,100);if(!searchTerm){status.textContent='اكتب عنواناً أو كلمة بحث واضحة.';return}const api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:movies AND ('+searchTerm+')')+'&fl[]='+encodeURIComponent('identifier')+'&fl[]='+encodeURIComponent('title')+'&fl[]='+encodeURIComponent('year')+'&fl[]='+encodeURIComponent('licenseurl')+'&rows=50&page=1&output=json';
    const response=await fetch(api,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw Error('تعذر الوصول إلى فهرس المكتبة المفتوحة');
    const data=await response.json(),docs=data.response?.docs||[];
    const checked=await Promise.all(docs.slice(0,24).map(async item=>{
