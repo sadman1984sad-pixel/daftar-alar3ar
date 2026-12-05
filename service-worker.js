@@ -1,4 +1,4 @@
-const CACHE = "sharaf-platform-v141";
+const CACHE = "sharaf-platform-v142";
 const CORE = [
   "./",
   "./index.html",
@@ -17,7 +17,7 @@ const CORE = [
 const LIVE_HOSTS = new Set([
   "liraty.com", "aladhan.com", "api.gold-api.com", "api.rss2json.com",
   "news.google.com", "api.allorigins.win", "corsproxy.io",
-  "site.api.espn.com", "lirascope.syria-cloud.sy", "pma.gov.sy",
+  "site.api.espn.com", "lirascope.syria-cloud.sy", "liraty.com", "pma.gov.sy",
   "api.open-meteo.com", "aidb.si", "query.wikidata.org", "api.tvmaze.com",
   "maps.googleapis.com", "maps.gstatic.com", "maps.google.com", "unpkg.com",
   "tile.openstreetmap.org", "photon.komoot.io", "routing.openstreetmap.de"
