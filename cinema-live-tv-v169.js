@@ -1,18 +1,10 @@
 /* Sharaf Cinema v171 — verified HLS live channels */
 (() => {
   'use strict';
+  // Only list sources with an embeddable media URL or YouTube player URL.
   let CHANNELS = [
-    {id:'aj-ar',name:'الجزيرة',group:'أخبار',lang:'العربية',url:'https://www.aljazeera.net/live'},
-    {id:'aj-en',name:'Al Jazeera English',group:'أخبار',lang:'English',url:'https://www.aljazeera.com/video/live/'},
-    {id:'aj-mub',name:'الجزيرة مباشر',group:'أخبار',lang:'العربية',url:'https://mubasher.aljazeera.net/livestream'},
-    {id:'fr24-ar',name:'فرانس 24',group:'أخبار',lang:'العربية',url:'https://www.france24.com/ar/'},
-    {id:'dw-ar',name:'DW عربية',group:'أخبار',lang:'العربية',url:'https://www.dw.com/ar/live-tv/s-100825'},
-    {id:'sky-ar',name:'سكاي نيوز عربية',group:'أخبار',lang:'العربية',url:'https://www.skynewsarabia.com/live'},
-    {id:'trt-ar',name:'TRT عربي',group:'أخبار',lang:'العربية',url:'https://www.trtarabi.com/live'},
-    {id:'lc-doc',name:'الوثائقية - الجزيرة',group:'وثائقي',lang:'العربية',url:'https://www.aljazeera.net/video'},
-    {id:'aj-doc',name:'Al Jazeera Documentary',group:'وثائقي',lang:'العربية',url:'https://doc.aljazeera.net/'},
-    {id:'fr24-ar-live',name:'فرانس 24 العربية — بث مباشر',group:'أخبار',lang:'العربية',url:'https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8'},
-    {id:'dw-ar-live',name:'DW عربية — بث مباشر',group:'أخبار',lang:'العربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8'}
+    {id:'fr24-ar-live',name:'فرانس 24 العربية',group:'أخبار',lang:'العربية',url:'https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8'},
+    {id:'dw-ar-live',name:'DW عربية',group:'أخبار',lang:'العربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8'}
   ];
   const $ = id => document.getElementById(id);
   const safeUrl = value => { try { const u=new URL(String(value).trim()); return u.protocol==='https:'?u:null; } catch { return null; } };
@@ -25,7 +17,7 @@
   function renderChannels(){
     const host=$('cinemaTVChannels');if(!host)return;const all=CHANNELS.concat(custom),q=($('cinemaTVSearch')?.value||'').trim().toLowerCase();
     const list=all.filter(c=>(activeFilter==='المفضلة'?favorites.includes(c.id):activeFilter==='الكل'||c.group===activeFilter)&&(!q||(c.name+' '+c.group+' '+c.lang).toLowerCase().includes(q)));
-    host.innerHTML=list.map(c=>'<article class="sh-tv-channel"><button type="button" class="sh-tv-fav" data-tv-fav="'+c.id+'">'+(favorites.includes(c.id)?'♥':'♡')+'</button><button type="button" class="sh-tv-channel-main" data-tv-play="'+c.id+'"><span class="sh-tv-channel-logo">▶</span><strong>'+escapeHtml(c.name)+'</strong><small>'+escapeHtml(c.lang)+' · '+escapeHtml(c.group)+'</small><em>فتح البث الرسمي ↗</em></button></article>').join('')||'<p class="sh-tv-empty">لا توجد قنوات مطابقة. جرّب تصنيفاً آخر أو أضف رابط قناة رسمياً.</p>';
+    host.innerHTML=list.map(c=>'<article class="sh-tv-channel"><button type="button" class="sh-tv-fav" data-tv-fav="'+c.id+'">'+(favorites.includes(c.id)?'♥':'♡')+'</button><button type="button" class="sh-tv-channel-main" data-tv-play="'+c.id+'"><span class="sh-tv-channel-logo">▶</span><strong>'+escapeHtml(c.name)+'</strong><small>'+escapeHtml(c.lang)+' · '+escapeHtml(c.group)+'</small><em>تشغيل داخل مشغل شرف</em></button></article>').join('')||'<p class="sh-tv-empty">لا توجد قنوات مطابقة. جرّب تصنيفاً آخر أو أضف رابط قناة رسمياً.</p>';
     host.querySelectorAll('[data-tv-play]').forEach(b=>b.addEventListener('click',()=>playChannel(all.find(c=>c.id===b.dataset.tvPlay))));
     host.querySelectorAll('[data-tv-fav]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.tvFav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):favorites.concat(id);try{localStorage.setItem(FAVS,JSON.stringify(favorites));}catch{}renderChannels();}));
   }
@@ -48,6 +40,7 @@
         if(line.startsWith('#EXTINF')){meta=line;continue;}
         const url=line.trim();
         if(!url||url.startsWith('#')||!url.toLowerCase().startsWith('https://')||!meta)continue;
+        if(!/\\.(m3u8|mp4|webm|ogv)(?:$|[?#])/i.test(url)&&!youtubeId(url))continue;
         const name=(meta.split(',').slice(1).join(',').trim()||'قناة مباشرة');
         const attr=(key)=>{const m=meta.match(new RegExp(key+'="([^"]*)"','i'));return m?m[1]:'';};
         const id=attr('tvg-id')||('official-'+parsed.length);
@@ -58,7 +51,7 @@
       if(!parsed.length)throw new Error('No official HTTPS channels found');
       CHANNELS=parsed;
       renderChannels();
-      status('تم تحميل '+parsed.length+' قناة مجانية من دليل البث الرسمي. القنوات التي لا تسمح بالتضمين تفتح من موقع الناشر.');
+      status('تم تحميل '+parsed.length+' قناة قابلة للتشغيل داخل مشغل شرف من دليل البث الرسمي.');
     }catch(error){
       status('تعذر تحديث دليل القنوات التلقائي؛ بقيت القنوات الأساسية. يمكنك إعادة المحاولة لاحقاً أو فتح المصدر الرسمي.',true);
     }
@@ -67,11 +60,11 @@
   function playChannel(c){
     if(!c)return;stopPlayer();$('cinemaTVNowTitle').textContent=c.name;$('cinemaTVNowMeta').textContent=c.lang+' · '+c.group;
     const u=safeUrl(c.url);if(!u){status('رابط القناة غير صالح.',true);return;}
-    const frame=$('cinemaTVFrame'),stage=$('cinemaTVStage'),open=$('cinemaTVOpenOfficial');open.href=u.href;open.hidden=false;
+    const frame=$('cinemaTVFrame'),stage=$('cinemaTVStage'),open=$('cinemaTVOpenOfficial');open.href='#';open.hidden=true;
     if(/\.(m3u8|mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){ $('cinemaTVUrl').value=u.href; $('cinemaTVCustomName').value=c.name; playDirect(); return; }
     const id=youtubeId(u.href);
     if(id){frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';stage.dataset.mode='frame';status('مشغل YouTube الرسمي داخل القسم إذا كان التضمين متاحاً.');return;}
-    stage.dataset.mode='empty';status('هذا الناشر لا يسمح بتضمين البث داخل شرف. جارٍ فتح صفحة البث الرسمية خارج المشغل.');try{const win=window.open(u.href,'_blank','noopener,noreferrer');if(!win)status('منع المتصفح فتح نافذة جديدة. استخدم زر «فتح المصدر الرسمي» أسفل اسم القناة.',true);}catch{status('استخدم زر «فتح المصدر الرسمي» لفتح البث لدى الناشر.',true);}
+    stage.dataset.mode='empty';open.hidden=true;status('هذا الرابط صفحة ويب وليس بثاً مباشراً قابلاً للتضمين. لم نفتح أي موقع خارج سينما شرف؛ اختر قناة ذات بث مباشر مدعوم.',true);
   }
   async function loadHls(){if(window.Hls)return window.Hls;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});return window.Hls;}
   async function playDirect(){
@@ -81,8 +74,8 @@
     const v=$('cinemaTVVideo'),stage=$('cinemaTVStage');
     $('cinemaTVNowTitle').textContent=$('cinemaTVCustomName')?.value.trim()||'بث مباشر';
     $('cinemaTVNowMeta').textContent='مصدر أضافه المستخدم';
-    $('cinemaTVOpenOfficial').href=u.href;
-    $('cinemaTVOpenOfficial').hidden=false;
+    $('cinemaTVOpenOfficial').href='#';
+    $('cinemaTVOpenOfficial').hidden=true;
     stage.dataset.mode='video';
     v.onerror=()=>status('تعذر التشغيل. قد يكون المصدر متوقفاً أو يمنع CORS أو لا يدعم المتصفح صيغته.',true);
     const requestPlay=()=>v.play().then(()=>status('بدأ تشغيل البث داخل مشغل سينما شرف.')).catch(()=>status('تم تحميل مصدر البث. اضغط زر التشغيل داخل الفيديو لبدء المشاهدة.'));
@@ -93,7 +86,7 @@
         if(Hls&&Hls.isSupported()){
           hls=new Hls({enableWorker:true,lowLatencyMode:false,capLevelToPlayerSize:true});
           hls.on(Hls.Events.MANIFEST_PARSED,()=>{status('تم تحميل قائمة البث. اضغط تشغيل إذا لم يبدأ الفيديو تلقائياً.');requestPlay();});
-          hls.on(Hls.Events.ERROR,(_event,data)=>{if(data&&data.fatal)status('تعذر تحميل البث من المصدر ('+(data.details||data.type||'خطأ غير معروف')+'). جرّب فتح المصدر الرسمي أو قناة أخرى.',true);});
+          hls.on(Hls.Events.ERROR,(_event,data)=>{if(data&&data.fatal)status('تعذر تحميل البث من المصدر ('+(data.details||data.type||'خطأ غير معروف')+'). جرّب قناة أخرى أو أعد المحاولة لاحقاً.',true);});
           hls.loadSource(u.href);
           hls.attachMedia(v);
           return;
@@ -132,7 +125,7 @@
     $('cinemaTVPlayDirect').addEventListener('click',playDirect);
     $('cinemaTVSaveChannel').addEventListener('click',()=>{const name=$('cinemaTVCustomName').value.trim(),url=safeUrl($('cinemaTVUrl').value);if(!name||!url){status('أدخل اسم القناة ورابط HTTPS صالحاً.',true);return;}custom.push({id:'custom-'+Date.now(),name,url:url.href,group:'قنواتي',lang:'حسب المصدر'});try{localStorage.setItem(STORE,JSON.stringify(custom));}catch{}activeFilter='الكل';renderChannels();status('حُفظت القناة على هذا الجهاز. اخترها من دليل القنوات.');});
     renderChannels();
-    status('القنوات المباشرة الجاهزة: فرانس 24 العربية وDW عربية. اختر قناة لبدء البث.');
+    status('القنوات المضمنة الجاهزة: فرانس 24 العربية وDW عربية. اختر قناة لبدء البث داخل المشغل.');
   }
   function safeMount(){try{mount();}catch(error){console.error('Sharaf Cinema v160 mount error:',error);const panel=$('cinema');if(panel&&!$('cinemaLiveTV')){const note=document.createElement('p');note.className='sh-tv-status is-error';note.textContent='تعذر تحميل واجهة القنوات. أعد تحميل الصفحة مرة واحدة.';panel.prepend(note);}}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{safeMount();window.setTimeout(safeMount,500);},{once:true});
