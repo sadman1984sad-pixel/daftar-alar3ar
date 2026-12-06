@@ -68,5 +68,7 @@ async function play(id){const c=streams.find(x=>x.id===id);if(!c)return;stop();c
 document.getElementById('stv-search').addEventListener('input',e=>renderStreams(e.target.value));
 document.getElementById('stv-stop').addEventListener('click',()=>{stop();setStatus('تم إيقاف البث.');});
 root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.view;root.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));['overview','live','israel'].forEach(id=>document.getElementById('stv-'+id).hidden=id!==active);}));
+// Delegated navigation also handles tabs injected by the global and satellite modules.
+root.addEventListener('click',e=>{const b=e.target.closest('.stv-nav button[data-view]');if(!b)return;const view=b.dataset.view;root.querySelectorAll('.stv-nav button[data-view]').forEach(x=>x.classList.toggle('active',x===b));root.querySelectorAll('.stv-pane').forEach(p=>p.hidden=p.id!=='stv-'+view);});
 renderStreams();
 })();
