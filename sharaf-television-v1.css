@@ -1,0 +1,31 @@
+#sharafTelevision{--tv-bg:#070b13;--tv-card:#111a28;--tv-line:#26364c;--tv-red:#d52b3a;background:var(--tv-bg);color:#f4f7fc;padding:14px;border-radius:18px;min-height:60vh}
+#sharafTelevision .sharaf-tv-hero{background:radial-gradient(circle at 85% 15%,#47202a 0,#15121b 38%,#0b111c 78%);border:1px solid #4b2933;border-radius:18px;padding:20px;margin-bottom:14px}
+#sharafTelevision .sharaf-tv-kicker{color:#ff737b;font-size:11px;font-weight:900;letter-spacing:2px}
+#sharafTelevision h2{color:#fff;font-size:25px;margin:8px 0}
+#sharafTelevision p{color:#b7c3d4;line-height:1.8}
+#sharafTelevision .sharaf-tv-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:14px}
+#sharafTelevision .sharaf-tv-screen,#sharafTelevision .sharaf-tv-guide{background:var(--tv-card);border:1px solid var(--tv-line);border-radius:15px;padding:12px;min-width:0}
+#sharafTelevision .sharaf-tv-stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+#sharafTelevision .sharaf-tv-stage video,#sharafTelevision .sharaf-tv-stage iframe{display:none;width:100%;height:100%;border:0;background:#000}
+#sharafTelevision .sharaf-tv-stage[data-mode="video"] video{display:block}
+#sharafTelevision .sharaf-tv-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#d8e1ee;text-align:center}
+#sharafTelevision .sharaf-tv-placeholder span{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#a51f30;font-size:25px}
+#sharafTelevision .sharaf-tv-now{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;flex-wrap:wrap}
+#sharafTelevision .sharaf-tv-now strong{font-size:16px}
+#sharafTelevision a{color:#ff9ba1}
+#sharafTelevision .sharaf-tv-status{font-size:12px;color:#b7c3d4;background:#0b1421;padding:10px;border-radius:9px}
+#sharafTelevision .sharaf-tv-status.is-error{color:#ff9b9b}
+#sharafTelevision input{width:100%;background:#0b1421;color:#fff;border:1px solid #35465e;border-radius:10px;padding:11px;font:inherit;margin:10px 0}
+#sharafTelevision .sharaf-tv-filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#sharafTelevision button{cursor:pointer;border:1px solid #3b4c63;border-radius:9px;padding:9px 12px;background:#1b2a3e;color:#f6f8fb;font-weight:700}
+#sharafTelevision .sharaf-tv-filters button.active{background:#a51f30;border-color:#e14a56}
+#sharafTelevision .sharaf-tv-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#sharafTelevision .sharaf-tv-channel{position:relative;min-width:0;background:#0c1522;border:1px solid #26364c;border-radius:12px;overflow:hidden}
+#sharafTelevision .sharaf-tv-channel-play{width:100%;height:100%;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:transparent;border:0;padding:12px 7px}
+#sharafTelevision .sharaf-tv-channel-play strong{font-size:12px;text-align:center}
+#sharafTelevision .sharaf-tv-channel-play small{font-size:10px;color:#9fb0c7}
+#sharafTelevision .sharaf-tv-channel-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#8f1e2c}
+#sharafTelevision .sharaf-tv-fav{position:absolute;z-index:2;top:5px;inset-inline-start:5px;padding:3px 7px;border:0;background:#26364c}
+#sharafTelevision .sharaf-tv-empty{grid-column:1/-1;text-align:center;padding:20px}
+#sharafTelevision .sharaf-tv-open{display:inline-flex;text-decoration:none;background:#a51f30;color:#fff!important;padding:10px 14px;border-radius:9px;font-weight:800}
+@media(max-width:720px){#sharafTelevision .sharaf-tv-layout{grid-template-columns:1fr}#sharafTelevision .sharaf-tv-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sharafTelevision h2{font-size:21px}}
