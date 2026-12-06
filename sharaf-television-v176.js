@@ -6,7 +6,8 @@ const sats=[
 {id:'nilesat',name:'نايل سات / يوتلسات 7° غرباً',pos:'7.0°W',region:'الشرق الأوسط وشمال أفريقيا',url:'https://en.kingofsat.tv/pos-7.0W',lyng:'https://www.lyngsat.com/Nilesat-201-301-and-Eutelsat-7-West-A.html'},
 {id:'badr',name:'عرب سات / بدر 26° شرقاً',pos:'26.0°E',region:'الشرق الأوسط وأفريقيا وأوروبا',url:'https://en.kingofsat.tv/pos-26.0E',lyng:'https://www.lyngsat.com/Badr-8.html'},
 {id:'hotbird',name:'Hot Bird 13° شرقاً',pos:'13.0°E',region:'أوروبا وشمال أفريقيا والشرق الأوسط',url:'https://en.kingofsat.tv/pos-13.0E',lyng:'https://www.lyngsat.com/hotbird.html'},
-{id:'astra',name:'Astra 19.2° شرقاً',pos:'19.2°E',region:'أوروبا',url:'https://en.kingofsat.tv/pos-19.2E',lyng:'https://www.lyngsat.com/Astra-1.html'},\n{id:'astra28',name:'Astra 28.2° شرقاً',pos:'28.2°E',region:'المملكة المتحدة وأوروبا الغربية',url:'https://en.kingofsat.tv/pos-28.2E',lyng:'https://www.lyngsat.com/Astra-2.html'},
+{id:'astra',name:'Astra 19.2° شرقاً',pos:'19.2°E',region:'أوروبا',url:'https://en.kingofsat.tv/pos-19.2E',lyng:'https://www.lyngsat.com/Astra-1.html'},
+{id:'astra28',name:'Astra 28.2° شرقاً',pos:'28.2°E',region:'المملكة المتحدة وأوروبا الغربية',url:'https://en.kingofsat.tv/pos-28.2E',lyng:'https://www.lyngsat.com/Astra-2.html'},
 {id:'amos',name:'Amos 4° غرباً',pos:'4.0°W',region:'شرق أوروبا والشرق الأوسط',url:'https://en.kingofsat.tv/pos-4.0W',lyng:'https://www.lyngsat.com/Amos-3-7.html'},
 {id:'hellas',name:'Hellas Sat 39° شرقاً',pos:'39.0°E',region:'جنوب شرق أوروبا والشرق الأوسط',url:'https://en.kingofsat.tv/pos-39.0E',lyng:'https://www.lyngsat.com/Hellas-Sat-4.html'},
 {id:'sirius',name:'Astra 4A (Sirius سابقاً) 4.8° شرقاً',pos:'4.8°E',region:'أوروبا الشرقية والشمالية',url:'https://en.kingofsat.tv/pos-4.8E',lyng:'https://www.lyngsat.com/Astra-4A.html'}
