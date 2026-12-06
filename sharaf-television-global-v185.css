@@ -1,0 +1,5 @@
+#television .stv-global-sourcebar{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0;padding:12px;border:1px solid #315879;border-radius:12px;background:#101c2c;color:#dff3ff}
+#television .stv-global-sourcebar label{font-size:11px;color:#b5c9dc}
+#television .stv-global-sourcebar select,#television .stv-global-sourcebar input{width:100%;min-width:0;padding:11px;border:1px solid #3c5875;border-radius:9px;background:#071321;color:#fff}
+#television .stv-global-filters{grid-template-columns:2fr 1fr 1fr 1fr 1.2fr}
+@media(max-width:640px){#television .stv-global-filters{grid-template-columns:1fr 1fr}#television .stv-global-filters input{grid-column:1/-1}}
