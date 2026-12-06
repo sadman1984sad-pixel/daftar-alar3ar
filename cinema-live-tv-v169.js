@@ -75,13 +75,59 @@
   }
   async function loadHls(){if(window.Hls)return window.Hls;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});return window.Hls;}
   async function playDirect(){
-    const u=safeUrl($('cinemaTVUrl')?.value||'');if(!u){status('أدخل رابط بث HTTPS من الناشر أو مالك القناة.',true);return;}stopPlayer();
-    const v=$('cinemaTVVideo');$('cinemaTVNowTitle').textContent=$('cinemaTVCustomName')?.value.trim()||'بث مباشر';$('cinemaTVNowMeta').textContent='مصدر أضافه المستخدم';$('cinemaTVOpenOfficial').href=u.href;$('cinemaTVOpenOfficial').hidden=false;$('cinemaTVStage').dataset.mode='video';
-    if(/\.m3u8(?:$|[?#])/i.test(u.href)){try{const Hls=await loadHls();if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u.href;v.load();}else if(Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:false});hls.loadSource(u.href);hls.attachMedia(v);}else throw new Error('هذا الجهاز لا يدعم HLS.');}catch(e){status('تعذر تشغيل HLS: '+(e.message||'قد يمنع المصدر التشغيل داخل المتصفح.'),true);return;}}
-    else if(/\.(mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){v.src=u.href;v.load();}
-    else{const id=youtubeId(u.href);if(id){$('cinemaTVFrame').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1';$('cinemaTVStage').dataset.mode='frame';status('تم فتح مشغل YouTube الرسمي.');return;}$('cinemaTVStage').dataset.mode='empty';status('الصيغة غير معروفة. استخدم MP4 أو WebM أو HLS أو رابط YouTube.',true);return;}
-    v.play().then(()=>status('بدأ تشغيل البث داخل مشغل سينما شرف.')).catch(()=>status('تم تحميل المصدر. اضغط تشغيل داخل المشغل لبدء البث.'));
+    const u=safeUrl($('cinemaTVUrl')?.value||'');
+    if(!u){status('أدخل رابط بث HTTPS من الناشر أو مالك القناة.',true);return;}
+    stopPlayer();
+    const v=$('cinemaTVVideo'),stage=$('cinemaTVStage');
+    $('cinemaTVNowTitle').textContent=$('cinemaTVCustomName')?.value.trim()||'بث مباشر';
+    $('cinemaTVNowMeta').textContent='مصدر أضافه المستخدم';
+    $('cinemaTVOpenOfficial').href=u.href;
+    $('cinemaTVOpenOfficial').hidden=false;
+    stage.dataset.mode='video';
     v.onerror=()=>status('تعذر التشغيل. قد يكون المصدر متوقفاً أو يمنع CORS أو لا يدعم المتصفح صيغته.',true);
+    const requestPlay=()=>v.play().then(()=>status('بدأ تشغيل البث داخل مشغل سينما شرف.')).catch(()=>status('تم تحميل مصدر البث. اضغط زر التشغيل داخل الفيديو لبدء المشاهدة.'));
+    if(/\\.m3u8(?:$|[?#])/i.test(u.href)){
+      if(v.canPlayType('application/vnd.apple.mpegurl')){
+        v.src=u.href;
+        v.load();
+        requestPlay();
+        return;
+      }
+      try{
+        const Hls=await loadHls();
+        if(!Hls||!Hls.isSupported())throw new Error('هذا الجهاز لا يدعم تشغيل HLS داخل المتصفح.');
+        hls=new Hls({enableWorker:true,lowLatencyMode:false,capLevelToPlayerSize:true});
+        hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+          status('تم تحميل قائمة البث. اضغط تشغيل إذا لم يبدأ الفيديو تلقائياً.');
+          requestPlay();
+        });
+        hls.on(Hls.Events.ERROR,(_event,data)=>{
+          if(data&&data.fatal){
+            status('تعذر تحميل البث من المصدر ('+(data.details||data.type||'خطأ غير معروف')+'). جرّب فتح المصدر الرسمي أو قناة أخرى.',true);
+          }
+        });
+        hls.loadSource(u.href);
+        hls.attachMedia(v);
+      }catch(e){
+        status('تعذر تشغيل HLS: '+(e.message||'قد يمنع المصدر التشغيل داخل المتصفح.'),true);
+      }
+      return;
+    }
+    if(/\\.(mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){
+      v.src=u.href;
+      v.load();
+      requestPlay();
+      return;
+    }
+    const id=youtubeId(u.href);
+    if(id){
+      $('cinemaTVFrame').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1';
+      stage.dataset.mode='frame';
+      status('تم فتح مشغل YouTube الرسمي إذا كان التضمين متاحاً.');
+      return;
+    }
+    stage.dataset.mode='empty';
+    status('الصيغة غير معروفة. استخدم MP4 أو WebM أو HLS أو رابط YouTube.',true);
   }
   function switchTab(tab){
     const discovery=document.querySelector('#cinema .cinema-discovery-card'),oldPlayer=document.querySelector('#cinema .cinema-player'),tv=$('cinemaLiveTV'),sources=$('cinemaTVSources'),openFilms=$('sharafArchiveCinema171');
