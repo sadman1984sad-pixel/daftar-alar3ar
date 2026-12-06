@@ -3871,6 +3871,8 @@ document.querySelectorAll('[data-cinema-pick]').forEach(button=>button.addEventL
 }));
 // v162 starts the catalogue after installing the expanded verified-source loader.
 cinemaResolveStarterPosters();
+// v172: populate the cinema shelf immediately on first entry, not only after a filter click.
+cinemaLoadFeatured();
 // v155 direct playback for verified catalogue records.
 $('cinemaResults')?.addEventListener('click',e=>{
  const button=e.target.closest('[data-cinema-direct-play]');if(!button)return;
