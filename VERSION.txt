@@ -1,2 +1,2 @@
-v201
-Sharaf TV MBC directory fix: MBC 1, 2, 3 and 4 now show individual official Shahid channel pages; cards distinguish official-provider links from satellite-only frequency records. MBC Egypt and MBC Egypt 2 use their official Shahid pages. No unverified third-party stream is labelled as working. Requires on-device playback verification; Shahid may require VIP/login and may enforce region/device restrictions.
+v202
+Sharaf TV IPTV import improvements: robust M3U/M3U8 parsing for quoted attributes and EXTGRP, relative stream URL resolution, HLS/DASH/MPEG-TS type detection, and prefer Xtream direct_source when supplied. Requires provider CORS permission for remote imports and real-device playback verification. Supports only playlists and streams the user is authorized to access.
