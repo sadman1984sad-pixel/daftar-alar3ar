@@ -1,2 +1,2 @@
-v169
-Sharaf Cinema catalogue filters query matching global results; non-embeddable broadcasters open official pages externally. Device playback and network verification still required.
+v172
+Cinema startup now loads the catalogue immediately; live HLS playback waits for manifest readiness and reports fatal stream errors. Device-level playback still requires verification.
