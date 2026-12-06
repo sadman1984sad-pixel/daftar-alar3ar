@@ -8,6 +8,7 @@ on:
       - feature/sharaf-tv-internet-only-v183
       - feature/sharaf-tv-m3u-sources-v185
       - feature/sharaf-tv-nilesat-directory-v186
+      - fix/sharaf-tv-channel-list-scope-v190
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +29,7 @@ jobs:
           grep -q 'sharaf-television-global-v185.css?v=185' index.html
           grep -q 'sharaf-television-global-v185.js?v=185' service-worker.js
           grep -q 'sharaf-television-global-v185.css?v=185' service-worker.js
-          grep -q 'sharaf-television-satellite-v186.js?v=186' index.html
+          grep -q 'sharaf-television-satellite-v186.js?v=190' index.html
           grep -q 'sharaf-television-satellite-v186.css?v=186' index.html
           grep -q 'sharaf-television-satellite-v186.js?v=186' service-worker.js
           grep -q 'sharaf-television-satellite-v186.css?v=186' service-worker.js
@@ -41,7 +42,7 @@ jobs:
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v186-${{ github.sha }}
+          name: Sharaf-platform-v190-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
