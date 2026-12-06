@@ -21,7 +21,7 @@ try {
   await page.waitForFunction(() => {
     const video = document.querySelector('#cinemaVideo');
     return video && video.readyState >= 2 && video.currentTime > 0;
-  }, { timeout: 30000 });
+  }, undefined, { timeout: 30000 });
   const moviePlayback = await page.locator('#cinemaPlayerStatus').textContent().catch(() => 'video playback started');
 
   await page.locator('#cinema [data-sharaf-cinema-tab="live"]').click();
