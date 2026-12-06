@@ -9,6 +9,7 @@ on:
       - feature/sharaf-tv-m3u-sources-v185
       - feature/sharaf-tv-nilesat-directory-v186
       - fix/sharaf-tv-channel-list-scope-v190
+      - fix/sharaf-tv-fr24-dw-streams-v191
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,9 +30,9 @@ jobs:
           grep -q 'sharaf-television-global-v185.css?v=185' index.html
           grep -q 'sharaf-television-global-v185.js?v=185' service-worker.js
           grep -q 'sharaf-television-global-v185.css?v=185' service-worker.js
-          grep -q 'sharaf-television-satellite-v186.js?v=190' index.html
+          grep -q 'sharaf-television-satellite-v186.js?v=191' index.html
           grep -q 'sharaf-television-satellite-v186.css?v=186' index.html
-          grep -q 'sharaf-television-satellite-v186.js?v=186' service-worker.js
+          grep -q 'sharaf-television-satellite-v186.js?v=191' service-worker.js
           grep -q 'sharaf-television-satellite-v186.css?v=186' service-worker.js
           grep -q "root.dataset.satelliteV186='1'" sharaf-television-satellite-v186.js
           grep -q "root.dataset.globalCatalogV185='1'" sharaf-television-global-v185.js
