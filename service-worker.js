@@ -1,4 +1,4 @@
-const CACHE = "sharaf-platform-v171";
+const CACHE = "sharaf-platform-v172";
 const CORE = [
   "./",
   "./index.html",
@@ -9,11 +9,8 @@ const CORE = [
   "./cinema-global-catalog-v170.js?v=170",
   "./cinema-global-catalog-v167.css?v=167",
   "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
   "./icon-sharaf-192.png",
   "./icon-sharaf-512.png",
-  "./sharaf-transparent.png",
   "./sharaf-approved-emblem.png",
   "./sharaf-founder-logo.png",
   "./sharaf-world-header.jpg",
