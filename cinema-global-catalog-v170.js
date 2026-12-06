@@ -35,7 +35,7 @@ function mount(){
  '<div id="shgcGrid" class="shgc-grid"></div><button type="button" id="shgcMore" class="shgc-more" hidden>عرض المزيد</button>'+
  '<div class="shgc-foot"><strong>مصادر المشاهدة وحقوق العرض</strong><p>هذه قاعدة بيانات تعريفية وليست مكتبة بث. زر المشاهدة يفتح نتائج البحث لدى منصات ومصادر رسمية؛ التوفر يختلف حسب البلد والاشتراك. التشغيل داخل شرف مخصص للملفات المفتوحة أو المرخصة التي يجري التحقق منها.</p><div class="shgc-sources"><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">بيانات Wikidata</a><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">صور Wikimedia</a><a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a></div></div>';
  if(legacy){
-  const oldSelectors=['.cinema-types','.cinema-search-row','.cinema-source-hub','.cinema-filter-row','#cinemaStatus','.cinema-continue','#cinemaResults','#cinemaDetails'];
+  const oldSelectors=['.cinema-types','.cinema-search-row','.cinema-source-hub','.cinema-filter-row','.cinema-continue'];
   oldSelectors.forEach(sel=>legacy.querySelectorAll(sel).forEach(el=>{el.hidden=true;el.setAttribute('aria-hidden','true')}));
   legacy.querySelector('.cinema-redesign-categories')?.setAttribute('hidden','');
   player.before(panel);
