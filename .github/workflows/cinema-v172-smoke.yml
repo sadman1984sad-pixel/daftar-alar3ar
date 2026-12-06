@@ -28,14 +28,16 @@ jobs:
         run: npm install --no-save playwright
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Start local web server
+      - name: Run browser smoke tests with local web server
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/sharaf-http.log 2>&1 &
-          echo $! >/tmp/sharaf-http.pid
-      - name: Wait for web server
-        run: |
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for i in {1..20}; do
-            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null; then exit 0; fi
+            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null; then
+              node tests/cinema-v172-smoke.mjs
+              exit $?
+            fi
             sleep 1
           done
           cat /tmp/sharaf-http.log
