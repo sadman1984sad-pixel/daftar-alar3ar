@@ -49,17 +49,26 @@ root.innerHTML=[
 ].join('');
 }
 function parseM3U(text){
-const lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/),out=[];let meta=null,base='';
-for(const raw of lines){const line=raw.trim();if(!line)continue;
-if(line.startsWith('#EXTM3U')){const m=line.match(/(?:^|\s)x-tvg-url="([^"]+)"/i);if(m)base=m[1];continue}
-if(line.startsWith('#EXTINF')){const comma=line.indexOf(',');const attrs=comma>=0?line.slice(8,comma):line.slice(8);const name=comma>=0?line.slice(comma+1).trim():'قناة بدون اسم';const get=k=>{const re=new RegExp('(?:^|\\\\s)'+k+'="([^"]*)"','i'),m=attrs.match(re);return m?m[1]:''};meta={name:name||get('tvg-name')||'قناة',logo:get('tvg-logo'),group:get('group-title')||'عام',epg:get('tvg-id'),tvgName:get('tvg-name')};continue}
-if(line.startsWith('#'))continue;
-let url=line;if(!/^https?:\/\//i.test(url)&&base){try{url=new URL(url,base).href}catch{}}
-if(meta){out.push({...meta,url,type:/\.m3u8(?:$|[?#])/i.test(url)?'hls':'direct'});meta=null}
+const lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/),out=[];
+let meta=null,base='',pendingGroup='';
+const attrsOf=raw=>{const result={};const re=/([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s,]*))/g;let m;while((m=re.exec(raw)))result[m[1].toLowerCase()]=m[2]??m[3]??m[4]??'';return result};
+for(const raw of lines){
+ const line=raw.trim();if(!line)continue;
+ if(line.startsWith('#EXTM3U')){const a=attrsOf(line.slice(7));base=a['x-tvg-url']||a.url||base;continue}
+ if(line.startsWith('#EXTINF')){
+  const comma=line.indexOf(','),head=comma>=0?line.slice(8,comma):line.slice(8),a=attrsOf(head),name=comma>=0?line.slice(comma+1).trim():'';
+  meta={name:name||a['tvg-name']||'قناة بدون اسم',logo:a['tvg-logo']||a.logo||'',group:a['group-title']||pendingGroup||'عام',epg:a['tvg-id']||'',tvgName:a['tvg-name']||''};pendingGroup='';continue;
+ }
+ if(line.startsWith('#EXTGRP:')){pendingGroup=line.slice(8).trim()||pendingGroup;if(meta&&!meta.group)meta.group=pendingGroup;continue}
+ if(line.startsWith('#')||!meta)continue;
+ let url=line;if(!/^https?:\/\//i.test(url)&&base){try{url=new URL(url,base).href}catch{}}
+ const safe=cleanUrl(url);
+ if(safe){const type=/\.m3u8(?:$|[?#])/i.test(safe)?'hls':/\.mpd(?:$|[?#])/i.test(safe)?'dash':/\.ts(?:$|[?#])/i.test(safe)?'mpegts':'direct';out.push({...meta,url:safe,type})}
+ meta=null;
 }
-return out.filter(c=>cleanUrl(c.url));
+return out;
 }
-function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>({id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',epg:c.epg_channel_id||c.epg_id||c.tvg_id||'',url:cleanUrl(c.url||c.stream_url||c.direct_source||c.source||''),type:c.type||(/\.m3u8(?:$|[?#])/i.test(c.url||'')?'hls':'direct')})).filter(c=>c.url)}
+function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>{const url=cleanUrl(c.url||c.stream_url||c.direct_source||c.source||'');const type=c.type||(/\.m3u8(?:$|[?#])/i.test(url)?'hls':/\.mpd(?:$|[?#])/i.test(url)?'dash':/\.ts(?:$|[?#])/i.test(url)?'mpegts':'direct');return {id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',epg:c.epg_channel_id||c.epg_id||c.tvg_id||'',url,type}}).filter(c=>c.url)}
 function currentPlaylist(){return playlists.find(p=>p.id===activePlaylist)||null}
 function loadPlaylist(p){activePlaylist=p.id;channels=p.channels||[];activeGroup='الكل';$('stv2-search').value='';renderChannels();renderPlaylists();$('stv2-list-title').textContent=p.name||'قنواتك';status('تم تحميل '+channels.length+' قناة من القائمة: '+(p.name||'قائمة IPTV'))}
 function addPlaylist(p){if(!p.channels?.length){status('لم نعثر على قنوات صالحة في القائمة. تحقق من الرابط أو الملف.',true);return}playlists=playlists.filter(x=>x.id!==p.id);playlists.unshift(p);save(STORE,playlists);loadPlaylist(p);$('stv2-source-panel').hidden=true}
@@ -187,7 +196,7 @@ try{
 const [auth,cats,items]=await Promise.all([fetch(api,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}),fetch(api+'&action=get_live_categories',{cache:'no-store'}).then(r=>r.ok?r.json():[]),fetch(api+'&action=get_live_streams',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})]);
 if(auth.user_info?.auth===0)throw Error('بيانات الدخول غير صحيحة أو الاشتراك غير مفعل');
 const categoryMap=new Map((Array.isArray(cats)?cats:[]).map(c=>[String(c.category_id),c.category_name]));
-const normalized=(Array.isArray(items)?items:[]).map(c=>({id:c.stream_id,name:c.name,logo:c.stream_icon,group:categoryMap.get(String(c.category_id))||'عام',epg:c.epg_channel_id,url:base+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(pass)+'/'+c.stream_id+'.m3u8',type:'hls'}));
+const normalized=(Array.isArray(items)?items:[]).map(c=>({id:c.stream_id,name:c.name,logo:c.stream_icon,group:categoryMap.get(String(c.category_id))||'عام',epg:c.epg_channel_id,url:cleanUrl(c.direct_source||'')||base+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(pass)+'/'+c.stream_id+'.m3u8',type:/\.mpd(?:$|[?#])/i.test(c.direct_source||'')?'dash':/\.ts(?:$|[?#])/i.test(c.direct_source||'')?'mpegts':'hls'}));
 const p={id:id(),name:$('stv2-x-name').value.trim()||'Xtream IPTV',kind:'Xtream Codes',source:base,channels:normalizeChannels(normalized,id()),credentials:$('stv2-x-save').checked?{server:base,user,pass}:null};
 if(!p.channels.length)throw Error('تم الاتصال لكن الخادم لم يُرجع قنوات مباشرة.');
 addPlaylist(p);
