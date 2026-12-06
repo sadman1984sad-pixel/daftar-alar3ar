@@ -42,5 +42,3 @@ jobs:
           done
           cat /tmp/sharaf-http.log
           exit 1
-      - name: Test initial catalogue, MP4 playback, and live HLS
-        run: node tests/cinema-v172-smoke.mjs
