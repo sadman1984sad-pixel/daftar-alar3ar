@@ -1,0 +1,40 @@
+name: Sharaf Cinema v172 browser smoke test
+
+on:
+  push:
+    branches:
+      - cinema-rebuild-v172-test
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cinema-browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test runner
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local web server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/sharaf-http.log 2>&1 &
+          echo $! >/tmp/sharaf-http.pid
+      - name: Wait for web server
+        run: |
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/sharaf-http.log
+          exit 1
+      - name: Test initial catalogue, MP4 playback, and live HLS
+        run: node tests/cinema-v172-smoke.mjs
