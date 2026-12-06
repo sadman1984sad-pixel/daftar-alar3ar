@@ -153,3 +153,77 @@
  #television .stv2-channel-area{padding:5px}
  #television .stv2-channel-info strong{font-size:9px}
 }
+
+
+/* v202: enforce true side-by-side TV layout on phone widths */
+@media screen and (max-width: 760px) {
+  #television .stv2-view-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.25fr) minmax(132px, .85fr) !important;
+    align-items: start !important;
+    gap: 8px !important;
+  }
+  #television .stv2-view-grid > .stv2-view-main {
+    display: block !important;
+    min-width: 0 !important;
+    width: auto !important;
+    position: sticky !important;
+    top: 6px !important;
+  }
+  #television .stv2-view-grid > .stv2-view-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: auto !important;
+    gap: 7px !important;
+  }
+  #television .stv2-view-sidebar > .stv2-channel-area {
+    display: block !important;
+    order: -1 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 7px !important;
+  }
+  #television .stv2-channel-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-height: 65vh !important;
+    overflow-y: auto !important;
+    gap: 5px !important;
+  }
+  #television .stv2-channel {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-width: 0 !important;
+    padding: 5px !important;
+  }
+  #television .stv2-channel-play,
+  #television .stv2-channel-info {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #television .stv2-channel-info strong {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    font-size: 10px !important;
+  }
+  #television .stv2-player-card {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 0 7px !important;
+  }
+  #television .stv2-video-wrap {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+@media screen and (max-width: 380px) {
+  #television .stv2-view-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(116px, .85fr) !important;
+    gap: 5px !important;
+  }
+  #television .stv2-channel-area { padding: 5px !important; }
+  #television .stv2-channel-info strong { font-size: 9px !important; }
+}
