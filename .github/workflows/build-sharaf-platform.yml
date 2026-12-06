@@ -12,6 +12,7 @@ on:
       - fix/sharaf-tv-fr24-dw-streams-v191
       - fix/sharaf-tv-nilesat-player-2026-12-06
       - feature/sharaf-tv-dramalive-rebuild-v200
+      - feature/sharaf-tv-free-guide-visual-v201
   workflow_dispatch:
 permissions:
   contents: read
