@@ -3,23 +3,6 @@ const root=document.getElementById('sharafTelevisionMount');if(!root||root.datas
 const nav=root.querySelector('.stv-nav');if(!nav)return;
 const tab=document.createElement('button');tab.type='button';tab.dataset.view='satellite-live';tab.textContent='القنوات حسب القمر';nav.appendChild(tab);
 
-const mbcTab=document.createElement('button');mbcTab.type='button';mbcTab.dataset.view='mbc-live';mbcTab.textContent='قنوات MBC';nav.appendChild(mbcTab);
-const mbcPane=document.createElement('section');mbcPane.className='stv-pane';mbcPane.id='stv-mbc-live';mbcPane.hidden=true;
-mbcPane.innerHTML='<div class="stv-section-title"><h3>قنوات MBC</h3><p>قائمة مستقلة وواضحة لقنوات مجموعة MBC</p></div><div class="stv186-mbc-note">قناتا MBC مصر وMBC مصر 2 لهما روابط HLS مدرجة للتشغيل داخل تلفزيون شرف. بقية القنوات تفتح عبر منصة Shahid الرسمية، وقد تتطلب اشتراكاً. لا نضع علامة «تعمل» قبل اختبار الصورة والصوت.</div><div class="stv186-mbc-grid" id="stv186-mbc-grid"></div><div class="stv186-mbc-hint">إذا لم يبدأ بث إحدى قنوات مصر، أخبرنا باسم القناة ورسالة المشغل لنصلح رابطها دون التأثير على بقية القنوات.</div>';
-pane.after(mbcPane);
-const mbcChannels=[
-{id:'ns-12015-49',name:'MBC مصر',direct:true},
-{id:'ns-11823-35',name:'MBC مصر 2',direct:true},
-{id:'mbc1',name:'MBC 1',site:'https://shahid.mbc.net/en/livestream'},
-{id:'mbc2',name:'MBC 2',site:'https://shahid.mbc.net/en/livestream'},
-{id:'mbc3',name:'MBC 3',site:'https://shahid.mbc.net/en/livestream'},
-{id:'mbc4',name:'MBC 4',site:'https://shahid.mbc.net/en/livestream'},
-{id:'mbc-action',name:'MBC Action',site:'https://shahid.mbc.net/en/livestream'},
-{id:'mbc-drama',name:'MBC Drama',site:'https://shahid.mbc.net/en/livestream'},
-{id:'mbc-iraq',name:'MBC العراق',site:'https://shahid.mbc.net/en/livestream'},
-{id:'mbc5',name:'MBC 5',site:'https://shahid.mbc.net/en/livestream'}
-];
-$('stv186-mbc-grid');
 
 const pane=document.createElement('section');pane.className='stv-pane';pane.id='stv-satellite-live';pane.hidden=true;
 pane.innerHTML=`
@@ -36,6 +19,24 @@ pane.innerHTML=`
 </div>
 <p class="stv-note">تمت إضافة دليل قنوات نايل سات مع الترددات والاستقطاب ومعدل الترميز وفق مرجع LyngSat المؤرخ 31-08-2026. هذه بيانات استقبال فضائي وليست روابط بث إنترنت. لا يظهر زر التشغيل إلا للقنوات التي أضيف لها رابط بث إنترنت رسمي؛ يلزم إعادة التحقق من الترددات دورياً. الروابط المرجعية تفتح أحدث جداول القنوات. حالة التشغيل النهائية تتأكد فقط عند ظهور الصورة وسماع الصوت على هاتفك؛ بعض الناشرين يطبقون الحجب الجغرافي أو يمنعون التضمين.</p>`;
 nav.after(pane);
+const mbcTab=document.createElement('button');mbcTab.type='button';mbcTab.dataset.view='mbc-live';mbcTab.textContent='قنوات MBC';nav.appendChild(mbcTab);
+const mbcPane=document.createElement('section');mbcPane.className='stv-pane';mbcPane.id='stv-mbc-live';mbcPane.hidden=true;
+mbcPane.innerHTML='<div class="stv-section-title"><h3>قنوات MBC</h3><p>قائمة مستقلة وواضحة لقنوات مجموعة MBC</p></div><div class="stv186-mbc-note">قناتا MBC مصر وMBC مصر 2 لهما روابط HLS مدرجة للتشغيل داخل تلفزيون شرف. بقية القنوات تفتح عبر منصة Shahid الرسمية، وقد تتطلب اشتراكاً. لا نضع علامة «تعمل» قبل اختبار الصورة والصوت.</div><div class="stv186-mbc-grid" id="stv186-mbc-grid"></div><div class="stv186-mbc-hint">إذا لم يبدأ بث إحدى قنوات مصر، أخبرنا باسم القناة ورسالة المشغل لنصلح رابطها دون التأثير على بقية القنوات.</div>';
+pane.after(mbcPane);
+const mbcChannels=[
+{id:'ns-12015-49',name:'MBC مصر',direct:true},
+{id:'ns-11823-35',name:'MBC مصر 2',direct:true},
+{id:'mbc1',name:'MBC 1',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc2',name:'MBC 2',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc3',name:'MBC 3',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc4',name:'MBC 4',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc-action',name:'MBC Action',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc-drama',name:'MBC Drama',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc-iraq',name:'MBC العراق',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc5',name:'MBC 5',site:'https://shahid.mbc.net/en/livestream'}
+];
+
+
 const sats=[
 {id:'nilesat',name:'نايل سات / Eutelsat 7 West',orbit:'7° غرباً',url:'https://en.kingofsat.tv/freqs.php?aff=zap&lim=160&ordre=freq&pos=7W&standard=All',desc:'قنوات عربية ودولية مجانية لمنطقة الشرق الأوسط وشمال أفريقيا.'},
 {id:'yahsat',name:'ياه سات Al Yah 1',orbit:'52.5° شرقاً',url:'https://en.kingofsat.net/pos-52.5E',desc:'تغطية الشرق الأوسط وأفريقيا وآسيا؛ تحقق من الحزمة التي تستقبلها.'},
