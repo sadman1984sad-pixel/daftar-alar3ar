@@ -5189,6 +5189,8 @@ async function refreshLiveRates(){
   status.textContent='لم ينجح جلب سعر الليرة اليوم: '+e.message+(cached?' — بقيت آخر بيانات محفوظة دون استبدالها.':'');
  }finally{if(btn)btn.disabled=false}
 }
+// Expose the rates refresh API for the earlier dashboard bootstrap script.
+window.refreshLiveRates = refreshLiveRates;
 $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
 refreshLiveRates(); // تحديث فوري عند فتح الصفحة
 setInterval(()=>{if(document.visibilityState==='visible')refreshLiveRates()},5*60*1000); // تحديث كل خمس دقائق أثناء استخدام المنصة
