@@ -6,7 +6,7 @@ const CORE = [
   "./sharaf-television-v180.css?v=182",
   "./sharaf-television-global-v185.js?v=185",
   "./sharaf-television-global-v185.css?v=185",
-  "./sharaf-television-satellite-v186.js?v=186",
+  "./sharaf-television-satellite-v186.js?v=191",
   "./sharaf-television-satellite-v186.css?v=186",
   "./manifest.webmanifest",
   "./icon-sharaf-192.png",
