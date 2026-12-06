@@ -2124,7 +2124,8 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
  #cinema .cinema-player-subtitle{width:100%!important;min-width:0!important}
  #cinema .cinema-player-subtitle *{max-width:100%;box-sizing:border-box}
 }
-</style>\n\n</head>
+</style>\n\n<link rel="stylesheet" href="./sharaf-television-v176.css?v=176">
+</head>
 <body>
 
 <div id="sharafV104OfflineNotice" role="status" aria-live="polite" hidden>
@@ -2210,6 +2211,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
         <details class="platform-subgroup"><summary>📡 الاتصالات والإعلام والترفيه</summary><div class="platform-subitems">
           <button type="button" class="side-menu-link" data-tab="telecom">📡 شرف الاتصالات</button>
           <button type="button" class="side-menu-link" data-tab="satellite">🛰️ ترددات الأقمار الصناعية</button>
+          <button type="button" class="side-menu-link" data-tab="television">📺 تلفزيون شرف</button>
           <button type="button" class="side-menu-link" data-tab="matches">⚽ المباريات</button>
 
           <button type="button" class="side-menu-link" data-tab="prayer">🕌 أوقات الصلاة</button>
@@ -2415,6 +2417,24 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
         <a href="https://imtn.mtnsyr.com/" target="_blank" rel="noopener">بوابة MyMTN</a>
       </div>
       <p class="sy-directory-note">آخر مراجعة للمصادر: 1 كانون الأول 2026. التحديث التلقائي للعروض غير مفعل حالياً؛ افتح القنوات الرسمية للتأكد من الأسعار الجديدة قبل الشراء. لا تنفذ الأكواد تلقائياً، بل انسخها وافتح تطبيق الاتصال بنفسك.</p>
+    </div>
+  </section>
+
+  <section id="television" class="panel">
+    <div id="sharafTelevision">
+      <header class="tv-hero"><span class="tv-kicker">SHARAF TELEVISION · SATELLITE GUIDE</span><h2>📺 تلفزيون شرف</h2><p>دليل فضائي مستقل للأقمار والقنوات والترددات، مع مشغل داخلي للقنوات التي يتوفر لها بث إلكتروني قانوني. دليل الترددات يحيل إلى قواعد بيانات متخصصة متجددة؛ ولا نعرض تردداً غير موثق على أنه صالح.</p></header>
+      <div class="tv-layout">
+        <section class="tv-panel"><div class="tv-stage" id="sharafTVStage" data-mode="empty"><video id="sharafTVVideo" controls playsinline preload="none"></video><div class="tv-placeholder"><b>▶</b><strong>اختر قناة من الدليل</strong><small>ستظهر هنا القنوات التي تسمح بروابطها بالتشغيل الداخلي</small></div></div>
+          <div class="tv-now"><strong id="sharafTVNow">لم يتم اختيار قناة</strong><a id="sharafTVOfficial" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح المصدر الرسمي ↗</a></div>
+          <p id="sharafTVStatus" class="tv-status" aria-live="polite">فرانس 24 العربية وDW عربية اجتازتا اختبار التشغيل على هاتف المستخدم في مختبر الاختبار المستقل.</p><button type="button" id="sharafTVStop">إيقاف البث</button>
+          <h3>إضافة قناة شخصية</h3><p class="tv-note">يمكنك إضافة رابط بث تملك حق استخدامه. تحفظ الإضافة على هذا الجهاز فقط.</p>
+          <div class="tv-add-grid"><input id="sharafTVNewName" placeholder="اسم القناة"><input id="sharafTVNewUrl" placeholder="رابط HLS أو MP4 المباشر"><input id="sharafTVNewSite" placeholder="رابط صفحة الناشر الرسمية (اختياري)"><select id="sharafTVNewSat"><option value="nilesat">نايل سات</option><option value="badr">عرب سات / بدر</option><option value="hotbird">Hot Bird</option><option value="astra">Astra</option><option value="amos">Amos</option><option value="hellas">Hellas Sat</option><option value="sirius">Astra 4A / Sirius</option></select></div>
+          <button type="button" id="sharafTVAdd">إضافة القناة</button> <button type="button" id="sharafTVExport">تصدير دليل القنوات</button>
+        </section>
+        <aside class="tv-panel"><h3>دليل القنوات</h3><input id="sharafTVSearch" type="search" placeholder="ابحث باسم القناة أو الدولة…"><select id="sharafTVCategory"><option>الكل</option><option>أخبار</option><option>عام</option><option>المفضلة</option></select><div id="sharafTVChannels" class="tv-channel-list"></div></aside>
+      </div>
+      <section class="tv-panel" style="margin-top:13px"><h3>🛰️ الأقمار ومواقعها المدارية</h3><p class="tv-note">اختر القمر لعرض القنوات المدرجة في دليل شرف، وافتح قاعدة بيانات الترددات الحية للحصول على أحدث الترددات والاستقطاب ومعدل الترميز والخدمات.</p><div id="sharafTVSatTabs" class="tv-sat-tabs"></div><div id="sharafTVSatGrid" class="tv-satellite-grid"></div></section>
+      <p class="tv-note">تنبيه: لا تعني إضافة قناة إلى دليل قمر ما أن وجودها الحالي على ذلك القمر قد تم التحقق منه في هذه اللحظة. تُراجع بيانات الترددات من KingOfSat وLyngSat. القنوات المشفرة أو المحمية بحقوق بث لا تُفتح عبر روابط غير مصرح بها.</p>
     </div>
   </section>
 
@@ -2725,6 +2745,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
     <div class="card"><h2>المزيد من منصة شرف</h2><div class="service-grid compact-services">
       <button class="service-tile" data-tab="news"><span class="tile-icon">📰</span><strong>الأخبار</strong></button>
       <button class="service-tile" data-tab="satellite"><span class="tile-icon">🛰️</span><strong>ترددات الأقمار</strong></button>
+      <button class="service-tile" data-tab="television"><span class="tile-icon">📺</span><strong>تلفزيون شرف</strong></button>
       <button class="service-tile" data-tab="backup"><span class="tile-icon">☁</span><strong>النسخ والتصدير</strong></button>
       <button class="service-tile" data-tab="shamcash"><span class="tile-icon">📲</span><strong>شام كاش</strong></button>
       <button class="service-tile" data-tab="worldprices"><span class="tile-icon">🌍</span><strong>الأسعار العالمية والمحلية</strong></button>
@@ -5945,6 +5966,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  }));
 })();
 </script>
+<script src="./sharaf-television-v176.js?v=176" defer></script>
 </body>
 </html>
 
