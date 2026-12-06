@@ -1,89 +1,105 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b11">
-<title>اختبار تلفزيون شرف</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a30"><title>تلفزيون شرف – دليل الأقمار والبث</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#090b11;color:#f5f6fa}
-*{box-sizing:border-box}body{margin:0;padding:18px 14px 36px;max-width:850px;margin-inline:auto}
-header{padding:18px;border:1px solid #333744;border-radius:18px;background:linear-gradient(145deg,#21151a,#11141d)}
-.kicker{color:#ff7b83;font-size:11px;font-weight:800;letter-spacing:2px}
-h1{font-size:25px;margin:8px 0}p{color:#b8bdc9;line-height:1.7;font-size:13px}
-.screen{margin-top:14px;padding:10px;border:1px solid #343846;border-radius:16px;background:#11141c}
-video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
-#status{padding:11px;margin:10px 0 0;background:#090d14;border:1px solid #293244;border-radius:10px;font-size:13px;line-height:1.7}
-#status.error{color:#ff9299;border-color:#77323b}
-.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-button,a.action{display:block;width:100%;padding:13px;border-radius:11px;border:1px solid #42495b;background:#202637;color:#fff;font:inherit;font-weight:750;text-align:center;text-decoration:none;cursor:pointer}
-button.active{background:#8f1e2c;border-color:#ef6470}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-small{color:#aeb4c2;display:block;font-weight:400;margin-top:4px}
-.note{font-size:12px;color:#9da5b5;margin-top:15px}
-@media(max-width:420px){.channels{grid-template-columns:1fr}h1{font-size:22px}}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#061322;color:#eff7ff}
+*{box-sizing:border-box}body{margin:0;padding:14px 12px 38px;max-width:1000px;margin-inline:auto}
+header{padding:18px;border:1px solid #17628d;border-radius:18px;background:linear-gradient(140deg,#061b35,#0a4770)}
+.kicker{color:#49dafa;font-size:11px;font-weight:800;letter-spacing:1.5px}h1{font-size:25px;margin:7px 0}p{color:#b9cce0;line-height:1.75;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;margin:12px 0}nav button,.filter button,.channel button,.actions a,.actions button{border:1px solid #24618a;border-radius:11px;background:#102c49;color:#fff;padding:11px 13px;font:inherit;font-weight:700;white-space:nowrap}
+nav button.active,.filter button.active{background:#087fba;border-color:#38d8f2}
+.panel{background:#0a2038;border:1px solid #194b70;border-radius:16px;padding:13px;margin:12px 0}
+h2{font-size:18px;margin:2px 0 10px;color:#4bdaf2}
+input,select{width:100%;padding:12px;border:1px solid #285779;border-radius:10px;background:#06172a;color:#fff;font:inherit;margin:5px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sat{border:1px solid #20547a;border-radius:12px;padding:11px;background:#0b2947;min-width:0}
+.sat strong{display:block;color:#e9f8ff;font-size:14px}.sat small{display:block;color:#9ebbd4;line-height:1.6;margin-top:5px}
+.pill{display:inline-block;background:#123e60;color:#70e4f5;border-radius:20px;padding:3px 8px;font-size:10px;margin-top:7px}
+.notice{font-size:12px;color:#b7cde0;background:#0b2943;border-right:3px solid #35cde9;padding:10px;border-radius:8px;line-height:1.8}
+#player{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+#status{padding:10px;margin-top:9px;background:#061321;border:1px solid #29425c;border-radius:9px;font-size:13px;line-height:1.7}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.channel{padding:11px;background:#0c2b49;border:1px solid #20547a;border-radius:12px}
+.channel strong{display:block}.channel small{display:block;color:#a8bfd4;margin:4px 0 9px}
+.channel button{width:100%;background:#0873a8}.actions{display:flex;gap:8px;margin-top:9px}.actions>*{flex:1;text-align:center;text-decoration:none}
+a{color:#5edcf3}.muted{color:#91abc2;font-size:11px;line-height:1.7}
+@media(max-width:520px){.grid,.channels{grid-template-columns:1fr}h1{font-size:22px}.actions{flex-direction:column}}
 </style>
 </head>
 <body>
-<header><span class="kicker">SHARAF TV · TEST LAB</span><h1>اختبار تشغيل تلفزيون شرف</h1><p>صفحة اختبار مستقلة عن المنصة والسينما. اختر قناة واحدة وانتظر نتيجة الاتصال والصورة والصوت. لا تعتبر القناة ناجحة إلا بعد ظهور الصورة وسماع الصوت.</p></header>
-<section class="screen">
-<video id="player" controls playsinline preload="none"></video>
-<div id="status" role="status" aria-live="polite">لم يتم اختيار قناة. ابدأ بفرانس 24 ثم اختبر DW.</div>
-<div class="actions"><button id="stop">إيقاف البث</button><a id="official" class="action" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح المصدر الرسمي</a></div>
+<header><span class="kicker">SHARAF TV · GLOBAL SATELLITE DIRECTORY</span><h1>تلفزيون شرف</h1><p>دليل أقمار البث التلفزيوني حول العالم، مع مشغّل داخلي للقنوات التي ثبت توفر بثها الإلكتروني. اختر القمر لاستعراض معلوماته وروابط دليل الترددات.</p></header>
+<nav><button class="active" data-tab="satellites">دليل الأقمار</button><button data-tab="live">القنوات المباشرة</button></nav>
+<section id="satellites" class="panel">
+<h2>الأقمار ومواقعها المدارية</h2>
+<div class="notice">هذا الدليل يجمع مواقع الأقمار التلفزيونية المعروفة، لكنه لا يحوّل إشارة القمر الصناعي إلى بث إنترنت. تشغيل أي قناة داخل التطبيق يتطلب رابط بث إلكتروني منشوراً ومتاحاً. القنوات المشفرة أو التي لا تملك بثاً إلكترونياً عاماً لن تعمل داخل المشغّل.</div>
+<label for="search">ابحث عن قمر أو موقع مداري</label><input id="search" placeholder="مثال: نايلسات، هوت بيرد، 13E، أموس">
+<label for="region">المنطقة</label><select id="region"><option value="all">كل المناطق</option><option value="mena">الشرق الأوسط وشمال أفريقيا</option><option value="europe">أوروبا</option><option value="asia">آسيا</option><option value="global">أفريقيا والأمريكيتان ومناطق أخرى</option></select>
+<div id="satList" class="grid"></div>
+<p class="muted">مرجع معلومات الأقمار: <a href="https://satlex.net/en/satellite" target="_blank" rel="noopener">SatLex</a> · بيانات مواقع وترددات وقنوات: <a href="https://tardod.com/" target="_blank" rel="noopener">TARDOD</a> · <a href="https://www.satfrq.com/en/satlist" target="_blank" rel="noopener">SAT FRQ</a>. تختلف حزم التغطية والترددات والقنوات حسب البلد وتتغير دورياً.</p>
 </section>
+<section id="live" class="panel" hidden>
+<h2>القنوات التي اختُبرت للبث عبر الإنترنت</h2>
+<div class="notice">القناتان أدناه هما قناتا الاختبار اللتان أبلغت عن نجاح تشغيلهما. لا نضع أي قناة أخرى على أنها تعمل قبل اختبار الصورة والصوت فعلياً.</div>
+<video id="player" controls playsinline preload="none"></video><div id="status" role="status" aria-live="polite">اختر قناة لبدء التشغيل.</div>
+<div class="actions"><button id="stop">إيقاف البث</button><a id="official" href="#" target="_blank" rel="noopener" hidden>الموقع الرسمي</a></div>
 <div class="channels">
-<button data-id="fr24">فرانس 24 العربية<small>HLS مباشر · ثلاثة مسارات اختبار رسمية متتابعة</small></button>
-<button data-id="dw">DW عربية<small>HLS مباشر · المصدر المنشور في طلب #61</small></button>
+<div class="channel"><strong>فرانس 24 العربية</strong><small>بث مباشر عبر الإنترنت · مصدر رسمي</small><button data-id="fr24">تشغيل فرانس 24</button></div>
+<div class="channel"><strong>DW العربية</strong><small>بث مباشر عبر الإنترنت · مصدر رسمي</small><button data-id="dw">تشغيل DW العربية</button></div>
 </div>
-<p class="note">ملاحظة: قد يرفض الناشر التشغيل داخل متصفح الهاتف بسبب CORS أو الحجب الجغرافي أو تغيير رابط البث. عندها نسجل القناة على أنها غير قابلة للتشغيل الداخلي حالياً، ولا ندّعي نجاحها.</p>
+<p class="muted">قد تختلف قابلية التشغيل حسب الدولة والمتصفح وسياسة الناشر. نجاح تحميل الفيديو لا يكفي وحده؛ يجب التأكد من الصورة والصوت.</p>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
 <script>
 (()=>{
-const channels={
-fr24:{name:"فرانس 24 العربية",urls:["https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8","https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8","https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8"],site:"https://www.france24.com/ar/live"},
-dw:{name:"DW عربية",urls:["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"],site:"https://www.dw.com/ar/live-tv/s-100825"}
-};
-const video=document.getElementById("player"),status=document.getElementById("status"),official=document.getElementById("official");
-let hls=null,attempt=0;
-function report(message,error=false){status.textContent=message;status.classList.toggle("error",error);}
-function stop(){attempt++;if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute("src");video.load();document.querySelectorAll("[data-id]").forEach(b=>b.classList.remove("active"));}
-async function play(id){
-const channel=channels[id];if(!channel)return;stop();const token=++attempt;
-document.querySelector('[data-id="'+id+'"]').classList.add("active");
-official.href=channel.site;official.hidden=false;
-let sourceIndex=0;
-const sources=channel.urls;
-function loadSource(){
- if(token!==attempt)return;
- const url=sources[sourceIndex];
- report("جارٍ تجربة مصدر "+(sourceIndex+1)+" من "+sources.length+" لـ "+channel.name+"…");
- video.onplaying=()=>{if(token===attempt)report("بدأ التشغيل من المصدر "+(sourceIndex+1)+". تحقق من ظهور الصورة وسماع الصوت.");};
- video.onloadeddata=()=>{if(token===attempt)report("وصلت بيانات الفيديو من المصدر "+(sourceIndex+1)+". تحقق من الصورة والصوت.");};
- video.onerror=()=>{if(token===attempt)fallback("تعذر تحميل الفيديو من هذا المصدر.");};
- if(window.Hls&&Hls.isSupported()){
-   if(hls){hls.destroy();hls=null;}
-   hls=new Hls({enableWorker:true,lowLatencyMode:false});
-   hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===attempt){report("تم تحميل قائمة البث من المصدر "+(sourceIndex+1)+". جارٍ بدء التشغيل…");video.play().catch(()=>report("تم تحميل البث؛ اضغط زر التشغيل داخل الفيديو."));}});
-   hls.on(Hls.Events.ERROR,(_e,data)=>{
-     if(token!==attempt||!data.fatal)return;
-     fallback("تعذر تحميل قائمة البث ("+(data.details||data.type)+").");
-   });
-   hls.loadSource(url);hls.attachMedia(video);
- }else if(video.canPlayType("application/vnd.apple.mpegurl")){
-   video.src=url;video.load();video.play().catch(()=>{});
- }else{report("هذا المتصفح لا يدعم HLS في وضع التشغيل الحالي.",true);}
-}
-function fallback(reason){
- if(token!==attempt)return;
- if(hls){hls.destroy();hls=null;}
- sourceIndex++;
- if(sourceIndex<sources.length){report(reason+" سنجرب رابطاً رسمياً بديلاً…",true);loadSource();}
- else report(reason+" فشلت جميع روابط الاختبار المتاحة. استخدم المصدر الرسمي.",true);
-}
-loadSource();
-}
-document.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>play(b.dataset.id)));
-document.getElementById("stop").addEventListener("click",()=>{stop();official.hidden=true;report("تم إيقاف البث.");});
+const satellites=[
+["نايلسات 201 / 301 + Eutelsat 7 West A","7° غرب","mena","حزمة عربية واسعة؛ نايلسات/يوتلسات غرب 7"],
+["Eutelsat 8 West B","8° غرب","mena","باقات تلفزيونية للشرق الأوسط وشمال أفريقيا"],
+["Astra 4A / SES-5 (الاسم التاريخي Sirius)","4.8° شرق","europe","سيروس اسم تاريخي؛ الموقع يعرف اليوم أساساً بـ Astra 4A / SES-5"],
+["Eutelsat 7C","7° شرق","europe","بث تلفزيوني أوروبي وأفريقي"],
+["Eutelsat 9B","9° شرق","europe","حزم تلفزيونية أوروبية"],
+["Eutelsat 10B","10° شرق","europe","خدمات بث واتصالات"],
+["Hot Bird 13F / 13G","13° شرق","europe","من أهم مواقع البث التلفزيوني الأوروبي والعربي"],
+["Eutelsat 16A / 16D","16° شرق","europe","قنوات أوروبا الوسطى والبلقان"],
+["Amos 17","17° شرق","mena","قمر اتصالات وبث لأفريقيا والشرق الأوسط؛ هذا هو إدراج Amos الحالي في الدليل"],
+["Astra 1P / 1N","19.2° شرق","europe","موقع Astra الأوروبي الرئيسي"],
+["Arabsat Badr 7 / Badr 8","26° شرق","mena","عربسات بدر؛ قنوات عربية وإقليمية"],
+["Es'hail 1 / 2","25.5°–26° شرق","mena","سهيل سات؛ خدمات تلفزيونية وقطرية"],
+["Astra 2E / 2F / 2G","28.2° شرق","europe","باقات المملكة المتحدة وأيرلندا وأوروبا"],
+["Eutelsat 36C / 36D","36° شرق","mena","تغطيات أوروبا وروسيا وأفريقيا"],
+["Hellas Sat 3 / 4","39° شرق","europe","موقع هيلّاس سات؛ مشغلها ضمن مجموعة عربسات"],
+["Türksat 3A / 4A / 5B / 6A","42° شرق","asia","قنوات تركية وإقليمية"],
+["Azerspace 1 / 2","46° شرق","asia","خدمات بث لمنطقة أوراسيا"],
+["Yahsat Al Yah 1","52.5° شرق","mena","ياه سات؛ حزم إقليمية"],
+["TürkmenÄlem / MonacoSat","52° شرق","asia","قنوات وخدمات آسيا الوسطى والشرق الأوسط"],
+["Express AM6 / AM7","53°–40° شرق","asia","أقمار روسية؛ الموقع يختلف بحسب القمر"],
+["Intelsat 20 / 39","68.5° / 62° شرق","asia","تغطيات جنوب آسيا وأفريقيا"],
+["Eutelsat 70B","70.5° شرق","asia","خدمات اتصالات وبث إقليمية"],
+["NSS 12","57° شرق","asia","تغطيات آسيا والشرق الأوسط"],
+["Eutelsat 5 West B","5° غرب","europe","باقات فرنسية وأوروبية"],
+["Hispasat 30W-5 / 30W-6","30° غرب","global","تغطية أوروبا والأمريكيتين"],
+["SES-6","40.5° غرب","global","أمريكا اللاتينية والأطلسي"]
+];
+const list=document.getElementById("satList"),search=document.getElementById("search"),region=document.getElementById("region");
+function render(){const q=search.value.trim().toLowerCase(),r=region.value;const rows=satellites.filter(s=>(r==="all"||s[2]===r)&&s.join(" ").toLowerCase().includes(q));list.innerHTML=rows.map(s=>'<article class="sat"><strong>'+s[0]+'</strong><small>الموقع المداري: '+s[1]+'</small><small>'+s[3]+'</small><span class="pill">دليل القمر · ليس رابط بث</span></article>').join("")||'<p class="muted">لا توجد نتائج مطابقة.</p>'}
+search.addEventListener("input",render);region.addEventListener("change",render);render();
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section.panel").forEach(p=>p.hidden=p.id!==b.dataset.tab)}));
+const channels={fr24:{name:"فرانس 24 العربية",urls:["https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8","https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8","https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8"],site:"https://www.france24.com/ar/live"},dw:{name:"DW العربية",urls:["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"],site:"https://www.dw.com/ar/live-tv/s-100825"}};
+const video=document.getElementById("player"),status=document.getElementById("status"),official=document.getElementById("official");let hls=null,token=0;
+function report(t,error=false){status.textContent=t;status.style.borderColor=error?"#a43d49":"#29425c";status.style.color=error?"#ff9da5":"#eff7ff"}
+function stop(){token++;if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute("src");video.load();document.querySelectorAll(".channel button").forEach(b=>b.disabled=false)}
+function play(id){const c=channels[id];if(!c)return;stop();const mine=++token;official.href=c.site;official.hidden=false;let n=0;
+function load(){if(mine!==token)return;report("جارٍ الاتصال بـ "+c.name+"، المصدر "+(n+1)+" من "+c.urls.length);
+video.onplaying=()=>{if(mine===token)report("بدأ البث. تحقق من ظهور الصورة وسماع الصوت.")};
+video.onerror=()=>fallback("تعذر تحميل الفيديو.");
+if(window.Hls&&Hls.isSupported()){if(hls)hls.destroy();hls=new Hls({enableWorker:true,lowLatencyMode:false});hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(mine===token)video.play().catch(()=>report("تم تحميل البث؛ اضغط تشغيل داخل الفيديو."))});hls.on(Hls.Events.ERROR,(_e,d)=>{if(mine===token&&d.fatal)fallback("خطأ بث: "+(d.details||d.type))});hls.loadSource(c.urls[n]);hls.attachMedia(video)}
+else if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=c.urls[n];video.load();video.play().catch(()=>{})}
+else report("المتصفح لا يدعم تشغيل HLS هنا.",true)}
+function fallback(msg){if(mine!==token)return;if(hls){hls.destroy();hls=null}n++;if(n<c.urls.length)load();else report(msg+" لم يعمل أي مصدر متاح؛ افتح الموقع الرسمي.",true)}
+load()}
+document.querySelectorAll(".channel button").forEach(b=>b.addEventListener("click",()=>play(b.dataset.id)));
+document.getElementById("stop").addEventListener("click",()=>{stop();official.hidden=true;report("تم إيقاف البث.")});
 window.addEventListener("pagehide",stop);
 })();
 </script>
