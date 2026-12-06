@@ -1,2 +1,2 @@
-v175
-Sharaf Cinema temporarily removed from navigation and active page markup for a clean rebuild. Legacy source files retained as reference; Sharaf Television development remains independent. No other platform sections intentionally changed.
+v176
+Sharaf Television added as an independent platform section with satellite directory for Nilesat/Eutelsat 7W, Arabsat/Badr 26E, Hot Bird 13E, Astra 19.2E, Amos 4W, Hellas Sat 39E and Astra 4A/Sirius 4.8E. Includes official frequency database links, searchable channel guide, favorites, local custom HLS/MP4 entries, and internal playback for France 24 Arabic and DW Arabic streams previously tested by the user. Sharaf Cinema remains removed from active navigation and page markup; legacy source files are retained for a future rebuild. Other platform sections are not intentionally modified.
