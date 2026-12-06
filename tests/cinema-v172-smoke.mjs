@@ -13,7 +13,7 @@ try {
   await page.goto('http://127.0.0.1:4173/index.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.evaluate(() => document.querySelector('#cinema')?.classList.add('active'));
 
-  await page.waitForFunction(() => document.querySelectorAll('#cinemaResults .cinema-card').length >= 5, { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelectorAll('#cinemaResults .cinema-card').length >= 5, undefined, { timeout: 20000 });
   const filmCards = await page.locator('#cinemaResults .cinema-card').count();
   assert.ok(filmCards >= 5, `expected at least 5 initial cinema cards, got ${filmCards}`);
 
