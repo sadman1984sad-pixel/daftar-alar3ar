@@ -14,6 +14,7 @@
 #television .stv-screen,#television .stv-list{min-width:0;border:1px solid #343b49;border-radius:15px;background:#0b0e15;padding:10px}
 #television .stv-video-stage{aspect-ratio:16/9;background:#000;border-radius:11px;overflow:hidden;position:relative}
 #television .stv-video-stage video,#television .stv-video-stage iframe{width:100%;height:100%;display:block;background:#000;border:0}
+#television [hidden]{display:none!important}
 #television .stv-status{font-size:12px;line-height:1.8;color:#c4c8d2;padding:10px;margin:8px 0;background:#111723;border-radius:10px}
 #television .stv-status.error{color:#ff9aa2;border:1px solid #74313c}
 #television .stv-now{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px}
