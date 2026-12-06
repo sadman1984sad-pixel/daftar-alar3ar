@@ -1,0 +1,60 @@
+#television.panel{background:#070b13!important;color:#eef4fb!important;padding:0!important;overflow:hidden}
+#television .stv2-app{margin:0 auto;padding:12px;max-width:980px;background:linear-gradient(180deg,#0b1424,#080d16);min-height:75vh;color:#eef4fb}
+#television .stv2-header{display:flex;justify-content:space-between;align-items:center;padding:20px;border:1px solid #263d58;border-radius:20px;background:radial-gradient(circle at 15% 0,#24476b,#101c31 58%,#101522);box-shadow:0 12px 30px #0005}
+#television .stv2-eyebrow{font-size:10px;letter-spacing:2px;color:#75d8ec;font-weight:800}
+#television .stv2-header h2{font-size:28px;margin:9px 0 3px;color:#fff}
+#television .stv2-header p{margin:0;color:#b8c9dc;font-size:13px}
+#television .stv2-header-mark{width:62px;height:62px;border:2px solid #75d8ec;border-radius:18px;display:grid;place-content:center;text-align:center;font-size:23px;font-weight:900;color:#fff;background:#071528}
+#television .stv2-header-mark small{font-size:10px;color:#75d8ec}
+#television .stv2-tabs,#television .stv2-source-tabs{display:flex;gap:7px;overflow:auto;padding:12px 0;scrollbar-width:none}
+#television .stv2-tabs button,#television .stv2-source-tabs button{flex:0 0 auto;border:1px solid #31445a;background:#172337;color:#cbd9e8;padding:11px 15px;border-radius:13px;font-weight:700}
+#television .stv2-tabs button.active,#television .stv2-source-tabs button.active{background:#a51e3a;border-color:#e35a72;color:#fff}
+#television .stv2-player-card,#television .stv2-source-box,#television .stv2-channel-area,#television .stv2-manage{border:1px solid #293d55;border-radius:18px;background:#111c2c;padding:12px;margin:10px 0 14px}
+#television .stv2-player-top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-bottom:10px}
+#television .stv2-live-dot{width:9px;height:9px;border-radius:50%;background:#ff435e;box-shadow:0 0 12px #ff435e}
+#television .stv2-player-top button,#television .stv2-player-tools button,#television .stv2-section-head>button,#television #stv2-toggle-source,#television #stv2-refresh{margin-inline-start:auto;border:1px solid #3c526a;background:#1a2a40;color:#dcecff;border-radius:10px;padding:8px 11px}
+#television .stv2-video-wrap{position:relative;background:#000;aspect-ratio:16/9;border-radius:13px;overflow:hidden}
+#television #stv2-video{width:100%;height:100%;object-fit:contain;background:#000}
+#television .stv2-player-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 35%,#1b3858,#05080e 70%);color:#eaf6ff}
+#television .stv2-player-empty[hidden]{display:none}
+#television .stv2-player-empty span{font-size:38px;color:#75d8ec}
+#television .stv2-player-empty small{color:#9eb3c9}
+#television .stv2-player-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;color:#9eb4ca;font-size:11px}
+#television .stv2-status{padding:10px 12px;border-radius:12px;background:#112d3b;border:1px solid #24546a;color:#a8e8f4;font-size:12px;line-height:1.7;margin:12px 0}
+#television .stv2-status.is-error{background:#351b25;border-color:#874153;color:#ffc2cb}
+#television .stv2-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#television .stv2-section-head h3{margin:0;font-size:17px;color:#fff}
+#television .stv2-section-head p{margin:4px 0 0;font-size:11px;color:#91a7be}
+#television .stv2-source-form{display:grid;gap:10px}
+#television .stv2-source-form[hidden]{display:none}
+#television .stv2-source-form label{display:grid;gap:6px;color:#cbd9e8;font-size:12px}
+#television .stv2-source-form input:not([type=checkbox]),#television .stv2-filter-row input,#television .stv2-filter-row select{width:100%;min-width:0;background:#081729;color:#fff;border:1px solid #315675;border-radius:12px;padding:13px;font-size:14px;outline:none}
+#television .stv2-source-form input:focus,#television .stv2-filter-row input:focus{border-color:#69d5ec;box-shadow:0 0 0 2px #69d5ec22}
+#television .stv2-two-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#television .stv2-source-form .stv2-primary{border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#a51e3a,#d53c59);color:#fff;font-weight:800;font-size:14px}
+#television .stv2-file-pick{border:1px dashed #52728d;padding:12px;border-radius:12px}
+#television .stv2-check{display:flex!important;align-items:center;gap:8px!important}
+#television .stv2-source-form small,#television .stv2-privacy-note{font-size:10px;color:#8da5bc;line-height:1.7}
+#television .stv2-filter-row{display:grid;grid-template-columns:1fr minmax(120px,190px);gap:8px;margin:12px 0}
+#television .stv2-group-chips{display:flex;gap:7px;overflow:auto;padding:0 0 10px;scrollbar-width:thin}
+#television .stv2-group-chips button{white-space:nowrap;border:1px solid #344d68;border-radius:20px;padding:7px 12px;background:#17283d;color:#cbd9e8;font-size:11px}
+#television .stv2-group-chips button.active{background:#174d66;border-color:#4bc3dc;color:#fff}
+#television .stv2-channel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#television .stv2-channel{display:flex;align-items:center;min-width:0;background:#18263a;border:1px solid #2b425d;border-radius:13px;overflow:hidden}
+#television .stv2-channel-play{display:flex;align-items:center;gap:10px;min-width:0;flex:1;padding:10px;border:0;background:transparent;color:#fff;text-align:right}
+#television .stv2-channel-logo{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:#0a1728;display:grid;place-items:center;overflow:hidden;color:#76d6e8}
+#television .stv2-channel-logo img{width:100%;height:100%;object-fit:contain}
+#television .stv2-channel-info{display:grid;min-width:0;gap:4px}
+#television .stv2-channel-info strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#television .stv2-channel-info small{font-size:10px;color:#93aac2}
+#television .stv2-play-icon{margin-inline-start:auto;color:#75d8ec;font-size:17px}
+#television .stv2-fav{align-self:stretch;border:0;border-inline-start:1px solid #2b425d;background:#101b2a;color:#8095a9;padding:0 12px;font-size:18px}
+#television .stv2-fav.active{color:#ffc85c}
+#television .stv2-empty{grid-column:1/-1;padding:25px 12px;text-align:center;color:#8fa5bc;background:#0d1725;border:1px dashed #30465e;border-radius:13px;font-size:12px}
+#television .stv2-playlist-list{display:grid;gap:8px}
+#television .stv2-playlist{display:flex;align-items:center;gap:8px;border:1px solid #2d435c;border-radius:12px;padding:8px;background:#162438}
+#television .stv2-playlist>button:first-child{display:grid;gap:4px;flex:1;text-align:right;border:0;background:transparent;color:#fff}
+#television .stv2-playlist small{color:#91a8c0}
+#television .stv2-delete-list{border:1px solid #744050;background:#321b26;color:#ffb5c2;border-radius:9px;padding:8px}
+#television .stv2-footer{text-align:center;color:#72879d;font-size:10px;line-height:1.7;padding:12px}
+@media(max-width:560px){#television .stv2-app{padding:9px}#television .stv2-header{padding:15px}#television .stv2-header h2{font-size:24px}#television .stv2-channel-list{grid-template-columns:1fr}#television .stv2-filter-row{grid-template-columns:1fr}#television .stv2-player-tools{align-items:flex-start}#television .stv2-two-fields{grid-template-columns:1fr}}
