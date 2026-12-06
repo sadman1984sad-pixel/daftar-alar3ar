@@ -6,7 +6,7 @@ const pane=document.createElement('section');pane.className='stv-pane';pane.id='
 pane.innerHTML=`
 <div class="stv-section-title"><h3>القنوات الفضائية والبث المباشر</h3><p>اختر القمر ثم القناة؛ المشغل يعمل داخل تلفزيون شرف</p></div>
 <div class="stv-sat-warning"><strong>تنبيه الدقة:</strong> بيانات القمر والتردد تثبت وجود القناة فضائياً، أما رابط HLS فهو بث الإنترنت الرسمي/المتاح للناشر. لا يمكن تحويل تردد DVB إلى رابط إنترنت من دون جهاز استقبال وبوابة بث. لا نعرض قناة على قمر إلا إذا وُجد سجل نقل فضائي موثق.</div>
-<div class="stv-sat-grid" id="stv186-sat-grid"></div>
+<div class="stv-sat-grid" id="stv186-sat-grid"><button type="button" class="stv186-sat active" data-sat="nilesat"><strong>نايل سات</strong><small>7° غرباً — عرض القنوات والترددات</small></button></div>
 <div class="stv186-selected"><div><strong id="stv186-sat-name">اختر قمراً صناعياً</strong><small id="stv186-sat-info">ستظهر القنوات المؤكدة وتردداتها هنا</small></div><a id="stv186-sat-directory" target="_blank" rel="noopener noreferrer" hidden>قائمة القمر والترددات ↗</a></div>
 <div class="stv186-directory-tools"><input id="stv186-search" type="search" placeholder="ابحث عن قناة نايل سات أو ترددها"><span id="stv186-count" aria-live="polite"></span></div><div class="stv186-channels" id="stv186-channels"></div>
 <div class="stv186-player">
@@ -39,6 +39,7 @@ function renderSatelliteChannels(id){const q=($('stv186-search')?.value||'').tri
 $('stv186-search').addEventListener('input',()=>renderSatelliteChannels('nilesat'));
 $('stv186-sat-grid').innerHTML=sats.map(s=>'<button type="button" class="stv186-sat" data-sat="'+s.id+'"><strong>'+esc(s.name)+'</strong><small>'+esc(s.orbit)+'</small></button>').join('');
 $('stv186-sat-grid').querySelectorAll('[data-sat]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#stv186-sat-grid [data-sat]').forEach(x=>x.classList.toggle('active',x===b));choose(b.dataset.sat);}));
+choose('nilesat');
 $('stv186-stop').addEventListener('click',()=>{stop();status('تم إيقاف البث.');});
 tab.addEventListener('click',()=>{root.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===tab));root.querySelectorAll('.stv-pane').forEach(p=>p.hidden=p!==pane);});
 const online=document.createElement('button');online.type='button';online.className='stv186-online';online.textContent='قنوات بث الإنترنت (غير مرتبطة بقمر)';online.addEventListener('click',()=>{$('stv186-sat-name').textContent='قنوات الإنترنت العالمية';$('stv186-sat-info').textContent='هذه القنوات لها بث إنترنت، ولا ننسبها إلى قمر دون دليل نقل فضائي.';$('stv186-sat-directory').hidden=true;$('stv186-channels').innerHTML=channels.filter(c=>c.sat==='online').map(c=>'<button type="button" class="stv186-channel" data-channel="'+c.id+'"><strong>'+esc(c.name)+'</strong><small>'+esc(c.frequency)+'</small><em>'+esc(c.proof)+'</em><span>▶ تشغيل داخل شرف</span></button>').join('');$('stv186-channels').querySelectorAll('[data-channel]').forEach(b=>b.addEventListener('click',()=>play(channels.find(c=>c.id===b.dataset.channel))));});$('stv186-sat-grid').after(online);
