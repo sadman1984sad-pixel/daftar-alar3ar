@@ -31,7 +31,7 @@ try {
     const video = document.querySelector('#cinemaTVVideo');
     return (video && video.readyState >= 2 && video.currentTime > 0) ||
       (document.querySelector('#cinemaTVStatus')?.textContent || '').startsWith('تعذر');
-  }, { timeout: 30000 });
+  }, undefined, { timeout: 30000 });
   const liveStatus = await page.locator('#cinemaTVStatus').textContent();
   const liveVideo = await page.locator('#cinemaTVVideo').evaluate(v => ({
     readyState: v.readyState,
