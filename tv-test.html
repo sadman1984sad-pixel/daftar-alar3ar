@@ -32,7 +32,7 @@ small{color:#aeb4c2;display:block;font-weight:400;margin-top:4px}
 <div class="actions"><button id="stop">إيقاف البث</button><a id="official" class="action" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح المصدر الرسمي</a></div>
 </section>
 <div class="channels">
-<button data-id="fr24">فرانس 24 العربية<small>HLS مباشر · المصدر المنشور في طلب #61</small></button>
+<button data-id="fr24">فرانس 24 العربية<small>HLS مباشر · ثلاثة مسارات اختبار رسمية متتابعة</small></button>
 <button data-id="dw">DW عربية<small>HLS مباشر · المصدر المنشور في طلب #61</small></button>
 </div>
 <p class="note">ملاحظة: قد يرفض الناشر التشغيل داخل متصفح الهاتف بسبب CORS أو الحجب الجغرافي أو تغيير رابط البث. عندها نسجل القناة على أنها غير قابلة للتشغيل الداخلي حالياً، ولا ندّعي نجاحها.</p>
@@ -40,31 +40,47 @@ small{color:#aeb4c2;display:block;font-weight:400;margin-top:4px}
 <script>
 (()=>{
 const channels={
-fr24:{name:"فرانس 24 العربية",url:"https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8",site:"https://www.france24.com/ar/live"},
-dw:{name:"DW عربية",url:"https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",site:"https://www.dw.com/ar/live-tv/s-100825"}
+fr24:{name:"فرانس 24 العربية",urls:["https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8","https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8","https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8"],site:"https://www.france24.com/ar/live"},
+dw:{name:"DW عربية",urls:["https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"],site:"https://www.dw.com/ar/live-tv/s-100825"}
 };
 const video=document.getElementById("player"),status=document.getElementById("status"),official=document.getElementById("official");
 let hls=null,attempt=0;
 function report(message,error=false){status.textContent=message;status.classList.toggle("error",error);}
 function stop(){attempt++;if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute("src");video.load();document.querySelectorAll("[data-id]").forEach(b=>b.classList.remove("active"));}
 async function play(id){
-const c=channels[id];if(!c)return;stop();const token=++attempt;
+const channel=channels[id];if(!channel)return;stop();const token=++attempt;
 document.querySelector('[data-id="'+id+'"]').classList.add("active");
-official.href=c.site;official.hidden=false;
-report("جارٍ الاتصال بـ "+c.name+"…");
-video.onplaying=()=>{if(token===attempt)report("بدأ التشغيل: ظهرت إشارة تشغيل الفيديو. تحقق الآن من الصورة والصوت.");};
-video.onloadeddata=()=>{if(token===attempt)report("وصلت بيانات الفيديو. انتظر ظهور الصورة وتأكد من الصوت.");};
-video.onerror=()=>{if(token===attempt)report("فشل عنصر الفيديو في قراءة البث. قد يكون الرابط متوقفاً أو محجوباً أو لا يسمح بالتشغيل داخل المتصفح.",true);};
-try{
-if(window.Hls&&Hls.isSupported()){
-hls=new Hls({enableWorker:true,lowLatencyMode:false});
-hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===attempt)report("تم تحميل قائمة البث بنجاح. جارٍ بدء التشغيل…");});
-hls.on(Hls.Events.ERROR,(_e,data)=>{if(token!==attempt||!data.fatal)return;report("خطأ بث HLS ("+data.type+"): "+(data.details||"خطأ غير محدد")+". راجع المصدر الرسمي.",true);});
-hls.loadSource(c.url);hls.attachMedia(video);
-}else if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=c.url;video.load();}
-else{throw new Error("المتصفح لا يدعم HLS في هذا الوضع");}
-try{await video.play();}catch(e){if(token===attempt)report("تم تحميل المصدر؛ اضغط زر التشغيل داخل الفيديو. "+(e.message||""),true);}
-}catch(e){if(token===attempt)report("تعذر بدء الاختبار: "+e.message,true);}
+official.href=channel.site;official.hidden=false;
+let sourceIndex=0;
+const sources=channel.urls;
+function loadSource(){
+ if(token!==attempt)return;
+ const url=sources[sourceIndex];
+ report("جارٍ تجربة مصدر "+(sourceIndex+1)+" من "+sources.length+" لـ "+channel.name+"…");
+ video.onplaying=()=>{if(token===attempt)report("بدأ التشغيل من المصدر "+(sourceIndex+1)+". تحقق من ظهور الصورة وسماع الصوت.");};
+ video.onloadeddata=()=>{if(token===attempt)report("وصلت بيانات الفيديو من المصدر "+(sourceIndex+1)+". تحقق من الصورة والصوت.");};
+ video.onerror=()=>{if(token===attempt)fallback("تعذر تحميل الفيديو من هذا المصدر.");};
+ if(window.Hls&&Hls.isSupported()){
+   if(hls){hls.destroy();hls=null;}
+   hls=new Hls({enableWorker:true,lowLatencyMode:false});
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===attempt){report("تم تحميل قائمة البث من المصدر "+(sourceIndex+1)+". جارٍ بدء التشغيل…");video.play().catch(()=>report("تم تحميل البث؛ اضغط زر التشغيل داخل الفيديو."));}});
+   hls.on(Hls.Events.ERROR,(_e,data)=>{
+     if(token!==attempt||!data.fatal)return;
+     fallback("تعذر تحميل قائمة البث ("+(data.details||data.type)+").");
+   });
+   hls.loadSource(url);hls.attachMedia(video);
+ }else if(video.canPlayType("application/vnd.apple.mpegurl")){
+   video.src=url;video.load();video.play().catch(()=>{});
+ }else{report("هذا المتصفح لا يدعم HLS في وضع التشغيل الحالي.",true);}
+}
+function fallback(reason){
+ if(token!==attempt)return;
+ if(hls){hls.destroy();hls=null;}
+ sourceIndex++;
+ if(sourceIndex<sources.length){report(reason+" سنجرب رابطاً رسمياً بديلاً…",true);loadSource();}
+ else report(reason+" فشلت جميع روابط الاختبار المتاحة. استخدم المصدر الرسمي.",true);
+}
+loadSource();
 }
 document.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>play(b.dataset.id)));
 document.getElementById("stop").addEventListener("click",()=>{stop();official.hidden=true;report("تم إيقاف البث.");});
