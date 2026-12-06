@@ -6,6 +6,10 @@ on:
       - cinema-rebuild-v172-test
   workflow_dispatch:
 
+concurrency:
+  group: cinema-v172-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
