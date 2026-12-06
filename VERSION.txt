@@ -1,2 +1,2 @@
-v169
-Sharaf Cinema catalogue filters query matching global results; non-embeddable broadcasters open official pages externally. Device playback and network verification still required.
+v174
+Sharaf Television v2: independent multi-channel HLS player with improved loading/error states and official-source fallbacks. Removed the legacy live-TV player from Sharaf Cinema while preserving cinema movie/series navigation. Real-device playback still requires per-channel verification because broadcasters may geo-block, rotate URLs, or restrict browser playback.
