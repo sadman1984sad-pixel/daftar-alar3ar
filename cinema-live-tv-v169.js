@@ -60,7 +60,7 @@
   function playChannel(c){
     if(!c)return;stopPlayer();$('cinemaTVNowTitle').textContent=c.name;$('cinemaTVNowMeta').textContent=c.lang+' · '+c.group;
     const u=safeUrl(c.url);if(!u){status('رابط القناة غير صالح.',true);return;}
-    const frame=$('cinemaTVFrame'),stage=$('cinemaTVStage'),open=$('cinemaTVOpenOfficial');open.href='#';open.hidden=true;
+    const frame=$('cinemaTVFrame'),stage=$('cinemaTVStage'),open=$('cinemaTVOpenOfficial');open.href='#';open.hidden=true;open.style.display='none';
     if(/\.(m3u8|mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){ $('cinemaTVUrl').value=u.href; $('cinemaTVCustomName').value=c.name; playDirect(); return; }
     const id=youtubeId(u.href);
     if(id){frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';stage.dataset.mode='frame';status('مشغل YouTube الرسمي داخل القسم إذا كان التضمين متاحاً.');return;}
@@ -75,7 +75,7 @@
     $('cinemaTVNowTitle').textContent=$('cinemaTVCustomName')?.value.trim()||'بث مباشر';
     $('cinemaTVNowMeta').textContent='مصدر أضافه المستخدم';
     $('cinemaTVOpenOfficial').href='#';
-    $('cinemaTVOpenOfficial').hidden=true;
+    $('cinemaTVOpenOfficial').hidden=true;$('cinemaTVOpenOfficial').style.display='none';
     stage.dataset.mode='video';
     v.onerror=()=>status('تعذر التشغيل. قد يكون المصدر متوقفاً أو يمنع CORS أو لا يدعم المتصفح صيغته.',true);
     const requestPlay=()=>v.play().then(()=>status('بدأ تشغيل البث داخل مشغل سينما شرف.')).catch(()=>status('تم تحميل مصدر البث. اضغط زر التشغيل داخل الفيديو لبدء المشاهدة.'));
