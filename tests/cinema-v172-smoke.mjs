@@ -58,7 +58,7 @@ try {
     title: document.querySelector('#cinemaTVNowTitle')?.textContent || '',
     mode: document.querySelector('#cinemaTVStage')?.dataset.mode || ''
   }));
-  assert.equal(france24.url, 'https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8');
+  assert.equal(france24.url, 'https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8');
   assert.equal(france24.title, 'فرانس 24 العربية — بث مباشر');
   assert.equal(france24.mode, 'video');
 
