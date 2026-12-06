@@ -1,0 +1,21 @@
+Sharaf Platform — Cinema v172 test branch
+Date: 2026-12-06
+Base: main at 1b93c4c6a87cd88af4a6eab62abed1f4e19bda8e
+Scope: Cinema Sharaf and its service-worker asset cache only.
+
+Changes:
+- Start cinemaLoadFeatured() when the main cinema script initializes so the film shelf is populated on first entry.
+- Wait for HLS manifest readiness before requesting playback in the live-TV player.
+- Add fatal HLS error reporting and clearer manual-play fallback messages.
+- Bump service-worker cache namespace to v172 and precache the cinema navigation JS/CSS assets.
+- Update VERSION.txt to v172.
+
+Static checks:
+- JavaScript syntax compilation passed for the existing inline scripts and cinema JS assets before this patch.
+- The edited HLS player source was syntax-checked after patching.
+- GitHub branch isolation: no changes have been merged into main.
+
+Not yet verified:
+- Real network playback of each channel and video source from Android WebView.
+- CORS, geo-availability, codecs, autoplay policy, and subtitle synchronization on the user's device.
+- Full regression testing of all non-cinema platform sections.
