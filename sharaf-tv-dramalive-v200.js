@@ -158,7 +158,7 @@ catch(err){failAll(err.message)}
 
 function switchTab(tab){
 activeTab=tab;root.querySelectorAll('.stv2-tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-if(tab==='mbc'){channels=[...mbcDirectory,...satelliteGuide.filter(c=>/mbc/i.test(c.name||''))];activeGroup='الكل';$('stv2-list-title').textContent='قنوات MBC';$('stv2-search').value=''}
+if(tab==='mbc'){channels=[...mbcDirectory];activeGroup='الكل';$('stv2-list-title').textContent='قنوات MBC';$('stv2-search').value=''}
 else if(tab==='favorites'){channels=allKnownChannels().filter(c=>favorites.includes(c.url));$('stv2-list-title').textContent='القنوات المفضلة'}
 else if(tab==='recent'){channels=recent.map((c,i)=>({...c,id:'recent-'+i}));$('stv2-list-title').textContent='آخر المشاهدة'}
 else if(tab==='playlists'){$('stv2-list-title').textContent='قوائم التشغيل';$('stv2-channel-list').innerHTML='<div class="stv2-empty">اختر قائمة من قسم إدارة قوائمك.</div>';return}
