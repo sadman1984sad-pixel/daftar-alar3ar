@@ -1,2 +1,2 @@
-v175
-Sharaf Cinema temporarily removed from navigation and active page markup for a clean rebuild. Legacy source files retained as reference; Sharaf Television development remains independent. No other platform sections intentionally changed.
+v176
+Sharaf Television independent satellite and frequency directory added. Dedicated tested HLS player for France 24 Arabic and DW Arabic; satellite frequency listings linked to maintained KingOfSat pages. Sharaf Cinema remains temporarily removed for redesign. Satellite channel catalogues and transponders are maintained by the linked directory; only individually verified internet streams are marked tested.
