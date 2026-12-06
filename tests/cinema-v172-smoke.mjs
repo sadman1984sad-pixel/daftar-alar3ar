@@ -33,6 +33,8 @@ try {
   await page.waitForSelector('#cinemaTVChannels [data-tv-play="fr24-ar-live"]', { timeout: 10000 });
 
   // Exercise the same in-app HLS player with a stable public HLS test fixture.
+  const addChannel = page.locator('#cinemaLiveTV details.sh-tv-add');
+  await addChannel.locator('summary').click();
   await page.locator('#cinemaTVCustomName').fill('HLS playback smoke test');
   await page.locator('#cinemaTVUrl').fill('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8');
   await page.locator('#cinemaTVPlayDirect').click();
