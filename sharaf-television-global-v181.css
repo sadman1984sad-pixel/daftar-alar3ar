@@ -1,0 +1,23 @@
+#television .stv-global-intro{border:1px solid #354358;background:#101a2a;border-radius:13px;padding:13px;margin:10px 0;color:#e8edf7}
+#television .stv-global-intro p,#television .stv-note{font-size:11px;line-height:1.8;color:#aeb8c9}
+#television .stv-global-actions{display:flex;flex-wrap:wrap;gap:8px}
+#television .stv-global-actions button,#television .stv-global-actions a,#television .stv-global-stop{border:1px solid #42617e;border-radius:9px;padding:9px 12px;background:#17324c;color:#e6f5ff;text-decoration:none;font:inherit;font-size:11px}
+#television .stv-global-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
+#television .stv-global-filters input,#television .stv-global-filters select{min-width:0;width:100%;padding:11px;border-radius:9px;border:1px solid #3c4658;background:#080d16;color:#fff}
+#television .stv-global-meta{display:flex;justify-content:space-between;gap:8px;color:#a8d5ec;font-size:11px;margin:8px 0}
+#television .stv-global-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+#television .stv-global-player{min-width:0;background:#0a0e16;border:1px solid #343d4d;border-radius:13px;padding:10px}
+#television .stv-global-stage{aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden}
+#television .stv-global-stage video,#television .stv-global-stage iframe{width:100%;height:100%;border:0;display:block;background:#000}
+#television .stv-global-now{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;color:#fff}
+#television .stv-global-now a{color:#9ddcff;font-size:11px}
+#television #stv-global-status{font-size:11px;line-height:1.8;color:#c0c9d6;background:#121a28;padding:9px;border-radius:9px}
+#television #stv-global-status.error{color:#ffabb2}
+#television .stv-global-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:650px;overflow:auto;align-content:start}
+#television .stv-global-channel{display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:4px;min-width:0;padding:10px;border:1px solid #303a4a;border-radius:10px;background:#151d2a;color:#fff}
+#television .stv-global-channel strong{font-size:12px}
+#television .stv-global-channel small,#television .stv-global-channel em{font-size:10px;color:#aeb9ca;font-style:normal}
+#television .stv-global-channel em{color:#a3d6ef}
+#television .stv-global-stop{margin-top:9px}
+@media(max-width:640px){#television .stv-global-filters{grid-template-columns:1fr 1fr}#television .stv-global-filters input{grid-column:1/-1}#television .stv-global-layout{grid-template-columns:1fr}#television .stv-global-results{grid-template-columns:repeat(2,minmax(0,1fr));max-height:420px}}
+@media(max-width:390px){#television .stv-global-results{grid-template-columns:1fr}}

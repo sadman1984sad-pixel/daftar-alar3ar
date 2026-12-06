@@ -1,0 +1,5 @@
+Sharaf Platform — v181
+Sharaf TV global official-stream catalogue
+Base commit: 89e6704ce07e7cc50d30652731f3a10539c718a5
+Backup branch: backup/sharaf-tv-working-2026-12-06
+Development branch: feature/sharaf-tv-global-directory
