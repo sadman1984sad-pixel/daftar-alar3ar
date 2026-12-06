@@ -1,2 +1,2 @@
-v169
-Sharaf Cinema catalogue filters query matching global results; non-embeddable broadcasters open official pages externally. Device playback and network verification still required.
+v175
+Sharaf Cinema temporarily removed from navigation and active page markup for a clean rebuild. Legacy source files retained as reference; Sharaf Television development remains independent. No other platform sections intentionally changed.

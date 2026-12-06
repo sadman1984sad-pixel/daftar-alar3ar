@@ -2077,9 +2077,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 #cinema .cinema-card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
 #cinema .cinema-card button[data-cinema-direct-play]{background:linear-gradient(135deg,#e1bf79,#a47a3f)!important;color:#100d08!important;font-weight:900}
 @media(min-width:700px){#cinema .cinema-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>  <link rel="stylesheet" href="./cinema-live-tv-v169.css?v=169">
-  <script src="./cinema-live-tv-v169.js?v=169" defer></script>
-<link rel="stylesheet" href="./cinema-rebuild-v162.css?v=164">
+</style>
 
 <style id="sharaf-cinema-mobile-hotfix-v166">
 /* Mobile repair: keep subtitle controls full-width and prevent vertical letter wrapping. */
@@ -2126,11 +2124,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
  #cinema .cinema-player-subtitle{width:100%!important;min-width:0!important}
  #cinema .cinema-player-subtitle *{max-width:100%;box-sizing:border-box}
 }
-</style>
-
-<link rel="stylesheet" href="./cinema-global-catalog-v167.css?v=167">\n<script src="./cinema-global-catalog-v170.js?v=170" defer></script>
-<script src="./cinema-open-archive-v171.js?v=171" defer></script>
-<link rel="stylesheet" href="./cinema-open-archive-v171.css?v=171">\n</head>
+</style>\n\n</head>
 <body>
 
 <div id="sharafV104OfflineNotice" role="status" aria-live="polite" hidden>
@@ -2217,7 +2211,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <button type="button" class="side-menu-link" data-tab="telecom">📡 شرف الاتصالات</button>
           <button type="button" class="side-menu-link" data-tab="satellite">🛰️ ترددات الأقمار الصناعية</button>
           <button type="button" class="side-menu-link" data-tab="matches">⚽ المباريات</button>
-          <button type="button" class="side-menu-link" data-tab="cinema">🎬 سينما شرف</button>
+
           <button type="button" class="side-menu-link" data-tab="prayer">🕌 أوقات الصلاة</button>
           <button type="button" class="side-menu-link" data-tab="shamcash">▣ شام كاش</button>
         </div></details>
@@ -2273,7 +2267,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <button type="button" class="dashboard-tile" data-tab="planting"><span>🌱</span><strong>الزراعة والإرشاد</strong><small>مواعيد الزراعة والعناية</small></button>
       <button type="button" class="dashboard-tile" data-tab="services"><span>⚙️</span><strong>أدوات وخدمات</strong><small>حاسبة · تحويلات · QR</small></button>
       <button type="button" class="dashboard-tile" data-tab="more"><span>▦</span><strong>أقسام أخرى</strong><small>المزيد من خدمات شرف</small></button>
-      <button type="button" class="dashboard-tile" data-tab="cinema"><span>🎬</span><strong>سينما شرف</strong><small>الأفلام والمسلسلات العالمية والعربية</small></button>
+
       <button type="button" class="dashboard-tile" data-tab="sharafmap"><span>🗺️</span><strong>خريطة شرف</strong><small>موقعك والمسافات والطرق</small></button>
       <button type="button" class="dashboard-tile" data-tab="humanhistory"><span>🏛️</span><strong>تاريخ شرف</strong><small>الشعوب والحضارات عبر الزمن</small></button>
       <button type="button" class="dashboard-tile" data-tab="religionshistory"><span>🕊️</span><strong>تاريخ الأديان</strong><small>الأديان والأنبياء والفكر الديني</small></button>
@@ -3188,83 +3182,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   <section id="marketplace" class="panel"><div class="card"><h2>🏪 سوق شرف المحلي</h2><p class="hint">دفتر إعلانات تجريبي على هذا الجهاز لعرض المنتجات والخدمات محلياً. ليس سوقاً عاماً ولا يرسل الإعلانات إلى مستخدمين آخرين لعدم وجود خادم أو حسابات بعد.</p><div class="grid2"><div><label>عنوان الإعلان</label><input id="marketTitle" placeholder="مثال: هاتف مستعمل"></div><div><label>التصنيف</label><select id="marketCategory"><option>هواتف وأجهزة</option><option>أثاث ومنزل</option><option>مركبات</option><option>خدمات ومهن</option><option>منتجات متنوعة</option></select></div><div><label>السعر</label><input id="marketPrice" placeholder="السعر والعملة"></div><div><label>المنطقة</label><input id="marketPlace" placeholder="المدينة والحي"></div></div><label>الوصف ووسيلة التواصل</label><textarea id="marketDesc"></textarea><button id="saveMarket">حفظ الإعلان على هذا الجهاز</button><div id="marketRecords" class="news-list"></div></div></section>
 
 
-  <section id="cinema" class="panel">
-    <div class="cinema-hero card cinema-redesign-hero">
-      <div class="cinema-redesign-top"><span class="cinema-brand-mark">SHARAF <b>CINEMA</b></span><span class="cinema-top-tag">عالم من الحكايات</span></div>
-      <div class="cinema-redesign-feature"><div class="cinema-redesign-copy">
-        <span class="cinema-kicker">مرحباً بك في وجهتك السينمائية</span><h2>كل فيلم…<br><em>حكاية تستحق المشاهدة</em></h2>
-        <p class="cinema-hero-lead">اكتشف السينما العربية والعالمية، تصفّح مكتبتك، وشغّل الأعمال المتاحة قانونياً داخل مشغّل سينما شرف.</p>
-        <div class="cinema-hero-pills"><span>🎬 مكتبة أفلام</span><span>📺 مسلسلات</span><span>🌍 محتوى عالمي</span></div>
-        <button type="button" class="cinema-primary-jump" onclick="document.getElementById('cinemaSearch')?.focus();document.getElementById('cinemaSearch')?.scrollIntoView({behavior:'smooth',block:'center'});">⌕ ابدأ استكشاف الأفلام</button>
-      </div><div class="cinema-redesign-art" aria-hidden="true"><div class="cinema-film-orbit orbit-one"></div><div class="cinema-film-orbit orbit-two"></div><div class="cinema-film-reel">▶</div><span class="cinema-art-caption">YOUR PRIVATE<br>MOVIE SPACE</span></div></div>
-      <div class="cinema-redesign-categories" aria-label="تصفح حسب التصنيف"><span>تصفّح حسب النوع</span>
-        <button type="button" data-cinema-pick="">الكل</button><button type="button" data-cinema-pick="Action">أكشن</button><button type="button" data-cinema-pick="Drama">دراما</button><button type="button" data-cinema-pick="Comedy">كوميديا</button><button type="button" data-cinema-pick="Science-Fiction">خيال علمي</button><button type="button" data-cinema-pick="Documentary">وثائقي</button>
-      </div></div>
-    <div class="card cinema-discovery-card">
-      <div class="cinema-discovery-heading"><div><span class="cinema-section-eyebrow">اختر ما يناسب مزاجك</span><h3>اكتشف مكتبة شرف</h3></div><span class="cinema-live-dot">مكتبة مفتوحة</span></div>
-      <div class="section-tools cinema-types" id="cinemaTypeFilters"><button class="active" type="button" data-cinema-type="movie">الأفلام</button><button type="button" data-cinema-type="series">المسلسلات</button><button type="button" data-cinema-type="person">الممثلون والمخرجون</button><button type="button" data-cinema-type="favorites">مكتبتي المفضلة</button></div>
-      <div class="cinema-search-row"><input id="cinemaSearch" type="search" placeholder="ابحث باسم الفيلم أو المسلسل أو الممثل أو المخرج…" autocomplete="off"><button type="button" id="cinemaSearchBtn">بحث</button></div>
-      <div class="cinema-source-hub" aria-label="مصادر سينمائية خارجية">
- <div class="cinema-source-hub-title"><strong>دليل السينما العالمي</strong><span>ابحث في قواعد الأفلام ومنصات المشاهدة</span></div>
- <div class="cinema-source-hub-links">
-  <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB · قاعدة الأفلام</a>
-  <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch · أين تشاهد؟</a>
-  <a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb · معلومات وتقييمات</a>
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube · الإعلانات الرسمية</a>
- </div>
- <p class="hint">هذه روابط لمصادر خارجية مستقلة. توفر الفيلم وخيارات الترجمة والأسعار تختلف حسب البلد والاشتراك.</p>
-</div><div class="cinema-free-library-banner"><strong>مكتبة مجانية مرخّصة</strong> — نعرض الأفلام التي تسمح تراخيصها بإعادة المشاهدة والمشاركة، ونفعّل التشغيل داخل شرف فقط عند التحقق من ملف الفيديو والترخيص. قد لا تتضمن المكتبة أحدث الأفلام التجارية أو المسلسلات المحمية بحقوق البث.</div><div class="cinema-filter-row"><select id="cinemaGenre" aria-label="تصنيف الأفلام"><option value="">كل الأنواع</option><option value="action">حركة ومغامرة</option><option value="drama">دراما</option><option value="comedy">كوميديا</option><option value="thriller">تشويق وغموض</option><option value="science fiction">خيال علمي وفانتازيا</option><option value="romance">رومانسي</option><option value="documentary">وثائقي</option><option value="animation">رسوم متحركة</option><option>Horror</option><option>Family</option><option>Mystery</option><option>History</option><option>Musical</option><option>Adventure</option><option>Noir</option></select><select id="cinemaYear"><option value="">كل السنوات</option><option value="classic">الأفلام الكلاسيكية (قبل 1980)</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option></select></div>
-      <p class="hint" id="cinemaStatus" aria-live="polite">ابحث عن فيلم أو مسلسل أو شخصية سينمائية. تتوفر بيانات الأعمال بحسب تغطية المصادر المفتوحة.</p>
-      <section class="cinema-continue" id="cinemaContinue" hidden aria-label="متابعة المشاهدة"><div class="cinema-continue-copy"><span>▶ متابعة المشاهدة</span><strong id="cinemaContinueTitle"></strong><small id="cinemaContinueMeta">آخر عمل شاهدته</small></div><div class="cinema-continue-actions"><button type="button" id="cinemaContinuePlay">متابعة</button><button type="button" class="secondary" id="cinemaContinueClear">إزالة</button></div></section>
-      <div id="cinemaResults" class="cinema-grid"></div>
-      <div id="cinemaDetails" class="cinema-details" hidden></div>
-      <section class="cinema-player card" aria-labelledby="cinemaPlayerTitle">
-        <h3 id="cinemaPlayerTitle">▶️ مشغّل سينما شرف</h3>
-        <p class="hint">شغّل ملف MP4 من هاتفك، أو أدخل رابط فيديو مباشر من مصدر يملك حق عرضه. لا تستضيف المنصة الأفلام ولا تتجاوز أنظمة الحماية وحقوق البث.</p>
-        <div class="cinema-player-pick">
-          <label for="cinemaLocalVideo">اختيار فيلم من الهاتف (MP4)</label>
-          <input id="cinemaLocalVideo" type="file" accept="video/mp4,video/*">
-        </div>
-        <div class="cinema-player-online">
-          <label for="cinemaVideoUrl">رابط فيديو مباشر عبر الإنترنت (HTTPS)</label>
-          <div class="cinema-search-row"><input id="cinemaVideoUrl" type="url" inputmode="url" placeholder="https://example.com/movie.mp4"><button type="button" id="cinemaPlayUrl">تشغيل الرابط</button></div>
-        </div>
-        <div class="cinema-player-subtitle">
-          <label>الترجمة المصاحبة للفيلم</label>
-          <div class="cinema-search-row"><label for="cinemaSubtitleFile">ملف الترجمة العربية (VTT)</label><input id="cinemaSubtitleFile" type="file" accept=".vtt,text/vtt"></div>
-          <div class="cinema-search-row"><label for="cinemaSubtitleEnglishFile">ملف الترجمة الإنجليزية (VTT)</label><input id="cinemaSubtitleEnglishFile" type="file" accept=".vtt,text/vtt"></div>
-          <div class="cinema-search-row"><label for="cinemaSubtitleSelect">لغة الملفات المحلية</label><select id="cinemaSubtitleSelect" aria-label="اختيار لغة الترجمة المحلية"><option value="off">إيقاف الترجمة المحلية</option><option value="ar">العربية</option><option value="en">English</option></select></div>
-          <div class="cinema-search-row" id="cinemaRemoteSubtitleWrap" hidden><label for="cinemaRemoteSubtitleSelect">ترجمة مرفقة بالمصدر</label><select id="cinemaRemoteSubtitleSelect" aria-label="اختيار ترجمة المصدر"><option value="">بدون ترجمة من المصدر</option></select></div>
-          <p class="hint">يمكنك تحميل ملفات VTT محلية أو اختيار ترجمة VTT/SRT المتاحة مع نسخة الفيلم من المصدر. الترجمة الآلية للصوت غير مفعّلة.</p>
-        </div>
-        <div class="cinema-player-quality">
-          <label for="cinemaQualitySelect">جودة العرض</label>
-          <select id="cinemaQualitySelect" aria-label="اختيار جودة الفيديو"><option value="-1">تلقائية — أفضل جودة متاحة</option></select>
-          <p class="hint" id="cinemaQualityHint">تظهر الجودات التي يوفرها مصدر الفيديو. اختيار الجودة اليدوي متاح مع مصادر HLS الداعمة.</p>
-        </div>
-        <div class="cinema-player-quality" id="cinemaFileQualityWrap" hidden>
-          <label for="cinemaFileQualitySelect">جودة نسخة الفيلم</label>
-          <select id="cinemaFileQualitySelect" aria-label="اختيار نسخة الفيلم"></select>
-          <p class="hint">تظهر هنا نسخ الفيديو المختلفة التي يوفرها المصدر نفسه.</p>
-        </div>
-        <div id="cinemaPlayerStatus" class="hint" aria-live="polite">لم يتم اختيار فيديو بعد.</div>
-        <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata" aria-label="مشغل الفيديو"></video></div>
-        <div class="cinema-player-actions"><button type="button" class="secondary" id="cinemaFullscreen">ملء الشاشة</button><button type="button" class="secondary" id="cinemaForgetProgress">مسح موضع الاستكمال</button></div>
-        <p class="hint">يحفظ المشغّل موضع التوقف على هذا الجهاز عند تشغيل الفيديو وإيقافه. استكمال التشغيل يعتمد على أن يسمح ملف الفيديو أو مصدره بالوصول إليه.</p>
-      </section>
-    </div>
-<section class="card cinema-open-library" id="cinemaOpenLibrary" aria-labelledby="cinemaOpenLibraryTitle">
- <h3 id="cinemaOpenLibraryTitle">🎞️ مكتبة المشاهدة المجانية المرخّصة</h3>
- <p class="hint">ابحث عن أعمال متاحة للعامة أو بترخيص مفتوح من Internet Archive. لا تظهر هنا إلا المواد التي تتضمن بيانات ترخيص واضحة، وقد يختلف توفر التشغيل حسب صيغة الملف وبلدك.</p>
- <div class="cinema-search-row"><input id="cinemaOpenSearch" type="search" placeholder="ابحث عن فيلم كلاسيكي أو وثائقي…"><button type="button" id="cinemaOpenSearchBtn">بحث</button></div>
- <button type="button" id="cinemaTestPlayback" class="secondary">▶ اختبار مشغل شرف بفيلم مجاني مرخّص</button>
- <p class="hint">فيلم الاختبار: Elephants Dream — عمل مفتوح مرخّص، وملف MP4 مباشر موثق في دليل MDN.</p>
- <p class="hint" id="cinemaOpenStatus" aria-live="polite">اكتب كلمة بحث لعرض الأعمال المجانية ذات الترخيص المعلن.</p>
- <div id="cinemaOpenResults" class="cinema-grid"></div>
- <p class="hint">المصدر: Internet Archive. نعرض رابط التشغيل داخل مشغّل شرف عند توفر ملف MP4 وترخيص واضح؛ صفحة المصدر متاحة للتحقق من شروط الاستخدام.</p>
-</section>
-    <div class="card cinema-source-note"><strong>مصادر المكتبة وحقوق المحتوى</strong><p class="hint">تُسترجع بيانات الأفلام من Wikidata وبيانات المسلسلات من TVmaze، والصور من ويكيميديا عند توفرها. لكل عمل روابط للبحث عن المقطع الدعائي الرسمي وطرق المشاهدة المرخصة، مع تضمين كلمات البحث الخاصة بالترجمة أو الدبلجة العربية. نتائج البحث قد تختلف حسب بلدك واشتراكك؛ لا تعرض المنصة روابط مقرصنة ولا تدّعي توفر فيلم قبل التحقق منه لدى مزود الخدمة.</p></div>
-  </section>
+  
 
 </main>
 <footer style="text-align:center;line-height:1.9">منصة شرف — نافذتك إلى العالم<br>جميع الحقوق محفوظة © <span id="copyrightYear"></span><br>تصميم وإنشاء: عبد الرحمن شرف<br>صُنع بعناية لخدمة المستخدمين</footer>
@@ -6027,10 +5945,6 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  }));
 })();
 </script>
-
-
-
-<script src="./cinema-rebuild-v162.js?v=164" defer></script>
 </body>
 </html>
 
