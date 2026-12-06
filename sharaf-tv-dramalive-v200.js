@@ -94,7 +94,7 @@ function stopPlayback(){if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();m
 async function playChannel(c){
 if(!c)return;if(!c.url){status('هذه القناة مدرجة كتردد فضائي ولا يتوفر لها رابط بث إنترنت داخل المشغل.',true);return;}const v=$('stv2-video');stopPlayback();currentChannel=c;channelStates[c.id]='testing';$('stv2-player-empty').hidden=true;$('stv2-playing-label').textContent=c.name;$('stv2-player-status').textContent='جارٍ الاتصال بمصدر البث…';status('جارٍ تشغيل '+c.name+' داخل نافذة تلفزيون شرف…');
 const stateNode=$('stv2-channel-list')?.querySelector('[data-channel-state="'+CSS.escape(c.id)+'"]');if(stateNode){stateNode.textContent='جارٍ الاختبار';stateNode.className='stv2-channel-state is-testing';}
-$('stv2-player-card')?.scrollIntoView({behavior:'smooth',block:'start'});
+/* Player remains beside the channel directory; do not jump the page on selection. */
 recent=[{url:c.url,name:c.name,logo:c.logo,group:c.group},...recent.filter(x=>x.url!==c.url)].slice(0,40);save(RECENT,recent);
 const generation=Date.now();v.dataset.generation=String(generation);
 const mark=(state,label)=>{channelStates[c.id]=state;const node=$('stv2-channel-list')?.querySelector('[data-channel-state="'+CSS.escape(c.id)+'"]');if(node){node.textContent=label;node.className='stv2-channel-state '+(state==='playing'?'is-playing':state==='failed'?'is-failed':'is-testing');}};
