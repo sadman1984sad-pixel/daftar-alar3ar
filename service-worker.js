@@ -3,6 +3,8 @@ const CORE = [
   "./",
   "./index.html",
   "./cinema-live-tv-v169.js?v=172",
+  "./cinema-satellite-guide-v173.js?v=173",
+  "./cinema-satellite-guide-v173.css?v=173",
   "./cinema-open-archive-v171.js?v=171",
   "./cinema-rebuild-v162.js?v=164",
   "./cinema-rebuild-v162.css?v=164",
