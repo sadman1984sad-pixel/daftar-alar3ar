@@ -71,7 +71,7 @@ function selectSatellite(id){
 selectedSatellite=id;activePlaylist='satellite-'+id;activeGroup='الكل';$('stv2-search').value='';$('stv2-group').value='الكل';
 root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x.dataset.satellite===id));
 if(id==='world'){
-channels=satelliteGuide.filter(c=>c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe');
+channels=satelliteGuide.filter(c=>c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe'||c.satelliteGroup==='internet');
 $('stv2-list-title').textContent='الدليل العالمي للقنوات الفضائية';
 }else{
 channels=satelliteGuide.filter(c=>c.satelliteGroup===id);
@@ -90,7 +90,7 @@ if(playerLibPromise)return playerLibPromise;
 playerLibPromise=(async()=>{try{await loadLib('https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js')}catch{}try{await loadLib('https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/dist/mpegts.min.js')}catch{}try{await loadLib('https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js')}catch{}return true})();
 return playerLibPromise;
 }
-function stopPlayback(){if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();mpeg=null}const v=$('stv2-video');try{v.onerror=null;v.onplaying=null;if(typeof v.pause==='function')v.pause();if(v.tagName==='VIDEO'){v.removeAttribute('src');v.load()}}catch{}$('stv2-player-empty').hidden=false}
+function stopPlayback(){if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();mpeg=null}if(dash){dash.reset();dash=null}const v=$('stv2-video');try{v.onerror=null;v.onplaying=null;if(typeof v.pause==='function')v.pause();if(v.tagName==='VIDEO'){v.removeAttribute('src');v.load()}}catch{}$('stv2-player-empty').hidden=false}
 async function playChannel(c){
 if(!c)return;
 if(!c.url){status('هذه القناة مدرجة كتردد فضائي ولا يتوفر لها رابط بث إنترنت داخل المشغل.',true);return;}
