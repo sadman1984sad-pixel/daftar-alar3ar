@@ -1,2 +1,2 @@
-v169
-Sharaf Cinema catalogue filters query matching global results; non-embeddable broadcasters open official pages externally. Device playback and network verification still required.
+v173
+Sharaf Cinema and Sharaf Television are separated into independent panels. Existing platform sections remain unchanged; internal playback is limited to sources that permit embedding.
