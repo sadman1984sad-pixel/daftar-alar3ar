@@ -146,7 +146,8 @@ async function loadFreeGuide(){
 
 function bind(){
 root.addEventListener('click',e=>{
-const sat=e.target.closest('[data-satellite]');if(sat){root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x===sat));$('stv2-list-title').textContent='قنوات '+sat.dataset.satellite;status('تم اختيار '+sat.dataset.satellite+'. ستظهر القنوات التي يتوفر لها بث مجاني مباشر فقط.');return}\nconst tab=e.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}
+const sat=e.target.closest('[data-satellite]');if(sat){root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x===sat));$('stv2-list-title').textContent='قنوات '+sat.dataset.satellite;status('تم اختيار '+sat.dataset.satellite+'. ستظهر القنوات التي يتوفر لها بث مجاني مباشر فقط.');return}
+const tab=e.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}
 const src=e.target.closest('[data-source]');if(src){root.querySelectorAll('[data-source]').forEach(x=>x.classList.toggle('active',x===src));root.querySelectorAll('[data-source-panel]').forEach(x=>x.hidden=x.dataset.sourcePanel!==src.dataset.source);return}
 const group=e.target.closest('[data-group]');if(group){activeGroup=group.dataset.group;$('stv2-group').value=activeGroup;renderChannels();return}
 const play=e.target.closest('[data-play]');if(play){const c=channels.find(x=>x.id===play.dataset.play)||allKnownChannels().find(x=>x.id===play.dataset.play);playChannel(c);return}
