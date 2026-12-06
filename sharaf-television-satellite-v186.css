@@ -29,3 +29,8 @@
 #television .stv186-channel button{font-size:11px}
 #television .stv186-no-stream{font-size:10px;color:#e9ca8d;line-height:1.6}
 @media(max-width:480px){#television .stv186-channels{grid-template-columns:1fr}}
+
+#television .stv186-mbc-note,#television .stv186-mbc-hint{padding:12px;margin:10px 0;background:#102b47;border:1px solid #27628b;border-radius:12px;color:#e8f6ff;font-size:12px;line-height:1.9}
+#television .stv186-mbc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#television .stv186-official-link{display:inline-block;color:#8cdefa;font-size:12px;text-decoration:underline;padding:7px 0}
+@media(max-width:480px){#television .stv186-mbc-grid{grid-template-columns:1fr}}
