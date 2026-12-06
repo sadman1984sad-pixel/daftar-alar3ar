@@ -1,0 +1,7 @@
+v182 — Satellite-based Sharaf TV directory and in-app simulcast player.
+- Added separate satellite selector for Nilesat/Eutelsat 7W, Yahsat 52.5E, Arabsat Badr 26E, Amos 17E, Astra 4A/Sirius 4.8E, Hot Bird 13E, Hellas Sat 39E, and Hispasat 30W.
+- Added source-backed FTA transponder records for France 24 Arabic on 7W and France 24 Arabic, BBC Arabic, and Sky News Arabia on Badr 8 (26E), with HLS internet simulcasts in the Sharaf player.
+- Added DW Arabic, Al Jazeera Arabic, and TRT Arabic to the separate internet-only list; these are not falsely assigned to satellites.
+- Satellite directory links remain available for current listings where no verified channel + embeddable live stream pair was established.
+- Explicitly distinguishes satellite RF reception from online HLS playback; no claim that all streams were physically tested on Android.
+- Existing v180/v181 TV and all other platform sections remain unchanged.
