@@ -11,6 +11,7 @@ on:
       - fix/sharaf-tv-channel-list-scope-v190
       - fix/sharaf-tv-fr24-dw-streams-v191
       - fix/sharaf-tv-nilesat-player-2026-12-06
+      - feature/sharaf-tv-dramalive-rebuild-v200
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,11 +48,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v192-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v200-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v192-${{ github.sha }}
+          name: Sharaf-platform-v200-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
