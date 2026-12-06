@@ -86,46 +86,26 @@
     stage.dataset.mode='video';
     v.onerror=()=>status('تعذر التشغيل. قد يكون المصدر متوقفاً أو يمنع CORS أو لا يدعم المتصفح صيغته.',true);
     const requestPlay=()=>v.play().then(()=>status('بدأ تشغيل البث داخل مشغل سينما شرف.')).catch(()=>status('تم تحميل مصدر البث. اضغط زر التشغيل داخل الفيديو لبدء المشاهدة.'));
-    if(/\\.m3u8(?:$|[?#])/i.test(u.href)){
-      if(v.canPlayType('application/vnd.apple.mpegurl')){
-        v.src=u.href;
-        v.load();
-        requestPlay();
-        return;
-      }
+    if(/\.m3u8(?:$|[?#])/i.test(u.href)){
       try{
-        const Hls=await loadHls();
-        if(!Hls||!Hls.isSupported())throw new Error('هذا الجهاز لا يدعم تشغيل HLS داخل المتصفح.');
-        hls=new Hls({enableWorker:true,lowLatencyMode:false,capLevelToPlayerSize:true});
-        hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-          status('تم تحميل قائمة البث. اضغط تشغيل إذا لم يبدأ الفيديو تلقائياً.');
-          requestPlay();
-        });
-        hls.on(Hls.Events.ERROR,(_event,data)=>{
-          if(data&&data.fatal){
-            status('تعذر تحميل البث من المصدر ('+(data.details||data.type||'خطأ غير معروف')+'). جرّب فتح المصدر الرسمي أو قناة أخرى.',true);
-          }
-        });
-        hls.loadSource(u.href);
-        hls.attachMedia(v);
-      }catch(e){
-        status('تعذر تشغيل HLS: '+(e.message||'قد يمنع المصدر التشغيل داخل المتصفح.'),true);
-      }
+        let Hls=window.Hls;
+        if(!Hls){try{Hls=await loadHls();}catch(error){if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u.href;v.load();requestPlay();return;}throw error;}}
+        if(Hls&&Hls.isSupported()){
+          hls=new Hls({enableWorker:true,lowLatencyMode:false,capLevelToPlayerSize:true});
+          hls.on(Hls.Events.MANIFEST_PARSED,()=>{status('تم تحميل قائمة البث. اضغط تشغيل إذا لم يبدأ الفيديو تلقائياً.');requestPlay();});
+          hls.on(Hls.Events.ERROR,(_event,data)=>{if(data&&data.fatal)status('تعذر تحميل البث من المصدر ('+(data.details||data.type||'خطأ غير معروف')+'). جرّب فتح المصدر الرسمي أو قناة أخرى.',true);});
+          hls.loadSource(u.href);
+          hls.attachMedia(v);
+          return;
+        }
+        if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u.href;v.load();requestPlay();return;}
+        throw new Error('هذا الجهاز لا يدعم تشغيل HLS داخل المتصفح.');
+      }catch(e){status('تعذر تشغيل HLS: '+(e.message||'قد يمنع المصدر التشغيل داخل المتصفح.'),true);}
       return;
     }
-    if(/\\.(mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){
-      v.src=u.href;
-      v.load();
-      requestPlay();
-      return;
-    }
+    if(/\.(mp4|webm|ogv)(?:$|[?#])/i.test(u.href)){v.src=u.href;v.load();requestPlay();return;}
     const id=youtubeId(u.href);
-    if(id){
-      $('cinemaTVFrame').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1';
-      stage.dataset.mode='frame';
-      status('تم فتح مشغل YouTube الرسمي إذا كان التضمين متاحاً.');
-      return;
-    }
+    if(id){$('cinemaTVFrame').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1';stage.dataset.mode='frame';status('تم فتح مشغل YouTube الرسمي إذا كان التضمين متاحاً.');return;}
     stage.dataset.mode='empty';
     status('الصيغة غير معروفة. استخدم MP4 أو WebM أو HLS أو رابط YouTube.',true);
   }
