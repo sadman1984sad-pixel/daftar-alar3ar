@@ -2,6 +2,25 @@
 const root=document.getElementById('sharafTelevisionMount');if(!root||root.dataset.satelliteV186==='1')return;root.dataset.satelliteV186='1';
 const nav=root.querySelector('.stv-nav');if(!nav)return;
 const tab=document.createElement('button');tab.type='button';tab.dataset.view='satellite-live';tab.textContent='القنوات حسب القمر';nav.appendChild(tab);
+
+const mbcTab=document.createElement('button');mbcTab.type='button';mbcTab.dataset.view='mbc-live';mbcTab.textContent='قنوات MBC';nav.appendChild(mbcTab);
+const mbcPane=document.createElement('section');mbcPane.className='stv-pane';mbcPane.id='stv-mbc-live';mbcPane.hidden=true;
+mbcPane.innerHTML='<div class="stv-section-title"><h3>قنوات MBC</h3><p>قائمة مستقلة وواضحة لقنوات مجموعة MBC</p></div><div class="stv186-mbc-note">قناتا MBC مصر وMBC مصر 2 لهما روابط HLS مدرجة للتشغيل داخل تلفزيون شرف. بقية القنوات تفتح عبر منصة Shahid الرسمية، وقد تتطلب اشتراكاً. لا نضع علامة «تعمل» قبل اختبار الصورة والصوت.</div><div class="stv186-mbc-grid" id="stv186-mbc-grid"></div><div class="stv186-mbc-hint">إذا لم يبدأ بث إحدى قنوات مصر، أخبرنا باسم القناة ورسالة المشغل لنصلح رابطها دون التأثير على بقية القنوات.</div>';
+pane.after(mbcPane);
+const mbcChannels=[
+{id:'ns-12015-49',name:'MBC مصر',direct:true},
+{id:'ns-11823-35',name:'MBC مصر 2',direct:true},
+{id:'mbc1',name:'MBC 1',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc2',name:'MBC 2',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc3',name:'MBC 3',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc4',name:'MBC 4',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc-action',name:'MBC Action',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc-drama',name:'MBC Drama',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc-iraq',name:'MBC العراق',site:'https://shahid.mbc.net/en/livestream'},
+{id:'mbc5',name:'MBC 5',site:'https://shahid.mbc.net/en/livestream'}
+];
+$('stv186-mbc-grid');
+
 const pane=document.createElement('section');pane.className='stv-pane';pane.id='stv-satellite-live';pane.hidden=true;
 pane.innerHTML=`
 <div class="stv-section-title"><h3>القنوات الفضائية والبث المباشر</h3><p>اختر القمر ثم القناة؛ المشغل يعمل داخل تلفزيون شرف</p></div>
@@ -40,7 +59,11 @@ $('stv186-search').addEventListener('input',()=>renderSatelliteChannels('nilesat
 $('stv186-sat-grid').innerHTML=sats.map(s=>'<button type="button" class="stv186-sat" data-sat="'+s.id+'"><strong>'+esc(s.name)+'</strong><small>'+esc(s.orbit)+'</small></button>').join('');
 $('stv186-sat-grid').querySelectorAll('[data-sat]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#stv186-sat-grid [data-sat]').forEach(x=>x.classList.toggle('active',x===b));choose(b.dataset.sat);}));
 choose('nilesat');
+$('stv186-mbc-grid').innerHTML=mbcChannels.map(c=>'<article class="stv186-channel"><strong>'+esc(c.name)+'</strong><small>'+(c.direct?'رابط بث مباشر داخل مشغل تلفزيون شرف':'المصدر الرسمي: Shahid')+'</small>'+(c.direct?'<button type="button" data-mbc-play="'+c.id+'">▶ تشغيل داخل شرف</button>':'<a class="stv186-official-link" href="'+c.site+'" target="_blank" rel="noopener noreferrer">فتح القناة عبر Shahid ↗</a>')+'</article>').join('');
+$('stv186-mbc-grid').querySelectorAll('[data-mbc-play]').forEach(b=>b.addEventListener('click',()=>{tab.click();choose('nilesat');const c=channels.find(x=>x.id===b.dataset.mbcPlay);if(c)play(c);}));
 $('stv186-stop').addEventListener('click',()=>{stop();status('تم إيقاف البث.');});
-tab.addEventListener('click',()=>{root.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===tab));root.querySelectorAll('.stv-pane').forEach(p=>p.hidden=p!==pane);});
+function activatePane(which,p){root.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===which));root.querySelectorAll('.stv-pane').forEach(x=>x.hidden=x!==p);}
+tab.addEventListener('click',()=>activatePane(tab,pane));
+mbcTab.addEventListener('click',()=>activatePane(mbcTab,mbcPane));
 const online=document.createElement('button');online.type='button';online.className='stv186-online';online.textContent='قنوات بث الإنترنت (غير مرتبطة بقمر)';online.addEventListener('click',()=>{$('stv186-sat-name').textContent='قنوات الإنترنت العالمية';$('stv186-sat-info').textContent='هذه القنوات لها بث إنترنت، ولا ننسبها إلى قمر دون دليل نقل فضائي.';$('stv186-sat-directory').hidden=true;$('stv186-channels').innerHTML=channels.filter(c=>c.sat==='online').sort((a,b)=>Number(!!b.url)-Number(!!a.url)).map(c=>'<article class="stv186-channel"><strong>'+esc(c.name)+'</strong><small>'+esc(c.frequency)+'</small><em>'+esc(c.proof)+'</em>'+(c.url?'<button type="button" data-channel="'+c.id+'">▶ تشغيل داخل شرف</button>':'<a class="stv186-official-link" href="'+esc(c.site)+'" target="_blank" rel="noopener noreferrer">فتح البث الرسمي على Shahid ↗</a>')+'</article>').join('');$('stv186-channels').querySelectorAll('[data-channel]').forEach(b=>b.addEventListener('click',()=>play(channels.find(c=>c.id===b.dataset.channel))));});$('stv186-sat-grid').after(online);
 })();
