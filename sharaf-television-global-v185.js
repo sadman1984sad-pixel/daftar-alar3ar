@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const root=document.getElementById('sharafTelevisionMount');if(!root||root.dataset.globalCatalogV185==='1')return;root.dataset.globalCatalogV184='1';
+const root=document.getElementById('sharafTelevisionMount');if(!root||root.dataset.globalCatalogV185==='1')return;root.dataset.globalCatalogV185='1';
 const SOURCES=[
 {id:'all',name:'كل القنوات العالمية',url:'https://iptv-org.github.io/iptv/index.m3u'},
 {id:'arabic',name:'القنوات باللغة العربية',url:'https://iptv-org.github.io/iptv/languages/ara.m3u'},

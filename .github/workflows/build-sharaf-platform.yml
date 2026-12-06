@@ -7,6 +7,7 @@ on:
       - feature/sharaf-tv-satellite-v182
       - feature/sharaf-tv-internet-only-v183
       - feature/sharaf-tv-m3u-sources-v185
+      - feature/sharaf-tv-nilesat-directory-v186
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,24 +21,27 @@ jobs:
         run: |
           node --check sharaf-television-v180.js
           node --check sharaf-television-global-v185.js
-          node --check sharaf-television-satellite-v182.js
+          node --check sharaf-television-satellite-v186.js
       - name: Validate integration references
         run: |
           grep -q 'sharaf-television-global-v185.js?v=185' index.html
           grep -q 'sharaf-television-global-v185.css?v=185' index.html
           grep -q 'sharaf-television-global-v185.js?v=185' service-worker.js
           grep -q 'sharaf-television-global-v185.css?v=185' service-worker.js
-          grep -q 'sharaf-television-satellite-v182.js?v=182' index.html
-          grep -q 'sharaf-television-satellite-v182.css?v=182' index.html
-          grep -q 'sharaf-television-satellite-v182.js?v=182' service-worker.js
+          grep -q 'sharaf-television-satellite-v186.js?v=186' index.html
+          grep -q 'sharaf-television-satellite-v186.css?v=186' index.html
+          grep -q 'sharaf-television-satellite-v186.js?v=186' service-worker.js
+          grep -q 'sharaf-television-satellite-v186.css?v=186' service-worker.js
+          grep -q "root.dataset.satelliteV186='1'" sharaf-television-satellite-v186.js
+          grep -q "root.dataset.globalCatalogV185='1'" sharaf-television-global-v185.js
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v185-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v186-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v185-${{ github.sha }}
+          name: Sharaf-platform-v186-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
