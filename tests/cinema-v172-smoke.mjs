@@ -7,14 +7,21 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 412, height: 915 } });
 const pageErrors = [];
+const popups = [];
 page.on('pageerror', error => pageErrors.push(error.message));
+page.on('popup', popup => popups.push(popup.url()));
 
 try {
   await page.goto('http://127.0.0.1:4173/index.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.locator('.dashboard-tile[data-tab="cinema"]').click();
   await page.waitForSelector('#cinema .sh-cinema-tabs', { state: 'visible', timeout: 10000 });
 
-  await page.waitForFunction(() => document.querySelectorAll('#cinemaResults .cinema-card').length >= 5, undefined, { timeout: 20000 });
+  await page.waitForFunction(() => {
+    const grid = document.querySelector('#cinemaResults');
+    return grid && !grid.hidden && grid.querySelectorAll('.cinema-card').length >= 5;
+  }, undefined, { timeout: 20000 });
+  assert.equal(await page.locator('#cinemaResults').isVisible(), true, 'movie shelf is hidden');
+  assert.equal(await page.locator('#cinemaResults .cinema-card').first().isVisible(), true, 'first movie card is not visible');
   const filmCards = await page.locator('#cinemaResults .cinema-card').count();
   assert.ok(filmCards >= 5, `expected at least 5 initial cinema cards, got ${filmCards}`);
 
@@ -55,6 +62,7 @@ try {
   // Confirm the real France 24 channel is present and routes into the in-app player.
   // Its external CDN may reject CI-region requests, so playback is verified on-device.
   await page.locator('#cinemaTVChannels [data-tv-play="fr24-ar-live"]').click();
+  assert.deepEqual(popups, [], `channel click opened an external page: ${popups.join(', ')}`);
   const france24 = await page.evaluate(() => ({
     url: document.querySelector('#cinemaTVUrl')?.value || '',
     title: document.querySelector('#cinemaTVNowTitle')?.textContent || '',
@@ -63,6 +71,7 @@ try {
   assert.equal(france24.url, 'https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8');
   assert.equal(france24.title, 'فرانس 24 العربية — بث مباشر');
   assert.equal(france24.mode, 'video');
+  assert.equal(await page.locator('#cinemaTVOpenOfficial').isVisible(), false, 'external source link should stay hidden in in-app playback mode');
 
   // Verify the in-app satellite FTA directory is reachable and renders its frequency guide.
   await page.locator('#cinema [data-sharaf-cinema-tab="satellite"]').click();
@@ -76,7 +85,7 @@ try {
     `satellite FTA guide did not render: ${JSON.stringify(satelliteGuide)}`);
 
   assert.deepEqual(pageErrors, [], `browser page errors: ${pageErrors.join(' | ')}`);
-  console.log(JSON.stringify({ filmCards, moviePlayback, hlsStatus, hlsVideo, france24, pageErrors }, null, 2));
+  console.log(JSON.stringify({ filmCards, movieShelfVisible: true, moviePlayback, hlsStatus, hlsVideo, france24, popups, pageErrors }, null, 2));
 } finally {
   await browser.close();
 }
