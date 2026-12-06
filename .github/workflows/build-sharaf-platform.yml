@@ -26,6 +26,7 @@ jobs:
           grep -q 'sharaf-television-global-v185.js?v=185' index.html
           grep -q 'sharaf-television-global-v185.css?v=185' index.html
           grep -q 'sharaf-television-global-v185.js?v=185' service-worker.js
+          grep -q 'sharaf-television-global-v185.css?v=185' service-worker.js
           grep -q 'sharaf-television-satellite-v182.js?v=182' index.html
           grep -q 'sharaf-television-satellite-v182.css?v=182' index.html
           grep -q 'sharaf-television-satellite-v182.js?v=182' service-worker.js
