@@ -71,7 +71,7 @@ try {
   assert.equal(france24.url, 'https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8');
   assert.equal(france24.title, 'فرانس 24 العربية');
   assert.equal(france24.mode, 'video');
-  assert.equal(await page.locator('#cinemaTVOpenOfficial').isVisible(), false, 'external source link should stay hidden in in-app playback mode');
+  assert.equal(await page.locator('a#cinemaTVOpenOfficial').count(), 0, 'external source link must not exist in the in-app player');
 
   // Verify the in-app satellite FTA directory is reachable and renders its frequency guide.
   await page.locator('#cinema [data-sharaf-cinema-tab="satellite"]').click();
