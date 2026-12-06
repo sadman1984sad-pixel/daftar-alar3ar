@@ -1,0 +1,6 @@
+v181 — Sharaf TV global official-stream catalogue.
+- Preserved the existing four verified Android channel entries and all satellite directory records.
+- Added a separate global catalogue sourced from Broadcast Atlas official.m3u, described by the provider as free broadcaster-origin streams; catalogue is fetched on demand and cached locally.
+- Added search and country/language/category filters, an in-app HLS/YouTube/direct-video player, official-source links, manual refresh, and cached fallback.
+- Satellite tuning directory remains separate: channels are not assigned to a satellite without verified carriage data. No channel is represented as tested until playback is actually confirmed on the device.
+- No Cinema or other platform sections intentionally changed.
