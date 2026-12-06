@@ -58,3 +58,27 @@
 #television .stv2-delete-list{border:1px solid #744050;background:#321b26;color:#ffb5c2;border-radius:9px;padding:8px}
 #television .stv2-footer{text-align:center;color:#72879d;font-size:10px;line-height:1.7;padding:12px}
 @media(max-width:560px){#television .stv2-app{padding:9px}#television .stv2-header{padding:15px}#television .stv2-header h2{font-size:24px}#television .stv2-channel-list{grid-template-columns:1fr}#television .stv2-filter-row{grid-template-columns:1fr}#television .stv2-player-tools{align-items:flex-start}#television .stv2-two-fields{grid-template-columns:1fr}}
+
+/* Sharaf TV free-to-air guide visual refresh */
+#television .stv2-app{background:linear-gradient(180deg,#07111f 0%,#0b1727 45%,#080e18 100%)}
+#television .stv2-header{border:1px solid #38516d;background:radial-gradient(ellipse at 10% 0%,#2d5278 0%,#142a45 48%,#101a2a 100%);min-height:112px}
+#television .stv2-header h2{font-size:30px}
+#television .stv2-header-mark{border-radius:50%;border-color:#9bc6df;box-shadow:0 0 0 5px #8ac8e51a,0 8px 22px #0007}
+#television .stv2-tabs button{border-radius:22px;padding:10px 17px}
+#television .stv2-satellites{margin:8px 0 14px;padding:13px;border:1px solid #293e57;border-radius:18px;background:linear-gradient(135deg,#111f31,#0d1725)}
+#television .stv2-sat-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;color:#f3f8ff;font-size:15px;font-weight:800}
+#television .stv2-sat-title small{font-size:10px;color:#91a9c1;font-weight:500}
+#television .stv2-sat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#television .stv2-sat-grid button{display:grid;grid-template-columns:35px 1fr;grid-template-rows:auto auto;align-items:center;text-align:right;column-gap:9px;padding:12px;border:1px solid #304963;border-radius:14px;background:linear-gradient(145deg,#1b3049,#142338);color:#eaf4ff}
+#television .stv2-sat-grid button>b{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0b1c2d;color:#75d8ec;font-size:20px}
+#television .stv2-sat-grid button strong{font-size:13px}
+#television .stv2-sat-grid button small{font-size:9px;color:#8daac4;letter-spacing:1px}
+#television .stv2-sat-grid button.active{border-color:#e35a72;background:linear-gradient(145deg,#66243a,#291b2a);box-shadow:inset 0 0 0 1px #e35a7240}
+#television .stv2-sat-grid button.active>b{background:#a52a49;color:white}
+#television .stv2-player-card{padding:10px;border-color:#354b65;background:#0d1725}
+#television .stv2-video-wrap{border:1px solid #263d55}
+#television .stv2-channel-area{background:#101b2a}
+#television .stv2-channel{background:linear-gradient(110deg,#1a2a40,#142236);border-color:#2d4661}
+#television .stv2-channel-logo{border:1px solid #29445e}
+#television .stv2-source-box,#television .stv2-manage{display:none!important}
+@media(max-width:420px){#television .stv2-sat-grid{gap:7px}#television .stv2-sat-grid button{padding:10px 8px;grid-template-columns:30px 1fr}#television .stv2-sat-grid button>b{width:29px;height:29px}#television .stv2-sat-title{align-items:flex-start;gap:8px;flex-direction:column}}
