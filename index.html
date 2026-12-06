@@ -2130,7 +2130,9 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 
 <link rel="stylesheet" href="./cinema-global-catalog-v167.css?v=167">\n<script src="./cinema-global-catalog-v170.js?v=170" defer></script>
 <script src="./cinema-open-archive-v171.js?v=171" defer></script>
-<link rel="stylesheet" href="./cinema-open-archive-v171.css?v=171">\n</head>
+<link rel="stylesheet" href="./cinema-open-archive-v171.css?v=171">\n<link rel="stylesheet" href="./sharaf-television-v1.css?v=1">
+<script src="./sharaf-television-v1.js?v=1" defer></script>
+</head>
 <body>
 
 <div id="sharafV104OfflineNotice" role="status" aria-live="polite" hidden>
@@ -2218,6 +2220,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
           <button type="button" class="side-menu-link" data-tab="satellite">🛰️ ترددات الأقمار الصناعية</button>
           <button type="button" class="side-menu-link" data-tab="matches">⚽ المباريات</button>
           <button type="button" class="side-menu-link" data-tab="cinema">🎬 سينما شرف</button>
+          <button type="button" class="side-menu-link" data-tab="television">📺 تلفزيون شرف</button>
           <button type="button" class="side-menu-link" data-tab="prayer">🕌 أوقات الصلاة</button>
           <button type="button" class="side-menu-link" data-tab="shamcash">▣ شام كاش</button>
         </div></details>
@@ -2274,6 +2277,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <button type="button" class="dashboard-tile" data-tab="services"><span>⚙️</span><strong>أدوات وخدمات</strong><small>حاسبة · تحويلات · QR</small></button>
       <button type="button" class="dashboard-tile" data-tab="more"><span>▦</span><strong>أقسام أخرى</strong><small>المزيد من خدمات شرف</small></button>
       <button type="button" class="dashboard-tile" data-tab="cinema"><span>🎬</span><strong>سينما شرف</strong><small>الأفلام والمسلسلات العالمية والعربية</small></button>
+      <button type="button" class="dashboard-tile" data-tab="television"><span>📺</span><strong>تلفزيون شرف</strong><small>القنوات المباشرة ومصادر البث الرسمية</small></button>
       <button type="button" class="dashboard-tile" data-tab="sharafmap"><span>🗺️</span><strong>خريطة شرف</strong><small>موقعك والمسافات والطرق</small></button>
       <button type="button" class="dashboard-tile" data-tab="humanhistory"><span>🏛️</span><strong>تاريخ شرف</strong><small>الشعوب والحضارات عبر الزمن</small></button>
       <button type="button" class="dashboard-tile" data-tab="religionshistory"><span>🕊️</span><strong>تاريخ الأديان</strong><small>الأديان والأنبياء والفكر الديني</small></button>
@@ -3187,6 +3191,16 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 
   <section id="marketplace" class="panel"><div class="card"><h2>🏪 سوق شرف المحلي</h2><p class="hint">دفتر إعلانات تجريبي على هذا الجهاز لعرض المنتجات والخدمات محلياً. ليس سوقاً عاماً ولا يرسل الإعلانات إلى مستخدمين آخرين لعدم وجود خادم أو حسابات بعد.</p><div class="grid2"><div><label>عنوان الإعلان</label><input id="marketTitle" placeholder="مثال: هاتف مستعمل"></div><div><label>التصنيف</label><select id="marketCategory"><option>هواتف وأجهزة</option><option>أثاث ومنزل</option><option>مركبات</option><option>خدمات ومهن</option><option>منتجات متنوعة</option></select></div><div><label>السعر</label><input id="marketPrice" placeholder="السعر والعملة"></div><div><label>المنطقة</label><input id="marketPlace" placeholder="المدينة والحي"></div></div><label>الوصف ووسيلة التواصل</label><textarea id="marketDesc"></textarea><button id="saveMarket">حفظ الإعلان على هذا الجهاز</button><div id="marketRecords" class="news-list"></div></div></section>
 
+
+  <section id="television" class="panel">
+    <div id="sharafTelevision">
+      <div class="sharaf-tv-hero"><span class="sharaf-tv-kicker">SHARAF TELEVISION · LIVE</span><h2>تلفزيون شرف</h2><p>قنوات إخبارية ووثائقية وعلمية من مصادرها الرسمية. يعمل المشغل الداخلي مع روابط البث المباشر التي تسمح تقنياً بالتضمين؛ أما القنوات التي تمنع ذلك فتفتح من موقع الناشر.</p></div>
+      <div class="sharaf-tv-layout">
+        <section class="sharaf-tv-screen"><div class="sharaf-tv-stage" id="sharafTVStage" data-mode="empty"><video id="sharafTVVideo" controls playsinline preload="none"></video><iframe id="sharafTVFrame" title="مشغل تلفزيون شرف" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="sharaf-tv-placeholder"><span>▶</span><strong>اختر قناة من الدليل</strong><small>سيظهر البث هنا عندما يسمح المصدر بالتشغيل الداخلي</small></div></div><div class="sharaf-tv-now"><strong id="sharafTVNow">لم يتم اختيار قناة</strong><a id="sharafTVOfficial" class="sharaf-tv-open" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح المصدر الرسمي ↗</a></div><p id="sharafTVStatus" class="sharaf-tv-status" aria-live="polite">اختر قناة للبدء. بعض الناشرين يمنعون تضمين البث داخل المواقع الأخرى.</p><button type="button" id="sharafTVStop" class="sharaf-tv-stop">إيقاف المشغل</button></section>
+        <aside class="sharaf-tv-guide"><h3>دليل القنوات</h3><input id="sharafTVSearch" type="search" placeholder="ابحث عن قناة…"><div class="sharaf-tv-filters"><button type="button" class="active" data-tv-group="الكل">الكل</button><button type="button" data-tv-group="أخبار">أخبار</button><button type="button" data-tv-group="وثائقي">وثائقي</button><button type="button" data-tv-group="علوم">علوم</button><button type="button" data-tv-group="المفضلة">♥ المفضلة</button></div><div id="sharafTVChannels" class="sharaf-tv-channel-grid"></div></aside>
+      </div>
+    </div>
+  </section>
 
   <section id="cinema" class="panel">
     <div class="cinema-hero card cinema-redesign-hero">
