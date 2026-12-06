@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const root=document.getElementById('sharafTelevisionMount');if(!root||root.dataset.satelliteV186==='1')return;root.dataset.satelliteV182='1';
+const root=document.getElementById('sharafTelevisionMount');if(!root||root.dataset.satelliteV186==='1')return;root.dataset.satelliteV186='1';
 const nav=root.querySelector('.stv-nav');if(!nav)return;
 const tab=document.createElement('button');tab.type='button';tab.dataset.view='satellite-live';tab.textContent='القنوات حسب القمر';nav.appendChild(tab);
 const pane=document.createElement('section');pane.className='stv-pane';pane.id='stv-satellite-live';pane.hidden=true;
