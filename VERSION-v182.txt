@@ -1,0 +1,6 @@
+Sharaf Platform v182
+Sharaf TV satellite directory and verified-carriage simulcast player
+Date: 2026-12-06
+Preserves: v181 global catalogue and v180 TV player/channel data
+Satellite positions: 7W, 52.5E, 26E, 17E, 4.8E, 13E, 39E, 30W
+Test status: JavaScript syntax and repository integration checks only; live Android playback requires device verification.
