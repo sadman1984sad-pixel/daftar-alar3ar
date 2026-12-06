@@ -66,7 +66,7 @@ if(playerLibPromise)return playerLibPromise;
 playerLibPromise=(async()=>{try{await loadLib('https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js')}catch{}try{await loadLib('https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/dist/mpegts.min.js')}catch{}return true})();
 return playerLibPromise;
 }
-function stopPlayback(){if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();mpeg=null}const v=$('stv2-video');try{v.pause();v.removeAttribute('src');v.load()}catch{}$('stv2-player-empty').hidden=false}
+function stopPlayback(){if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();mpeg=null}const v=$('stv2-video');try{if(typeof v.pause==='function')v.pause();if(v.tagName==='VIDEO'){v.removeAttribute('src');v.load()}}catch{}$('stv2-player-empty').hidden=false}
 async function playChannel(c){
 if(!c)return;const v=$('stv2-video');stopPlayback();currentChannel=c;$('stv2-player-empty').hidden=true;$('stv2-playing-label').textContent=c.name;$('stv2-player-status').textContent='جارٍ الاتصال بمصدر البث…';status('جارٍ تشغيل '+c.name+' داخل نافذة تلفزيون شرف…');
 recent=[{url:c.url,name:c.name,logo:c.logo,group:c.group},...recent.filter(x=>x.url!==c.url)].slice(0,40);save(RECENT,recent);
@@ -74,7 +74,7 @@ const generation=Date.now();v.dataset.generation=String(generation);
 try{
 await ensureLibs();if(v.dataset.generation!==String(generation))return;
 const url=c.url;
-if(/youtube\.com|youtu\.be/i.test(url)){const m=url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);if(!m)throw Error('رابط YouTube غير صالح');const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.className='stv2-youtube-frame';v.replaceWith(frame);frame.id='stv2-video';$('stv2-player-status').textContent='تشغيل ضمن نافذة تلفزيون شرف';return}
+if(/youtube\.com|youtu\.be/i.test(url))throw Error('روابط صفحات YouTube ليست روابط IPTV مباشرة. أضف رابط بث HLS أو TS مباشر من مزودك.');
 if(/\.m3u8(?:$|[?#])/i.test(url)){
 if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:false,backBufferLength:30});hls.loadSource(url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>status('اضغط زر التشغيل داخل الفيديو لبدء البث.')));hls.on(Hls.Events.ERROR,(e,data)=>{if(data.fatal){$('stv2-player-status').textContent='تعذر تشغيل مصدر HLS؛ قد يمنع الخادم CORS أو يكون الرابط متوقفاً.';status('فشل البث من المصدر. تحقق من الرابط أو جرّب مصدراً بديلاً.',true)}})}
 else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;await v.play().catch(()=>{})}
