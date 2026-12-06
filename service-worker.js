@@ -1,7 +1,9 @@
-const CACHE = "sharaf-platform-v172";
+const CACHE = "sharaf-platform-tv-test-v1";
 const CORE = [
   "./",
   "./index.html",
+  "./sharaf-television-v1.js?v=1",
+  "./sharaf-television-v1.css?v=1",
   "./cinema-live-tv-v169.js?v=169",
   "./cinema-open-archive-v171.js?v=171",
   "./cinema-open-archive-v171.css?v=171",
