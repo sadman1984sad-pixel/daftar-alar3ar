@@ -82,3 +82,29 @@
 #television .stv2-channel-logo{border:1px solid #29445e}
 #television .stv2-source-box,#television .stv2-manage{display:none!important}
 @media(max-width:420px){#television .stv2-sat-grid{gap:7px}#television .stv2-sat-grid button{padding:10px 8px;grid-template-columns:30px 1fr}#television .stv2-sat-grid button>b{width:29px;height:29px}#television .stv2-sat-title{align-items:flex-start;gap:8px;flex-direction:column}}
+
+/* Sharaf TV satellite sidebar and truthful playback state v201 */
+#television .stv2-view-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,360px);gap:12px;align-items:start}
+#television .stv2-view-main{min-width:0;position:sticky;top:8px}
+#television .stv2-view-sidebar{min-width:0}
+#television .stv2-player-card{scroll-margin-top:12px}
+#television .stv2-channel-list{display:grid;grid-template-columns:1fr;gap:7px;max-height:72vh;overflow:auto;padding-inline:2px}
+#television .stv2-channel{display:flex;align-items:center;gap:6px;padding:5px}
+#television .stv2-channel-play{padding:7px;min-width:0}
+#television .stv2-channel-info{min-width:0}
+#television .stv2-channel-info strong{white-space:normal;line-height:1.45}
+#television .stv2-channel-state{font-size:10px;display:inline-block;padding:2px 6px;border-radius:20px;background:#1a2a40;color:#b9c9dc}
+#television .stv2-channel-state.is-ready{color:#8ad9ef;background:#103247}
+#television .stv2-channel-state.is-testing{color:#ffdc8a;background:#40341a}
+#television .stv2-channel-state.is-playing{color:#9df0bd;background:#123a2a}
+#television .stv2-channel-state.is-failed{color:#ffc0c9;background:#481d2b}
+#television .stv2-channel-state.is-directory{color:#b4c0cf;background:#202b39}
+#television .stv2-play-icon{border:0;border-radius:9px;padding:9px 11px;background:#16445b;color:#8ce5f3;flex:0 0 auto}
+#television .stv2-directory-link{font-size:10px;color:#8bd8ed;text-decoration:none;padding:7px;flex:0 0 auto}
+#television .stv2-channel-area{margin-top:0}
+@media(max-width:720px){
+ #television .stv2-view-grid{grid-template-columns:1fr}
+ #television .stv2-view-main{position:static}
+ #television .stv2-channel-list{max-height:48vh}
+ #television .stv2-channel{padding:6px}
+}
