@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b11">
+<title>اختبار تلفزيون شرف</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#090b11;color:#f5f6fa}
+*{box-sizing:border-box}body{margin:0;padding:18px 14px 36px;max-width:850px;margin-inline:auto}
+header{padding:18px;border:1px solid #333744;border-radius:18px;background:linear-gradient(145deg,#21151a,#11141d)}
+.kicker{color:#ff7b83;font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:25px;margin:8px 0}p{color:#b8bdc9;line-height:1.7;font-size:13px}
+.screen{margin-top:14px;padding:10px;border:1px solid #343846;border-radius:16px;background:#11141c}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+#status{padding:11px;margin:10px 0 0;background:#090d14;border:1px solid #293244;border-radius:10px;font-size:13px;line-height:1.7}
+#status.error{color:#ff9299;border-color:#77323b}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+button,a.action{display:block;width:100%;padding:13px;border-radius:11px;border:1px solid #42495b;background:#202637;color:#fff;font:inherit;font-weight:750;text-align:center;text-decoration:none;cursor:pointer}
+button.active{background:#8f1e2c;border-color:#ef6470}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+small{color:#aeb4c2;display:block;font-weight:400;margin-top:4px}
+.note{font-size:12px;color:#9da5b5;margin-top:15px}
+@media(max-width:420px){.channels{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><span class="kicker">SHARAF TV · TEST LAB</span><h1>اختبار تشغيل تلفزيون شرف</h1><p>صفحة اختبار مستقلة عن المنصة والسينما. اختر قناة واحدة وانتظر نتيجة الاتصال والصورة والصوت. لا تعتبر القناة ناجحة إلا بعد ظهور الصورة وسماع الصوت.</p></header>
+<section class="screen">
+<video id="player" controls playsinline preload="none"></video>
+<div id="status" role="status" aria-live="polite">لم يتم اختيار قناة. ابدأ بفرانس 24 ثم اختبر DW.</div>
+<div class="actions"><button id="stop">إيقاف البث</button><a id="official" class="action" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح المصدر الرسمي</a></div>
+</section>
+<div class="channels">
+<button data-id="fr24">فرانس 24 العربية<small>HLS مباشر · المصدر المنشور في طلب #61</small></button>
+<button data-id="dw">DW عربية<small>HLS مباشر · المصدر المنشور في طلب #61</small></button>
+</div>
+<p class="note">ملاحظة: قد يرفض الناشر التشغيل داخل متصفح الهاتف بسبب CORS أو الحجب الجغرافي أو تغيير رابط البث. عندها نسجل القناة على أنها غير قابلة للتشغيل الداخلي حالياً، ولا ندّعي نجاحها.</p>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+<script>
+(()=>{
+const channels={
+fr24:{name:"فرانس 24 العربية",url:"https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8",site:"https://www.france24.com/ar/live"},
+dw:{name:"DW عربية",url:"https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",site:"https://www.dw.com/ar/live-tv/s-100825"}
+};
+const video=document.getElementById("player"),status=document.getElementById("status"),official=document.getElementById("official");
+let hls=null,attempt=0;
+function report(message,error=false){status.textContent=message;status.classList.toggle("error",error);}
+function stop(){attempt++;if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute("src");video.load();document.querySelectorAll("[data-id]").forEach(b=>b.classList.remove("active"));}
+async function play(id){
+const c=channels[id];if(!c)return;stop();const token=++attempt;
+document.querySelector('[data-id="'+id+'"]').classList.add("active");
+official.href=c.site;official.hidden=false;
+report("جارٍ الاتصال بـ "+c.name+"…");
+video.onplaying=()=>{if(token===attempt)report("بدأ التشغيل: ظهرت إشارة تشغيل الفيديو. تحقق الآن من الصورة والصوت.");};
+video.onloadeddata=()=>{if(token===attempt)report("وصلت بيانات الفيديو. انتظر ظهور الصورة وتأكد من الصوت.");};
+video.onerror=()=>{if(token===attempt)report("فشل عنصر الفيديو في قراءة البث. قد يكون الرابط متوقفاً أو محجوباً أو لا يسمح بالتشغيل داخل المتصفح.",true);};
+try{
+if(window.Hls&&Hls.isSupported()){
+hls=new Hls({enableWorker:true,lowLatencyMode:false});
+hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===attempt)report("تم تحميل قائمة البث بنجاح. جارٍ بدء التشغيل…");});
+hls.on(Hls.Events.ERROR,(_e,data)=>{if(token!==attempt||!data.fatal)return;report("خطأ بث HLS ("+data.type+"): "+(data.details||"خطأ غير محدد")+". راجع المصدر الرسمي.",true);});
+hls.loadSource(c.url);hls.attachMedia(video);
+}else if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=c.url;video.load();}
+else{throw new Error("المتصفح لا يدعم HLS في هذا الوضع");}
+try{await video.play();}catch(e){if(token===attempt)report("تم تحميل المصدر؛ اضغط زر التشغيل داخل الفيديو. "+(e.message||""),true);}
+}catch(e){if(token===attempt)report("تعذر بدء الاختبار: "+e.message,true);}
+}
+document.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>play(b.dataset.id)));
+document.getElementById("stop").addEventListener("click",()=>{stop();official.hidden=true;report("تم إيقاف البث.");});
+window.addEventListener("pagehide",stop);
+})();
+</script>
+</body></html>
