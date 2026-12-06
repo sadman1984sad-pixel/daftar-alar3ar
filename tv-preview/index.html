@@ -7,14 +7,18 @@
 <title>تجربة تلفزيون شرف المستقلة</title>
 <link rel="stylesheet" href="./sharaf-television.css">
 <style>
-html,body{margin:0;min-height:100%;background:#0b1220;color:#e8eef8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-#sharafTelevisionMount{max-width:1180px;margin:auto;padding:12px}
-.preview-banner{max-width:1180px;margin:12px auto 0;padding:12px 16px;border:1px solid #466080;border-radius:12px;background:#142338;color:#e8eef8;font-size:14px;line-height:1.7}
-.preview-banner strong{color:#8ed3ff}
+html,body{margin:0;min-height:100%;background:#edf3fb;color:#14243a;font-family:Tahoma,Arial,sans-serif}
+#sharafTelevisionMount{max-width:1050px;margin:auto;padding:8px 14px 18px}
+.preview-banner{max-width:1180px;margin:0 auto;padding:16px 18px;background:linear-gradient(135deg,#071a33,#123e70 65%,#1768b5);color:#fff;display:flex;align-items:center;gap:14px;border-radius:0 0 20px 20px;box-shadow:0 7px 22px #06172c35;font-size:14px;line-height:1.6}
+.preview-banner img{width:66px;height:66px;object-fit:contain;flex:0 0 66px}
+.preview-banner strong,.preview-banner span,.preview-banner small{display:block}
+.preview-banner strong{font-size:20px;color:#fff}
+.preview-banner span{font-size:12px;color:#d5e5f7}
+.preview-banner small{font-size:12px;color:#b9dcff;margin-top:4px}
 </style>
 </head>
 <body>
-<div class="preview-banner"><strong>نسخة اختبار مستقلة — تلفزيون شرف</strong><br>هذه صفحة تجريبية منفصلة عن منصة شرف وقسم سينما شرف. اختبر كل قناة على حدة وتأكد من الصورة والصوت، ثم أرسل النتائج.</div>
+<header class="preview-banner"><img src="../icon-sharaf-192.png" alt="شعار شرف"><div><strong>منصة شرف</strong><span>نافذتك إلى العالم</span><small>نسخة اختبار مستقلة — تلفزيون شرف</small></div></header>
 <div id="sharafTelevisionMount"></div>
 <script src="./sharaf-television.js"></script>
 </body>
