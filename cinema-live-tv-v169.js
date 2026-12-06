@@ -11,7 +11,7 @@
     {id:'trt-ar',name:'TRT عربي',group:'أخبار',lang:'العربية',url:'https://www.trtarabi.com/live'},
     {id:'lc-doc',name:'الوثائقية - الجزيرة',group:'وثائقي',lang:'العربية',url:'https://www.aljazeera.net/video'},
     {id:'aj-doc',name:'Al Jazeera Documentary',group:'وثائقي',lang:'العربية',url:'https://doc.aljazeera.net/'},
-    {id:'fr24-ar-live',name:'فرانس 24 العربية — بث مباشر',group:'أخبار',lang:'العربية',url:'https://static.france24.com/live/F24_AR_HI_HLS/live_tv.m3u8'},
+    {id:'fr24-ar-live',name:'فرانس 24 العربية — بث مباشر',group:'أخبار',lang:'العربية',url:'https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8'},
     {id:'dw-ar-live',name:'DW عربية — بث مباشر',group:'أخبار',lang:'العربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8'}
   ];
   const $ = id => document.getElementById(id);
