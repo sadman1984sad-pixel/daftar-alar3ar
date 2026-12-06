@@ -10,7 +10,7 @@ function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}cat
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 function cleanUrl(raw){try{const u=new URL(String(raw||'').trim());return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
 function id(){return 'pl-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
-function status(msg,bad){const n=$('stv-status');if(n){n.textContent=msg;n.classList.toggle('is-error',!!bad)}}
+function status(msg,bad){const n=$('stv2-status');if(n){n.textContent=msg;n.classList.toggle('is-error',!!bad)}}
 function safeImage(url){const u=cleanUrl(url);return u?u:''}
 function renderShell(){
 root.innerHTML=[
@@ -125,6 +125,25 @@ function refreshXtream(p){
 if(!p?.credentials){status('هذه القائمة لا تحتوي بيانات دخول محفوظة. أعد إدخالها من تبويب Xtream.',true);return}
 $('stv2-x-server').value=p.credentials.server;$('stv2-x-user').value=p.credentials.user;$('stv2-x-pass').value=p.credentials.pass;loadXtream()
 }
+
+async function loadFreeGuide(){
+ const feed='https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8';
+ status('جارٍ تحميل دليل القنوات المجانية…');
+ try{
+  const res=await fetch(feed,{cache:'no-store'});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const parsed=parseM3U(await res.text());
+  const selected=parsed.filter(c=>/arab|العربية|arabic|france 24|dw |sky news|al jazeera|alarabiya|bbc/i.test(c.name+' '+c.group));
+  const p={id:'sharaf-free-public-guide',name:'القنوات المجانية المتاحة عبر الإنترنت',kind:'دليل مجاني',source:feed,channels:normalizeChannels(selected,'free')};
+  if(!p.channels.length)throw Error('لم تتوفر قنوات عربية في المصدر حالياً');
+  playlists=playlists.filter(x=>x.id!==p.id);playlists.unshift(p);save(STORE,playlists);
+  activePlaylist=p.id;channels=p.channels;activeGroup='الكل';
+  $('stv2-list-title').textContent='القنوات المجانية عبر الإنترنت';
+  renderChannels();renderPlaylists();
+  status('تم تحميل '+channels.length+' قناة مجانية من دليل عام. قد يختلف التوفر حسب البلد ومصدر البث.');
+ }catch(e){status('تعذر تحميل الدليل المجاني تلقائياً: '+e.message+'. سيبقى دليل القنوات فارغاً بدلاً من عرض قنوات غير مختبرة.',true)}
+}
+
 function bind(){
 root.addEventListener('click',e=>{
 const sat=e.target.closest('[data-satellite]');if(sat){root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x===sat));$('stv2-list-title').textContent='قنوات '+sat.dataset.satellite;status('تم اختيار '+sat.dataset.satellite+'. ستظهر القنوات التي يتوفر لها بث مجاني مباشر فقط.');return}\nconst tab=e.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}
@@ -144,5 +163,5 @@ $('stv2-fullscreen').addEventListener('click',()=>{const v=$('stv2-video');if(v.
 $('stv2-x-save').checked=false;
 }
 renderShell();bind();renderPlaylists();
-const p=currentPlaylist();if(p)loadPlaylist(p);else renderChannels();
+const p=currentPlaylist();if(p)loadPlaylist(p);else {renderChannels();loadFreeGuide();}
 })();
