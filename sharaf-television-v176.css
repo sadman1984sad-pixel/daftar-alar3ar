@@ -1,0 +1,35 @@
+#sharafTelevision{--tv-bg:#080d16;--tv-panel:#121c2b;--tv-line:#2a3b52;--tv-accent:#c52d3d;background:var(--tv-bg);color:#f4f7fc;padding:14px;border-radius:18px}
+#sharafTelevision .tv-hero{padding:22px;border:1px solid #56303a;border-radius:18px;background:radial-gradient(circle at 85% 10%,#5a1e2a,#171520 48%,#0c1420 100%);margin-bottom:14px}
+#sharafTelevision .tv-kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:#ff8790}
+#sharafTelevision h2{font-size:25px;color:#fff;margin:8px 0}
+#sharafTelevision p{line-height:1.8;color:#bac6d6}
+#sharafTelevision .tv-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:13px}
+#sharafTelevision .tv-panel{background:var(--tv-panel);border:1px solid var(--tv-line);border-radius:15px;padding:12px;min-width:0}
+#sharafTelevision .tv-stage{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
+#sharafTelevision video{display:none;width:100%;height:100%;background:#000}
+#sharafTelevision .tv-stage[data-mode="video"] video{display:block}
+#sharafTelevision .tv-placeholder{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#dce5f2;text-align:center}
+#sharafTelevision .tv-placeholder b{font-size:38px;color:#f07b85}
+#sharafTelevision .tv-now{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 2px}
+#sharafTelevision .tv-status{background:#0a1320;border:1px solid #26364a;border-radius:10px;padding:10px;font-size:12px;line-height:1.7}
+#sharafTelevision .tv-status.bad{color:#ff9aa1;border-color:#7d3540}
+#sharafTelevision button,#sharafTelevision input,#sharafTelevision select{font:inherit}
+#sharafTelevision button{background:#202d42;color:#f7f8fb;border:1px solid #40516b;border-radius:10px;padding:10px 12px;cursor:pointer}
+#sharafTelevision button.active{background:#8f1e2c;border-color:#e25b68}
+#sharafTelevision input,#sharafTelevision select{width:100%;background:#0a1320;color:#fff;border:1px solid #35475e;border-radius:10px;padding:11px;margin:7px 0}
+#sharafTelevision .tv-filters,#sharafTelevision .tv-sat-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+#sharafTelevision .tv-channel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#sharafTelevision .tv-channel{border:1px solid #2a3c53;background:#0c1624;border-radius:11px;padding:10px;min-width:0}
+#sharafTelevision .tv-channel button{width:100%;margin-top:7px}
+#sharafTelevision .tv-channel small{display:block;color:#9eafc4;margin-top:5px;line-height:1.5}
+#sharafTelevision .tv-satellite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#sharafTelevision .tv-satellite{background:#0d1725;border:1px solid #2c4058;border-radius:12px;padding:12px}
+#sharafTelevision .tv-satellite strong{display:block}
+#sharafTelevision .tv-satellite small{display:block;color:#aab8ca;line-height:1.6;margin:5px 0}
+#sharafTelevision .tv-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#sharafTelevision a{color:#ffabb1}
+#sharafTelevision .tv-links a{background:#18273b;border:1px solid #344a65;padding:9px 11px;border-radius:9px;text-decoration:none;font-size:12px}
+#sharafTelevision .tv-note{font-size:12px;color:#a7b4c5}
+#sharafTelevision .tv-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:720px){#sharafTelevision .tv-layout{grid-template-columns:1fr}#sharafTelevision h2{font-size:21px}#sharafTelevision .tv-channel-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){#sharafTelevision .tv-satellite-grid{grid-template-columns:1fr}#sharafTelevision .tv-add-grid{grid-template-columns:1fr}}
