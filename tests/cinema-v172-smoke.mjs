@@ -64,6 +64,17 @@ try {
   assert.equal(france24.title, 'فرانس 24 العربية — بث مباشر');
   assert.equal(france24.mode, 'video');
 
+  // Verify the in-app satellite FTA directory is reachable and renders its frequency guide.
+  await page.locator('#cinema [data-sharaf-cinema-tab="satellite"]').click();
+  await page.waitForSelector('#sharafSatelliteGuide173:not([hidden])', { timeout: 10000 });
+  const satelliteGuide = await page.locator('#sharafSatelliteGuide173').evaluate(el => ({
+    visible: !el.hidden,
+    links: el.querySelectorAll('a[href*="kingofsat"]').length,
+    transponders: el.querySelectorAll('tbody tr').length
+  }));
+  assert.ok(satelliteGuide.visible && satelliteGuide.links >= 2 && satelliteGuide.transponders >= 2,
+    `satellite FTA guide did not render: ${JSON.stringify(satelliteGuide)}`);
+
   assert.deepEqual(pageErrors, [], `browser page errors: ${pageErrors.join(' | ')}`);
   console.log(JSON.stringify({ filmCards, moviePlayback, hlsStatus, hlsVideo, france24, pageErrors }, null, 2));
 } finally {
