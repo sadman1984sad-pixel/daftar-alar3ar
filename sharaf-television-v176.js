@@ -61,7 +61,7 @@ $('sharafTVCategory').addEventListener('change',e=>{activeCat=e.target.value;ren
 $('sharafTVStop').addEventListener('click',()=>{stop();$('sharafTVNow').textContent='لم يتم اختيار قناة';$('sharafTVOfficial').hidden=true;status('تم إيقاف البث.');});
 $('sharafTVAdd').addEventListener('click',()=>{
  const name=$('sharafTVNewName').value.trim(),url=$('sharafTVNewUrl').value.trim(),site=$('sharafTVNewSite').value.trim();
- if(!name||!/^https:\/\//i.test(url)){status('أدخل اسم القناة ورابط HLS أو MP4 يبدأ بـ https://.',true);return;}
+ if(!name||!/^https:\/\//i.test(url)||!(/\\.m3u8(?:$|[?#])/i.test(url)||/\\.(mp4|webm)(?:$|[?#])/i.test(url))){status('أدخل اسم القناة ورابط HLS ‏(.m3u8) أو MP4/WebM مباشر عبر HTTPS.',true);return;}
  custom.push({id:'custom-'+Date.now(),name,url,site:site||url,country:'مخصص',category:'عام',tested:false});
  localStorage.setItem(CUSTOM,JSON.stringify(custom));$('sharafTVNewName').value='';$('sharafTVNewUrl').value='';$('sharafTVNewSite').value='';renderChannels();status('أضيفت القناة على هذا الجهاز فقط. أضف روابط تملك حق استخدامها.');
 });
