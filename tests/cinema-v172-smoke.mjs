@@ -17,7 +17,11 @@ try {
   const filmCards = await page.locator('#cinemaResults .cinema-card').count();
   assert.ok(filmCards >= 5, `expected at least 5 initial cinema cards, got ${filmCards}`);
 
-  await page.locator('#cinemaTestPlayback').click();
+  const playerReady = await page.evaluate(() => {
+    const player = window.SharafCinemaPlayer;
+    return !!player?.play && player.play('https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4', 'Elephants Dream — browser smoke test');
+  });
+  assert.ok(playerReady, 'Cinema player API did not accept the MP4 test source');
   await page.waitForFunction(() => {
     const video = document.querySelector('#cinemaVideo');
     return video && video.readyState >= 2 && video.currentTime > 0;
