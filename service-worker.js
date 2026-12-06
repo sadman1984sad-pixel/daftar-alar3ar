@@ -1,9 +1,9 @@
-const CACHE = "sharaf-platform-v178";
+const CACHE = "sharaf-platform-v179";
 const CORE = [
   "./",
   "./index.html",
-  "./sharaf-television-v178.js?v=178",
-  "./sharaf-television-v178.css?v=178",
+  "./sharaf-television-v179.js?v=179",
+  "./sharaf-television-v179.css?v=179",
   "./manifest.webmanifest",
   "./icon-sharaf-192.png",
   "./icon-sharaf-512.png",
