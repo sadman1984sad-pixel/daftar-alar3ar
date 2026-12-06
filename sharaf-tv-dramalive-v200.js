@@ -3,7 +3,7 @@ const root=document.getElementById('sharafTelevisionMount');
 if(!root||root.dataset.dramaliveV200==='1')return;
 root.dataset.dramaliveV200='1';
 const STORE='sharaf_tv_playlists_v200',FAV='sharaf_tv_favorites_v200',RECENT='sharaf_tv_recent_v200';
-let playlists=read(STORE,[]),favorites=read(FAV,[]),recent=read(RECENT,[]),channels=[],activePlaylist='',activeGroup='الكل',currentChannel=null,hls=null,mpeg=null,activeTab='channels',playerLibPromise=null;
+let playlists=read(STORE,[]),favorites=read(FAV,[]),recent=read(RECENT,[]),channels=[],activePlaylist='',activeGroup='الكل',currentChannel=null,hls=null,mpeg=null,activeTab='channels',activeSatellite='القنوات العالمية',playerLibPromise=null;
 const $=id=>root.querySelector('#'+id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
@@ -15,9 +15,10 @@ function safeImage(url){const u=cleanUrl(url);return u?u:''}
 function renderShell(){
 root.innerHTML=[
 '<div class="stv2-app">',
+'<style>.stv2-sat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stv2-sat-grid button{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px;border:1px solid #33465e;border-radius:18px;background:#17283d;color:#eef6ff}.stv2-sat-grid button.active{background:#66223a;border-color:#ef557b}.stv2-sat-grid button small{opacity:.7;font-size:11px;letter-spacing:1px}.stv2-empty{padding:18px;line-height:1.8}</style>',
 '<header class="stv2-header"><div><span class="stv2-eyebrow">SHARAF TV · LIVE PLAYER</span><h2>تلفزيون شرف</h2><p>قنواتك ومصادرك في مشغل واحد</p></div><div class="stv2-header-mark">شرف<br><small>TV</small></div></header>',
 '<nav class="stv2-tabs" aria-label="قوائم تلفزيون شرف"><button class="active" data-tab="channels">كل القنوات</button><button data-tab="favorites">المفضلة</button><button data-tab="recent">شوهدت مؤخراً</button></nav>',
-'<section class="stv2-satellites"><div class="stv2-sat-title"><span>دليل الأقمار</span><small>اختر القمر لعرض دليل قنواته</small></div><div class="stv2-sat-grid"><button class="active" type="button" data-satellite="نايل سات"><b>◉</b><strong>نايل سات</strong><small>NILESAT</small></button><button type="button" data-satellite="عرب سات"><b>◉</b><strong>عرب سات</strong><small>ARABSAT</small></button><button type="button" data-satellite="الأقمار الأوروبية"><b>◉</b><strong>الأقمار الأوروبية</strong><small>EUROPE</small></button><button type="button" data-satellite="القنوات العالمية"><b>◎</b><strong>عالمي</strong><small>WORLD</small></button></div></section>',
+'<section class="stv2-satellites"><div class="stv2-sat-title"><span>دليل الأقمار</span><small>اختر القمر لعرض القنوات المرتبطة به في مصدر القائمة</small></div><div class="stv2-sat-grid">'+[['نايل سات','NILESAT'],['عرب سات / بدر','ARABSAT · BADR'],['ياه سات','YAHsat'],['آموس','AMOS'],['هيسباسات','HISPASAT'],['سيريوس','SIRIUS'],['هوت بيرد','HOTBIRD'],['أسترا','ASTRA'],['يوتلسات','EUTELSAT'],['ترك سات','TÜRKSAT'],['إنتلسات','INTELSAT'],['أقمار أوروبية أخرى','OTHER EUROPE'],['القنوات العالمية / الإنترنت','WORLD · ONLINE']].map(x=>'<button type="button" class="'+(x[0]===activeSatellite?'active':'')+'" data-satellite="'+esc(x[0])+'"><b>◉</b><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small></button>').join('')+'</div></section>',
 '<section class="stv2-player-card"><div class="stv2-player-top"><span class="stv2-live-dot"></span><span id="stv2-playing-label">اختر قناة لبدء المشاهدة</span><button id="stv2-stop" type="button">إيقاف</button></div><div class="stv2-video-wrap"><video id="stv2-video" controls playsinline webkit-playsinline preload="none"></video><div id="stv2-player-empty" class="stv2-player-empty"><span>▶</span><strong>نافذة تلفزيون شرف</strong><small>اضغط على أي قناة لتشغيلها هنا</small></div></div><div class="stv2-player-tools"><span id="stv2-player-status">المشغل جاهز لاستقبال قائمة قنواتك</span><button id="stv2-fullscreen" type="button">ملء الشاشة ⛶</button></div></section>',
 '<div id="stv2-status" class="stv2-status" role="status">اختر قناة مجانية متاحة للبث عبر الإنترنت. دليل القنوات يُحدّث بحسب مصادر البث الرسمية المتاحة.</div>',
 '<section class="stv2-source-box"><div class="stv2-section-head"><div><h3>إضافة قائمة IPTV</h3><p>يدعم M3U / M3U8 و Xtream Codes</p></div><button id="stv2-toggle-source" type="button">إظهار / إخفاء</button></div>',
@@ -38,14 +39,14 @@ function parseM3U(text){
 const lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/),out=[];let meta=null,base='';
 for(const raw of lines){const line=raw.trim();if(!line)continue;
 if(line.startsWith('#EXTM3U')){const m=line.match(/(?:^|\s)x-tvg-url="([^"]+)"/i);if(m)base=m[1];continue}
-if(line.startsWith('#EXTINF')){const comma=line.indexOf(',');const attrs=comma>=0?line.slice(8,comma):line.slice(8);const name=comma>=0?line.slice(comma+1).trim():'قناة بدون اسم';const get=k=>{const re=new RegExp('(?:^|\\\\s)'+k+'="([^"]*)"','i'),m=attrs.match(re);return m?m[1]:''};meta={name:name||get('tvg-name')||'قناة',logo:get('tvg-logo'),group:get('group-title')||'عام',epg:get('tvg-id'),tvgName:get('tvg-name')};continue}
+if(line.startsWith('#EXTINF')){const comma=line.indexOf(',');const attrs=comma>=0?line.slice(8,comma):line.slice(8);const name=comma>=0?line.slice(comma+1).trim():'قناة بدون اسم';const get=k=>{const re=new RegExp('(?:^|\\\\s)'+k+'="([^"]*)"','i'),m=attrs.match(re);return m?m[1]:''};meta={name:name||get('tvg-name')||'قناة',logo:get('tvg-logo'),group:get('group-title')||'عام',satellite:get('satellite')||get('sat')||'',epg:get('tvg-id'),tvgName:get('tvg-name')};continue}
 if(line.startsWith('#'))continue;
 let url=line;if(!/^https?:\/\//i.test(url)&&base){try{url=new URL(url,base).href}catch{}}
 if(meta){out.push({...meta,url,type:/\.m3u8(?:$|[?#])/i.test(url)?'hls':'direct'});meta=null}
 }
 return out.filter(c=>cleanUrl(c.url));
 }
-function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>({id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',epg:c.epg_channel_id||c.epg_id||c.tvg_id||'',url:cleanUrl(c.url||c.stream_url||c.direct_source||c.source||''),type:c.type||(/\.m3u8(?:$|[?#])/i.test(c.url||'')?'hls':'direct')})).filter(c=>c.url)}
+function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>({id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',satellite:c.satellite||c.sat||'',epg:c.epg_channel_id||c.epg_id||c.tvg_id||'',url:cleanUrl(c.url||c.stream_url||c.direct_source||c.source||''),type:c.type||(/\.m3u8(?:$|[?#])/i.test(c.url||'')?'hls':'direct')})).filter(c=>c.url)}
 function currentPlaylist(){return playlists.find(p=>p.id===activePlaylist)||null}
 function loadPlaylist(p){activePlaylist=p.id;channels=p.channels||[];activeGroup='الكل';$('stv2-search').value='';renderChannels();renderPlaylists();$('stv2-list-title').textContent=p.name||'قنواتك';status('تم تحميل '+channels.length+' قناة من القائمة: '+(p.name||'قائمة IPTV'))}
 function addPlaylist(p){if(!p.channels?.length){status('لم نعثر على قنوات صالحة في القائمة. تحقق من الرابط أو الملف.',true);return}playlists=playlists.filter(x=>x.id!==p.id);playlists.unshift(p);save(STORE,playlists);loadPlaylist(p);$('stv2-source-panel').hidden=true}
@@ -54,7 +55,7 @@ function renderChannels(){
 const query=($('stv2-search')?.value||'').trim().toLowerCase(),group=$('stv2-group')?.value||activeGroup;
 const groups=getGroups();$('stv2-group').innerHTML='<option value="الكل">كل التصنيفات</option>'+groups.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('');$('stv2-group').value=groups.includes(group)?group:'الكل';
 $('stv2-groups').innerHTML=['الكل',...groups].map(g=>'<button type="button" class="'+(g===$('stv2-group').value?'active':'')+'" data-group="'+esc(g)+'">'+esc(g)+'</button>').join('');
-const list=channels.filter(c=>(group==='الكل'||c.group===group)&&(!query||(c.name+' '+c.group).toLowerCase().includes(query)));
+const list=channels.filter(c=>(activeSatellite==='القنوات العالمية / الإنترنت'||c.satellite===activeSatellite||((activeSatellite==='عرب سات / بدر')&&/عرب سات|بدر|arabsat|badr/i.test(c.satellite||c.group))||((activeSatellite==='أقمار أوروبية أخرى')&&/europe|eutelsat|astra|hotbird|european/i.test(c.satellite||c.group)))&&(group==='الكل'||c.group===group)&&(!query||(c.name+' '+c.group).toLowerCase().includes(query)));
 $('stv2-count').textContent=list.length+' من '+channels.length+' قناة';
 $('stv2-channel-list').innerHTML=list.length?list.map(c=>'<article class="stv2-channel" data-channel-card="'+esc(c.id)+'"><button class="stv2-channel-play" type="button" data-play="'+esc(c.id)+'"><span class="stv2-channel-logo">'+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="">':'<b>TV</b>')+'</span><span class="stv2-channel-info"><strong>'+esc(c.name)+'</strong><small>'+esc(c.group||'عام')+'</small></span><span class="stv2-play-icon">▶</span></button><button class="stv2-fav '+(favorites.includes(c.url)?'active':'')+'" type="button" data-fav="'+esc(c.url)+'" aria-label="إضافة للمفضلة">★</button></article>').join(''):'<div class="stv2-empty">لا توجد قنوات تطابق البحث أو التصنيف.</div>';
 }
@@ -146,7 +147,7 @@ async function loadFreeGuide(){
 
 function bind(){
 root.addEventListener('click',e=>{
-const sat=e.target.closest('[data-satellite]');if(sat){root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x===sat));$('stv2-list-title').textContent='قنوات '+sat.dataset.satellite;status('تم اختيار '+sat.dataset.satellite+'. ستظهر القنوات التي يتوفر لها بث مجاني مباشر فقط.');return}
+const sat=e.target.closest('[data-satellite]');if(sat){activeSatellite=sat.dataset.satellite;root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x===sat));$('stv2-list-title').textContent='قنوات '+activeSatellite;activeGroup='الكل';$('stv2-group').value='الكل';renderChannels();status(channels.some(c=>c.satellite===activeSatellite)?'تم عرض القنوات الموسومة لهذا القمر في مصدر القائمة.':'لا توجد حالياً قنوات موثقة لهذا القمر ضمن مصادر البث المحمّلة. دليل القنوات العامة لا يثبت موقع القمر أو التردد.');return}
 const tab=e.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}
 const src=e.target.closest('[data-source]');if(src){root.querySelectorAll('[data-source]').forEach(x=>x.classList.toggle('active',x===src));root.querySelectorAll('[data-source-panel]').forEach(x=>x.hidden=x.dataset.sourcePanel!==src.dataset.source);return}
 const group=e.target.closest('[data-group]');if(group){activeGroup=group.dataset.group;$('stv2-group').value=activeGroup;renderChannels();return}
