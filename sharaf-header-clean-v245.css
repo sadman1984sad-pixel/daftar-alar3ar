@@ -1,0 +1,22 @@
+/* Sharaf v245 — target exact header widgets by unique IDs. */
+html body header #sharafHeaderWeather,
+html body header #sharafHeaderDate{
+ border:0!important;border-width:0!important;border-style:none!important;
+ outline:0!important;border-radius:0!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;-webkit-box-shadow:none!important;filter:none!important;
+}
+html body header #sharafHeaderWeather::before,
+html body header #sharafHeaderWeather::after,
+html body header #sharafHeaderDate::before,
+html body header #sharafHeaderDate::after{
+ content:none!important;display:none!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body header #sharafHeaderWeather,html body header #sharafHeaderDate{padding:0!important}
+html body header #sharafHeaderWeather select{
+ border:1px solid currentColor!important;border-radius:12px!important;
+ background:rgba(0,0,0,.18)!important;box-shadow:none!important;
+}
+@media(max-width:520px){
+ html body header #sharafHeaderWeather,html body header #sharafHeaderDate{min-width:0!important;padding:2px 3px!important}
+}

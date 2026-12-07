@@ -26,9 +26,9 @@ jobs:
           node --check sharaf-weather-v240.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-header-clean-v244.css?v=244' index.html
-          grep -q 'sharaf-header-clean-v244.css?v=244' service-worker.js
-          grep -q 'sharaf-platform-v244-1' service-worker.js
+          grep -q 'sharaf-header-clean-v245.css?v=245' index.html
+          grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
+          grep -q 'sharaf-platform-v245-1' service-worker.js
           grep -q 'sharaf-weather-v240.js?v=240' index.html
           grep -q 'sharaf-radio-v234.js?v=234' index.html
           grep -q 'sharaf-tv-player-v224.js?v=224' service-worker.js
@@ -41,16 +41,17 @@ jobs:
           test -s sharaf-weather-v240.css
           test -s sharaf-header-borderless-v242.css
           test -s sharaf-header-clean-v244.css
+          test -s sharaf-header-clean-v245.css
           test -s sharaf-radio-v234.js
           test -s sharaf-radio-v237.css
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v244-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v245-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v244-${{ github.sha }}
+          name: Sharaf-platform-v245-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
