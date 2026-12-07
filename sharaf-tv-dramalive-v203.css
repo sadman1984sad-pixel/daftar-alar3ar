@@ -1,0 +1,4 @@
+/* Sharaf TV v203 — automatic public free channel lists */
+#television .stv2-tabs button[data-tab="free"]{background:linear-gradient(120deg,#0d765e,#155c83);border-color:#48bfa2;color:#fff}
+#television .stv2-tabs button[data-tab="free"].active{background:linear-gradient(120deg,#087e68,#176b9b);box-shadow:0 0 0 2px #55d8bb35}
+#television .stv2-status{line-height:1.8}
