@@ -44,9 +44,9 @@ jobs:
           grep -q 'sharaf-tv-dramalive-v210.css?v=219' index.html
           grep -q 'sharaf-tv-player-v224.js?v=224' index.html
           grep -q 'sharaf-tv-player-v220.css?v=224' index.html
-          grep -q 'sharaf-tv-dramalive-v223.js?v=223' service-worker.js
-          grep -q 'sharaf-tv-player-v220.js?v=223' service-worker.js
-          grep -q 'sharaf-tv-player-v220.css?v=223' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v224.js?v=224' service-worker.js
+          grep -q 'sharaf-tv-player-v224.js?v=224' service-worker.js
+          grep -q 'sharaf-tv-player-v220.css?v=224' service-worker.js
           grep -q 'sharaf-platform-v224-1' service-worker.js
       - name: Package complete platform
         run: |
