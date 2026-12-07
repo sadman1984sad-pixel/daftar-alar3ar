@@ -151,3 +151,15 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 /* Sharaf TV v210 performance: lightweight incremental channel loading */
 #television .stv2-load-more{display:block;width:100%;min-height:46px;margin:12px 0;padding:11px 14px;border:1px solid #168ac0;border-radius:12px;background:linear-gradient(120deg,#0b4777,#087eae);color:#effaff;font-weight:800;box-shadow:0 5px 16px #00101f66}
 #television .stv2-load-more:active{transform:translateY(1px)}
+
+/* v211.1 side channel picker and responsive player controls */
+#television .stv2-player-drawer{margin-top:10px;padding:10px;border:1px solid #23658a;border-radius:13px;background:#071a2c;max-height:340px;overflow:auto}
+#television .stv2-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#effaff;font-size:12px}
+#television .stv2-drawer-head button{padding:6px 10px;font-size:10px}
+#television .stv2-drawer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#television .stv2-drawer-item{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 7px;min-width:0;padding:7px;border:1px solid #285777;border-radius:10px;background:#0d2943;color:#effaff;text-align:right}
+#television .stv2-drawer-item span{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;overflow:hidden;border-radius:7px;background:#06182a;color:#60def5;font-size:10px}
+#television .stv2-drawer-item img{width:100%;height:100%;object-fit:contain;background:#fff}
+#television .stv2-drawer-item strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+#television .stv2-drawer-item small{color:#8fb4ce;font-size:9px}
+@media(max-width:520px){#television .stv2-drawer-list{grid-template-columns:1fr}}
