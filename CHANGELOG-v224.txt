@@ -1,0 +1,8 @@
+Sharaf Platform v224 — IPTV source expansion and screenshot fallback
+
+- Added AdeelWajid/iptv_validated_list daily-checked Arabic and global M3U feeds. Only entries without custom VLC referrer/user-agent directives are admitted because browser playback cannot set those restricted headers.
+- Added IPTV Nexus Arabic-language and UAE country playlists alongside existing Nexus global/online/best/backups.
+- Preserved the v223 world library as migration seed and retained previously saved working channels and personal playlists.
+- Prioritize URLs previously confirmed playing inside Sharaf when retrying a channel's primary and alternate stream candidates.
+- Fixed screenshot fallback control flow: when canvas capture is blocked by cross-origin restrictions, actually attempt getDisplayMedia screen capture where the browser supports it.
+- Android WebView/TWA without getDisplayMedia still cannot capture the full app screen from web JavaScript; native MediaProjection requires an Android project/bridge not present in this PWA repository.
