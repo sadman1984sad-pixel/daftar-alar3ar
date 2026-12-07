@@ -1,4 +1,4 @@
-const CACHE = "sharaf-platform-v222-1";
+const CACHE = "sharaf-platform-v223-1";
 const CORE = [
   "./",
   "./index.html",
@@ -10,12 +10,12 @@ const CORE = [
   "./sharaf-television-satellite-v186.css?v=186",
   "./sharaf-tv-dramalive-v209.js?v=209",
   "./sharaf-tv-dramalive-v209.css?v=209",
-  "./sharaf-tv-dramalive-v222.js?v=222",
+  "./sharaf-tv-dramalive-v223.js?v=223",
   "./sharaf-tv-dramalive-v210.css?v=219",
   "./sharaf-tv-player-v219.js?v=222",
   "./sharaf-tv-player-v219.css?v=219",
-  "./sharaf-tv-player-v220.js?v=222",
-  "./sharaf-tv-player-v220.css?v=222",
+  "./sharaf-tv-player-v220.js?v=223",
+  "./sharaf-tv-player-v220.css?v=223",
   "./manifest.webmanifest",
   "./icon-sharaf-192.png",
   "./icon-sharaf-512.png",
