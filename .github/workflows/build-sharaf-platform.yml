@@ -24,6 +24,7 @@ on:
       - feature/sharaf-global-iptv-v224-screenshot-source-expansion
       - feature/sharaf-global-iptv-v225-source-expansion
       - fix/v224-zip-filename
+      - fix/v225-zip-filename
   workflow_dispatch:
 permissions:
   contents: read
