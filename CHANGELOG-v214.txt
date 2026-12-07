@@ -1,0 +1,9 @@
+# Sharaf Platform v214
+
+- Adopt the approved Sharaf TV visual design as the final layout reference.
+- Place the player before the source cards.
+- Show four independent source cards: IPTV credentials, import M3U from device, M3U URL, and My Lists.
+- Make My Lists scroll to the saved playlist manager.
+- Keep existing M3U, Xtream, channel, satellite, playback, favorites, recent, EPG, and backup logic intact.
+- Refresh asset query versions and service-worker cache to avoid stale v213/v212 assets.
+- Responsive layout: four cards on wide screens and a two-by-two grid on phones.
