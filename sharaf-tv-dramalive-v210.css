@@ -146,3 +146,8 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 @media(max-width:520px){#television .stv2-player-tools{align-items:flex-start;flex-direction:column}#television .stv2-player-actions{justify-content:stretch}#television .stv2-player-actions button{flex:1}#television .stv2-quality-label{flex:1;justify-content:space-between}#television .stv2-country-row{grid-template-columns:1fr}}
 
 #television .stv2-quality-label select{max-width:118px}#television #stv2-subtitles{min-width:100px}
+
+
+/* Sharaf TV v210 performance: lightweight incremental channel loading */
+#television .stv2-load-more{display:block;width:100%;min-height:46px;margin:12px 0;padding:11px 14px;border:1px solid #168ac0;border-radius:12px;background:linear-gradient(120deg,#0b4777,#087eae);color:#effaff;font-weight:800;box-shadow:0 5px 16px #00101f66}
+#television .stv2-load-more:active{transform:translateY(1px)}
