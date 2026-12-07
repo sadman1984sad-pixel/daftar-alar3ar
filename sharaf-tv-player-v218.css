@@ -1,0 +1,14 @@
+/* Sharaf TV v218 — compact advanced tools, visible on narrow Android screens. */
+#television .stv2-player-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+#television .stv2-player-actions>#stv2-v218-more{display:block;width:100%;min-height:46px;padding:11px 14px;border:1px solid #27c9eb;border-radius:13px;background:linear-gradient(110deg,#087eae,#07517f);color:#fff;font-size:13px;font-weight:900;box-shadow:0 4px 14px #00172c88}
+#television .stv2-v218-advanced{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding:12px;border:1px solid #1d7399;border-radius:14px;background:linear-gradient(145deg,#0c2b48,#07192c);box-shadow:inset 0 0 16px #14bde511}
+#television .stv2-v218-advanced[hidden]{display:none!important}
+#television .stv2-v218-heading{flex:0 0 100%;display:block;color:#69e5fa;font-size:13px;font-weight:900;padding-bottom:5px;border-bottom:1px solid #245577}
+#television .stv2-v218-advanced>button,#television .stv2-v218-advanced>label{flex:1 1 145px;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border:1px solid #28638a;border-radius:10px;background:#102e4c;color:#eaf8ff;font-size:12px;font-weight:800}
+#television .stv2-v218-advanced>label select{max-width:125px;min-width:90px;background:#06182b;color:#fff;border:1px solid #28638a;border-radius:8px;padding:7px}
+#television #stv2-v218-diagnose{background:#123d54;border-color:#36b8d4}
+@media(max-width:520px){
+ #television .stv2-v218-advanced{padding:9px;gap:7px}
+ #television .stv2-v218-advanced>button,#television .stv2-v218-advanced>label{flex-basis:calc(50% - 7px);font-size:11px;padding:7px 6px}
+ #television .stv2-v218-advanced>label select{min-width:78px;max-width:105px}
+}
