@@ -2139,7 +2139,9 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <script src="./sharaf-tv-dramalive-v228.js?v=228" defer></script>
 <link rel="stylesheet" href="./sharaf-radio-v232.css?v=232">
 <link rel="stylesheet" href="./sharaf-radio-v233.css?v=233">
-<link rel="stylesheet" href="./sharaf-radio-v234.css?v=234">\n<link rel="stylesheet" href="./sharaf-radio-v235.css?v=235">\n<link rel="stylesheet" href="./sharaf-radio-v236.css?v=236">
+<link rel="stylesheet" href="./sharaf-radio-v234.css?v=234">
+<link rel="stylesheet" href="./sharaf-radio-v235.css?v=235">
+<link rel="stylesheet" href="./sharaf-radio-v236.css?v=236">
 <script src="./sharaf-radio-v234.js?v=234" defer></script>
 <script src="./sharaf-tv-player-v219.js?v=222" defer></script>
 <script src="./sharaf-tv-player-v224.js?v=224" defer></script>
@@ -4224,7 +4226,8 @@ if(portalSearch){
 // SHARAF v126 — in-app navigation history, including expandable reading dossiers.
 let sharafRestoringNavigation=false, sharafDetailSequence=0;
 function sharafCurrentPanel(){return document.querySelector('main>.panel.active')?.id||'home';}
-function sharafApplyPanel(target,scrollY=0){\n document.body.classList.toggle('radio-active',target==='radio');
+function sharafApplyPanel(target,scrollY=0){
+ document.body.classList.toggle('radio-active',target==='radio');
  const panels=[...document.querySelectorAll('main>.panel')];
  if(!panels.some(panel=>panel.id===target))target='home';
  try{localStorage.setItem('sharaf_last_open_panel',target);}catch(e){}
@@ -4294,6 +4297,7 @@ try{
  if(candidate&&document.querySelector('main>.panel#'+CSS.escape(candidate)))savedPanel=candidate;
 }catch(e){}
 document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id===savedPanel;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+document.body.classList.toggle('radio-active',savedPanel==='radio');
 document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===savedPanel));
 document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)));
 // Prevent the browser's pull-to-refresh gesture while preserving normal vertical scrolling.
