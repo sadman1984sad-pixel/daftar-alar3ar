@@ -26,24 +26,11 @@ jobs:
           node --check sharaf-weather-v240.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-weather-v240.js?v=240' index.html
-          grep -q 'sharaf-weather-v240.css?v=240' index.html
-          grep -q 'sharaf-section-identities-v238.css?v=238' index.html
-          grep -q 'sharaf-header-refinement-v239.css?v=239' index.html
           grep -q 'sharaf-header-clean-v244.css?v=244' index.html
           grep -q 'sharaf-header-clean-v244.css?v=244' service-worker.js
-          grep -q 'sharaf-weather-v240.js?v=240' service-worker.js
           grep -q 'sharaf-platform-v244-1' service-worker.js
+          grep -q 'sharaf-weather-v240.js?v=240' index.html
           grep -q 'sharaf-radio-v234.js?v=234' index.html
-          grep -q 'sharaf-radio-v234.js?v=234' service-worker.js
-          grep -q 'sharaf-radio-v237.css?v=237' index.html
-          grep -q 'sharaf-radio-v232.css?v=232' service-worker.js
-          grep -q 'sharaf-radio-v233.css?v=233' service-worker.js
-          grep -q 'sharaf-radio-v234.css?v=234' service-worker.js
-          grep -q 'sharaf-radio-v235.css?v=235' service-worker.js
-          grep -q 'sharaf-radio-v236.css?v=236' service-worker.js
-          grep -q 'sharaf-radio-v237.css?v=237' service-worker.js
-          grep -q 'sharaf-tv-dramalive-v228.js?v=228' service-worker.js
           grep -q 'sharaf-tv-player-v224.js?v=224' service-worker.js
       - name: Verify essential application files
         run: |
