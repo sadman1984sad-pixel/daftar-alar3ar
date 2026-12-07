@@ -1,0 +1,9 @@
+Sharaf Platform v216 — 2026-12-07
+
+- Added a persistent data-saver toggle for HLS streams, limiting adaptive selection to available renditions at or below 480p where possible.
+- Added a conservative bitrate cap for MPEG-DASH when data saver is enabled.
+- Remember manual quality choice per channel on the current device and restore it on later playback.
+- Added estimated network downlink display and observed HLS fragment data usage counter.
+- Kept existing M3U imports, Xtream playlists, channel/satellite catalog, EPG, favorites, recent history, and backup/restore behavior.
+- Quality switching requires a multi-rendition source. Single-quality streams cannot be transcoded or made lower resolution by the player.
+- Data usage is an in-player estimate from HLS fragments, not a carrier billing measurement; browser network speed is shown only when exposed by the device.
