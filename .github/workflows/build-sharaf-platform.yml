@@ -30,8 +30,10 @@ jobs:
           grep -q 'sharaf-weather-v240.css?v=240' index.html
           grep -q 'sharaf-section-identities-v238.css?v=238' index.html
           grep -q 'sharaf-header-refinement-v239.css?v=239' index.html
+          grep -q 'sharaf-header-borderless-v242.css?v=242' index.html
+          grep -q 'sharaf-header-borderless-v242.css?v=242' service-worker.js
           grep -q 'sharaf-weather-v240.js?v=240' service-worker.js
-          grep -q 'sharaf-platform-v241-1' service-worker.js
+          grep -q 'sharaf-platform-v242-1' service-worker.js
           grep -q 'sharaf-radio-v234.js?v=234' index.html
           grep -q 'sharaf-radio-v234.js?v=234' service-worker.js
           grep -q 'sharaf-radio-v237.css?v=237' index.html
@@ -50,16 +52,17 @@ jobs:
           test -s manifest.webmanifest
           test -s sharaf-weather-v240.js
           test -s sharaf-weather-v240.css
+          test -s sharaf-header-borderless-v242.css
           test -s sharaf-radio-v234.js
           test -s sharaf-radio-v237.css
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v241-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v242-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v241-${{ github.sha }}
+          name: Sharaf-platform-v242-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
