@@ -116,12 +116,13 @@ async function loadMetadata(){
  }catch(e){$('radioStatus').textContent='تعذر تحميل قوائم الدول واللغات؛ ما زال البحث العام متاحاً.'}
 }
 function setMode(mode){
+ if(mode==='fm')stopAudio();
  state.mode=mode;$('radioInternetMode').classList.toggle('active',mode==='internet');$('radioFmMode').classList.toggle('active',mode==='fm');$('radioInternetPane').hidden=mode!=='internet';$('radioFmPane').hidden=mode!=='fm';
  if(mode==='internet'&&!state.stations.length)loadStations(true);
 }
 root.addEventListener('click',e=>{
  const mode=e.target.closest('[data-radio-mode]');if(mode){setMode(mode.dataset.radioMode);return}
- const cat=e.target.closest('[data-radio-category]');if(cat){state.category=cat.dataset.radioCategory;renderCategories();loadStations(true);return}
+ const cat=e.target.closest('[data-radio-category]');if(cat){state.category=cat.dataset.radioCategory;if(state.category==='arabic'){state.language='';$('radioLanguage').value=''}renderCategories();loadStations(true);return}
  const play=e.target.closest('[data-radio-play]');if(play){const s=state.category==='favorites'?state.favorites[Number(play.dataset.radioPlay)]:state.stations[Number(play.dataset.radioPlay)];if(s)playStation(s);return}
  const fav=e.target.closest('[data-radio-fav]');if(fav){const s=state.category==='favorites'?state.favorites[Number(fav.dataset.radioFav)]:state.stations[Number(fav.dataset.radioFav)];if(s)toggleFavorite(s);return}
 });
