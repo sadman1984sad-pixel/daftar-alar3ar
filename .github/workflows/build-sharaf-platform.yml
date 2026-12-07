@@ -14,6 +14,7 @@ on:
       - feature/sharaf-tv-dramalive-rebuild-v200
       - feature/sharaf-tv-free-guide-visual-v201
       - feature/sharaf-tv-v210-smart-player
+      - feature/sharaf-tv-v211-1-player-final
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,19 +32,19 @@ jobs:
           node --check sharaf-tv-dramalive-v210.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-tv-dramalive-v210.js?v=210' index.html
-          grep -q 'sharaf-tv-dramalive-v210.css?v=210' index.html
-          grep -q 'sharaf-tv-dramalive-v210.js?v=210' service-worker.js
-          grep -q 'sharaf-tv-dramalive-v210.css?v=210' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v210.js?v=211.1' index.html
+          grep -q 'sharaf-tv-dramalive-v210.css?v=211.1' index.html
+          grep -q 'sharaf-tv-dramalive-v210.js?v=211.1' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v210.css?v=211.1' service-worker.js
           grep -q "root.dataset.sharafTvLayout='v210'" sharaf-tv-dramalive-v210.js
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v210-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v211.1-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v210-${{ github.sha }}
+          name: Sharaf-platform-v211.1-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
