@@ -7,7 +7,7 @@
   card.dataset.sharafV219='1';
   const ids=['stv2-screenshot','stv2-fit','stv2-zoom-in','stv2-zoom-out','stv2-audio-track','stv2-sleep','stv2-pip','stv2-last-channel'];
   const controls=ids.map(id=>root.querySelector('#'+id)).filter(Boolean).map(el=>el.closest('label')||el);
-  const panel=document.createElement('div');panel.className='stv2-v219-panel';panel.id='stv2-v219-panel';panel.hidden=true;panel.setAttribute('aria-label','أدوات المشغل الإضافية');
+  const panel=document.createElement('div');panel.className='stv2-v219-panel';panel.id='stv2-v219-panel';panel.hidden=true;panel.setAttribute('aria-label','أدوات المشغل');
   const heading=document.createElement('div');heading.className='stv2-v219-panel-head';
   const title=document.createElement('strong');title.textContent='أدوات المشغل';
   const hint=document.createElement('span');hint.textContent='لوحة داخل نافذة البث';
