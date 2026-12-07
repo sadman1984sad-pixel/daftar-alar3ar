@@ -14,6 +14,7 @@ on:
       - feature/sharaf-tv-dramalive-rebuild-v200
       - feature/sharaf-tv-free-guide-visual-v201
       - feature/sharaf-tv-v210-smart-player
+      - feature/sharaf-tv-v210-2-player-polish
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,10 +32,10 @@ jobs:
           node --check sharaf-tv-dramalive-v210.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-tv-dramalive-v210.js?v=210' index.html
-          grep -q 'sharaf-tv-dramalive-v210.css?v=210' index.html
-          grep -q 'sharaf-tv-dramalive-v210.js?v=210' service-worker.js
-          grep -q 'sharaf-tv-dramalive-v210.css?v=210' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v210.js?v=210.2' index.html
+          grep -q 'sharaf-tv-dramalive-v210.css?v=210.2' index.html
+          grep -q 'sharaf-tv-dramalive-v210.js?v=210.2' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v210.css?v=210.2' service-worker.js
           grep -q "root.dataset.sharafTvLayout='v210'" sharaf-tv-dramalive-v210.js
       - name: Package complete platform
         run: |
