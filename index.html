@@ -2144,6 +2144,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <link rel="stylesheet" href="./sharaf-radio-v236.css?v=236">
 <link rel="stylesheet" href="./sharaf-radio-v237.css?v=237">
 <link rel="stylesheet" href="./sharaf-section-identities-v238.css?v=238">
+<link rel="stylesheet" href="./sharaf-header-refinement-v239.css?v=239">
 <script src="./sharaf-radio-v234.js?v=234" defer></script>
 <script src="./sharaf-tv-player-v219.js?v=222" defer></script>
 <script src="./sharaf-tv-player-v224.js?v=224" defer></script>
@@ -2173,7 +2174,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       </div>
     </div>
   </div>
-  <div class="dashboard-info weather"><span class="dash-big-icon" id="dashboardWeatherIcon">🌤️</span><span style="min-width:0;flex:1"><b>حالة الطقس الحالية</b><select id="dashboardWeatherCity" aria-label="اختر محافظتك"><option value="damascus">دمشق</option><option value="rif-dimashq">ريف دمشق</option><option value="homs">حمص</option><option value="hama">حماة</option><option value="aleppo">حلب</option><option value="latakia">اللاذقية</option><option value="tartus">طرطوس</option><option value="idlib">إدلب</option><option value="daraa">درعا</option><option value="sweida">السويداء</option><option value="deir-ez-zor">دير الزور</option><option value="raqqa">الرقة</option><option value="hasakah">الحسكة</option><option value="quneitra">القنيطرة</option></select><small id="dashboardWeatherSummary" aria-live="polite">جارٍ تحميل الطقس…</small></span></div>
+  <div class="dashboard-info weather" data-tab="weather" role="button" tabindex="0" aria-label="فتح قسم طقس شرف" title="افتح طقس شرف"><span class="dash-big-icon" id="dashboardWeatherIcon">🌤️</span><span style="min-width:0;flex:1"><b>حالة الطقس الحالية</b><select id="dashboardWeatherCity" aria-label="اختر محافظتك"><option value="damascus">دمشق</option><option value="rif-dimashq">ريف دمشق</option><option value="homs">حمص</option><option value="hama">حماة</option><option value="aleppo">حلب</option><option value="latakia">اللاذقية</option><option value="tartus">طرطوس</option><option value="idlib">إدلب</option><option value="daraa">درعا</option><option value="sweida">السويداء</option><option value="deir-ez-zor">دير الزور</option><option value="raqqa">الرقة</option><option value="hasakah">الحسكة</option><option value="quneitra">القنيطرة</option></select><small id="dashboardWeatherSummary" aria-live="polite">جارٍ تحميل الطقس…</small></span></div>
   <div class="dashboard-info date"><span class="dash-big-icon">📅</span><span><b id="dashboardDate">منصة شرف</b><small id="dashboardHijri">نافذتك إلى العالم</small></span></div>
   <div class="ratebox">
     <div class="rate rate-source"><small>مصدر السعر المختار</small><strong id="activeType">السوق الموازية</strong></div>
@@ -5376,6 +5377,7 @@ refreshOfficialMetals();
    else if(summary)summary.textContent='تعذر جلب الطقس حالياً؛ تحقق من الاتصال.';
   }
  }
+ if(dashboard){dashboard.addEventListener('click',e=>e.stopPropagation());dashboard.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===dashboard){e.preventDefault();dashboard.click();}});}
  if(dashboard){let saved='damascus';try{saved=localStorage.getItem('sharafDashboardGovernorate')||'damascus'}catch(e){};dashboard.value=coords[saved]?saved:'damascus';dashboard.addEventListener('change',()=>setCity(dashboard.value));}
  if(detail){detail.addEventListener('change',()=>{const key=Object.keys(names).find(k=>names[k]===detail.value);if(key&&dashboard&&dashboard.value!==key){dashboard.value=key;try{localStorage.setItem('sharafDashboardGovernorate',key)}catch(e){};loadDashboardWeather(key)}})}
  if(dashboard){const key=dashboard.value; if(detail){const option=[...detail.options].find(o=>o.textContent.trim()===names[key]);if(option)detail.value=option.value;}loadDashboardWeather(key);setInterval(()=>loadDashboardWeather(),15*60*1000)}
