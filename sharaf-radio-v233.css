@@ -1,0 +1,55 @@
+/* Sharaf Radio v233 — mobile viewport and responsive category layout */
+#radio, #radio * { box-sizing: border-box; }
+#radio { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
+#radio .sr-shell, #radio .sr-hero, #radio .sr-panel, #radio .sr-player, #radio .sr-fm-note, #radio .sr-empty { width: 100%; max-width: 100%; min-width: 0; }
+#radio .sr-shell { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+#radio .sr-hero { padding: clamp(13px,3.5vw,20px); }
+#radio .sr-hero h2 { font-size: clamp(20px,5vw,26px); line-height: 1.4; overflow-wrap: anywhere; }
+#radio .sr-hero p { font-size: clamp(12px,3.3vw,15px); line-height: 1.75; }
+#radio .sr-mode-switch { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+#radio .sr-mode-switch button { min-width: 0; min-height: 64px; padding: 8px 5px; font-size: clamp(12px,3.2vw,15px); overflow-wrap: anywhere; }
+#radio .sr-panel { padding: clamp(10px,3vw,15px); }
+#radio .sr-panel h3 { font-size: clamp(16px,4.2vw,21px); line-height: 1.5; overflow-wrap: anywhere; }
+#radio .sr-search-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; width: 100%; }
+#radio .sr-search-row input { width: 100%; min-width: 0; }
+#radio .sr-search-row button { min-width: 58px; padding-inline: 12px; }
+#radio .sr-language-quick { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; width: 100%; overflow: visible; }
+#radio .sr-language-quick button { min-width: 0; width: 100%; padding: 9px 5px; white-space: normal; font-size: clamp(11px,3vw,14px); }
+#radio .sr-categories { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; width: 100%; min-width: 0; overflow: visible; }
+#radio .sr-category-group { min-width: 0; width: 100%; margin: 0; padding: 10px; border: 1px solid #1c587d; border-radius: 14px; background: #061b31; }
+#radio .sr-category-group h4 { line-height: 1.5; overflow-wrap: anywhere; }
+#radio .sr-category-group-items { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; min-width: 0; }
+#radio .sr-category-group-items .sr-category { width: 100%; min-width: 0; max-width: 100%; padding: 8px 6px; white-space: normal; line-height: 1.4; font-size: 12px; overflow-wrap: anywhere; }
+#radio .sr-category-group-items .sr-category span { margin-inline-end: 2px; }
+#radio .sr-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: 100%; min-width: 0; }
+#radio .sr-filters > * { min-width: 0; width: 100%; max-width: 100%; }
+#radio .sr-list-head { align-items: flex-start; }
+#radio .sr-list-head strong { font-size: 16px; }
+#radio .sr-list-head small { max-width: 100%; overflow-wrap: anywhere; }
+#radio .sr-station { grid-template-columns: 42px minmax(0,1fr) auto; gap: 7px; min-width: 0; width: 100%; padding: 8px; }
+#radio .sr-station-logo { width: 40px; height: 40px; }
+#radio .sr-station-info { min-width: 0; }
+#radio .sr-station-info strong, #radio .sr-station-info small { overflow-wrap: anywhere; }
+#radio .sr-station-actions { min-width: 0; gap: 4px; }
+#radio .sr-play, #radio .sr-fav { width: 34px; height: 34px; flex: 0 0 34px; }
+#radio .sr-player { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 4; }
+#radio .sr-player-controls { flex-wrap: wrap; }
+#radio .sr-player-controls button { min-width: 0; }
+@media (max-width: 650px) {
+  #radio.panel { padding: 0 0 calc(100px + env(safe-area-inset-bottom)); }
+  #radio .sr-categories { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  #radio .sr-category-group { padding: 10px; }
+  #radio .sr-category-group-items { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #radio .sr-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 390px) {
+  #radio .sr-hero { padding: 12px; border-radius: 16px; }
+  #radio .sr-mode-switch button { min-height: 58px; font-size: 12px; }
+  #radio .sr-language-quick button { font-size: 11px; }
+  #radio .sr-category-group-items .sr-category { font-size: 11px; padding: 7px 4px; }
+  #radio .sr-filters { grid-template-columns: minmax(0,1fr); }
+  #radio .sr-station { grid-template-columns: 36px minmax(0,1fr) auto; gap: 6px; }
+  #radio .sr-station-logo { width: 34px; height: 34px; }
+  #radio .sr-play, #radio .sr-fav { width: 31px; height: 31px; flex-basis: 31px; }
+}
+@media (min-width: 651px) and (max-width: 900px) { #radio .sr-categories { grid-template-columns: repeat(2,minmax(0,1fr)); } }
