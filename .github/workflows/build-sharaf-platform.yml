@@ -43,9 +43,9 @@ jobs:
           grep -q 'sharaf-tv-dramalive-v210.css?v=219' index.html
           grep -q 'sharaf-tv-player-v220.js?v=223' index.html
           grep -q 'sharaf-tv-player-v220.css?v=223' index.html
-          grep -q 'sharaf-tv-dramalive-v222.js?v=222' service-worker.js
-          grep -q 'sharaf-tv-player-v220.js?v=222' service-worker.js
-          grep -q 'sharaf-tv-player-v220.css?v=222' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v223.js?v=223' service-worker.js
+          grep -q 'sharaf-tv-player-v220.js?v=223' service-worker.js
+          grep -q 'sharaf-tv-player-v220.css?v=223' service-worker.js
           grep -q 'sharaf-platform-v223-1' service-worker.js
       - name: Package complete platform
         run: |
@@ -54,7 +54,7 @@ jobs:
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v222-${{ github.sha }}
+          name: Sharaf-platform-v223-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
