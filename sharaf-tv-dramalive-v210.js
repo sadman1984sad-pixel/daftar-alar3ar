@@ -123,7 +123,7 @@ function stopPlayback(){if(autoRetryTimer){clearTimeout(autoRetryTimer);autoRetr
 async function playChannel(c){
 if(!c)return;
 if(!c.url){status('هذه القناة مدرجة كتردد فضائي ولا يتوفر لها رابط بث إنترنت داخل المشغل.',true);return;}
-const v=$('stv2-video');$('stv2-player-card').scrollIntoView({behavior:'smooth',block:'center'});stopPlayback();currentChannel=c;channelStates[c.id]='testing';
+const v=$('stv2-video');if(currentChannel?.id!==c.id)autoRetryCount=0;$('stv2-player-card').scrollIntoView({behavior:'smooth',block:'center'});stopPlayback();currentChannel=c;channelStates[c.id]='testing';
 $('stv2-player-empty').hidden=true;if(currentChannel?.id!==c.id)autoRetryCount=0;$('stv2-playing-label').textContent=c.name;resetQualityUi();$('stv2-player-drawer').hidden=true;showEpg(c);
 $('stv2-player-status').textContent='جارٍ الاتصال بمصدر البث…';status('جارٍ تشغيل '+c.name+' داخل نافذة تلفزيون شرف…');
 const generation=String(Date.now())+Math.random();v.dataset.generation=generation;
