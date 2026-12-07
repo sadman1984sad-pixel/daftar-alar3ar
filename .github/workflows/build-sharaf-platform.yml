@@ -3,28 +3,9 @@ on:
   push:
     branches:
       - main
-      - feature/sharaf-tv-global-directory
-      - feature/sharaf-tv-satellite-v182
-      - feature/sharaf-tv-internet-only-v183
-      - feature/sharaf-tv-m3u-sources-v185
-      - feature/sharaf-tv-nilesat-directory-v186
-      - fix/sharaf-tv-channel-list-scope-v190
-      - fix/sharaf-tv-fr24-dw-streams-v191
-      - fix/sharaf-tv-nilesat-player-2026-12-06
-      - feature/sharaf-tv-dramalive-rebuild-v200
-      - feature/sharaf-tv-free-guide-visual-v201
-      - feature/sharaf-tv-v210-smart-player
-      - feature/sharaf-tv-v211-1-player-final
-      - feature/sharaf-tv-v213-approved-mobile-design
-      - feature/sharaf-tv-v215-final-approved-layout
-      - feature/sharaf-tv-v215-playback-stability
-      - feature/sharaf-global-iptv-v221
-      - feature/sharaf-global-iptv-v222-reliability
-      - feature/sharaf-iptv-v223-preserve-working
-      - feature/sharaf-global-iptv-v224-screenshot-source-expansion
-      - feature/sharaf-global-iptv-v225-source-expansion
-      - fix/v224-zip-filename
-      - fix/v225-zip-filename
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
