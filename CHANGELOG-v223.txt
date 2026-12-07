@@ -1,0 +1,7 @@
+Sharaf Platform v223 — preserve working channels and broaden sources
+
+- Seed each refresh with the previous saved world library before ingesting new feeds, preserving channels and alternate URLs even when a source temporarily omits them.
+- Add Nexonic 720p and IPTV Nexus full backup-stream playlist sources.
+- Raise the world-library cap to 12,000 entries while retaining URL/channel deduplication and Arabic-first sorting.
+- Keep personal M3U/Xtream playlists and saved working URL history.
+- Screenshot diagnostics now clearly distinguish CORS/protected-video failure from Android WebView/TWA lack of display capture. In-page video-frame capture still works when the stream permits canvas access. Capturing protected/cross-origin playback requires native APK integration; a web-only page cannot bypass those platform/source restrictions.
