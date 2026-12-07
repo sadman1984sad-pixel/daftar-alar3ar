@@ -237,3 +237,11 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 #television .stv2-source-hub #stv2-source-panel[hidden]{display:none!important;}
 @media(max-width:680px){#television .stv2-source-hub .stv2-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#television .stv2-source-hub .stv2-quick-action{min-height:82px;padding:8px 5px;}#television .stv2-source-hub .stv2-quick-action strong{font-size:13px;}#television .stv2-source-hub .stv2-quick-action small{font-size:10px;}}
 @media(min-width:900px){#television .stv2-redesign{grid-template-columns:minmax(0,1fr) minmax(260px,34%);align-items:start;}#television .stv2-redesign>.stv2-header,#television .stv2-redesign>.stv2-player-card,#television .stv2-redesign>.stv2-source-hub,#television .stv2-redesign>.stv2-status,#television .stv2-redesign>.stv2-tabs,#television .stv2-redesign>.stv2-footer{grid-column:1/-1;}#television .stv2-redesign>.stv2-satellites{grid-column:2;grid-row:auto;}#television .stv2-redesign>.stv2-channel-area{grid-column:1;grid-row:auto;}#television .stv2-redesign>.stv2-manage{grid-column:1/-1;}}
+
+
+/* v215 playback diagnostics and mobile controls */
+#television .stv2-status.is-error{white-space:normal;overflow-wrap:anywhere;line-height:1.7;}
+#television .stv2-player-status{white-space:normal;overflow-wrap:anywhere;}
+#television .stv2-channel-state.is-failed{color:#ff9eae;}
+#television .stv2-channel-state.is-playing{color:#38e6a5;}
+@media(max-width:680px){#television .stv2-player-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#television .stv2-player-actions button,#television .stv2-player-actions label{min-width:0;width:100%;}#television .stv2-player-status{font-size:12px;}}

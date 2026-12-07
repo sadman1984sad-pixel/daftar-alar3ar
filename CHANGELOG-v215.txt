@@ -1,0 +1,9 @@
+# Sharaf Platform v215
+
+- Validate imported M3U header and file size before parsing.
+- Deduplicate stream URLs and report imported channels, duplicate links, and incomplete EXTINF entries.
+- Improve playback failure messages for HTTP authorization/not-found, network/CORS, timeout, unsupported format, and YouTube page URLs without claiming to bypass provider restrictions.
+- Improve buffering status and mobile player action layout.
+- Improve XMLTV validation and channel-name fallback matching when tvg-id is absent.
+- Keep existing design, channel/satellite catalog, playlists, favorites, recent history, quality/subtitles, backups, and source logic.
+- Refresh asset query versions and service-worker cache.
