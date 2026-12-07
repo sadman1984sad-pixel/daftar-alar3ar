@@ -278,6 +278,36 @@ async function loadGlobalGuide(force=false){
  const p={id:'sharaf-world-library-v210',name:'مكتبة العالم المجانية',kind:'مكتبة M3U متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:normalizeChannels(merged,'sharaf-world-v210')};playlists=playlists.filter(x=>x.id!==p.id);playlists.unshift(p);const savedOk=save(STORE,playlists);try{localStorage.setItem('sharaf-world-library-v210-updated',String(Date.now()))}catch{}activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';$('stv2-list-title').textContent='مكتبة العالم · '+channels.length+' قناة';renderChannels();renderPlaylists();status('تم تجميع '+channels.length+' قناة من '+results.filter(x=>x.status==='fulfilled').length+' مصادر ناجحة. '+(errors.length?'تعذر الوصول إلى '+errors.length+' مصادر أخرى. ':'')+(savedOk?'حُفظت المكتبة على هذا الجهاز.':'تعذر حفظ المكتبة كاملة بسبب مساحة التخزين؛ يمكن إعادة تحميلها لاحقاً.'));
 }
 
+
+const AUTO_REFRESH_KEY='sharaf_tv_world_last_success_v211';
+const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v211';
+let autoRefreshRunning=false;
+async function refreshWorldLibraryIfDue(reason='scheduled'){
+ if(autoRefreshRunning||activeTab!=='world'||!navigator.onLine||document.hidden)return;
+ const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
+ if(now-lastSuccess<24*60*60*1000||now-lastAttempt<2*60*60*1000)return;
+ autoRefreshRunning=true;
+ try{
+  localStorage.setItem(AUTO_ATTEMPT_KEY,String(now));
+  const before=Number(localStorage.getItem('sharaf-world-library-v210-updated')||0);
+  await loadGlobalGuide(true);
+  const after=Number(localStorage.getItem('sharaf-world-library-v210-updated')||0);
+  if(after>before||after>lastSuccess){
+   localStorage.setItem(AUTO_REFRESH_KEY,String(after||Date.now()));
+   status('تم تحديث مكتبة القنوات تلقائياً من المصادر المتاحة. يستمر تشغيل القناة الحالية دون إيقاف.');
+  }
+ }catch(error){
+  status('تعذر التحديث التلقائي الآن؛ احتفظ تلفزيون شرف بآخر مكتبة محفوظة وسيعيد المحاولة لاحقاً.',true);
+ }finally{autoRefreshRunning=false}
+}
+function startWorldAutoRefresh(){
+ const check=()=>refreshWorldLibraryIfDue('lifecycle');
+ setTimeout(check,2200);
+ window.addEventListener('online',check);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+ setInterval(check,30*60*1000);
+}
+
 function setQualityOptions(levels,engine){
  const select=$('stv2-quality');if(!select)return;
  qualityChoices=Array.isArray(levels)?levels:[];
@@ -332,8 +362,8 @@ async function shareChannel(){
  try{if(navigator.share)await navigator.share({title:'تلفزيون شرف',text});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);status('تم نسخ اسم القناة للمشاركة.')}else status(text)}catch(e){if(e.name!=='AbortError')status('تعذرت المشاركة من هذا الجهاز.',true)}
 }
 function exportBackup(){
- const data={version:210,createdAt:new Date().toISOString(),playlists,favorites,recent,workingUrls};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Sharaf-TV-backup-v210.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('تم تجهيز النسخة الاحتياطية المحلية.');
+ const data={version:211,createdAt:new Date().toISOString(),playlists,favorites,recent,workingUrls};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Sharaf-TV-backup-v211.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('تم تجهيز النسخة الاحتياطية المحلية.');
 }
 async function importBackup(e){
  const f=e.target.files?.[0];if(!f)return;
@@ -376,4 +406,5 @@ $('stv2-x-save').checked=false;
 renderShell();bind();renderPlaylists();
 selectSatellite('world');
 switchTab('world');
+startWorldAutoRefresh();
 })();
