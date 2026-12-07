@@ -1,2 +1,3 @@
-v202
-Sharaf TV IPTV import improvements: robust M3U/M3U8 parsing for quoted attributes and EXTGRP, relative stream URL resolution, HLS/DASH/MPEG-TS type detection, and prefer Xtream direct_source when supplied. Requires provider CORS permission for remote imports and real-device playback verification. Supports only playlists and streams the user is authorized to access.
+v207
+تحديث 2026-12-07
+تحديث قسم تلفزيون شرف: تثبيت الترويسة المعتمدة أولاً، ثم شاشة العرض ومشغل البث، ثم الحالة والتصنيفات والأقمار والقنوات. تحديث كاش Service Worker وروابط الملفات لضمان ظهور الواجهة الجديدة على الهاتف. تم الإبقاء على منطق التشغيل ومصادر القنوات وبيانات المستخدم المحلية دون تغيير.
