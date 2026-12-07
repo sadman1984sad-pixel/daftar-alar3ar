@@ -2145,6 +2145,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <link rel="stylesheet" href="./sharaf-radio-v237.css?v=237">
 <link rel="stylesheet" href="./sharaf-section-identities-v238.css?v=238">
 <link rel="stylesheet" href="./sharaf-header-refinement-v239.css?v=239">
+<link rel="stylesheet" href="./sharaf-weather-v240.css?v=240">
 <script src="./sharaf-radio-v234.js?v=234" defer></script>
 <script src="./sharaf-tv-player-v219.js?v=222" defer></script>
 <script src="./sharaf-tv-player-v224.js?v=224" defer></script>
@@ -3202,8 +3203,18 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 
   <section id="realestate" class="panel"><div class="card"><h2>🏠 دليل العقارات</h2><p class="hint">سجل عروض البيع والإيجار لمقارنتها. الأسعار المدخلة من المستخدمين وليست متوسطات سوقية موثقة.</p><div class="grid2"><div><label>نوع العرض</label><select id="estateType"><option>إيجار</option><option>بيع</option></select></div><div><label>المنطقة</label><input id="estateArea" placeholder="المدينة والحي"></div><div><label>المساحة م²</label><input id="estateSize" type="number" min="0"></div><div><label>السعر والعملة</label><input id="estatePrice" placeholder="السعر والعملة"></div></div><label>تفاصيل العرض ومصدره</label><textarea id="estateNotes" placeholder="عدد الغرف، الطابق، حالة العقار، وسيلة التواصل أو مصدر الإعلان"></textarea><button id="saveEstate">حفظ العرض</button><div id="estateRecords" class="news-list"></div></div></section>
 
-  <section id="weather" class="panel"><div class="card"><h2>🌦️ الطقس والإرشاد الزراعي</h2><p class="hint">يجمع هذا القسم بين توقعات الطقس من Open-Meteo وإرشادات زراعية عامة. التوقعات نموذجية وقد تختلف عن القياسات المحلية الرسمية.</p><label for="weatherCity">المحافظة</label><select id="weatherCity"><option>دمشق</option><option>ريف دمشق</option><option>حمص</option><option>حماة</option><option>حلب</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>القنيطرة</option></select><div class="row" style="margin-top:12px"><strong>النشرة الجوية المباشرة</strong><button type="button" class="secondary" id="refreshWeather">تحديث الطقس</button></div><div id="weatherLiveStatus" class="hint" aria-live="polite">مصدر التوقعات: Open-Meteo. اختر المحافظة ثم حدّث النشرة.</div><div id="weatherLiveInfo" class="result">لا توجد قراءة طقس محمّلة بعد.</div>
-<div id="weatherInfo" class="result">اختر المحافظة لعرض إرشادات عامة مرتبطة بالطقس والزراعة. يمكن جلب توقعات الطقس من Open-Meteo عند الاتصال بالإنترنت.</div><p class="hint">للقرارات الزراعية، راجع توقعات موثوقة محلية ونشرات الإرشاد الزراعي، ولا تعتمد على هذه الإرشادات وحدها لتوقيت الري أو الرش.</p></div></section>
+  <section id="weather" class="panel"><div class="card weather-main-card">
+<h2>🌦️ طقس شرف الذكي</h2><p class="hint">نشرة جوية ساعية ويومية، ونصائح عملية مبنية على توقعات الطقس وجودة الهواء. المصدر: Open-Meteo.</p>
+<div class="weather-controls"><label for="weatherCity">اختر المحافظة السورية</label><select id="weatherCity"><option>دمشق</option><option>ريف دمشق</option><option>حمص</option><option>حماة</option><option>حلب</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>القنيطرة</option></select><button type="button" class="secondary" id="refreshWeather">↻ تحديث النشرة</button></div>
+<div id="weatherLiveStatus" class="hint" aria-live="polite">جارٍ تجهيز نشرة الطقس…</div><div id="weatherInfo" hidden></div><div id="weatherLiveInfo" class="result">لا توجد قراءة طقس محمّلة بعد.</div>
+<h3 class="weather-section-title">🕒 توقعات الساعات الـ24 القادمة</h3><div id="weatherHourly" class="weather-hourly" aria-live="polite">سيتم عرض التوقعات الساعية بعد تحميل البيانات.</div>
+<h3 class="weather-section-title">✨ مستشارك الشخصي – نصائح شرف</h3><div id="weatherAdvice" class="weather-advice-list"><p class="hint">ستظهر اقتراحات المظلة والملابس والحماية من الشمس وفق حالة الطقس الفعلية.</p></div>
+<h3 class="weather-section-title">🌅 ماذا ينتظرني غداً؟</h3><div id="weatherTomorrow" class="result">ملخص الغد سيظهر بعد تحميل التوقعات.</div><div id="weatherSun" class="hint"></div>
+<h3 class="weather-section-title">📅 توقعات الأيام السبعة</h3><div id="weatherWeekly" class="weather-weekly"></div>
+<h3 class="weather-section-title">🌫️ جودة الهواء والغبار</h3><div id="weatherAir" class="result">بيانات جودة الهواء اختيارية وقد لا تتوفر لكل منطقة.</div>
+<h3 class="weather-section-title">🗺️ خريطة الطقس والموقع</h3><p class="hint">افتح خريطة تفاعلية للمنطقة المختارة لمراجعة موقعها والطرق المحيطة بها.</p><a id="weatherMapLink" class="weather-map-action" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">🗺️ فتح خريطة المحافظة</a>
+<p class="hint">التوقعات الجوية نماذج تقديرية وليست قياسات محطة محلية أو تحذيرات رسمية. لا تعتمد عليها وحدها في قرارات السلامة أو الزراعة.</p>
+</div></section>
 
   <section id="budget" class="panel"><div class="card"><h2>💰 حاسبة الميزانية المنزلية</h2><p class="hint">أدخل الدخل والمصروفات لمعرفة الرصيد المتبقي. الحساب يتم محلياً على جهازك ولا يرسل بياناتك.</p><div class="grid2"><div><label>الدخل الشهري</label><input id="budgetIncome" type="number" min="0"></div><div><label>المصروفات الشهرية</label><input id="budgetExpense" type="number" min="0"></div></div><button id="calcBudget">احسب الميزانية</button><div id="budgetResult" class="result">أدخل الدخل والمصروفات.</div></div></section>
 
@@ -4228,6 +4239,8 @@ if(portalSearch){
 
 // SHARAF v126 — in-app navigation history, including expandable reading dossiers.
 let sharafRestoringNavigation=false, sharafDetailSequence=0;
+const sharafPanelCache=Array.from(document.querySelectorAll('main>.panel'));
+const sharafPanelIds=new Set(sharafPanelCache.map(panel=>panel.id));
 function sharafCurrentPanel(){return document.querySelector('main>.panel.active')?.id||'home';}
 function setSharafSectionIdentity(target){
  const groups={
@@ -4238,7 +4251,7 @@ function setSharafSectionIdentity(target){
   sharafmap:'services',products:'finance',rates:'finance',calc:'finance',history:'finance',convert:'finance',
   prayer:'calendar',news:'news',knowledge:'culture',matches:'sports',wisdom:'calendar',backup:'services',
   shamcash:'finance',worldprices:'finance',technology:'technology',shopping:'market',government:'services',
-  transport:'services',jobs:'market',realestate:'market',weather:'services',budget:'finance',debts:'finance',
+  transport:'services',jobs:'market',realestate:'market',weather:'weather',budget:'finance',debts:'finance',
   documents:'services',marketplace:'market',radio:'radio',television:'television',cinema:'television'
  };
  let theme=groups[target];
@@ -4260,7 +4273,7 @@ function setSharafSectionIdentity(target){
 }
 function sharafApplyPanel(target,scrollY=0){
  setSharafSectionIdentity(target);
- const panels=[...document.querySelectorAll('main>.panel')];
+ const panels=sharafPanelCache;
  if(!panels.some(panel=>panel.id===target))target='home';
  try{localStorage.setItem('sharaf_last_open_panel',target);}catch(e){}
  panels.forEach(panel=>{const selected=panel.id===target;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
@@ -4315,7 +4328,7 @@ window.addEventListener('popstate',event=>{
  requestAnimationFrame(()=>{sharafRestoringNavigation=false;});
 });
 // A consistent visible back control on every internal section; the home screen has none.
-document.querySelectorAll('main>.panel:not(#home)').forEach(panel=>{
+sharafPanelCache.filter(panel=>panel.id!=='home').forEach(panel=>{
  if(panel.querySelector(':scope > .sharaf-history-back'))return;
  const back=document.createElement('button');back.type='button';back.className='sharaf-history-back';
  back.textContent='← رجوع إلى الصفحة السابقة';
@@ -4328,7 +4341,7 @@ try{
  const candidate=localStorage.getItem('sharaf_last_open_panel');
  if(candidate&&document.querySelector('main>.panel#'+CSS.escape(candidate)))savedPanel=candidate;
 }catch(e){}
-document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id===savedPanel;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+sharafPanelCache.forEach(panel=>{const selected=panel.id===savedPanel;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
 setSharafSectionIdentity(savedPanel);
 document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===savedPanel));
 document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)));
@@ -5031,7 +5044,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul></body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul><script src="./sharaf-weather-v240.js?v=240" defer></script>\n</body></html>');w.document.close();w.onload=()=>w.print()});
 (()=>{'use strict';const root=document.getElementById('religionKnowledgeLibrary');if(!root)return;
 const D={
 texts:[
@@ -5117,36 +5130,7 @@ root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',(
 })();
 
 
-// SHARAF v60 — sourced live data integrations. No fabricated local Syrian retail averages.
-(function(){
- const $=id=>document.getElementById(id);
- const fmt=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toLocaleString('ar-SY',{maximumFractionDigits:d}):'—';
- const cityCoords={
-  'دمشق':[33.5138,36.2765],'ريف دمشق':[33.55,36.37],'حمص':[34.7324,36.7137],
-  'حماة':[35.1318,36.7515],'حلب':[36.2021,37.1343],'اللاذقية':[35.5317,35.7901],
-  'طرطوس':[34.889,35.8866],'إدلب':[35.9306,36.6339],'درعا':[32.6189,36.1021],
-  'السويداء':[32.7089,36.5695],'دير الزور':[35.3359,40.1408],'الرقة':[35.9528,39.0079],
-  'الحسكة':[36.5024,40.7477],'القنيطرة':[33.1259,35.8246]
- };
- const weatherText={0:'سماء صافية',1:'غائم جزئياً غالباً',2:'غائم جزئياً',3:'غائم',45:'ضباب',48:'ضباب متجمد',51:'رذاذ خفيف',53:'رذاذ متوسط',55:'رذاذ كثيف',61:'مطر خفيف',63:'مطر متوسط',65:'مطر غزير',71:'ثلوج خفيفة',73:'ثلوج متوسطة',75:'ثلوج كثيفة',80:'زخات مطر خفيفة',81:'زخات مطر',82:'زخات مطر غزيرة',95:'عواصف رعدية',96:'عواصف رعدية مع برد',99:'عواصف رعدية قوية'};
- async function refreshWeather(){
-  const city=$('weatherCity')?.value||'دمشق',coords=cityCoords[city],status=$('weatherLiveStatus'),box=$('weatherLiveInfo');if(!coords||!status||!box)return;
-  status.textContent='جارٍ جلب توقعات الطقس للمحافظة: '+city+'…';
-  const key='sharaf_weather_'+city;
-  try{
-   if(!navigator.onLine)throw new Error('لا يوجد اتصال بالإنترنت');
-   const u=`https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FDamascus&forecast_days=3`;
-   const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('خدمة الطقس غير متاحة مؤقتاً');const d=await r.json();if(!d.current)throw new Error('لم تصل بيانات الطقس');
-   const out={city,data:d,updatedAt:new Date().toISOString()};localStorage.setItem(key,JSON.stringify(out));renderWeather(out,false);
-  }catch(e){const old=localStorage.getItem(key);if(old){try{renderWeather(JSON.parse(old),true);status.textContent='تعذر التحديث؛ نعرض آخر قراءة محفوظة.';return}catch{}}status.textContent='تعذر جلب الطقس الآن: '+e.message;box.textContent='تحقق من اتصال الإنترنت ثم حاول مجدداً.'}
- }
- function renderWeather(o,cached){const d=o.data,c=d.current,days=d.daily||{};const dayRows=(days.time||[]).map((date,i)=>`${date}: العظمى ${fmt(days.temperature_2m_max?.[i],0)}°، الصغرى ${fmt(days.temperature_2m_min?.[i],0)}°، احتمال الهطول ${fmt(days.precipitation_probability_max?.[i]??0,0)}٪`).join('\n');$('weatherLiveInfo').textContent=`${o.city}\n${weatherText[c.weather_code]||'حالة جوية متغيرة'}\nالحرارة: ${fmt(c.temperature_2m,1)}°م — المحسوسة ${fmt(c.apparent_temperature,1)}°م\nالرطوبة: ${fmt(c.relative_humidity_2m,0)}٪ — الرياح: ${fmt(c.wind_speed_10m,1)} كم/ساعة — الهطول الحالي: ${fmt(c.precipitation,1)} مم\n\nتوقعات الأيام القادمة:\n${dayRows}`;$('weatherLiveStatus').textContent=(cached?'آخر تحديث محفوظ: ':'آخر تحديث: ')+new Date(o.updatedAt).toLocaleString('ar-SY')+' — المصدر: Open-Meteo (توقعات نموذجية، وليست محطة رصد محلية).'}
- $('refreshWeather')?.addEventListener('click',refreshWeather);
- $('weatherCity')?.addEventListener('change',refreshWeather);
- document.querySelectorAll('[data-tab="weather"]').forEach(b=>b.addEventListener('click',()=>setTimeout(refreshWeather,0)));
- document.querySelectorAll('[data-tab="worldprices"]').forEach(b=>b.addEventListener('click',()=>{if(!commodityRows.length)setTimeout(refreshWorldMarket,0)}));
-
- // Exchange rate aggregator: imported values remain pending until user presses Save Rates.
+// Sharaf Weather v240 is loaded as a focused module at the end of the document.\n// Exchange rate aggregator: imported values remain pending until user presses Save Rates.
  async function fetchSpTodayUsd(){
  const page='https://sp-today.com/currency/us-dollar';
  const readers=[
@@ -5365,13 +5349,15 @@ refreshOfficialMetals();
   const request=++weatherRequest,summary=$('dashboardWeatherSummary'),icon=$('dashboardWeatherIcon');
   if(summary)summary.textContent='جارٍ تحديث الطقس في '+names[key]+'…';
   try{
-   const url=`https://api.open-meteo.com/v1/forecast?latitude=${pt[0]}&longitude=${pt[1]}&current=temperature_2m,weather_code&timezone=Asia%2FDamascus`;
+   let shared=null;try{shared=JSON.parse(localStorage.getItem('sharaf_weather_'+names[key])||'null')}catch(e){}
+   if(shared?.data?.current&&Date.now()-Date.parse(shared.updatedAt)<15*60*1000){const c=shared.data.current;if(summary)summary.textContent=`${names[key]} · ${Math.round(c.temperature_2m)}°م · ${weatherText[c.weather_code]||'حالة جوية متغيرة'}`;if(icon){const code=c.weather_code;icon.textContent=code===0?'☀️':code<=3?'🌤️':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=86?'🌦️':'⛈️'}return;}
+   const url=`https://api.open-meteo.com/v1/forecast?latitude=${pt[0]}&longitude=${pt[1]}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,uv_index&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,relative_humidity_2m,wind_speed_10m,uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=7`;
    const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
    const data=await response.json();if(!data.current)throw Error('لا توجد قراءة حالية');if(request!==weatherRequest)return;
    const c=data.current,desc=weatherText[c.weather_code]||'حالة جوية متغيرة';
    if(summary)summary.textContent=`${names[key]} · ${Math.round(c.temperature_2m)}°م · ${desc}`;
    if(icon){const code=c.weather_code;icon.textContent=code===0?'☀️':code<=3?'🌤️':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=86?'🌦️':'⛈️'}
-   try{localStorage.setItem('sharafDashboardWeatherCache',JSON.stringify({key,data,at:Date.now()}))}catch(e){}
+   try{localStorage.setItem('sharafDashboardWeatherCache',JSON.stringify({key,data,at:Date.now()}));localStorage.setItem('sharaf_weather_'+names[key],JSON.stringify({city:names[key],data:data,updatedAt:new Date().toISOString()}))}catch(e){}
   }catch(e){if(request!==weatherRequest)return;let old=null;try{old=JSON.parse(localStorage.getItem('sharafDashboardWeatherCache')||'null')}catch(x){};
    if(old?.key===key&&old.data?.current){const c=old.data.current;if(summary)summary.textContent=`${names[key]} · ${Math.round(c.temperature_2m)}°م · ${weatherText[c.weather_code]||'حالة جوية متغيرة'} (آخر قراءة محفوظة)`;}
    else if(summary)summary.textContent='تعذر جلب الطقس حالياً؛ تحقق من الاتصال.';
