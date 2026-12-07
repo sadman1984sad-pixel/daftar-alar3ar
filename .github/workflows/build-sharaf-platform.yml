@@ -22,6 +22,7 @@ on:
       - feature/sharaf-global-iptv-v222-reliability
       - feature/sharaf-iptv-v223-preserve-working
       - feature/sharaf-global-iptv-v224-screenshot-source-expansion
+      - fix/v224-zip-filename
   workflow_dispatch:
 permissions:
   contents: read
