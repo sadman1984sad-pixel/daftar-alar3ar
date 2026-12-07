@@ -30,10 +30,10 @@ jobs:
           node --check sharaf-tv-dramalive-v209.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-tv-dramalive-v209.js?v=207' index.html
-          grep -q 'sharaf-tv-dramalive-v209.css?v=207' index.html
-          grep -q 'sharaf-tv-dramalive-v209.js?v=207' service-worker.js
-          grep -q 'sharaf-tv-dramalive-v209.css?v=207' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v209.js?v=209' index.html
+          grep -q 'sharaf-tv-dramalive-v209.css?v=209' index.html
+          grep -q 'sharaf-tv-dramalive-v209.js?v=209' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v209.css?v=209' service-worker.js
           grep -q "root.dataset.sharafTvLayout='v209'" sharaf-tv-dramalive-v209.js
       - name: Package complete platform
         run: |
