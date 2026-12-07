@@ -33,11 +33,11 @@ jobs:
           grep -q 'sharaf-weather-v240.js?v=240' service-worker.js
           grep -q 'sharaf-platform-v240-1' service-worker.js
           grep -q 'sharaf-radio-v234.js?v=234' index.html
-grep -q 'sharaf-radio-v234.js?v=234' service-worker.js
-          grep -q 'sharaf-tv-dramalive-v228.js?v=228' service-worker.js
+          grep -q 'sharaf-radio-v234.js?v=234' service-worker.js
           grep -q 'sharaf-radio-v237.css?v=237' index.html
-grep -q 'sharaf-radio-v237.css?v=237' service-worker.js
-grep -q 'sharaf-tv-player-v224.js?v=224' service-worker.js
+          grep -q 'sharaf-radio-v237.css?v=237' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v228.js?v=228' service-worker.js
+          grep -q 'sharaf-tv-player-v224.js?v=224' service-worker.js
       - name: Verify essential application files
         run: |
           test -s index.html
