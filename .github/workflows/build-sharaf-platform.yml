@@ -44,7 +44,7 @@ jobs:
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v228-${{ github.sha }}
+          name: Sharaf-platform-v229-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
