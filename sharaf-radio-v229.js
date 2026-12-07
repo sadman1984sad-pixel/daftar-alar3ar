@@ -1,0 +1,136 @@
+/* Sharaf Radio v229 — internet radio directory and wired FM guidance. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const root=$('sharafRadioRoot');if(!root)return;
+const API=['https://de1.api.radio-browser.info','https://nl1.api.radio-browser.info','https://fr1.api.radio-browser.info'];
+const categories=[
+ {id:'all',name:'كل المحطات',icon:'🌍',tag:''},
+ {id:'arabic',name:'إذاعات عربية',icon:'🌙',tag:'arabic'},
+ {id:'news',name:'أخبار',icon:'📰',tag:'news'},
+ {id:'talk',name:'حوارات وبرامج',icon:'🎙️',tag:'talk'},
+ {id:'religion',name:'ديني وروحاني',icon:'🕌',tag:'religion'},
+ {id:'quran',name:'القرآن الكريم',icon:'📖',tag:'quran'},
+ {id:'music',name:'موسيقى ومنوعات',icon:'🎵',tag:'music'},
+ {id:'pop',name:'بوب',icon:'🎤',tag:'pop'},
+ {id:'classical',name:'كلاسيكية',icon:'🎻',tag:'classical'},
+ {id:'jazz',name:'جاز وبلوز',icon:'🎷',tag:'jazz'},
+ {id:'rock',name:'روك وميتال',icon:'🎸',tag:'rock'},
+ {id:'electronic',name:'إلكترونية ورقص',icon:'🎧',tag:'electronic'},
+ {id:'oldies',name:'طرب وأغاني قديمة',icon:'📻',tag:'oldies'},
+ {id:'folk',name:'تراث وفلكلور',icon:'🪕',tag:'folk'},
+ {id:'sports',name:'رياضة',icon:'⚽',tag:'sports'},
+ {id:'culture',name:'ثقافة ومعرفة',icon:'📚',tag:'culture'},
+ {id:'education',name:'تعليم ولغات',icon:'🎓',tag:'education'},
+ {id:'children',name:'أطفال وقصص',icon:'🧸',tag:'children'},
+ {id:'ambient',name:'هادئة واسترخاء',icon:'🌿',tag:'ambient'},
+ {id:'dance',name:'رقص وحفلات',icon:'💃',tag:'dance'},
+ {id:'community',name:'مجتمعية ومحلية',icon:'🏘️',tag:'community'},
+ {id:'country',name:'كانتري',icon:'🤠',tag:'country'},
+ {id:'reggae',name:'ريغي',icon:'🌴',tag:'reggae'},
+ {id:'soundtracks',name:'موسيقى تصويرية',icon:'🎬',tag:'soundtrack'},
+ {id:'podcast',name:'بودكاست',icon:'🎙️',tag:'podcast'}
+];
+const state={mode:'internet',category:'all',country:'',language:'',query:'',sort:'votes',offset:0,limit:40,stations:[],playing:null,audio:null,busy:false,cache:new Map(),favorites:readFavs(),lastError:''};
+function readFavs(){try{return JSON.parse(localStorage.getItem('sharaf_radio_favorites_v1')||'[]')}catch(e){return[]}}
+function saveFavs(){try{localStorage.setItem('sharaf_radio_favorites_v1',JSON.stringify(state.favorites))}catch(e){}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function endpoint(path){return API[Math.floor(Math.random()*API.length)]+path}
+async function request(path){
+ let last;
+ for(let i=0;i<API.length;i++){
+  const base=API[(i+Math.floor(Math.random()*API.length))%API.length];
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),11000);let r;try{r=await fetch(base+path,{signal:c.signal,headers:{Accept:'application/json'},cache:'no-store'})}finally{clearTimeout(t)}if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){last=e}
+ }
+ throw last||Error('تعذر الاتصال بفهرس المحطات');
+}
+function selectedCategory(){return categories.find(x=>x.id===state.category)||categories[0]}
+function buildPath(){
+ const p=new URLSearchParams();p.set('hidebroken','true');p.set('limit',String(state.limit));p.set('offset',String(state.offset));p.set('order',state.sort);p.set('reverse','true');
+ if(state.category!=='all'){const c=selectedCategory();if(c.tag)p.set('tag',c.tag)}
+ if(state.country)p.set('countrycode',state.country);
+ if(state.language)p.set('language',state.language);
+ if(state.query.trim())p.set('name',state.query.trim());
+ return '/json/stations/search?'+p.toString();
+}
+function renderCategories(){
+ $('radioCategories').innerHTML=categories.map(c=>'<button type="button" class="sr-category'+(state.category===c.id?' active':'')+'" data-radio-category="'+c.id+'"><span>'+c.icon+'</span>'+esc(c.name)+'</button>').join('');
+}
+function renderStations(){
+ const list=$('radioStationList');
+ if(state.category==='favorites'){
+  const fav=state.favorites;
+  if(!fav.length){list.innerHTML='<div class="sr-empty">لم تضف محطات إلى المفضلة بعد.</div>';return}
+  list.innerHTML=fav.map((s,i)=>stationCard(s,i)).join('');return;
+ }
+ if(!state.stations.length){list.innerHTML='<div class="sr-empty">لا توجد نتائج بعد. اختر تصنيفاً أو اضغط تحديث المحطات.</div>';return}
+ list.innerHTML=state.stations.map((s,i)=>stationCard(s,i)).join('');
+}
+function stationCard(s,i){
+ const uuid=s.stationuuid||s.url_resolved||s.url||s.name;
+ const fav=state.favorites.some(x=>(x.stationuuid||x.url_resolved||x.url||x.name)===uuid);
+ const active=state.playing&&(state.playing.stationuuid||state.playing.url_resolved||state.playing.url||state.playing.name)===uuid;
+ const logo=s.favicon&&/^https?:/i.test(s.favicon)?'<img loading="lazy" src="'+esc(s.favicon)+'" alt="" onerror="this.style.display=\'none\'">':'<span>📻</span>';
+ return '<article class="sr-station'+(active?' is-playing':'')+'"><div class="sr-station-logo">'+logo+'</div><div class="sr-station-info"><strong>'+esc(s.name||'محطة إذاعية')+'</strong><small>'+esc([s.country,s.language,s.codec,s.bitrate?(s.bitrate+' kbps'):''].filter(Boolean).join(' · ')||'إذاعة عبر الإنترنت')+'</small><small class="sr-tags">'+esc((s.tags||'').split(',').slice(0,4).join(' · '))+'</small></div><div class="sr-station-actions"><button type="button" class="sr-play" data-radio-play="'+i+'" aria-label="تشغيل">'+(active?'❚❚':'▶')+'</button><button type="button" class="sr-fav'+(fav?' active':'')+'" data-radio-fav="'+i+'" aria-label="المفضلة">'+(fav?'★':'☆')+'</button></div></article>';
+}
+async function loadStations(reset=true){
+ if(state.busy)return;state.busy=true;if(reset)state.offset=0;
+ $('radioStatus').textContent='جارٍ تحميل المحطات من دليل الإنترنت…';
+ $('radioRefresh').disabled=true;
+ try{
+  if(state.category==='favorites'){renderStations();$('radioStatus').textContent='محطاتك المفضلة محفوظة على هذا الجهاز.';return}
+  const key=buildPath(),cached=state.cache.get(key);
+  let rows=cached;
+  if(!rows){rows=await request(key);state.cache.set(key,rows);if(state.cache.size>18)state.cache.delete(state.cache.keys().next().value)}
+  state.stations=Array.isArray(rows)?rows:[];
+  renderStations();
+  $('radioStatus').textContent=state.stations.length+' محطة في هذه الصفحة · الفهرس العالمي يحدّث بياناته باستمرار.';
+ }catch(e){$('radioStatus').textContent='تعذر جلب المحطات حالياً. تحقق من الإنترنت وحاول مجدداً.';if(!state.stations.length)$('radioStationList').innerHTML='<div class="sr-empty">تعذر الاتصال بمصادر دليل المحطات. يمكنك إعادة المحاولة لاحقاً.</div>'}
+ finally{state.busy=false;$('radioRefresh').disabled=false}
+}
+function toggleFavorite(s){
+ const id=s.stationuuid||s.url_resolved||s.url||s.name;
+ const i=state.favorites.findIndex(x=>(x.stationuuid||x.url_resolved||x.url||x.name)===id);
+ if(i>=0)state.favorites.splice(i,1);else state.favorites.unshift(s);
+ saveFavs();if(state.category==='favorites')renderStations();else renderStations();
+}
+function stopAudio(){if(state.audio){state.audio.pause();state.audio.removeAttribute('src');state.audio.load();state.audio=null}state.playing=null;renderStations();$('radioNowPlaying').textContent='لا توجد محطة قيد التشغيل';$('radioStop').disabled=true}
+async function playStation(s){
+ if(state.playing&&(state.playing.stationuuid||state.playing.url_resolved||state.playing.url)===(s.stationuuid||s.url_resolved||s.url)){stopAudio();return}
+ stopAudio();
+ const url=s.url_resolved||s.url;if(!url){$('radioStatus').textContent='لا يتوفر رابط بث لهذه المحطة.';return}
+ const a=new Audio();a.preload='none';a.crossOrigin='anonymous';state.audio=a;state.playing=s;
+ $('radioNowPlaying').textContent='جارٍ الاتصال: '+(s.name||'محطة إذاعية');$('radioStop').disabled=false;renderStations();
+ a.src=url;
+ a.addEventListener('playing',()=>{$('radioNowPlaying').textContent='يعمل الآن: '+(s.name||'محطة إذاعية')});
+ a.addEventListener('error',()=>{$('radioNowPlaying').textContent='تعذر تشغيل '+(s.name||'المحطة')+'؛ قد يكون البث متوقفاً أو محجوباً في المتصفح أو منطقتك.';state.playing=null;$('radioStop').disabled=true;renderStations()},{once:true});
+ try{await a.play()}catch(e){$('radioNowPlaying').textContent='لم يبدأ البث. جرّب محطة أخرى أو افتح موقع المحطة.';state.playing=null;$('radioStop').disabled=true;renderStations()}
+}
+async function loadMetadata(){
+ try{
+  const [countries,languages]=await Promise.all([request('/json/countries?order=stationcount&reverse=true&limit=250'),request('/json/languages?order=stationcount&reverse=true&limit=150')]);
+  $('radioCountry').innerHTML='<option value="">كل الدول</option>'+(countries||[]).filter(x=>x.iso_3166_1||x.name).map(x=>'<option value="'+esc(x.iso_3166_1||'')+'">'+esc(x.name||x.iso_3166_1)+'</option>').join('');
+  $('radioLanguage').innerHTML='<option value="">كل اللغات</option>'+(languages||[]).map(x=>'<option value="'+esc(x.name||'')+'">'+esc(x.name||'')+'</option>').join('');
+ }catch(e){$('radioStatus').textContent='تعذر تحميل قوائم الدول واللغات؛ ما زال البحث العام متاحاً.'}
+}
+function setMode(mode){
+ state.mode=mode;$('radioInternetMode').classList.toggle('active',mode==='internet');$('radioFmMode').classList.toggle('active',mode==='fm');$('radioInternetPane').hidden=mode!=='internet';$('radioFmPane').hidden=mode!=='fm';
+ if(mode==='internet'&&!state.stations.length)loadStations(true);
+}
+root.addEventListener('click',e=>{
+ const mode=e.target.closest('[data-radio-mode]');if(mode){setMode(mode.dataset.radioMode);return}
+ const cat=e.target.closest('[data-radio-category]');if(cat){state.category=cat.dataset.radioCategory;renderCategories();loadStations(true);return}
+ const play=e.target.closest('[data-radio-play]');if(play){const s=state.category==='favorites'?state.favorites[Number(play.dataset.radioPlay)]:state.stations[Number(play.dataset.radioPlay)];if(s)playStation(s);return}
+ const fav=e.target.closest('[data-radio-fav]');if(fav){const s=state.category==='favorites'?state.favorites[Number(fav.dataset.radioFav)]:state.stations[Number(fav.dataset.radioFav)];if(s)toggleFavorite(s);return}
+});
+$('radioRefresh').addEventListener('click',()=>{state.cache.clear();loadStations(true)});
+$('radioSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){state.query=e.target.value;state.category='all';renderCategories();loadStations(true)}});
+$('radioSearchButton').addEventListener('click',()=>{state.query=$('radioSearch').value;state.category='all';renderCategories();loadStations(true)});
+$('radioCountry').addEventListener('change',e=>{state.country=e.target.value;loadStations(true)});
+$('radioLanguage').addEventListener('change',e=>{state.language=e.target.value;loadStations(true)});
+$('radioSort').addEventListener('change',e=>{state.sort=e.target.value;loadStations(true)});
+$('radioStop').addEventListener('click',stopAudio);
+$('radioNext').addEventListener('click',()=>{const i=state.stations.findIndex(s=>s.stationuuid===state.playing?.stationuuid);const s=state.stations[(i+1+state.stations.length)%state.stations.length];if(s)playStation(s)});
+document.querySelectorAll('[data-tab="radio"]').forEach(b=>b.addEventListener('click',()=>{if(!state.stations.length&&state.mode==='internet')loadStations(true)}));
+renderCategories();renderStations();loadMetadata();
+})();
