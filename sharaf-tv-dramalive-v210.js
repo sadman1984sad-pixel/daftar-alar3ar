@@ -30,8 +30,8 @@ root.innerHTML=[
 '<div id="stv2-groups" class="stv2-group-chips"></div><div id="stv2-channel-list" class="stv2-channel-list"><div class="stv2-empty">يجري تجهيز دليل القنوات...</div></div></section>',
 '<section class="stv2-source-box"><div class="stv2-section-head"><div><h3>مصادر القنوات وقوائم IPTV</h3><p>إدارة روابط M3U وملفات القنوات وXtream Codes</p></div><button id="stv2-toggle-source" type="button">إظهار المصادر ＋</button></div>',
 '<div id="stv2-source-panel" hidden><div class="stv2-source-tabs"><button class="active" data-source="m3u">رابط M3U</button><button data-source="file">ملف M3U</button><button data-source="xtream">Xtream Codes</button></div>',
-'<div class="stv2-source-form" data-source-panel="m3u"><label>اسم القائمة (اختياري)<input id="stv2-m3u-name" placeholder="قنواتي"></label><label>رابط قائمة M3U / M3U8<input id="stv2-m3u-url" type="url" inputmode="url" placeholder="https://provider.example/playlist.m3u"></label><button id="stv2-add-m3u" class="stv2-primary" type="button">تحميل القائمة</button></div>',
-'<div class="stv2-source-form" data-source-panel="file" hidden><label>اسم القائمة (اختياري)<input id="stv2-file-name" placeholder="قنوات من ملف"></label><label class="stv2-file-pick">اختر ملف M3U / M3U8<input id="stv2-file" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"></label><button id="stv2-add-file" class="stv2-primary" type="button">استيراد الملف</button></div>',
+'<div class="stv2-source-form" data-source-panel="m3u"><h4>استخدم اشتراكك أو رابط قائمة M3U</h4><label>اسم القائمة (اختياري)<input id="stv2-m3u-name" placeholder="قنواتي"></label><label>رابط قائمة M3U / M3U8<input id="stv2-m3u-url" type="url" inputmode="url" placeholder="https://provider.example/playlist.m3u"></label><div class="stv2-source-actions"><button id="stv2-add-m3u" class="stv2-primary" type="button">إضافة وتشغيل القائمة</button><button id="stv2-download-m3u" type="button">تنزيل ملف M3U للجهاز</button></div><small>يمكنك إضافة رابط مزود IPTV أو تنزيل ملف القائمة للاحتفاظ به واستخدامه لاحقاً.</small></div>',
+'<div class="stv2-source-form" data-source-panel="file" hidden><h4>اختر قائمة محفوظة على هاتفك</h4><label>اسم القائمة (اختياري)<input id="stv2-file-name" placeholder="قنوات من ملف"></label><label class="stv2-file-pick">استعراض ملفات الجهاز واختيار M3U / M3U8<input id="stv2-file" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"></label><button id="stv2-add-file" class="stv2-primary" type="button">استيراد وتشغيل الملف</button><small>اختر ملفاً سبق تنزيله من مزود IPTV أو استلمه عبر واتساب أو البريد أو مدير الملفات.</small></div>',
 '<div class="stv2-source-form" data-source-panel="xtream" hidden><label>اسم القائمة (اختياري)<input id="stv2-x-name" placeholder="اشتراكي"></label><label>عنوان الخادم<input id="stv2-x-server" type="url" inputmode="url" placeholder="http://server:port"></label><div class="stv2-two-fields"><label>اسم المستخدم<input id="stv2-x-user" autocomplete="username"></label><label>كلمة المرور<input id="stv2-x-pass" type="password" autocomplete="current-password"></label></div><label class="stv2-check"><input id="stv2-x-save" type="checkbox"> حفظ بيانات الدخول على هذا الجهاز</label><button id="stv2-add-xtream" class="stv2-primary" type="button">اتصال وجلب القنوات</button><small>لا ترسل بيانات اشتراكك إلى أي جهة أخرى. عند عدم تفعيل الحفظ تبقى بيانات الدخول في الذاكرة لهذه الجلسة فقط.</small></div>',
 '<div class="stv2-source-form stv2-epg-import"><h4>دليل البرامج الإلكتروني EPG</h4><label>رابط XMLTV<input id="stv2-epg-url" type="url" inputmode="url" placeholder="https://example.org/guide.xml"></label><button id="stv2-load-epg" class="stv2-primary" type="button">تحميل دليل البرامج</button><label>أو استيراد ملف XMLTV<input id="stv2-epg-file" type="file" accept=".xml,.xmltv,.gz,text/xml,application/xml"></label><button id="stv2-epg-file-load" type="button">استيراد ملف EPG</button></div><div class="stv2-backup-tools"><button id="stv2-export-backup" type="button">تصدير نسخة احتياطية</button><label>استعادة نسخة<input id="stv2-import-backup" type="file" accept="application/json,.json"></label></div><p class="stv2-privacy-note">تعمل القوائم بحسب صلاحية اشتراكك ومصدر البث. بعض الخوادم تمنع الاتصال من المتصفح عبر CORS؛ عندها جرّب ملف M3U أو اطلب من مزودك السماح بالوصول من تطبيق الويب.</p></div></section>',
 '<section class="stv2-manage"><div class="stv2-section-head"><div><h3>قوائمك المحفوظة</h3><p>تبديل القوائم أو حذف قائمة من هذا الجهاز</p></div></div><div id="stv2-playlist-list" class="stv2-playlist-list"></div></section>',
@@ -180,6 +180,42 @@ else{const p=currentPlaylist();channels=p?.channels||[];$('stv2-list-title').tex
 renderChannels()
 }
 function allKnownChannels(){return playlists.flatMap(p=>p.channels||[])}
+
+function downloadTextFile(filename,content,mime='audio/x-mpegurl;charset=utf-8'){
+ const blob=new Blob(['\\uFEFF',content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function m3uFromChannels(list){
+ const cleanAttr=v=>String(v??'').replace(/["\\r\\n]/g,' ').trim();
+ return '#EXTM3U\\n'+(list||[]).filter(c=>cleanUrl(c.url)).map(c=>{
+  const attrs=[c.epg?'tvg-id="'+cleanAttr(c.epg)+'"':'',c.logo?'tvg-logo="'+cleanAttr(c.logo)+'"':'','group-title="'+cleanAttr(c.group||'عام')+'"'].filter(Boolean).join(' ');
+  return '#EXTINF:-1 '+attrs+','+cleanAttr(c.name||'قناة')+'\\n'+cleanUrl(c.url);
+ }).join('\\n')+'\\n';
+}
+async function downloadM3uToDevice(){
+ const source=cleanUrl($('stv2-m3u-url').value),current=currentPlaylist();
+ try{
+  let content='',filename='';
+  if(source){
+   status('جارٍ تنزيل ملف M3U من الرابط…');
+   const response=await fetch(source,{cache:'no-store'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   content=await response.text();
+   if(!content.trim()||!/^\\s*(?:\\uFEFF)?#EXTM3U/im.test(content)||!parseM3U(content).length)throw Error('الرابط لم يُرجع قائمة M3U صالحة');
+   filename=( $('stv2-m3u-name').value.trim()||'Sharaf-IPTV' ).replace(/[^\\p{L}\\p{N}_-]+/gu,'-')+'.m3u';
+  }else if(current?.channels?.length){
+   content=m3uFromChannels(current.channels);
+   filename=(current.name||'Sharaf-IPTV').replace(/[^\\p{L}\\p{N}_-]+/gu,'-')+'.m3u';
+  }else{
+   status('أدخل رابط M3U أو اختر قائمة محفوظة أولاً.',true);return;
+  }
+  downloadTextFile(filename,content);
+  status('تم تجهيز ملف M3U للتنزيل على جهازك. يمكنك استيراده لاحقاً من تبويب «ملف M3U».');
+ }catch(error){
+  status('تعذر تنزيل القائمة مباشرة. قد يمنع مزود الخدمة CORS؛ افتح رابط المزود في المتصفح ونزّل ملف M3U، ثم اختره من تبويب «ملف M3U». '+error.message,true);
+ }
+}
+
 async function loadM3uUrl(){
 const url=cleanUrl($('stv2-m3u-url').value);if(!url){status('أدخل رابط M3U يبدأ بـ http أو https.',true);return}
 status('جارٍ تنزيل قائمة M3U…');
@@ -388,7 +424,7 @@ const fav=e.target.closest('[data-fav]');if(fav){const url=fav.dataset.fav;favor
 const load=e.target.closest('[data-load-list]');if(load){const p=playlists.find(x=>x.id===load.dataset.loadList);if(p){loadPlaylist(p);switchTab('channels')}return}
 const del=e.target.closest('[data-delete-list]');if(del){const p=playlists.find(x=>x.id===del.dataset.deleteList);if(!p)return;if(!confirm('هل تريد حذف قائمة '+p.name+' من هذا الجهاز؟'))return;playlists=playlists.filter(x=>x.id!==p.id);save(STORE,playlists);if(activePlaylist===p.id){activePlaylist='';channels=[];renderChannels()}renderPlaylists();status('تم حذف القائمة من هذا الجهاز.');return}
 });
-$('stv2-add-m3u').addEventListener('click',loadM3uUrl);$('stv2-add-file').addEventListener('click',loadFile);$('stv2-add-xtream').addEventListener('click',loadXtream);
+$('stv2-add-m3u').addEventListener('click',loadM3uUrl);$('stv2-add-file').addEventListener('click',loadFile);$('stv2-add-xtream').addEventListener('click',loadXtream);$('stv2-download-m3u').addEventListener('click',downloadM3uToDevice);
 $('stv2-toggle-source').addEventListener('click',()=>$('stv2-source-panel').hidden=!$('stv2-source-panel').hidden);
 $('stv2-search').addEventListener('input',()=>{channelRenderLimit=80;renderChannels()});$('stv2-group').addEventListener('change',()=>{channelRenderLimit=80;activeGroup=$('stv2-group').value;renderChannels()});$('stv2-country').addEventListener('change',()=>{channelRenderLimit=80;activeCountry=$('stv2-country').value;renderChannels()});$('stv2-language').addEventListener('change',()=>{channelRenderLimit=80;activeLanguage=$('stv2-language').value;renderChannels()});
 $('stv2-refresh').addEventListener('click',()=>{const p=currentPlaylist();if(activeTab==='world'||(p?.id==='sharaf-world-library-v209'||p?.id==='sharaf-world-library-v210'))loadGlobalGuide(true);else if(p?.kind==='Xtream Codes')refreshXtream(p);else if(p?.kind==='M3U URL'){$('stv2-m3u-url').value=p.source;loadM3uUrl()}else status('لإعادة تحميل ملف M3U، اختر الملف مرة أخرى من تبويب ملف M3U.')});
