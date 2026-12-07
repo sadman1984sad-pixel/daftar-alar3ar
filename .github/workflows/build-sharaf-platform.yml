@@ -21,7 +21,7 @@ jobs:
           node --check sharaf-television-global-v185.js
           node --check sharaf-television-satellite-v186.js
           node --check sharaf-tv-dramalive-v228.js
-          node --check sharaf-radio-v232.js
+          node --check sharaf-radio-v234.js
           node --check sharaf-tv-player-v224.js
           node --check sharaf-weather-v240.js
       - name: Validate integration references
@@ -32,9 +32,12 @@ jobs:
           grep -q 'sharaf-header-refinement-v239.css?v=239' index.html
           grep -q 'sharaf-weather-v240.js?v=240' service-worker.js
           grep -q 'sharaf-platform-v240-1' service-worker.js
-          grep -q 'sharaf-radio-v232.js?v=232' service-worker.js
+          grep -q 'sharaf-radio-v234.js?v=234' index.html
+grep -q 'sharaf-radio-v234.js?v=234' service-worker.js
           grep -q 'sharaf-tv-dramalive-v228.js?v=228' service-worker.js
-          grep -q 'sharaf-tv-player-v224.js?v=224' service-worker.js
+          grep -q 'sharaf-radio-v237.css?v=237' index.html
+grep -q 'sharaf-radio-v237.css?v=237' service-worker.js
+grep -q 'sharaf-tv-player-v224.js?v=224' service-worker.js
       - name: Verify essential application files
         run: |
           test -s index.html
