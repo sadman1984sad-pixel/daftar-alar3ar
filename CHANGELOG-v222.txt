@@ -1,0 +1,11 @@
+Sharaf Platform v222 — Sharaf Global IPTV reliability
+Date: 2026-12-07
+
+- Expanded public M3U aggregation with IPTV-org Europe, Asia, Africa, Americas, English and French regional/language feeds, retaining Arabic-first ordering and existing sources.
+- Added a persistent failed-stream exclusion list: channels whose primary and alternate URLs all fail are moved out of the default available list; a separate tab keeps them accessible for retry. Successful playback clears their failed state.
+- Preserved existing user M3U imports, Xtream subscriptions, favourites, history, EPG, satellite directory, and all other platform sections.
+- Fixed screenshot taint detection by explicitly checking canvas read access before encoding; clearer fallback messaging for browsers without display capture.
+- Gear-only in-player tools toggle; removed the “additional options” text.
+- Existing 24-hour refresh and cached-library fallback retained.
+
+Limitations: a public playlist is not a guarantee of playback. Real-device playback is still required; CORS, DRM, geo-blocking, codecs, and broadcaster restrictions cannot be bypassed.

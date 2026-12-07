@@ -7,7 +7,7 @@
   card.dataset.sharafV219='1';
   const ids=['stv2-screenshot','stv2-fit','stv2-zoom-in','stv2-zoom-out','stv2-audio-track','stv2-sleep','stv2-pip','stv2-last-channel'];
   const controls=ids.map(id=>root.querySelector('#'+id)).filter(Boolean).map(el=>el.closest('label')||el);
-  const panel=document.createElement('div');panel.className='stv2-v219-panel';panel.id='stv2-v219-panel';panel.hidden=true;panel.setAttribute('aria-label','أدوات المشغل الإضافية');
+  const panel=document.createElement('div');panel.className='stv2-v219-panel';panel.id='stv2-v219-panel';panel.hidden=true;panel.setAttribute('aria-label','أدوات المشغل');
   const heading=document.createElement('div');heading.className='stv2-v219-panel-head';
   const title=document.createElement('strong');title.textContent='أدوات المشغل';
   const hint=document.createElement('span');hint.textContent='لوحة داخل نافذة البث';
@@ -23,8 +23,8 @@
    const playerStatus=root.querySelector('#stv2-player-status');if(playerStatus)playerStatus.textContent=message;
   });
   panel.appendChild(diagnose);
-  const toggle=document.createElement('button');toggle.type='button';toggle.id='stv2-v219-toggle';toggle.className='stv2-v219-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);toggle.textContent='⚙ أدوات إضافية';
-  toggle.addEventListener('click',()=>{const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));toggle.textContent=opening?'إخفاء الأدوات ▲':'⚙ أدوات إضافية'});
+  const toggle=document.createElement('button');toggle.type='button';toggle.id='stv2-v219-toggle';toggle.className='stv2-v219-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);toggle.textContent='⚙';toggle.setAttribute('aria-label','إظهار أدوات المشغل');toggle.title='أدوات المشغل';
+  toggle.addEventListener('click',()=>{const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));toggle.textContent='⚙';toggle.setAttribute('aria-label',opening?'إخفاء أدوات المشغل':'إظهار أدوات المشغل')});
   wrap.append(toggle,panel);return true;
  };
  if(!mount()){const target=document.getElementById('television')||document.body;const observer=new MutationObserver(()=>{if(mount())observer.disconnect()});observer.observe(target,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),20000)}
