@@ -245,3 +245,9 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 #television .stv2-channel-state.is-failed{color:#ff9eae;}
 #television .stv2-channel-state.is-playing{color:#38e6a5;}
 @media(max-width:680px){#television .stv2-player-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#television .stv2-player-actions button,#television .stv2-player-actions label{min-width:0;width:100%;}#television .stv2-player-status{font-size:12px;}}
+
+/* v216: data-saver toggle and live network/usage indicators */
+#television .stv2-data-saver-label{display:flex;align-items:center;gap:7px;min-width:0;padding:8px 10px;border:1px solid #267b9e;border-radius:11px;background:#082744;color:#e5f8ff;font-size:12px;font-weight:800;white-space:normal}
+#television .stv2-data-saver-label input{width:18px;height:18px;flex:0 0 18px;accent-color:#16b8dc}
+#television .stv2-network-stats{display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px 10px;border:1px solid #1c5e80;border-radius:10px;background:#061d33;color:#a9d9ed;font-size:11px;font-weight:700;direction:rtl}
+@media(max-width:680px){#television .stv2-data-saver-label,#television .stv2-network-stats{grid-column:1/-1;width:100%}}
