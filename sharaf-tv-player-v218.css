@@ -12,3 +12,9 @@
  #television .stv2-v218-advanced>button,#television .stv2-v218-advanced>label{flex-basis:calc(50% - 7px);font-size:11px;padding:7px 6px}
  #television .stv2-v218-advanced>label select{min-width:78px;max-width:105px}
 }
+/* Keep the core playback actions compact while advanced controls stay one tap away. */
+#television .stv2-player-actions>button:not(#stv2-v218-more),
+#television .stv2-player-actions>.stv2-quality-label{flex:1 1 calc(50% - 9px);min-width:0}
+#television .stv2-player-actions>.stv2-network-stats{flex:1 1 100%;text-align:center}
+#television .stv2-player-actions>#stv2-v218-more{flex:1 1 100%}
+#television .stv2-player-actions>.stv2-v218-advanced{flex:1 1 100%}
