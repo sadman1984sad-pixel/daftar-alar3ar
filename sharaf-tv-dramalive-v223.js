@@ -426,7 +426,7 @@ async function loadGlobalGuide(force=false){
  merged.sort((a,b)=>(b.arabicPriority||0)-(a.arabicPriority||0)||(Number(b.verified)-Number(a.verified)));
  const finalChannels=normalizeChannels(merged.slice(0,12000),'sharaf-world-v223');
  const p={id:'sharaf-world-library-v223',name:'Sharaf Global IPTV · العالم والعربية أولاً',kind:'مكتبة M3U عالمية متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
- playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v223'].includes(x.id));
+ playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v221','sharaf-world-library-v223'].includes(x.id));
  playlists.unshift(p);
  let savedOk=save(STORE,playlists);
  if(!savedOk&&p.channels.length>5000){p.channels=p.channels.slice(0,7000);savedOk=save(STORE,playlists)}
