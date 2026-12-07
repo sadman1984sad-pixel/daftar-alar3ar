@@ -43,15 +43,6 @@
   else if(fullscreen?.parentElement===actions)fullscreen.insertAdjacentElement('beforebegin',toggle);
   else actions.appendChild(toggle);
   actions.appendChild(panel);
-  const refreshAudio=()=>{
-   const select=root.querySelector('#stv2-audio-track');if(!select)return;
-   const tracks=video.audioTracks;
-   if(!tracks||!tracks.length){select.disabled=true;return}
-   const prior=select.value;select.innerHTML='<option value="-1">تلقائي / المسار الافتراضي</option>';
-   Array.from(tracks).forEach((track,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=track.label||track.language||('مسار صوت '+(index+1));select.appendChild(option)});
-   select.disabled=tracks.length<2;if(Array.from(select.options).some(o=>o.value===prior))select.value=prior;
-  };
-  video.addEventListener('loadedmetadata',refreshAudio);video.addEventListener('playing',refreshAudio);
   return true;
  };
  if(!init()){
