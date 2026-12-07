@@ -15,6 +15,7 @@ on:
       - feature/sharaf-tv-free-guide-visual-v201
       - feature/sharaf-tv-v210-smart-player
       - feature/sharaf-tv-v211-1-player-final
+      - feature/sharaf-tv-v213-approved-mobile-design
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,15 +37,15 @@ jobs:
           grep -q 'sharaf-tv-dramalive-v210.css?v=212' index.html
           grep -q 'sharaf-tv-dramalive-v210.js?v=212' service-worker.js
           grep -q 'sharaf-tv-dramalive-v210.css?v=212' service-worker.js
-          grep -q "root.dataset.sharafTvLayout='v210'" sharaf-tv-dramalive-v210.js
+          grep -q "root.dataset.sharafTvLayout='v213'" sharaf-tv-dramalive-v210.js
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v212-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v213-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v212-${{ github.sha }}
+          name: Sharaf-platform-v213-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
