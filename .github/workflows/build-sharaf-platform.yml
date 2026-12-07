@@ -17,6 +17,7 @@ on:
       - feature/sharaf-tv-v211-1-player-final
       - feature/sharaf-tv-v213-approved-mobile-design
       - feature/sharaf-tv-v215-final-approved-layout
+      - feature/sharaf-tv-v215-playback-stability
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,10 +35,10 @@ jobs:
           node --check sharaf-tv-dramalive-v210.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-tv-dramalive-v210.js?v=214' index.html
-          grep -q 'sharaf-tv-dramalive-v210.css?v=214' index.html
-          grep -q 'sharaf-tv-dramalive-v210.js?v=214' service-worker.js
-          grep -q 'sharaf-tv-dramalive-v210.css?v=214' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v210.js?v=215' index.html
+          grep -q 'sharaf-tv-dramalive-v210.css?v=215' index.html
+          grep -q 'sharaf-tv-dramalive-v210.js?v=215' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v210.css?v=215' service-worker.js
           grep -q "root.dataset.sharafTvLayout='v215'" sharaf-tv-dramalive-v210.js
       - name: Package complete platform
         run: |
