@@ -1,0 +1,18 @@
+/* Sharaf v239 — borderless date and weather header; visual refinement only. */
+body>header .dashboard-info.date,
+body>header .dashboard-info.weather{
+  border:0!important;outline:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;padding:4px 8px!important;
+  color:#f3fbff!important;
+}
+body>header .dashboard-info.date{justify-content:center!important;text-align:center!important}
+body>header .dashboard-info.date b,
+body>header .dashboard-info.date small{color:#dff5ff!important;text-shadow:0 1px 8px #00182f,0 0 10px #27bfe855!important}
+body>header .dashboard-info.weather{cursor:pointer!important;-webkit-tap-highlight-color:transparent;transition:filter .18s ease,transform .18s ease}
+body>header .dashboard-info.weather:active{filter:brightness(1.2)!important;transform:scale(.985)}
+body>header .dashboard-info.weather:focus-visible{outline:2px solid #55dfff!important;outline-offset:3px!important;border-radius:12px!important}
+body>header .dashboard-info.weather .dash-big-icon{filter:drop-shadow(0 2px 8px #3acfff66)}
+body>header .dashboard-info.weather b,
+body>header .dashboard-info.weather small{color:#e7f8ff!important;text-shadow:0 1px 7px #00182f!important}
+body>header .dashboard-info.weather select{border:1px solid #2689b8!important;background:rgba(3,24,44,.68)!important;box-shadow:none!important}
+@media(max-width:700px){body>header .dashboard-info.date,body>header .dashboard-info.weather{padding:3px 4px!important}}
