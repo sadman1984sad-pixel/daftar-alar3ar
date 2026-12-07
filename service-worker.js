@@ -1,4 +1,5 @@
-const CACHE = "sharaf-platform-v240-1";
+// v241: refresh the complete active weather and radio asset set for offline use.
+const CACHE = "sharaf-platform-v241-1";
 const CORE = [
   "./",
   "./index.html",
