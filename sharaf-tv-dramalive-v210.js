@@ -182,15 +182,15 @@ renderChannels()
 function allKnownChannels(){return playlists.flatMap(p=>p.channels||[])}
 
 function downloadTextFile(filename,content,mime='audio/x-mpegurl;charset=utf-8'){
- const blob=new Blob(['\\uFEFF',content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ const blob=new Blob(['\uFEFF',content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function m3uFromChannels(list){
- const cleanAttr=v=>String(v??'').replace(/["\\r\\n]/g,' ').trim();
- return '#EXTM3U\\n'+(list||[]).filter(c=>cleanUrl(c.url)).map(c=>{
+ const cleanAttr=v=>String(v??'').replace(/["\r\n]/g,' ').trim();
+ return '#EXTM3U\n'+(list||[]).filter(c=>cleanUrl(c.url)).map(c=>{
   const attrs=[c.epg?'tvg-id="'+cleanAttr(c.epg)+'"':'',c.logo?'tvg-logo="'+cleanAttr(c.logo)+'"':'','group-title="'+cleanAttr(c.group||'عام')+'"'].filter(Boolean).join(' ');
-  return '#EXTINF:-1 '+attrs+','+cleanAttr(c.name||'قناة')+'\\n'+cleanUrl(c.url);
- }).join('\\n')+'\\n';
+  return '#EXTINF:-1 '+attrs+','+cleanAttr(c.name||'قناة')+'\n'+cleanUrl(c.url);
+ }).join('\n')+'\n';
 }
 async function downloadM3uToDevice(){
  const source=cleanUrl($('stv2-m3u-url').value),current=currentPlaylist();
@@ -201,11 +201,11 @@ async function downloadM3uToDevice(){
    const response=await fetch(source,{cache:'no-store'});
    if(!response.ok)throw Error('HTTP '+response.status);
    content=await response.text();
-   if(!content.trim()||!/^\\s*(?:\\uFEFF)?#EXTM3U/im.test(content)||!parseM3U(content).length)throw Error('الرابط لم يُرجع قائمة M3U صالحة');
-   filename=( $('stv2-m3u-name').value.trim()||'Sharaf-IPTV' ).replace(/[^\\p{L}\\p{N}_-]+/gu,'-')+'.m3u';
+   if(!content.trim()||!/^\s*(?:\uFEFF)?#EXTM3U/im.test(content)||!parseM3U(content).length)throw Error('الرابط لم يُرجع قائمة M3U صالحة');
+   filename=( $('stv2-m3u-name').value.trim()||'Sharaf-IPTV' ).replace(/[^\p{L}\p{N}_-]+/gu,'-')+'.m3u';
   }else if(current?.channels?.length){
    content=m3uFromChannels(current.channels);
-   filename=(current.name||'Sharaf-IPTV').replace(/[^\\p{L}\\p{N}_-]+/gu,'-')+'.m3u';
+   filename=(current.name||'Sharaf-IPTV').replace(/[^\p{L}\p{N}_-]+/gu,'-')+'.m3u';
   }else{
    status('أدخل رابط M3U أو اختر قائمة محفوظة أولاً.',true);return;
   }
