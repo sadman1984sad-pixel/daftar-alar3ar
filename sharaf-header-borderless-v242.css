@@ -1,4 +1,4 @@
-/* Sharaf v242 — truly borderless weather and calendar in the global header.
+/* Sharaf v243 — truly borderless weather and calendar in the global header.
    Loaded after legacy inline styles so no earlier dashboard rule can restore the cards. */
 body>header .dashboard-info.weather,
 body>header .dashboard-info.date{
@@ -37,3 +37,17 @@ body>header .dashboard-info.date small{opacity:.82!important}
 @media(max-width:520px){
   body>header .dashboard-info.weather{padding:3px 4px!important}
 }
+
+/* v243: remove card treatment from both header summaries at every viewport. */
+body>header .dashboard-info.weather,
+body>header .dashboard-info.date{
+  display:flex!important;align-items:center!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;-webkit-box-shadow:none!important;
+}
+body>header .dashboard-info.weather::before,
+body>header .dashboard-info.weather::after,
+body>header .dashboard-info.date::before,
+body>header .dashboard-info.date::after{content:none!important;display:none!important}
+body>header .dashboard-info.weather select{max-width:100%;color:inherit!important;background:transparent!important}
+@media(max-width:520px){body>header .dashboard-info.weather,body>header .dashboard-info.date{min-width:0!important;padding:2px 3px!important}}
