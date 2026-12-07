@@ -174,8 +174,8 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 /* Sharaf TV v213 — approved mobile-first quick-source layout */
 #television .stv2-redesign{gap:12px;min-width:0;width:100%;padding:5px 0 20px;}
 #television .stv2-redesign>.stv2-header{order:1;}
-#television .stv2-redesign>.stv2-source-hub{order:2;width:100%;min-width:0;padding:12px;background:linear-gradient(145deg,#071d35,#0b2947);border-color:#168ac0;}
-#television .stv2-redesign>.stv2-player-card{order:3;width:100%;min-width:0;}
+#television .stv2-redesign>.stv2-source-hub{order:3;width:100%;min-width:0;padding:12px;background:linear-gradient(145deg,#071d35,#0b2947);border-color:#168ac0;}
+#television .stv2-redesign>.stv2-player-card{order:2;width:100%;min-width:0;}
 #television .stv2-redesign>.stv2-status{order:4;}
 #television .stv2-redesign>.stv2-tabs{order:5;}
 #television .stv2-redesign>.stv2-satellites{order:6;}
@@ -186,7 +186,7 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 #television .stv2-header-mark{flex-basis:70px;width:70px;height:70px;font-size:23px;}
 #television .stv2-header h2{font-size:clamp(23px,6vw,32px);}
 #television .stv2-source-legacy-head{display:none!important;}
-#television .stv2-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px;}
+#television .stv2-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px;}
 #television .stv2-quick-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:82px;padding:9px 5px;border:1px solid #269ad0;border-radius:15px;background:linear-gradient(145deg,#0d3760,#071c33);color:#f5fbff;text-align:center;box-shadow:0 5px 15px #0005,inset 0 0 18px #1387c022;white-space:normal;word-break:normal;overflow-wrap:normal;}
 #television .stv2-action-iptv{border-color:#a66bff;background:linear-gradient(145deg,#39216e,#111c3c);}
 #television .stv2-action-file{border-color:#17c8f2;background:linear-gradient(145deg,#075c94,#082444);}
@@ -228,3 +228,12 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
  #television .stv2-header-mark{flex-basis:60px;width:60px;height:60px;}
  #television .stv2-filter-row{grid-template-columns:1fr;}
 }
+
+/* v214 final approved TV layout: four source cards, responsive and visible */
+#television .stv2-source-hub{display:block!important;visibility:visible!important;}
+#television .stv2-source-hub .stv2-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr));}
+#television .stv2-source-hub .stv2-quick-action{min-height:96px;}
+#television .stv2-source-legacy-head{margin-top:8px;}
+#television .stv2-source-hub #stv2-source-panel[hidden]{display:none!important;}
+@media(max-width:680px){#television .stv2-source-hub .stv2-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#television .stv2-source-hub .stv2-quick-action{min-height:82px;padding:8px 5px;}#television .stv2-source-hub .stv2-quick-action strong{font-size:13px;}#television .stv2-source-hub .stv2-quick-action small{font-size:10px;}}
+@media(min-width:900px){#television .stv2-redesign{grid-template-columns:minmax(0,1fr) minmax(260px,34%);align-items:start;}#television .stv2-redesign>.stv2-header,#television .stv2-redesign>.stv2-player-card,#television .stv2-redesign>.stv2-source-hub,#television .stv2-redesign>.stv2-status,#television .stv2-redesign>.stv2-tabs,#television .stv2-redesign>.stv2-footer{grid-column:1/-1;}#television .stv2-redesign>.stv2-satellites{grid-column:2;grid-row:auto;}#television .stv2-redesign>.stv2-channel-area{grid-column:1;grid-row:auto;}#television .stv2-redesign>.stv2-manage{grid-column:1/-1;}}
