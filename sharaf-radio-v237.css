@@ -1,0 +1,41 @@
+/* Sharaf Radio v237: apply the vintage brown/gold identity to the complete app shell.
+   :has() is a resilient fallback when an older navigation handler misses the body flag. */
+:root{--radio-gold:#d5a052;--radio-light:#ffe2a2;--radio-cream:#f7e3bd}
+body.radio-active,body:has(main>#radio.active){background:radial-gradient(ellipse at 50% 0%,#6a4026 0%,#392216 43%,#160d08 100%)!important;color:var(--radio-cream)!important}
+body.radio-active>header,body:has(main>#radio.active)>header{background:radial-gradient(ellipse at 50% 0%,#8a5129 0%,#4a2918 34%,#211209 78%,#120a06 100%)!important;color:var(--radio-cream)!important;border:4px ridge #c58b43!important;border-top:0!important;border-radius:0 0 24px 24px!important;box-shadow:inset 0 0 0 2px #f4c77855,inset 0 -12px 25px #000b,0 7px 22px #000b!important}
+body.radio-active>header:before,body:has(main>#radio.active)>header:before{background:repeating-linear-gradient(3deg,transparent 0 15px,#d39a4820 16px,#0003 18px,transparent 20px 31px)!important;border:1px solid #e0ad5d88!important}
+body.radio-active>header .brand-head,body:has(main>#radio.active)>header .brand-head{background:linear-gradient(145deg,#704323,#2a170d 54%,#160c07)!important;border:3px ridge #b9813d!important;box-shadow:inset 0 1px 9px #ffe0a044,inset 0 -8px 16px #0009,0 3px 8px #0009!important}
+body.radio-active>header .brand-logo,body:has(main>#radio.active)>header .brand-logo{border:3px ridge #d3a45e!important;background:#1b100b!important;filter:drop-shadow(0 2px 6px #000b)!important}
+body.radio-active>header .brand-title h1,body.radio-active>header .brand-title h1 b,body:has(main>#radio.active)>header .brand-title h1,body:has(main>#radio.active)>header .brand-title h1 b{color:#ffe1a0!important;text-shadow:0 2px 2px #000,0 0 11px #e8ad4c88!important}
+body.radio-active>header .brand-title p,body:has(main>#radio.active)>header .brand-title p{color:#f0d7ae!important}
+body.radio-active>header .top-icon,body:has(main>#radio.active)>header .top-icon{border:3px ridge #c18a42!important;background:radial-gradient(circle at 35% 25%,#98602b,#321b0d 70%)!important;color:#ffe5ad!important;box-shadow:inset 0 1px 6px #ffe1a044,0 3px 7px #0009!important}
+body.radio-active>header .dashboard-info,body:has(main>#radio.active)>header .dashboard-info{border:2px ridge #b78240!important;background:linear-gradient(145deg,#63391f,#28160d 70%,#180d07)!important;color:#f7e3bf!important;box-shadow:inset 0 1px 7px #ffe0a033,0 3px 8px #0008!important}
+body.radio-active>header .dashboard-info b,body:has(main>#radio.active)>header .dashboard-info b{color:#ffe0a0!important}
+body.radio-active>header .dashboard-info small,body:has(main>#radio.active)>header .dashboard-info small{color:#e2c69a!important}
+body.radio-active>header select,body:has(main>#radio.active)>header select{border:2px ridge #bd8846!important;background:linear-gradient(#1b1009,#4a2a17)!important;color:#ffe8bc!important}
+body.radio-active>header .rate,body:has(main>#radio.active)>header .rate{border:2px ridge #b78240!important;background:linear-gradient(145deg,#60371f,#211209)!important;color:#f8e5c4!important}
+body.radio-active>header .rate small,body:has(main>#radio.active)>header .rate small{color:#e3c69a!important}
+body.radio-active>header .rate strong,body:has(main>#radio.active)>header .rate strong{color:#ffe2a2!important}
+body.radio-active main,body:has(main>#radio.active) main{background:linear-gradient(180deg,#2b170d 0%,#4a2a18 28%,#211209 100%)!important}
+body.radio-active main>#radio,body:has(main>#radio.active) main>#radio{background:transparent!important;color:#f7e3bd!important}
+body.radio-active main>#radio>.sharaf-history-back,body:has(main>#radio.active) main>#radio>.sharaf-history-back{background:linear-gradient(135deg,#714322,#3a2113)!important;color:#ffe2a2!important;border:2px ridge #c58b43!important;box-shadow:0 3px 10px #0008!important}
+body.radio-active main>#radio .sr-hero,body:has(main>#radio.active) main>#radio .sr-hero{background:linear-gradient(145deg,#704323,#2a170d 60%,#160c07)!important;border:3px ridge #c58b43!important;color:#f7e3bd!important;box-shadow:inset 0 0 18px #f4c77822,0 7px 18px #0009!important}
+body.radio-active main>#radio .sr-hero h2,body:has(main>#radio.active) main>#radio .sr-hero h2{color:#ffe2a2!important}
+body.radio-active main>#radio .sr-hero p,body:has(main>#radio.active) main>#radio .sr-hero p{color:#f0d7ae!important}
+body.radio-active main>#radio .sr-mode-switch button,body:has(main>#radio.active) main>#radio .sr-mode-switch button{background:linear-gradient(145deg,#60371f,#211209)!important;color:#f7e3bd!important;border:2px ridge #b78240!important}
+body.radio-active main>#radio .sr-mode-switch button.active,body:has(main>#radio.active) main>#radio .sr-mode-switch button.active{background:linear-gradient(145deg,#14566a,#073b49)!important;border:2px ridge #e0b15e!important;color:#fff0c9!important;box-shadow:0 0 12px #e5a84c66!important}
+body.radio-active main>#radio .sr-panel,body:has(main>#radio.active) main>#radio .sr-panel{background:linear-gradient(145deg,#553019,#2a170d)!important;border:2px solid #a9773b!important;border-radius:16px!important;color:#f7e3bd!important}
+body.radio-active main>#radio .sr-panel h3,body:has(main>#radio.active) main>#radio .sr-panel h3{color:#ffe2a2!important}
+body.radio-active main>#radio input,body.radio-active main>#radio select,body:has(main>#radio.active) main>#radio input,body:has(main>#radio.active) main>#radio select{background:#211209!important;border:1px solid #b78240!important;color:#ffe8bc!important}
+body.radio-active main>#radio .sr-station,body:has(main>#radio.active) main>#radio .sr-station{background:linear-gradient(145deg,#684021,#2a170d)!important;border:1px solid #bd8846!important;color:#f7e3bd!important}
+body.radio-active main>#radio .sr-station strong,body:has(main>#radio.active) main>#radio .sr-station strong{color:#ffe2a2!important}
+body.radio-active main>#radio .sr-station small,body:has(main>#radio.active) main>#radio .sr-station small{color:#e3c69a!important}
+body.radio-active main>#radio .sr-player,body:has(main>#radio.active) main>#radio .sr-player{background:linear-gradient(145deg,#704323,#241309)!important;border:3px ridge #c58b43!important;color:#ffe2a2!important}
+body.radio-active main>#radio .sr-fm-note,body.radio-active main>#radio .sr-empty,body.radio-active main>#radio .sr-status,body:has(main>#radio.active) main>#radio .sr-fm-note,body:has(main>#radio.active) main>#radio .sr-empty,body:has(main>#radio.active) main>#radio .sr-status{color:#f0d7ae!important}
+body.radio-active .bottom-nav,body:has(main>#radio.active) .bottom-nav{background:linear-gradient(180deg,#754526 0%,#3b2113 46%,#170d08 100%)!important;border-top:4px ridge #d09a4d!important;box-shadow:inset 0 2px 8px #ffe0a044,0 -7px 22px #000b!important}
+body.radio-active .bottom-nav button,body:has(main>#radio.active) .bottom-nav button{background:transparent!important;color:#f5dfb8!important;border-color:#95632f!important;text-shadow:0 1px 2px #000!important}
+body.radio-active .bottom-nav button span,body:has(main>#radio.active) .bottom-nav button span{color:#ffe1a0!important;text-shadow:0 1px 3px #000,0 0 7px #e7aa4c66!important}
+body.radio-active .bottom-nav button b,body:has(main>#radio.active) .bottom-nav button b{color:#f7e5c7!important}
+body.radio-active .bottom-nav button.active,body:has(main>#radio.active) .bottom-nav button.active{background:radial-gradient(ellipse at 50% 0%,#d48b2e88,#63371966 70%,transparent)!important;color:#fff0c9!important;box-shadow:inset 0 2px #f9d78b,0 -2px 12px #e5a84c55!important}
+body.radio-active .bottom-nav button.active span,body:has(main>#radio.active) .bottom-nav button.active span{color:#fff0b7!important;text-shadow:0 0 10px #ffbf4c!important}
+@media(max-width:520px){body.radio-active>header,body:has(main>#radio.active)>header{padding:9px 7px 12px!important}body.radio-active .bottom-nav button,body:has(main>#radio.active) .bottom-nav button{min-height:66px;padding:3px 1px;gap:2px}body.radio-active .bottom-nav button span,body:has(main>#radio.active) .bottom-nav button span{font-size:24px}body.radio-active .bottom-nav button b,body:has(main>#radio.active) .bottom-nav button b{font-size:10px}}
