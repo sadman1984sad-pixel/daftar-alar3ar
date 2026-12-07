@@ -2139,7 +2139,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <script src="./sharaf-tv-dramalive-v228.js?v=228" defer></script>
 <link rel="stylesheet" href="./sharaf-radio-v232.css?v=232">
 <link rel="stylesheet" href="./sharaf-radio-v233.css?v=233">
-<link rel="stylesheet" href="./sharaf-radio-v234.css?v=234">
+<link rel="stylesheet" href="./sharaf-radio-v234.css?v=234">\n<link rel="stylesheet" href="./sharaf-radio-v235.css?v=235">
 <script src="./sharaf-radio-v234.js?v=234" defer></script>
 <script src="./sharaf-tv-player-v219.js?v=222" defer></script>
 <script src="./sharaf-tv-player-v224.js?v=224" defer></script>
@@ -4224,7 +4224,7 @@ if(portalSearch){
 // SHARAF v126 — in-app navigation history, including expandable reading dossiers.
 let sharafRestoringNavigation=false, sharafDetailSequence=0;
 function sharafCurrentPanel(){return document.querySelector('main>.panel.active')?.id||'home';}
-function sharafApplyPanel(target,scrollY=0){
+function sharafApplyPanel(target,scrollY=0){\n document.body.classList.toggle('radio-active',target==='radio');
  const panels=[...document.querySelectorAll('main>.panel')];
  if(!panels.some(panel=>panel.id===target))target='home';
  try{localStorage.setItem('sharaf_last_open_panel',target);}catch(e){}
