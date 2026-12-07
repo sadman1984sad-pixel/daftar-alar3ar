@@ -149,3 +149,7 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 #television .stv2-epg-summary{margin:8px 0;color:#9ebbd1;font-size:10px;line-height:1.7}
 #television .stv2-filter-row{grid-template-columns:minmax(0,1fr) 64px 118px}
 @media(max-width:520px){#television .stv2-player-controls{gap:5px}#television .stv2-player-controls label{min-width:calc(50% - 5px);flex:1}#television .stv2-player-controls button{flex:1;min-width:68px;padding:7px 5px}#television .stv2-drawer-list{grid-template-columns:1fr}#television .stv2-filter-row{grid-template-columns:minmax(0,1fr) 55px 100px}#television .stv2-backup-tools{display:grid;grid-template-columns:1fr 1fr}}
+
+#television .stv2-player-tools{flex-wrap:wrap;}
+#television .stv2-player-tools>#stv2-player-status{flex:1 1 100%;}
+#television .stv2-player-controls{flex:1 1 100%;}
