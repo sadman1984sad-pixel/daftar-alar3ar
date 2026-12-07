@@ -2143,6 +2143,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <link rel="stylesheet" href="./sharaf-radio-v235.css?v=235">
 <link rel="stylesheet" href="./sharaf-radio-v236.css?v=236">
 <link rel="stylesheet" href="./sharaf-radio-v237.css?v=237">
+<link rel="stylesheet" href="./sharaf-section-identities-v238.css?v=238">
 <script src="./sharaf-radio-v234.js?v=234" defer></script>
 <script src="./sharaf-tv-player-v219.js?v=222" defer></script>
 <script src="./sharaf-tv-player-v224.js?v=224" defer></script>
@@ -4227,8 +4228,37 @@ if(portalSearch){
 // SHARAF v126 — in-app navigation history, including expandable reading dossiers.
 let sharafRestoringNavigation=false, sharafDetailSequence=0;
 function sharafCurrentPanel(){return document.querySelector('main>.panel.active')?.id||'home';}
+function setSharafSectionIdentity(target){
+ const groups={
+  home:'home',notifications:'services',services:'services',telecom:'technology',satellite:'technology',
+  assistant:'technology',education:'education',mythology:'culture',poetry:'culture',humanhistory:'culture',
+  religionshistory:'culture',religionKnowledgeLibrary:'culture',secrets:'culture',folktales:'culture',
+  recipes:'market',planting:'services',livestock:'services',more:'services',ecosystem:'technology',
+  sharafmap:'services',products:'finance',rates:'finance',calc:'finance',history:'finance',convert:'finance',
+  prayer:'calendar',news:'news',knowledge:'culture',matches:'sports',wisdom:'calendar',backup:'services',
+  shamcash:'finance',worldprices:'finance',technology:'technology',shopping:'market',government:'services',
+  transport:'services',jobs:'market',realestate:'market',weather:'services',budget:'finance',debts:'finance',
+  documents:'services',marketplace:'market',radio:'radio',television:'television',cinema:'television'
+ };
+ let theme=groups[target];
+ if(!theme){
+  const key=String(target||'').toLowerCase();
+  if(/sport|match|league|football/.test(key))theme='sports';
+  else if(/news|press/.test(key))theme='news';
+  else if(/price|rate|cash|budget|debt|calc|convert|invoice/.test(key))theme='finance';
+  else if(/book|poem|history|religion|culture|story|wisdom/.test(key))theme='culture';
+  else if(/tech|computer|telecom|satellite|assistant|ai/.test(key))theme='technology';
+  else if(/market|shop|product|job|estate|recipe/.test(key))theme='market';
+  else if(/school|lesson|education|quiz/.test(key))theme='education';
+  else if(/calendar|prayer|hijri/.test(key))theme='calendar';
+  else if(/tv|television|cinema|radio/.test(key))theme=/radio/.test(key)?'radio':'television';
+  else theme='services';
+ }
+ document.body.dataset.sectionTheme=theme;
+ document.body.classList.toggle('radio-active',theme==='radio');
+}
 function sharafApplyPanel(target,scrollY=0){
- document.body.classList.toggle('radio-active',target==='radio');
+ setSharafSectionIdentity(target);
  const panels=[...document.querySelectorAll('main>.panel')];
  if(!panels.some(panel=>panel.id===target))target='home';
  try{localStorage.setItem('sharaf_last_open_panel',target);}catch(e){}
@@ -4298,7 +4328,7 @@ try{
  if(candidate&&document.querySelector('main>.panel#'+CSS.escape(candidate)))savedPanel=candidate;
 }catch(e){}
 document.querySelectorAll('main>.panel').forEach(panel=>{const selected=panel.id===savedPanel;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
-document.body.classList.toggle('radio-active',savedPanel==='radio');
+setSharafSectionIdentity(savedPanel);
 document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===savedPanel));
 document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)));
 // Prevent the browser's pull-to-refresh gesture while preserving normal vertical scrolling.
