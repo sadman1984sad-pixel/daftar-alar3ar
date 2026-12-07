@@ -35,11 +35,10 @@ function render(city,d,stamp,cached){
  var pt=cities[city]||activeCoords;if(pt)$('weatherMapLink').href='https://www.openstreetmap.org/?mlat='+pt[0]+'&mlon='+pt[1]+'#map=9/'+pt[0]+'/'+pt[1];
 }
 function air(city,pt){
- var id=++airSeq,box=$('weatherAir');box.textContent='جارٍ تحميل جودة الهواء…';
- fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+pt[0]+'&longitude='+pt[1]+'&current=us_aqi,pm2_5,pm10,dust&timezone=auto',{signal:AbortSignal.timeout(9000)}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(d){
- if(id!==airSeq)return;var a=d.current||{},v=Number(a.us_aqi),level=!Number.isFinite(v)?'غير متاح':v<=50?'جيدة':v<=100?'متوسطة':v<=150?'غير صحية للفئات الحساسة':v<=200?'غير صحية':v<=300?'سيئة جداً':'خطرة';
- box.innerHTML='<div class="weather-air-grid"><strong>مؤشر AQI: '+fmt(a.us_aqi)+'</strong><strong>'+level+'</strong><span>PM2.5: '+fmt(a.pm2_5)+' µg/m³</span><span>PM10: '+fmt(a.pm10)+' µg/m³</span><span>الغبار: '+fmt(a.dust)+' µg/m³</span></div><small>تقدير نمذجي من Open-Meteo وليس قياس محطة محلية.</small>';
- }).catch(function(){if(id===airSeq)box.textContent='بيانات جودة الهواء غير متاحة حالياً لهذه المدينة.'});
+ var id=++airSeq,box=$('weatherAir'),cacheKey='sharaf_air_'+city;function draw(data,cached){var a=data.current||{},v=Number(a.us_aqi),level=!Number.isFinite(v)?'غير متاح':v<=50?'جيدة':v<=100?'متوسطة':v<=150?'غير صحية للفئات الحساسة':v<=200?'غير صحية':v<=300?'سيئة جداً':'خطرة';box.innerHTML='<div class="weather-air-grid"><strong>مؤشر AQI: '+fmt(a.us_aqi)+'</strong><strong>'+level+'</strong><span>PM2.5: '+fmt(a.pm2_5)+' µg/m³</span><span>PM10: '+fmt(a.pm10)+' µg/m³</span><span>الغبار: '+fmt(a.dust)+' µg/m³</span></div><small>تقدير نمذجي من Open-Meteo وليس قياس محطة محلية.'+(cached?' بيانات محفوظة.':'')+'</small>'}
+ var old=null;try{old=JSON.parse(localStorage.getItem(cacheKey)||'null')}catch(e){}if(old&&old.data&&Date.now()-old.at<1800000){draw(old.data,true);return}
+ box.textContent='جارٍ تحميل جودة الهواء…';
+ fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+pt[0]+'&longitude='+pt[1]+'&current=us_aqi,pm2_5,pm10,dust&timezone=auto',{signal:AbortSignal.timeout(9000)}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(d){if(id!==airSeq)return;try{localStorage.setItem(cacheKey,JSON.stringify({data:d,at:Date.now()}))}catch(e){}draw(d,false)}).catch(function(){if(id===airSeq){if(old&&old.data)draw(old.data,true);else box.textContent='بيانات جودة الهواء غير متاحة حالياً لهذه المدينة.'}});
 }
 async function refresh(force){
  var city=activeCityName||$('weatherCity').value||'دمشق',pt=activeCoords||cities[city],status=$('weatherLiveStatus');if(!pt)return;activeCoords=pt;var id=++seq,k=key(city);status.textContent='جارٍ تحديث توقعات '+city+'…';
