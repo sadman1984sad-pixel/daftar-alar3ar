@@ -1,6 +1,11 @@
 Sharaf Platform — Your window to the world
-Local reference package v136 — 5 December 2026.
-Built from main/v135 with the approved cinema-only visual layer from test-v133-cinema-deluxe. Not published to GitHub.
-Read PROJECT-RECORD-AR.txt and INSTALL-AR.txt before use. Back up app data as JSON before updating.
+Version v241 — 7 December 2026.
 
-Version v137: Sharaf Cinema now includes official trailer search links and legal viewing discovery links, prioritizing Arabic subtitles/dubbing. Search results do not guarantee regional availability.
+Complete repository package with the Sharaf Weather next-hour outlook and forecast-based practical advice. Existing platform sections, local data structures, and backup format are preserved.
+
+Read INSTALL-AR.txt before deployment and docs/project/PROJECT-RECORD-AR.txt for project, build, and publishing details. Export a JSON backup before updating the Android app.
+
+Repository: https://github.com/sadman1984sad-pixel/daftar-alar3ar
+Live site: https://sadman1984sad-pixel.github.io/daftar-alar3ar/
+
+Automated packaging checks validate JavaScript syntax and essential integration references; live TV/radio streams and external services still require real-device testing.

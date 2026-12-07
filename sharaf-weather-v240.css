@@ -10,6 +10,10 @@ body[data-section-theme="weather"]{--section-bg:#061b30;--section-surface:#103b5
 #weather .weather-air-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:8px}#weather .weather-air-grid>*{padding:10px;border-radius:12px;background:var(--section-surface-2);border:1px solid var(--section-line);color:var(--section-text)}#weather #weatherAir>small{color:var(--section-muted)}#weather .weather-section-title{color:var(--section-accent);margin:18px 0 10px}#weather .weather-map-action{display:block;text-align:center;padding:13px;border-radius:14px;background:linear-gradient(135deg,var(--section-accent-2),var(--section-surface));border:1px solid var(--section-line);color:#fff!important;text-decoration:none;font-weight:700}
 @media(min-width:650px){#weather .weather-hero{grid-template-columns:1fr 1fr;align-items:center}#weather .weather-weekly{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-#weather .weather-global-search{margin:12px 0;padding:12px;border:1px solid var(--section-line);border-radius:14px;background:linear-gradient(135deg,var(--section-surface),var(--section-surface-2))}
-#weather .weather-global-search .row{display:flex;gap:8px;align-items:center}#weather .weather-global-search input{flex:1;min-width:0;background:var(--section-bg);border:1px solid var(--section-line);color:var(--section-text);border-radius:10px;padding:10px}
-#weather .weather-alerts{display:grid;gap:8px;margin:10px 0}#weather .weather-alert{padding:11px 13px;border-radius:12px;border:1px solid #d59a3d;background:linear-gradient(135deg,#4a3418,#2b2114);color:#fff1cf}#weather .weather-alert strong{display:block;color:#ffdb91;margin-bottom:3px}
+/* Sharaf Weather v241 — one-hour outlook */
+#weather .weather-next-hour{margin:12px 0 16px;padding:14px;border:1px solid #42bfd8;border-radius:17px;background:linear-gradient(145deg,#104967,#08283f);box-shadow:0 8px 22px #00101e77;color:#f5fdff}
+#weather .weather-next-hour-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#weather .weather-next-hour-head strong{font-size:15px;color:#a8f0ff}#weather .weather-next-hour-head span{font-size:11px;color:#c5eaf4}
+#weather .weather-next-hour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#weather .weather-next-hour-grid span{display:flex;flex-direction:column;gap:5px;padding:9px;border-radius:11px;background:#ffffff10;border:1px solid #a6edff30;color:#d9f5fc;font-size:12px}
+#weather .weather-next-hour-grid strong{font-size:14px;color:#fff}
