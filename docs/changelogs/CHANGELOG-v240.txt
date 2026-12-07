@@ -4,7 +4,8 @@
 - Tomorrow summary, sunrise/sunset, apparent temperature, humidity, wind, precipitation and UV.
 - Contextual practical advice: umbrella, clothing, sun protection, hydration, driving, wind and garden frost.
 - Optional modeled air-quality and dust indicators; unavailable data is clearly labeled.
-- Interactive map link for the selected Syrian governorate.
+- Search for cities worldwide through Open-Meteo geocoding, with a map link for the selected location.
+- Short-term in-app alerts for thunderstorm, heavy-rain and strong-wind signals.
 - Shared 15-minute weather cache between dashboard and weather section, with offline fallback.
 - Cached section DOM references for faster navigation.
 - Service worker cache updated to v240.
