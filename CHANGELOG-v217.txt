@@ -1,0 +1,16 @@
+Sharaf Platform v217 — 2026-12-07
+
+- Added in-player screenshot capture with preview, local save, and native share where supported.
+- Added video fit modes (contain/cover/fill) and bounded zoom controls.
+- Added audio-track selection for HLS.js audio tracks and browser-exposed video audioTracks.
+- Added a configurable 15/30/60/90-minute sleep timer.
+- Kept and surfaced current/next EPG program information when guide data exists.
+- Retained retry/reconnect behavior and added a quick return-to-last-channel action.
+- Added Picture-in-Picture with feature detection and fallback messaging.
+- Added auto-hide for player tools while video is playing; touch/pointer interaction reveals controls.
+- Preserved v216 data-saver, quality preferences, playlists, M3U/Xtream imports, favorites, recent history, and backup/restore.
+
+Compatibility notes:
+- Screenshot capture may be blocked by cross-origin media policy or protected streams.
+- Audio-track switching and Picture-in-Picture depend on browser/device/source support.
+- No DRM or provider restrictions are bypassed.
