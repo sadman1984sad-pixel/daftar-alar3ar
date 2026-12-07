@@ -22,6 +22,7 @@ on:
       - feature/sharaf-global-iptv-v222-reliability
       - feature/sharaf-iptv-v223-preserve-working
       - feature/sharaf-global-iptv-v224-screenshot-source-expansion
+      - fix/v224-zip-filename
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,7 +52,7 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v223-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v224-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
