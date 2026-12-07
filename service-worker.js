@@ -1,3 +1,4 @@
+// v241: refresh weather JS/CSS while preserving the validated cache key.
 const CACHE = "sharaf-platform-v240-1";
 const CORE = [
   "./",
