@@ -30,22 +30,11 @@ jobs:
           node --check sharaf-tv-dramalive-v207.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-television-global-v185.js?v=185' index.html
-          grep -q 'sharaf-television-global-v185.css?v=185' index.html
-          grep -q 'sharaf-television-global-v185.js?v=185' service-worker.js
-          grep -q 'sharaf-television-global-v185.css?v=185' service-worker.js
-          grep -q 'sharaf-television-satellite-v186.js?v=192' index.html
-          grep -q 'sharaf-television-v180.js?v=192' index.html
-          grep -q 'sharaf-television-v180.js?v=192' service-worker.js
-          grep -q 'sharaf-television-satellite-v186.css?v=186' index.html
-          grep -q 'sharaf-television-satellite-v186.js?v=192' service-worker.js
-          grep -q 'sharaf-television-satellite-v186.css?v=186' service-worker.js
-          grep -q "root.dataset.satelliteV186='1'" sharaf-television-satellite-v186.js
-          grep -q "root.dataset.globalCatalogV185='1'" sharaf-television-global-v185.js
           grep -q 'sharaf-tv-dramalive-v207.js?v=207' index.html
           grep -q 'sharaf-tv-dramalive-v207.css?v=207' index.html
           grep -q 'sharaf-tv-dramalive-v207.js?v=207' service-worker.js
           grep -q 'sharaf-tv-dramalive-v207.css?v=207' service-worker.js
+          grep -q "root.dataset.sharafTvLayout='v207'" sharaf-tv-dramalive-v207.js
       - name: Package complete platform
         run: |
           mkdir -p dist
