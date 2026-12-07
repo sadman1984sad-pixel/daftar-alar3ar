@@ -1,0 +1,9 @@
+Sharaf Platform v225 — wider public M3U coverage
+
+- Added FreeCastHub public broadcaster playlists: full legal public playlist, news, sports and education.
+- Added IPTV-org Oceania and country feeds for Germany, United Kingdom, France, India, Türkiye, Japan, Australia, New Zealand, Canada and Brazil.
+- Kept v224 saved world library as the migration seed; new feeds merge into it, preserving prior channel URLs and alternates, plus user M3U/Xtream lists.
+- Retained previously confirmed working URL priority during playback candidate selection.
+- Updated app script references, service-worker cache namespace, and ZIP workflow to v225.
+
+Screenshot limitation: browser canvas capture remains available only when the stream permits it. Full Android app-screen capture when canvas is blocked requires native MediaProjection integration in an Android project; this repository contains a PWA and no Android native project. No web-only change can truthfully claim to fix that limitation.
