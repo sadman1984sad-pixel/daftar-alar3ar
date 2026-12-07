@@ -19,7 +19,7 @@ function renderShell(){
 root.innerHTML=[
 '<div class="stv2-app stv2-redesign">',
 '<header class="stv2-header"><div class="stv2-header-copy"><span class="stv2-eyebrow">SHARAF TV · LIVE PLAYER</span><h2>تلفزيون شرف</h2><p>قنواتك ومصادرك في مشغل واحد</p><span class="stv2-header-live"><i></i> دليل وبث مباشر</span></div><div class="stv2-header-mark">شرف<br><small>TV</small></div><span class="stv2-header-orbit stv2-orbit-one"></span><span class="stv2-header-orbit stv2-orbit-two"></span></header>',
-'<section class="stv2-player-card" id="stv2-player-card"><div class="stv2-player-top"><span class="stv2-live-dot"></span><span id="stv2-playing-label">اختر قناة لبدء المشاهدة</span><button id="stv2-stop" type="button">إيقاف</button></div><div class="stv2-video-wrap"><video id="stv2-video" controls playsinline webkit-playsinline preload="none"></video><div id="stv2-player-empty" class="stv2-player-empty"><span>▶</span><strong>نافذة تلفزيون شرف</strong><small>اضغط على أي قناة لتشغيلها هنا</small></div></div><div class="stv2-player-tools"><span id="stv2-player-status">المشغل جاهز لاستقبال قائمة قنواتك</span><div class="stv2-player-actions"><button id="stv2-prev" type="button" title="القناة السابقة">السابق ◀</button><button id="stv2-next" type="button" title="القناة التالية">التالي ▶</button><label class="stv2-quality-label">الجودة<select id="stv2-quality" disabled><option value="-1">تلقائي</option></select></label><button id="stv2-epg-toggle" type="button">دليل البرامج</button><button id="stv2-fullscreen" type="button">ملء الشاشة ⛶</button></div></div><div id="stv2-epg-panel" class="stv2-epg-panel" hidden><strong>دليل البرامج</strong><div id="stv2-epg-content">حمّل ملف EPG لعرض البرامج الحالية والقادمة.</div></div></section>',
+'<section class="stv2-player-card" id="stv2-player-card"><div class="stv2-player-top"><span class="stv2-live-dot"></span><span id="stv2-playing-label">اختر قناة لبدء المشاهدة</span><button id="stv2-stop" type="button">إيقاف</button></div><div class="stv2-video-wrap"><video id="stv2-video" controls playsinline webkit-playsinline preload="none"></video><div id="stv2-player-empty" class="stv2-player-empty"><span>▶</span><strong>نافذة تلفزيون شرف</strong><small>اضغط على أي قناة لتشغيلها هنا</small></div></div><div class="stv2-player-tools"><span id="stv2-player-status">المشغل جاهز لاستقبال قائمة قنواتك</span><div class="stv2-player-actions"><button id="stv2-prev" type="button" title="القناة السابقة">السابق ◀</button><button id="stv2-next" type="button" title="القناة التالية">التالي ▶</button><label class="stv2-quality-label">الجودة<select id="stv2-quality" disabled><option value="-1">تلقائي</option></select></label><label class="stv2-quality-label">الترجمة<select id="stv2-subtitles" disabled><option value="-1">إيقاف</option></select></label><button id="stv2-epg-toggle" type="button">دليل البرامج</button><button id="stv2-share" type="button">مشاركة</button><button id="stv2-fullscreen" type="button">ملء الشاشة ⛶</button></div></div><div id="stv2-epg-panel" class="stv2-epg-panel" hidden><strong>دليل البرامج</strong><div id="stv2-epg-content">حمّل ملف EPG لعرض البرامج الحالية والقادمة.</div></div></section>',
 '<div id="stv2-status" class="stv2-status" role="status">اختر قمراً ثم قناة. ستظهر حالة محاولة التشغيل بجانب اسم القناة.</div>',
 '<nav class="stv2-tabs" aria-label="قوائم تلفزيون شرف"><button class="active" data-tab="world">🌐 مكتبة العالم</button><button data-tab="channels">▣ كل القنوات</button><button data-tab="favorites">★ المفضلة</button><button data-tab="recent">◷ شوهدت مؤخراً</button><button data-tab="free">◉ القنوات العربية</button><button data-tab="directory">📡 دليل الترددات</button></nav>',
 '<section class="stv2-satellites"><div class="stv2-sat-title"><span>دليل الأقمار والترددات</span><small>تصفّح القنوات حسب القمر، مع إبقاء القنوات الأوروبية ضمن الدليل العالمي</small></div><div class="stv2-sat-grid"><button class="active" type="button" data-satellite="nilesat"><b>◉</b><strong>نايل سات</strong><small>NILESAT</small></button><button type="button" data-satellite="arabsat"><b>◉</b><strong>عرب سات</strong><small>ARABSAT</small></button><button type="button" data-satellite="world"><b>✧</b><strong>الدليل العالمي</strong><small>WORLD</small></button></div></section>',
@@ -115,7 +115,7 @@ function stopPlayback(){if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();m
 async function playChannel(c){
 if(!c)return;
 if(!c.url){status('هذه القناة مدرجة كتردد فضائي ولا يتوفر لها رابط بث إنترنت داخل المشغل.',true);return;}
-const v=$('stv2-video');setQualityOptions([]);$('stv2-quality').innerHTML='<option value="-1">تلقائي</option>';$('stv2-quality').disabled=true;$('stv2-quality').onchange=null;$('stv2-player-card').scrollIntoView({behavior:'smooth',block:'center'});stopPlayback();currentChannel=c;channelStates[c.id]='testing';
+const v=$('stv2-video');setQualityOptions([]);$('stv2-quality').innerHTML='<option value="-1">تلقائي</option>';$('stv2-quality').disabled=true;$('stv2-quality').onchange=null;setSubtitleOptions([]);$('stv2-subtitles').onchange=null;$('stv2-player-card').scrollIntoView({behavior:'smooth',block:'center'});stopPlayback();currentChannel=c;channelStates[c.id]='testing';
 $('stv2-player-empty').hidden=true;$('stv2-playing-label').textContent=c.name;
 $('stv2-player-status').textContent='جارٍ الاتصال بمصدر البث…';status('جارٍ تشغيل '+c.name+' داخل نافذة تلفزيون شرف…');
 const generation=String(Date.now())+Math.random();v.dataset.generation=generation;
@@ -142,7 +142,7 @@ if(/\.m3u8(?:$|[?#])/i.test(url)){
  if(window.Hls&&Hls.isSupported()){
   hls=new Hls({enableWorker:true,lowLatencyMode:false,backBufferLength:30,manifestLoadingTimeOut:15000,levelLoadingTimeOut:15000,fragLoadingTimeOut:20000});
   hls.attachMedia(v);hls.loadSource(url);
-  hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(v.dataset.generation!==generation)return;setQualityOptions(hls.levels.map((l,i)=>({height:l.height||0,bitrate:l.bitrate||0,index:i})).sort((a,b)=>a.height-b.height).map(x=>({...x,index:x.index})),'hls');$('stv2-quality').innerHTML='<option value="-1">تلقائي</option>'+hls.levels.map((l,i)=>'<option value="'+i+'">'+(l.height?l.height+'p':Math.round((l.bitrate||0)/1000)+' kbps')+'</option>').join('');$('stv2-quality').disabled=hls.levels.length<2;v.play().catch(()=>{$('stv2-player-status').textContent='اضغط زر التشغيل داخل الفيديو إذا لم يبدأ تلقائياً.'})});
+  hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED,()=>{if(v.dataset.generation===generation)setSubtitleOptions(hls.subtitleTracks||[])});hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(v.dataset.generation!==generation)return;setSubtitleOptions(hls.subtitleTracks||[]);setQualityOptions(hls.levels.map((l,i)=>({height:l.height||0,bitrate:l.bitrate||0,index:i})).sort((a,b)=>a.height-b.height).map(x=>({...x,index:x.index})),'hls');$('stv2-quality').innerHTML='<option value="-1">تلقائي</option>'+hls.levels.map((l,i)=>'<option value="'+i+'">'+(l.height?l.height+'p':Math.round((l.bitrate||0)/1000)+' kbps')+'</option>').join('');$('stv2-quality').disabled=hls.levels.length<2;v.play().catch(()=>{$('stv2-player-status').textContent='اضغط زر التشغيل داخل الفيديو إذا لم يبدأ تلقائياً.'})});
   hls.on(Hls.Events.ERROR,(event,data)=>{
    if(v.dataset.generation!==generation||!data.fatal)return;
    if(data.type===Hls.ErrorTypes.NETWORK_ERROR&&networkRetries<2){networkRetries++;hls.startLoad();return}
@@ -153,7 +153,7 @@ if(/\.m3u8(?:$|[?#])/i.test(url)){
  else throw Error('المتصفح لا يدعم تشغيل HLS.');
 }else if(/\.mpd(?:$|[?#])/i.test(url)){
  if(!window.dashjs)throw Error('تعذر تحميل مشغل MPEG-DASH.');
- dash=dashjs.MediaPlayer().create();dash.initialize(v,url,true);try{const tracks=dash.getBitrateInfoListFor('video')||[];setQualityOptions(tracks.map((t,i)=>({height:t.height||0,bitrate:t.bitrate||0,index:i})));if(tracks.length>1){dash.updateSettings({streaming:{abr:{autoSwitchBitrate:{video:false}}}});$('stv2-quality').onchange=()=>{const q=Number($('stv2-quality').value);dash.setQualityFor('video',q<0?0:q)}}}catch{}
+ dash=dashjs.MediaPlayer().create();dash.initialize(v,url,true);try{const textTracks=dash.getTracksFor('text')||[];setSubtitleOptions(textTracks);$('stv2-subtitles').onchange=()=>{const q=Number($('stv2-subtitles').value);dash.setTextTrack(q)}}catch{}try{const tracks=dash.getBitrateInfoListFor('video')||[];setQualityOptions(tracks.map((t,i)=>({height:t.height||0,bitrate:t.bitrate||0,index:i})));if(tracks.length>1){dash.updateSettings({streaming:{abr:{autoSwitchBitrate:{video:false}}}});$('stv2-quality').onchange=()=>{const q=Number($('stv2-quality').value);dash.setQualityFor('video',q<0?0:q)}}}catch{}
  dash.on(dashjs.MediaPlayer.events.ERROR,()=>tryNext('فشل مصدر DASH'));
 }else if(/\.ts(?:$|[?#])/i.test(url)&&window.mpegts&&mpegts.isSupported()){
  mpeg=mpegts.createPlayer({type:'mpegts',url,isLive:true},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});
@@ -279,6 +279,12 @@ function setQualityOptions(levels,engine){
  select.innerHTML=opts.join('');select.value='-1';select.disabled=qualityChoices.length<2;
  select.title=qualityChoices.length>1?'اختر جودة متاحة من المصدر':'المصدر لا يوفر أكثر من جودة قابلة للاختيار';
 }
+function setSubtitleOptions(tracks){
+ const select=$('stv2-subtitles');if(!select)return;
+ const list=Array.isArray(tracks)?tracks:[];
+ select.innerHTML='<option value="-1">إيقاف</option>'+list.map((t,i)=>'<option value="'+i+'">'+esc(t.name||t.lang||t.label||('مسار '+(i+1)))+'</option>').join('');
+ select.value='-1';select.disabled=!list.length;
+}
 function changeChannel(direction){
  const list=channels.filter(c=>c.url);if(!list.length){status('لا توجد قنوات قابلة للتشغيل في القائمة الحالية.',true);return}
  let index=list.findIndex(c=>c.url===currentChannel?.url||c.id===currentChannel?.id);
@@ -314,6 +320,11 @@ function updateEpgPanel(){
  const fmt=t=>new Intl.DateTimeFormat('ar',{hour:'2-digit',minute:'2-digit'}).format(new Date(t));
  box.innerHTML=(current?'<p><b>يعرض الآن:</b> '+esc(current.title)+' · '+fmt(current.start)+'–'+fmt(current.stop)+'</p>':'<p>لا تتوفر بيانات البرنامج الحالي لهذه القناة.</p>')+(next?'<p><b>التالي:</b> '+esc(next.title)+' · '+fmt(next.start)+'</p>':'');
 }
+async function shareChannel(){
+ if(!currentChannel){status('اختر قناة أولاً لمشاركتها.',true);return}
+ const text='أشاهد قناة '+currentChannel.name+' عبر تلفزيون شرف';
+ try{if(navigator.share)await navigator.share({title:'تلفزيون شرف',text});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);status('تم نسخ اسم القناة للمشاركة.')}else status(text)}catch(e){if(e.name!=='AbortError')status('تعذرت المشاركة من هذا الجهاز.',true)}
+}
 function exportBackup(){
  const data={version:210,createdAt:new Date().toISOString(),playlists,favorites,recent,workingUrls};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Sharaf-TV-backup-v210.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('تم تجهيز النسخة الاحتياطية المحلية.');
@@ -346,6 +357,8 @@ $('stv2-refresh').addEventListener('click',()=>{const p=currentPlaylist();if(act
 $('stv2-stop').addEventListener('click',()=>{stopPlayback();currentChannel=null;$('stv2-playing-label').textContent='تم إيقاف التشغيل';$('stv2-player-status').textContent='المشغل متوقف'});
 $('stv2-fullscreen').addEventListener('click',()=>{const v=$('stv2-video');if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 $('stv2-quality').addEventListener('change',()=>{const value=Number($('stv2-quality').value);if(!hls||!Number.isFinite(value))return;hls.currentLevel=value;});
+$('stv2-subtitles').addEventListener('change',()=>{const value=Number($('stv2-subtitles').value);if(hls&&Number.isFinite(value))hls.subtitleTrack=value});
+$('stv2-share').addEventListener('click',shareChannel);
 $('stv2-prev').addEventListener('click',()=>changeChannel(-1));$('stv2-next').addEventListener('click',()=>changeChannel(1));
 $('stv2-epg-toggle').addEventListener('click',()=>{$('stv2-epg-panel').hidden=!$('stv2-epg-panel').hidden;updateEpgPanel()});
 $('stv2-load-epg').addEventListener('click',()=>loadEpgUrl());$('stv2-epg-file-load').addEventListener('click',()=>loadEpgFile());
