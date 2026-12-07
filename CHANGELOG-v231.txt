@@ -1,0 +1,9 @@
+Sharaf Platform v231 — Radio correction
+- Reworked the two radio modes with explicit Arabic names: الراديو الفضائي / عبر الإنترنت and الراديو الأرضي FM.
+- Clarified that the satellite/internet directory is an internet-stream library, not reception from a satellite dish.
+- Expanded Radio Browser mirrors with the official all.api endpoint and additional mirrors; retries are unique and time-limited.
+- Added a top-voted stations fallback when the unfiltered directory query returns empty.
+- Added an actionable retry/error state instead of leaving the station list blank.
+- Preserved the terrestrial FM limitation: PWA/browser cannot directly control a phone's FM tuner without native device support.
+- Existing platform sections and user data were not intentionally changed.
+- Live station playback still requires on-device testing; upstream stations can go offline or be region-blocked.

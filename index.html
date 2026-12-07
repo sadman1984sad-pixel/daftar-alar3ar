@@ -2137,8 +2137,8 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <script src="./sharaf-television-global-v185.js?v=186" defer></script><link rel="stylesheet" href="./sharaf-television-global-v185.css?v=185">
 <script src="./sharaf-television-satellite-v186.js?v=193" defer></script>
 <script src="./sharaf-tv-dramalive-v228.js?v=228" defer></script>
-<link rel="stylesheet" href="./sharaf-radio-v230.css?v=230">
-<script src="./sharaf-radio-v230.js?v=230" defer></script>
+<link rel="stylesheet" href="./sharaf-radio-v231.css?v=231">
+<script src="./sharaf-radio-v231.js?v=231" defer></script>
 <script src="./sharaf-tv-player-v219.js?v=222" defer></script>
 <script src="./sharaf-tv-player-v224.js?v=224" defer></script>
 <link rel="stylesheet" href="./sharaf-tv-dramalive-v200.css?v=202">
@@ -3214,11 +3214,11 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
  <div id="sharafRadioRoot" class="sr-shell">
   <div class="sr-hero">
    <h2>📻 راديو شرف</h2>
-   <p>استمع إلى محطات إذاعية من سوريا والعالم. اختر بين البث عبر الإنترنت أو معلومات استقبال FM عبر سماعة سلكية على الأجهزة المتوافقة.</p>
-   <div class="sr-mode-switch"><button type="button" id="radioInternetMode" class="active" data-radio-mode="internet">🌐 راديو الإنترنت</button><button type="button" id="radioFmMode" data-radio-mode="fm">🎧 راديو عبر السماعة FM</button></div>
+   <p>اختر بين مكتبة الإذاعات العالمية عبر الإنترنت (الراديو الفضائي) أو استقبال موجات FM الأرضية عبر مستقبل الهاتف والسماعة السلكية في الأجهزة المتوافقة.</p>
+   <div class="sr-mode-switch"><button type="button" id="radioInternetMode" class="active" data-radio-mode="internet">📡 الراديو الفضائي / الإنترنت</button><button type="button" id="radioFmMode" data-radio-mode="fm">📻 الراديو الأرضي FM</button></div>
   </div>
   <div id="radioInternetPane" class="sr-panel">
-   <h3>🌍 مكتبة الإذاعات العالمية</h3>
+   <h3>📡 مكتبة الراديو الفضائي — محطات العالم</h3>
    <div class="sr-search-row"><input id="radioSearch" type="search" placeholder="ابحث عن اسم إذاعة أو مدينة أو دولة..." aria-label="البحث عن إذاعة"><button type="button" id="radioSearchButton">بحث</button></div>
    <div id="radioCategories" class="sr-categories" aria-label="تصنيفات الإذاعات"></div>
    <div class="sr-filters">
@@ -3233,7 +3233,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
    <button type="button" id="radioLoadMore" class="sr-action" style="width:100%;margin-top:12px" hidden>تحميل المزيد من المحطات</button>
   </div>
   <div id="radioFmPane" class="sr-panel" hidden>
-   <h3>🎧 راديو FM عبر كابل السماعة</h3>
+   <h3>📻 الراديو الأرضي — موجات FM</h3>
    <div class="sr-fm-note">
     <strong>كيف يعمل هذا الوضع؟</strong><br>
     بعض هواتف Android تحتوي على مستقبل FM داخلي، وتستخدم السماعة السلكية كهوائي. يلزم أن يكون الهاتف نفسه مزوداً بشريحة FM وأن يدعمها النظام وتطبيق الشركة المصنّعة.<br><br>
@@ -3246,7 +3246,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
    <strong id="radioNowPlaying">لا توجد محطة قيد التشغيل</strong>
    <div class="sr-player-controls"><button type="button" id="radioStop" disabled>■ إيقاف</button><button type="button" id="radioNext">التالي</button></div><label class="sr-volume" for="radioVolume">🔊 مستوى الصوت <input id="radioVolume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="مستوى صوت الراديو"></label>
   </div>
-  <p class="sr-status">مصدر فهرس المحطات: Radio Browser Community. توافر المحطات وجودة البث يعتمدان على مزود كل محطة والبلد والاتصال.</p>
+  <p class="sr-status">مصدر محطات الراديو الفضائي عبر الإنترنت: Radio Browser Community. توافر المحطات وجودة البث يعتمدان على مزود كل محطة والبلد والاتصال.</p>
  </div>
 </section>
 
