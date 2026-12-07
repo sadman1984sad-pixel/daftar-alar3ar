@@ -1,0 +1,25 @@
+Sharaf Platform v221 — Sharaf Global IPTV
+Date: 2026-12-07
+
+Scope
+- Worldwide free-to-air/public IPTV library, with Arabic-language and Arab-region channels prioritized.
+- Existing private user subscriptions remain supported through M3U URL, local M3U/M3U8 file import, and Xtream Codes credentials.
+
+Sources
+- Nexonic verified Arabic-language and global playlists.
+- IPTV-org Arabic-language, Arab-region, country, worldwide and category playlists.
+- IPTV Nexus online and best playlists.
+- Free-TV and Legal Free IPTV playlists.
+
+Library behavior
+- Merge sources, deduplicate channels, and retain alternate stream URLs for channel-level failover.
+- Preserve upstream verification labels where a source publishes a recent verified playlist.
+- Rank previously played/working channels first, then prioritize Arabic channels and verified source entries.
+- Scheduled refresh remains at 24-hour intervals, with cached library fallback.
+- Keep user playlists, favourites, history, EPG, satellite directory and all other platform sections intact.
+
+Limitations
+- Public availability does not guarantee playback in every country, browser, or network.
+- CORS, geo-blocking, DRM, broadcaster restrictions, and provider changes may prevent playback.
+- Only user-authorized private subscriptions are supported; no paywall/DRM bypass.
+- This code change requires real-device playback testing after deployment.

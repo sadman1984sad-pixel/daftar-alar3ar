@@ -61,7 +61,7 @@ for(const raw of lines){
 }
 return out;
 }
-function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>{const url=cleanUrl(c.url||c.stream_url||c.direct_source||c.source||'');const type=c.type||(/\.m3u8(?:$|[?#])/i.test(url)?'hls':/\.mpd(?:$|[?#])/i.test(url)?'dash':/\.ts(?:$|[?#])/i.test(url)?'mpegts':'direct');return {id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',epg:c.epg_channel_id||c.epg_id||c.tvg_id||'',country:c.country||c.tvg_country||'',language:c.language||c.tvg_language||'',sourceList:c.sourceList||'',alternates:Array.isArray(c.alternates)?c.alternates:[],url,type}}).filter(c=>c.url)}
+function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>{const url=cleanUrl(c.url||c.stream_url||c.direct_source||c.source||'');const type=c.type||(/\.m3u8(?:$|[?#])/i.test(url)?'hls':/\.mpd(?:$|[?#])/i.test(url)?'dash':/\.ts(?:$|[?#])/i.test(url)?'mpegts':'direct');return {id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',epg:c.epg||c.epg_channel_id||c.epg_id||c.tvg_id||'',country:c.country||c.tvg_country||'',language:c.language||c.tvg_language||'',sourceList:c.sourceList||'',alternates:Array.isArray(c.alternates)?c.alternates:[],verified:!!c.verified,arabicPriority:Number(c.arabicPriority)||0,url,type}}).filter(c=>c.url)}
 function currentPlaylist(){return playlists.find(p=>p.id===activePlaylist)||null}
 function loadPlaylist(p){channelRenderLimit=80;activePlaylist=p.id;channels=p.channels||[];activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';$('stv2-search').value='';$('stv2-country-browser').hidden=true;renderChannels();renderPlaylists();$('stv2-list-title').textContent=p.name||'قنواتك';status('تم تحميل '+channels.length+' قناة من القائمة: '+(p.name||'قائمة IPTV'))}
 function addPlaylist(p){if(!p.channels?.length){status('لم نعثر على قنوات صالحة في القائمة. تحقق من الرابط أو الملف.',true);return}playlists=playlists.filter(x=>x.id!==p.id);playlists.unshift(p);save(STORE,playlists);loadPlaylist(p);$('stv2-source-panel').hidden=true}
@@ -83,7 +83,7 @@ const languageCodes=[...new Set(channels.flatMap(c=>String(c.language||'').split
 $('stv2-language').innerHTML='<option value="الكل">كل اللغات</option>'+languageCodes.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
 $('stv2-language').value=languageCodes.includes(language)?language:'الكل';
 $('stv2-groups').innerHTML=['الكل',...groups.slice(0,18)].map(g=>'<button type="button" class="'+(g===$('stv2-group').value?'active':'')+'" data-group="'+esc(g)+'">'+esc(arabicGroup(g))+'</button>').join('');
-const list=channels.filter(c=>(activeViewMode==='directory'?true:!!c.url)&&(group==='الكل'||c.group===group)&&(country==='الكل'||String(c.country||'').split(/[;,]/).map(x=>x.trim()).includes(country))&&(language==='الكل'||String(c.language||'').split(/[;,]/).map(x=>x.trim()).includes(language))&&(!query||(c.name+' '+c.group+' '+(c.frequency||'')+' '+(c.satellite||'')+' '+(c.country||'')+' '+countryLabel(c.country)+' '+(c.language||'')).toLowerCase().includes(query))).sort((a,b)=>{const rank=c=>{const st=channelStates[c.id]||'idle';return st==='playing'?5:(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u)))?4:st==='testing'?3:c.url&&st!=='failed'?2:st==='failed'?1:0};return rank(b)-rank(a)});
+const list=channels.filter(c=>(activeViewMode==='directory'?true:!!c.url)&&(group==='الكل'||c.group===group)&&(country==='الكل'||String(c.country||'').split(/[;,]/).map(x=>x.trim()).includes(country))&&(language==='الكل'||String(c.language||'').split(/[;,]/).map(x=>x.trim()).includes(language))&&(!query||(c.name+' '+c.group+' '+(c.frequency||'')+' '+(c.satellite||'')+' '+(c.country||'')+' '+countryLabel(c.country)+' '+(c.language||'')).toLowerCase().includes(query))).sort((a,b)=>{const rank=c=>{const st=channelStates[c.id]||'idle';return st==='playing'?1000:(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u)))?950:st==='testing'?900:st==='failed'?0:100+(Number(c.arabicPriority)||0)*100+(c.verified?25:0)};return rank(b)-rank(a)});
 $('stv2-count').textContent=list.length+' من '+channels.length+' قناة';renderPlayerDrawer(list);
 const visibleList=list.slice(0,channelRenderLimit);$('stv2-channel-list').innerHTML=list.length?visibleList.map(c=>{
 const state=channelStates[c.id]||'idle';
@@ -303,59 +303,138 @@ async function loadFreeGuide(){
 }
 
 async function loadGlobalGuide(force=false){
- const saved=playlists.find(p=>p.id==='sharaf-world-library-v210')||playlists.find(p=>p.id==='sharaf-world-library-v209');
+ const saved=playlists.find(p=>p.id==='sharaf-world-library-v221')||playlists.find(p=>p.id==='sharaf-world-library-v210')||playlists.find(p=>p.id==='sharaf-world-library-v209');
  if(!force){
-  if(saved){loadPlaylist(saved);$('stv2-list-title').textContent='مكتبة العالم · '+saved.channels.length+' قناة';status('المكتبة المحفوظة جاهزة فوراً. لتحديث القنوات من الإنترنت اضغط زر تحديث.');return;}
+  if(saved){loadPlaylist(saved);$('stv2-list-title').textContent='مكتبة العالم · '+saved.channels.length+' قناة';status('المكتبة المحفوظة جاهزة فوراً. تحديث المصادر متاح من زر تحديث.');return;}
   channels=satelliteGuide.filter(c=>c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe'||c.satelliteGroup==='internet');
   activePlaylist='satellite-world';$('stv2-list-title').textContent='الدليل العالمي للقنوات الفضائية';renderChannels();renderPlaylists();
-  status('الدليل المحلي جاهز. لم يبدأ تنزيل القوائم الكبيرة؛ اضغط تحديث لتحميل مكتبة القنوات العالمية.');return;
+  status('الدليل المحلي جاهز. اضغط تحديث لتحميل مكتبة القنوات العالمية.');return;
  }
  const feeds=[
-  {name:'IPTV Nexus · بث اجتاز الفحص',url:'https://dearbulut.github.io/iptv/playlists/online.m3u',group:'قنوات تم فحصها',limit:2200},
-  {name:'Free-TV · قنوات مجانية',url:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',group:'قنوات مجانية',limit:700},
-  {name:'قائمة البث المجاني الموثق',url:'https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u',group:'قنوات مجانية موثقة',limit:400},
-  {name:'أخبار العالم',url:'https://iptv-org.github.io/iptv/categories/news.m3u',group:'أخبار',limit:250},
-  {name:'الرياضة',url:'https://iptv-org.github.io/iptv/categories/sports.m3u',group:'رياضة',limit:250},
-  {name:'الأطفال',url:'https://iptv-org.github.io/iptv/categories/kids.m3u',group:'أطفال',limit:180},
-  {name:'الأفلام',url:'https://iptv-org.github.io/iptv/categories/movies.m3u',group:'أفلام',limit:200},
-  {name:'التعليم',url:'https://iptv-org.github.io/iptv/categories/education.m3u',group:'تعليم',limit:160},
-  {name:'الوثائقيات',url:'https://iptv-org.github.io/iptv/categories/documentary.m3u',group:'وثائقي',limit:160},
-  {name:'الثقافة',url:'https://iptv-org.github.io/iptv/categories/culture.m3u',group:'ثقافة',limit:140},
-  {name:'الترفيه',url:'https://iptv-org.github.io/iptv/categories/entertainment.m3u',group:'ترفيه',limit:180},
-  {name:'الموسيقى',url:'https://iptv-org.github.io/iptv/categories/music.m3u',group:'موسيقى',limit:120},
-  {name:'القنوات العربية',url:'https://iptv-org.github.io/iptv/languages/ara.m3u',group:'عربي',limit:350},
-  {name:'العالم العربي',url:'https://iptv-org.github.io/iptv/regions/arab.m3u',group:'العالم العربي',limit:350},
-  {name:'الشرق الأوسط',url:'https://iptv-org.github.io/iptv/regions/mideast.m3u',group:'الشرق الأوسط',limit:250},
-  {name:'قنوات العالم',url:'https://iptv-org.github.io/iptv/regions/ww.m3u',group:'عالمي',limit:300},
-  {name:'قنوات سورية',url:'https://iptv-org.github.io/iptv/countries/sy.m3u',group:'سورية',limit:220},
-  {name:'قنوات فرنسا',url:'https://iptv-org.github.io/iptv/countries/fr.m3u',group:'فرنسا',limit:220},
-  {name:'القنوات الإنجليزية',url:'https://iptv-org.github.io/iptv/languages/eng.m3u',group:'إنجليزية',limit:350},
-  {name:'قنوات الترفيه الإضافية',url:'https://iptv-org.github.io/iptv/categories/entertainment.m3u',group:'ترفيه',limit:180}
+  {name:'Nexonic Verified · القنوات العربية',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/languages/ar.m3u',group:'عربي · موثق',limit:1600,verified:true,arabicFeed:true},
+  {name:'IPTV-org · اللغة العربية',url:'https://iptv-org.github.io/iptv/languages/ara.m3u',group:'عربي',limit:1600,arabicFeed:true},
+  {name:'IPTV-org · العالم العربي',url:'https://iptv-org.github.io/iptv/regions/arab.m3u',group:'العالم العربي',limit:1600,arabicFeed:true},
+  {name:'IPTV-org · سورية',url:'https://iptv-org.github.io/iptv/countries/sy.m3u',group:'سورية',limit:350,arabicFeed:true},
+  {name:'IPTV-org · مصر',url:'https://iptv-org.github.io/iptv/countries/eg.m3u',group:'مصر',limit:350,arabicFeed:true},
+  {name:'IPTV-org · السعودية',url:'https://iptv-org.github.io/iptv/countries/sa.m3u',group:'السعودية',limit:350,arabicFeed:true},
+  {name:'IPTV-org · الإمارات',url:'https://iptv-org.github.io/iptv/countries/ae.m3u',group:'الإمارات',limit:300,arabicFeed:true},
+  {name:'IPTV-org · العراق',url:'https://iptv-org.github.io/iptv/countries/iq.m3u',group:'العراق',limit:300,arabicFeed:true},
+  {name:'IPTV-org · لبنان',url:'https://iptv-org.github.io/iptv/countries/lb.m3u',group:'لبنان',limit:250,arabicFeed:true},
+  {name:'IPTV-org · الأردن',url:'https://iptv-org.github.io/iptv/countries/jo.m3u',group:'الأردن',limit:250,arabicFeed:true},
+  {name:'IPTV-org · فلسطين',url:'https://iptv-org.github.io/iptv/countries/ps.m3u',group:'فلسطين',limit:250,arabicFeed:true},
+  {name:'IPTV-org · الكويت',url:'https://iptv-org.github.io/iptv/countries/kw.m3u',group:'الكويت',limit:200,arabicFeed:true},
+  {name:'IPTV-org · قطر',url:'https://iptv-org.github.io/iptv/countries/qa.m3u',group:'قطر',limit:200,arabicFeed:true},
+  {name:'IPTV-org · البحرين',url:'https://iptv-org.github.io/iptv/countries/bh.m3u',group:'البحرين',limit:180,arabicFeed:true},
+  {name:'IPTV-org · عُمان',url:'https://iptv-org.github.io/iptv/countries/om.m3u',group:'عُمان',limit:180,arabicFeed:true},
+  {name:'IPTV-org · اليمن',url:'https://iptv-org.github.io/iptv/countries/ye.m3u',group:'اليمن',limit:180,arabicFeed:true},
+  {name:'IPTV-org · الجزائر',url:'https://iptv-org.github.io/iptv/countries/dz.m3u',group:'الجزائر',limit:220,arabicFeed:true},
+  {name:'IPTV-org · المغرب',url:'https://iptv-org.github.io/iptv/countries/ma.m3u',group:'المغرب',limit:220,arabicFeed:true},
+  {name:'IPTV-org · تونس',url:'https://iptv-org.github.io/iptv/countries/tn.m3u',group:'تونس',limit:180,arabicFeed:true},
+  {name:'IPTV-org · ليبيا',url:'https://iptv-org.github.io/iptv/countries/ly.m3u',group:'ليبيا',limit:180,arabicFeed:true},
+  {name:'IPTV-org · السودان',url:'https://iptv-org.github.io/iptv/countries/sd.m3u',group:'السودان',limit:180,arabicFeed:true},
+  {name:'Nexonic Verified · العالم',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u',group:'قنوات اجتازت الفحص',limit:4200,verified:true},
+  {name:'IPTV Nexus · بث اجتاز الفحص',url:'https://dearbulut.github.io/iptv/playlists/online.m3u',group:'قنوات تم فحصها',limit:4200,verified:true},
+  {name:'IPTV-org · جميع القنوات العالمية',url:'https://iptv-org.github.io/iptv/index.m3u',group:'قنوات العالم',limit:4200},
+  {name:'Nexonic · جميع القنوات المنشورة',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u',group:'قنوات العالم',limit:3000},
+  {name:'IPTV Nexus · أفضل بث لكل قناة',url:'https://dearbulut.github.io/iptv/playlists/best.m3u',group:'أفضل روابط البث',limit:3000},
+  {name:'Free-TV · قنوات مجانية',url:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',group:'قنوات مجانية',limit:1000},
+  {name:'Legal Free IPTV · قنوات مجانية مرخصة',url:'https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u',group:'قنوات مجانية موثقة',limit:1000},
+  {name:'IPTV-org · الرياضة',url:'https://iptv-org.github.io/iptv/categories/sports.m3u',group:'رياضة',limit:900},
+  {name:'IPTV-org · الأخبار',url:'https://iptv-org.github.io/iptv/categories/news.m3u',group:'أخبار',limit:900},
+  {name:'IPTV-org · الأطفال',url:'https://iptv-org.github.io/iptv/categories/kids.m3u',group:'أطفال',limit:600},
+  {name:'IPTV-org · الوثائقيات',url:'https://iptv-org.github.io/iptv/categories/documentary.m3u',group:'وثائقي',limit:600},
+  {name:'IPTV-org · الأفلام',url:'https://iptv-org.github.io/iptv/categories/movies.m3u',group:'أفلام',limit:600}
  ];
- status('جارٍ تحديث مكتبة العالم من عدة مصادر عامة…');
+ const isArabicChannel=(item,feed)=>{
+  const langs=String(item.language||'').toLowerCase().split(/[;,]/).map(x=>x.trim());
+  const countries=String(item.country||'').toLowerCase().split(/[;,]/).map(x=>x.trim());
+  const arabicLang=langs.some(x=>/^(ar|ara|arb|arabic|العربية)$/.test(x));
+  const arabicName=/[\u0600-\u06ff]/.test(String(item.name||''));
+  const arabCountry=countries.some(x=>/^(dz|bh|eg|iq|jo|kw|lb|ly|ma|mr|om|ps|qa|sa|sd|sy|tn|ae|ye)$/.test(x)||/(algeria|bahrain|egypt|iraq|jordan|kuwait|lebanon|libya|morocco|oman|palestine|qatar|saudi|sudan|syria|tunisia|uae|yemen)/.test(x));
+  return arabicLang||arabicName||feed.arabicFeed?2:arabCountry?1:0;
+ };
+ const normalizeKey=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(4k|uhd|fhd|hd|sd|720p|1080p|2160p)\b/gi,'').replace(/[^\p{L}\p{N}]+/gu,'');
+ status('جارٍ جمع القنوات العربية أولاً، ثم توسيع المكتبة إلى بقية دول العالم…');
  const results=[];
- for(let i=0;i<feeds.length;i+=4){const batch=feeds.slice(i,i+4);results.push(...await Promise.allSettled(batch.map(async feed=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);try{const response=await fetch(feed.url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error(feed.name+' · HTTP '+response.status);const raw=await response.text();if(raw.length>18*1024*1024)throw Error(feed.name+' · القائمة أكبر من الحد الآمن');return {feed,items:parseM3U(raw).slice(0,feed.limit)}}finally{clearTimeout(timer)}})));}
- const merged=[],seenUrl=new Set(),seenChannel=new Map(),errors=[];
- for(const result of results){if(result.status!=='fulfilled'){errors.push(String(result.reason?.message||result.reason));continue}const {feed,items}=result.value;for(const item of items){const url=cleanUrl(item.url);if(!url||seenUrl.has(url)||/youtube\.com\/(?:watch|embed)|youtu\.be\//i.test(url))continue;const key=(String(item.epg||'').toLowerCase()+'|'+String(item.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')+'|'+String(item.country||'').toLowerCase());if(seenChannel.has(key)){const existing=merged[seenChannel.get(key)];existing.alternates=existing.alternates||[];if(url!==existing.url&&!existing.alternates.includes(url))existing.alternates.push(url);continue}seenUrl.add(url);seenChannel.set(key,merged.length);merged.push({...item,id:'sharaf-world-'+merged.length,group:item.group&&item.group!=='عام'?item.group:feed.group,sourceList:feed.name,alternates:[]});if(merged.length>=4000)break}if(merged.length>=4000)break}
- if(!merged.length){if(saved){status('تعذر تحديث المصادر حالياً؛ تم الإبقاء على المكتبة المحفوظة. '+errors.slice(0,3).join(' | '),true);return}status('لم تنجح أي قائمة في التحميل. قد يمنع الاتصال CORS أو يكون المصدر متوقفاً. '+errors.slice(0,3).join(' | '),true);return}
- const savedCount=saved?.channels?.length||0;if(savedCount>=40&&merged.length<Math.max(20,Math.floor(savedCount*.3))){status('وصل تحديث جزئي غير مكتمل ('+merged.length+' قناة مقابل '+savedCount+' محفوظة). أبقينا المكتبة السابقة حمايةً لبياناتك؛ حاول التحديث لاحقاً.',true);return}
- const p={id:'sharaf-world-library-v210',name:'مكتبة العالم المجانية',kind:'مكتبة M3U متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:normalizeChannels(merged,'sharaf-world-v210')};playlists=playlists.filter(x=>x.id!==p.id);playlists.unshift(p);const savedOk=save(STORE,playlists);try{localStorage.setItem('sharaf-world-library-v210-updated',String(Date.now()))}catch{}activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';$('stv2-list-title').textContent='مكتبة العالم · '+channels.length+' قناة';renderChannels();renderPlaylists();status('تم تجميع '+channels.length+' قناة من '+results.filter(x=>x.status==='fulfilled').length+' مصادر ناجحة. '+(errors.length?'تعذر الوصول إلى '+errors.length+' مصادر أخرى. ':'')+(savedOk?'حُفظت المكتبة على هذا الجهاز.':'تعذر حفظ المكتبة كاملة بسبب مساحة التخزين؛ يمكن إعادة تحميلها لاحقاً.'));
+ for(let i=0;i<feeds.length;i+=5){
+  const batch=feeds.slice(i,i+5);
+  results.push(...await Promise.allSettled(batch.map(async feed=>{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),22000);
+   try{
+    const response=await fetch(feed.url,{cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw Error(feed.name+' · HTTP '+response.status);
+    const raw=await response.text();
+    if(raw.length>25*1024*1024)throw Error(feed.name+' · القائمة أكبر من الحد الآمن');
+    const items=parseM3U(raw).slice(0,feed.limit);
+    return {feed,items};
+   }finally{clearTimeout(timer)}
+  })));
+ }
+ const merged=[],seenUrl=new Map(),seenChannel=new Map(),errors=[];
+ for(const result of results){
+  if(result.status!=='fulfilled'){errors.push(String(result.reason?.message||result.reason));continue}
+  const {feed,items}=result.value;
+  for(const item of items){
+   const url=cleanUrl(item.url);
+   if(!url||/youtube\.com\/(?:watch|embed)|youtu\.be\//i.test(url))continue;
+   const nameKey=normalizeKey(item.name||item.tvgName);
+   const countryKey=String(item.country||'').toLowerCase().trim();
+   const epgKey=String(item.epg||'').toLowerCase().trim();
+   const key=(nameKey||epgKey)+'|'+countryKey;
+   const arabicPriority=isArabicChannel(item,feed);
+   if(seenUrl.has(url)){
+    const same=merged[seenUrl.get(url)];
+    if(same){same.verified=!!(same.verified||feed.verified);same.arabicPriority=Math.max(same.arabicPriority||0,arabicPriority);if(!same.logo&&item.logo)same.logo=item.logo;if(!same.epg&&item.epg)same.epg=item.epg;}
+    continue;
+   }
+   if(seenChannel.has(key)){
+    const existing=merged[seenChannel.get(key)];
+    existing.alternates=existing.alternates||[];
+    if(url!==existing.url&&!existing.alternates.includes(url))existing.alternates.push(url);
+    existing.verified=!!(existing.verified||feed.verified);
+    existing.arabicPriority=Math.max(existing.arabicPriority||0,arabicPriority);
+    if(!existing.logo&&item.logo)existing.logo=item.logo;
+    if(!existing.epg&&item.epg)existing.epg=item.epg;
+    seenUrl.set(url,seenChannel.get(key));
+    continue;
+   }
+   const record={...item,id:'sharaf-world-v221-'+merged.length,group:item.group&&item.group!=='عام'?item.group:feed.group,sourceList:feed.name,alternates:[],verified:!!feed.verified,arabicPriority};
+   seenChannel.set(key,merged.length);seenUrl.set(url,merged.length);merged.push(record);
+  }
+ }
+ if(!merged.length){
+  if(saved){status('تعذر تحديث المصادر حالياً؛ احتفظ تلفزيون شرف بالمكتبة السابقة دون حذفها. '+errors.slice(0,3).join(' | '),true);return}
+  status('لم تنجح أي قائمة في التحميل. قد يمنع الاتصال CORS أو يكون المصدر متوقفاً. '+errors.slice(0,3).join(' | '),true);return;
+ }
+ merged.sort((a,b)=>(b.arabicPriority||0)-(a.arabicPriority||0)||(Number(b.verified)-Number(a.verified)));
+ const finalChannels=normalizeChannels(merged.slice(0,9000),'sharaf-world-v221');
+ const p={id:'sharaf-world-library-v221',name:'Sharaf Global IPTV · العالم والعربية أولاً',kind:'مكتبة M3U عالمية متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
+ playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v221'].includes(x.id));
+ playlists.unshift(p);
+ let savedOk=save(STORE,playlists);
+ if(!savedOk&&p.channels.length>5000){p.channels=p.channels.slice(0,5000);savedOk=save(STORE,playlists)}
+ try{localStorage.setItem('sharaf-world-library-v221-updated',String(Date.now()))}catch{}
+ activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';channelRenderLimit=80;
+ $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
+ $('stv2-list-title').textContent='Sharaf Global IPTV · '+channels.length+' قناة';
+ renderChannels();renderPlaylists();
+ const arabicCount=channels.filter(c=>(c.arabicPriority||0)>=2).length,verifiedCount=channels.filter(c=>c.verified).length;
+ status('اكتمل التجميع: '+channels.length+' قناة · منها '+arabicCount+' قناة عربية أو ذات أولوية عربية · '+verifiedCount+' قناة اجتازت فحص المصدر. نجح '+results.filter(x=>x.status==='fulfilled').length+' من '+feeds.length+' مصدراً. '+(errors.length?'تعذر الوصول إلى '+errors.length+' مصادر أخرى. ':'')+(savedOk?'حُفظت المكتبة على الجهاز.':'تعذر حفظ المكتبة كاملة بسبب مساحة التخزين؛ تبقى متاحة لهذه الجلسة.'));
 }
 
-
-const AUTO_REFRESH_KEY='sharaf_tv_world_last_success_v211';
-const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v211';
+const AUTO_REFRESH_KEY='sharaf_tv_world_last_success_v221';
+const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v221';
 let autoRefreshRunning=false;
 async function refreshWorldLibraryIfDue(reason='scheduled'){
  if(autoRefreshRunning||activeTab!=='world'||!navigator.onLine||document.hidden)return;
- const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
+ const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v221-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
  if(now-lastSuccess<24*60*60*1000||now-lastAttempt<2*60*60*1000)return;
  autoRefreshRunning=true;
  try{
   localStorage.setItem(AUTO_ATTEMPT_KEY,String(now));
-  const before=Number(localStorage.getItem('sharaf-world-library-v210-updated')||0);
+  const before=Number(localStorage.getItem('sharaf-world-library-v221-updated')||0);
   await loadGlobalGuide(true);
-  const after=Number(localStorage.getItem('sharaf-world-library-v210-updated')||0);
+  const after=Number(localStorage.getItem('sharaf-world-library-v221-updated')||0);
   if(after>before||after>lastSuccess){
    localStorage.setItem(AUTO_REFRESH_KEY,String(after||Date.now()));
    status('تم تحديث مكتبة القنوات تلقائياً من المصادر المتاحة. يستمر تشغيل القناة الحالية دون إيقاف.');
@@ -463,7 +542,7 @@ $('stv2-add-m3u').addEventListener('click',loadM3uUrl);$('stv2-add-file').addEve
 $('stv2-toggle-source').addEventListener('click',()=>$('stv2-source-panel').hidden=!$('stv2-source-panel').hidden);
 $('stv2-country-search').addEventListener('input',renderCountryBrowser);
 $('stv2-search').addEventListener('input',()=>{channelRenderLimit=80;renderChannels()});$('stv2-group').addEventListener('change',()=>{channelRenderLimit=80;activeGroup=$('stv2-group').value;renderChannels()});$('stv2-country').addEventListener('change',()=>{channelRenderLimit=80;activeCountry=$('stv2-country').value;renderChannels()});$('stv2-language').addEventListener('change',()=>{channelRenderLimit=80;activeLanguage=$('stv2-language').value;renderChannels()});
-$('stv2-refresh').addEventListener('click',()=>{const p=currentPlaylist();if(activeTab==='world'||(p?.id==='sharaf-world-library-v209'||p?.id==='sharaf-world-library-v210'))loadGlobalGuide(true);else if(p?.kind==='Xtream Codes')refreshXtream(p);else if(p?.kind==='M3U URL'){$('stv2-m3u-url').value=p.source;loadM3uUrl()}else status('لإعادة تحميل ملف M3U، اختر الملف مرة أخرى من تبويب ملف M3U.')});
+$('stv2-refresh').addEventListener('click',()=>{const p=currentPlaylist();if(activeTab==='world'||(p?.id==='sharaf-world-library-v209'||p?.id==='sharaf-world-library-v210'||p?.id==='sharaf-world-library-v221'))loadGlobalGuide(true);else if(p?.kind==='Xtream Codes')refreshXtream(p);else if(p?.kind==='M3U URL'){$('stv2-m3u-url').value=p.source;loadM3uUrl()}else status('لإعادة تحميل ملف M3U، اختر الملف مرة أخرى من تبويب ملف M3U.')});
 $('stv2-stop').addEventListener('click',()=>{stopPlayback();currentChannel=null;$('stv2-playing-label').textContent='تم إيقاف التشغيل';$('stv2-player-status').textContent='المشغل متوقف'});
 $('stv2-fullscreen').addEventListener('click',()=>{const v=$('stv2-video');if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 const tv217Video=$('stv2-video'),tv217Card=$('stv2-player-card');let tv217ShotUrl='',tv217SleepTimer=null,tv217HideTimer=null,tv217Zoom=1;
