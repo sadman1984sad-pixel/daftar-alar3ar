@@ -1,0 +1,12 @@
+/* Sharaf TV v219 — overlay controls attached to the live video viewport. */
+#television .stv2-video-wrap{position:relative;isolation:isolate}
+#television .stv2-v219-toggle{position:absolute;z-index:8;top:8px;right:8px;min-height:36px;padding:7px 12px;border:1px solid #42dafa;border-radius:10px;background:rgba(5,34,57,.94);color:#effcff;font-size:12px;font-weight:900;box-shadow:0 3px 12px #0008;backdrop-filter:blur(8px)}
+#television .stv2-v219-panel{position:absolute;z-index:7;inset:48px 8px 8px;max-height:calc(100% - 56px);overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px;padding:10px;border:1px solid #39cde9;border-radius:13px;background:rgba(4,23,41,.94);box-shadow:0 8px 24px #0009;backdrop-filter:blur(10px);overscroll-behavior:contain}
+#television .stv2-v219-panel[hidden]{display:none!important}
+#television .stv2-v219-panel-head{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;padding:2px 3px 7px;border-bottom:1px solid #27617d;color:#70eaff}
+#television .stv2-v219-panel-head strong{font-size:13px}
+#television .stv2-v219-panel-head span{font-size:10px;color:#b1cddd}
+#television .stv2-v219-panel>button,#television .stv2-v219-panel>label{box-sizing:border-box;min-width:0;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;border:1px solid #28638a;border-radius:10px;background:#102e4c;color:#effaff;font-size:11px;font-weight:850;text-align:center}
+#television .stv2-v219-panel>label select{min-width:0;max-width:58%;padding:5px;border:1px solid #28638a;border-radius:7px;background:#06182b;color:#fff;font-size:11px}
+#television .stv2-v219-panel #stv2-v219-diagnose{grid-column:1/-1;background:#12435a;border-color:#37c4df}
+@media(max-width:380px){#television .stv2-v219-panel{gap:6px;padding:8px}#television .stv2-v219-panel>button,#television .stv2-v219-panel>label{font-size:10px;padding:6px 5px}}
