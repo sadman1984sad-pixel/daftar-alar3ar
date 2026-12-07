@@ -100,7 +100,7 @@ function stationCard(s,i){
  const uuid=s.stationuuid||s.url_resolved||s.url||s.name;
  const fav=state.favorites.some(x=>(x.stationuuid||x.url_resolved||x.url||x.name)===uuid);
  const active=state.playing&&(state.playing.stationuuid||state.playing.url_resolved||state.playing.url||state.playing.name)===uuid;
- const logo=s.favicon&&/^https?:/i.test(s.favicon)?'<img loading="lazy" src="'+esc(s.favicon)+'" alt="" onerror="this.style.display=\\'none\\'">':'<span>📻</span>';
+ const logo=s.favicon&&/^https?:/i.test(s.favicon)?'<img loading="lazy" src="'+esc(s.favicon)+'" alt="">':'<span>📻</span>';
  const meta=[s.country,s.language,s.codec,s.bitrate?(s.bitrate+' kbps'):''].filter(Boolean).join(' · ')||'إذاعة عبر الإنترنت';
  return '<article class="sr-station'+(active?' is-playing':'')+'"><div class="sr-station-logo">'+logo+'</div><div class="sr-station-info"><strong>'+esc(s.name||'محطة إذاعية')+'</strong><small>'+esc(meta)+'</small><small class="sr-tags">'+esc((s.tags||'').split(',').slice(0,4).join(' · '))+'</small><div class="sr-station-actions"><button type="button" class="sr-play" data-radio-play="'+i+'" aria-label="'+(active?'إيقاف مؤقت':'تشغيل')+'">'+(active?'❚❚':'▶')+' <span>'+(active?'يعمل الآن':'تشغيل الآن')+'</span></button><button type="button" class="sr-detail" data-radio-details="'+i+'" aria-label="تفاصيل البث">▥</button><button type="button" class="sr-share" data-radio-share="'+i+'" aria-label="مشاركة المحطة">↗</button></div></div><button type="button" class="sr-fav'+(fav?' active':'')+'" data-radio-fav="'+i+'" aria-label="المفضلة">'+(fav?'★':'☆')+'</button></article>';
 }
