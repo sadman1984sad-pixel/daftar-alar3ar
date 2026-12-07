@@ -53,7 +53,7 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v224-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v225-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
