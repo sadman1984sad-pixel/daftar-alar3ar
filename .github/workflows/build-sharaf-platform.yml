@@ -20,6 +20,7 @@ on:
       - feature/sharaf-tv-v215-playback-stability
       - feature/sharaf-global-iptv-v221
       - feature/sharaf-global-iptv-v222-reliability
+      - feature/sharaf-iptv-v223-preserve-working
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,22 +35,22 @@ jobs:
           node --check sharaf-television-v180.js
           node --check sharaf-television-global-v185.js
           node --check sharaf-television-satellite-v186.js
-          node --check sharaf-tv-dramalive-v222.js
+          node --check sharaf-tv-dramalive-v223.js
           node --check sharaf-tv-player-v220.js
       - name: Validate integration references
         run: |
-          grep -q 'sharaf-tv-dramalive-v222.js?v=222' index.html
+          grep -q 'sharaf-tv-dramalive-v223.js?v=223' index.html
           grep -q 'sharaf-tv-dramalive-v210.css?v=219' index.html
-          grep -q 'sharaf-tv-player-v220.js?v=222' index.html
-          grep -q 'sharaf-tv-player-v220.css?v=222' index.html
+          grep -q 'sharaf-tv-player-v220.js?v=223' index.html
+          grep -q 'sharaf-tv-player-v220.css?v=223' index.html
           grep -q 'sharaf-tv-dramalive-v222.js?v=222' service-worker.js
           grep -q 'sharaf-tv-player-v220.js?v=222' service-worker.js
           grep -q 'sharaf-tv-player-v220.css?v=222' service-worker.js
-          grep -q 'sharaf-platform-v222-1' service-worker.js
+          grep -q 'sharaf-platform-v223-1' service-worker.js
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v222-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v223-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
