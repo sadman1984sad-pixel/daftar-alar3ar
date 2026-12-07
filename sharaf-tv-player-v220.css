@@ -1,0 +1,14 @@
+/* Sharaf TV v220 — compact panel stays inside the video viewport. */
+#television .stv2-video-wrap{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#television .stv2-v219-toggle{z-index:20!important;top:7px!important;right:7px!important;min-height:32px!important;padding:5px 9px!important;font-size:11px!important}
+#television .stv2-v219-panel{position:absolute!important;z-index:19!important;inset:auto 7px 7px auto!important;width:min(82%,320px)!important;max-width:calc(100% - 14px)!important;max-height:74%!important;overflow:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start!important;gap:6px!important;padding:8px!important;border:1px solid #39cde9!important;border-radius:12px!important;background:rgba(4,20,36,.97)!important;box-shadow:0 5px 18px #000b!important;backdrop-filter:blur(8px)!important}
+#television .stv2-v219-panel[hidden]{display:none!important}
+#television .stv2-v219-panel-head{grid-column:1/-1!important;padding:1px 2px 6px!important;gap:1px!important}
+#television .stv2-v219-panel-head strong{font-size:12px!important}
+#television .stv2-v219-panel-head span{font-size:9px!important}
+#television .stv2-v219-panel>button,#television .stv2-v219-panel>label{min-height:34px!important;padding:5px 6px!important;gap:4px!important;border-radius:8px!important;font-size:10px!important;line-height:1.25!important}
+#television .stv2-v219-panel>label select{max-width:54%!important;padding:3px!important;font-size:10px!important}
+#television .stv2-v219-panel #stv2-v219-diagnose{grid-column:1/-1!important}
+#television .stv2-v219-panel::-webkit-scrollbar{width:4px}
+#television .stv2-v219-panel::-webkit-scrollbar-thumb{background:#278bb1;border-radius:5px}
+@media(max-width:380px){#television .stv2-v219-panel{width:min(88%,290px)!important;max-height:72%!important;padding:6px!important;gap:5px!important}#television .stv2-v219-panel>button,#television .stv2-v219-panel>label{font-size:9px!important;min-height:32px!important}}
