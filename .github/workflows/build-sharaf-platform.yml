@@ -44,8 +44,8 @@ jobs:
           grep -q "root.dataset.globalCatalogV185='1'" sharaf-television-global-v185.js
           grep -q 'sharaf-tv-dramalive-v207.js?v=207' index.html
           grep -q 'sharaf-tv-dramalive-v207.css?v=207' index.html
-          grep -q 'sharaf-tv-dramalive-v200.js?v=200' service-worker.js
-          grep -q 'sharaf-tv-dramalive-v200.css?v=200' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v207.js?v=207' service-worker.js
+          grep -q 'sharaf-tv-dramalive-v207.css?v=207' service-worker.js
       - name: Package complete platform
         run: |
           mkdir -p dist
