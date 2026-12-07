@@ -163,3 +163,10 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 #television .stv2-drawer-item strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
 #television .stv2-drawer-item small{color:#8fb4ce;font-size:9px}
 @media(max-width:520px){#television .stv2-drawer-list{grid-template-columns:1fr}}
+
+#television .stv2-source-form h4{margin:2px 0;color:#e8f7ff;font-size:13px}
+#television .stv2-source-form small{color:#9dbbd1;font-size:10px;line-height:1.7}
+#television .stv2-source-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#television .stv2-source-actions button{min-width:0;padding:10px 8px;border:1px solid #287ba2;border-radius:11px;background:#102f49;color:#e8f7ff;font-size:11px;font-weight:800}
+#television .stv2-source-actions .stv2-primary{background:linear-gradient(120deg,#087eaa,#07527d);border-color:#24c8e8}
+#television .stv2-file-pick{padding:10px;border:1px dashed #3b8ab1;border-radius:12px;background:#0a2136}
