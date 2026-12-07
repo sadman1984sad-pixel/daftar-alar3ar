@@ -431,7 +431,7 @@ async function loadGlobalGuide(force=false){
  merged.sort((a,b)=>(b.arabicPriority||0)-(a.arabicPriority||0)||(Number(b.verified)-Number(a.verified)));
  const finalChannels=normalizeChannels(merged.slice(0,12000),'sharaf-world-v223');
  const p={id:'sharaf-world-library-v224',name:'Sharaf Global IPTV · العالم والعربية أولاً',kind:'مكتبة M3U عالمية متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
- playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v221','sharaf-world-library-v223'].includes(x.id));
+ playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v221','sharaf-world-library-v222','sharaf-world-library-v223','sharaf-world-library-v224'].includes(x.id));
  playlists.unshift(p);
  let savedOk=save(STORE,playlists);
  if(!savedOk&&p.channels.length>5000){p.channels=p.channels.slice(0,7000);savedOk=save(STORE,playlists)}
@@ -449,7 +449,7 @@ const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v224';
 let autoRefreshRunning=false;
 async function refreshWorldLibraryIfDue(reason='scheduled'){
  if(autoRefreshRunning||activeTab!=='world'||!navigator.onLine||document.hidden)return;
- const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v224-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
+ const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v224-updated')||localStorage.getItem('sharaf-world-library-v223-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
  if(now-lastSuccess<24*60*60*1000||now-lastAttempt<2*60*60*1000)return;
  autoRefreshRunning=true;
  try{
