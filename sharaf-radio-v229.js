@@ -5,7 +5,8 @@ const $=id=>document.getElementById(id);
 const root=$('sharafRadioRoot');if(!root)return;
 const API=['https://de1.api.radio-browser.info','https://nl1.api.radio-browser.info','https://fr1.api.radio-browser.info'];
 const categories=[
- {id:'all',name:'كل المحطات',icon:'🌍',tag:''},\n {id:'favorites',name:'المفضلة',icon:'⭐',tag:''},
+ {id:'all',name:'كل المحطات',icon:'🌍',tag:''},
+ {id:'favorites',name:'المفضلة',icon:'⭐',tag:''},
  {id:'arabic',name:'إذاعات عربية',icon:'🌙',tag:'arabic'},
  {id:'news',name:'أخبار',icon:'📰',tag:'news'},
  {id:'talk',name:'حوارات وبرامج',icon:'🎙️',tag:'talk'},
@@ -83,8 +84,9 @@ async function loadStations(reset=true){
   let rows=cached;
   if(!rows){rows=await request(key);state.cache.set(key,rows);if(state.cache.size>18)state.cache.delete(state.cache.keys().next().value)}
   state.stations=Array.isArray(rows)?(reset?rows:state.stations.concat(rows)):[];
+  $('radioLoadMore').hidden=state.stations.length<state.offset+state.limit;
   renderStations();
-  $('radioStatus').textContent=state.stations.length+' محطة في هذه الصفحة · الفهرس العالمي يحدّث بياناته باستمرار.';
+  $('radioStatus').textContent=state.stations.length+' محطة معروضة · الفهرس العالمي يحدّث بياناته باستمرار.';
  }catch(e){$('radioStatus').textContent='تعذر جلب المحطات حالياً. تحقق من الإنترنت وحاول مجدداً.';if(!state.stations.length)$('radioStationList').innerHTML='<div class="sr-empty">تعذر الاتصال بمصادر دليل المحطات. يمكنك إعادة المحاولة لاحقاً.</div>'}
  finally{state.busy=false;$('radioRefresh').disabled=false}
 }
@@ -123,7 +125,8 @@ root.addEventListener('click',e=>{
  const play=e.target.closest('[data-radio-play]');if(play){const s=state.category==='favorites'?state.favorites[Number(play.dataset.radioPlay)]:state.stations[Number(play.dataset.radioPlay)];if(s)playStation(s);return}
  const fav=e.target.closest('[data-radio-fav]');if(fav){const s=state.category==='favorites'?state.favorites[Number(fav.dataset.radioFav)]:state.stations[Number(fav.dataset.radioFav)];if(s)toggleFavorite(s);return}
 });
-$('radioRefresh').addEventListener('click',()=>{state.cache.clear();loadStations(true)});\n$('radioLoadMore').addEventListener('click',()=>{state.offset+=state.limit;loadStations(false)});
+$('radioRefresh').addEventListener('click',()=>{state.cache.clear();loadStations(true)});
+$('radioLoadMore').addEventListener('click',()=>{state.offset+=state.limit;loadStations(false)});
 $('radioSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){state.query=e.target.value;state.category='all';renderCategories();loadStations(true)}});
 $('radioSearchButton').addEventListener('click',()=>{state.query=$('radioSearch').value;state.category='all';renderCategories();loadStations(true)});
 $('radioCountry').addEventListener('change',e=>{state.country=e.target.value;loadStations(true)});
