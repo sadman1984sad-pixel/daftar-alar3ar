@@ -14,11 +14,11 @@
    if(!source.videoWidth||!source.videoHeight)throw new Error('لم تصل صورة فيديو جاهزة بعد.');
    const canvas=document.createElement('canvas');canvas.width=source.videoWidth;canvas.height=source.videoHeight;
    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('تعذر تهيئة أداة التقاط الصورة.');
-   ctx.drawImage(source,0,0,canvas.width,canvas.height);return makeBlob(canvas);
+   ctx.drawImage(source,0,0,canvas.width,canvas.height);try{ctx.getImageData(0,0,1,1)}catch(error){if(error?.name==='SecurityError')throw error;throw new Error('تعذر قراءة إطار الفيديو.')}return makeBlob(canvas);
   };
   const showBlob=blob=>{if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(blob);image.src=imageUrl;preview.dataset.filename='Sharaf-TV-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';preview.hidden=false;status('تم التقاط الصورة. راجع المعاينة ثم احفظها أو شاركها.')};
   const screenFallback=async()=>{
-   if(!navigator.mediaDevices?.getDisplayMedia)throw new Error('هذا المتصفح لا يتيح مشاركة الشاشة. جرّب قناة تسمح بالتصوير أو استخدم لقطة شاشة الهاتف.');
+   if(!navigator.mediaDevices?.getDisplayMedia)throw new Error('المتصفح أو نسخة التطبيق لا تدعم التقاط شاشة التطبيق برمجياً. استخدم لقطة الشاشة في الهاتف؛ لا يمكن تجاوز حماية المصدر.');
    let stream=null;const screenVideo=document.createElement('video');screenVideo.muted=true;screenVideo.playsInline=true;
    try{
     stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});screenVideo.srcObject=stream;
@@ -36,9 +36,9 @@
    try{
     let blob;
     try{blob=await canvasFromVideo(video)}
-    catch(error){const security=error?.name==='SecurityError'||/taint|cross-origin|security/i.test(error?.message||'');if(!security)throw error;status('مصدر القناة يمنع القراءة المباشرة. اختر مشاركة نافذة المتصفح لالتقاط ما يظهر على الشاشة.');blob=await screenFallback()}
+    catch(error){const security=error?.name==='SecurityError'||/taint|cross-origin|security/i.test(error?.message||'');if(!security)throw error;status('هذا المصدر يمنع التقاط إطار الفيديو مباشرة. سنحاول مشاركة الشاشة إن كان جهازك يدعمها.');blob=await screenFallback()}
     showBlob(blob);
-   }catch(error){fail(error?.name==='NotAllowedError'?'ألغيت مشاركة الشاشة؛ لم يتم التقاط الصورة.':'تعذر التقاط هذه القناة. قد يمنع المصدر التصوير أو تكون حماية المحتوى مفعّلة. '+(error?.message||''))}
+   }catch(error){fail(error?.name==='NotAllowedError'?'ألغيت مشاركة الشاشة؛ لم يتم التقاط الصورة.':(error?.message||'تعذر التقاط هذه القناة. قد يمنع المصدر التصوير أو تكون حماية المحتوى مفعّلة.'))}
    finally{busy=false;if(button){button.disabled=false;button.textContent='📷 التقاط صورة'}}
   };
   root.addEventListener('click',event=>{
