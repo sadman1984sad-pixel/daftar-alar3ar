@@ -153,12 +153,28 @@
     let live = null;
     const errors = [];
     try {
-      try { live = await fetchLiraScope(); }
-      catch (error) { errors.push('LiraScope: ' + (error.message || 'تعذر الاتصال')); }
-      if (!live) {
-        try { live = await fetchLiratyFallback(); }
-        catch (error) { errors.push('Liraty: ' + (error.message || 'تعذر الاتصال')); }
-      }
+      // Probe both providers together. The first valid response wins, so a
+      // stalled primary does not add another full timeout before fallback.
+      let pending = 2;
+      live = await new Promise(resolve => {
+        let settled = false;
+        const finish = result => {
+          if (settled) return;
+          if (result) {
+            settled = true;
+            resolve(result);
+            return;
+          }
+          pending -= 1;
+          if (pending === 0) resolve(null);
+        };
+        fetchLiraScope()
+          .then(finish)
+          .catch(error => { errors.push('LiraScope: ' + (error.message || 'تعذر الاتصال')); finish(null); });
+        fetchLiratyFallback()
+          .then(finish)
+          .catch(error => { errors.push('Liraty: ' + (error.message || 'تعذر الاتصال')); finish(null); });
+      });
       const cachedOfficialRows = Array.isArray(cached && cached.cbsRates) ? cached.cbsRates : [];
       let officialRows = live && Array.isArray(live.officialRows) ? live.officialRows.slice() : cachedOfficialRows.slice();
       let official = officialRows.find(row => row.currency === 'USD' && validRate(row));
