@@ -91,7 +91,7 @@ const state=channelStates[c.id]||(failedUrls.includes(c.url)?'failed':'idle');
 const stateText=state==='testing'?'جارٍ الاتصال':state==='playing'?'':state==='failed'?'تعذر التشغيل':c.url?(c.requiresHeaders?'الرابط يتطلب ترويسات خاصة · غير مختبر':'الرابط موجود · لم يُختبر'):c.type==='official'?'المصدر الرسمي عبر Shahid':'بيانات التردد فقط';
 const stateClass=state==='playing'?'is-playing':state==='failed'?'is-failed':state==='testing'?'is-testing':c.url||c.type==='official'?'is-ready':'is-directory';
 const action=c.url?'<button class="stv2-play-icon" type="button" data-play="'+esc(c.id)+'" aria-label="تشغيل '+esc(c.name)+'">▶</button>':c.type==='official'&&c.site?'<a class="stv2-directory-link stv2-official-link" href="'+esc(c.site)+'" target="_blank" rel="noopener noreferrer">فتح عبر Shahid ↗</a>':'<a class="stv2-directory-link" href="'+esc(c.site||'https://en.kingofsat.tv/')+'" target="_blank" rel="noopener noreferrer">التردد ↗</a>';
-return '<article class="stv2-channel" data-channel-card="'+esc(c.id)+'"><div class="stv2-channel-play"><span class="stv2-channel-logo">'+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="" onerror="this.onerror=null;this.parentNode.textContent=\'TV\'">':'<b>TV</b>')+'</span><span class="stv2-channel-info"><strong>'+esc(c.name)+'</strong><small>'+esc(c.frequency||[countryLabel(c.country),arabicGroup(c.group),c.language].filter(Boolean).join(' · ')||'قناة فضائية')+'</small><small class="stv2-channel-state '+stateClass+'" data-channel-state="'+esc(c.id)+'">'+stateText+'</small></span></div>'+action+'</article>'
+return '<article class="stv2-channel" data-channel-card="'+esc(c.id)+'"><div class="stv2-channel-play"><span class="stv2-channel-logo">'+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="" onerror="this.onerror=null;this.parentNode.textContent=\'TV\'">':'<b>TV</b>')+'</span><span class="stv2-channel-info"><strong>'+esc(c.name)+'</strong><small>'+esc(c.frequency||[countryLabel(c.country),arabicGroup(c.group),c.language].filter(Boolean).join(' · ')||'قناة فضائية')+'</small><small class="stv2-channel-state '+stateClass+'" data-channel-state="'+esc(c.id)+'">'+stateText+'</small></span></div><button class="stv2-fav-toggle '+(favorites.includes(c.url)?'active':'')+'" type="button" data-fav="'+esc(c.url)+'" aria-label="إضافة أو إزالة من المفضلة" style="min-width:38px;min-height:38px;border:1px solid #398bb5;border-radius:10px;background:'+(favorites.includes(c.url)?'#17658c':'#102e49')+';color:#ffe08a;font-size:20px">★</button>'+action+'</article>'
 }).join('')+(list.length>visibleList.length?'<button type="button" class="stv2-load-more" data-load-more>عرض '+Math.min(80,list.length-visibleList.length)+' قناة إضافية · المتبقي '+(list.length-visibleList.length)+'</button>':''):'<div class="stv2-empty">'+(selectedSatellite==='europe'?'لا توجد نتائج مطابقة ضمن الأقمار الأوروبية المختارة.':'لا توجد قنوات مسجلة لهذا القمر حالياً.')+'</div>';
 }
 function renderPlayerDrawer(list=channels){const box=$('stv2-player-channel-list');if(!box)return;const items=(list||[]).filter(c=>c.url).slice(0,200);box.innerHTML=items.length?items.map(c=>'<button type="button" class="stv2-drawer-item" data-play="'+esc(c.id)+'"><span>'+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="">':'TV')+'</span><strong>'+esc(c.name)+'</strong><small>'+(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u))?'سبق التحقق من البث':'اضغط للتشغيل')+'</small></button>').join(''):'<div class="stv2-empty">لا توجد قنوات قابلة للتشغيل ضمن القائمة الحالية.</div>'}
@@ -732,4 +732,36 @@ renderShell();bind();renderPlaylists();
 selectSatellite('world');
 switchTab('world');
 startWorldAutoRefresh(); setTimeout(refreshSavedM3ULists,4500); setInterval(refreshSavedM3ULists,6*60*60*1000);
+
+window.SharafTVControl={
+ getCurrent(){return currentChannel?.name||''},
+ isPlaying(){const v=$('stv2-video');return !!(v&&!v.paused&&v.readyState>=2&&v.videoWidth>0)},
+ favoriteCurrent(desired){
+  if(!currentChannel?.url)return {ok:false,message:'لا توجد قناة مشغلة لإضافتها إلى المفضلة.'};
+  const url=currentChannel.url,exists=favorites.includes(url),add=typeof desired==='boolean'?desired:!exists;
+  if(add&&!exists)favorites=[...favorites,url];else if(!add&&exists)favorites=favorites.filter(x=>x!==url);
+  save(FAV,favorites);renderChannels();
+  return {ok:true,added:add,name:currentChannel.name};
+ },
+ switchTab(tab){if(!['world','channels','favorites','recent','free','directory'].includes(tab))return false;switchTab(tab);return true},
+ setSatellite(id){if(!['nilesat','arabsat','world'].includes(id))return false;selectSatellite(id);return true},
+ openEpg(){const box=$('stv2-epg-panel');if(!box)return false;box.hidden=false;updateEpgPanel();return true},
+ openDrawer(){const box=$('stv2-player-drawer');if(!box)return false;box.hidden=false;renderPlayerDrawer(channels);return true},
+ capture(){const b=$('stv2-screenshot');if(!b)return false;b.click();return true},
+ retry(){if(!currentChannel)return false;autoRetryCount=0;playChannel(currentChannel);return true},
+ stop(){if(!currentChannel)return false;stopPlayback();currentChannel=null;$('stv2-playing-label').textContent='تم إيقاف التشغيل';$('stv2-player-status').textContent='المشغل متوقف';return true},
+ next(){changeChannel(1);return true},
+ previous(){changeChannel(-1);return true},
+ search(term){const input=$('stv2-search');if(!input)return false;input.value=String(term||'');input.dispatchEvent(new Event('input',{bubbles:true}));return true},
+ setDataSaver(enabled){const box=$('stv2-data-saver');if(!box)return false;box.checked=!!enabled;box.dispatchEvent(new Event('change',{bubbles:true}));return true},
+ setQuality(mode){
+  const sel=$('stv2-quality');if(!sel||sel.disabled)return {ok:false,message:'مصدر القناة لا يوفر تغيير الجودة حالياً.'};
+  if(mode==='auto'){sel.value='-1';sel.dispatchEvent(new Event('change',{bubbles:true}));return {ok:true,label:'تلقائي'};}
+  const re=new RegExp(String(mode).replace(/p$/,'')+'\\s*p?','i');
+  const opt=[...sel.options].find(o=>re.test(o.textContent||''));
+  if(!opt)return {ok:false,message:'الجودة المطلوبة غير متاحة. المتاح: '+[...sel.options].map(o=>o.textContent.trim()).filter(Boolean).join('، ')};
+  sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));return {ok:true,label:opt.textContent.trim()};
+ },
+ setSleep(minutes){const sel=$('stv2-sleep');if(!sel)return false;const value=String(Number(minutes)||0);if(![...sel.options].some(o=>o.value===value))return false;sel.value=value;sel.dispatchEvent(new Event('change',{bubbles:true}));return true}
+};
 })();
