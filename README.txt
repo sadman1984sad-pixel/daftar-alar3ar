@@ -1,9 +1,15 @@
 Sharaf Platform — Your window to the world
-Version v253 — 8 December 2026.
+Version v255 — 8 December 2026.
 
-Complete repository package with a reliability fix for exchange-rate retrieval and display.
+Complete repository package expanding Sharaf's local assistant, existing exchange-rate alert centre, personal directory and dedicated emergency services while preserving the tested v253 exchange-rate engine.
 
-v253 highlights:
+v255 highlights:
+- Retains v254 threshold alerts for parallel and official exchange rates; adds on-device reminders with optional browser notifications. Reminders are checked while the platform is open and do not run after it is closed.
+- Personal Sharaf Directory supports local add/search/filter and JSON import/export; user-submitted entries are clearly labelled unverified.
+- Dedicated emergency section lists 110 ambulance, 112 police and 113 fire contacts, with source links, basic guidance and the existing starter health-centre directory.
+- Local assistant intents guide users to the new sections without claiming an external generative AI connection.
+
+v253 exchange-rate engine:
 - Probes LiraScope and Liraty concurrently and uses the first valid response.
 - Falls back to the last saved market quote when both live providers are unavailable, clearly labelling it as cached rather than live.
 - Shows an explicit no-data message instead of leaving the table in a permanent loading state.
