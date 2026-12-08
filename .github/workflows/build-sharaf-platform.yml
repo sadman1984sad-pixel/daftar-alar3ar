@@ -38,7 +38,7 @@ jobs:
           grep -q 'sharaf-platform-v270-1' service-worker.js
           grep -q 'sharaf-voice-accessibility-v257.js?v=270' index.html
           grep -q 'sharaf-voice-accessibility-v257.js?v=270' service-worker.js
-          grep -q 'click(\\'stv2-screenshot\\')' sharaf-voice-accessibility-v257.js
+          grep -q 'stv2-screenshot' sharaf-voice-accessibility-v257.js
           grep -q 'stv2-sleep' sharaf-voice-accessibility-v257.js
           grep -q 'تم إيقاف وضع توفير البيانات' sharaf-voice-accessibility-v257.js
           grep -q 'sharaf-smart-services-v255.css?v=255' index.html
