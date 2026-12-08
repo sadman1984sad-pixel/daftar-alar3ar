@@ -2494,15 +2494,12 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   </div>
   <div class="card sharaf-medical s255-health-directory"><h3>دليل المراكز الصحية</h3>
     <p class="hint">القائمة التالية دليل أولي سبق إدراجه في المنصة، ولا تؤكد ساعات العمل أو توفر الخدمة حالياً. اتصل قبل الزيارة، وأبلغنا عن أي بيانات غير صحيحة.</p>
-    <h3>مراكز صحية منشورة — دليل أولي</h3>
       <input id="healthSearch" type="search" placeholder="ابحث عن مركز أو مدينة..." aria-label="البحث في المراكز الصحية" class="directory-search">
       <div id="healthDirectory" class="directory-list" aria-live="polite"></div>
       <h3>دليل المشافي والأطباء</h3>
       <p class="hint">نعمل على استكمال قائمة المشافي والأطباء حسب الاختصاص والمحافظة. لن نعرض أسماء أو أرقاماً غير مؤكدة، ويمكن إضافة بيانات الجهات بعد التحقق من مصدرها الرسمي.</p>
       <div class="directory-links"><a href="https://help.unhcr.org/syria/ar/where-to-find-help/health/" target="_blank" rel="noopener">دليل المراكز الصحية المنشور لدى مفوضية اللاجئين</a></div>
     </div>
-    
-  </div>
 </section>
 
   <section id="telecom" class="panel">
@@ -4607,8 +4604,8 @@ function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.vis
   return out;
  }
  function reply(q){const t=norm(q),mode=$('assistantMode').value,level=$('assistantLevel').value;
-  if(/اسعاف|نجده|شرطه|اطفاء|حريق|طوارء|حادث|انقاذ/.test(t))return {text:'أرقام الطوارئ في سوريا المدرجة هنا: الإسعاف 110، الشرطة 112، والإطفاء 113. قد تختلف التغطية حسب المنطقة والشبكة؛ افتح قسم الطوارئ للمراجع والإرشادات، ولا تؤخر الاتصال المباشر عند الخطر.',tab:'emergency'};
-  if(/دليل شرف|دليل الخدمات|صيدليه|طبيب|مشفى|مستشفي|ورشه|محل تجاري|خدمات محليه/.test(t))return {text:'يمكنك البحث حسب المحافظة والتصنيف في دليل شرف أو إضافة جهة تعرفها إلى دليلك المحلي. الإضافات الشخصية غير متحققة من منصة شرف.',tab:'services'};
+  if(/اسعاف|نجدة|نجده|شرطه|اطفاء|حريق|طوارء|حادث|انقاذ/.test(t))return {text:'أرقام الطوارئ في سوريا المدرجة هنا: الإسعاف 110، الشرطة 112، والإطفاء 113. قد تختلف التغطية حسب المنطقة والشبكة؛ افتح قسم الطوارئ للمراجع والإرشادات، ولا تؤخر الاتصال المباشر عند الخطر.',tab:'emergency'};
+  if(/دليل شرف|دليل الخدمات|صيدلية|صيدليه|طبيب|مشفى|مستشفى|مستشفي|مركز صحي|ورشه|محل تجاري|خدمات محليه/.test(t))return {text:'يمكنك البحث حسب المحافظة والتصنيف في دليل شرف أو إضافة جهة تعرفها إلى دليلك المحلي. الإضافات الشخصية غير متحققة من منصة شرف.',tab:'services'};
   if(/تنبيه|اشعار|تذكير|موعد|مواعيد/.test(t))return {text:'افتح مركز التنبيهات لضبط تنبيه لسعر الصرف أو إنشاء تذكير شخصي بموعد وتاريخ. تذكيرات الموعد تعمل أثناء فتح المنصة فقط.',tab:'notifications'};
   if(/(ما|كم|شو|ايش)?\s*(تاريخ|تاريخه|اليوم|تاريخ اليوم)|ماذا حدث في مثل هذا اليوم|ما حدث في مثل هذا اليوم|حدث اليوم|مثل هذا اليوم/.test(t))return {text:todayInfo(),tab:null};
   if(mode==='solve'||/حل|احسب|معادله|مساله|نسبه مئويه/.test(t)){const result=solveStudyProblem(q,$('eduSubject').value);if(!/لم اتعرف|لم أتعرف/.test(result))return {text:result,tab:/رياضيات|فيزياء|كيمياء|معادله|مساله/.test(t)?'education':'calc'};}
