@@ -1,4 +1,4 @@
-/* Sharaf Voice Accessibility v265 — expanded platform voice actions */
+/* Sharaf Voice Accessibility v266 — rates, metals, fuel, notifications and media controls */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -216,11 +216,34 @@ const statusText=$('stv2-player-status')?.textContent?.trim()||'لم تصل صو
 return 'تم اختيار قناة '+label+' لكن لم أتحقق من بدء الصورة. حالة المشغل: '+statusText;
 }
 async function radioCommand(q){const name=q.replace(/(شغل|افتح|اذاعه|محطه|الراديو|على|من فضلك|لو سمحت)/g,' ').trim();await go('radio');await wait(650);if(!navigator.onLine)return 'فتحت قسم الراديو. محطات الإنترنت تحتاج اتصالاً؛ الراديو الأرضي FM يعتمد على عتاد الهاتف ولا تتحكم به صفحة الويب عادةً.';const input=$('radioSearch'),button=$('radioSearchButton');if(!input||!button)return 'قسم الراديو لم يجهز بعد.';input.value=name;button.click();await wait(1500);const cards=[...($('radioStationList')?.querySelectorAll('[data-radio-play]')||[])];const card=cards.find(b=>N(b.closest('.sr-station-card,.sr-station')?.innerText||b.parentElement?.innerText||'').includes(N(name)))||(cards.length===1?cards[0]:null);if(!card)return 'لم أجد محطة إذاعية باسم '+name+'. جرّب اسماً أقصر.';const label=card.closest('.sr-station-card,.sr-station')?.innerText?.split('\n')[0]||name;card.click();return 'طلبت تشغيل إذاعة '+label+'. إذا لم يبدأ الصوت فقد يكون رابط المحطة متوقفاً.'}
+async function ratesCommand(q){
+const n=N(q),gold=/(ذهب|الذهب|فضه|فضة|عيار|اونصه|اونصة)/.test(n),fuel=/(بنزين|مازوت|ديزل|غاز|محروقات|وقود)/.test(n);
+await go('rates');
+const refresh=gold?$('refreshOfficialMetals'):fuel?$('refreshOfficialPrices'): $('refreshLiveRates');
+refresh?.click();await wait(1000);
+const ids=gold?['officialMetalsRows','gold21Usd','gold21Syp','gold24Usd','gold18Usd','silverUsd','metalsStatus']:fuel?['officialFuelRows','officialPricesCard','officialPricesStatus']:['liveCurrencyRows','parallelBuyRate','parallelSellRate','officialBuyRate','officialSellRate','liveRatesStatus','rateStatus'];
+const parts=ids.map(id=>$(id)?.innerText||$(id)?.textContent||'').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x&&x.length>1);
+return parts.length?(gold?'أسعار الذهب والفضة: ':fuel?'أسعار المحروقات: ':'أسعار الصرف: ')+parts.join(' — ').slice(0,950):'فتحت قسم الأسعار وطلبت تحديث البيانات، لكن الأسعار لم تظهر بعد.';
+}
+async function notificationsCommand(){
+await go('notifications');await wait(350);
+const ids=['shNotifStatus','shNotifList','s255ReminderStatus','s255ReminderList'];
+const parts=ids.map(id=>$(id)?.innerText||$(id)?.textContent||'').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x&&x.length>1);
+return parts.length?'مركز التنبيهات: '+parts.join(' — ').slice(0,850):'فتحت مركز التنبيهات، ولا توجد تنبيهات ظاهرة حالياً.';
+}
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
-if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: افتح الأسعار، كم سعر السكر، افتح الطقس، افتح الراديو، افتح التلفزيون، شغّل قناة العربية، ارفع الصوت، أوقف الفيديو، اقرأ الصفحة، كبّر الخط، أو ارجع للرئيسية.');return}
+if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: كم سعر السكر أو الدولار أو الذهب، ما حالة الطقس، اقرأ الأخبار والمباريات والتنبيهات، احسب 25 ضرب 4، ابحث عن مستشفى، شغّل قناة العربية، انتقل للقناة التالية، أو افتح أي قسم.');return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
+if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(اقرأ|اقرا|اعرض|ما هي|ما عندي|شو عندي).*(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات)|^(التنبيهات|الاشعارات)$/.test(n)){busy=true;try{say(await notificationsCommand())}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(القناه التاليه|القناة التالية|القناه اللي بعدها|القناة اللي بعدها)/.test(n)&&$('stv2-next')){$('stv2-next').click();say('انتقلت إلى القناة التالية.');return}
+if(/(القناه السابقه|القناة السابقة|القناه اللي قبلها|القناة اللي قبلها)/.test(n)&&$('stv2-prev')){$('stv2-prev').click();say('عدت إلى القناة السابقة.');return}
+if(/(ملء الشاشه|ملء الشاشة|شاشه كامله|شاشة كاملة)/.test(n)&&$('stv2-fullscreen')){$('stv2-fullscreen').click();say('طلبت عرض التلفزيون بملء الشاشة.');return}
+if(/(اعد المحاوله|اعادة المحاوله|حاول مجددا)/.test(n)&&$('stv2-retry')){$('stv2-retry').click();say('طلبت إعادة محاولة تشغيل القناة.');return}
+if(/(اوقف الراديو|وقف الراديو|اغلق الراديو)/.test(n)&&$('radioStop')){$('radioStop').click();say('تم إيقاف الراديو.');return}
+if(/(المحطه التاليه|المحطة التالية|الاذاعه التاليه|الإذاعة التالية)/.test(n)&&$('radioNext')){$('radioNext').click();say('انتقلت إلى المحطة التالية.');return}
 if(/(طقس|الطقس|حالة الجو|درجه الحراره|درجة الحرارة|تمطر|مطر)/.test(n)){busy=true;try{say(await weatherCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اخبار|الاخبار|خبر)/.test(n)){busy=true;try{say(await newsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(مباريات|المباريات|الدوري|كرة القدم|كره القدم|نتائج المباريات)/.test(n)){busy=true;try{say(await sportsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
