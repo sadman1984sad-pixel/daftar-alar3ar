@@ -4371,6 +4371,7 @@ $('printBtn').onclick=()=>window.print();
 function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.visibilityState==='visible')task();else{const resume=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',resume);task();}};document.addEventListener('visibilitychange',resume);}},delay)}
 (async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};normalizeRateSettings();await resetLegacyProductsOnce();applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();
  scheduleAfterFirstPaint(()=>refreshRates(),900);
+ if(!window.__sharafRatesHourlyTimer){window.__sharafRatesHourlyTimer=setInterval(()=>{if(document.visibilityState==='visible')refreshRates()},60*60*1000)}
  scheduleAfterFirstPaint(()=>refreshMetals(),1800);
  scheduleAfterFirstPaint(()=>refreshPrayerTimes(),2700);
  scheduleAfterFirstPaint(async()=>{try{await saveAutomaticSafetySnapshot();$('backupMsg').textContent='تم حفظ لقطة أمان تلقائية محلياً. يُنصح بتنزيل نسخة JSON والاحتفاظ بها خارج الهاتف.'}catch(snapshotError){$('backupMsg').textContent='تعذر إنشاء لقطة الأمان التلقائية: '+snapshotError.message}},4500);
