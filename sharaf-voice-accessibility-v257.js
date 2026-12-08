@@ -219,7 +219,7 @@ async function radioCommand(q){const name=q.replace(/(شغل|افتح|اذاعه
 async function ratesCommand(q){
 const n=N(q),gold=/(ذهب|الذهب|فضه|فضة|عيار|اونصه|اونصة)/.test(n),fuel=/(بنزين|مازوت|ديزل|غاز|محروقات|وقود)/.test(n);
 await go('rates');
-const refresh=gold?$('refreshOfficialMetals'):fuel?$('refreshOfficialPrices'): $('refreshLiveRates');
+const refresh=gold?$('refreshOfficialMetals'):fuel?null:$('refreshLiveRates');
 refresh?.click();await wait(1000);
 const ids=gold?['officialMetalsRows','gold21Usd','gold21Syp','gold24Usd','gold18Usd','silverUsd','metalsStatus']:fuel?['officialFuelRows','officialPricesCard','officialPricesStatus']:['liveCurrencyRows','parallelBuyRate','parallelSellRate','officialBuyRate','officialSellRate','liveRatesStatus','rateStatus'];
 const parts=ids.map(id=>$(id)?.innerText||$(id)?.textContent||'').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x&&x.length>1);
