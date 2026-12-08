@@ -5,7 +5,6 @@ const CORE = [
   "./index.html",
   "./sharaf-voice-accessibility-v275.js?v=275",
   "./sharaf-section-loader-v249.js?v=249",
-  "./sharaf-radio-v239.js?v=239",
   "./sharaf-section-identities-v238.css?v=238",
 
   "./sharaf-header-refinement-v239.css?v=239",
