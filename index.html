@@ -5181,17 +5181,18 @@ async function refreshLiveRates(){
   let apiData=null,apiError=null;
   try{apiData=await fetchLiraScopeRates()}catch(e){apiError=e}
   const validRate=x=>Number(x?.buy)>0&&Number(x?.sell)>0;
-  const apiMarket=(apiData?.marketRates||apiData?.effectiveRates||[]).find(x=>x.currency==='USD'&&validRate(x));
+  const freshRate=x=>{const t=Date.parse(x?.timestampUtc||'');return validRate(x)&&Number.isFinite(t)&&Date.now()-t<=48*60*60*1000};
+  const apiMarket=(apiData?.marketRates||apiData?.effectiveRates||[]).find(x=>x.currency==='USD'&&freshRate(x));
   const apiOfficial=(apiData?.cbsRates||[]).find(x=>x.currency==='USD'&&validRate(x));
   let market=apiMarket,marketSource='LiraScope',fallbackError=null;
-  if(!market){try{const sp=await fetchSpTodayUsd();market={currency:'USD',buy:sp.buy,sell:sp.sell,mid:(sp.buy+sp.sell)/2,timestampUtc:sp.updatedAt};marketSource='الليرة اليوم'}catch(e){fallbackError=e}}
+  if(!market){try{const sp=await fetchSpTodayUsd();const candidate={currency:'USD',buy:sp.buy,sell:sp.sell,mid:(sp.buy+sp.sell)/2,timestampUtc:sp.updatedAt};if(freshRate(candidate)){market=candidate;marketSource='الليرة اليوم'}else throw new Error('بيانات المصدر البديل قديمة أو بلا وقت تحديث')}catch(e){fallbackError=e}}
   const cachedMarket=(cached?.marketRates||cached?.effectiveRates||[]).find(x=>x.currency==='USD'&&validRate(x));
   const cachedOfficial=(cached?.cbsRates||[]).find(x=>x.currency==='USD'&&validRate(x));
   if(!market&&!cachedMarket)throw new Error('لم يصل سعر سوق صالح من LiraScope أو المصدر البديل'+(apiError?' — '+apiError.message:'')+(fallbackError?' — '+fallbackError.message:''));
   const official=apiOfficial||cachedOfficial,sourceMarket=market||cachedMarket;
   const marketStamp=sourceMarket.timestampUtc||apiData?.timestampUtc||'';
   const parsedStamp=marketStamp?Date.parse(marketStamp):NaN;
-  const isStale=Number.isFinite(parsedStamp)&&(Date.now()-parsedStamp)>48*60*60*1000;
+  const isStale=!Number.isFinite(parsedStamp)||(Date.now()-parsedStamp)>48*60*60*1000;
   if(market&&!isStale){
    const apiMarketRows=apiData?.marketRates?.length?apiData.marketRates:(apiData?.effectiveRates||cached?.marketRates||[]);
    const oldMarket=apiMarketRows.filter(x=>x.currency!=='USD');
