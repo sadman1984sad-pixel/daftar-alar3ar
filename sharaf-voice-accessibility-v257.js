@@ -1,4 +1,4 @@
-/* Sharaf Voice Accessibility v268 — voice channel search, navigation history and readout */
+/* Sharaf Voice Accessibility v269 — expanded TV favorites and PiP controls */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -257,15 +257,16 @@ if(/(دليل البرامج|البرنامج الحالي|البرنامج ال
 if(/(اعاده المحاوله|أعد المحاولة|اعد الاتصال|اعادة الاتصال)/.test(n)){click('stv2-retry');return 'طلبت إعادة الاتصال بمصدر القناة الحالية.'}
 if(/(قائمه القنوات|قائمة القنوات|اعرض القنوات)/.test(n)){click('stv2-drawer-toggle');return 'فتحت قائمة القنوات بجانب المشغل.'}
 if(/(ملء الشاشه|ملء الشاشة|شاشه كامله|شاشة كاملة)/.test(n)){click('stv2-fullscreen');return 'طلبت عرض البث بملء الشاشة.'}
+if(/(نافذه عائمه|نافذة عائمة|صوره داخل صوره|صورة داخل صورة)/.test(n)){click('stv2-pip');return 'طلبت فتح نافذة عائمة إذا كان المتصفح ومصدر البث يدعمان ذلك.'}
 if(/(وفر البيانات|توفير البيانات)/.test(n)){const box=$('stv2-data-saver');if(box&&!box.checked){box.click();return 'فعّلت وضع توفير البيانات حتى 480p عند توفره.'}return 'وضع توفير البيانات مفعّل بالفعل.'}
 if(/(الجوده التلقائيه|الجودة التلقائية|جوده تلقائيه|الجودة تلقائية)/.test(n)){const sel=$('stv2-quality');if(sel){sel.value='-1';sel.dispatchEvent(new Event('change',{bubbles:true}));return 'تم اختيار الجودة التلقائية.'}}
 const quality=n.match(/(?:الجوده|الجودة)\s*(\d{3,4})/);
 if(quality){const sel=$('stv2-quality');if(sel){const opt=[...sel.options].find(o=>N(o.textContent).includes(quality[1])||o.value===quality[1]);if(opt){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));return 'تم اختيار الجودة '+quality[1]+' عند توفرها.'}return 'هذه الجودة غير متاحة لهذا البث.'}}
 if(/(اضف|أضف|احفظ|حفظ).*(للمفضله|للمفضلة)/.test(n)||/(المفضله|المفضلة).*(اضف|أضف|احفظ)/.test(n)){
-const label=$('stv2-playing-label')?.textContent?.trim()||'القناة الحالية';
-const url=video?.currentSrc||video?.src;
-if(!url)return 'لا توجد قناة قيد التشغيل لإضافتها للمفضلة.';
-try{const key='sharaf_tv_favorites_v200',list=JSON.parse(localStorage.getItem(key)||'[]');if(!list.includes(url)){list.push(url);localStorage.setItem(key,JSON.stringify(list))}const tab=document.querySelector('#television [data-tab="favorites"]');tab?.click();return 'تم حفظ '+label+' في المفضلة.'}catch{return 'تعذر حفظ المفضلة على هذا الجهاز.'}
+const button=$('stv2-favorite-current');
+if(!button||button.disabled)return 'لا توجد قناة محددة لإضافتها للمفضلة؛ شغّل قناة أولاً.';
+const wasSaved=button.textContent.includes('إزالة');button.click();
+return wasSaved?'تمت إزالة القناة من المفضلة.':'تم حفظ القناة الحالية في المفضلة.';
 }
 if(/(ابحث|فتش|دور).*(قناه|قناة)/.test(n)){const name=q.replace(/(ابحث|فتش|دور|عن|قناه|قناة|في التلفزيون|في القنوات|من فضلك)/g,' ').trim();const input=$('stv2-search');if(input){input.value=name;input.dispatchEvent(new Event('input',{bubbles:true}));return 'بحثت عن '+name+' في دليل القنوات.'}}
 return null;
@@ -296,7 +297,7 @@ return content?content.slice(0,1400):'لا يوجد محتوى ظاهر لقرا
 }
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
-if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: كم سعر السكر أو الدولار أو الذهب، ما حالة الطقس، اقرأ الأخبار والمباريات والتنبيهات، احسب 25 ضرب 4، ابحث عن مستشفى، شغّل قناة العربية، انتقل للقناة التالية، أو افتح أي قسم.');return}
+if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: شغّل قناة العربية، القناة التالية أو السابقة، أضف القناة الحالية للمفضلة، افتح المفضلة، دليل البرامج، نافذة عائمة، ملء الشاشة، أعد المحاولة، أو اسأل عن الأسعار والطقس والأخبار.');return}
 if(/(اغلق نافذه المساعد|اغلق نافذة المساعد|اخف المساعد|اخف نافذه المساعد)/.test(n)){stop();close();show(raw,'أغلقت نافذة المساعد وأوقفت الاستماع.');return}
 if(/(ارجع للقسم السابق|عد الى القسم السابق|ارجع للقسم اللي قبله|القسم السابق)/.test(n)){const target=previousSection||'home';busy=true;const ok=await go(target,target!=='television');busy=false;say(ok?'عدت إلى القسم السابق.':'لم أتمكن من العودة إلى القسم السابق.');return}
 if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await findTelevisionChannel(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
