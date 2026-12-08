@@ -263,8 +263,7 @@ const quality=n.match(/(?:الجوده|الجودة)\s*(\d{3,4})/);
 if(quality){const sel=$('stv2-quality');if(sel){const opt=[...sel.options].find(o=>N(o.textContent).includes(quality[1])||o.value===quality[1]);if(opt){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));return 'تم اختيار الجودة '+quality[1]+' عند توفرها.'}return 'هذه الجودة غير متاحة لهذا البث.'}}
 if(/(اضف|أضف|احفظ|حفظ).*(للمفضله|للمفضلة)/.test(n)||/(المفضله|المفضلة).*(اضف|أضف|احفظ)/.test(n)){
 const button=$('stv2-favorite-current');
-if(!video?.currentSrc&&!video?.src)return 'لا توجد قناة قيد التشغيل لإضافتها للمفضلة.';
-if(!button||button.disabled)return 'زر المفضلة غير جاهز؛ شغّل القناة ثم أعد المحاولة.';
+if(!button||button.disabled)return 'لا توجد قناة محددة لإضافتها للمفضلة؛ شغّل قناة أولاً.';
 const wasSaved=button.textContent.includes('إزالة');button.click();
 return wasSaved?'تمت إزالة القناة من المفضلة.':'تم حفظ القناة الحالية في المفضلة.';
 }
@@ -273,7 +272,7 @@ return null;
 }
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
-if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: كم سعر السكر أو الدولار أو الذهب، ما حالة الطقس، اقرأ الأخبار والمباريات والتنبيهات، احسب 25 ضرب 4، ابحث عن مستشفى، شغّل قناة العربية، انتقل للقناة التالية، أو افتح أي قسم.');return}
+if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: شغّل قناة العربية، القناة التالية أو السابقة، أضف القناة الحالية للمفضلة، افتح المفضلة، دليل البرامج، نافذة عائمة، ملء الشاشة، أعد المحاولة، أو اسأل عن الأسعار والطقس والأخبار.');return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
