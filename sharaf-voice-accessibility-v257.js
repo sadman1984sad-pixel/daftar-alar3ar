@@ -143,7 +143,7 @@ await go('calc');const expr=q.replace(/(احسب لي|احسب|كم يساوي|�
 const input=$('calcExpr');if(!input)return 'فتحت الحاسبة لكن خانة العملية غير جاهزة.';
 if(!/[0-9٠-٩]/.test(expr))return 'قل العملية بالأرقام، مثل: احسب 25 ضرب 4 زائد 10.';
 input.value=expr.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9+*/().% -]/g,'');
-$('calc [data-calc="equals"]')?.click();await wait(120);return 'نتيجة العملية: '+(input.value||'لم أتمكن من حساب العملية.');
+document.querySelector('#calc [data-calc="equals"]')?.click();await wait(120);return 'نتيجة العملية: '+(input.value||'لم أتمكن من حساب العملية.');
 }
 async function educationCommand(q){
 await go('education');const input=$('studyQuestion'),btn=$('studySolve');if(!input||!btn)return 'قسم التعليم مفتوح لكن أداة حل السؤال غير جاهزة.';
