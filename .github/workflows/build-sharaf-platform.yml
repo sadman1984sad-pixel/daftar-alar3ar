@@ -35,9 +35,9 @@ jobs:
         run: |
           grep -q 'sharaf-header-clean-v245.css?v=245' index.html
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
-          grep -q 'sharaf-platform-v259-1' service-worker.js
+          grep -q 'sharaf-platform-v260-1' service-worker.js
           grep -q 'sharaf-voice-accessibility-v257.js?v=260' index.html
-          grep -q 'sharaf-voice-accessibility-v257.js?v=259' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v257.js?v=260' service-worker.js
           grep -q 'sharaf-smart-services-v255.css?v=255' index.html
           grep -q 'sharaf-smart-services-v255.js?v=255' index.html
           grep -q 'sharaf-smart-services-v255.css?v=255' service-worker.js
