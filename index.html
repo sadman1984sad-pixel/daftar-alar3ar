@@ -4385,7 +4385,8 @@ function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.vis
  scheduleAfterFirstPaint(()=>refreshMetals(),1800);
  scheduleAfterFirstPaint(()=>refreshPrayerTimes(),2700);
  scheduleAfterFirstPaint(async()=>{try{await saveAutomaticSafetySnapshot();$('backupMsg').textContent='تم حفظ لقطة أمان تلقائية محلياً. يُنصح بتنزيل نسخة JSON والاحتفاظ بها خارج الهاتف.'}catch(snapshotError){$('backupMsg').textContent='تعذر إنشاء لقطة الأمان التلقائية: '+snapshotError.message}},4500);
- setInterval(()=>{if(document.visibilityState==='visible'){refreshRates()}},5*60*1000);\n setInterval(()=>{if(document.visibilityState==='visible'){refreshMetals();refreshPrayerTimes()}},60*60*1000);
+ setInterval(()=>{if(document.visibilityState==='visible'){refreshRates()}},5*60*1000);
+ setInterval(()=>{if(document.visibilityState==='visible'){refreshMetals();refreshPrayerTimes()}},60*60*1000);
  }catch(e){alert('تعذر فتح قاعدة البيانات في هذا المتصفح. يرجى استخدام Chrome حديث.')}})();
 
 // SHARAF v46 — guided assistant and step-by-step learning workspace.
