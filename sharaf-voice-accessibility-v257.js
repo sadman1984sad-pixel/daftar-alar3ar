@@ -1,9 +1,9 @@
-/* Sharaf Voice Accessibility v264 — hide modal on TV and select exact catalog channel IDs */
+/* Sharaf Voice Accessibility v265 — expanded natural-language control across Sharaf sections */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let onlineLang='ar-SA';
-const aliases={'الرئيسية':'home','الصفحة الرئيسية':'home','الاسعار':'products','قسم الاسعار':'products','افتح الاسعار':'products','افتح قسم الاسعار':'products','الاسعار والمواد':'products','اسعار المواد':'products','قائمة الاسعار':'products','سعر الصرف':'rates','الدولار':'rates','التلفزيون':'television','تلفزيون شرف':'television','التلفاز':'television','القنوات':'television','الراديو':'radio','الاذاعة':'radio','الطقس':'weather','حالة الطقس':'weather','الاخبار':'news','الرياضة':'matches','المباريات':'matches','مساعد شرف':'assistant','المساعد':'assistant','التنبيهات':'notifications','مركز التنبيهات':'notifications','دليل شرف':'services','الدليل':'services','الطوارئ':'emergency','الحاسبة':'calc','التعليم':'education','التقويم':'wisdom','النسخ الاحتياطي':'backup','الاتصالات':'telecom','الاقمار الصناعية':'satellite','التسوق':'shopping','وصفاتي':'recipes','الزراعة':'planting','الحيوانات':'livestock','العقارات':'realestate','الوظائف':'jobs','السفر':'transport','المواصلات':'transport','التكنولوجيا':'technology','الموسوعة':'knowledge','التاريخ':'humanhistory','الشعر':'poetry'};
+const aliases={'الرئيسية':'home','الصفحة الرئيسية':'home','الاسعار':'products','اسعار المواد':'products','قائمة المواد':'products','قسم الاسعار':'products','افتح الاسعار':'products','افتح قسم الاسعار':'products','الاسعار والمواد':'products','اسعار المواد':'products','قائمة الاسعار':'products','سعر الصرف':'rates','اسعار الصرف':'rates','سعر الدولار':'rates','الدولار':'rates','الذهب':'rates','الفضة':'rates','المعادن':'rates','المحروقات':'rates','التلفزيون':'television','تلفزيون شرف':'television','التلفاز':'television','القنوات':'television','الراديو':'radio','الاذاعة':'radio','الطقس':'weather','حالة الطقس':'weather','الجو':'weather','توقعات الطقس':'weather','الاخبار':'news','اخر الاخبار':'news','الرياضة':'matches','جدول المباريات':'matches','المباريات':'matches','مساعد شرف':'assistant','المساعد':'assistant','التنبيهات':'notifications','الاشعارات':'notifications','مركز التنبيهات':'notifications','دليل شرف':'services','الدليل':'services','الخدمات':'services','خدمات حمص':'services','الطوارئ':'emergency','الاسعاف':'emergency','المشافي':'emergency','المستشفيات':'emergency','الصيدليات':'emergency','الحاسبة':'calc','احسب':'calc','التعليم':'education','التقويم':'wisdom','التاريخ الهجري':'wisdom','التقويم الهجري':'wisdom','النسخ الاحتياطي':'backup','الاتصالات':'telecom','الاقمار الصناعية':'satellite','التسوق':'shopping','قائمة المشتريات':'shopping','المشتريات':'shopping','وصفاتي':'recipes','الزراعة':'planting','الحيوانات':'livestock','العقارات':'realestate','الوظائف':'jobs','السفر':'transport','المواصلات':'transport','التكنولوجيا':'technology','الموسوعة':'knowledge','التاريخ':'humanhistory','الشعر':'poetry'};
 let rec=null,active=false,busy=false,restart=null,hands=true,voiceReply=true,muted=false,lastReply='';
 const panel=document.createElement('section');panel.id='sharafVoicePanel';panel.dir='rtl';panel.lang='ar';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-labelledby','sv257Title');
 panel.innerHTML='<header class="sv257-head"><div><strong id="sv257Title">مساعد شرف الصوتي</strong><small>تحكم صوتي شامل وإمكانية الوصول</small></div><button id="sv257Close" aria-label="إغلاق">×</button></header><p id="sv257Status" role="status" aria-live="polite">اضغط ابدأ الاستماع واسمح بالميكروفون.</p><div class="sv257-box"><small>ما فهمه شرف</small><div id="sv257Heard">لم يصدر أمر بعد</div></div><div class="sv257-box"><small>النتيجة</small><div id="sv257Reply">قل: افتح الأسعار، شغّل قناة العربية، اقرأ الصفحة، كبّر الخط.</div></div><div class="sv257-actions"><button id="sv257Start" class="sv257-primary">🎙 ابدأ الاستماع عبر الإنترنت</button><button id="sv257Install">فحص الاتصال والتعرف الصوتي</button><button id="sv257Stop">إيقاف الاستماع</button><button id="sv257Repeat">🔊 أعد الرد</button></div><div class="sv257-options"><label><input id="sv257Hands" type="checkbox" checked> الاستماع مجدداً بعد كل أمر</label><label><input id="sv257Speak" type="checkbox" checked> الرد بصوت مسموع</label></div><small>يعمل التعرف الصوتي عبر الإنترنت ويتطلب اتصالاً مستقراً. قد تتم معالجة الصوت بواسطة خدمة التعرف التي يوفرها المتصفح. اسمح بإذن الميكروفون عند الطلب.</small>';
@@ -173,11 +173,59 @@ const statusText=$('stv2-player-status')?.textContent?.trim()||'لم تصل صو
 return 'تم اختيار قناة '+label+' لكن لم أتحقق من بدء الصورة. حالة المشغل: '+statusText;
 }
 async function radioCommand(q){const name=q.replace(/(شغل|افتح|اذاعه|محطه|الراديو|على|من فضلك|لو سمحت)/g,' ').trim();await go('radio');await wait(650);if(!navigator.onLine)return 'فتحت قسم الراديو. محطات الإنترنت تحتاج اتصالاً؛ الراديو الأرضي FM يعتمد على عتاد الهاتف ولا تتحكم به صفحة الويب عادةً.';const input=$('radioSearch'),button=$('radioSearchButton');if(!input||!button)return 'قسم الراديو لم يجهز بعد.';input.value=name;button.click();await wait(1500);const cards=[...($('radioStationList')?.querySelectorAll('[data-radio-play]')||[])];const card=cards.find(b=>N(b.closest('.sr-station-card,.sr-station')?.innerText||b.parentElement?.innerText||'').includes(N(name)))||(cards.length===1?cards[0]:null);if(!card)return 'لم أجد محطة إذاعية باسم '+name+'. جرّب اسماً أقصر.';const label=card.closest('.sr-station-card,.sr-station')?.innerText?.split('\n')[0]||name;card.click();return 'طلبت تشغيل إذاعة '+label+'. إذا لم يبدأ الصوت فقد يكون رابط المحطة متوقفاً.'}
+async function readPanel(id,selectors,label,refreshId){
+await go(id);
+if(refreshId&&$(refreshId)){ $(refreshId).click(); await wait(900); }
+else await wait(350);
+const parts=selectors.map(sel=>$(sel)?.innerText||$(sel)?.textContent||'').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x&&x.length>2);
+const content=parts.join(' — ').slice(0,1000);
+return content?label+': '+content:'فتحت '+label+' لكن البيانات لم تظهر بعد. تحقق من اتصال الإنترنت ثم أعد الطلب.';
+}
+async function queryRates(q){
+const gold=/(ذهب|الذهب|فضه|فضة|عيار|اونصه|اونصة)/.test(N(q));
+if(gold)return readPanel('rates',['officialMetalsRows','gold21Usd','gold21Syp','gold24Usd','gold18Usd','metalsStatus'],'أسعار الذهب والفضة','refreshOfficialMetals');
+return readPanel('rates',['liveCurrencyRows','parallelBuyRate','parallelSellRate','officialBuyRate','officialSellRate','liveRatesStatus','rateStatus'],'أسعار الصرف','refreshLiveRates');
+}
+async function queryWeather(){return readPanel('weather',['weatherLiveInfo','weatherInfo','weatherAlerts','weatherDayPlan','weatherHourly','weatherAdvice','weatherTomorrow'],'الطقس والنصائح','refreshWeather')}
+async function queryNews(){return readPanel('news',['newsStatus','newsList'],'آخر الأخبار','refreshNews')}
+async function queryMatches(){return readPanel('matches',['matchStatus','matchList'],'المباريات القادمة','refreshMatches')}
+async function queryNotifications(){return readPanel('notifications',['shNotifStatus','shNotifList','s255ReminderStatus','s255ReminderList'],'مركز التنبيهات')}
+async function searchServices(q){
+await go('services');await wait(350);
+const term=q.replace(/(ابحث|عن|في|خدمة|خدمات|دليل|شرف|من فضلك|لو سمحت)/g,' ').trim();
+const input=$('sySearch');if(!input)return 'فتحت دليل شرف لكن مربع البحث غير جاهز.';
+input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));
+await wait(600);
+const result=$('syResults')?.innerText||$('syResultsCount')?.textContent||'';
+return result.trim()?('نتائج دليل الخدمات: '+result.replace(/\s+/g,' ').slice(0,700)):'أدخلت '+term+' في دليل الخدمات. لم تظهر نتائج بعد.';
+}
+async function calculate(q){
+const text=N(q).replace(/زائد|جمع/g,'+').replace(/ناقص|طرح/g,'-').replace(/ضرب|مضروب في|×/g,'*').replace(/قسمة على|تقسيم على|على/g,'/');
+const m=text.match(/(-?\d+(?:[.,]\d+)?)\s*([+*/-])\s*(-?\d+(?:[.,]\d+)?)/);
+if(!m){await go('calc');return 'فتحت الحاسبة. قل مثلاً: احسب 125 زائد 75 أو 500 تقسيم 5.'}
+const a=Number(m[1].replace(',','.')),b=Number(m[3].replace(',','.'));
+if(!Number.isFinite(a)||!Number.isFinite(b)||m[2]==='/'&&b===0)return 'تعذر الحساب؛ تحقق من الأرقام ولا يمكن القسمة على صفر.';
+const value=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:a/b;
+await go('calc');
+const expr=$('calcExpr');if(expr){expr.value=m[0];expr.dispatchEvent(new Event('input',{bubbles:true}))}
+return 'نتيجة الحساب: '+value;
+}
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
 if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: افتح الأسعار، كم سعر السكر، افتح الطقس، افتح الراديو، افتح التلفزيون، شغّل قناة العربية، ارفع الصوت، أوقف الفيديو، اقرأ الصفحة، كبّر الخط، أو ارجع للرئيسية.');return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
+if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|صرف|دولار|ذهب|فضه|فضة|ليره)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري)/.test(n)){busy=true;try{say(await queryRates(q))}finally{busy=false;if(active&&hands)restartLater(650)}return}
+if(/(طقس|الجو|الحراره|الحرارة|تمطر|مطر|رياح)/.test(n)){busy=true;try{say(await queryWeather())}finally{busy=false;if(active&&hands)restartLater(650)}return}
+if(/(اخر|آخر|جديد|ملخص|اقرا|اقرأ).*(اخبار|الاخبار)|^(اخبار|الاخبار)$/.test(n)){busy=true;try{say(await queryNews())}finally{busy=false;if(active&&hands)restartLater(650)}return}
+if(/(مباراه|مباراة|مباريات|ماتش|نتيجه|نتائج|جدول).*/.test(n)){busy=true;try{say(await queryMatches())}finally{busy=false;if(active&&hands)restartLater(650)}return}
+if(/(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات)/.test(n)&&/(اقرا|اقرأ|اعرض|ما|شو|افتح|اعطني|عندي)/.test(n)){busy=true;try{say(await queryNotifications())}finally{busy=false;if(active&&hands)restartLater(650)}return}
+if(/(احسب|كم يساوي|ناتج)/.test(n)){say(await calculate(q));return}
+if(/(حدث|تحديث|اعمل تحديث)/.test(n)){const activeId=document.querySelector('main>.panel.active')?.id;const refreshMap={weather:'refreshWeather',news:'refreshNews',matches:'refreshMatches',rates:'refreshLiveRates',products:'voicePriceSearch',television:'stv2-refresh',radio:'radioRefresh'};const btn=$(refreshMap[activeId]);if(btn){btn.click();say('أرسلت طلب تحديث القسم الحالي.');}else say('لا يوجد زر تحديث لهذا القسم.');return}
+if(/(القناه التاليه|القناة التالية|التاليه|التالي)/.test(n)&&$('stv2-next')){$('stv2-next').click();say('انتقلت إلى القناة التالية.');return}
+if(/(القناه السابقه|القناة السابقة|السابقه|السابق)/.test(n)&&$('stv2-prev')){$('stv2-prev').click();say('عدت إلى القناة السابقة.');return}
+if(/(ملء الشاشه|ملء الشاشة|شاشه كامله|شاشة كاملة)/.test(n)&&$('stv2-fullscreen')){$('stv2-fullscreen').click();say('طلبت عرض التلفزيون بملء الشاشة.');return}
+if(/(ابحث|دور لي|فتش عن).*(مشفى|مستشفى|صيدليه|صيدلية|طبيب|اسعاف|خدمه|خدمة)/.test(n)){busy=true;try{say(await searchServices(q))}finally{busy=false;if(active&&hands)restartLater(650)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|ثمن)|^(سعر|ثمن|اسعار)\b/.test(n)){busy=true;try{say(await prices(n))}finally{busy=false;if(active&&hands)restartLater(600)}return}
 if(/(شغل|شغّل|افتح).*(اذاعه|اذاعة|محطه|محطة)/.test(n)){busy=true;try{say(await radioCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(شغل|شغّل|افتح|اعرض).*(قناه|قناة)|قناه العربيه|قناة العربية/.test(n)){busy=true;try{say(await television(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
