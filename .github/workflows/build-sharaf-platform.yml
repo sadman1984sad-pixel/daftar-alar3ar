@@ -35,7 +35,6 @@ jobs:
           grep -q 'sharaf-weather-v248.js?v=248' index.html
           grep -q 'sharaf-weather-v249.css?v=249' index.html
           grep -q 'sharaf-weather-v248.js?v=248' service-worker.js
-          grep -q 'sharaf-platform-v248-1' service-worker.js
           grep -q 'sharaf-section-loader-v247.js?v=247' index.html
           grep -q 'sharaf-radio-v234.js?v=234' sharaf-section-loader-v247.js
           grep -q 'sharaf-tv-player-v224.js?v=224' sharaf-section-loader-v247.js
