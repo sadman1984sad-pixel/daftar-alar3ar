@@ -2383,11 +2383,24 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
     <div class="card notification-center">
       <h2>مركز إشعارات شرف</h2>
       <p class="hint">ستظهر هنا التنبيهات والإعلانات المهمة المتعلقة بخدمات المنصة.</p>
-      <div class="notification-empty">
-        <span aria-hidden="true">🔔</span>
-        <strong>لا توجد إشعارات جديدة</strong>
-        <p class="hint">عندما تتوفر إشعارات داخل المنصة ستجدها هنا.</p>
+      <div class="card" style="margin:14px 0;padding:14px;text-align:right">
+        <h3>🎯 تنبيه سعر الصرف</h3>
+        <p class="hint">أنشئ تنبيهاً محلياً عندما يتجاوز سعر السوق الموازية أو السعر الرسمي قيمة تحددها. يعمل التنبيه عندما تتحدث الأسعار داخل المنصة وعلى هذا الجهاز.</p>
+        <div class="grid2">
+          <div><label for="shNotifRate">مصدر السعر</label><select id="shNotifRate"><option value="parallel">السوق الموازية</option><option value="official">السعر الرسمي</option></select></div>
+          <div><label for="shNotifDirection">شرط التنبيه</label><select id="shNotifDirection"><option value="above">عندما يصبح أعلى من</option><option value="below">عندما يصبح أقل من</option></select></div>
+        </div>
+        <label for="shNotifThreshold">السعر بالليرة السورية</label>
+        <input id="shNotifThreshold" type="number" min="1" step="1" inputmode="numeric" placeholder="مثال: 15000">
+        <button type="button" id="shNotifAdd">حفظ التنبيه</button>
+        <p class="hint" id="shNotifStatus" aria-live="polite">التنبيهات تحفظ على هذا الجهاز فقط.</p>
       </div>
+      <div class="notification-tools" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0">
+        <strong id="shNotifCount" aria-live="polite">سجل التنبيهات</strong>
+        <button type="button" class="secondary" id="shNotifClear">مسح السجل</button>
+      </div>
+      <div id="shNotifRules" class="directory-list" aria-live="polite"></div>
+      <div id="shNotifList" class="directory-list" aria-live="polite"></div>
       <button type="button" class="secondary" data-tab="home">العودة إلى المنصة</button>
     </div>
   </section>
@@ -2484,7 +2497,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   <section id="assistant" class="panel">
     <div class="card">
       <h2>✨ مساعد شرف الذكي</h2>
-      <p class="hint">مساعدك اليومي داخل منصة شرف: يشرح المفاهيم، يساعد في الحسابات، ينظم الأفكار، ويرشدك إلى أقسام المنصة. تعمل أصبح بإمكانه البحث داخل محتوى أقسام المنصة وإرشادك إلى القسم المناسب وفتحه مباشرة. يعمل محلياً دون إرسال محادثاتك إلى خادم خارجي؛ ولا يدّعي أنه نموذج توليدي متصل بالإنترنت.</p>
+      <p class="hint">مساعدك اليومي داخل منصة شرف: يشرح المفاهيم، يساعد في الحسابات، ينظم الأفكار، ويرشدك إلى أقسام المنصة. يمكنه البحث داخل محتوى أقسام المنصة وإرشادك إلى القسم المناسب وفتحه مباشرة. يعمل محلياً دون إرسال محادثاتك إلى خادم خارجي؛ ولا يدّعي أنه نموذج توليدي متصل بالإنترنت.</p>
       <div class="assistant-capabilities"><span>🔎 بحث في أقسام المنصة</span><span>🧭 فتح القسم المناسب مباشرة</span><span>🧮 حل مسائل وحسابات مدعومة</span><span>📚 استرجاع معلومات المنصة</span><span>✍️ مساعدة في الصياغة والتنظيم</span></div>
       <div class="assistant-toolbar"><select id="assistantMode" aria-label="نوع المساعدة"><option value="auto">تحديد نوع المساعدة تلقائياً</option><option value="explain">شرح وتبسيط</option><option value="solve">حل مسألة</option><option value="write">كتابة وصياغة</option><option value="summarize">تلخيص وتنظيم</option></select><select id="assistantLevel" aria-label="مستوى الشرح"><option value="simple">شرح مبسط</option><option value="school">مستوى مدرسي</option><option value="advanced">شرح متقدم</option></select></div>
       <div class="assistant-chips"><button type="button" data-prompt="ابحث عن وصفات الكبسة في وصفاتي">🍲 وصفاتي</button><button type="button" data-prompt="ما مواعيد زراعة القمح؟">🌱 الزراعة</button><button type="button" data-prompt="أريد نصائح تربية الدواجن">🐓 تربية الحيوانات</button><button type="button" data-prompt="أريد باقات سيريتل وأكوادها">📡 الاتصالات</button><button type="button" data-prompt="كيف أضيف مادة وسعرها؟">🛒 الأسعار</button><button type="button" data-prompt="أريد تحويل عملة وحساب نسبة مئوية">💱 العملات والحساب</button><button type="button" data-prompt="ساعدني في مسألة رياضيات">🎓 التعليم</button><button type="button" data-prompt="كيف أستخدم منصة شرف؟">🧭 دليل المنصة</button></div>
@@ -5066,7 +5079,8 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const tc=$v('techCategory'),tm=$v('techModel');tc?.addEventListener('change',()=>{tm.innerHTML='<option value="">اختر المنتج...</option>';(tech[tc.value]||[]).forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0];tm.append(o)});$v('techDetails').textContent='اختر جهازاً لعرض معلوماته.'});tm?.addEventListener('change',()=>{const x=(tech[tc.value]||[]).find(z=>z[0]===tm.value);$v('techDetails').textContent=x?x[1]+'. '+x[2]:'اختر جهازاً.'});
  $v('saveTechPrice')?.addEventListener('click',()=>{if(!tm.value||!$v('techSource').value.trim()){ $v('techMsg').textContent='اختر جهازاً وأدخل المصدر وتاريخ التحقق.';return;}add('tech',{title:tm.value,text:'السعر: '+($v('techPrice').value||'غير مدخل')+' دولار؛ المصدر: '+$v('techSource').value});$v('techMsg').textContent='تم حفظ السعر محلياً.';render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.')});render('techRecords','tech','لا توجد أسعار أجهزة مسجلة.');
  $v('addShopOffer')?.addEventListener('click',()=>{if(!$v('shopProduct').value.trim()||!$v('shopStore').value.trim()||!$v('shopPrice').value){return alert('أدخل المنتج والمتجر والسعر.')}add('offers',{title:$v('shopProduct').value,text:$v('shopStore').value+' — '+$v('shopPrice').value+' '+$v('shopCurrency').value});render('shopOffers','offers','لا توجد عروض مسجلة.')});render('shopOffers','offers','لا توجد عروض مسجلة.');
- const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul>\n</body></html>');w.document.close();w.onload=()=>w.print()});
+ const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul>\n<script src="./sharaf-notifications-v254.js?v=254" defer></script>
+</body></html>');w.document.close();w.onload=()=>w.print()});
 (()=>{'use strict';const root=document.getElementById('religionKnowledgeLibrary');if(!root)return;
 const D={
 texts:[
