@@ -1,4 +1,4 @@
-/* Sharaf Voice Accessibility v262 — robust Arabic command routing */
+/* Sharaf Voice Accessibility v263 — persistent voice overlay and verified TV playback */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -82,14 +82,92 @@ let best=null,score=0;
 for(const x of items()){if(!x.n)continue;let v=n===x.n?120:n.includes(x.n)?90:x.n.includes(n)?70:0;for(const w of x.n.split(' '))if(w.length>2&&n.includes(w))v+=8;if(v>score){score=v;best=x.id}}
 return score>=20?best:null;
 }
+function keepPanelVisible(){
+if(!panel.isConnected)document.body.append(panel);
+panel.hidden=false;
+panel.style.setProperty('display','block','important');
+panel.style.setProperty('visibility','visible','important');
+panel.style.setProperty('z-index','2147483000','important');
+launch.setAttribute('aria-expanded','true');
+}
 async function go(id){
-const current=document.querySelector('main>.panel.active');if(current?.id===id)return true;
-if(typeof window.showSharafPanel==='function'){const result=window.showSharafPanel(id);if(result===false&&document.querySelector('main>.panel.active')?.id!==id)return false}
-else{const b=document.querySelector('button[data-tab="'+CSS.escape(id)+'"]');if(!b)return false;b.click()}
-await wait(650);return !!document.querySelector('main>.panel#'+CSS.escape(id)+'.active');
+const current=document.querySelector('main>.panel.active');
+if(current?.id!==id){
+if(typeof window.showSharafPanel==='function'){
+const result=await window.showSharafPanel(id);
+if(result===false&&document.querySelector('main>.panel.active')?.id!==id)return false;
+}else{
+const b=document.querySelector('button[data-tab="'+CSS.escape(id)+'"]');
+if(!b)return false;b.click();
+}
+await wait(700);
+}
+const opened=!!document.querySelector('main>.panel#'+CSS.escape(id)+'.active');
+keepPanelVisible();
+return opened;
 }
 async function prices(q){const material=q.replace(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|من فضلك|لو سمحت|سعر|اسعار|السعر|ثمن|كيلو|الكيلو|اليوم|الان|مادة|المادة)/g,' ').replace(/\s+/g,' ').trim();await go('products');const input=$('voicePriceQuery'),btn=$('voicePriceSearch');if(!input||!btn)return 'وصلت إلى قسم الأسعار لكن أداة البحث غير جاهزة.';input.value=material;btn.click();await wait(300);const r=$('voicePriceResults')?.innerText?.trim()||$('voicePriceStatus')?.textContent||'';if(!r||N(r).includes('لم اعثر'))return 'لم أجد '+material+' في قائمة المواد المحفوظة، ولم أخترع سعراً.';return 'نتيجة '+material+': '+r.replace(/\s+/g,' ').slice(0,520)}
-async function television(q){const known=['العربية الحدث','الجزيرة مباشر','سكاي نيوز عربية','فرانس 24 العربية','دي دبليو عربية','بي بي سي عربي','فرانس 24','سكاي نيوز','دي دبليو','بي بي سي','الجزيرة','العربية'];const name=known.find(x=>N(q).includes(N(x)))||q.replace(/(شغل|شغّل|شغلي|افتح|القناة|قناة|على|من فضلك|لو سمحت)/g,' ').trim();await go('television');await wait(850);if(!navigator.onLine)return 'فتحت قسم التلفزيون. تشغيل القنوات الحية يحتاج اتصالاً بالإنترنت؛ يمكن تشغيل فيديو محفوظ محلياً إن وجد.';const root=$('sharafTelevisionMount');if(!root)return 'قسم التلفزيون لم يجهز بعد.';root.querySelector('[data-satellite="world"]')?.click();await wait(300);const input=$('stv2-search');if(!input)return 'مشغل التلفزيون لم يكتمل تحميله.';input.value=name;input.dispatchEvent(new Event('input',{bubbles:true}));await wait(500);const buttons=[...($('stv2-channel-list')?.querySelectorAll('[data-play]')||[])];const target=buttons.find(b=>N(b.closest('[data-channel-card]')?.innerText||b.innerText).includes(N(name)))||(buttons.length===1?buttons[0]:null);if(!target)return 'لم أجد قناة بث قابلة للتشغيل باسم '+name+'. ربما هي تردد فقط أو أن رابط البث غير متاح.';const label=target.closest('[data-channel-card]')?.innerText?.split('\n')[0]||name;target.click();return 'طلبت تشغيل قناة '+label+'. إذا لم يبدأ البث فقد يكون مصدر القناة متوقفاً.'}
+async function television(q){
+const normalized=N(q);
+const known=[
+{name:'العربية الحدث',search:'Al Hadath'},
+{name:'الجزيرة مباشر',search:'Al Jazeera Mubasher'},
+{name:'سكاي نيوز عربية',search:'Sky News Arabia'},
+{name:'فرانس 24 العربية',search:'France 24 Arabic'},
+{name:'دي دبليو عربية',search:'DW Arabic'},
+{name:'بي بي سي عربي',search:'BBC Arabic'},
+{name:'فرانس 24',search:'France 24'},
+{name:'سكاي نيوز',search:'Sky News'},
+{name:'دي دبليو',search:'DW Arabic'},
+{name:'بي بي سي',search:'BBC Arabic'},
+{name:'الجزيرة',search:'Al Jazeera'},
+{name:'العربية',search:'Alarabiya'}
+];
+const selected=known.find(x=>normalized.includes(N(x.name))||N(x.name).includes(normalized));
+const name=selected?.search||q.replace(/(شغل|شغ ل|افتح|القناه|قناه|على|من فضلك|لو سمحت)/g,' ').trim();
+if(!navigator.onLine)return 'يلزم اتصال بالإنترنت لتشغيل القنوات الحية.';
+await go('television');
+if(typeof window.sharafLoadSectionAssets==='function')await window.sharafLoadSectionAssets('television');
+await wait(350);
+const root=$('sharafTelevisionMount');
+if(!root)return 'قسم التلفزيون لم يجهز بعد.';
+const satellite=selected?.name==='العربية'?root.querySelector('[data-satellite="nilesat"]'):root.querySelector('[data-satellite="world"]');
+satellite?.click();
+await wait(250);
+const input=$('stv2-search');
+if(!input)return 'مشغل التلفزيون لم يكتمل تحميله.';
+input.value=name;
+input.dispatchEvent(new Event('input',{bubbles:true}));
+await wait(500);
+const buttons=[...(root.querySelector('#stv2-channel-list')?.querySelectorAll('button[data-play]')||[])];
+const target=buttons.find(b=>{
+const card=b.closest('[data-channel-card]');
+const hay=N((card?.innerText||'')+' '+(card?.dataset.channelCard||''));
+return hay.includes(N(name))||(selected?.name==='العربية'&&(/alarabiya|العربيه/.test(hay)));
+});
+if(!target)return 'لم أجد قناة '+(selected?.name||name)+' ضمن القنوات التي تم تحميلها. اضغط تحديث في مكتبة القنوات ثم أعد المحاولة.';
+const card=target.closest('[data-channel-card]');
+const label=card?.querySelector('.stv2-channel-info strong')?.textContent?.trim()||selected?.name||name;
+target.click();
+keepPanelVisible();
+const video=$('stv2-video');
+const deadline=Date.now()+22000;
+while(Date.now()<deadline){
+await wait(500);
+if(video&&!video.paused&&video.readyState>=2&&video.videoWidth>0&&video.currentTime>0.1){
+keepPanelVisible();
+return 'بدأ تشغيل قناة '+label+' وظهرت صورة البث داخل تلفزيون شرف.';
+}
+const statusText=$('stv2-player-status')?.textContent||'';
+if(/لن نعد القناة عاملة|تعذر تشغيل|لم يكتمل تشغيل المصدر/.test(statusText)){
+keepPanelVisible();
+return 'تعذر تشغيل قناة '+label+'. '+statusText;
+}
+}
+const statusText=$('stv2-player-status')?.textContent?.trim()||'لم تصل صورة البث بعد.';
+keepPanelVisible();
+return 'تم اختيار قناة '+label+' لكن لم أتحقق من بدء الصورة والصوت. حالة المشغل: '+statusText;
+}
 async function radioCommand(q){const name=q.replace(/(شغل|افتح|اذاعه|محطه|الراديو|على|من فضلك|لو سمحت)/g,' ').trim();await go('radio');await wait(650);if(!navigator.onLine)return 'فتحت قسم الراديو. محطات الإنترنت تحتاج اتصالاً؛ الراديو الأرضي FM يعتمد على عتاد الهاتف ولا تتحكم به صفحة الويب عادةً.';const input=$('radioSearch'),button=$('radioSearchButton');if(!input||!button)return 'قسم الراديو لم يجهز بعد.';input.value=name;button.click();await wait(1500);const cards=[...($('radioStationList')?.querySelectorAll('[data-radio-play]')||[])];const card=cards.find(b=>N(b.closest('.sr-station-card,.sr-station')?.innerText||b.parentElement?.innerText||'').includes(N(name)))||(cards.length===1?cards[0]:null);if(!card)return 'لم أجد محطة إذاعية باسم '+name+'. جرّب اسماً أقصر.';const label=card.closest('.sr-station-card,.sr-station')?.innerText?.split('\n')[0]||name;card.click();return 'طلبت تشغيل إذاعة '+label+'. إذا لم يبدأ الصوت فقد يكون رابط المحطة متوقفاً.'}
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
