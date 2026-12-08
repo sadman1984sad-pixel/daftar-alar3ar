@@ -2989,7 +2989,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
     </div>
     <div class="card">
       <h2>التحديث التلقائي</h2>
-      <p class="hint">يجلب التطبيق أسعار السوق والنشرة الرسمية من LiraScope أولاً، ثم يستخدم Liraty كمصدر احتياطي مستقل عند تعذر أحدهما. إذا تعذر المصدران يحتفظ بآخر قراءة موثقة ويبيّن أنها محفوظة وليست مباشرة. تحديث تلقائي كل ساعة؛ سعر Liraty المتاح هنا لدمشق وليس تسعيراً خاصاً بحمص.</p>
+      <p class="hint">يتصل التطبيق بـ LiraScope أولاً بمهلة 8 ثوانٍ؛ إذا تأخر ينتقل تلقائياً إلى Liraty، مع نقطة منفصلة للنشرة الرسمية عند الحاجة. إذا تعذرت المصادر يحتفظ بآخر قراءة موثقة ويبيّن أنها محفوظة وليست مباشرة. تحديث تلقائي كل ساعة؛ سعر Liraty الاحتياطي هنا لدمشق وليس تسعيراً خاصاً بحمص.</p>
       <button class="secondary" id="refreshInfo">تحديث سعر الصرف الآن</button>
       <div class="hint" id="networkState">لم يتم التحديث بعد.</div>
     </div>
@@ -3392,7 +3392,17 @@ $('calculationRateSide').onchange=async()=>{settings.calculationRateSide=$('calc
 const LIRASCOPE_RATES_URL='https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
 const CURRENCY_NAMES={USD:'الدولار الأمريكي',EUR:'اليورو',GBP:'الجنيه الإسترليني',JPY:'الين الياباني',CNY:'اليوان الصيني',TRY:'الليرة التركية',SAR:'الريال السعودي',QAR:'الريال القطري',AED:'الدرهم الإماراتي',KWD:'الدينار الكويتي',BHD:'الدينار البحريني',OMR:'الريال العُماني',JOD:'الدينار الأردني',EGP:'الجنيه المصري',CHF:'الفرنك السويسري',CAD:'الدولار الكندي',DKK:'الكرونة الدنماركية',SEK:'الكرونة السويدية',NOK:'الكرونة النرويجية',AUD:'الدولار الأسترالي',RUB:'الروبل الروسي',IQD:'الدينار العراقي',BRL:'الريال البرازيلي',DZD:'الدينار الجزائري',LYD:'الدينار الليبي',MAD:'الدرهم المغربي',MYR:'الرينغيت الماليزي',NZD:'الدولار النيوزيلندي',SGD:'الدولار السنغافوري',TND:'الدينار التونسي',ZAR:'الراند الجنوب أفريقي'};
 const CURRENCY_CACHE_KEY='sharaf_lirascope_rates_v91';
-async function fetchLiraScopeRates(){const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store'});if(!response.ok)throw new Error('LiraScope HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');return data}
+async function fetchLiraScopeRates(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ try{
+  const response=await fetch(LIRASCOPE_RATES_URL,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('LiraScope HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.cbsRates)||(!Array.isArray(data.marketRates)&&!Array.isArray(data.effectiveRates)))throw new Error('تنسيق بيانات العملات غير مكتمل');
+  return data;
+ }catch(e){if(e.name==='AbortError')throw new Error('انتهت مهلة LiraScope بعد 8 ثوانٍ');throw e}
+ finally{clearTimeout(timer)}
+}
 function currencyMid(x){const m=Number(x?.mid);if(m>0)return m;const b=Number(x?.buy),s=Number(x?.sell);return b>0&&s>0?(b+s)/2:0}
 function moneyPair(x){if(!x)return '—';const b=Number(x.buy),s=Number(x.sell);if(!(b>0)&&!(s>0))return '—';const nb=b>0?b:s,ns=s>0?s:b;return `${fmt(nb,3)} / ${fmt(ns,3)} جديدة<br><small>${fmt(nb*100,0)} / ${fmt(ns*100,0)} قديمة</small>`}
 function renderCurrencyRates(data,fromCache=false){const body=$('liveCurrencyRows');if(!body)return;const official=Array.isArray(data.cbsRates)?data.cbsRates:[],market=Array.isArray(data.marketRates)?data.marketRates:(data.effectiveRates||[]);const codes=[...new Set([...official,...market].map(x=>x.currency).filter(Boolean))];const ordered=Object.keys(CURRENCY_NAMES).filter(c=>codes.includes(c)).concat(codes.filter(c=>!CURRENCY_NAMES[c]));if(!ordered.length){body.innerHTML='<tr><td colspan="3">لا توجد أسعار عملات متاحة من المصدر.</td></tr>';return}body.innerHTML=ordered.map(code=>{const o=official.find(x=>x.currency===code),m=market.find(x=>x.currency===code);return `<tr><td><b>${CURRENCY_NAMES[code]||code}</b><br><small>${code}</small></td><td>${moneyPair(o)}</td><td>${moneyPair(m)}</td></tr>`}).join('');const stamps=[...official,...market].map(x=>x.timestampUtc).filter(Boolean).sort();const stamp=stamps.at(-1)||data.timestampUtc||'';const status=$('liveRatesStatus');if(status)status.textContent=(fromCache?'آخر بيانات محفوظة':'تم تحديث أسعار العملات')+(stamp?' — '+new Date(stamp).toLocaleString('ar-SY'):'')+' — الأسعار بالليرة الجديدة والقديمة. السوق الموازي مرجع عام وليس تسعيراً موثقاً لحمص حصراً.'}
@@ -5144,26 +5154,38 @@ root.querySelectorAll('[data-v130-tab]').forEach(b=>b.addEventListener('click',(
 // Sharaf Weather v240 is loaded as a focused module at the end of the document.\n// Exchange rate aggregator: imported values remain pending until user presses Save Rates.
  async function fetchLiratyRates(){
  const url='https://liraty.com/api/v1/latest?city=damascus';
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
  try{
   const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('Liraty HTTP '+response.status);
-  const data=await response.json();
-  const stamp=data.updated_at;
+  if(!response.ok)throw new Error('Liraty latest HTTP '+response.status);
+  const data=await response.json(),stamp=data.updated_at;
   if(!stamp||!Number.isFinite(Date.parse(stamp)))throw new Error('Liraty: وقت التحديث غير صالح');
   const marketRates=(Array.isArray(data.rates)?data.rates:[]).filter(x=>x.code&&Number(x.buy)>0&&Number(x.sell)>0).map(x=>({currency:x.code,buy:Number(x.buy),sell:Number(x.sell),mid:(Number(x.buy)+Number(x.sell))/2,timestampUtc:stamp,source:'Liraty'}));
   if(!marketRates.some(x=>x.currency==='USD'))throw new Error('Liraty: سعر الدولار غير متاح');
   const official=data.official&&Number(data.official.buy)>0&&Number(data.official.sell)>0?{currency:'USD',buy:Number(data.official.buy),sell:Number(data.official.sell),mid:(Number(data.official.buy)+Number(data.official.sell))/2,timestampUtc:data.official.updated_at||stamp,source:'Liraty / النشرة الرسمية'}:null;
   return {cbsRates:official?[official]:[],marketRates,timestampUtc:stamp,source:'Liraty',city:data.city||'damascus'};
- }finally{clearTimeout(timer)}
+ }catch(e){if(e.name==='AbortError')throw new Error('انتهت مهلة Liraty بعد 10 ثوانٍ');throw e}
+ finally{clearTimeout(timer)}
+}
+async function fetchLiratyOfficialRate(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ try{
+  const response=await fetch('https://liraty.com/api/v1/official',{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Liraty official HTTP '+response.status);
+  const data=await response.json();
+  if(data.code!=='USD'||!(Number(data.buy)>0)||!(Number(data.sell)>0)||!data.updated_at||!Number.isFinite(Date.parse(data.updated_at)))throw new Error('بيانات النشرة الرسمية غير مكتملة');
+  return {currency:'USD',buy:Number(data.buy),sell:Number(data.sell),mid:(Number(data.buy)+Number(data.sell))/2,timestampUtc:data.updated_at,source:'Liraty / النشرة الرسمية'};
+ }catch(e){if(e.name==='AbortError')throw new Error('انتهت مهلة النشرة الرسمية');throw e}
+ finally{clearTimeout(timer)}
 }
 
 async function refreshLiveRates(){
- const status=$('liveRatesStatus'),btn=$('refreshLiveRates');if(!status)return;
- status.textContent='جارٍ جلب أسعار الصرف من المصادر المتاحة…';if(btn)btn.disabled=true;
+ const status=$('liveRatesStatus'),net=$('networkState'),btn=$('refreshLiveRates');if(!status)return;
+ const message='جارٍ الاتصال بـ LiraScope؛ إذا لم يستجب خلال 8 ثوانٍ سينتقل التطبيق تلقائياً إلى Liraty…';
+ status.textContent=message;if(net)net.textContent=message;if(btn)btn.disabled=true;
  const cached=loadCurrencyCache();
  try{
-  let apiData=null,liraError=null,market=null,official=null,marketSource='',officialSource='';
+  let apiData=null,liraError=null,market=null,official=null,marketSource='',officialSource='',liraty=null,liratyError=null,officialError=null;
   const validRate=x=>Number(x?.buy)>0&&Number(x?.sell)>0;
   const freshRate=x=>{const t=Date.parse(x?.timestampUtc||'');return validRate(x)&&Number.isFinite(t)&&Date.now()-t>=-5*60*1000&&Date.now()-t<=48*60*60*1000};
   try{
@@ -5173,7 +5195,6 @@ async function refreshLiveRates(){
    if(market)marketSource='LiraScope';
    if(official)officialSource='LiraScope / مصرف سورية المركزي';
   }catch(e){liraError=e}
-  let liraty=null,liratyError=null;
   if(!market||!official){
    try{liraty=await fetchLiratyRates()}catch(e){liratyError=e}
    if(!market&&liraty){
@@ -5181,22 +5202,27 @@ async function refreshLiveRates(){
     if(market)marketSource='Liraty — دمشق';
    }
    if(!official&&liraty){
-    const candidate=(liraty.cbsRates||[]).find(x=>x.currency==='USD'&&validRate(x));
-    if(candidate){official=candidate;officialSource='Liraty / النشرة الرسمية'}
+    official=(liraty.cbsRates||[]).find(x=>x.currency==='USD'&&validRate(x));
+    if(official)officialSource='Liraty / النشرة الرسمية';
    }
+  }
+  if(!official){
+   try{official=await fetchLiratyOfficialRate();officialSource='Liraty / النشرة الرسمية'}
+   catch(e){officialError=e}
   }
   const cachedMarket=(cached?.marketRates||cached?.effectiveRates||[]).find(x=>x.currency==='USD'&&validRate(x));
   const cachedOfficial=(cached?.cbsRates||[]).find(x=>x.currency==='USD'&&validRate(x));
   const sourceMarket=market||cachedMarket;
-  if(!sourceMarket)throw new Error('تعذر جلب سعر سوق صالح من LiraScope وLiraty'+(liraError?' — '+liraError.message:'')+(liratyError?' — '+liratyError.message:''));
+  if(!sourceMarket)throw new Error('تعذر جلب سعر سوق صالح. LiraScope: '+(liraError?.message||'لا توجد قراءة حديثة')+'؛ Liraty: '+(liratyError?.message||'لا توجد قراءة حديثة'));
   const officialRate=official||cachedOfficial;
   const marketStamp=sourceMarket.timestampUtc||apiData?.timestampUtc||'';
   const parsedStamp=Date.parse(marketStamp);
-  const marketFresh=Number.isFinite(parsedStamp)&&Date.now()-parsedStamp>=-5*60*1000&&Date.now()-parsedStamp<=48*60*60*1000;
+  const marketFresh=!!market&&Number.isFinite(parsedStamp)&&Date.now()-parsedStamp>=-5*60*1000&&Date.now()-parsedStamp<=48*60*60*1000;
   const sourceCurrencies=marketSource==='Liraty — دمشق'?(liraty?.marketRates||[]):(apiData?.marketRates||apiData?.effectiveRates||[]);
-  const officialRows=apiData?.cbsRates?.length?apiData.cbsRates:(liraty?.cbsRates||cached?.cbsRates||[]);
-  const marketRows=marketFresh&&market?sourceCurrencies.filter(x=>x.currency!=='USD').concat([market]):(cached?.marketRates||[]);
-  const merged={...(apiData||cached||{}),cbsRates:officialRows,marketRates:marketRows,timestampUtc:marketStamp||new Date().toISOString(),source:marketSource};
+  const marketRows=marketFresh?sourceCurrencies.filter(x=>x.currency!=='USD').concat([market]):(cached?.marketRates||[]);
+  const apiOfficialRows=Array.isArray(apiData?.cbsRates)?apiData.cbsRates:[];
+  const officialRows=apiOfficialRows.filter(x=>x.currency!=='USD').concat(official?[official]:(cachedOfficial?[cachedOfficial]:[]));
+  const merged={...(apiData||cached||{}),cbsRates:officialRows,marketRates:marketRows,timestampUtc:marketStamp||new Date().toISOString(),source:marketSource||'cache'};
   if(marketFresh&&market){saveCurrencyCache(merged);renderCurrencyRates(merged,false)}
   else if(cached){renderCurrencyRates(cached,true)}
   const put=(id,value)=>{const el=$(id);if(el&&Number(value)>0)el.value=fmt(Number(value)*OLD_POUND_FACTOR,3)};
@@ -5209,14 +5235,18 @@ async function refreshLiveRates(){
   await repriceProducts();updateRateUI();
   const stamp=Number.isFinite(parsedStamp)?new Date(parsedStamp).toLocaleString('ar-SY'):'وقت المصدر غير متاح';
   const marketStatus=marketFresh?'السوق: '+marketSource:'السوق: آخر قراءة محفوظة وليست مباشرة';
-  const officialStatus=official?'النشرة الرسمية: '+officialSource:(cachedOfficial?'النشرة الرسمية: آخر قراءة محفوظة':'النشرة الرسمية غير متاحة حالياً');
-  status.textContent=marketStatus+' — شراء '+fmt(Number(sourceMarket.buy),3)+' ومبيع '+fmt(Number(sourceMarket.sell),3)+' ليرة جديدة ('+fmt(Number(sourceMarket.buy)*100,0)+' / '+fmt(Number(sourceMarket.sell)*100,0)+' قديمة). آخر وقت موثق: '+stamp+'. '+officialStatus+'.';
-  const net=$('networkState');if(net)net.textContent=status.textContent;
+  const officialStatus=official?'النشرة الرسمية: '+officialSource:(cachedOfficial?'النشرة الرسمية: آخر قراءة محفوظة':'النشرة الرسمية غير متاحة');
+  const details=marketStatus+' — شراء '+fmt(Number(sourceMarket.buy),3)+' ومبيع '+fmt(Number(sourceMarket.sell),3)+' ليرة جديدة. وقت البيانات: '+stamp+'. '+officialStatus+(officialError?' ('+officialError.message+')':'')+'.';
+  status.textContent=details;if(net)net.textContent=details;
  }catch(e){
-  if(cached){renderCurrencyRates(cached,true);const old=(cached.marketRates||[]).find(x=>x.currency==='USD');if(old){const put=(id,value)=>{const el=$(id);if(el&&Number(value)>0)el.value=fmt(Number(value)*OLD_POUND_FACTOR,3)};put('parallelBuyRate',old.buy);put('parallelSellRate',old.sell);settings.parallelBuyRate=Number(old.buy)*OLD_POUND_FACTOR;settings.parallelSellRate=Number(old.sell)*OLD_POUND_FACTOR;normalizeRateSettings();updateRateUI()}}
+  if(cached){
+   renderCurrencyRates(cached,true);
+   const old=(cached.marketRates||[]).find(x=>x.currency==='USD');
+   if(old){const put=(id,value)=>{const el=$(id);if(el&&Number(value)>0)el.value=fmt(Number(value)*OLD_POUND_FACTOR,3)};put('parallelBuyRate',old.buy);put('parallelSellRate',old.sell);settings.parallelBuyRate=Number(old.buy)*OLD_POUND_FACTOR;settings.parallelSellRate=Number(old.sell)*OLD_POUND_FACTOR;normalizeRateSettings();updateRateUI()}
+  }
   const savedTime=cached?.timestampUtc?new Date(cached.timestampUtc).toLocaleString('ar-SY'):'لا توجد قراءة محفوظة';
-  status.textContent='فشل التحديث المباشر من المصادر المتاحة: '+e.message+' — '+savedTime+'. لم نستبدل البيانات المحفوظة.';
-  const net=$('networkState');if(net)net.textContent=status.textContent;
+  const details='فشل التحديث المباشر: '+e.message+' — آخر بيانات محفوظة: '+savedTime+'. لم نستبدلها بسعر غير متحقق.';
+  status.textContent=details;if(net)net.textContent=details;
  }finally{if(btn)btn.disabled=false}
 }
 $('refreshLiveRates')?.addEventListener('click',refreshLiveRates);
