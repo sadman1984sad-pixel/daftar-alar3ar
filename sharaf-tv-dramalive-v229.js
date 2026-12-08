@@ -736,12 +736,12 @@ startWorldAutoRefresh(); setTimeout(refreshSavedM3ULists,4500); setInterval(refr
 window.SharafTVControl={
  getCurrent(){return currentChannel?.name||''},
  isPlaying(){const v=$('stv2-video');return !!(v&&!v.paused&&v.readyState>=2&&v.videoWidth>0)},
- favoriteCurrent(){
+ favoriteCurrent(desired){
   if(!currentChannel?.url)return {ok:false,message:'لا توجد قناة مشغلة لإضافتها إلى المفضلة.'};
-  const url=currentChannel.url,exists=favorites.includes(url);
-  favorites=exists?favorites.filter(x=>x!==url):[...favorites,url];
+  const url=currentChannel.url,exists=favorites.includes(url),add=typeof desired==='boolean'?desired:!exists;
+  if(add&&!exists)favorites=[...favorites,url];else if(!add&&exists)favorites=favorites.filter(x=>x!==url);
   save(FAV,favorites);renderChannels();
-  return {ok:true,added:!exists,name:currentChannel.name};
+  return {ok:true,added:add,name:currentChannel.name};
  },
  switchTab(tab){if(!['world','channels','favorites','recent','free','directory'].includes(tab))return false;switchTab(tab);return true},
  setSatellite(id){if(!['nilesat','arabsat','world'].includes(id))return false;selectSatellite(id);return true},
