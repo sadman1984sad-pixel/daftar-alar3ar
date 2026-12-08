@@ -55,6 +55,11 @@ jobs:
           grep -q 'sharaf-section-loader-v247.js?v=247' index.html
           grep -q 'sharaf-radio-v234.js?v=234' sharaf-section-loader-v247.js
           grep -q 'sharaf-tv-player-v224.js?v=224' sharaf-section-loader-v247.js
+          grep -q 'sharaf-tv-dramalive-v229.js?v=269' sharaf-section-loader-v247.js
+          grep -q 'window.SharafTVControl' sharaf-tv-dramalive-v229.js
+          grep -q 'favoriteCurrent(true)' sharaf-voice-accessibility-v257.js
+          grep -q 'api?.capture()' sharaf-voice-accessibility-v257.js
+          grep -q 'api?.setSleep(minutes)' sharaf-voice-accessibility-v257.js
           ! grep -Eq 'sharaf-radio-v[0-9]+\\.(css|js)|sharaf-television-[^" ]+\\.(css|js)|sharaf-tv-[^" ]+\\.(css|js)' index.html
           ! grep -Eq 'sharaf-radio-v[0-9]+\\.(css|js)|sharaf-television-[^" ]+\\.(css|js)|sharaf-tv-[^" ]+\\.(css|js)' service-worker.js
       - name: Verify essential application files
