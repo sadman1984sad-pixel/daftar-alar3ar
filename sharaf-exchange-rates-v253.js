@@ -1,4 +1,4 @@
-/* Sharaf Exchange Rates v250
+/* Sharaf Exchange Rates v253
  * Reliable multi-source refresh with explicit source labels and offline fallback.
  * Liraty's Homs page states that the Homs figure is based on the Damascus market;
  * this fallback is therefore labelled as a Damascus reference, never as a local Homs quote.
@@ -9,9 +9,9 @@
   const CACHE_KEY = 'sharaf_lirascope_rates_v91';
   const LIRASCOPE_URL = 'https://lirascope.syria-cloud.sy/api/v1/rates/latest?currencies=USD,EUR,GBP,JPY,CNY,TRY,SAR,QAR,AED,KWD,BHD,OMR,JOD,EGP,CHF,CAD,DKK,SEK,NOK,AUD,RUB,IQD,BRL,DZD,LYD,MAD,MYR,NZD,SGD,TND,ZAR&lang=ar';
   const LIRATY_URL = 'https://liraty.com/api/v1/latest?city=damascus';
-  const OLD_POUND_FACTOR_V250 = 100;
+  const OLD_POUND_FACTOR_V253 = 100;
   const MAX_FRESH_AGE_MS = 48 * 60 * 60 * 1000;
-  const $v250 = id => document.getElementById(id);
+  const $v253 = id => document.getElementById(id);
 
   const currencyNames = {
     USD: 'الدولار الأمريكي', EUR: 'اليورو', GBP: 'الجنيه الإسترليني', JPY: 'الين الياباني',
@@ -36,7 +36,7 @@
     const age = Date.now() - stamp;
     return !!stamp && age >= -5 * 60 * 1000 && age <= MAX_FRESH_AGE_MS;
   };
-  const fmtV250 = (value, max = 3) => number(value).toLocaleString('en-US', { maximumFractionDigits: max });
+  const fmtV253 = (value, max = 3) => number(value).toLocaleString('en-US', { maximumFractionDigits: max });
   const stampText = value => {
     const time = parseTime(value);
     return time ? new Date(time).toLocaleString('ar-SY') : 'وقت التحديث غير متاح';
@@ -121,7 +121,7 @@
   }
 
   function renderTable(data, fromCache) {
-    const body = $v250('liveCurrencyRows');
+    const body = $v253('liveCurrencyRows');
     if (!body) return;
     const official = Array.isArray(data.cbsRates) ? data.cbsRates : [];
     const market = getMarketRows(data);
@@ -131,20 +131,20 @@
       return;
     }
     const ordered = Object.keys(currencyNames).filter(code => codes.includes(code)).concat(codes.filter(code => !currencyNames[code]));
-    const pair = row => !validRate(row) ? '—' : fmtV250(row.buy) + ' / ' + fmtV250(row.sell) + ' جديدة<br><small>' + fmtV250(number(row.buy) * 100, 0) + ' / ' + fmtV250(number(row.sell) * 100, 0) + ' قديمة</small>';
+    const pair = row => !validRate(row) ? '—' : fmtV253(row.buy) + ' / ' + fmtV253(row.sell) + ' جديدة<br><small>' + fmtV253(number(row.buy) * 100, 0) + ' / ' + fmtV253(number(row.sell) * 100, 0) + ' قديمة</small>';
     body.innerHTML = ordered.map(code => {
       const officialRow = official.find(row => row.currency === code);
       const marketRow = market.find(row => row.currency === code);
       return '<tr><td><b>' + (currencyNames[code] || code) + '</b><br><small>' + code + '</small></td><td>' + pair(officialRow) + '</td><td>' + pair(marketRow) + '</td></tr>';
     }).join('');
-    const status = $v250('liveRatesStatus');
+    const status = $v253('liveRatesStatus');
     if (status && fromCache) status.textContent = 'آخر بيانات محفوظة — ' + stampText(data.timestampUtc) + ' — الأسعار ليست قراءة مباشرة.';
   }
 
-  async function refreshLiveRatesV250() {
-    const status = $v250('liveRatesStatus');
-    const network = $v250('networkState');
-    const button = $v250('refreshLiveRates');
+  async function refreshLiveRatesV253() {
+    const status = $v253('liveRatesStatus');
+    const network = $v253('networkState');
+    const button = $v253('refreshLiveRates');
     if (!status) return;
     const cached = loadCache();
     status.textContent = 'جارٍ فحص مصدرين للأسعار؛ لن نخلط سعر دمشق مع سعر حمص المحلي…';
@@ -202,13 +202,13 @@
       if (selectedMarket && validRate(selectedMarket) && typeof settings !== 'undefined') {
         const oldBuy = number(settings.parallelBuyRate || 0);
         const oldSell = number(settings.parallelSellRate || 0);
-        settings.parallelBuyRate = number(selectedMarket.buy) * OLD_POUND_FACTOR_V250;
-        settings.parallelSellRate = number(selectedMarket.sell) * OLD_POUND_FACTOR_V250;
+        settings.parallelBuyRate = number(selectedMarket.buy) * OLD_POUND_FACTOR_V253;
+        settings.parallelSellRate = number(selectedMarket.sell) * OLD_POUND_FACTOR_V253;
         settings.rateSource = live ? source : 'آخر سعر سوق محفوظ';
         if (live) settings.lastRateUpdate = timestamp;
         if (official && validRate(official)) {
-          settings.officialBuyRate = number(official.buy) * OLD_POUND_FACTOR_V250;
-          settings.officialSellRate = number(official.sell) * OLD_POUND_FACTOR_V250;
+          settings.officialBuyRate = number(official.buy) * OLD_POUND_FACTOR_V253;
+          settings.officialSellRate = number(official.sell) * OLD_POUND_FACTOR_V253;
         }
         if (typeof normalizeRateSettings === 'function') normalizeRateSettings();
         try { localStorage.setItem('daftar_settings', JSON.stringify(settings)); } catch (_) {}
@@ -216,25 +216,25 @@
         if (changed && typeof repriceProducts === 'function') await repriceProducts();
         else if (typeof updateRateUI === 'function') updateRateUI();
       } else if (official && validRate(official) && typeof settings !== 'undefined') {
-        settings.officialBuyRate = number(official.buy) * OLD_POUND_FACTOR_V250;
-        settings.officialSellRate = number(official.sell) * OLD_POUND_FACTOR_V250;
+        settings.officialBuyRate = number(official.buy) * OLD_POUND_FACTOR_V253;
+        settings.officialSellRate = number(official.sell) * OLD_POUND_FACTOR_V253;
         try { localStorage.setItem('daftar_settings', JSON.stringify(settings)); } catch (_) {}
         if (typeof updateRateUI === 'function') updateRateUI();
       }
 
       let message;
       if (live) {
-        message = 'تم تحديث الأسعار مباشرة من ' + source + ' — شراء الدولار ' + fmtV250(liveUsd.buy) + ' ومبيعه ' + fmtV250(liveUsd.sell) + ' ليرة جديدة — ' + stampText(timestamp) + '. ' +
+        message = 'تم تحديث الأسعار مباشرة من ' + source + ' — شراء الدولار ' + fmtV253(liveUsd.buy) + ' ومبيعه ' + fmtV253(liveUsd.sell) + ' ليرة جديدة — ' + stampText(timestamp) + '. ' +
           (live.source.startsWith('Liraty') ? 'تنبيه: مصدر Liraty يصف سعر حمص بأنه مرجع مبني على دمشق، وليس رصداً مستقلاً لحمص.' : 'السعر مرجع عام لسوريا وليس تسعيراً مستقلاً لحمص.');
       } else if (selectedMarket) {
-        message = 'تعذر جلب سعر مباشر؛ نعرض آخر سعر محفوظ من ' + source + ' — شراء ' + fmtV250(selectedMarket.buy) + ' ومبيع ' + fmtV250(selectedMarket.sell) + ' ليرة جديدة — ' + stampText(timestamp) + '.';
+        message = 'تعذر جلب سعر مباشر؛ نعرض آخر سعر محفوظ من ' + source + ' — شراء ' + fmtV253(selectedMarket.buy) + ' ومبيع ' + fmtV253(selectedMarket.sell) + ' ليرة جديدة — ' + stampText(timestamp) + '.';
       } else {
         message = 'تعذر جلب أسعار السوق ولا توجد قراءة محفوظة. لم نغيّر السعر اليدوي أو بيانات المواد. ' + errors.join(' | ');
       }
       if (errors.length && live) message += ' — ملاحظة: ' + errors.join(' | ');
       status.textContent = message;
       if (network) network.textContent = message;
-      const rateStatus = $v250('rateStatus');
+      const rateStatus = $v253('rateStatus');
       if (rateStatus && selectedMarket) rateStatus.textContent = 'مصدر سعر السوق: ' + (live ? source : 'آخر سعر محفوظ') + ' — ' + stampText(timestamp) + ' — تم الحفاظ على فواتير الشراء الأصلية.';
     } catch (error) {
       const marketRows = getMarketRows(cached || {});
@@ -246,28 +246,28 @@
     } finally { if (button) button.disabled = false; }
   }
 
-  const oldButton = $v250('refreshLiveRates');
+  const oldButton = $v253('refreshLiveRates');
   if (oldButton && oldButton.parentNode) {
     const cleanButton = oldButton.cloneNode(true);
     oldButton.parentNode.replaceChild(cleanButton, oldButton);
-    cleanButton.addEventListener('click', refreshLiveRatesV250);
+    cleanButton.addEventListener('click', refreshLiveRatesV253);
   }
-  const refreshInfo = $v250('refreshInfo');
-  if (refreshInfo) refreshInfo.onclick = refreshLiveRatesV250;
-  window.refreshLiveRates = refreshLiveRatesV250;
-  window.refreshRates = refreshLiveRatesV250;
+  const refreshInfo = $v253('refreshInfo');
+  if (refreshInfo) refreshInfo.onclick = refreshLiveRatesV253;
+  window.refreshLiveRates = refreshLiveRatesV253;
+  window.refreshRates = refreshLiveRatesV253;
   window.addEventListener('online', () => {
-    if (document.visibilityState === 'visible') setTimeout(refreshLiveRatesV250, 1500);
+    if (document.visibilityState === 'visible') setTimeout(refreshLiveRatesV253, 1500);
   });
   try {
     const cached = loadCache();
     if (cached) renderTable(cached, true);
     else {
-      const body = $v250('liveCurrencyRows');
+      const body = $v253('liveCurrencyRows');
       if (body) body.innerHTML = '<tr><td colspan="3">بانتظار أول تحديث مباشر لأسعار العملات.</td></tr>';
     }
   } catch (_) {
-    const body = $v250('liveCurrencyRows');
+    const body = $v253('liveCurrencyRows');
     if (body) body.innerHTML = '<tr><td colspan="3">يتعذر قراءة الذاكرة المؤقتة؛ اضغط تحديث السعر المباشر.</td></tr>';
   }
 })();
