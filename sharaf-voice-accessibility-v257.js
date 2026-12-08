@@ -1,4 +1,4 @@
-/* Sharaf Voice Accessibility v263 — persistent voice overlay and verified TV playback */
+/* Sharaf Voice Accessibility v264 — hide modal on TV and select exact catalog channel IDs */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -90,7 +90,7 @@ panel.style.setProperty('visibility','visible','important');
 panel.style.setProperty('z-index','2147483000','important');
 launch.setAttribute('aria-expanded','true');
 }
-async function go(id){
+async function go(id,showAssistant=true){
 const current=document.querySelector('main>.panel.active');
 if(current?.id!==id){
 if(typeof window.showSharafPanel==='function'){
@@ -103,70 +103,74 @@ if(!b)return false;b.click();
 await wait(700);
 }
 const opened=!!document.querySelector('main>.panel#'+CSS.escape(id)+'.active');
-keepPanelVisible();
+if(showAssistant)keepPanelVisible();else close();
 return opened;
 }
 async function prices(q){const material=q.replace(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|من فضلك|لو سمحت|سعر|اسعار|السعر|ثمن|كيلو|الكيلو|اليوم|الان|مادة|المادة)/g,' ').replace(/\s+/g,' ').trim();await go('products');const input=$('voicePriceQuery'),btn=$('voicePriceSearch');if(!input||!btn)return 'وصلت إلى قسم الأسعار لكن أداة البحث غير جاهزة.';input.value=material;btn.click();await wait(300);const r=$('voicePriceResults')?.innerText?.trim()||$('voicePriceStatus')?.textContent||'';if(!r||N(r).includes('لم اعثر'))return 'لم أجد '+material+' في قائمة المواد المحفوظة، ولم أخترع سعراً.';return 'نتيجة '+material+': '+r.replace(/\s+/g,' ').slice(0,520)}
 async function television(q){
 const normalized=N(q);
 const known=[
-{name:'العربية الحدث',search:'Al Hadath'},
+{name:'العربية الحدث',search:'Al Hadath',id:'ns-11747-7',satellite:'nilesat'},
 {name:'الجزيرة مباشر',search:'Al Jazeera Mubasher'},
 {name:'سكاي نيوز عربية',search:'Sky News Arabia'},
 {name:'فرانس 24 العربية',search:'France 24 Arabic'},
 {name:'دي دبليو عربية',search:'DW Arabic'},
-{name:'بي بي سي عربي',search:'BBC Arabic'},
+{name:'بي بي سي عربي',search:'BBC News Arabic',id:'ns-12207-74',satellite:'nilesat'},
+{name:'بي بي سي',search:'BBC News Arabic',id:'ns-12207-74',satellite:'nilesat'},
 {name:'فرانس 24',search:'France 24'},
 {name:'سكاي نيوز',search:'Sky News'},
 {name:'دي دبليو',search:'DW Arabic'},
-{name:'بي بي سي',search:'BBC Arabic'},
 {name:'الجزيرة',search:'Al Jazeera'},
-{name:'العربية',search:'Alarabiya'}
+{name:'العربية',search:'Alarabiya',id:'ns-11747-6',satellite:'nilesat'}
 ];
-const selected=known.find(x=>normalized.includes(N(x.name))||N(x.name).includes(normalized));
+const selected=known.find(x=>normalized.includes(N(x.name)));
 const name=selected?.search||q.replace(/(شغل|شغ ل|افتح|القناه|قناه|على|من فضلك|لو سمحت)/g,' ').trim();
 if(!navigator.onLine)return 'يلزم اتصال بالإنترنت لتشغيل القنوات الحية.';
-await go('television');
+const opened=await go('television',false);
+if(!opened)return 'تعذر فتح قسم تلفزيون شرف.';
 if(typeof window.sharafLoadSectionAssets==='function')await window.sharafLoadSectionAssets('television');
-await wait(350);
-const root=$('sharafTelevisionMount');
-if(!root)return 'قسم التلفزيون لم يجهز بعد.';
-const satellite=selected?.name==='العربية'?root.querySelector('[data-satellite="nilesat"]'):root.querySelector('[data-satellite="world"]');
-satellite?.click();
-await wait(250);
+let root=$('sharafTelevisionMount');
+for(let n=0;n<35&&(!root||!root.querySelector('#stv2-search'));n++){await wait(200);root=$('sharafTelevisionMount')}
+if(!root||!root.querySelector('#stv2-search'))return 'تم فتح التلفزيون وإخفاء نافذة المساعد، لكن مشغل القنوات لم يكتمل تحميله.';
+const satellite=root.querySelector('[data-satellite="'+(selected?.satellite||'nilesat')+'"]');
+if(satellite)satellite.click();
+await wait(300);
+const directory=root.querySelector('[data-view-mode="directory"]');
+if(directory)directory.click();
+await wait(200);
 const input=$('stv2-search');
-if(!input)return 'مشغل التلفزيون لم يكتمل تحميله.';
-input.value=name;
+if(!input)return 'تم فتح التلفزيون، لكن مربع البحث عن القنوات غير جاهز.';
+input.value=selected?.search||name;
 input.dispatchEvent(new Event('input',{bubbles:true}));
-await wait(500);
+await wait(350);
+let target=selected?.id?root.querySelector('#stv2-channel-list button[data-play="'+selected.id+'"]'):null;
+if(!target){
+const words=N(name).split(' ').filter(w=>w.length>2);
 const buttons=[...(root.querySelector('#stv2-channel-list')?.querySelectorAll('button[data-play]')||[])];
-const target=buttons.find(b=>{
+target=buttons.find(b=>{
 const card=b.closest('[data-channel-card]');
 const hay=N((card?.innerText||'')+' '+(card?.dataset.channelCard||''));
-return hay.includes(N(name))||(selected?.name==='العربية'&&(/alarabiya|العربيه/.test(hay)));
+return words.length>0&&words.every(w=>hay.includes(w));
 });
-if(!target)return 'لم أجد قناة '+(selected?.name||name)+' ضمن القنوات التي تم تحميلها. اضغط تحديث في مكتبة القنوات ثم أعد المحاولة.';
+}
+if(!target)return 'لم أجد رابط بث قابلًا للتشغيل لقناة '+(selected?.name||name)+' في دليل القنوات الحالي. أبقيت نافذة المساعد مغلقة داخل التلفزيون.';
 const card=target.closest('[data-channel-card]');
 const label=card?.querySelector('.stv2-channel-info strong')?.textContent?.trim()||selected?.name||name;
 target.click();
-keepPanelVisible();
 const video=$('stv2-video');
-const deadline=Date.now()+22000;
+const deadline=Date.now()+26000;
 while(Date.now()<deadline){
 await wait(500);
-if(video&&!video.paused&&video.readyState>=2&&video.videoWidth>0&&video.currentTime>0.1){
-keepPanelVisible();
+if(video&&!video.paused&&video.readyState>=2&&video.videoWidth>0&&video.videoHeight>0&&video.currentTime>0.1){
 return 'بدأ تشغيل قناة '+label+' وظهرت صورة البث داخل تلفزيون شرف.';
 }
 const statusText=$('stv2-player-status')?.textContent||'';
-if(/لن نعد القناة عاملة|تعذر تشغيل|لم يكتمل تشغيل المصدر/.test(statusText)){
-keepPanelVisible();
+if(/لن نعد القناة عاملة|تعذر تشغيل|لم يكتمل تشغيل المصدر|رفض الخادم|يتطلب ترويسة/.test(statusText)){
 return 'تعذر تشغيل قناة '+label+'. '+statusText;
 }
 }
 const statusText=$('stv2-player-status')?.textContent?.trim()||'لم تصل صورة البث بعد.';
-keepPanelVisible();
-return 'تم اختيار قناة '+label+' لكن لم أتحقق من بدء الصورة والصوت. حالة المشغل: '+statusText;
+return 'تم اختيار قناة '+label+' لكن لم أتحقق من بدء الصورة. حالة المشغل: '+statusText;
 }
 async function radioCommand(q){const name=q.replace(/(شغل|افتح|اذاعه|محطه|الراديو|على|من فضلك|لو سمحت)/g,' ').trim();await go('radio');await wait(650);if(!navigator.onLine)return 'فتحت قسم الراديو. محطات الإنترنت تحتاج اتصالاً؛ الراديو الأرضي FM يعتمد على عتاد الهاتف ولا تتحكم به صفحة الويب عادةً.';const input=$('radioSearch'),button=$('radioSearchButton');if(!input||!button)return 'قسم الراديو لم يجهز بعد.';input.value=name;button.click();await wait(1500);const cards=[...($('radioStationList')?.querySelectorAll('[data-radio-play]')||[])];const card=cards.find(b=>N(b.closest('.sr-station-card,.sr-station')?.innerText||b.parentElement?.innerText||'').includes(N(name)))||(cards.length===1?cards[0]:null);if(!card)return 'لم أجد محطة إذاعية باسم '+name+'. جرّب اسماً أقصر.';const label=card.closest('.sr-station-card,.sr-station')?.innerText?.split('\n')[0]||name;card.click();return 'طلبت تشغيل إذاعة '+label+'. إذا لم يبدأ الصوت فقد يكون رابط المحطة متوقفاً.'}
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
