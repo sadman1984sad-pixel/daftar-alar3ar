@@ -233,7 +233,7 @@ const parts=ids.map(id=>$(id)?.innerText||$(id)?.textContent||'').map(x=>x.repla
 return parts.length?'مركز التنبيهات: '+parts.join(' — ').slice(0,850):'فتحت مركز التنبيهات، ولا توجد تنبيهات ظاهرة حالياً.';
 }
 async function findTelevisionChannel(q){
-const term=q.replace(/(ابحث|فتش|عن|قناه|قناة|من فضلك|لو سمحت)/g,' ').replace(/\\s+/g,' ').trim();
+const term=q.replace(/(ابحث|فتش|عن|قناه|قناة|من فضلك|لو سمحت)/g,' ').replace(/\s+/g,' ').trim();
 if(!term)return 'قل: ابحث عن قناة الجزيرة أو ابحث عن قناة العربية.';
 if(!navigator.onLine)return 'البحث في دليل القنوات يحتاج إلى اتصال بالإنترنت.';
 const opened=await go('television',false);
@@ -248,12 +248,12 @@ const input=$('stv2-search');
 if(!input)return 'مربع البحث عن القنوات غير جاهز.';
 input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));await wait(450);
 const cards=[...(root.querySelector('#stv2-channel-list')?.querySelectorAll('button[data-play]')||[])];
-const names=cards.slice(0,7).map(b=>b.closest('[data-channel-card]')?.querySelector('.stv2-channel-info strong')?.textContent?.trim()||b.closest('[data-channel-card]')?.innerText?.split('\\n')[0]).filter(Boolean);
+const names=cards.slice(0,7).map(b=>b.closest('[data-channel-card]')?.querySelector('.stv2-channel-info strong')?.textContent?.trim()||b.closest('[data-channel-card]')?.innerText?.split('\n')[0]).filter(Boolean);
 return names.length?'وجدت هذه القنوات المطابقة: '+names.join('، ')+'. قل شغل قناة ثم الاسم.':'لم أجد قناة مطابقة في الدليل الحالي. جرّب اسماً آخر أو حدّث مكتبة القنوات.';
 }
 async function readCurrentSection(){
 const activePanel=document.querySelector('main>.panel.active');
-const content=(activePanel?.innerText||'').replace(/\\s+/g,' ').trim();
+const content=(activePanel?.innerText||'').replace(/\s+/g,' ').trim();
 return content?content.slice(0,1400):'لا يوجد محتوى ظاهر لقراءته.';
 }
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
