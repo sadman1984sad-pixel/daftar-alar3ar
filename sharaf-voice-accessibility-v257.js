@@ -39,7 +39,7 @@ if(/(كبر|كبري|تكبير).*(الخط|النص)/.test(n)){document.documen
 if(/(صغر|تصغير).*(الخط|النص)/.test(n)){document.documentElement.style.fontSize='';say('تمت إعادة حجم الخط.');return}
 if(/(انزل|مرر|اسفل|تحت)/.test(n)){scrollBy({top:innerHeight*.75,behavior:'smooth'});say('انتقلت إلى أسفل الصفحة.');return}
 if(/(اصعد|اعلى الصفحه|فوق)/.test(n)){scrollTo({top:0,behavior:'smooth'});say('عدت إلى أعلى الصفحة.');return}
-const cleaned=q.replace(/^(افتح|اذهب الى|انتقل الى|اعرض|ادخل الى|روح على|بدي افتح|اريد فتح)\s*/,'').trim(),id=section(cleaned);
+const cleaned=q.replace(/^(افتح|اذهب الى|انتقل الى|اعرض|ادخل الى|روح على|بدي افتح|اريد فتح)\s*/,'').replace(/^(قسم|صفحة|تبويب)\\s*/,'').trim(),id=section(cleaned);
 if(id){busy=true;const ok=await go(id);busy=false;say(ok?'تم فتح قسم '+(items().find(x=>x.id===id)?.label||id)+'.':'لم أتمكن من فتح هذا القسم.');if(active&&hands)restartLater(500);return}
 if(/(ارجع|عود|الرئيسيه|الصفحه الرئيسيه)/.test(n)){await go('home');say('عدت إلى الصفحة الرئيسية.');return}
 const ai=$('assistantInput'),send=$('assistantSend');if(ai&&send){await go('assistant');ai.value=q;send.click();await wait(250);say(($('assistantChat')?.lastElementChild?.innerText||'لم أفهم الطلب.').slice(0,650));return}
