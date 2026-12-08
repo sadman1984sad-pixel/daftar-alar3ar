@@ -35,9 +35,9 @@ jobs:
         run: |
           grep -q 'sharaf-header-clean-v245.css?v=245' index.html
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
-          grep -q 'sharaf-platform-v257-1' service-worker.js
-          grep -q 'sharaf-voice-accessibility-v257.js?v=257' index.html
-          grep -q 'sharaf-voice-accessibility-v257.js?v=257' service-worker.js
+          grep -q 'sharaf-platform-v258-1' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v257.js?v=258' index.html
+          grep -q 'sharaf-voice-accessibility-v257.js?v=258' service-worker.js
           grep -q 'sharaf-smart-services-v255.css?v=255' index.html
           grep -q 'sharaf-smart-services-v255.js?v=255' index.html
           grep -q 'sharaf-smart-services-v255.css?v=255' service-worker.js
@@ -87,11 +87,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v257-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v258-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v257-${{ github.sha }}
+          name: Sharaf-platform-v258-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
