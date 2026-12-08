@@ -125,11 +125,11 @@ async function probeVideoStream(channel,timeoutMs=9500){
   timer=setTimeout(()=>finish(false),timeoutMs);video.addEventListener('error',()=>finish(false),{once:true});
   poll=setInterval(()=>{if(video.videoWidth>0&&video.videoHeight>0&&video.readyState>=2){const now=Number(video.currentTime||0);if(now>0.15&&lastTime>=0&&now>lastTime+0.08)progressAt++;lastTime=now;if(progressAt>=2)finish(true)}},500);
   (async()=>{try{
-   if(/\\.m3u8(?:$|[?#])/i.test(url)){
+   if(/\.m3u8(?:$|[?#])/i.test(url)){
     if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;await video.play().catch(()=>{})}
     else{await ensureLibs('hls');if(!window.Hls||!Hls.isSupported())return finish(false);h=new Hls({enableWorker:true,lowLatencyMode:false,manifestLoadingTimeOut:7000,levelLoadingTimeOut:7000,fragLoadingTimeOut:7000,maxBufferLength:8});h.attachMedia(video);h.loadSource(url);h.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));h.on(Hls.Events.ERROR,(_e,data)=>{if(data.fatal)finish(false)})}
-   }else if(/\\.mpd(?:$|[?#])/i.test(url)){await ensureLibs('dash');if(!window.dashjs)return finish(false);d=dashjs.MediaPlayer().create();d.initialize(video,url,true);d.on(dashjs.MediaPlayer.events.ERROR,()=>finish(false))}
-   else if(/\\.ts(?:$|[?#])/i.test(url)){await ensureLibs('mpegts');if(!window.mpegts||!mpegts.isSupported())return finish(false);m=mpegts.createPlayer({type:'mpegts',url,isLive:true},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});m.attachMediaElement(video);m.load();m.play().catch(()=>{})}
+   }else if(/\.mpd(?:$|[?#])/i.test(url)){await ensureLibs('dash');if(!window.dashjs)return finish(false);d=dashjs.MediaPlayer().create();d.initialize(video,url,true);d.on(dashjs.MediaPlayer.events.ERROR,()=>finish(false))}
+   else if(/\.ts(?:$|[?#])/i.test(url)){await ensureLibs('mpegts');if(!window.mpegts||!mpegts.isSupported())return finish(false);m=mpegts.createPlayer({type:'mpegts',url,isLive:true},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});m.attachMediaElement(video);m.load();m.play().catch(()=>{})}
    else{video.src=url;await video.play().catch(()=>{})}
   }catch{finish(false)}})();
  });
@@ -173,7 +173,7 @@ v.onerror=()=>{if(v.dataset.generation!==generation)return;tryNext('رفض مش�
 async function startCandidate(){
 if(v.dataset.generation!==generation)return;
 if(attempt>=candidates.length){failAll('انتهت محاولات تشغيل جميع المصادر البديلة.');return}
-const url=candidates[attempt++],thisAttempt=attempt;activeCandidateUrl=url;started=false;networkRetries=0;mediaRetries=0;
+const url=candidates[attempt++],thisAttempt=attempt;activeCandidateUrl=url;started=false;frameCheckStarted=false;networkRetries=0;mediaRetries=0;
 $('stv2-player-status').textContent='جارٍ اختبار المصدر '+attempt+' من '+candidates.length+'…';
 mark('testing','جارٍ اختبار المصدر '+attempt);
 try{
@@ -419,7 +419,7 @@ async function loadGlobalGuide(force=false){
     if(!response.ok)throw Error(feed.name+' · HTTP '+response.status);
     const raw=await response.text();
     if(raw.length>25*1024*1024)throw Error(feed.name+' · القائمة أكبر من الحد الآمن');
-    if(!/^\\s*(?:\\uFEFF)?#EXTM3U/im.test(raw)||!/#EXTINF/i.test(raw))throw Error(feed.name+' · الاستجابة ليست قائمة M3U صالحة أو لا تحتوي قنوات');
+    if(!/^\s*(?:\uFEFF)?#EXTM3U/im.test(raw)||!/#EXTINF/i.test(raw))throw Error(feed.name+' · الاستجابة ليست قائمة M3U صالحة أو لا تحتوي قنوات');
     const items=parseM3U(raw).filter(item=>!(feed.excludeHeaderStreams&&(item.referrer||item.userAgent))).slice(0,feed.limit);
     if(!items.length)throw Error(feed.name+' · لم تُعثر على قنوات صالحة');
     return {feed,items};
@@ -628,7 +628,7 @@ $('stv2-sleep').addEventListener('change',e=>{if(tv217SleepTimer)clearTimeout(tv
 $('stv2-last-channel').addEventListener('click',()=>{const last=recent.find(x=>x?.url);if(!last){status('لا توجد قناة سابقة في سجل المشاهدة.',true);return}const found=allKnownChannels().find(c=>c.url===last.url)||last;playChannel(found)});
 [tv217Video,tv217Card].forEach(el=>{el?.addEventListener('pointermove',tv217ShowTools,{passive:true});el?.addEventListener('touchstart',tv217ShowTools,{passive:true})});
 
-$('stv2-quality').addEventListener('change',()=>{const value=Number($('stv2-quality').value);if(!Number.isFinite(value))return;if(hls){if(value<0){if(tvQualityPrefs.dataSaver)applyHlsDataPolicy();else{hls.autoLevelCapping=-1;hls.currentLevel=-1}}else{hls.autoLevelCapping=-1;hls.currentLevel=value}saveChannelQuality(value)}else if(dash&&value>=0){try{dash.updateSettings({streaming:{abr:{autoSwitchBitrate:{video:false}}}});dash.setQualityFor('video',value)}catch{}}});$('stv2-data-saver').checked=!!tvQualityPrefs.dataSaver;$('stv2-data-saver').addEventListener('change',()=>{tvQualityPrefs.dataSaver=$('stv2-data-saver').checked;saveQualityPrefs();if(hls)applyHlsDataPolicy();else if(dash){try{dash.updateSettings({streaming:{abr:{maxBitrate:{video:tvQualityPrefs.dataSaver?850:0}}}})}catch{}}if(currentChannel&&!/\\.m3u8(?:$|[?#])/i.test(currentChannel.url||''))$('stv2-player-status').textContent='قد لا يسمح هذا المصدر بخفض الجودة من داخل المشغل؛ يعتمد التوفير على خيارات مزود البث.'});if(navigator.connection?.addEventListener)navigator.connection.addEventListener('change',updateNetworkStats);
+$('stv2-quality').addEventListener('change',()=>{const value=Number($('stv2-quality').value);if(!Number.isFinite(value))return;if(hls){if(value<0){if(tvQualityPrefs.dataSaver)applyHlsDataPolicy();else{hls.autoLevelCapping=-1;hls.currentLevel=-1}}else{hls.autoLevelCapping=-1;hls.currentLevel=value}saveChannelQuality(value)}else if(dash&&value>=0){try{dash.updateSettings({streaming:{abr:{autoSwitchBitrate:{video:false}}}});dash.setQualityFor('video',value)}catch{}}});$('stv2-data-saver').checked=!!tvQualityPrefs.dataSaver;$('stv2-data-saver').addEventListener('change',()=>{tvQualityPrefs.dataSaver=$('stv2-data-saver').checked;saveQualityPrefs();if(hls)applyHlsDataPolicy();else if(dash){try{dash.updateSettings({streaming:{abr:{maxBitrate:{video:tvQualityPrefs.dataSaver?850:0}}}})}catch{}}if(currentChannel&&!/\.m3u8(?:$|[?#])/i.test(currentChannel.url||''))$('stv2-player-status').textContent='قد لا يسمح هذا المصدر بخفض الجودة من داخل المشغل؛ يعتمد التوفير على خيارات مزود البث.'});if(navigator.connection?.addEventListener)navigator.connection.addEventListener('change',updateNetworkStats);
 $('stv2-subtitles').addEventListener('change',()=>{const value=Number($('stv2-subtitles').value);if(hls&&Number.isFinite(value))hls.subtitleTrack=value});
 $('stv2-share').addEventListener('click',shareChannel);
 $('stv2-prev').addEventListener('click',()=>changeChannel(-1));$('stv2-next').addEventListener('click',()=>changeChannel(1));$('stv2-drawer-toggle').addEventListener('click',()=>{$('stv2-player-drawer').hidden=!$('stv2-player-drawer').hidden;renderPlayerDrawer(channels)});$('stv2-drawer-close').addEventListener('click',()=>{$('stv2-player-drawer').hidden=true});$('stv2-retry').addEventListener('click',()=>{if(currentChannel){autoRetryCount=0;playChannel(currentChannel)}else status('اختر قناة أولاً.',true)});
