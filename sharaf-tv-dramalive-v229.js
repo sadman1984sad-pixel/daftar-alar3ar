@@ -213,7 +213,7 @@ if(tab==='world'){activeViewMode='watchable';loadGlobalGuide();return}
 if(tab==='directory'){activeViewMode='directory';activeCountry='الكل';selectedSatellite='world';activePlaylist='satellite-world';channels=satelliteGuide;$('stv2-list-title').textContent='دليل الأقمار والترددات';renderChannels();status('دليل الترددات يحتفظ بالقنوات التي لا يتوفر لها رابط بث. القنوات القابلة للمشاهدة موجودة في مكتبة العالم.');return}
 activeViewMode='watchable';activeCountry='الكل';
 if(tab==='free'){loadFreeGuide();return}
-if(tab==='favorites'){channels=allKnownChannels().filter(c=>favorites.includes(c.url));$('stv2-list-title').textContent='القنوات المفضلة'}
+if(tab==='favorites'){const known=[...allKnownChannels(),...satelliteGuide,...channels];channels=[...new Map(known.filter(c=>c?.url&&favorites.includes(c.url)).map(c=>[c.url,c])).values()];$('stv2-list-title').textContent='القنوات المفضلة'}
 else if(tab==='recent'){channels=recent.map((c,i)=>({...c,id:'recent-'+i}));$('stv2-list-title').textContent='آخر المشاهدة'}
 else if(tab==='playlists'){$('stv2-list-title').textContent='قوائم التشغيل';$('stv2-channel-list').innerHTML='<div class="stv2-empty">اختر قائمة من قسم إدارة قوائمك.</div>';return}
 else{const p=currentPlaylist();channels=p?.channels||[];$('stv2-list-title').textContent=p?.name||'قنواتك'}
