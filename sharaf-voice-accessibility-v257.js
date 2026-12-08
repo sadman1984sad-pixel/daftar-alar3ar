@@ -28,7 +28,8 @@ if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان اف�
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|ثمن)|^(سعر|ثمن|اسعار)\b/.test(n)){busy=true;try{say(await prices(n))}finally{busy=false;if(active&&hands)restartLater(600)}return}
-if(/(شغل|شغّل|افتح).*(اذاعه|اذاعة|محطه|محطة)/.test(n)){busy=true;try{say(await radioCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}\nif(/(شغل|شغّل|افتح|اعرض).*(قناه|قناة)|قناه العربيه|قناة العربية/.test(n)){busy=true;try{say(await television(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(شغل|شغّل|افتح).*(اذاعه|اذاعة|محطه|محطة)/.test(n)){busy=true;try{say(await radioCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(شغل|شغّل|افتح|اعرض).*(قناه|قناة)|قناه العربيه|قناة العربية/.test(n)){busy=true;try{say(await television(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 const video=document.querySelector('#stv2-video, #radioAudio, video');
 if(/(ارفع|زود|اعلي).*(الصوت)/.test(n)){if(video){video.muted=false;video.volume=Math.min(1,video.volume+.2);say('رفعت مستوى الصوت.')}else say('لا يوجد مشغل نشط.');return}
 if(/(اخفض|وطي|قلل).*(الصوت)/.test(n)){if(video){video.volume=Math.max(0,video.volume-.2);say('خفضت الصوت.')}else say('لا يوجد مشغل نشط.');return}
