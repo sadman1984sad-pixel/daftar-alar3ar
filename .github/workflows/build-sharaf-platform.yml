@@ -30,17 +30,17 @@ jobs:
           node --check sharaf-section-loader-v247.js
           node --check sharaf-notifications-v256.js
           node --check sharaf-smart-services-v255.js
-          node --check sharaf-voice-accessibility-v257.js
+          node --check sharaf-voice-accessibility-v273.js
       - name: Validate integration references
         run: |
           grep -q 'sharaf-header-clean-v245.css?v=245' index.html
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
-          grep -q 'sharaf-platform-v270-1' service-worker.js
-          grep -q 'sharaf-voice-accessibility-v257.js?v=270' index.html
-          grep -q 'sharaf-voice-accessibility-v257.js?v=270' service-worker.js
-          grep -q 'stv2-screenshot' sharaf-voice-accessibility-v257.js
-          grep -q 'stv2-sleep' sharaf-voice-accessibility-v257.js
-          grep -q 'تم إيقاف وضع توفير البيانات' sharaf-voice-accessibility-v257.js
+          grep -q 'sharaf-platform-v273-1' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v273.js?v=270' index.html
+          grep -q 'sharaf-voice-accessibility-v273.js?v=270' service-worker.js
+          grep -q 'stv2-screenshot' sharaf-voice-accessibility-v273.js
+          grep -q 'stv2-sleep' sharaf-voice-accessibility-v273.js
+          grep -q 'تم إيقاف وضع توفير البيانات' sharaf-voice-accessibility-v273.js
           grep -q 'sharaf-smart-services-v255.css?v=255' index.html
           grep -q 'sharaf-smart-services-v255.js?v=255' index.html
           grep -q 'sharaf-smart-services-v255.css?v=255' service-worker.js
@@ -73,7 +73,7 @@ jobs:
           test -s sharaf-notifications-v256.js
           test -s sharaf-smart-services-v255.js
           test -s sharaf-smart-services-v255.css
-          test -s sharaf-voice-accessibility-v257.js
+          test -s sharaf-voice-accessibility-v273.js
           test -s sharaf-weather-v249.css
           test -s sharaf-header-borderless-v242.css
           test -s sharaf-header-clean-v244.css
@@ -90,11 +90,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v270-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v273-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v270-${{ github.sha }}
+          name: Sharaf-platform-v273-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
