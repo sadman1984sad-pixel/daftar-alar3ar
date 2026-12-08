@@ -1,4 +1,4 @@
-/* Sharaf Voice Accessibility v260 — online Arabic speech recognition */
+/* Sharaf Voice Accessibility v261 — online speech capture diagnostics */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -13,7 +13,54 @@ const status=t=>{if($('sv257Status'))$('sv257Status').textContent=t},show=(q,r)=
 function say(t){clearTimeout(restart);show($('sv257Heard')?.textContent||'',t);status(t);if(voiceReply&&!muted&&'speechSynthesis'in window){try{speechSynthesis.cancel();const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^ar([-_]|$)/i.test(x.lang)&&x.localService===true);if(!v){status(t+' — الرد الصوتي يحتاج إلى صوت عربي مثبت على الهاتف.');if(active&&hands)restartLater(900);return}const u=new SpeechSynthesisUtterance(String(t).slice(0,700));u.lang=v.lang;u.rate=.94;u.voice=v;u.onend=()=>{if(active&&hands)restartLater(450)};u.onerror=()=>{if(active&&hands)restartLater(700)};speechSynthesis.speak(u)}catch(e){if(active&&hands)restartLater(900)}}}
 function restartLater(ms){clearTimeout(restart);if(active&&hands)restart=setTimeout(start,ms)}
 async function prepareOnlineRecognition(){if(!SR){status('التعرف الصوتي غير متاح في هذا المتصفح. افتح المنصة في Chrome وحدّثه ثم حاول مجدداً.');return false}status('التعرف الصوتي عبر الإنترنت جاهز. اسمح باستخدام الميكروفون عند الطلب.');return true}
-async function startRec(){if(!active||busy||!SR)return;if(!await prepareOnlineRecognition()){active=false;return}try{rec=new SR();rec.lang=onlineLang;rec.processLocally=false;rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=4;rec.onstart=()=>status('أستمع الآن… تحدث بالعربية.');rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0]?.transcript||'';if(t.trim())runCommand(t.trim())};rec.onerror=e=>status(e.error==='not-allowed'?'إذن الميكروفون مرفوض. اسمح به من إعدادات الموقع.':e.error==='audio-capture'?'لم يتم العثور على ميكروفون يعمل.':'تعذر التعرف عبر الإنترنت: '+e.error);rec.onend=()=>{rec=null;if(active&&!busy&&hands&&!speechSynthesis?.speaking)restartLater(650)};rec.start()}catch(e){status('تعذر بدء التعرف الصوتي عبر الإنترنت. تأكد من اتصالك وإذن الميكروفون.')}}
+async function startRec(){
+if(!active||busy||!SR)return;
+if(!await prepareOnlineRecognition()){active=false;return}
+let gotFinal=false,gotInterim='';
+try{
+rec=new SR();
+rec.lang=onlineLang;
+rec.continuous=false;
+rec.interimResults=true;
+rec.maxAlternatives=3;
+rec.onstart=()=>status('الميكروفون يعمل. قل أمرك الآن بوضوح…');
+rec.onaudiostart=()=>status('تم فتح قناة الصوت. أنتظر كلامك…');
+rec.onspeechstart=()=>status('التقطت صوتاً بشرياً. جارٍ التعرف على الكلمات…');
+rec.onspeechend=()=>{if(!gotFinal&&gotInterim)status('وصل صوتك، لكن لم يكتمل التعرف على الكلمات. حاول التحدث ببطء.');};
+rec.onresult=e=>{
+let finalText='';
+for(let i=e.resultIndex;i<e.results.length;i++){
+const item=e.results[i],text=item[0]?.transcript||'';
+if(item.isFinal){finalText+=text;gotFinal=true}
+else if(text)gotInterim+=text;
+}
+if(gotInterim&&!gotFinal){if($('sv257Heard'))$('sv257Heard').textContent=gotInterim;status('أسمعك… جارٍ تحويل الكلام إلى نص.')}
+if(finalText.trim()){if($('sv257Heard'))$('sv257Heard').textContent=finalText.trim();runCommand(finalText.trim())}
+};
+rec.onnomatch=()=>{active=false;status('سمعت صوتاً لكن لم أتعرف على الكلمات العربية. جرّب جملة قصيرة وبلهجة واضحة.');};
+rec.onerror=e=>{
+active=false;clearTimeout(restart);
+const messages={
+'not-allowed':'إذن الميكروفون مرفوض. اسمح للمتصفح باستخدام الميكروفون من إعدادات الموقع.',
+'service-not-allowed':'خدمة التعرف الصوتي محظورة في المتصفح أو الجهاز.',
+'audio-capture':'لم أتمكن من الوصول إلى الميكروفون.',
+'network':'تعذر الاتصال بخدمة التعرف الصوتي. تحقق من الإنترنت أو أوقف VPN مؤقتاً للاختبار.',
+'no-speech':'لم ألتقط كلاماً. اضغط بدء الاستماع وتحدث فور ظهور عبارة «أنتظر كلامك».',
+'aborted':'توقف التعرف الصوتي قبل التقاط الكلام.',
+'language-not-supported':'خدمة التعرف لا تدعم إعداد اللغة العربية الحالي على هذا المتصفح.'
+};
+status(messages[e.error]||('تعذر التعرف الصوتي: '+e.error+'. اضغط بدء الاستماع للمحاولة مجدداً.'));
+};
+rec.onend=()=>{
+rec=null;
+if(!gotFinal&&active){
+active=false;
+status(gotInterim?'التقطت جزءاً من كلامك ولم يكتمل التعرف. اضغط بدء الاستماع وحاول بجملة أقصر.':'انتهت جلسة الاستماع دون التقاط كلام. تحقق من اتصال الإنترنت وخدمة التعرف في المتصفح.');
+}
+};
+rec.start();
+}catch(e){active=false;status('تعذر تشغيل التعرف الصوتي: '+(e?.message||'خطأ غير معروف')+'. تحقق من إذن الميكروفون والاتصال.')}
+}
 async function start(){if(!SR){status('التعرف الصوتي غير مدعوم في هذا المتصفح. افتح المنصة باستخدام Chrome مع اتصال بالإنترنت.');return}active=true;await startRec()}
 function stop(){active=false;busy=false;clearTimeout(restart);try{rec?.stop()}catch(e){}rec=null;if(window.speechSynthesis)speechSynthesis.cancel();status('تم إيقاف الاستماع.')}
 const open=()=>{panel.hidden=false;launch.setAttribute('aria-expanded','true');$('sv257Start').focus()},close=()=>{panel.hidden=true;launch.setAttribute('aria-expanded','false')};
