@@ -38,8 +38,8 @@ jobs:
           grep -q 'sharaf-header-clean-v245.css?v=245' index.html
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
           grep -q 'sharaf-platform-v275-1' service-worker.js
-          grep -q 'sharaf-voice-accessibility-v275.js?v=274' index.html
-          grep -q 'sharaf-voice-accessibility-v275.js?v=274' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v275.js?v=275' index.html
+          grep -q 'sharaf-voice-accessibility-v275.js?v=275' service-worker.js
           grep -q 'stv2-screenshot' sharaf-voice-accessibility-v275.js
           grep -q 'stv2-sleep' sharaf-voice-accessibility-v275.js
           grep -q 'تم إيقاف وضع توفير البيانات' sharaf-voice-accessibility-v275.js
@@ -57,8 +57,8 @@ jobs:
           grep -q 'sharaf-weather-v248.js?v=248' index.html
           grep -q 'sharaf-weather-v249.css?v=249' index.html
           grep -q 'sharaf-weather-v248.js?v=248' service-worker.js
-          grep -q 'sharaf-section-loader-v249.js?v=248' index.html
-          grep -q 'sharaf-radio-v239.js?v=238' sharaf-section-loader-v249.js
+          grep -q 'sharaf-section-loader-v249.js?v=249' index.html
+          grep -q 'sharaf-radio-v239.js?v=239' sharaf-section-loader-v249.js
           grep -q 'sharaf-tv-player-v224.js?v=224' sharaf-section-loader-v249.js
           ! grep -Eq 'sharaf-radio-v[0-9]+\\.(css|js)|sharaf-television-[^" ]+\\.(css|js)|sharaf-tv-[^" ]+\\.(css|js)' index.html
           ! grep -Eq 'sharaf-radio-v[0-9]+\\.(css|js)|sharaf-television-[^" ]+\\.(css|js)|sharaf-tv-[^" ]+\\.(css|js)' service-worker.js
