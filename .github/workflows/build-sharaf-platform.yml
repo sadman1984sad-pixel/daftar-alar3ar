@@ -43,8 +43,8 @@ jobs:
           grep -q 's255ReminderList' index.html
           grep -q 's255DirectoryForm' index.html
           grep -q 'sharaf-exchange-rates-v253.js?v=253' index.html
-          grep -q 'sharaf-notifications-v257.js?v=256' index.html
-          grep -q 'sharaf-notifications-v257.js?v=256' service-worker.js
+          grep -q 'sharaf-notifications-v257.js?v=257' index.html
+          grep -q 'sharaf-notifications-v257.js?v=257' service-worker.js
           grep -q 'sharaf-exchange-rates-v253.js?v=253' service-worker.js
           grep -q 'sharaf-weather-v248.js?v=248' index.html
           grep -q 'sharaf-weather-v249.css?v=249' index.html
