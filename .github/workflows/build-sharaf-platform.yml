@@ -28,13 +28,13 @@ jobs:
           node --check sharaf-weather-v248.js
           node --check sharaf-exchange-rates-v253.js
           node --check sharaf-section-loader-v247.js
-          node --check sharaf-notifications-v256.js
+          node --check sharaf-notifications-v257.js
           node --check sharaf-smart-services-v255.js
       - name: Validate integration references
         run: |
           grep -q 'sharaf-header-clean-v245.css?v=245' index.html
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
-          grep -q 'sharaf-platform-v256-1' service-worker.js
+          grep -q 'sharaf-platform-v257-1' service-worker.js
           grep -q 'sharaf-smart-services-v255.css?v=255' index.html
           grep -q 'sharaf-smart-services-v255.js?v=255' index.html
           grep -q 'sharaf-smart-services-v255.css?v=255' service-worker.js
@@ -43,8 +43,8 @@ jobs:
           grep -q 's255ReminderList' index.html
           grep -q 's255DirectoryForm' index.html
           grep -q 'sharaf-exchange-rates-v253.js?v=253' index.html
-          grep -q 'sharaf-notifications-v256.js?v=256' index.html
-          grep -q 'sharaf-notifications-v256.js?v=256' service-worker.js
+          grep -q 'sharaf-notifications-v257.js?v=256' index.html
+          grep -q 'sharaf-notifications-v257.js?v=256' service-worker.js
           grep -q 'sharaf-exchange-rates-v253.js?v=253' service-worker.js
           grep -q 'sharaf-weather-v248.js?v=248' index.html
           grep -q 'sharaf-weather-v249.css?v=249' index.html
@@ -64,7 +64,7 @@ jobs:
           test -s sharaf-weather-v248.js
           test -s sharaf-weather-v248.css
           test -s sharaf-exchange-rates-v253.js
-          test -s sharaf-notifications-v256.js
+          test -s sharaf-notifications-v257.js
           test -s sharaf-smart-services-v255.js
           test -s sharaf-smart-services-v255.css
           test -s sharaf-weather-v249.css
@@ -83,11 +83,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v256-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v257-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v256-${{ github.sha }}
+          name: Sharaf-platform-v257-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
