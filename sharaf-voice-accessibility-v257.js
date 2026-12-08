@@ -1,9 +1,9 @@
-/* Sharaf Voice Accessibility v264 — hide modal on TV and select exact catalog channel IDs */
+/* Sharaf Voice Accessibility v265 — expanded platform voice actions */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let onlineLang='ar-SA';
-const aliases={'الرئيسية':'home','الصفحة الرئيسية':'home','الاسعار':'products','قسم الاسعار':'products','افتح الاسعار':'products','افتح قسم الاسعار':'products','الاسعار والمواد':'products','اسعار المواد':'products','قائمة الاسعار':'products','سعر الصرف':'rates','الدولار':'rates','التلفزيون':'television','تلفزيون شرف':'television','التلفاز':'television','القنوات':'television','الراديو':'radio','الاذاعة':'radio','الطقس':'weather','حالة الطقس':'weather','الاخبار':'news','الرياضة':'matches','المباريات':'matches','مساعد شرف':'assistant','المساعد':'assistant','التنبيهات':'notifications','مركز التنبيهات':'notifications','دليل شرف':'services','الدليل':'services','الطوارئ':'emergency','الحاسبة':'calc','التعليم':'education','التقويم':'wisdom','النسخ الاحتياطي':'backup','الاتصالات':'telecom','الاقمار الصناعية':'satellite','التسوق':'shopping','وصفاتي':'recipes','الزراعة':'planting','الحيوانات':'livestock','العقارات':'realestate','الوظائف':'jobs','السفر':'transport','المواصلات':'transport','التكنولوجيا':'technology','الموسوعة':'knowledge','التاريخ':'humanhistory','الشعر':'poetry'};
+const aliases={'الرئيسية':'home','الصفحة الرئيسية':'home','الاسعار':'products','الاسعار والمواد':'products','اسعار المواد':'products','قائمة الاسعار':'products','سعر الصرف':'rates','اسعار العملات':'rates','الدولار':'rates','الذهب':'rates','التلفزيون':'television','تلفزيون شرف':'television','التلفاز':'television','القنوات':'television','الراديو':'radio','الاذاعة':'radio','الطقس':'weather','حالة الطقس':'weather','النشرة الجوية':'weather','الاخبار':'news','الاخبار السورية':'news','الاخبار العالمية':'news','الرياضة':'matches','المباريات':'matches','كرة القدم':'matches','مساعد شرف':'assistant','المساعد':'assistant','التنبيهات':'notifications','مركز التنبيهات':'notifications','دليل شرف':'services','الدليل':'services','دليل الخدمات':'services','الطوارئ':'emergency','الاسعاف':'emergency','الحاسبة':'calc','الآلة الحاسبة':'calc','التعليم':'education','التقويم':'wisdom','النسخ الاحتياطي':'backup','الاتصالات':'telecom','الاقمار الصناعية':'satellite','التسوق':'shopping','قائمة المشتريات':'shopping','وصفاتي':'recipes','الوصفات':'recipes','الزراعة':'planting','الحيوانات':'livestock','تربية الحيوانات':'livestock','العقارات':'realestate','الوظائف':'jobs','السفر':'transport','المواصلات':'transport','الخريطة':'sharafmap','خريطة شرف':'sharafmap','التكنولوجيا':'technology','التقنية':'technology','الاسعار العالمية':'worldprices','الموسوعة':'knowledge','التاريخ':'humanhistory','الشعر':'poetry','القصص الشعبية':'folktales','الاساطير':'mythology','تاريخ الاديان':'religionshistory','التحويل':'convert','تحويل العملات':'convert','الميزانية':'budget','الديون':'debts','الوثائق':'documents','السوق':'marketplace','الخدمات الحكومية':'government','مواقيت الصلاة':'prayer','شام كاش':'shamcash'};
 let rec=null,active=false,busy=false,restart=null,hands=true,voiceReply=true,muted=false,lastReply='';
 const panel=document.createElement('section');panel.id='sharafVoicePanel';panel.dir='rtl';panel.lang='ar';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-labelledby','sv257Title');
 panel.innerHTML='<header class="sv257-head"><div><strong id="sv257Title">مساعد شرف الصوتي</strong><small>تحكم صوتي شامل وإمكانية الوصول</small></div><button id="sv257Close" aria-label="إغلاق">×</button></header><p id="sv257Status" role="status" aria-live="polite">اضغط ابدأ الاستماع واسمح بالميكروفون.</p><div class="sv257-box"><small>ما فهمه شرف</small><div id="sv257Heard">لم يصدر أمر بعد</div></div><div class="sv257-box"><small>النتيجة</small><div id="sv257Reply">قل: افتح الأسعار، شغّل قناة العربية، اقرأ الصفحة، كبّر الخط.</div></div><div class="sv257-actions"><button id="sv257Start" class="sv257-primary">🎙 ابدأ الاستماع عبر الإنترنت</button><button id="sv257Install">فحص الاتصال والتعرف الصوتي</button><button id="sv257Stop">إيقاف الاستماع</button><button id="sv257Repeat">🔊 أعد الرد</button></div><div class="sv257-options"><label><input id="sv257Hands" type="checkbox" checked> الاستماع مجدداً بعد كل أمر</label><label><input id="sv257Speak" type="checkbox" checked> الرد بصوت مسموع</label></div><small>يعمل التعرف الصوتي عبر الإنترنت ويتطلب اتصالاً مستقراً. قد تتم معالجة الصوت بواسطة خدمة التعرف التي يوفرها المتصفح. اسمح بإذن الميكروفون عند الطلب.</small>';
@@ -107,6 +107,49 @@ if(showAssistant)keepPanelVisible();else close();
 return opened;
 }
 async function prices(q){const material=q.replace(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|من فضلك|لو سمحت|سعر|اسعار|السعر|ثمن|كيلو|الكيلو|اليوم|الان|مادة|المادة)/g,' ').replace(/\s+/g,' ').trim();await go('products');const input=$('voicePriceQuery'),btn=$('voicePriceSearch');if(!input||!btn)return 'وصلت إلى قسم الأسعار لكن أداة البحث غير جاهزة.';input.value=material;btn.click();await wait(300);const r=$('voicePriceResults')?.innerText?.trim()||$('voicePriceStatus')?.textContent||'';if(!r||N(r).includes('لم اعثر'))return 'لم أجد '+material+' في قائمة المواد المحفوظة، ولم أخترع سعراً.';return 'نتيجة '+material+': '+r.replace(/\s+/g,' ').slice(0,520)}
+async function weatherCommand(q){
+await go('weather');
+const city=q.replace(/(ما|شو|اعطني|اعطيني|اخبرني|حالة|طقس|الطقس|في|بمدينة|مدينة|اليوم|الان|الآن|من فضلك)/g,' ').replace(/\s+/g,' ').trim();
+if(city.length>1){const input=$('weatherGlobalCity'),btn=$('weatherSearchCity');if(input&&btn){input.value=city;btn.click();await wait(1600)}}else{$('refreshWeather')?.click();await wait(1000)}
+return ( $('weather')?.innerText||'فتحت قسم الطقس وطلبت تحديث البيانات.').replace(/\s+/g,' ').slice(0,850);
+}
+async function newsCommand(q){
+await go('news');const n=N(q);
+const map=[['سوريا','syria'],['سوري','syria'],['عربي','arab'],['العالم','world'],['عالمي','world'],['تقني','tech'],['تكنولوجيا','tech'],['رياض','sports'],['الجزيرة','aljazeera'],['سي ان ان','cnn_ar'],['العربية','alarabiya'],['الحدث','alhadath'],['فرانس','france24'],['بي بي سي','bbc_en'],['bbc','bbc_en'],['دويتشه','dw'],['دي دبليو','dw'],['الميادين','almayadeen'],['روسيا اليوم','rt_ar']];
+const chosen=map.find(([w])=>n.includes(N(w)));if(chosen)document.querySelector('#news [data-news="'+chosen[1]+'"]')?.click();else $('refreshNews')?.click();
+await wait(850);return ($('news')?.innerText||'تم فتح الأخبار وتحديثها.').replace(/\s+/g,' ').slice(0,850);
+}
+async function sportsCommand(q){
+await go('matches');const n=N(q);
+const map=[['انجليزي','eng.1'],['انجلترا','eng.1'],['الدوري الانجليزي','eng.1'],['اسباني','esp.1'],['اسبانيا','esp.1'],['ريال مدريد','esp.1'],['برشلونة','esp.1'],['الماني','ger.1'],['المانيا','ger.1'],['ايطالي','ita.1'],['ايطاليا','ita.1'],['فرنسي','fra.1'],['فرنسا','fra.1'],['ابطال اوروبا','uefa.champions'],['دوري الابطال','uefa.champions'],['امم اوروبا','uefa.nations']];
+const chosen=map.find(([w])=>n.includes(N(w)));if(chosen)document.querySelector('#matches [data-league="'+chosen[1]+'"]')?.click();else $('refreshMatches')?.click();
+await wait(1000);return ($('matches')?.innerText||'فتحت المباريات وطلبت تحديث الجدول.').replace(/\s+/g,' ').slice(0,850);
+}
+async function serviceSearch(q){
+await go('services');const term=q.replace(/(ابحث|عن|في|دليل|الخدمات|خدمة|خدمات|شرف|من فضلك)/g,' ').replace(/\s+/g,' ').trim();
+const input=$('sySearch');if(!input)return 'فتح دليل شرف لكن مربع البحث غير جاهز.';
+input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));await wait(350);
+return ($('services')?.innerText||'تم البحث في دليل الخدمات.').replace(/\s+/g,' ').slice(0,700);
+}
+async function mapCommand(q){
+await go('sharafmap');const m=q.match(/(?:الى|إلى|نحو)\s+(.+)$/),destination=m?.[1]?.replace(/(من فضلك|لو سمحت)/g,'').trim();
+if(!destination)return 'فتحت خريطة شرف. قل: ارسم طريقاً إلى دمشق أو اسم المدينة المطلوبة.';
+const dest=$('sharafMapDestination');if(!dest)return 'أداة الوجهة غير جاهزة.';
+dest.value=destination;dest.dispatchEvent(new Event('input',{bubbles:true}));$('sharafBuildRoute')?.click();await wait(1000);
+return ($('sharafmap')?.innerText||'أرسلت طلب رسم المسار.').replace(/\s+/g,' ').slice(0,700);
+}
+async function calculatorCommand(q){
+await go('calc');const expr=q.replace(/(احسب لي|احسب|كم يساوي|ما ناتج|يساوي|الحاسبة|من فضلك)/g,' ').replace(/زائد/g,'+').replace(/ناقص/g,'-').replace(/ضرب|مضروب في/g,'*').replace(/قسمة على|مقسوم على/g,'/').replace(/\s+/g,' ').trim();
+const input=$('calcExpr');if(!input)return 'فتحت الحاسبة لكن خانة العملية غير جاهزة.';
+if(!/[0-9٠-٩]/.test(expr))return 'قل العملية بالأرقام، مثل: احسب 25 ضرب 4 زائد 10.';
+input.value=expr.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9+*/().% -]/g,'');
+document.querySelector('#calc [data-calc="equals"]')?.click();await wait(120);return 'نتيجة العملية: '+(input.value||'لم أتمكن من حساب العملية.');
+}
+async function educationCommand(q){
+await go('education');const input=$('studyQuestion'),btn=$('studySolve');if(!input||!btn)return 'قسم التعليم مفتوح لكن أداة حل السؤال غير جاهزة.';
+input.value=q.replace(/(حل|اشرح|جاوب|السؤال|في التعليم|من فضلك)/g,' ').trim();btn.click();await wait(850);
+return ($('education')?.innerText||'أرسلت السؤال إلى مساعد التعليم.').replace(/\s+/g,' ').slice(-850);
+}
 async function television(q){
 const normalized=N(q);
 const known=[
@@ -178,6 +221,13 @@ if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغ�
 if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: افتح الأسعار، كم سعر السكر، افتح الطقس، افتح الراديو، افتح التلفزيون، شغّل قناة العربية، ارفع الصوت، أوقف الفيديو، اقرأ الصفحة، كبّر الخط، أو ارجع للرئيسية.');return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
+if(/(طقس|الطقس|حالة الجو|درجه الحراره|درجة الحرارة|تمطر|مطر)/.test(n)){busy=true;try{say(await weatherCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(اخبار|الاخبار|خبر)/.test(n)){busy=true;try{say(await newsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(مباريات|المباريات|الدوري|كرة القدم|كره القدم|نتائج المباريات)/.test(n)){busy=true;try{say(await sportsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(ابحث|فتش).*(دليل|خدمه|خدمات|ورشه|مستشفى|صيدليه|مطعم)/.test(n)){busy=true;try{say(await serviceSearch(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(ارسم طريق|طريق الى|المسافه الى|خريطه).*/.test(n)){busy=true;try{say(await mapCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(احسب|كم يساوي|ما ناتج)/.test(n)){busy=true;try{say(await calculatorCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(حل|اشرح|جاوب).*(معادله|مساله|سؤال|رياضيات|فيزياء|كيمياء)/.test(n)){busy=true;try{say(await educationCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|ثمن)|^(سعر|ثمن|اسعار)\b/.test(n)){busy=true;try{say(await prices(n))}finally{busy=false;if(active&&hands)restartLater(600)}return}
 if(/(شغل|شغّل|افتح).*(اذاعه|اذاعة|محطه|محطة)/.test(n)){busy=true;try{say(await radioCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(شغل|شغّل|افتح|اعرض).*(قناه|قناة)|قناه العربيه|قناة العربية/.test(n)){busy=true;try{say(await television(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
