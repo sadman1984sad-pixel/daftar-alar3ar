@@ -2163,6 +2163,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 
 <link rel="stylesheet" href="./sharaf-header-borderless-v242.css?v=243">
 <link rel="stylesheet" href="./sharaf-header-clean-v245.css?v=245">
+  <link rel="stylesheet" href="./sharaf-smart-services-v255.css?v=255">
 </head>
 <body>
 
@@ -2212,7 +2213,8 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <div class="platform-sections-body">
         <details class="platform-subgroup"><summary>🏠 الرئيسية والخدمات العامة</summary><div class="platform-subitems">
           <button type="button" class="side-menu-link" data-tab="home">⌂ الرئيسية والمنصة</button>
-          <button type="button" class="side-menu-link" data-tab="services">⚙️ شرف الخدمات</button>
+          <button type="button" class="side-menu-link" data-tab="services">📍 دليل شرف</button>
+          <button type="button" class="side-menu-link" data-tab="emergency">🚨 الطوارئ والخدمات العاجلة</button>
           <button type="button" class="side-menu-link" data-tab="government">🏛️ الخدمات الحكومية السورية</button>
           <button type="button" class="side-menu-link" data-tab="notifications">🔔 مركز الإشعارات</button>
           <button type="button" class="side-menu-link" data-tab="more">⠿ المزيد من منصة شرف</button>
@@ -2306,7 +2308,9 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <button type="button" class="dashboard-tile" data-tab="education"><span>📘</span><strong>شرف التعليم</strong><small>دروس وموارد تعليمية</small></button>
       <button type="button" class="dashboard-tile" data-tab="telecom"><span>📡</span><strong>شرف الاتصالات</strong><small>MTN · سيريتل</small></button>
       <button type="button" class="dashboard-tile" data-tab="planting"><span>🌱</span><strong>الزراعة والإرشاد</strong><small>مواعيد الزراعة والعناية</small></button>
-      <button type="button" class="dashboard-tile" data-tab="services"><span>⚙️</span><strong>أدوات وخدمات</strong><small>حاسبة · تحويلات · QR</small></button>
+      <button type="button" class="dashboard-tile" data-tab="services"><span>📍</span><strong>دليل شرف</strong><small>الخدمات والجهات حسب المحافظة</small></button>
+      <button type="button" class="dashboard-tile" data-tab="assistant"><span>✨</span><strong>مساعد شرف الذكي</strong><small>اسأل عن الأقسام والخدمات</small></button>
+      <button type="button" class="dashboard-tile" data-tab="emergency"><span>🚨</span><strong>الطوارئ والخدمات</strong><small>الإسعاف والشرطة والإطفاء</small></button>
       <button type="button" class="dashboard-tile" data-tab="more"><span>▦</span><strong>أقسام أخرى</strong><small>المزيد من خدمات شرف</small></button>
       <button type="button" class="dashboard-tile" data-tab="television"><span>📡</span><strong>تلفزيون شرف</strong><small>دليل الأقمار والبث المباشر</small></button>
 
@@ -2339,7 +2343,9 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <button type="button" id="dashboardShare"><span>🟢</span><b>مشاركة واتساب</b></button>
       <button type="button" data-tab="backup"><span>☁️</span><b>نسخ احتياطي واستعادة</b></button>
       <button type="button" data-tab="history"><span>📈</span><b>سجل تغيّر الأسعار</b></button>
-      <button type="button" data-tab="notifications"><span>🔔</span><b>ملاحظات وتنبيهات</b></button>
+      <button type="button" data-tab="notifications"><span>🔔</span><b>مركز التنبيهات</b></button>
+      <button type="button" data-tab="assistant"><span>✨</span><b>مساعد شرف</b></button>
+      <button type="button" data-tab="emergency"><span>🚨</span><b>الطوارئ</b></button>
     </div>
 
     <div class="dashboard-quote"><span>مقولة اليوم</span><strong>«العلم مفتاح التقدّم، والعمل أساس النجاح.»</strong></div>
@@ -2352,7 +2358,8 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
         <button type="button" class="portal-card" data-tab="news" data-search="الأخبار سوريا العالم محلي دولي تكنولوجيا اقتصاد"><span class="portal-card-icon">📰</span><strong>شرف الأخبار</strong><small>سوريا والعالم وآخر المستجدات</small></button>
         <button type="button" class="portal-card" data-tab="rates" data-search="الاقتصاد الأسواق العملات الصرف الذهب الفضة أسعار"><span class="portal-card-icon">💱</span><strong>شرف الاقتصاد والأسواق</strong><small>العملات والذهب والأسعار</small></button>
         <button type="button" class="portal-card" data-tab="knowledge" data-search="المعرفة الثقافة هل تعلم علوم تاريخ معلومات"><span class="portal-card-icon">🧠</span><strong>شرف المعرفة والثقافة</strong><small>علوم وثقافة ومعلومات مفيدة</small></button>
-        <button type="button" class="portal-card" data-tab="services" data-search="الخدمات السورية دليل خدمات يومية مساعدة"><span class="portal-card-icon">🧰</span><strong>شرف الخدمات</strong><small>خدمات وأدوات يحتاجها المستخدم</small></button>
+        <button type="button" class="portal-card" data-tab="services" data-search="دليل شرف دليل خدمات محلية المحافظات المحال الورش الأطباء الصيدليات"><span class="portal-card-icon">📍</span><strong>دليل شرف</strong><small>جهات وخدمات حسب المحافظة</small></button>
+        <button type="button" class="portal-card" data-tab="emergency" data-search="الطوارئ الإسعاف الشرطة الإطفاء المشافي الصيدليات"><span class="portal-card-icon">🚨</span><strong>الطوارئ والخدمات</strong><small>أرقام عاجلة وإرشادات صحية</small></button>
         <button type="button" class="portal-card" data-tab="matches" data-search="الرياضة كرة القدم المباريات النتائج الدوريات"><span class="portal-card-icon">⚽</span><strong>شرف الرياضة</strong><small>المباريات والنتائج الرياضية</small></button>
         <button type="button" class="portal-card" data-tab="products" data-search="السوق التجارة المنتجات الأسعار التجار البيع الشراء"><span class="portal-card-icon">🛍️</span><strong>شرف السوق</strong><small>الأسعار والمنتجات والتجارة</small></button>
         <button type="button" class="portal-card" data-tab="telecom" data-search="شرف الاتصالات سيريتل MTN باقات تحويل رصيد"><span class="portal-card-icon">📡</span><strong>شرف الاتصالات</strong><small>باقات وأكواد وأسعار</small></button>
@@ -2401,14 +2408,28 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       </div>
       <div id="shNotifRules" class="directory-list" aria-live="polite"></div>
       <div id="shNotifList" class="directory-list" aria-live="polite"></div>
+      <div class="card s255-reminder-card">
+  <div class="s255-section-head"><div><span class="s255-kicker">SHARAF · PERSONAL REMINDERS</span><h3>🗓️ تذكيراتك ومواعيدك الشخصية</h3></div><span class="s255-count" id="s255ReminderCount">0 تذكير</span></div>
+  <p class="hint">أضف موعداً أو فاتورة أو متابعة. تبقى التذكيرات محفوظة على هذا الجهاز، ويعمل إشعار الموعد عندما تكون المنصة مفتوحة.</p>
+  <div class="s255-reminder-form"><div class="grid2">
+    <div><label for="s255ReminderTitle">عنوان التذكير</label><input id="s255ReminderTitle" maxlength="100" placeholder="مثال: موعد مراجعة الطبيب"></div>
+    <div><label for="s255ReminderWhen">التاريخ والوقت</label><input id="s255ReminderWhen" type="datetime-local"></div>
+  </div>
+  <div class="grid2"><div><label for="s255ReminderKind">التصنيف</label><select id="s255ReminderKind"><option value="general">عام</option><option value="bills">فواتير ومستحقات</option><option value="appointments">مواعيد شخصية</option><option value="shopping">شراء ومتابعة</option><option value="other">أخرى</option></select></div>
+    <div class="s255-reminder-actions"><button type="button" id="s255ReminderAdd">＋ حفظ التذكير</button><button type="button" class="secondary" id="s255ReminderPermission">تفعيل إشعار المتصفح</button></div></div>
+  <p id="s255ReminderStatus" class="s255-note" aria-live="polite">التذكيرات تعمل عند بقاء المنصة مفتوحة؛ لا يوجد إرسال خلفي بعد إغلاق التطبيق في هذا الإصدار.</p></div>
+  <div class="s255-reminder-toolbar"><div class="s255-filters"><button type="button" class="s255-filter active" data-s255-filter="all">الكل</button><button type="button" class="s255-filter" data-s255-filter="open">القادمة</button><button type="button" class="s255-filter" data-s255-filter="done">تمت</button></div>
+    <button type="button" class="secondary" id="s255ReminderExport">تصدير التذكيرات JSON</button></div>
+  <div id="s255ReminderList" class="s255-reminder-list" aria-live="polite"><p class="hint">لا توجد تذكيرات بعد.</p></div>
+</div>
       <button type="button" class="secondary" data-tab="home">العودة إلى المنصة</button>
     </div>
   </section>
 
   <section id="services" class="panel">
     <div class="card sy-directory">
-      <h2>🇸🇾 دليل الخدمات والمحافظات السورية</h2>
-      <p class="hint">اختر المحافظة وابحث عن نوع الخدمة للوصول إلى الدليل المناسب.</p>
+      <h2>📍 دليل شرف — الخدمات والجهات حسب المحافظة</h2>
+      <p class="hint">ابحث حسب المحافظة والتصنيف. ويمكنك إضافة جهة محلية تعرفها إلى دليلك الخاص؛ الإضافات الشخصية غير متحققة من المنصة.</p>
       <div class="sy-filters">
         <select id="syGovernorate" aria-label="اختر المحافظة"><option value="">كل المحافظات</option></select>
         <select id="syCategory" aria-label="نوع الخدمة"><option value="">كل الخدمات</option></select>
@@ -2419,26 +2440,26 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <h3 style="margin-top:18px">دليل الخدمات المتاحة حسب المحافظة</h3>
       <p class="hint" id="syResultsCount" aria-live="polite"></p>
       <div class="sy-results" id="syResults"></div>
-      <p class="sy-directory-note">ملاحظة: هذا الإصدار يوفّر تصنيفاً منظماً للخدمات حسب المحافظة. لم نضع أرقام هواتف أو عناوين جهات غير موثقة؛ ستُضاف بيانات الجهات ومعلومات التواصل بعد التحقق من مصادرها.</p>
+      <p class="sy-directory-note">تظهر هنا فئات الخدمات بحسب المحافظة. العناوين والأرقام التي يضيفها المستخدم لا تُعد موثقة من منصة شرف؛ يُرجى التحقق منها قبل الزيارة.</p>
     </div>
-    <div class="card sharaf-medical" style="margin-top:12px;padding:14px">
-      <h2>🚑 دليل الصحة والطوارئ</h2>
-      <p class="hint">أرقام الطوارئ أولاً، ثم جهات صحية منشورة في مصادر موثوقة. اضغط على الرقم للاتصال.</p>
-      <div class="emergency-grid">
-        <a class="emergency-item" href="tel:110"><strong>110</strong><span>الإسعاف السريع والطوارئ الصحية</span></a>
-        <a class="emergency-item" href="tel:112"><strong>112</strong><span>شرطة النجدة</span></a>
-        <a class="emergency-item" href="tel:113"><strong>113</strong><span>الإطفاء</span></a>
-        <a class="emergency-item" href="tel:133"><strong>133</strong><span>الهلال الأحمر العربي السوري</span></a>
-      </div>
-      <p class="sy-directory-note">في الحالات الحرجة اتصل بالطوارئ مباشرة. قد تختلف تغطية الأرقام بحسب المنطقة والشبكة؛ إذا تعذّر الاتصال استخدم أقرب مشفى أو مركز إسعاف. <a href="https://syr-guide.com/emergency" target="_blank" rel="noopener">مرجع أرقام الطوارئ وتاريخ التحقق</a> · <a href="https://t.me/s/Syredcrescent" target="_blank" rel="noopener">قناة الهلال الأحمر العربي السوري</a></p>
-      <h3>مراكز صحية منشورة — دليل أولي</h3>
-      <input id="healthSearch" type="search" placeholder="ابحث عن مركز أو مدينة..." aria-label="البحث في المراكز الصحية" class="directory-search">
-      <div id="healthDirectory" class="directory-list" aria-live="polite"></div>
-      <h3>دليل المشافي والأطباء</h3>
-      <p class="hint">نعمل على استكمال قائمة المشافي والأطباء حسب الاختصاص والمحافظة. لن نعرض أسماء أو أرقاماً غير مؤكدة، ويمكن إضافة بيانات الجهات بعد التحقق من مصدرها الرسمي.</p>
-      <div class="directory-links"><a href="https://help.unhcr.org/syria/ar/where-to-find-help/health/" target="_blank" rel="noopener">دليل المراكز الصحية المنشور لدى مفوضية اللاجئين</a></div>
-    </div>
-    <div class="card" style="margin-top:12px;padding:14px"><h3>أدوات وخدمات المنصة</h3><div class="service-grid compact-services">
+    <div class="card s255-directory-card">
+  <div class="s255-section-head"><div><span class="s255-kicker">SHARAF · LOCAL DIRECTORY</span><h2>📍 دليل الجهات التي تضيفها</h2></div><span class="s255-count">على هذا الجهاز</span></div>
+  <p class="hint">أضف محلاً أو ورشة أو طبيباً أو خدمة تعرفها. تبقى المعلومات على جهازك ولا تعني أن منصة شرف تحققت من الجهة.</p>
+  <form id="s255DirectoryForm" class="s255-directory-form"><div class="grid2">
+    <div><label for="s255DirName">اسم الجهة أو الخدمة</label><input id="s255DirName" required maxlength="90" placeholder="مثال: ورشة صيانة أجهزة"></div>
+    <div><label for="s255DirType">التصنيف</label><select id="s255DirType"><option value="health">الصحة والصيدليات</option><option value="crafts">الصيانة والحرف</option><option value="business">المحال والأسواق</option><option value="education">التعليم والتدريب</option><option value="transport">النقل والمواصلات</option><option value="government">الخدمات الحكومية</option><option value="community">الخدمات المجتمعية</option><option value="other">أخرى</option></select></div>
+    <div><label for="s255DirProvince">المحافظة</label><select id="s255DirProvince" required><option value="">اختر المحافظة</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option></select></div>
+    <div><label for="s255DirDistrict">المنطقة أو الحي</label><input id="s255DirDistrict" maxlength="90" placeholder="الحي أو البلدة"></div>
+    <div><label for="s255DirPhone">رقم التواصل (اختياري)</label><input id="s255DirPhone" type="tel" inputmode="tel" maxlength="30" placeholder="رقم الهاتف"></div>
+    <div><label for="s255DirAddress">العنوان (اختياري)</label><input id="s255DirAddress" maxlength="180" placeholder="الشارع أو علامة مميزة"></div>
+  </div><label for="s255DirDetails">تفاصيل إضافية (اختياري)</label><textarea id="s255DirDetails" rows="2" maxlength="300" placeholder="الخدمات أو معلومات التواصل التي تعرفها"></textarea>
+  <div class="s255-actions"><button type="submit">حفظ في دليلي</button><button type="reset" class="secondary">مسح الحقول</button></div></form>
+  <div class="s255-directory-filters"><input id="s255DirSearch" type="search" placeholder="ابحث في الجهات التي أضفتها..." aria-label="بحث في الجهات المحلية">
+    <select id="s255DirProvinceFilter" aria-label="تصفية حسب المحافظة"><option value="">كل المحافظات</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option></select>
+    <select id="s255DirTypeFilter" aria-label="تصفية حسب التصنيف"><option value="">كل التصنيفات</option><option value="health">الصحة والصيدليات</option><option value="crafts">الصيانة والحرف</option><option value="business">المحال والأسواق</option><option value="education">التعليم والتدريب</option><option value="transport">النقل والمواصلات</option><option value="government">الخدمات الحكومية</option><option value="community">الخدمات المجتمعية</option><option value="other">أخرى</option></select></div>
+  <div class="s255-actions"><button type="button" class="secondary" id="s255DirExport">تصدير الدليل JSON</button><button type="button" class="secondary" id="s255DirImport">استيراد نسخة JSON</button><input id="s255DirImportFile" type="file" accept="application/json,.json" hidden></div>
+  <p id="s255DirCount" class="s255-note" aria-live="polite"></p><div id="s255DirList" class="s255-directory-list" aria-live="polite"><p class="hint">لم تضف جهات بعد.</p></div>
+</div><div class="card" style="margin-top:12px;padding:14px"><h3>أدوات وخدمات المنصة</h3><div class="service-grid compact-services">
       <button class="service-tile" data-tab="rates"><span class="tile-icon">💱</span><strong>الصرف والذهب</strong></button>
       <button class="service-tile" data-tab="convert"><span class="tile-icon">🔄</span><strong>محول العملات</strong></button>
       <button class="service-tile" data-tab="calc"><span class="tile-icon">🧮</span><strong>الحاسبة</strong></button>
@@ -2448,6 +2469,41 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
     </div></div>
   </section>
 
+
+  <section id="emergency" class="panel">
+  <div class="card s255-emergency-hero"><span class="s255-kicker">SHARAF · EMERGENCY</span><h2>🚨 الطوارئ والخدمات العاجلة</h2>
+    <p class="hint">أرقام الاتصال العاجل والإرشادات الأساسية ومراجع الجهات الصحية. قد تختلف إمكانية الاتصال والتغطية حسب المنطقة والشبكة. لا تؤخر الاتصال المباشر عند وجود خطر.</p>
+    <div class="s255-emergency-numbers">
+      <a href="tel:110" class="s255-emergency-call s255-ambulance"><strong>110</strong><span>الإسعاف والطوارئ الصحية</span><small>الرقم الموحد المعلن للإسعاف</small></a>
+      <a href="tel:112" class="s255-emergency-call"><strong>112</strong><span>شرطة النجدة</span><small>شرطة النجدة</small></a>
+      <a href="tel:113" class="s255-emergency-call"><strong>113</strong><span>الإطفاء</span><small>للحريق ومخاطر السلامة</small></a>
+    </div>
+    <p class="s255-sources">مراجع الأرقام: <a href="https://sana.sy/locals/2450356/" target="_blank" rel="noopener noreferrer">إعلان وزارة الصحة عن الرقم الإسعافي 110 عبر سانا</a> · <a href="https://travel.state.gov/en/international-travel/travel-advisories/syria.html" target="_blank" rel="noopener noreferrer">إرشادات السفر الرسمية — معلومات الطوارئ</a></p>
+  </div>
+  <div class="card s255-emergency-guidance"><h3>معلومات تساعد فرق الطوارئ</h3><div class="s255-guidance-grid">
+    <div><strong>📍 حدّد موقعك</strong><p>المحافظة والمدينة والحي وأقرب معلم معروف.</p></div>
+    <div><strong>🚑 اشرح الحالة</strong><p>حادث أو إصابة أو مرض طارئ أو حريق أو خطر قائم.</p></div>
+    <div><strong>👥 اذكر عدد المصابين</strong><p>عدد الأشخاص المتأثرين، إن أمكن.</p></div>
+    <div><strong>☎️ اتبع التعليمات</strong><p>ابقَ على الخط واتبع إرشادات الموظف أو المسعف.</p></div>
+  </div><p class="s255-note">هذه إرشادات عامة وليست بديلاً عن توجيهات فرق الإسعاف أو الدفاع المدني.</p></div>
+  <div class="card s255-map-search"><h3>ابحث عن المشافي والصيدليات عبر الخرائط</h3><p class="hint">أدخل المنطقة اختيارياً. نتائج الخرائط خارجية وقد لا تكون مكتملة أو محدثة، لذلك اتصل بالمرفق قبل التوجه إليه.</p>
+    <label for="s255EmergencyArea">المدينة أو المنطقة</label><input id="s255EmergencyArea" placeholder="مثال: حمص، الوعر">
+    <div class="s255-actions"><a id="s255HospitalsMap" href="https://www.google.com/maps/search/?api=1&query=hospitals+in+Syria" target="_blank" rel="noopener noreferrer">🏥 البحث عن المشافي</a>
+      <a id="s255PharmaciesMap" href="https://www.google.com/maps/search/?api=1&query=pharmacies+in+Syria" target="_blank" rel="noopener noreferrer">💊 البحث عن الصيدليات</a>
+      <a id="s255CivilDefenceMap" href="https://www.google.com/maps/search/?api=1&query=Syrian+Civil+Defence" target="_blank" rel="noopener noreferrer">🧯 الدفاع المدني</a></div>
+  </div>
+  <div class="card sharaf-medical s255-health-directory"><h3>دليل المراكز الصحية</h3>
+    <p class="hint">القائمة التالية دليل أولي سبق إدراجه في المنصة، ولا تؤكد ساعات العمل أو توفر الخدمة حالياً. اتصل قبل الزيارة، وأبلغنا عن أي بيانات غير صحيحة.</p>
+    <h3>مراكز صحية منشورة — دليل أولي</h3>
+      <input id="healthSearch" type="search" placeholder="ابحث عن مركز أو مدينة..." aria-label="البحث في المراكز الصحية" class="directory-search">
+      <div id="healthDirectory" class="directory-list" aria-live="polite"></div>
+      <h3>دليل المشافي والأطباء</h3>
+      <p class="hint">نعمل على استكمال قائمة المشافي والأطباء حسب الاختصاص والمحافظة. لن نعرض أسماء أو أرقاماً غير مؤكدة، ويمكن إضافة بيانات الجهات بعد التحقق من مصدرها الرسمي.</p>
+      <div class="directory-links"><a href="https://help.unhcr.org/syria/ar/where-to-find-help/health/" target="_blank" rel="noopener">دليل المراكز الصحية المنشور لدى مفوضية اللاجئين</a></div>
+    </div>
+    
+  </div>
+</section>
 
   <section id="telecom" class="panel">
     <div class="card sharaf-telecom">
@@ -4277,7 +4333,7 @@ const sharafPanelIds=new Set(sharafPanelCache.map(panel=>panel.id));
 function sharafCurrentPanel(){return document.querySelector('main>.panel.active')?.id||'home';}
 function setSharafSectionIdentity(target){
  const groups={
-  home:'home',notifications:'services',services:'services',telecom:'technology',satellite:'technology',
+  home:'home',notifications:'services',services:'services',emergency:'services',telecom:'technology',satellite:'technology',
   assistant:'technology',education:'education',mythology:'culture',poetry:'culture',humanhistory:'culture',
   religionshistory:'culture',religionKnowledgeLibrary:'culture',secrets:'culture',folktales:'culture',
   recipes:'market',planting:'services',livestock:'services',more:'services',ecosystem:'technology',
@@ -4495,7 +4551,7 @@ function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.vis
  const molar={H2O:18.015,CO2:44.01,NaCl:58.44,H2SO4:98.079,CaCO3:100.086,NH3:17.031,CH4:16.043};$('chemSolve')?.addEventListener('click',()=>{$('chemResult').textContent='الكتلة المولية للمركب = '+molar[$('chemCompound').value]+' غرام/مول.'});
  // SHARAF v50 — local cross-platform assistant, section search and direct navigation.
  const chat=$('assistantChat'),input=$('assistantInput');
- const tabNames={home:'الرئيسية',news:'شرف الأخبار',rates:'الاقتصاد والأسواق',products:'الأسعار والتجارة',history:'سجل الأسعار',calc:'الحاسبة والأرباح',convert:'محول العملات',knowledge:'موسوعة هل تعلم',matches:'المباريات',prayer:'أوقات الصلاة',wisdom:'التقويم والحكمة',shamcash:'شام كاش',services:'شرف الخدمات',telecom:'شرف الاتصالات',satellite:'ترددات الأقمار الصناعية',assistant:'مساعد شرف الذكي',education:'شرف التعليم',mythology:'عالم الأساطير والخيال',poetry:'ديوان الشعر',humanhistory:'تاريخ البشرية والحضارات',religionshistory:'تاريخ الأديان والأنبياء',secrets:'الروايات والأسرار العالمية',folktales:'حكايات من العالم',recipes:'وصفاتي',planting:'متى تزرع؟',livestock:'تربية الدواجن والحيوانات',backup:'النسخ الاحتياطي ونقل البيانات',notifications:'مركز الإشعارات',more:'المزيد',worldprices:'الأسعار العالمية والمحلية',technology:'عالم التكنولوجيا',shopping:'دليل التسوق الذكي',government:'الخدمات الحكومية السورية',transport:'المواصلات والسفر',jobs:'فرص العمل والمنح',realestate:'دليل العقارات',weather:'الطقس والإرشاد الزراعي',budget:'الميزانية المنزلية',debts:'الديون والمستحقات',documents:'ماسح المستندات',marketplace:'سوق شرف المحلي'};
+ const tabNames={home:'الرئيسية',news:'شرف الأخبار',rates:'الاقتصاد والأسواق',products:'الأسعار والتجارة',history:'سجل الأسعار',calc:'الحاسبة والأرباح',convert:'محول العملات',knowledge:'موسوعة هل تعلم',matches:'المباريات',prayer:'أوقات الصلاة',wisdom:'التقويم والحكمة',shamcash:'شام كاش',services:'دليل شرف',emergency:'الطوارئ والخدمات العاجلة',notifications:'مركز التنبيهات',telecom:'شرف الاتصالات',satellite:'ترددات الأقمار الصناعية',assistant:'مساعد شرف الذكي',education:'شرف التعليم',mythology:'عالم الأساطير والخيال',poetry:'ديوان الشعر',humanhistory:'تاريخ البشرية والحضارات',religionshistory:'تاريخ الأديان والأنبياء',secrets:'الروايات والأسرار العالمية',folktales:'حكايات من العالم',recipes:'وصفاتي',planting:'متى تزرع؟',livestock:'تربية الدواجن والحيوانات',backup:'النسخ الاحتياطي ونقل البيانات',notifications:'مركز الإشعارات',more:'المزيد',worldprices:'الأسعار العالمية والمحلية',technology:'عالم التكنولوجيا',shopping:'دليل التسوق الذكي',government:'الخدمات الحكومية السورية',transport:'المواصلات والسفر',jobs:'فرص العمل والمنح',realestate:'دليل العقارات',weather:'الطقس والإرشاد الزراعي',budget:'الميزانية المنزلية',debts:'الديون والمستحقات',documents:'ماسح المستندات',marketplace:'سوق شرف المحلي'};
  function addMsg(text,who,tab){const el=document.createElement('div');el.className='assistant-message '+who;const p=document.createElement('p');p.textContent=text;el.append(p);if(tab&&tabNames[tab]){const b=document.createElement('button');b.type='button';b.className='assistant-open-section';b.textContent='فتح قسم «'+tabNames[tab]+'»';b.addEventListener('click',()=>{const target=document.querySelector('[data-tab="'+tab+'"]');if(target)target.click();else showSharafPanel(tab)});el.append(b)}chat.append(el);chat.scrollTop=chat.scrollHeight}
  function norm(v){return (v||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
  const routes=[
@@ -4551,6 +4607,9 @@ function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.vis
   return out;
  }
  function reply(q){const t=norm(q),mode=$('assistantMode').value,level=$('assistantLevel').value;
+  if(/اسعاف|نجده|شرطه|اطفاء|حريق|طوارء|حادث|انقاذ/.test(t))return {text:'أرقام الطوارئ في سوريا المدرجة هنا: الإسعاف 110، الشرطة 112، والإطفاء 113. قد تختلف التغطية حسب المنطقة والشبكة؛ افتح قسم الطوارئ للمراجع والإرشادات، ولا تؤخر الاتصال المباشر عند الخطر.',tab:'emergency'};
+  if(/دليل شرف|دليل الخدمات|صيدليه|طبيب|مشفى|مستشفي|ورشه|محل تجاري|خدمات محليه/.test(t))return {text:'يمكنك البحث حسب المحافظة والتصنيف في دليل شرف أو إضافة جهة تعرفها إلى دليلك المحلي. الإضافات الشخصية غير متحققة من منصة شرف.',tab:'services'};
+  if(/تنبيه|اشعار|تذكير|موعد|مواعيد/.test(t))return {text:'افتح مركز التنبيهات لضبط تنبيه لسعر الصرف أو إنشاء تذكير شخصي بموعد وتاريخ. تذكيرات الموعد تعمل أثناء فتح المنصة فقط.',tab:'notifications'};
   if(/(ما|كم|شو|ايش)?\s*(تاريخ|تاريخه|اليوم|تاريخ اليوم)|ماذا حدث في مثل هذا اليوم|ما حدث في مثل هذا اليوم|حدث اليوم|مثل هذا اليوم/.test(t))return {text:todayInfo(),tab:null};
   if(mode==='solve'||/حل|احسب|معادله|مساله|نسبه مئويه/.test(t)){const result=solveStudyProblem(q,$('eduSubject').value);if(!/لم اتعرف|لم أتعرف/.test(result))return {text:result,tab:/رياضيات|فيزياء|كيمياء|معادله|مساله/.test(t)?'education':'calc'};}
   if(/نيوتن/.test(t))return {text:'قانون نيوتن الثاني: القوة المحصلة تساوي الكتلة مضروبة بالتسارع. F = m × a. مثال: كتلة 2 كغ وتسارع 3 م/ث²؛ القوة = 6 نيوتن.'+(level==='advanced'?' وحدة القوة هي kg·m/s² وتسمى نيوتن (N).':''),tab:'education'};
@@ -6074,6 +6133,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-weather-v248.js?v=248" defer></script>
 <script src="./sharaf-exchange-rates-v253.js?v=253" defer></script>
 <script src="./sharaf-notifications-v254.js?v=254" defer></script>
+<script src="./sharaf-smart-services-v255.js?v=255" defer></script>
 </body>
 </html>
 

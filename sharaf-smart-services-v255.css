@@ -1,0 +1,52 @@
+/* Sharaf Smart Services v255 */
+.s255-kicker{display:block;color:#55dcf5;font-size:11px;font-weight:900;letter-spacing:.08em;margin-bottom:4px}
+.s255-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.s255-section-head h3{margin:3px 0 5px}
+.s255-count{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #1c85b4;border-radius:999px;background:#0c3453;color:#dffaff;font-size:12px;font-weight:800}
+.s255-reminder-card,.s255-directory-card,.s255-emergency-hero,.s255-emergency-guidance,.s255-map-search,.s255-health-directory{margin-top:12px}
+.s255-reminder-form,.s255-directory-form{padding:14px;border:1px solid #1b5e84;border-radius:16px;background:linear-gradient(145deg,#0a2944,#06182b)}
+.s255-reminder-actions{display:flex;align-items:end;gap:7px;flex-wrap:wrap}
+.s255-reminder-actions>*{flex:1 1 auto}
+.s255-note,.s255-sources{font-size:12px;line-height:1.85;color:var(--muted,#a9c4dc);margin:10px 0 0}
+.s255-reminder-toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:14px 0}
+.s255-filters,.s255-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.s255-filter{padding:8px 11px;border:1px solid #1c6389;background:#092944;color:#d9f5ff;font-size:12px}
+.s255-filter.active{background:#087eae;border-color:#55e5ff}
+.s255-reminder-list,.s255-directory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.s255-reminder-item,.s255-directory-entry{min-width:0;padding:13px;border:1px solid #1c6389;border-radius:15px;background:linear-gradient(145deg,#0b2d4c,#06192d)}
+.s255-reminder-item.done{opacity:.75}
+.s255-reminder-item-head,.s255-entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.s255-reminder-item-head strong,.s255-entry-head strong{color:#effaff;line-height:1.65}
+.s255-reminder-state,.s255-unverified{flex:0 0 auto;padding:4px 7px;border-radius:8px;background:#164b6b;color:#c7efff;font-size:10px}
+.s255-reminder-item p,.s255-directory-entry p{font-size:12px;line-height:1.75;color:#bad3e5;margin:7px 0}
+.s255-directory-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:13px 0}
+.s255-link{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #176e9a;border-radius:9px;color:#67dff8;font-weight:800;text-decoration:none}
+.s255-actions>*{flex:0 1 auto}
+.s255-assistant-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.s255-assistant-shortcuts button{background:#0a3457;border:1px solid #1685b5;color:#e8faff;padding:9px 12px}
+.s255-emergency-hero{border-color:#a74650;background:linear-gradient(145deg,#331e32,#0b1d33)}
+.s255-emergency-hero h2{color:#ffb5b9}
+.s255-emergency-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.s255-emergency-call{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 8px;border:1px solid #9e424e;border-radius:17px;background:linear-gradient(145deg,#5b2734,#2c1a2c);color:#fff;text-decoration:none;text-align:center}
+.s255-emergency-call.s255-ambulance{border-color:#ff8791;box-shadow:0 0 15px #ed52602b}
+.s255-emergency-call strong{font-size:clamp(26px,7vw,38px);direction:ltr;color:#fff2f2;line-height:1.2}
+.s255-emergency-call span{font-size:13px;font-weight:900;line-height:1.5}
+.s255-emergency-call small{font-size:10px;line-height:1.5;color:#f2cbd0}
+.s255-sources a{color:#67dff8;font-weight:800}
+.s255-guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.s255-guidance-grid>div{padding:12px;border:1px solid #1c6389;border-radius:13px;background:#092743}
+.s255-guidance-grid strong{color:#61dff7}
+.s255-guidance-grid p{margin:5px 0 0;color:#c0d7e8;font-size:12px;line-height:1.8}
+.s255-actions a{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border:1px solid #2b829e;border-radius:12px;background:#0a3853;color:#e1faff;text-decoration:none;font-weight:800;font-size:13px}
+.s255-toast{position:fixed;z-index:1000;top:12px;left:12px;right:12px;max-width:560px;margin:auto;padding:14px 16px;border:1px solid #49d8f6;border-radius:15px;background:#062b48;color:#fff;box-shadow:0 12px 32px #0009;font-weight:800;line-height:1.7}
+.s255-toast[hidden]{display:none}
+@media(max-width:600px){.s255-reminder-list,.s255-directory-list{grid-template-columns:1fr}.s255-directory-filters{grid-template-columns:1fr}.s255-reminder-toolbar{align-items:stretch}.s255-reminder-actions>*{flex:1 1 auto}.s255-emergency-numbers{gap:6px}.s255-emergency-call{padding:13px 5px}.s255-emergency-call span{font-size:11px}.s255-guidance-grid{grid-template-columns:1fr}}
+@media(max-width:370px){.s255-emergency-numbers{grid-template-columns:1fr}.s255-emergency-call{display:grid;grid-template-columns:70px 1fr;text-align:right;justify-items:start}.s255-emergency-call strong{grid-row:span 2}.s255-emergency-call small{grid-column:2}}
+body[data-theme="light"] .s255-reminder-form,body[data-theme="light"] .s255-directory-form{background:#edf7ff;color:#173b5b}
+body[data-theme="light"] .s255-reminder-item,body[data-theme="light"] .s255-directory-entry,body[data-theme="light"] .s255-guidance-grid>div{background:#f3f9ff;color:#173b5b;border-color:#9ac6e5}
+body[data-theme="light"] .s255-reminder-item-head strong,body[data-theme="light"] .s255-entry-head strong{color:#173b5b}
+body[data-theme="light"] .s255-reminder-item p,body[data-theme="light"] .s255-directory-entry p,body[data-theme="light"] .s255-guidance-grid p{color:#46657f}
+body[data-theme="light"] .s255-emergency-hero{background:linear-gradient(145deg,#fff0f1,#f6f8ff);color:#243a55}
+body[data-theme="light"] .s255-emergency-hero h2{color:#a52331}
+body[data-theme="light"] .s255-sources a,body[data-theme="light"] .s255-link{color:#075a83}
+body[data-theme="light"] .s255-guidance-grid strong{color:#075a83}
