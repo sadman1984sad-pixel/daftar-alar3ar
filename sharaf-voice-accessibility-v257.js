@@ -1,10 +1,10 @@
-/* Sharaf Voice Accessibility v266 — rates, metals, fuel, notifications and media controls */
+/* Sharaf Voice Accessibility v267 — voice channel search, navigation history and readout */
 (()=>{'use strict';
 if(window.__sharafVoiceV257)return;window.__sharafVoiceV257=true;
 const $=id=>document.getElementById(id),N=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let onlineLang='ar-SA';
 const aliases={'الرئيسية':'home','الصفحة الرئيسية':'home','الاسعار':'products','الاسعار والمواد':'products','اسعار المواد':'products','قائمة الاسعار':'products','سعر الصرف':'rates','اسعار العملات':'rates','الدولار':'rates','الذهب':'rates','التلفزيون':'television','تلفزيون شرف':'television','التلفاز':'television','القنوات':'television','الراديو':'radio','الاذاعة':'radio','الطقس':'weather','حالة الطقس':'weather','النشرة الجوية':'weather','الاخبار':'news','الاخبار السورية':'news','الاخبار العالمية':'news','الرياضة':'matches','المباريات':'matches','كرة القدم':'matches','مساعد شرف':'assistant','المساعد':'assistant','التنبيهات':'notifications','مركز التنبيهات':'notifications','دليل شرف':'services','الدليل':'services','دليل الخدمات':'services','الطوارئ':'emergency','الاسعاف':'emergency','الحاسبة':'calc','الآلة الحاسبة':'calc','التعليم':'education','التقويم':'wisdom','النسخ الاحتياطي':'backup','الاتصالات':'telecom','الاقمار الصناعية':'satellite','التسوق':'shopping','قائمة المشتريات':'shopping','وصفاتي':'recipes','الوصفات':'recipes','الزراعة':'planting','الحيوانات':'livestock','تربية الحيوانات':'livestock','العقارات':'realestate','الوظائف':'jobs','السفر':'transport','المواصلات':'transport','الخريطة':'sharafmap','خريطة شرف':'sharafmap','التكنولوجيا':'technology','التقنية':'technology','الاسعار العالمية':'worldprices','الموسوعة':'knowledge','التاريخ':'humanhistory','الشعر':'poetry','القصص الشعبية':'folktales','الاساطير':'mythology','تاريخ الاديان':'religionshistory','التحويل':'convert','تحويل العملات':'convert','الميزانية':'budget','الديون':'debts','الوثائق':'documents','السوق':'marketplace','الخدمات الحكومية':'government','مواقيت الصلاة':'prayer','شام كاش':'shamcash'};
-let rec=null,active=false,busy=false,restart=null,hands=true,voiceReply=true,muted=false,lastReply='';
+let rec=null,active=false,busy=false,restart=null,hands=true,voiceReply=true,muted=false,lastReply='',previousSection='home';
 const panel=document.createElement('section');panel.id='sharafVoicePanel';panel.dir='rtl';panel.lang='ar';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-labelledby','sv257Title');
 panel.innerHTML='<header class="sv257-head"><div><strong id="sv257Title">مساعد شرف الصوتي</strong><small>تحكم صوتي شامل وإمكانية الوصول</small></div><button id="sv257Close" aria-label="إغلاق">×</button></header><p id="sv257Status" role="status" aria-live="polite">اضغط ابدأ الاستماع واسمح بالميكروفون.</p><div class="sv257-box"><small>ما فهمه شرف</small><div id="sv257Heard">لم يصدر أمر بعد</div></div><div class="sv257-box"><small>النتيجة</small><div id="sv257Reply">قل: افتح الأسعار، شغّل قناة العربية، اقرأ الصفحة، كبّر الخط.</div></div><div class="sv257-actions"><button id="sv257Start" class="sv257-primary">🎙 ابدأ الاستماع عبر الإنترنت</button><button id="sv257Install">فحص الاتصال والتعرف الصوتي</button><button id="sv257Stop">إيقاف الاستماع</button><button id="sv257Repeat">🔊 أعد الرد</button></div><div class="sv257-options"><label><input id="sv257Hands" type="checkbox" checked> الاستماع مجدداً بعد كل أمر</label><label><input id="sv257Speak" type="checkbox" checked> الرد بصوت مسموع</label></div><small>يعمل التعرف الصوتي عبر الإنترنت ويتطلب اتصالاً مستقراً. قد تتم معالجة الصوت بواسطة خدمة التعرف التي يوفرها المتصفح. اسمح بإذن الميكروفون عند الطلب.</small>';
 document.body.append(panel);const launch=document.createElement('button');launch.id='sharafVoiceLauncher';launch.type='button';launch.textContent='🎙 مساعد شرف';launch.setAttribute('aria-label','فتح مساعد شرف الصوتي');launch.setAttribute('aria-haspopup','dialog');document.body.append(launch);
@@ -92,6 +92,7 @@ launch.setAttribute('aria-expanded','true');
 }
 async function go(id,showAssistant=true){
 const current=document.querySelector('main>.panel.active');
+if(current?.id&&current.id!==id)previousSection=current.id;
 if(current?.id!==id){
 if(typeof window.showSharafPanel==='function'){
 const result=await window.showSharafPanel(id);
@@ -231,9 +232,37 @@ const ids=['shNotifStatus','shNotifList','s255ReminderStatus','s255ReminderList'
 const parts=ids.map(id=>$(id)?.innerText||$(id)?.textContent||'').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x&&x.length>1);
 return parts.length?'مركز التنبيهات: '+parts.join(' — ').slice(0,850):'فتحت مركز التنبيهات، ولا توجد تنبيهات ظاهرة حالياً.';
 }
+async function findTelevisionChannel(q){
+const term=q.replace(/(ابحث|فتش|عن|قناه|قناة|من فضلك|لو سمحت)/g,' ').replace(/\\s+/g,' ').trim();
+if(!term)return 'قل: ابحث عن قناة الجزيرة أو ابحث عن قناة العربية.';
+if(!navigator.onLine)return 'البحث في دليل القنوات يحتاج إلى اتصال بالإنترنت.';
+const opened=await go('television',false);
+if(!opened)return 'تعذر فتح تلفزيون شرف.';
+if(typeof window.sharafLoadSectionAssets==='function')await window.sharafLoadSectionAssets('television');
+let root=$('sharafTelevisionMount');
+for(let i=0;i<35&&(!root||!root.querySelector('#stv2-search'));i++){await wait(200);root=$('sharafTelevisionMount')}
+if(!root)return 'مشغل التلفزيون لم يجهز بعد.';
+root.querySelector('[data-view-mode="directory"]')?.click();
+await wait(180);
+const input=$('stv2-search');
+if(!input)return 'مربع البحث عن القنوات غير جاهز.';
+input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));await wait(450);
+const cards=[...(root.querySelector('#stv2-channel-list')?.querySelectorAll('button[data-play]')||[])];
+const names=cards.slice(0,7).map(b=>b.closest('[data-channel-card]')?.querySelector('.stv2-channel-info strong')?.textContent?.trim()||b.closest('[data-channel-card]')?.innerText?.split('\\n')[0]).filter(Boolean);
+return names.length?'وجدت هذه القنوات المطابقة: '+names.join('، ')+'. قل شغل قناة ثم الاسم.':'لم أجد قناة مطابقة في الدليل الحالي. جرّب اسماً آخر أو حدّث مكتبة القنوات.';
+}
+async function readCurrentSection(){
+const activePanel=document.querySelector('main>.panel.active');
+const content=(activePanel?.innerText||'').replace(/\\s+/g,' ').trim();
+return content?content.slice(0,1400):'لا يوجد محتوى ظاهر لقراءته.';
+}
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
 if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: كم سعر السكر أو الدولار أو الذهب، ما حالة الطقس، اقرأ الأخبار والمباريات والتنبيهات، احسب 25 ضرب 4، ابحث عن مستشفى، شغّل قناة العربية، انتقل للقناة التالية، أو افتح أي قسم.');return}
+if(/(اغلق نافذه المساعد|اغلق نافذة المساعد|اخف المساعد|اخف نافذه المساعد)/.test(n)){stop();close();show(raw,'أغلقت نافذة المساعد وأوقفت الاستماع.');return}
+if(/(ارجع للقسم السابق|عد الى القسم السابق|ارجع للقسم اللي قبله|القسم السابق)/.test(n)){const target=previousSection||'home';busy=true;const ok=await go(target,target!=='television');busy=false;say(ok?'عدت إلى القسم السابق.':'لم أتمكن من العودة إلى القسم السابق.');return}
+if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await findTelevisionChannel(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(اقرأ|اقرا|اقرئ).*(الصفحه|الصفحة|القسم|المحتوى)/.test(n)){say(await readCurrentSection());return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
