@@ -37,7 +37,7 @@ jobs:
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
           grep -q 'sharaf-platform-v262-1' service-worker.js
           grep -q 'sharaf-voice-accessibility-v257.js?v=262' index.html
-          grep -q 'sharaf-voice-accessibility-v257.js?v=261' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v257.js?v=262' service-worker.js
           grep -q 'sharaf-smart-services-v255.css?v=255' index.html
           grep -q 'sharaf-smart-services-v255.js?v=255' index.html
           grep -q 'sharaf-smart-services-v255.css?v=255' service-worker.js
@@ -91,7 +91,7 @@ jobs:
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v260-${{ github.sha }}
+          name: Sharaf-platform-v262-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
