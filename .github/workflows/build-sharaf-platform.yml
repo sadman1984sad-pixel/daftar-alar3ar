@@ -50,10 +50,9 @@ jobs:
           grep -q 'sharaf-debts-v286.js?v=290' index.html
           grep -q 'sharaf-debts-v286.js?v=290' service-worker.js
           grep -q 'sharaf-radio-borderless-v288.css?v=288' service-worker.js
-          grep -q 'sharaf-radio-borderless-v288.css?v=288' service-worker.js
           grep -q 'sharafCalculateMapRoute' index.html
           grep -q 'المسافة الجوية التقريبية المباشرة' index.html
-          grep -q 'كم المسافه|كم تبعد|المسافه الجويه' sharaf-voice-accessibility-v280.js
+          grep -Eq 'كم المسافه|كم تبعد|المسافه الجويه' sharaf-voice-accessibility-v280.js
           grep -q 'sharaf-voice-position-v279.js?v=279' index.html
           grep -q 'sharaf-voice-position-v279.js?v=279' service-worker.js
           grep -q 'stv2-screenshot' sharaf-voice-accessibility-v280.js
