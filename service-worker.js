@@ -42,7 +42,7 @@ const CORE = [
   "./icon-sharaf-192.png",
   "./icon-sharaf-512.png",
   "./sharaf-approved-emblem.png",
-  "./sharaf-founder-logo.png",
+  "./sharaf-founder-logo.png?v=280",
   "./sharaf-world-header.jpg",
   "./sham-cash-qr.jpg"
 ];
