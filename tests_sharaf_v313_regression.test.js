@@ -58,7 +58,7 @@ for (const [phrase, expected] of [['دين علي','owedTo'],['دين على أ�
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
 assert.ok(html.includes('sharaf-debts-v325.js?v=325') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v325 debt and v321 reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(serviceWorker.includes('sharaf-platform-v330-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v325 cache includes the display cleaner');
+assert.ok(serviceWorker.includes('sharaf-platform-v331-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v325 cache includes the display cleaner');
 assert.ok(html.includes('sharaf-display-clean-v322.js?v=322'), 'reader display cleaner is loaded');
 assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
@@ -99,7 +99,7 @@ assert.ok(tvSource.includes('const sportsRx=/(sport|sports|football|soccer|match
 console.log('Sharaf v329 provider matching regression checks passed.');
 
 const matchStateMatch = html.match(/function matchElapsedMinutes\(g,now=Date\.now\(\)\)\{[^\n]+\}\nfunction matchIsLikelyLive\(g,now=Date\.now\(\)\)\{[^\n]+\}\nfunction matchState\(g,now=Date\.now\(\)\)\{[^\n]+\}/);
-assert.ok(matchStateMatch, 'v330 scheduled-start fallback exists for stale pre-match statuses');
+assert.ok(matchStateMatch, 'v331 delayed-state fallback exists for stale pre-match statuses');
 const matchStateSource = matchStateMatch[0];
 const matchStateFns = new Function(matchStateSource + '; return {matchState,matchIsLikelyLive};')();
 const now = Date.parse('2026-12-09T20:21:00Z');
@@ -111,3 +111,11 @@ assert.equal(matchStateFns.matchIsLikelyLive(postponed,now),false,'postponed fix
 const future = {date:'2026-12-09T21:00:00Z',status:{type:{state:'pre'}}};
 assert.equal(matchStateFns.matchIsLikelyLive(future,now),false,'future fixtures remain pre-match');
 console.log('Sharaf v330 match live-status fallback regression tests passed.');
+
+const staleUnknown = {date:'2026-12-09T19:00:00Z',status:{type:{name:'STATUS_SCHEDULED',state:undefined,completed:false}}};
+const matchNow = Date.parse('2026-12-09T20:21:00Z');
+assert.equal(matchStateFns.matchIsLikelyLive(staleUnknown,matchNow),true,'unknown ESPN status after kickoff is inferred as possibly live from kickoff time');
+assert.ok(matchStateFns.matchState(staleUnknown,matchNow).includes('يُحتمل أنها جارية'),'unknown ESPN state does not incorrectly display not started');
+const abandoned = {date:'2026-12-09T19:00:00Z',status:{type:{name:'STATUS_ABANDONED',state:'pre',description:'Abandoned'}}};
+assert.equal(matchStateFns.matchIsLikelyLive(abandoned,matchNow),false,'abandoned fixtures are not inferred live');
+console.log('Sharaf v331 live match status regression checks passed.');
