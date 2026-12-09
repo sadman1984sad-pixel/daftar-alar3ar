@@ -36,6 +36,7 @@ jobs:
           node --check sharaf-unified-assistant-v298.js
           node --check sharaf-unified-assistant-v300.js
           node --check sharaf-knowledge-v301.js
+          node --check sharaf-assistant-v302.js
           node --check sharaf-smart-assistant-v302.js
           node --check sharaf-conversation-layer-v299.js
           node --check sharaf-voice-accessibility-v280.js
@@ -57,6 +58,8 @@ jobs:
           grep -q 'sharaf-unified-assistant-v300.js?v=300' service-worker.js
           grep -q 'sharaf-knowledge-v301.js?v=301' index.html
           grep -q 'sharaf-knowledge-v301.js?v=301' service-worker.js
+          grep -q 'sharaf-assistant-v302.js?v=302' index.html
+          grep -q 'sharaf-assistant-v302.js?v=302' service-worker.js
           grep -q 'sharaf-smart-assistant-v302.js?v=302' index.html
           grep -q 'sharaf-smart-assistant-v302.js?v=302' service-worker.js
           grep -q 'sharaf-voice-accessibility-v300.js?v=300' index.html
@@ -106,6 +109,7 @@ jobs:
           test -s sharaf-unified-assistant-v298.js
           test -s sharaf-unified-assistant-v300.js
           test -s sharaf-knowledge-v301.js
+          test -s sharaf-assistant-v302.js
           test -s sharaf-smart-assistant-v302.js
           test -s sharaf-conversation-layer-v299.js
           test -s sharaf-voice-accessibility-v280.js
