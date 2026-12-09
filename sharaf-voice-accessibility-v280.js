@@ -192,7 +192,7 @@ const opened=await go('sharafmap');
 if(!opened)return 'تعذر فتح قسم خريطة شرف.';
 await wait(500);
 const raw=String(q||'').replace(/[؟?!.،,؛;]+/g,' ').replace(/\s+/g,' ').trim();
-let pair=raw.match(/(?:المسافه|المسافة|المسافه الجويه|المسافة الجوية|كم تبعد|كم المسافه).*?\bبين\s+(.+?)\s+(?:و|مع)\s+(.+)$/);
+let pair=raw.match(/(?:المسافه|المسافة|المسافه الجويه|المسافة الجوية|كم تبعد|كم المسافه).*?بين\s+(.+?)\s+(?:و|مع)\s+(.+)$/);
 if(!pair)pair=raw.match(/(?:من|بين)\s+(.+?)\s+(?:الى|إلى|ل)\s+(.+)$/);
 if(!pair)pair=raw.match(/^\s*(.+?)\s+(?:الى|إلى)\s+(.+)$/);
 if(!pair)return 'فتحت خريطة شرف. لم أتمكن من تحديد نقطتي الانطلاق والوجهة. قل مثلاً: أعطني المسافة بين حمص في سوريا ودمشق.';
@@ -397,7 +397,7 @@ if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await fin
 if(/(اقرأ|اقرا|اقرئ).*(الصفحه|الصفحة|القسم|المحتوى)/.test(n)){say(await readCurrentSection());return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
-if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|كم تبعد|خريطه).*/.test(n)){busy=true;try{const result=await mapCommand(n);say(result||'تم فتح خريطة شرف.')}catch(e){say('تعذر تنفيذ طلب الخريطة: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|المسافه من|المسافة من|المسافة الجوية|المسافه الجويه|كم المسافه|كم تبعد|خريطه).*/.test(n)){busy=true;try{const result=await mapCommand(n);say(result||'تم فتح خريطة شرف.')}catch(e){say('تعذر تنفيذ طلب الخريطة: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(سجل|سجّل|اضف|أضف|ضيف|دين على|اعرض ديوني|اعرض الديون|كم ديوني|احذف دين|امسح دين|مستحقات)/.test(n)&&typeof window.sharafDebtVoiceCommand==='function'){busy=true;try{const result=await window.sharafDebtVoiceCommand(q);say(result||'لم تُرجع وظيفة الديون نتيجة.')}catch(e){say('تعذر تنفيذ أمر تسجيل الدين: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اقرأ|اقرا|اعرض|ما هي|ما عندي|شو عندي).*(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات)|^(التنبيهات|الاشعارات)$/.test(n)){busy=true;try{say(await notificationsCommand())}finally{busy=false;if(active&&hands)restartLater(700)}return}
