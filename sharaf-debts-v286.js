@@ -1,0 +1,79 @@
+/* Sharaf Debt Ledger v285 — local multi-currency ledger and due reminders. */
+(()=>{'use strict';
+const KEY='sharaf.debts.v285', $=id=>document.getElementById(id);
+const read=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}};
+const write=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){status('تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.');return false}};
+let debts=read();
+const currencies={SYP:'ل.س',USD:'$',EUR:'€',SAR:'ر.س',TRY:'₺',AED:'د.إ',LBP:'ل.ل',JOD:'د.أ'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,c)=>Number(n||0).toLocaleString('ar-SY',{maximumFractionDigits:2})+' '+(currencies[c]||c);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const status=s=>{const e=$('debtStatus');if(e)e.textContent=s};
+const dayStart=s=>new Date((s||'')+'T00:00:00');
+function addDays(s,n){const d=dayStart(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function totals(){const sum=type=>{const map={};debts.filter(x=>x.type===type&&!x.deleted).forEach(x=>map[x.currency]=(map[x.currency]||0)+Math.max(0,x.amount-x.paid));return Object.entries(map).map(([c,v])=>fmt(v,c)).join(' + ')||'0'};
+$('debtOwedToTotal').textContent=sum('owedTo');$('debtOwedByTotal').textContent=sum('owedBy');
+$('debtDueToday').textContent=debts.filter(x=>!x.deleted&&x.amount>x.paid&&x.dueDate===today()).length;
+$('debtOverdue').textContent=debts.filter(x=>!x.deleted&&x.amount>x.paid&&x.dueDate&&x.dueDate<today()).length;
+}
+function render(){totals();const q=($('debtSearch')?.value||'').trim().toLowerCase(),f=$('debtFilter')?.value||'all',box=$('debtRecords');if(!box)return;
+const rows=debts.filter(x=>!x.deleted).filter(x=>(!q||(x.name+' '+x.currency+' '+(x.note||'')).toLowerCase().includes(q))).filter(x=>f==='all'||(f==='open'?x.amount>x.paid:f==='paid'?x.amount<=x.paid:f==='overdue'?x.amount>x.paid&&x.dueDate&&x.dueDate<today():x.type===f));
+box.innerHTML=rows.length?rows.map(x=>{const remain=Math.max(0,x.amount-x.paid),late=remain>0&&x.dueDate&&x.dueDate<today();return '<article class="debt-record '+(late?'is-overdue':'')+'"><div class="debt-record-head"><strong>'+esc(x.name)+'</strong><span class="debt-pill">'+(x.type==='owedTo'?'لي مستحق':'عليّ مستحق')+'</span></div><div class="debt-amount">'+fmt(remain,x.currency)+' <small>متبقٍ من '+fmt(x.amount,x.currency)+'</small></div><div class="hint">تاريخ التسجيل: '+esc(x.date||'—')+' · موعد السداد: '+esc(x.dueDate||'غير محدد')+' '+esc(x.dueTime||'')+'</div>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+(late?'<strong class="debt-late-label">متأخر عن موعد السداد</strong>':'')+'<div class="debt-actions"><button type="button" data-debt-pay="'+x.id+'" class="secondary">تسجيل دفعة</button><button type="button" data-debt-delete="'+x.id+'" class="secondary">حذف السجل</button></div><small>المدفوع: '+fmt(x.paid,x.currency)+' · التذكير: '+(x.reminder==='none'?'متوقف':x.reminder==='daybefore'?'قبل الموعد وعنده':'عند الموعد')+'</small></article>'}).join(''):'<p class="hint">لا توجد سجلات مطابقة.</p>';
+}
+function addDebt(data){if(!data.name||!(Number(data.amount)>0))return 'أحتاج اسم الشخص ومبلغاً صحيحاً لتسجيل الدين.';const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:data.name.trim(),amount:Number(data.amount),paid:0,currency:data.currency||'SYP',type:data.type||'owedTo',date:data.date||today(),dueDate:data.dueDate||'',dueTime:data.dueTime||'09:00',reminder:data.reminder||'ontime',note:data.note||'',createdAt:new Date().toISOString(),reminded:{}};debts.unshift(item);if(!write(debts))return 'تعذر حفظ الدين على هذا الجهاز.';render();return 'تم تسجيل دين على '+item.name+' بقيمة '+fmt(item.amount,item.currency)+(item.dueDate?' وموعد سداده '+item.dueDate:'')+'.'}
+function dueMessage(x,when){return 'موعد سداد دين '+x.name+' بقيمة '+fmt(x.amount-x.paid,x.currency)+(when==='before'?' غداً.':' اليوم.') }
+async function notify(title,body){try{if(!('Notification'in window)){status('هذا المتصفح لا يدعم إشعارات النظام.');return false}if(Notification.permission==='default'){const p=await Notification.requestPermission();if(p!=='granted')return false}if(Notification.permission!=='granted')return false;
+ if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg?.showNotification){await reg.showNotification(title,{body,icon:'./icon-sharaf-192.png',tag:'sharaf-debt-'+Date.now(),data:{url:'./'}});return true}}
+ new Notification(title,{body,icon:'./icon-sharaf-192.png'});return true}catch(e){return false}}
+async function checkReminders(){const now=new Date(),date=today(),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');let changed=false;
+ for(const x of debts){if(x.amount<=x.paid||!x.dueDate||x.reminder==='none')continue;
+  const targets=[];if(x.reminder==='daybefore'&&x.dueDate===addDays(date,1))targets.push(['before',date]);if(x.dueDate===date)targets.push(['today',date]);
+  for(const [kind,day] of targets){const key=kind+'-'+day;if(x.reminded?.[key]||time<(x.dueTime||'09:00'))continue;const ok=await notify('تذكير سداد من منصة شرف',dueMessage(x,kind==='before'?'before':'today'));if(ok){x.reminded=x.reminded||{};x.reminded[key]=new Date().toISOString();changed=true;status('تم إرسال تنبيه السداد: '+x.name)}else status('موعد سداد '+x.name+' مستحق الآن. اسمح بإشعارات المنصة لظهور تنبيه أندرويد.');}
+ }
+ if(changed)write(debts);
+}
+$('addDebt')?.addEventListener('click',()=>{const name=$('debtName').value.trim(),amount=Number($('debtAmount').value);if(!name||!Number.isFinite(amount)||amount<=0)return status('أدخل اسم الشخص والمبلغ أولاً.');
+ const msg=addDebt({name,amount,currency:$('debtCurrency').value,type:$('debtType').value,date:$('debtDate').value||today(),dueDate:$('debtDueDate').value,dueTime:$('debtDueTime').value,reminder:$('debtReminder').value,note:$('debtNote').value.trim()});status(msg);if(msg.startsWith('تم')){['debtName','debtAmount','debtDueDate','debtNote'].forEach(id=>$(id).value='');$('debtDate').value=today();}});
+$('debtEnableNotifications')?.addEventListener('click',async()=>{if(!('Notification'in window))return status('المتصفح لا يدعم إشعارات النظام.');const p=await Notification.requestPermission();status(p==='granted'?'تم السماح بالإشعارات. ستظهر التذكيرات عند تشغيل المنصة، وقد يقيّد أندرويد عملها بعد إغلاقها.':'لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات الموقع في المتصفح.')});
+$('debtSearch')?.addEventListener('input',render);$('debtFilter')?.addEventListener('change',render);
+$('debtRecords')?.addEventListener('click',e=>{const del=e.target.closest('[data-debt-delete]'),pay=e.target.closest('[data-debt-pay]');if(del){const x=debts.find(z=>z.id===del.dataset.debtDelete);if(!x)return;if(!confirm('تأكيد حذف دين '+x.name+' بقيمة '+fmt(x.amount-x.paid,x.currency)+'؟'))return;debts=debts.filter(z=>z.id!==x.id);write(debts);render();status('تم حذف السجل.')}if(pay){const x=debts.find(z=>z.id===pay.dataset.debtPay);if(!x)return;const raw=prompt('أدخل قيمة الدفعة بعملة '+x.currency+'. المتبقي '+fmt(x.amount-x.paid,x.currency));if(raw===null)return;const n=Number(raw.replace(',','.'));if(!Number.isFinite(n)||n<=0)return alert('أدخل مبلغاً صحيحاً.');x.paid=Math.min(x.amount,x.paid+n);write(debts);render();status(x.amount===x.paid?'تم تسديد الدين بالكامل.':'تم تسجيل الدفعة الجزئية.');}});
+window.sharafDebtVoiceCommand=async function(q){
+ const raw=String(q||'').trim();
+ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\\p{L}\\p{N}\\s.,]/gu,' ').replace(/\\s+/g,' ').trim();
+ const n=norm(raw);
+ const open=debts.filter(x=>!x.deleted&&x.amount>x.paid);
+ const parsePerson=(pattern)=>{const m=raw.match(pattern);return m?.[1]?.trim().replace(/[،,.]+$/,'').trim()||''};
+ const findPerson=()=>parsePerson(/(?:على|لدى|باسم|اسم|اسمه)\\s+([\\p{L}][\\p{L}\\s-]{0,35}?)(?=\\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد|يسدد|يوم|غدا|غداً|بالدولار|بالليرة)|$)/u)||parsePerson(/دين\\s+([\\p{L}][\\p{L}\\s-]{0,35}?)(?=\\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد)|$)/u);
+ const amountMatch=raw.match(/([0-9٠-٩۰-۹]+(?:[.,][0-9]+)?)\\s*(مليون|ملايين|الف|آلاف|ألف|الفاً|ألفاً)?/);
+ const toNumber=s=>Number(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(',','.'));
+ const person=findPerson();
+ if(/(كم|ما|اعرض|اعرضلي|اعطني|اعطيني|شو عندي).*(ديون|دين|مستحقات)/.test(n)||/(ديوني|الديون المستحقه اليوم|ما الديون المستحقه)/.test(n)){
+  await window.showSharafPanel?.('debts');
+  const selected=person?open.filter(x=>norm(x.name).includes(norm(person))):open;
+  return selected.length?selected.slice(0,15).map(x=>x.name+'، المتبقي '+fmt(x.amount-x.paid,x.currency)+(x.dueDate?'، موعد السداد '+x.dueDate:'')).join('؛ '):'لا توجد ديون مفتوحة'+(person?' باسم '+person:'')+'.';
+ }
+ if(/(احذف|امسح|الغ).*(دين|ديون|سجل)/.test(n)){
+  const who=person||parsePerson(/(?:دين|سجل)\\s+(?:على\\s+)?([\\p{L}][\\p{L}\\s-]{0,35})$/u);
+  if(!who)return 'اذكر اسم الشخص، مثلاً: احذف دين أحمد.';
+  await window.showSharafPanel?.('debts');
+  const found=debts.filter(x=>norm(x.name)===norm(who)&&x.amount>x.paid);
+  if(found.length!==1)return found.length?'لدى '+who+' أكثر من دين مفتوح. افتح دفتر الديون واختر السجل المطلوب.':'لا يوجد دين مفتوح باسم '+who+'.';
+  const x=found[0];if(!confirm('تأكيد حذف دين '+x.name+' بقيمة '+fmt(x.amount-x.paid,x.currency)+'؟'))return 'تم إلغاء الحذف.';
+  debts=debts.filter(z=>z.id!==x.id);write(debts);render();return 'تم حذف دين '+x.name+'.';
+ }
+ if(/(سجل|اضف|أضف|اكتب|احفظ).*(دين|مستحق)/.test(n)||/(دين|مستحق).*(على|لدى)/.test(n)){
+  if(!person)return 'لم أتعرف إلى اسم الشخص. قل: سجل دين على أحمد بمبلغ 500 ألف ليرة سورية.';
+  if(!amountMatch)return 'عرفت الاسم '+person+'. قل المبلغ أيضاً، مثلاً: سجل دين على '+person+' بمبلغ 500 دولار.';
+  let amount=toNumber(amountMatch[1]);if(/مليون/.test(amountMatch[2]||''))amount*=1e6;else if(/الف|ألف/.test(amountMatch[2]||''))amount*=1e3;
+  const currency=/دولار|امريكي/.test(n)?'USD':/يورو/.test(n)?'EUR':/ريال سعودي/.test(n)?'SAR':/تركي/.test(n)?'TRY':/درهم/.test(n)?'AED':/لبناني/.test(n)?'LBP':/دينار اردني/.test(n)?'JOD':'SYP';
+  await window.showSharafPanel?.('debts');
+  return addDebt({name:person,amount,currency,type:/(علي|انا مدين)/.test(n)?'owedBy':'owedTo',dueDate:'',reminder:'none'});
+ }
+ if(/(موعد|متى).*(سداد|دين)/.test(n)){await window.showSharafPanel?.('debts');return open.filter(x=>!person||norm(x.name).includes(norm(person))).map(x=>x.name+' موعده '+(x.dueDate||'غير محدد')).join('؛ ')||'لا توجد مواعيد مسجلة.';}
+ return null;
+};
+window.sharafDebtList=()=>debts.slice();
+if($('debtDate'))$('debtDate').value=today();
+render();checkReminders();setInterval(checkReminders,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkReminders();render()}});
+window.addEventListener('sharaf:debt-refresh',render);
+})();
