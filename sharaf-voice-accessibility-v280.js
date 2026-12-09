@@ -120,9 +120,15 @@ return 'وجدت سعر '+material+'. ظهرت بطاقة السعر وانتق�
 }
 async function weatherCommand(q){
 await go('weather');
-const city=q.replace(/(ما|شو|اعطني|اعطيني|اخبرني|حالة|طقس|الطقس|في|بمدينة|مدينة|اليوم|الان|الآن|من فضلك)/g,' ').replace(/\s+/g,' ').trim();
-if(city.length>1){const input=$('weatherGlobalCity'),btn=$('weatherSearchCity');if(input&&btn){input.value=city;btn.click();await wait(1600)}}else{$('refreshWeather')?.click();await wait(1000)}
-return ( $('weather')?.innerText||'فتحت قسم الطقس وطلبت تحديث البيانات.').replace(/\s+/g,' ').slice(0,850);
+const city=q.replace(/(كيف|ما|شو|اعطني|اعطيني|اخبرني|حالة|طقس|الطقس|الجو|في|بمدينة|مدينة|اليوم|الان|الآن|من فضلك|درجة|الحرارة)/g,' ').replace(/\s+/g,' ').trim();
+if(city.length>1){const input=$('weatherGlobalCity'),btn=$('weatherSearchCity');if(input&&btn){input.value=city;btn.click();await wait(1800)}}else{$('refreshWeather')?.click();await wait(900)}
+const info=$('weatherLiveInfo');
+for(let i=0;i<24&&(!info?.querySelector('.weather-hero'));i++)await wait(300);
+const hero=info?.querySelector('.weather-hero');
+let summary=hero?.innerText?.replace(/\s+/g,' ').trim()||$('dashboardWeatherSummary')?.textContent?.trim()||$('weatherLiveStatus')?.textContent?.trim()||'لم تصل بيانات الطقس بعد. تحقق من الاتصال وحاول مرة أخرى.';
+summary='طقس اليوم: '+summary;
+showQuickResult(summary.slice(0,650));
+return summary.slice(0,650);
 }
 async function newsCommand(q){
 await go('news');const n=N(q);
@@ -132,9 +138,32 @@ await wait(850);return ($('news')?.innerText||'تم فتح الأخبار وتح
 }
 async function sportsCommand(q){
 await go('matches');const n=N(q);
-const map=[['انجليزي','eng.1'],['انجلترا','eng.1'],['الدوري الانجليزي','eng.1'],['اسباني','esp.1'],['اسبانيا','esp.1'],['ريال مدريد','esp.1'],['برشلونة','esp.1'],['الماني','ger.1'],['المانيا','ger.1'],['ايطالي','ita.1'],['ايطاليا','ita.1'],['فرنسي','fra.1'],['فرنسا','fra.1'],['ابطال اوروبا','uefa.champions'],['دوري الابطال','uefa.champions'],['امم اوروبا','uefa.nations']];
-const chosen=map.find(([w])=>n.includes(N(w)));if(chosen)document.querySelector('#matches [data-league="'+chosen[1]+'"]')?.click();else $('refreshMatches')?.click();
-await wait(1000);return ($('matches')?.innerText||'فتحت المباريات وطلبت تحديث الجدول.').replace(/\s+/g,' ').slice(0,850);
+const map=[['الدوري الانجليزي','eng.1'],['انجليزي','eng.1'],['انجلترا','eng.1'],['ريال مدريد','esp.1'],['برشلونة','esp.1'],['الدوري الاسباني','esp.1'],['اسباني','esp.1'],['اسبانيا','esp.1'],['الدوري الالماني','ger.1'],['الماني','ger.1'],['المانيا','ger.1'],['الدوري الايطالي','ita.1'],['ايطالي','ita.1'],['ايطاليا','ita.1'],['الدوري الفرنسي','fra.1'],['فرنسي','fra.1'],['فرنسا','fra.1'],['ابطال اوروبا','uefa.champions'],['دوري الابطال','uefa.champions'],['امم اوروبا','uefa.nations']];
+const chosen=map.find(([w])=>n.includes(N(w)));
+const today=typeof syriaDateInput==='function'?syriaDateInput():new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Damascus',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+if($('matchDate'))$('matchDate').value=today;
+if($('matchDays'))$('matchDays').value='1';
+const filter=document.querySelector('#matchFilters [data-league="'+(chosen?chosen[1]:'all')+'"]');
+if(filter)filter.click();else $('refreshMatches')?.click();
+for(let i=0;i<55&&/^جارٍ تحميل|^جارٍ الاتصال|^تحميل/.test($('matchStatus')?.textContent||'');i++)await wait(300);
+const status=$('matchStatus')?.textContent?.replace(/\s+/g,' ').trim()||'لم تصل حالة جدول المباريات.';
+const cards=[...($('matchList')?.querySelectorAll('.match-card')||[])];
+const details=cards.slice(0,4).map(card=>(card.innerText||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+let summary=details.length?'مباريات اليوم بتوقيت سوريا: '+details.join(' | '):'مباريات اليوم: '+status;
+showQuickResult(summary.slice(0,900));
+return summary.slice(0,900);
+}
+async function emergencyCommand(q){
+const root=$('emergency'),cards=[...(root?.querySelectorAll('.s255-emergency-call')||[])];
+const n=N(q),wanted=[];
+if(/(اسعاف|اسعافي|الاسعاف)/.test(n))wanted.push(...cards.filter(x=>/اسعاف/.test(N(x.innerText))));
+else if(/(اطفاء|الاطفاء|حريق|الدفاع المدني)/.test(n))wanted.push(...cards.filter(x=>/اطفاء/.test(N(x.innerText))));
+else if(/(شرطه|الشرطه|نجده|النجده|الامن)/.test(n))wanted.push(...cards.filter(x=>/شرطه|نجده/.test(N(x.innerText))));
+else wanted.push(...cards);
+const lines=wanted.map(card=>{const number=card.querySelector('strong')?.textContent?.trim(),label=card.querySelector('span')?.textContent?.trim();return number&&label?label+': '+number:null}).filter(Boolean);
+const result=lines.length?lines.join(' · ')+' — اضغط الرقم في قسم الطوارئ للاتصال.':'لم أجد رقماً مطابقاً في دليل الطوارئ المحفوظ بالمنصة.';
+showQuickResult(result+' (الأرقام المدرجة للاتصال داخل سوريا؛ تحقق من توفر الخدمة في منطقتك.)');
+return result;
 }
 async function serviceSearch(q){
 await go('services');const term=q.replace(/(ابحث|عن|في|دليل|الخدمات|خدمة|خدمات|شرف|من فضلك)/g,' ').replace(/\s+/g,' ').trim();
@@ -227,10 +256,11 @@ const statusText=$('stv2-player-status')?.textContent?.trim()||'لم تصل صو
 return 'تم اختيار قناة '+label+' لكن لم أتحقق من بدء الصورة. حالة المشغل: '+statusText;
 }
 async function radioCommand(q){
-let name=q.replace(/(شغّل|شغل|افتح|أريد|اريد|من فضلك|لو سمحت|الراديو|الإذاعة|الاذاعه|اذاعة|إذاعة|محطة|محطه|قناة|قناه|القرآن الكريم|القران الكريم|القرآن|القران|على|لي)/g,' ').replace(/\s+/g,' ').trim();
-if(/عبد\s*الباسط|عبدالباسط|abdul\s*basit|abdulbasit/i.test(q))name='عبدالباسط عبدالصمد';
+let name=q.replace(/(شغّل|شغل|افتح|أريد|اريد|من فضلك|لو سمحت|الراديو|الإذاعة|الاذاعه|اذاعة|إذاعة|محطة|محطه|قناة|قناه|القرآن الكريم|القران الكريم|القرآن|القران|على|لي|بصوت|صوت|القارئ|الشيخ)/g,' ').replace(/\s+/g,' ').trim();
+const normalized=N(q);
+if(/عبد\s*الباسط|عبدالباسط|abdul\s*basit|abdulbasit|abdelbaset/i.test(q)||(/باس[طته]/.test(normalized)&&/صمد/.test(normalized)))name='عبدالباسط عبدالصمد';
 if(!name||/^(القرآن الكريم|القران الكريم|قرآن|قران)$/i.test(name))name='القرآن الكريم';
-await go('radio');for(let i=0;i<20&&!window.sharafRadioVoicePlay;i++)await wait(200);
+await go('radio');for(let i=0;i<30&&!window.sharafRadioVoicePlay;i++)await wait(200);
 if(!navigator.onLine)return 'فتحت راديو شرف. البحث عن محطات الإنترنت وتشغيلها يحتاج إلى اتصال.';
 if(typeof window.sharafRadioVoicePlay!=='function')return 'فتحت راديو شرف، لكن دليل المحطات لم يكتمل تحميله.';
 return await window.sharafRadioVoicePlay(name)||'انتهى البحث في دليل المحطات.';
@@ -326,8 +356,9 @@ const content=(activePanel?.innerText||'').replace(/\s+/g,' ').trim();
 return content?content.slice(0,1400):'لا يوجد محتوى ظاهر لقراءته.';
 }
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
+if(/(رقم|ارقام|الارقام|اعطني|اعطيني|ما هو|ما هي|بدي|اريد).*(اسعاف|طوارئ|اطفاء|حريق|شرطة|نجدة|الدفاع المدني)|^(الطوارئ|ارقام الطوارئ|رقم الطوارئ|رقم الاسعاف|رقم الاطفاء|رقم الشرطة)$/.test(n)){busy=true;try{say(await emergencyCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
-if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: شغّل قناة، ابحث عن قناة، انتقل للقناة التالية أو السابقة، أضف القناة للمفضلة أو احذفها، افتح دليل البرامج، التقط صورة، فعّل أو أوقف توفير البيانات، اضبط مؤقت النوم، أوقف البث، أو افتح نافذة عائمة.');return}
+if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: أعطني سعر السكر، كيف الطقس اليوم، ما مباريات اليوم، رقم الإسعاف أو الإطفاء، شغّل إذاعة القرآن بصوت عبد الباسط عبد الصمد، شغّل قناة العربية، افتح قسماً، أو اقرأ محتوى الصفحة.');return}
 if(/(اغلق نافذه المساعد|اغلق نافذة المساعد|اخف المساعد|اخف نافذه المساعد)/.test(n)){stop();close();show(raw,'أغلقت نافذة المساعد وأوقفت الاستماع.');return}
 if(/(ارجع للقسم السابق|عد الى القسم السابق|ارجع للقسم اللي قبله|القسم السابق)/.test(n)){const target=previousSection||'home';busy=true;const ok=await go(target,target!=='television');busy=false;say(ok?'عدت إلى القسم السابق.':'لم أتمكن من العودة إلى القسم السابق.');return}
 if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await findTelevisionChannel(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
