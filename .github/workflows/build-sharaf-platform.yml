@@ -120,7 +120,7 @@ jobs:
             ['sharaf-tv-dramalive-v231.js', 'const providerMatches=rx?candidates.filter'],
             ['sharaf-tv-dramalive-v231.js', 'sharafPlayMatchQueue(ranked,detail)'],
             ['index.html', 'sharaf-matches-tv-v325.css?v=325'],
-            ['service-worker.js', 'sharaf-platform-v325-1'],
+            ['service-worker.js', 'sharaf-platform-v326-1'],
             ['service-worker.js', 'sharaf-tv-dramalive-v231.js?v=326'],
             ['sharaf-section-loader-v250.js', 'sharaf-tv-dramalive-v231.js?v=326'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=318'],
