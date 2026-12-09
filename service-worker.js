@@ -1,5 +1,5 @@
 // v294: expand Arabic and English country aliases for direct-distance map lookups.
-const CACHE = "sharaf-platform-v306-2";
+const CACHE = "sharaf-platform-v307-1";
 const CORE = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const CORE = [
   "./sharaf-conversation-layer-v299.js?v=299",
   "./sharaf-knowledge-v301.js?v=301",
   "./sharaf-smart-assistant-v304.js?v=304",
+  "./sharaf-research-engine-v307.js?v=307",
   "./sharaf-voice-accessibility-v304.js?v=304",
   "./sharaf-weather-v300.js?v=300",
   "./sharaf-logo-refinement-v280.css?v=280",
@@ -63,7 +64,7 @@ const LIVE_HOSTS = new Set([
   "site.api.espn.com", "lirascope.syria-cloud.sy", "pma.gov.sy",
   "api.open-meteo.com", "aidb.si", "query.wikidata.org", "api.tvmaze.com",
   "maps.googleapis.com", "maps.gstatic.com", "maps.google.com", "unpkg.com",
-  "tile.openstreetmap.org", "photon.komoot.io", "routing.openstreetmap.de", "archive.org", "restcountries.com", "ar.wikipedia.org", "en.wikipedia.org"
+  "tile.openstreetmap.org", "photon.komoot.io", "routing.openstreetmap.de", "archive.org", "restcountries.com", "ar.wikipedia.org", "en.wikipedia.org", "ar.wikipedia.org"
 ]);
 
 self.addEventListener("install", event => {
