@@ -1,0 +1,14 @@
+/* Sharaf v319 — consistent full-page reading and touch scrolling on mobile/WebView. */
+:root{--sharaf-visible-height:100dvh}
+html{min-height:100%;overflow-y:auto}
+body{min-height:100%;height:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+main{min-height:0;padding-bottom:max(24px,calc(92px + env(safe-area-inset-bottom)))}
+#sv301Reader,#sv302Reader{height:var(--sharaf-visible-height);max-height:var(--sharaf-visible-height);min-height:0;box-sizing:border-box;align-items:stretch}
+#sv301Reader .sv301-dialog,#sv302Reader .sv302-window{height:calc(var(--sharaf-visible-height) - 16px);max-height:calc(var(--sharaf-visible-height) - 16px);min-height:0;box-sizing:border-box;display:flex;flex-direction:column}
+#sv301Reader .sv301-head,#sv301Reader .sv301-foot,#sv302Reader .sv302-window>header,#sv302Reader .sv302-window>footer{flex:0 0 auto;min-height:max-content}
+#sv301Reader .sv301-body,#sv302Reader .sv302-window>main,#sv302Content{display:block;flex:1 1 0%;min-height:0;height:auto;max-height:none;overflow-x:hidden;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@media(max-width:560px){
+ #sv301Reader,#sv302Reader{padding:0}
+ #sv301Reader .sv301-dialog,#sv302Reader .sv302-window{height:var(--sharaf-visible-height);max-height:var(--sharaf-visible-height);width:100%;border-radius:0}
+ #sv301Reader .sv301-body,#sv302Reader .sv302-window>main{padding:14px 13px max(24px,env(safe-area-inset-bottom))}
+}
