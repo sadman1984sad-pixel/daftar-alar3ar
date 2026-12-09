@@ -1,7 +1,7 @@
 /* Sharaf v322 — clean serialized link/Markdown artifacts from long-form reader text. */
 (()=>{'use strict';
 if(window.__sharafDisplayCleanV322)return;window.__sharafDisplayCleanV322=true;
-const targets='#sv302Content,#sr307Body,.sv301-body,.sv304-result-text,#sv274QuickResult';
+const targets='main>.panel,#sv302Content,#sr307Body,.sv301-body,.sv304-result-text,#sv274QuickResult';
 function clean(value){
  let s=String(value||'');
  s=s.replace(/\[\s*['"]([^'"]+)['"]\s*,\s*\[\s*['"]\/?https?:\/\/[^'"]+['"]\s*,\s*['"]([^'"]*)['"]\s*\]\s*\]/g,'$1 — $2');
