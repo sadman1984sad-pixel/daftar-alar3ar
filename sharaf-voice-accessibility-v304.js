@@ -187,8 +187,6 @@ input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));await wa
 return ($('services')?.innerText||'تم البحث في دليل الخدمات.').replace(/\s+/g,' ').slice(0,700);
 }
 async function mapCommand(q){
- const opened=await go('sharafmap');if(!opened)return 'تعذر فتح قسم خريطة شرف.';
- await wait(350);
  const raw=String(q||'').replace(/[؟?!.؛;]+/g,' ').replace(/\s+/g,' ').trim();
   let pair=raw.match(/(?:(?:احسب(?:\s+لي)?|اعطني|أعطني)\s+)?(?:ما\s+(?:هي\s+)?المسافه|ما\s+(?:هي\s+)?المسافة|كم\s+(?:تبلغ\s+)?المسافه|كم\s+(?:تبلغ\s+)?المسافة|المسافه|المسافة|كم تبعد|ارسم طريق|طريق).*?بين\s+(.+?)\s+(?:و|مع)\s*(.+)$/i);
  if(!pair)pair=raw.match(/(?:كم\s+تبعد|ما\s+المسافة|ما\s+المسافه|كم\s+المسافة|كم\s+المسافه|المسافة|المسافه)\s+(.+?)\s+(?:عن|من)\s+(.+)$/i);
@@ -197,6 +195,15 @@ async function mapCommand(q){
  if(!pair)return 'فتحت خريطة شرف. اذكر نقطة البداية والوجهة، مثلاً: احسب المسافة بين الرستن في حمص ومدينة حمص في سوريا.';
  const cleanPlace=s=>String(s||'').replace(/^[،,\s]+|[،,\s]+$/g,'').replace(/^(?:يا مساعد شرف\s*)?(?:اعطني|أعطني|احسب(?: لي)?|كم تبلغ المسافه|كم تبلغ المسافة|المسافه بين|المسافة بين)\s+/i,'').replace(/^(?:مدينة|مدينه|قرية|قريه|بلدة|بلده)\s+/,'').replace(/\s+(?:المدينة|المدينه)$/,'').replace(/\s+/g,' ').trim();
  let a=cleanPlace(pair[1]),b=cleanPlace(pair[2]);
+ const placeKey=x=>N(x).replace(/\\b(?:في|دوله|الدوله)\\b/g,' ').replace(/\\s+/g,' ').trim();
+ const ak=placeKey(a),bk=placeKey(b),countries=['سوريا','سوريه','الجمهوريه العربيه السوريه','syria'];
+ if((countries.includes(ak)&&!countries.includes(bk))||(countries.includes(bk)&&!countries.includes(ak))){
+   const city=countries.includes(ak)?b:a;
+   const msg='لا يمكن حساب مسافة بين مدينة ودولة تحتويها: '+city+' تقع داخل سوريا. اذكر مدينة أو موقعاً آخر، مثلاً: احسب المسافة بين دمشق وحمص.';
+   showQuickResult(msg);return msg;
+ }
+ const opened=await go('sharafmap');if(!opened)return 'تعذر فتح قسم خريطة شرف.';
+ await wait(350);
  const syrianNames=['الرستن','حمص','تدمر','القصير','حماة','دمشق','طرطوس','اللاذقية','حلب','إدلب','درعا','السويداء','دير الزور','الرقة','الحسكة'];
  const enrich=s=>{const n=N(s);if(/الرستن/.test(n))return 'الرستن، حمص، سوريا';if(syrianNames.some(x=>N(x)===n))return s+'، سوريا';if(/حمص/.test(n)&&!/(سوريا|السوريه)/.test(n))return s+'، سوريا';return s};
  a=enrich(a);b=enrich(b);
