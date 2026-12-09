@@ -56,13 +56,17 @@ jobs:
             ['index.html', 'sharaf-unified-assistant-v300.js?v=300'],
             ['index.html', 'sharaf-knowledge-v301.js?v=301'],
             ['index.html', 'sharaf-smart-assistant-v304.js?v=304'],
-            ['index.html', 'sharaf-research-engine-v307.js?v=311'],
+            ['index.html', 'sharaf-research-engine-v307.js?v=312'],
             ['sharaf-research-engine-v307.js', 'function showProphetsIndex'],
+            ['sharaf-research-engine-v307.js', 'function prophetQueries'],
+            ['sharaf-research-engine-v307.js', 'function curatedSources'],
+            ['sharaf-research-engine-v307.js', 'max-height:calc(100dvh - 170px)'],
+            ['sharaf-research-engine-v307.js', 'السيرة النبوية لابن هشام'],
             ['sharaf-research-engine-v307.js', "'محمد':'محمد'"],
             ['sharaf-research-engine-v307.js', 'city-story'],
             ['sharaf-research-engine-v307.js', 'player'],
             ['sharaf-research-engine-v307.js', 'https://ar.wikipedia.org'],
-            ['service-worker.js', 'sharaf-research-engine-v307.js?v=311'],
+            ['service-worker.js', 'sharaf-research-engine-v307.js?v=312'],
             ['index.html', 'sharaf-conversation-layer-v299.js?v=299'],
             ['index.html', 'sharaf-voice-accessibility-v304.js?v=311'],
             ['index.html', 'sharaf-weather-v300.js?v=300'],
@@ -70,7 +74,7 @@ jobs:
             ['index.html', 'sharaf-smart-services-v255.js?v=255'],
             ['index.html', 'sharaf-exchange-rates-v253.js?v=253'],
             ['index.html', 'sharaf-notifications-v256.js?v=256'],
-            ['service-worker.js', 'sharaf-platform-v311-1'],
+            ['service-worker.js', 'sharaf-platform-v312-1'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=304'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
@@ -146,11 +150,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v307-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v312-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v307-${{ github.sha }}
+          name: Sharaf-platform-v312-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
