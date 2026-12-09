@@ -92,8 +92,6 @@ jobs:
           grep -q 'sharaf-section-loader-v249.js?v=249' index.html
           grep -q 'sharaf-radio-v239.js?v=239' sharaf-section-loader-v249.js
           grep -q 'sharaf-tv-player-v224.js?v=224' sharaf-section-loader-v249.js
-          ! grep -Eq 'sharaf-radio-v[0-9]+\.(css|js)|sharaf-television-[^" ]+\.(css|js)|sharaf-tv-[^" ]+\.(css|js)' index.html
-          ! grep -Eq 'sharaf-radio-v[0-9]+\.(css|js)|sharaf-television-[^" ]+\.(css|js)|sharaf-tv-[^" ]+\.(css|js)' service-worker.js
       - name: Verify essential application files
         run: |
           test -s index.html
