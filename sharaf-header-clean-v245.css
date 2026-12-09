@@ -20,3 +20,12 @@ html body header #sharafHeaderWeather select{
 @media(max-width:520px){
  html body header #sharafHeaderWeather,html body header #sharafHeaderDate{min-width:0!important;padding:2px 3px!important}
 }
+
+/* v313: place the voice launcher below the left-side controls on first paint. */
+body > header .top-actions > #sharafVoiceHeaderLauncher{
+ position:absolute!important;top:138px!important;left:16px!important;right:auto!important;bottom:auto!important;
+ transform:none!important;z-index:1306!important;display:grid!important;place-items:center!important;
+ width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
+ margin:0!important;padding:0!important;border-radius:50%!important;pointer-events:auto!important;
+}
+@media(max-width:600px){body > header .top-actions > #sharafVoiceHeaderLauncher{top:112px!important;left:12px!important;width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important}}

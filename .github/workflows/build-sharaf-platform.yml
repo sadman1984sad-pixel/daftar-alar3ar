@@ -38,6 +38,7 @@ jobs:
           node --check sharaf-knowledge-v301.js
           node --check sharaf-smart-assistant-v304.js
           node --check sharaf-research-engine-v307.js
+          node --check tests_sharaf_v313_regression.test.js
           node --check sharaf-voice-accessibility-v304.js
           node --check sharaf-conversation-layer-v299.js
           node --check sharaf-voice-accessibility-v280.js
@@ -45,6 +46,8 @@ jobs:
           node --check sharaf-voice-position-v279.js
           node --check sharaf-radio-v239.js
           node --check sharaf-radio-v239.js
+      - name: Run v313 regression tests
+        run: node tests_sharaf_v313_regression.test.js
       - name: Validate integration references
         run: |
           node <<'NODE'
@@ -60,7 +63,7 @@ jobs:
             ['sharaf-research-engine-v307.js', 'function showProphetsIndex'],
             ['sharaf-research-engine-v307.js', 'function prophetQueries'],
             ['sharaf-research-engine-v307.js', 'function curatedSources'],
-            ['sharaf-research-engine-v307.js', 'max-height:calc(100dvh - 170px)'],
+            ['sharaf-research-engine-v307.js', 'overflow-y:scroll!important'],
             ['sharaf-research-engine-v307.js', 'السيرة النبوية لابن هشام'],
             ['sharaf-research-engine-v307.js', "'محمد':'محمد'"],
             ['sharaf-research-engine-v307.js', 'city-story'],
@@ -69,12 +72,15 @@ jobs:
             ['service-worker.js', 'sharaf-research-engine-v307.js?v=312'],
             ['index.html', 'sharaf-conversation-layer-v299.js?v=299'],
             ['index.html', 'sharaf-voice-accessibility-v304.js?v=311'],
+            ['index.html', 'sharaf-voice-position-v279.js?v=279'],
+            ['sharaf-header-clean-v245.css', 'top:112px!important;left:12px!important'],
+            ['sharaf-voice-position-v279.js', 'Never move or reparent this button.'],
             ['index.html', 'sharaf-weather-v300.js?v=300'],
             ['index.html', 'sharaf-section-loader-v249.js?v=249'],
             ['index.html', 'sharaf-smart-services-v255.js?v=255'],
             ['index.html', 'sharaf-exchange-rates-v253.js?v=253'],
             ['index.html', 'sharaf-notifications-v256.js?v=256'],
-            ['service-worker.js', 'sharaf-platform-v312-1'],
+            ['service-worker.js', 'sharaf-platform-v313-1'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=304'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
@@ -124,6 +130,7 @@ jobs:
           test -s sharaf-knowledge-v301.js
           test -s sharaf-smart-assistant-v304.js
           test -s sharaf-research-engine-v307.js
+          test -s tests_sharaf_v313_regression.test.js
           test -s sharaf-voice-accessibility-v304.js
           test -s sharaf-conversation-layer-v299.js
           test -s sharaf-voice-accessibility-v280.js
@@ -150,11 +157,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v312-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v313-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v312-${{ github.sha }}
+          name: Sharaf-platform-v313-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
