@@ -5417,7 +5417,7 @@ refreshOfficialMetals();
 <script>
 // SHARAF v67 — remove accidental escaped-newline text nodes from rendered pages.
 (function(){
-  const junk = /^(?:(?:\\[nr])|(?:\\\\[nr])|(?:n\\[nr])|[\s\\])*$/;\n  const straySlashText = /^(?:n\\\\|\\\\n|\\\\r|n\\/)$/;
+  const junk = /^(?:(?:\\[nr])|(?:\\\\[nr])|(?:n\\[nr])|[\s\\])*$/;\n  const straySlashText = /^(?:n\\|\\n|\\r|n\/)$/;
   function clean(root){
     if(!root)return;
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -5432,7 +5432,7 @@ refreshOfficialMetals();
   function run(){clean(document.body);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
   const observer=new MutationObserver(records=>records.forEach(r=>{
-    r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){if(/[\\\\]/.test(n.nodeValue||'')&&junk.test(n.nodeValue||''))n.remove();}else if(n.nodeType===Node.ELEMENT_NODE)clean(n);});
+    r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){const v=(n.nodeValue||'').trim();if(straySlashText.test(v)||(/[\\\\]/.test(v)&&junk.test(v)))n.remove();}else if(n.nodeType===Node.ELEMENT_NODE)clean(n);});
   }));
   if(document.body)observer.observe(document.body,{childList:true,subtree:true});
   else document.addEventListener('DOMContentLoaded',()=>observer.observe(document.body,{childList:true,subtree:true}),{once:true});
