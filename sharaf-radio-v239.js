@@ -147,25 +147,55 @@ async function playStation(s){
  a.addEventListener('error',()=>{$('radioNowPlaying').textContent='تعذر تشغيل '+(s.name||'المحطة')+'؛ قد يكون البث متوقفاً أو محجوباً في المتصفح أو منطقتك.';state.playing=null;$('radioStop').disabled=true;renderStations()},{once:true});
  try{await a.play()}catch(e){$('radioNowPlaying').textContent='لم يبدأ البث. جرّب محطة أخرى أو افتح موقع المحطة.';state.playing=null;$('radioStop').disabled=true;renderStations()}
 }
-function radioVoiceNorm(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim()}
+function radioVoiceNorm(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim()}
 async function sharafRadioVoicePlay(requestedName){
- const wanted=radioVoiceNorm(requestedName),found=new Map();
- const localStations=[...(state.stations||[]),...(state.favorites||[])];
- for(const station of localStations)found.set(station.stationuuid||station.url_resolved||station.url||station.name,station);
- async function search(term,tag){const p=new URLSearchParams({hidebroken:'true',limit:'100',order:'clickcount',reverse:'true'});if(term)p.set('name',term);if(tag)p.set('tag',tag);const path='/json/stations/search?'+p.toString();
-  for(const base of API){const c=new AbortController(),timer=setTimeout(()=>c.abort(),4500);try{const response=await fetch(base+path,{signal:c.signal,headers:{Accept:'application/json'},cache:'no-store',mode:'cors'});if(!response.ok)continue;const rows=await response.json();if(Array.isArray(rows)&&rows.length){for(const s of rows)found.set(s.stationuuid||s.url_resolved||s.url||s.name,s);return}}catch(e){}finally{clearTimeout(timer)}}}
- function rank(s){const n=radioVoiceNorm([s.name,s.tags,s.country,s.language].filter(Boolean).join(' '));const arabicBasit=/عبد\s*الباسط|الباسط/.test(n);const arabicSamad=/عبد\s*الصمد|الصمد/.test(n);const latinBasit=/abdul ?basit|abdulbasit|abdel ?baset|abdelbasit|abdul ?baseet/.test(n);const latinSamad=/abdulsamad|abdussamad|abdus ?samad|abdul ?samad/.test(n);const isTarget=(arabicBasit&&arabicSamad)||(latinBasit&&latinSamad)||((arabicBasit||latinBasit)&&/quran|قران/.test(n));if(!isTarget)return 0;return 20+(arabicBasit&&arabicSamad?12:0)+(latinBasit&&latinSamad?10:0)+(/quran|قران/.test(n)?4:0)+(wanted&&n.includes(wanted)?3:0)}
- for(const [term,tag] of [['عبد الباسط عبد الصمد',''],['عبدالباسط',''],['Abdelbaset Abdelsamad',''],['Abdul Basit',''],['Abdussamad',''],['','quran']]){if([...found.values()].some(s=>rank(s)>0))break;await search(term,tag)}
- const matches=[...found.values()].map(station=>({station,score:rank(station)})).filter(x=>x.score>0&&(x.station.url_resolved||x.station.url)).sort((a,b)=>b.score-a.score);
- if(!matches.length){state.category='quran';state.query='';state.country='';state.language='';$('radioSearch').value='';$('radioCountry').value='';$('radioLanguage').value='';renderCategories();renderQuickLanguages();await loadStations(true);return 'بحثت في دليل راديو شرف بالعربية والإنجليزية ولم أجد محطة مسجلة باسم عبدالباسط عبدالصمد حالياً. عرضت محطات القرآن المتاحة، ولم أشغّل محطة أخرى بدلاً منها.'}
- const station=matches[0].station;state.category='all';state.query='';state.country='';state.language='';state.stations=[station,...[...found.values()].filter(s=>s!==station)];$('radioSearch').value='';$('radioCountry').value='';$('radioLanguage').value='';renderCategories();renderQuickLanguages();renderStations();$('radioStatus').textContent='تم العثور على '+(station.name||'إذاعة عبدالباسط عبدالصمد')+' في دليل المحطات. جارٍ بدء البث…';
- const stationKey=s=>s&&(s.stationuuid||s.url_resolved||s.url||s.name);
- if(state.playing&&stationKey(state.playing)===stationKey(station)&&state.audio){const currentAudio=state.audio;if(!currentAudio.paused&&currentAudio.readyState>=2)return 'إذاعة '+(station.name||'عبدالباسط عبدالصمد')+' تعمل بالفعل في راديو شرف.';try{await currentAudio.play()}catch(e){state.playing=null;state.audio=null}}
- if(!state.playing||stationKey(state.playing)!==stationKey(station))await playStation(station);
- const audio=state.audio;if(!audio||!state.playing)return 'عُثر على المحطة لكن تعذر بدء مشغل الصوت. اضغط تشغيل الآن على بطاقة المحطة للتحقق من رسالة المتصفح.';if(!audio.paused&&audio.readyState>=2)return 'بدأ تشغيل '+(station.name||'إذاعة عبدالباسط عبدالصمد')+' في راديو شرف.';
- const outcome=await new Promise(resolve=>{let done=false;const finish=x=>{if(done)return;done=true;resolve(x)};audio.addEventListener('playing',()=>finish('playing'),{once:true});audio.addEventListener('error',()=>finish('error'),{once:true});setTimeout(()=>finish('timeout'),6500)});
- if(outcome==='playing'||(!audio.paused&&audio.readyState>=2))return 'بدأ تشغيل '+(station.name||'إذاعة عبدالباسط عبدالصمد')+' في راديو شرف.';
- return 'وجدت محطة '+(station.name||'عبدالباسط عبدالصمد')+' لكن البث لم يبدأ. قد يكون رابط البث متوقفاً أو محجوباً؛ لم أؤكد تشغيلها.';
+ const wanted=radioVoiceNorm(requestedName),tokens=wanted.split(' ').filter(x=>x.length>1),found=new Map();
+ const key=s=>s&&(s.stationuuid||s.url_resolved||s.url||s.name);
+ for(const s of [...(state.stations||[]),...(state.favorites||[])])if(key(s))found.set(key(s),s);
+ const queries=[String(requestedName||'').trim()];
+ if(/عبد\\s*الباسط|عبدالباسط|عبد\\s*الصمد/i.test(requestedName||''))queries.push('Abdelbaset Abdelsamad','Abdul Basit Quran','Abdussamad');
+ if(/فيروز/.test(requestedName||''))queries.push('Fairuz');
+ if(/العربيه|العربية/.test(requestedName||''))queries.push('Radio Arabia');
+ async function search(term){
+  if(!term)return;
+  const p=new URLSearchParams({hidebroken:'true',limit:'100',order:'clickcount',reverse:'true'});p.set('name',term);
+  for(const base of API){
+   const c=new AbortController(),timer=setTimeout(()=>c.abort(),5000);
+   try{const response=await fetch(base+'/json/stations/search?'+p.toString(),{signal:c.signal,headers:{Accept:'application/json'},cache:'no-store',mode:'cors'});if(!response.ok)continue;const rows=await response.json();if(Array.isArray(rows))for(const s of rows)if(key(s))found.set(key(s),s);if(Array.isArray(rows)&&rows.length)return}
+   catch(e){}finally{clearTimeout(timer)}
+  }
+ }
+ for(const term of queries){await search(term);if([...found.values()].some(s=>score(s)>=70))break}
+ function score(s){
+  const name=radioVoiceNorm(s.name||''),hay=radioVoiceNorm([s.name,s.tags,s.language,s.country].filter(Boolean).join(' '));
+  if(!wanted)return 0;
+  if(name===wanted)return 140;
+  if(name.includes(wanted))return 120;
+  const matched=tokens.filter(t=>hay.includes(t)).length;
+  if(!matched)return 0;
+  const coverage=matched/Math.max(1,tokens.length);
+  if(coverage<.5)return 0;
+  return Math.round(35+coverage*45+(name.includes(tokens[0])?12:0)+(s.url_resolved?4:0));
+ }
+ const matches=[...found.values()].map(station=>({station,score:score(station)})).filter(x=>x.score>0&&(x.station.url_resolved||x.station.url)).sort((a,b)=>b.score-a.score);
+ if(!matches.length){
+  state.query=String(requestedName||'');state.category='all';$('radioSearch').value=state.query;renderCategories();renderQuickLanguages();await loadStations(true);
+  return 'لم أجد محطة مطابقة لاسم '+requestedName+' في دليل المحطات حالياً. عرضت لك نتائج البحث لتختار محطة أخرى، ولم أشغّل محطة مختلفة من تلقاء نفسي.';
+ }
+ const station=matches[0].station;
+ state.category='all';state.query='';state.country='';state.language='';
+ state.stations=[station,...[...found.values()].filter(s=>key(s)!==key(station))];
+ $('radioSearch').value='';$('radioCountry').value='';$('radioLanguage').value='';
+ renderCategories();renderQuickLanguages();renderStations();
+ $('radioStatus').textContent='تم العثور على '+(station.name||requestedName)+'؛ جارٍ بدء البث…';
+ if(state.playing&&key(state.playing)===key(station)&&state.audio&&!state.audio.paused&&state.audio.readyState>=2)return 'محطة '+(station.name||requestedName)+' تعمل بالفعل في راديو شرف.';
+ await playStation(station);
+ const audio=state.audio;
+ if(!audio||!state.playing)return 'عُثر على '+(station.name||requestedName)+' لكن تعذر بدء مشغل الصوت.';
+ if(!audio.paused&&audio.readyState>=2)return 'بدأ تشغيل '+(station.name||requestedName)+' في راديو شرف.';
+ const outcome=await new Promise(resolve=>{let done=false;const finish=x=>{if(done)return;done=true;resolve(x)};audio.addEventListener('playing',()=>finish('playing'),{once:true});audio.addEventListener('error',()=>finish('error'),{once:true});setTimeout(()=>finish('timeout'),7000)});
+ if(outcome==='playing'||(!audio.paused&&audio.readyState>=2))return 'بدأ تشغيل '+(station.name||requestedName)+' في راديو شرف.';
+ return 'وجدت محطة '+(station.name||requestedName)+' لكن البث لم يبدأ؛ قد يكون رابطها متوقفاً أو محجوباً.';
 }
 window.sharafRadioVoicePlay=sharafRadioVoicePlay;
 async function loadMetadata(){
