@@ -31,6 +31,7 @@ jobs:
           node --check sharaf-notifications-v256.js
           node --check sharaf-smart-services-v255.js
           node --check sharaf-debts-v286.js
+          node --check sharaf-unified-assistant-v295.js
           node --check sharaf-voice-accessibility-v280.js
           node --check sharaf-voice-position-v279.js
           node --check sharaf-radio-v239.js
