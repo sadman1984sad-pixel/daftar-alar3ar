@@ -42,6 +42,7 @@ jobs:
           node --check sharaf-debts-v325.js
           node --check sharaf-debt-search-fix-v321.js
           node --check sharaf-display-clean-v322.js
+          node --check sharaf-display-clean-v326.js
           node --check sharaf-unified-assistant-v295.js
           node --check sharaf-unified-assistant-v298.js
           node --check sharaf-unified-assistant-v300.js
@@ -56,7 +57,7 @@ jobs:
           node --check sharaf-voice-position-v279.js
           node --check sharaf-radio-v239.js
           node --check sharaf-radio-v239.js
-      - name: Run v325 regression tests
+      - name: Run v326 regression tests
         run: node tests_sharaf_v313_regression.test.js
       - name: Validate debt direction phrases
         run: |
@@ -112,16 +113,16 @@ jobs:
             ['sharaf-debt-search-fix-v321.js', 'sv274QuickResult'],
             ['service-worker.js', 'sharaf-debt-search-fix-v321.js?v=321'],
             ['service-worker.js', 'sharaf-debts-v325.js?v=325'],
-            ['service-worker.js', 'sharaf-platform-v325-1'],
+            ['service-worker.js', 'sharaf-platform-v326-1'],
             ['index.html', 'sharaf-display-clean-v322.js?v=322'],
             ['service-worker.js', 'sharaf-display-clean-v322.js?v=322'],
             ['index.html', 'data-watch-provider="beIN SPORTS"'],
             ['sharaf-tv-dramalive-v231.js', 'const providerMatches=rx?candidates.filter'],
-            ['sharaf-tv-dramalive-v231.js', 'setTimeout(()=>{if(first?.url)playChannel(first)'],
+            ['sharaf-tv-dramalive-v231.js', 'sharafPlayMatchQueue(ranked,detail)'],
             ['index.html', 'sharaf-matches-tv-v325.css?v=325'],
-            ['service-worker.js', 'sharaf-platform-v325-1'],
-            ['service-worker.js', 'sharaf-tv-dramalive-v231.js?v=325'],
-            ['sharaf-section-loader-v250.js', 'sharaf-tv-dramalive-v231.js?v=325'],
+            ['service-worker.js', 'sharaf-platform-v326-1'],
+            ['service-worker.js', 'sharaf-tv-dramalive-v231.js?v=326'],
+            ['sharaf-section-loader-v250.js', 'sharaf-tv-dramalive-v231.js?v=326'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=318'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
@@ -171,6 +172,8 @@ jobs:
           test -s sharaf-knowledge-v301.js
           test -s sharaf-smart-assistant-v304.js
           test -s sharaf-research-engine-v307.js
+          test -s sharaf-display-clean-v326.js
+          test -s sharaf-reader-scroll-v326.css
           test -s tests_sharaf_v313_regression.test.js
           test -s sharaf-voice-accessibility-v304.js
           test -s sharaf-conversation-layer-v299.js
@@ -203,13 +206,13 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          archive="dist/Sharaf-platform-v325-$(git rev-parse --short HEAD).zip"
+          archive="dist/Sharaf-platform-v326-$(git rev-parse --short HEAD).zip"
           mapfile -d '' files < <(find . -type f ! -path './.git/*' ! -path './dist/*' ! -name '*.zip' -print0)
           zip -qr "$archive" "${files[@]}"
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v325-${{ github.sha }}
+          name: Sharaf-platform-v326-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
