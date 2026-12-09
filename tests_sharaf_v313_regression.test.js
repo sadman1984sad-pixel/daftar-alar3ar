@@ -75,7 +75,8 @@ assert.ok(tvSource.includes("root.dataset.dramaliveV231='1'") && tvSource.includ
 
 const findPersonMatch = debtSource.match(/const findPerson=\(\)=>\{[^\n]+\}/);
 assert.ok(findPersonMatch, 'voice debt person parser exists');
-const findPerson = new Function('n', 'return (' + findPersonMatch[0] + ')()');
+const findPersonArrow = findPersonMatch[0].replace(/^const findPerson=/, '');
+const findPerson = new Function('n', 'return (' + findPersonArrow + ')()');
 const normalizedCommand = 'سجل دين على أحمد بمبلغ 500 ألف ليرة سورية'.toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s.,]/gu,' ').replace(/\s+/g,' ').trim();
 assert.equal(findPerson(normalizedCommand), 'احمد', 'voice debt parser extracts Ahmed from the sample command');
 
