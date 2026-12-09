@@ -111,3 +111,11 @@ assert.equal(matchStateFns.matchIsLikelyLive(postponed,now),false,'postponed fix
 const future = {date:'2026-12-09T21:00:00Z',status:{type:{state:'pre'}}};
 assert.equal(matchStateFns.matchIsLikelyLive(future,now),false,'future fixtures remain pre-match');
 console.log('Sharaf v330 match live-status fallback regression tests passed.');
+
+const staleUnknown = {date:'2026-12-09T19:00:00Z',status:{type:{name:'STATUS_SCHEDULED',state:undefined,completed:false}}};
+const matchNow = Date.parse('2026-12-09T20:21:00Z');
+assert.equal(matchStateFns.matchIsLikelyLive(staleUnknown,matchNow),true,'unknown ESPN status after kickoff is inferred as possibly live from kickoff time');
+assert.ok(matchStateFns.matchState(staleUnknown,matchNow).includes('يُحتمل أنها جارية'),'unknown ESPN state does not incorrectly display not started');
+const abandoned = {date:'2026-12-09T19:00:00Z',status:{type:{name:'STATUS_ABANDONED',state:'pre',description:'Abandoned'}}};
+assert.equal(matchStateFns.matchIsLikelyLive(abandoned,matchNow),false,'abandoned fixtures are not inferred live');
+console.log('Sharaf v331 live match status regression checks passed.');
