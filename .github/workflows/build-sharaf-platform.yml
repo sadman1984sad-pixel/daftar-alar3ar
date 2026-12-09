@@ -41,8 +41,8 @@ jobs:
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
           grep -q 'sharaf-logo-refinement-v280.css?v=280' service-worker.js
           grep -q 'sharaf-platform-v280-1' service-worker.js
-          grep -q 'sharaf-voice-accessibility-v280.js?v=275' index.html
-          grep -q 'sharaf-voice-accessibility-v280.js?v=275' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v280.js?v=280' index.html
+          grep -q 'sharaf-voice-accessibility-v280.js?v=280' service-worker.js
           grep -q 'sharaf-voice-position-v279.js?v=279' index.html
           grep -q 'sharaf-voice-position-v279.js?v=279' service-worker.js
           grep -q 'stv2-screenshot' sharaf-voice-accessibility-v280.js
