@@ -1,0 +1,7 @@
+/* v287: remove the remaining weather and date frames while radio is active. */
+body:has(main>#radio.active) > header .dashboard-info.weather,
+body:has(main>#radio.active) > header .dashboard-info.date{
+ border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;
+}
+body:has(main>#radio.active) > header .dashboard-info.weather *,
+body:has(main>#radio.active) > header .dashboard-info.date *{box-shadow:none!important;outline:0!important}
