@@ -190,22 +190,23 @@ return ($('services')?.innerText||'تم البحث في دليل الخدمات.
 async function mapCommand(q){
 const opened=await go('sharafmap');
 if(!opened)return 'تعذر فتح قسم خريطة شرف.';
-await wait(300);
-const cleanCity=s=>s.replace(/^(?:مدينه|مدينة)\s+/,'').replace(/\s+(?:في\s+)?سوريا$/,'').trim()+', سوريا';
-const pair=q.match(/بين\s+(?:(?:مدينه|مدينة)\s+)?(.+?)\s+و\s+(?:(?:مدينه|مدينة)\s+)?(.+)$/);
+await wait(500);
+const raw=String(q||'').replace(/[؟?!.،,؛;]+/g,' ').replace(/\s+/g,' ').trim();
+let pair=raw.match(/(?:المسافه|المسافة|المسافه الجويه|المسافة الجوية|كم تبعد|كم المسافه).*?بين\s+(.+?)\s+(?:و|مع)\s*(.+)$/);
+if(!pair)pair=raw.match(/(?:من|بين)\s+(.+?)\s+(?:الى|إلى|ل)\s+(.+)$/);
+if(!pair)pair=raw.match(/^\s*(.+?)\s+(?:الى|إلى)\s+(.+)$/);
+if(!pair)return 'فتحت خريطة شرف. لم أتمكن من تحديد نقطتي الانطلاق والوجهة. قل مثلاً: أعطني المسافة بين حمص في سوريا ودمشق.';
+const clean=s=>s.replace(/^(?:اعطني|أعطني|احسب|احسب لي|كم تبلغ المسافه|كم تبلغ المسافة|المسافه بين|المسافة بين|مدينه|مدينة|قرية|قريه|بلدة|بلده)\s+/,'').replace(/^(?:مدينه|مدينة|قرية|قريه|بلدة|بلده)\s+/,'').replace(/\s+(?:من فضلك|لو سمحت)$/,'').trim();
+const a=clean(pair[1]),b=clean(pair[2]);
+if(!a||!b)return 'لم أتعرف على اسمي المكانين. اذكر نقطة البداية ثم الوجهة مع الدولة إن أمكن.';
 const origin=$('sharafMapOrigin'),dest=$('sharafMapDestination');
-if(!origin||!dest)return 'فتحت خريطة شرف لكن حقول المدن غير موجودة.';
-if(!pair)return 'فتحت خريطة شرف. لم أستطع تحديد المدينتين؛ قل: المسافة بين حمص ودمشق.';
-origin.value=cleanCity(pair[1]);
-dest.value=cleanCity(pair[2]);
-origin.dispatchEvent(new Event('input',{bubbles:true}));
-dest.dispatchEvent(new Event('input',{bubbles:true}));
-const build=$('sharafBuildRoute');
-if(!build)return 'تم فتح الخريطة وملء المدينتين، لكن زر حساب المسار غير موجود.';
-build.click();
-await wait(3500);
-const distance=$('sharafMapDistance')?.innerText?.replace(/\s+/g,' ').trim();
-return distance&&distance!=='اكتب نقطة الانطلاق والوجهة، أو حدد موقعك أولاً.'?'خريطة شرف: '+distance:'تم فتح خريطة شرف وطلب حساب المسافة بين '+origin.value+' و'+dest.value+'.';
+if(!origin||!dest)return 'فتحت خريطة شرف لكن حقول البحث غير جاهزة.';
+origin.value=a;dest.value=b;
+origin.dispatchEvent(new Event('input',{bubbles:true}));dest.dispatchEvent(new Event('input',{bubbles:true}));
+const result=$('sharafMapDistance');if(result)result.textContent='جارٍ البحث عن '+a+' و'+b+' وحساب المسافة…';
+if(typeof window.sharafCalculateMapRoute!=='function')return 'فتحت الخريطة وملأت المكانين، لكن محرك حساب المسافة لم يجهز بعد. اضغط زر حساب المسار داخل الخريطة.';
+try{return await window.sharafCalculateMapRoute({voice:true});}
+catch(e){return 'تعذر حساب المسافة: '+(e?.message||'تحقق من الاتصال واسمَي المكانين.');}
 }
 
 async function calculatorCommand(q){
@@ -396,7 +397,7 @@ if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await fin
 if(/(اقرأ|اقرا|اقرئ).*(الصفحه|الصفحة|القسم|المحتوى)/.test(n)){say(await readCurrentSection());return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
-if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|كم تبعد|خريطه).*/.test(n)){busy=true;try{const result=await mapCommand(n);say(result||'تم فتح خريطة شرف.')}catch(e){say('تعذر تنفيذ طلب الخريطة: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|المسافه من|المسافة من|المسافة الجوية|المسافه الجويه|كم المسافه|كم تبعد|خريطه).*/.test(n)){busy=true;try{const result=await mapCommand(n);say(result||'تم فتح خريطة شرف.')}catch(e){say('تعذر تنفيذ طلب الخريطة: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(سجل|سجّل|اضف|أضف|ضيف|دين على|اعرض ديوني|اعرض الديون|كم ديوني|احذف دين|امسح دين|مستحقات)/.test(n)&&typeof window.sharafDebtVoiceCommand==='function'){busy=true;try{const result=await window.sharafDebtVoiceCommand(q);say(result||'لم تُرجع وظيفة الديون نتيجة.')}catch(e){say('تعذر تنفيذ أمر تسجيل الدين: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اقرأ|اقرا|اعرض|ما هي|ما عندي|شو عندي).*(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات)|^(التنبيهات|الاشعارات)$/.test(n)){busy=true;try{say(await notificationsCommand())}finally{busy=false;if(active&&hands)restartLater(700)}return}
