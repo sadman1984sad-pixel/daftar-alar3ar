@@ -1,9 +1,9 @@
-// v243: refresh borderless header styling and preserve the active weather and radio asset set.
-const CACHE = "sharaf-platform-v292-1";
+// v293: expand Arabic and English country aliases for direct-distance map lookups.
+const CACHE = "sharaf-platform-v293-1";
 const CORE = [
   "./",
   "./index.html",
-  "./sharaf-voice-accessibility-v280.js?v=292",
+  "./sharaf-voice-accessibility-v280.js?v=293",
   "./sharaf-logo-refinement-v280.css?v=280",
   "./sharaf-voice-position-v279.js?v=279",
   "./sharaf-section-loader-v249.js?v=249",
