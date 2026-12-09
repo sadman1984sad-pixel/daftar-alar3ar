@@ -74,6 +74,38 @@ window.sharafDebtVoiceCommand=async function(q){
  if(/(موعد|متى).*(سداد|دين)/.test(n)){await window.showSharafPanel?.('debts');return open.filter(x=>!person||norm(x.name).includes(norm(person))).map(x=>x.name+' موعده '+(x.dueDate||'غير محدد')).join('؛ ')||'لا توجد مواعيد مسجلة.';}
  return null;
 };
+
+window.sharafDebtConfirmDelete=async function(q){
+ const raw=String(q||'').trim();
+ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\\p{L}\\p{N}\\s.,]/gu,' ').replace(/\\s+/g,' ').trim();
+ const n=norm(raw);
+ const m=n.match(/(?:دين|سجل)\\s+(?:على\\s+)?([\\p{L}][\\p{L}\\s-]{0,35})$/u);
+ const who=m?.[1]?.trim().replace(/[،,.]+$/,'')||'';
+ if(!who)return 'اذكر اسم الشخص، مثلاً: احذف دين أحمد.';
+ await window.showSharafPanel?.('debts');
+ const found=debts.filter(x=>!x.deleted&&norm(x.name)===norm(who)&&x.amount>x.paid);
+ if(found.length!==1)return found.length?'لدى '+who+' أكثر من دين مفتوح. افتح دفتر الديون واختر السجل المطلوب.':'لا يوجد دين مفتوح باسم '+who+'.';
+ const x=found[0];
+ return await new Promise(resolve=>{
+  let dialog=document.getElementById('sharafDebtVoiceConfirm');
+  if(dialog)dialog.remove();
+  dialog=document.createElement('div');dialog.id='sharafDebtVoiceConfirm';
+  dialog.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72)';
+  const card=document.createElement('section');
+  card.setAttribute('role','alertdialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','sharafDebtConfirmTitle');
+  card.style.cssText='width:min(420px,100%);background:#092640;color:#fff;border:1px solid #65d8f2;border-radius:16px;padding:20px;box-shadow:0 18px 60px #0009;text-align:center;font-family:inherit';
+  const title=document.createElement('h2');title.id='sharafDebtConfirmTitle';title.textContent='تأكيد حذف الدين';title.style.cssText='font-size:21px;margin:0 0 12px';
+  const msg=document.createElement('p');msg.textContent='هل أنت متأكد أنك تريد حذف دين '+x.name+' بقيمة '+fmt(x.amount-x.paid,x.currency)+'؟';msg.style.cssText='line-height:1.9;margin:0 0 18px';
+  const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap';
+  const yes=document.createElement('button');yes.type='button';yes.textContent='نعم، احذف الدين';yes.style.cssText='background:#b42332;color:white;border:0;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer';
+  const no=document.createElement('button');no.type='button';no.textContent='لا، إلغاء';no.style.cssText='background:#174d70;color:white;border:1px solid #78cce5;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer';
+  const finish=result=>{dialog.remove();resolve(result);};
+  yes.addEventListener('click',()=>{const current=debts.find(z=>z.id===x.id);if(!current)return finish('لم يتم الحذف؛ السجل لم يعد موجوداً.');debts=debts.filter(z=>z.id!==x.id);if(!write(debts))return finish('تعذر حفظ التغيير، لم يكتمل حذف الدين.');render();status('تم حذف السجل.');finish('تم حذف دين '+x.name+' بنجاح.');});
+  no.addEventListener('click',()=>finish('تم إلغاء حذف دين '+x.name+'. لم يتم إجراء أي تغيير.'));
+  actions.append(yes,no);card.append(title,msg,actions);dialog.append(card);document.body.append(dialog);no.focus();
+ });
+};
+
 window.sharafDebtList=()=>debts.slice();
 if($('debtDate'))$('debtDate').value=today();
 render();checkReminders();setInterval(checkReminders,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkReminders();render()}});
