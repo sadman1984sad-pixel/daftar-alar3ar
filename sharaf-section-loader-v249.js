@@ -9,6 +9,17 @@
  function loadCss(url){if(cssPromises.has(url))return cssPromises.get(url);const p=new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href=url;link.onload=resolve;link.onerror=()=>{link.remove();reject(new Error('تعذر تحميل تنسيق '+url))};document.head.appendChild(link)});cssPromises.set(url,p);return p}
  function loadJs(url){if(jsPromises.has(url))return jsPromises.get(url);const p=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=url;script.async=false;script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error('تعذر تحميل ملف القسم '+url))};document.body.appendChild(script)});jsPromises.set(url,p);return p}
  function loadSectionAssets(section){const group=groups[section];if(!group)return Promise.resolve();if(sectionPromises.has(section))return sectionPromises.get(section);const task=(async()=>{await Promise.all(group.css.map(loadCss));for(const url of group.js)await loadJs(url)})().catch(error=>{sectionPromises.delete(section);console.error('[Sharaf lazy loader]',error);throw error});sectionPromises.set(section,task);return task}
+ // ESPN fixtures: retry through a CORS-friendly relay only when the direct source fails.
+ const nativeFetch=window.fetch.bind(window);
+ window.fetch=async function(input,init){
+  const url=typeof input==='string'?input:(input&&input.url)||'';
+  if(!/^https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/soccer\//i.test(url))return nativeFetch(input,init);
+  try{const direct=await nativeFetch(input,init);if(direct.ok)return direct;throw new Error('ESPN HTTP '+direct.status)}catch(directError){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+   try{const relay='https://api.allorigins.win/raw?url='+encodeURIComponent(url);const response=await nativeFetch(relay,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Relay HTTP '+response.status);return response}
+   catch(relayError){throw directError||relayError}finally{clearTimeout(timer)}
+  }
+ };
  window.sharafLoadSectionAssets=loadSectionAssets;
  const original=window.showSharafPanel;
  if(typeof original==='function'){let latestRequest=0;window.showSharafPanel=function(target){const request=++latestRequest;return loadSectionAssets(target).catch(()=>{}).then(()=>{if(request===latestRequest)return original(target)})}}
