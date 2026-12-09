@@ -40,6 +40,8 @@ jobs:
           grep -q 'sharaf-logo-refinement-v280.css?v=280' index.html
           grep -q 'sharaf-header-clean-v245.css?v=245' service-worker.js
           grep -q 'sharaf-logo-refinement-v280.css?v=280' service-worker.js
+          grep -q 'sharaf-founder-logo.png?v=280' index.html
+          grep -q 'sharaf-founder-logo.png?v=280' service-worker.js
           grep -q 'sharaf-platform-v280-1' service-worker.js
           grep -q 'sharaf-voice-accessibility-v280.js?v=280' index.html
           grep -q 'sharaf-voice-accessibility-v280.js?v=280' service-worker.js
@@ -81,6 +83,7 @@ jobs:
           test -s sharaf-smart-services-v255.js
           test -s sharaf-smart-services-v255.css
           test -s sharaf-voice-accessibility-v280.js
+          test -s sharaf-logo-refinement-v280.css
           test -s sharaf-voice-position-v279.js
           test -s sharaf-radio-v239.js
           test -s sharaf-section-loader-v249.js
