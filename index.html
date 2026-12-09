@@ -3307,7 +3307,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <div><label for="debtName">اسم الشخص</label><input id="debtName" autocomplete="off" placeholder="مثال: عبد الرحمن"></div>
 <div><label for="debtAmount">المبلغ</label><input id="debtAmount" type="number" min="0.01" step="any" placeholder="المبلغ"></div>
 <div><label for="debtCurrency">العملة</label><select id="debtCurrency"><option value="SYP">ليرة سورية SYP</option><option value="USD">دولار أمريكي USD</option><option value="EUR">يورو EUR</option><option value="SAR">ريال سعودي SAR</option><option value="TRY">ليرة تركية TRY</option><option value="AED">درهم إماراتي AED</option><option value="LBP">ليرة لبنانية LBP</option><option value="JOD">دينار أردني JOD</option></select></div>
-<div><label for="debtType">نوع الدين</label><select id="debtType"><option value="owedTo">لي مستحق (الشخص مدين لي)</option><option value="owedBy">عليّ مستحق (أنا مدين للشخص)</option></select></div>
+<div><label for="debtType">نوع الدين</label><select id="debtType"><option value="owedTo">مستحق لي (الشخص مدين لي)</option><option value="owedBy">مستحق عليّ (أنا مدين للشخص)</option></select></div>
 <div><label for="debtDate">تاريخ تسجيل الدين</label><input id="debtDate" type="date"></div><div><label for="debtDueDate">موعد السداد</label><input id="debtDueDate" type="date"></div>
 <div><label for="debtDueTime">وقت التنبيه</label><input id="debtDueTime" type="time" value="09:00"></div><div><label for="debtReminder">التذكير</label><select id="debtReminder"><option value="ontime">عند موعد السداد</option><option value="daybefore">قبل الموعد بيوم وعند الموعد</option><option value="none">بدون تنبيه</option></select></div>
 </div><label for="debtNote">ملاحظات</label><textarea id="debtNote" rows="2" placeholder="تفاصيل إضافية"></textarea>
@@ -6330,7 +6330,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-weather-v300.js?v=300" defer></script>
 <script src="./sharaf-exchange-rates-v253.js?v=253" defer></script>
 <script src="./sharaf-notifications-v256.js?v=256" defer></script>
-<script src="./sharaf-debts-v286.js?v=318" defer></script>
+<script src="./sharaf-debts-v286.js?v=321" defer></script>
 <script src="./sharaf-smart-services-v255.js?v=255" defer></script>
 <script src="./sharaf-unified-assistant-v300.js?v=300" defer></script>
 <script src="./sharaf-conversation-layer-v299.js?v=299" defer></script>
@@ -6341,6 +6341,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-research-engine-v307.js?v=312" defer></script>
 <script src="./sharaf-network-resilience-v316.js?v=315" defer></script>
 <script src="./sharaf-reader-scroll-v319.js?v=319" defer></script>
+<script src="./sharaf-debt-search-fix-v321.js?v=321" defer></script>
 </body>
 </html>
 
