@@ -7,6 +7,7 @@ const CORE = [
   "./sharaf-unified-assistant-v300.js?v=300",
   "./sharaf-conversation-layer-v299.js?v=299",
   "./sharaf-knowledge-v301.js?v=301",
+  "./sharaf-assistant-v302.js?v=302",
   "./sharaf-smart-assistant-v302.js?v=302",
   "./sharaf-voice-accessibility-v300.js?v=300",
   "./sharaf-weather-v300.js?v=300",
