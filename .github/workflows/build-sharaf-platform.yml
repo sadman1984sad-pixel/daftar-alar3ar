@@ -26,6 +26,7 @@ jobs:
           node --check sharaf-tv-player-v224.js
           node --check sharaf-weather-v240.js
           node --check sharaf-weather-v248.js
+          node --check sharaf-weather-v300.js
           node --check sharaf-exchange-rates-v253.js
           node --check sharaf-section-loader-v249.js
           node --check sharaf-notifications-v256.js
@@ -33,8 +34,10 @@ jobs:
           node --check sharaf-debts-v286.js
           node --check sharaf-unified-assistant-v295.js
           node --check sharaf-unified-assistant-v298.js
+          node --check sharaf-unified-assistant-v300.js
           node --check sharaf-conversation-layer-v299.js
           node --check sharaf-voice-accessibility-v280.js
+          node --check sharaf-voice-accessibility-v300.js
           node --check sharaf-voice-position-v279.js
           node --check sharaf-radio-v239.js
           node --check sharaf-radio-v239.js
@@ -46,15 +49,15 @@ jobs:
           grep -q 'sharaf-logo-refinement-v280.css?v=280' service-worker.js
           grep -q 'sharaf-founder-logo.png?v=280' index.html
           grep -q 'sharaf-founder-logo.png?v=280' service-worker.js
-          grep -q 'sharaf-platform-v299-1' service-worker.js
+          grep -q 'sharaf-platform-v300-1' service-worker.js
           grep -q 'sharaf-tv-official-catalog-v2' sharaf-tv-dramalive-v229.js
-          grep -q 'sharaf-unified-assistant-v298.js?v=298' index.html
-          grep -q 'sharaf-unified-assistant-v298.js?v=298' service-worker.js
-          grep -q 'sharaf-voice-accessibility-v280.js?v=296' index.html
-          grep -q 'sharaf-voice-accessibility-v280.js?v=296' service-worker.js
+          grep -q 'sharaf-unified-assistant-v300.js?v=300' index.html
+          grep -q 'sharaf-unified-assistant-v300.js?v=300' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v300.js?v=300' index.html
+          grep -q 'sharaf-voice-accessibility-v300.js?v=300' service-worker.js
           grep -q 'sharaf-conversation-layer-v299.js?v=299' index.html
           grep -q 'sharaf-conversation-layer-v299.js?v=299' service-worker.js
-          grep -q 'sharaf-unified-assistant-v298.js?v=298' service-worker.js
+          grep -q 'sharaf-unified-assistant-v300.js?v=300' service-worker.js
           grep -q 'sharaf-voice-position-v279.js?v=279' index.html
           grep -q 'sharaf-voice-position-v279.js?v=279' service-worker.js
           grep -q 'stv2-screenshot' sharaf-voice-accessibility-v280.js
@@ -71,9 +74,9 @@ jobs:
           grep -q 'sharaf-notifications-v256.js?v=256' index.html
           grep -q 'sharaf-notifications-v256.js?v=256' service-worker.js
           grep -q 'sharaf-exchange-rates-v253.js?v=253' service-worker.js
-          grep -q 'sharaf-weather-v248.js?v=248' index.html
+          grep -q 'sharaf-weather-v300.js?v=300' index.html
           grep -q 'sharaf-weather-v249.css?v=249' index.html
-          grep -q 'sharaf-weather-v248.js?v=248' service-worker.js
+          grep -q 'sharaf-weather-v300.js?v=300' service-worker.js
           grep -q 'sharaf-section-loader-v249.js?v=249' index.html
           grep -q 'sharaf-radio-v239.js?v=239' sharaf-section-loader-v249.js
           grep -q 'sharaf-tv-player-v224.js?v=224' sharaf-section-loader-v249.js
@@ -87,6 +90,7 @@ jobs:
           test -s sharaf-weather-v240.js
           test -s sharaf-weather-v240.css
           test -s sharaf-weather-v248.js
+          test -s sharaf-weather-v300.js
           test -s sharaf-weather-v248.css
           test -s sharaf-exchange-rates-v253.js
           test -s sharaf-notifications-v256.js
@@ -94,8 +98,10 @@ jobs:
           test -s sharaf-smart-services-v255.css
           test -s sharaf-unified-assistant-v295.js
           test -s sharaf-unified-assistant-v298.js
+          test -s sharaf-unified-assistant-v300.js
           test -s sharaf-conversation-layer-v299.js
           test -s sharaf-voice-accessibility-v280.js
+          test -s sharaf-voice-accessibility-v300.js
           test -s sharaf-logo-refinement-v280.css
           test -s sharaf-voice-position-v279.js
           test -s sharaf-radio-v239.js
@@ -118,11 +124,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v299-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v300-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v299-${{ github.sha }}
+          name: Sharaf-platform-v300-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
