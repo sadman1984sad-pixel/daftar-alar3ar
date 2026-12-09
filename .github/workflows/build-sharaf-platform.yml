@@ -72,7 +72,7 @@ jobs:
             ['service-worker.js', 'restcountries.com'],
             ['index.html', 'https://photon.komoot.io/api/'],
             ['index.html', 'function airDistance(a,b)'],
-            ['index.html', "routed-'+p+'/route/v1/'+p+'/"],
+            ['index.html', "routed-'+p+'/route/v1/driving/"],
             ['sharaf-section-loader-v249.js', 'sharaf-radio-v239.js'],
             ['sharaf-section-loader-v249.js', 'sharaf-tv-player-v224'],
             ['sharaf-smart-assistant-v304.js', 'function countryProfile'],
