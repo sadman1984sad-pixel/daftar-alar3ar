@@ -169,7 +169,7 @@ let candidateTimer=null,networkRetries=0,mediaRetries=0,attempt=0,started=false,
 const mark=(state,label)=>{channelStates[c.id]=state;if(state==='failed'){failedUrls=[...new Set([...failedUrls,...candidates])].slice(-5000);save('sharaf_tv_failed_urls_v222',failedUrls);renderChannels()}else if(state==='playing'){failedUrls=failedUrls.filter(u=>!candidates.includes(u));save('sharaf_tv_failed_urls_v222',failedUrls)}const node=$('stv2-channel-list')?.querySelector('[data-channel-state="'+CSS.escape(c.id)+'"]');if(node){node.textContent=label;node.className='stv2-channel-state '+(state==='playing'?'is-playing':state==='failed'?'is-failed':'is-testing');}};
 const clearWatch=()=>{if(candidateTimer){clearTimeout(candidateTimer);candidateTimer=null}};
 const cleanup=()=>{if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();mpeg=null}if(dash){dash.reset();dash=null}};
-const failAll=(message)=>{clearWatch();cleanup();mark('failed','تعذر التشغيل');const detail=String(message||'').toLowerCase();let reason='لم يكتمل تشغيل المصدر.';if(c.requiresHeaders||c.userAgent||c.referrer)reason='هذا الرابط يتطلب ترويسة User-Agent أو Referer خاصة؛ متصفح الهاتف يمنع إرسال بعض هذه الترويسات، لذلك قد لا يعمل هذا المصدر داخل المشغل. جرّب رابطاً بديلاً أو قائمة من مزودك.';else if(/user-agent|referer|referrer|http header/.test(detail))reason='هذا المصدر يشترط ترويسة HTTP خاصة لا يسمح متصفح الهاتف بإرسالها مباشرة؛ يلزم رابط بديل من المزود.';else if(/403|forbidden|401|unauthorized/.test(detail))reason='رفض الخادم الوصول (401/403)؛ تحقق من صلاحية الرابط أو اشتراكك.';else if(/404|not found/.test(detail))reason='الرابط غير موجود أو تغيّر لدى مزود البث (404).';else if(/decode|codec|media|format|unsupported/.test(detail))reason='صيغة البث أو الترميز غير مدعومين في هذا المتصفح.';else if(/network|fetch|timeout|timed out|load failed|cors/.test(detail))reason='تعذر الوصول إلى خادم البث؛ قد يكون متوقفاً أو توجد قيود شبكة أو CORS.';else if(/youtube/.test(detail))reason='هذا رابط صفحة YouTube وليس رابط بث مباشر متوافقاً.';$('stv2-player-status').textContent=reason+' لن نعد القناة عاملة حتى ينجح التشغيل.';$('stv2-player-empty').hidden=false;status('تعذر تشغيل '+c.name+'. '+reason+' إذا كان الرابط من اشتراكك، تحقق منه لدى المزود.',true);if(autoRetryCount<1){autoRetryCount++;autoRetryTimer=setTimeout(()=>{if(currentChannel?.id===c.id)playChannel(c)},12000)}};
+const failAll=(message)=>{clearWatch();cleanup();mark('failed','تعذر التشغيل');const detail=String(message||'').toLowerCase();let reason='لم يكتمل تشغيل المصدر.';if(c.requiresHeaders||c.userAgent||c.referrer)reason='هذا الرابط يتطلب ترويسة User-Agent أو Referer خاصة؛ متصفح الهاتف يمنع إرسال بعض هذه الترويسات، لذلك قد لا يعمل هذا المصدر داخل المشغل. جرّب رابطاً بديلاً أو قائمة من مزودك.';else if(/user-agent|referer|referrer|http header/.test(detail))reason='هذا المصدر يشترط ترويسة HTTP خاصة لا يسمح متصفح الهاتف بإرسالها مباشرة؛ يلزم رابط بديل من المزود.';else if(/403|forbidden|401|unauthorized/.test(detail))reason='رفض الخادم الوصول (401/403)؛ تحقق من صلاحية الرابط أو اشتراكك.';else if(/404|not found/.test(detail))reason='الرابط غير موجود أو تغيّر لدى مزود البث (404).';else if(/decode|codec|media|format|unsupported/.test(detail))reason='صيغة البث أو الترميز غير مدعومين في هذا المتصفح.';else if(/network|fetch|timeout|timed out|load failed|cors/.test(detail))reason='تعذر الوصول إلى خادم البث؛ قد يكون متوقفاً أو توجد قيود شبكة أو CORS.';else if(/youtube/.test(detail))reason='هذا رابط صفحة YouTube وليس رابط بث مباشر متوافقاً.';$('stv2-player-status').textContent=reason+' لن نعد القناة عاملة حتى ينجح التشغيل.';$('stv2-player-empty').hidden=false;status('تعذر تشغيل '+c.name+'. '+reason+' إذا كان الرابط من اشتراكك، تحقق منه لدى المزود.',true);if(autoRetryCount<1&&!window.__sharafMatchAutoFallback){autoRetryCount++;autoRetryTimer=setTimeout(()=>{if(currentChannel?.id===c.id)playChannel(c)},12000)}};
 const tryNext=(message)=>{if(v.dataset.generation!==generation)return;clearWatch();cleanup();if(attempt<candidates.length){$('stv2-player-status').textContent=message+' — تجربة مصدر بديل '+(attempt+1)+'/'+candidates.length;startCandidate()}else failAll(message)};
 v.onwaiting=()=>{if(v.dataset.generation===generation&&!started)$('stv2-player-status').textContent='تم الاتصال بالمصدر؛ جارٍ انتظار بيانات البث…'};v.onplaying=()=>{if(v.dataset.generation!==generation||frameCheckStarted)return;frameCheckStarted=true;$('stv2-player-status').textContent='بدأ البث؛ جارٍ التحقق من وصول الصورة…';setTimeout(()=>{if(v.dataset.generation!==generation)return;if(v.videoWidth>0&&v.videoHeight>0&&v.readyState>=2&&v.currentTime>0.1){started=true;clearWatch();mark('playing','');if(activeCandidateUrl&&!workingUrls.includes(activeCandidateUrl)){workingUrls=[activeCandidateUrl,...workingUrls].slice(0,1200);save('sharaf_tv_working_urls_v210',workingUrls)}$('stv2-player-status').textContent='';renderChannels();updateEpgPanel()}else{$('stv2-player-status').textContent='لم تصل صورة الفيديو بعد؛ سيجرب المشغل مصدراً بديلاً إذا استمر الفشل.'}},4500)};
 v.onerror=()=>{if(v.dataset.generation!==generation)return;tryNext('رفض مشغل الفيديو المصدر الحالي')};
@@ -733,45 +733,61 @@ $('stv2-voice-search').addEventListener('click',voiceSearch);
 $('stv2-x-save').checked=false;$('stv2-epg-url').value=localStorage.getItem('sharaf_tv_epg_url_v217')||'';
 }
 // Sharaf Sport v283: include the global M3U catalog cache as well as user playlists and satellite sources.
+let sharafMatchHandoffRun=0;
+async function sharafPlayMatchQueue(list,detail){
+ const run=++sharafMatchHandoffRun,queue=list.slice(0,8);let success=false;
+ window.__sharafMatchAutoFallback=true;
+ try{
+  for(let i=0;i<queue.length;i++){
+   if(run!==sharafMatchHandoffRun)return;
+   const channel=queue[i];if(!channel?.url)continue;
+   status('تجربة '+channel.name+' ('+(i+1)+' من '+queue.length+')…');
+   playChannel(channel);
+   const result=await new Promise(resolve=>{
+    const began=Date.now(),timer=setInterval(()=>{
+     if(run!==sharafMatchHandoffRun||currentChannel?.id!==channel.id){clearInterval(timer);resolve('cancelled');return}
+     if(channelStates[channel.id]==='playing'){clearInterval(timer);resolve('playing');return}
+     if(channelStates[channel.id]==='failed'){clearInterval(timer);resolve('failed');return}
+     if(Date.now()-began>32000){clearInterval(timer);resolve('timeout')}
+    },400);
+   });
+   if(result==='playing'){success=true;status('بدأ بث '+channel.name+' وتم التحقق من وصول صورة الفيديو.');break}
+   if(result==='cancelled')return;
+  }
+  if(!success&&run===sharafMatchHandoffRun)status('لم تنجح القنوات المطابقة المتاحة في بدء بث مصوّر. تحقق من صلاحية اشتراكك أو أضف قائمة M3U أخرى.',true);
+ }finally{if(run===sharafMatchHandoffRun)window.__sharafMatchAutoFallback=false}
+}
 function sharafHandleMatchChannelSearch(detail){
  if(!document.getElementById('stv2-search'))throw new Error('واجهة تلفزيون شرف لم تكتمل بعد');
  const normalize=s=>String(s||'').normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').toLocaleLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
  const provider=normalize(detail.provider);
  const aliases={
-  'bein sports':/(be\s*in|bein|بي\s*ان|بين\s*سبورت)/i,
-  'tod':/(^|\s)tod($|\s)/i,
-  'ssc':/(^|\s)ssc($|\s)|اس\s*اس\s*سي/i,
-  'dazn':/(^|\s)dazn($|\s)/i,
-  'sky sports':/(sky\s*sports|سكاي\s*سبورت)/i,
-  'tnt sports':/(tnt\s*sports|تي\s*ان\s*تي)/i
+  'bein sports':/(be\s*in|bein|بي\s*ان|بين\s*سبورت)/i,'tod':/(^|\s)tod($|\s)/i,'ssc':/(^|\s)ssc($|\s)|اس\s*اس\s*سي/i,'dazn':/(^|\s)dazn($|\s)/i,'sky sports':/(sky\s*sports|سكاي\s*سبورت)/i,'tnt sports':/(tnt\s*sports|تي\s*ان\s*تي)/i
  };
- let globalCatalog=[];
- try{const saved=JSON.parse(localStorage.getItem('sharaf-tv-official-catalog-v2')||'null');if(Array.isArray(saved?.channels))globalCatalog=saved.channels}catch(err){console.warn('Sharaf global TV catalog cache',err)}
+ let globalCatalog=[];try{const saved=JSON.parse(localStorage.getItem('sharaf-tv-official-catalog-v2')||'null');if(Array.isArray(saved?.channels))globalCatalog=saved.channels}catch(err){console.warn('Sharaf global TV catalog cache',err)}
  const all=[...channels,...allKnownChannels(),...satelliteGuide,...globalCatalog],seen=new Set();
  const unique=all.filter(c=>c&&c.url&&!seen.has(c.url)&&seen.add(c.url));
  const sportsRx=/(sport|sports|football|soccer|match|bein|\bssc\b|\bsky\b|tnt|eurosport|dazn|espn|abu dhabi|dubai sport|on time|الكأس|الرياضية|رياضة|سبورت|بي\s*ان|بين\s*سبورت|أبوظبي|دبي)/i;
  const candidates=unique.filter(c=>sportsRx.test([c.name,c.group,c.language].join(' ')));
  const langRank=c=>{const x=String(c.language||'').toLowerCase(),n=String(c.name||'');return /arab|ara|العربية|عربي/i.test(x+' '+n)?0:/english|eng|الإنجليزية|انجليزي/i.test(x+' '+n)?1:2};
- candidates.sort((a,b)=>langRank(a)-langRank(b)||String(a.name).localeCompare(String(b.name)));
  const alias=Object.entries(aliases).find(([key])=>provider===normalize(key));
  const rx=alias?.[1]||null;
- const providerMatches=rx?candidates.filter(c=>rx.test(String(c.name||''))):provider?candidates.filter(c=>normalize(c.name).includes(provider)):candidates;
- const shown=providerMatches.length?providerMatches:candidates;
- channels=shown;activeViewMode='watchable';activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activePlaylist='match-sources';channelRenderLimit=120;
- $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
- $('stv2-list-title').textContent='خيارات قنوات المباريات';renderChannels();
+ const providerMatches=rx?candidates.filter(c=>rx.test([c.name,c.group,c.language,c.provider].join(' '))):provider?candidates.filter(c=>normalize([c.name,c.group,c.language,c.provider].join(' ')).includes(provider)):candidates;
+ const ranked=providerMatches.slice().sort((a,b)=>Number(workingUrls.includes(b.url))-Number(workingUrls.includes(a.url))||langRank(a)-langRank(b));
  const names=[detail.home,detail.away].filter(Boolean).join(' × ');
- if(providerMatches.length){
-  $('stv2-list-title').textContent='قنوات '+detail.provider+' المتاحة';
-  status('تم العثور على '+providerMatches.length+' قناة مطابقة في قوائمك. جارٍ فتح أول قناة داخل مشغل تلفزيون شرف؛ ويمكنك اختيار قناة أخرى من القائمة.');
-  const first=providerMatches[0];setTimeout(()=>{if(first?.url)playChannel(first)},180);
+ channels=ranked.length?ranked:candidates;activeViewMode='watchable';activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activePlaylist='match-sources';channelRenderLimit=120;
+ $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
+ $('stv2-list-title').textContent=ranked.length?'قنوات '+(detail.provider||'الناقلة')+' المطابقة':'خيارات قنوات المباريات';
+ renderChannels();
+ if(ranked.length){
+  $('stv2-list-title').textContent='قنوات '+(detail.provider||'الناقلة')+' المتاحة';
+  status('عُثر على '+ranked.length+' مصادر مطابقة. سيختبر المشغل القنوات بالتتابع، ولن يعتمد القناة إلا بعد وصول الصورة.');
+  sharafPlayMatchQueue(ranked,detail);
  }else{
-  $('stv2-list-title').textContent='قنوات رياضية للمباراة · '+names;
-  status(shown.length?(provider?'لم نعثر على قناة باسم '+detail.provider+' في قوائم M3U الحالية؛ عرضنا بدائل رياضية. اختر قناة لتشغيلها.':'خيارات القنوات الرياضية المتاحة في قوائمك. اختر قناة لتشغيلها.')+' لا يعني ظهور القناة أنها تنقل هذه المباراة تحديداً.':'لم نعثر على قناة رياضية ببث إنترنت في المصادر الحالية. أضف قائمة M3U أو بيانات اشتراكك ثم أعد المحاولة.',!shown.length);
+  status(candidates.length?'لم نعثر على قناة باسم '+(detail.provider||'الناقل')+' في قوائمك. عرضنا القنوات الرياضية البديلة؛ اختر قناة لتجربتها. لا يعني ظهورها أنها تنقل هذه المباراة تحديداً.':'لم نعثر على قناة رياضية ببث إنترنت في المصادر الحالية. أضف قائمة M3U أو بيانات اشتراكك ثم أعد المحاولة.',!candidates.length);
  }
  document.getElementById('television')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
-
 renderShell();bind();renderPlaylists();
 selectSatellite('world');
 switchTab('world');
