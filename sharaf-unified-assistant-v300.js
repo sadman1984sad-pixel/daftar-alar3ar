@@ -73,7 +73,9 @@ async function sportsAndChannels(q,ctx){
 async function handle(q,ctx){
  const n=norm(q);
  // Unified intent router: execute existing section capabilities before generic content search.
- if(/(المسافه بين|المسافة بين|المسافه من|المسافة من|كم تبعد|كم المسافه|كم المسافة|المسافه الجويه|المسافة الجوية|ارسم طريق|طريق الى|خريطه|خريطة)/.test(n)&&ctx.mapCommand)return ctx.mapCommand(q);\n if(/(طقس|الطقس|حالة الجو|درجه الحراره|درجة الحرارة|توقعات الجو|النشرة الجوية)/.test(n)&&ctx.weatherCommand)return ctx.weatherCommand(q);\n if(conversationTopic?.kind==='weather'&&/(معلومات عنها|معلومات عنه|تفاصيل عنها|تفاصيل عنه|اخبرني عنها|حدثني عنها|كيف الطقس|كيف الجو)/.test(n)&&ctx.weatherCommand)return ctx.weatherCommand('طقس '+conversationTopic.city+' معلومات تفصيلية');
+ if(/(المسافه بين|المسافة بين|المسافه من|المسافة من|كم تبعد|كم المسافه|كم المسافة|المسافه الجويه|المسافة الجوية|ارسم طريق|طريق الى|خريطه|خريطة)/.test(n)&&ctx.mapCommand)return ctx.mapCommand(q);\
+ if(/(طقس|الطقس|حالة الجو|درجه الحراره|درجة الحرارة|توقعات الجو|النشرة الجوية)/.test(n)&&ctx.weatherCommand)return ctx.weatherCommand(q);\
+ if(conversationTopic?.kind==='weather'&&/(معلومات عنها|معلومات عنه|تفاصيل عنها|تفاصيل عنه|اخبرني عنها|حدثني عنها|كيف الطقس|كيف الجو)/.test(n)&&ctx.weatherCommand)return ctx.weatherCommand('طقس '+conversationTopic.city+' معلومات تفصيلية');
  if(/(سجل|سجّل|اضف|أضف|ضيف|دين على|دين ل|سجل دين|تسجيل دين|اعرض ديوني|اعرض الديون|كم ديوني|احذف دين|امسح دين|مستحقات|موعد سداد)/.test(n)&&ctx.debtCommand)return ctx.debtCommand(q);
  if(/(شغل|شغّل|افتح|استمع).*(اذاعه|اذاعة|محطه|محطة|الراديو|القرآن|القران|عبدالباسط|عبد الباسط)/.test(n)&&ctx.radioCommand)return ctx.radioCommand(q);
  if(/(شغل|شغّل|افتح).*(قناه|قناة|التلفزيون|التلفاز)/.test(n)&&ctx.televisionCommand)return ctx.televisionCommand(q);
@@ -110,7 +112,8 @@ async function conversationalHandle(q,ctx){
   if(/(سعر|ثمن|بكم)/.test(n)||((n.split(' ').length<=3)&&!/(افتح|شغل|طقس|اخبار|مباريات|الراديو|التلفزيون|قناة|دين|خريطه|المسافه|مرحبا)/.test(n)&&/سعر/.test(norm(result)))){
    const material=n.replace(/(اعطني|اعطيني|كم|سعر|ثمن|بكم|اليوم|الان|الآن|من فضلك|لو سمحت)/g,' ').replace(/\s+/g,' ').trim()||n;
    if(material)conversationTopic={kind:'price',material:material.split(' ').slice(-3).join(' ')};
-  }else if(/(طقس|الطقس|حالة الجو|درجة الحرارة)/.test(n)){const city=raw.match(/(ريف دمشق|دمشق|حمص|حماة|حلب|اللاذقية|طرطوس|إدلب|درعا|السويداء|دير الزور|الرقة|الحسكة|القنيطرة)/)?.[1]||conversationTopic?.city||'دمشق';conversationTopic={kind:'weather',city};}\n  else if(/(المسافه|المسافة|خريطه|خريطة)/.test(n))conversationTopic={kind:'map',query:raw};
+  }else if(/(طقس|الطقس|حالة الجو|درجة الحرارة)/.test(n)){const city=raw.match(/(ريف دمشق|دمشق|حمص|حماة|حلب|اللاذقية|طرطوس|إدلب|درعا|السويداء|دير الزور|الرقة|الحسكة|القنيطرة)/)?.[1]||conversationTopic?.city||'دمشق';conversationTopic={kind:'weather',city};}\
+  else if(/(المسافه|المسافة|خريطه|خريطة)/.test(n))conversationTopic={kind:'map',query:raw};
   else if(/(دين|سجل|سداد|مستحقات)/.test(n))conversationTopic={kind:'debt',query:raw};
   else if(/(اذاعه|اذاعة|قناه|قناة|شغل)/.test(n))conversationTopic={kind:'media',query:raw};
   else if(/(قصة|قصه|حدثني|اشرح|ما هو|ما هي|من هو|من هي|معلومات عن)/.test(n))conversationTopic={kind:'knowledge',query:raw};
