@@ -1,0 +1,12 @@
+/* Sharaf v320 — shared full-height reading surfaces across every section. */
+:root{--sharaf-reader-height:100dvh}
+html{min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-text-size-adjust:100%}
+body{min-height:100%;height:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+body.sharaf-reader-open{overflow:hidden!important}
+.sharaf-scroll-dialog{display:flex!important;flex-direction:column!important;min-height:0!important;max-height:var(--sharaf-reader-height,100dvh)!important;box-sizing:border-box!important;overflow:hidden!important}
+.sharaf-scroll-content{display:block!important;flex:1 1 0%!important;min-height:0!important;height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-gutter:stable;box-sizing:border-box!important;padding-bottom:max(24px,env(safe-area-inset-bottom))!important}
+#sharafResearchV307 .sr307-window{height:var(--sharaf-reader-height,100dvh)!important;max-height:var(--sharaf-reader-height,100dvh)!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+#sharafResearchV307 #sr307Body{flex:1 1 0%!important;height:0!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important}
+#sv301Reader .sv301-dialog,#sv302Reader .sv302-window{min-height:0!important;max-height:var(--sharaf-reader-height,100dvh)!important}
+#sv301Reader .sv301-body,#sv302Reader .sv302-window>main,#sv302Content{min-height:0!important;flex:1 1 0%!important;height:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
+@media(max-width:600px){.sharaf-scroll-dialog{width:100%!important;max-width:100%!important;border-radius:0!important}.sharaf-scroll-content{padding-left:14px!important;padding-right:14px!important}}
