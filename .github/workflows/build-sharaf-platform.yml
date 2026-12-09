@@ -57,8 +57,8 @@ jobs:
           grep -q 'sharaf-unified-assistant-v300.js?v=300' service-worker.js
           grep -q 'sharaf-knowledge-v301.js?v=301' index.html
           grep -q 'sharaf-knowledge-v301.js?v=301' service-worker.js
-          grep -q 'sharaf-smart-assistant-v303.js?v=302' index.html
-          grep -q 'sharaf-smart-assistant-v303.js?v=302' service-worker.js
+          grep -q 'sharaf-smart-assistant-v303.js?v=303' index.html
+          grep -q 'sharaf-smart-assistant-v303.js?v=303' service-worker.js
           grep -q 'sharaf-voice-accessibility-v300.js?v=300' index.html
           grep -q 'sharaf-voice-accessibility-v300.js?v=300' service-worker.js
           grep -q 'sharaf-conversation-layer-v299.js?v=299' index.html
