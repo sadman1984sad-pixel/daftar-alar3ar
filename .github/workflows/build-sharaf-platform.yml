@@ -42,7 +42,7 @@ jobs:
           grep -q 'sharaf-logo-refinement-v280.css?v=280' service-worker.js
           grep -q 'sharaf-founder-logo.png?v=280' index.html
           grep -q 'sharaf-founder-logo.png?v=280' service-worker.js
-          grep -q 'sharaf-platform-v282-1' service-worker.js
+          grep -q 'sharaf-platform-v283-1' service-worker.js
           grep -q 'sharaf-tv-official-catalog-v2' sharaf-tv-dramalive-v229.js
           grep -q 'sharaf-voice-accessibility-v280.js?v=280' index.html
           grep -q 'sharaf-voice-accessibility-v280.js?v=280' service-worker.js
@@ -106,11 +106,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v282-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v283-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v282-${{ github.sha }}
+          name: Sharaf-platform-v283-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
