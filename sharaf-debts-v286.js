@@ -45,8 +45,8 @@ window.sharafDebtVoiceCommand=async function(q){
  const parsePerson=(pattern)=>{const m=raw.match(pattern);return m?.[1]?.trim().replace(/[،,.]+$/,'').trim()||''};
  const findPerson=()=>parsePerson(/(?:على|لدى|باسم|اسم|اسمه)\\s+([\\p{L}][\\p{L}\\s-]{0,35}?)(?=\\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد|يسدد|يوم|غدا|غداً|بالدولار|بالليرة)|$)/u)||parsePerson(/دين\\s+([\\p{L}][\\p{L}\\s-]{0,35}?)(?=\\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد)|$)/u);
  const wordValues={'واحد':1,'واحدة':1,'اثنان':2,'اثنين':2,'ثلاثة':3,'ثلاث':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'ثمانية':8,'تسعة':9,'عشرة':10,'عشرين':20,'ثلاثين':30,'اربعين':40,'أربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'مئة':100,'مائة':100,'مئتين':200,'مائتين':200,'ثلاثمئة':300,'أربعمئة':400,'خمسمئة':500,'ستمئة':600,'سبعمئة':700,'ثمانمئة':800,'تسعمئة':900};
- const amountMatch=raw.match(/([0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)?\\s*(?:مليون|ملايين|الف|آلاف|ألف)?)/);
- const wordAmount=(()=>{const s=n.replace(/(سجل|سجّل|لي|دين|على|علي|لدى|بمبلغ|بقيمة|مبلغ|قدر|مقدار|ليرة|سورية|سوري|ليره)/g,' ').replace(/\\s+/g,' ').trim();const m=s.match(/(?:واحد|واحدة|اثنان|اثنين|ثلاثة|ثلاث|اربعة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة|عشرين|ثلاثين|اربعين|أربعين|خمسين|ستين|سبعين|ثمانين|تسعين|مئة|مائة|مئتين|مائتين|ثلاثمئة|أربعمئة|خمسمئة|ستمئة|سبعمئة|ثمانمئة|تسعمئة|ألف|الف|آلاف|مليون|ملايين)(?:\\s+و?\\s*)+/);if(!m)return 0;let total=0,part=0;for(const t of m[0].trim().split(/\\s+/)){if(t==='ألف'||t==='الف'||t==='آلاف'){total+=(part||1)*1000;part=0}else if(t==='مليون'||t==='ملايين'){total+=(part||1)*1000000;part=0}else part+=wordValues[t]||0}return total+part})();
+ const amountMatch=raw.match(/([0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)?\s*(?:مليون|ملايين|الف|الاف|آلاف|ألف)?)/);
+ const wordAmount=(()=>{const s=n.replace(/(سجل|سجّل|لي|دين|على|علي|لدى|بمبلغ|بقيمة|مبلغ|قدر|مقدار|ليرة|سورية|سوري|ليره)/g,' ').replace(/\s+/g,' ').trim();const m=s.match(/(?:واحد|واحدة|اثنان|اثنين|ثلاثة|ثلاث|اربعة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة|عشرين|ثلاثين|اربعين|أربعين|خمسين|ستين|سبعين|ثمانين|تسعين|مئة|مائة|مئتين|مائتين|ثلاثمئة|أربعمئة|خمسمئة|ستمئة|سبعمئة|ثمانمئة|تسعمئة|ألف|الف|الاف|آلاف|مليون|ملايين)(?:\s+و?\s*)+/);if(!m)return 0;let total=0,part=0;for(const t of m[0].trim().split(/\s+/)){if(['ألف','الف','الاف','آلاف'].includes(t)){total+=(part||1)*1000;part=0}else if(['مليون','ملايين'].includes(t)){total+=(part||1)*1000000;part=0}else part+=wordValues[t]||0}return total+part})();
  const toNumber=s=>Number(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(',','.'));
  const person=findPerson();
  if(/(كم|ما|اعرض|اعرضلي|اعطني|اعطيني|شو عندي).*(ديون|دين|مستحقات)/.test(n)||/(ديوني|الديون المستحقه اليوم|ما الديون المستحقه)/.test(n)){
@@ -65,8 +65,8 @@ window.sharafDebtVoiceCommand=async function(q){
  }
  if(/(سجل|اضف|أضف|اكتب|احفظ).*(دين|مستحق)/.test(n)||/(دين|مستحق).*(على|لدى)/.test(n)){
   if(!person)return 'لم أتعرف إلى اسم الشخص. قل: سجل دين على أحمد بمبلغ 500 ألف ليرة سورية.';
-  if(!amountMatch)return 'عرفت الاسم '+person+'. قل المبلغ أيضاً، مثلاً: سجل دين على '+person+' بمبلغ 500 دولار.';
-  let amount=toNumber(amountMatch[1]);if(/مليون/.test(amountMatch[2]||''))amount*=1e6;else if(/الف|ألف/.test(amountMatch[2]||''))amount*=1e3;
+  if(!amountMatch&&!wordAmount)return 'عرفت الاسم '+person+'. قل المبلغ أيضاً، مثلاً: سجل دين على '+person+' بمبلغ 500 دولار.';
+  let amount=amountMatch?toNumber(amountMatch[1].replace(/مليون|ملايين|الف|الاف|آلاف|ألف/g,'')):wordAmount;if(amountMatch&&/مليون|ملايين/.test(amountMatch[1]))amount*=1e6;else if(amountMatch&&/الف|الاف|آلاف|ألف/.test(amountMatch[1]))amount*=1e3;
   const currency=/دولار|امريكي/.test(n)?'USD':/يورو/.test(n)?'EUR':/ريال سعودي/.test(n)?'SAR':/تركي/.test(n)?'TRY':/درهم/.test(n)?'AED':/لبناني/.test(n)?'LBP':/دينار اردني/.test(n)?'JOD':'SYP';
   await window.showSharafPanel?.('debts');
   return addDebt({name:person,amount,currency,type:/(علي|انا مدين)/.test(n)?'owedBy':'owedTo',dueDate:'',reminder:'none'});
