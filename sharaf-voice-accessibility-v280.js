@@ -396,6 +396,7 @@ if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await fin
 if(/(اقرأ|اقرا|اقرئ).*(الصفحه|الصفحة|القسم|المحتوى)/.test(n)){say(await readCurrentSection());return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
+if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|كم تبعد|خريطه).*/.test(n)){busy=true;try{const result=await mapCommand(n);say(result||'تم فتح خريطة شرف.')}catch(e){say('تعذر تنفيذ طلب الخريطة: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(سجل|سجّل|اضف|أضف|ضيف|دين على|اعرض ديوني|اعرض الديون|كم ديوني|احذف دين|امسح دين|مستحقات)/.test(n)&&typeof window.sharafDebtVoiceCommand==='function'){busy=true;try{const result=await window.sharafDebtVoiceCommand(q);say(result||'لم تُرجع وظيفة الديون نتيجة.')}catch(e){say('تعذر تنفيذ أمر تسجيل الدين: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اقرأ|اقرا|اعرض|ما هي|ما عندي|شو عندي).*(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات)|^(التنبيهات|الاشعارات)$/.test(n)){busy=true;try{say(await notificationsCommand())}finally{busy=false;if(active&&hands)restartLater(700)}return}
@@ -405,12 +406,11 @@ if(/(ملء الشاشه|ملء الشاشة|شاشه كامله|شاشة كام
 if(/(اعد المحاوله|اعادة المحاوله|حاول مجددا)/.test(n)&&$('stv2-retry')){$('stv2-retry').click();say('طلبت إعادة محاولة تشغيل القناة.');return}
 if(/(اوقف الراديو|وقف الراديو|اغلق الراديو)/.test(n)&&$('radioStop')){$('radioStop').click();say('تم إيقاف الراديو.');return}
 if(/(المحطه التاليه|المحطة التالية|الاذاعه التاليه|الإذاعة التالية)/.test(n)&&$('radioNext')){$('radioNext').click();say('انتقلت إلى المحطة التالية.');return}
-if(/(دين|ديون|مديون|مستحقات|سداد|سدّد|سدد)/.test(n)&&window.sharafDebtVoiceCommand){busy=true;try{const result=await window.sharafDebtVoiceCommand(q);if(result)say(result)}finally{busy=false;if(active&&hands)restartLater(700)}return}
+
  if(/(طقس|الطقس|حالة الجو|درجه الحراره|درجة الحرارة|تمطر|مطر)/.test(n)){busy=true;try{say(await weatherCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اخبار|الاخبار|خبر)/.test(n)){busy=true;try{say(await newsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(مباريات|المباريات|الدوري|كرة القدم|كره القدم|نتائج المباريات)/.test(n)){busy=true;try{say(await sportsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(ابحث|فتش).*(دليل|خدمه|خدمات|ورشه|مستشفى|صيدليه|مطعم)/.test(n)){busy=true;try{say(await serviceSearch(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
-if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|كم تبعد|خريطه).*/.test(n)){busy=true;try{const result=await mapCommand(n);say(result||'تم فتح خريطة شرف.')}catch(e){say('تعذر تنفيذ طلب الخريطة: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(احسب|كم يساوي|ما ناتج)/.test(n)){busy=true;try{say(await calculatorCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(حل|اشرح|جاوب).*(معادله|مساله|سؤال|رياضيات|فيزياء|كيمياء)/.test(n)){busy=true;try{say(await educationCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|ثمن)|^(سعر|ثمن|اسعار)\b/.test(n)){busy=true;try{say(await prices(n))}finally{busy=false;if(active&&hands)restartLater(600)}return}
