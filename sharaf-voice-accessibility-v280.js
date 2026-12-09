@@ -190,22 +190,23 @@ return ($('services')?.innerText||'تم البحث في دليل الخدمات.
 async function mapCommand(q){
 const opened=await go('sharafmap');
 if(!opened)return 'تعذر فتح قسم خريطة شرف.';
-await wait(300);
-const cleanCity=s=>s.replace(/^(?:مدينه|مدينة)\s+/,'').replace(/\s+(?:في\s+)?سوريا$/,'').trim()+', سوريا';
-const pair=q.match(/بين\s+(?:(?:مدينه|مدينة)\s+)?(.+?)\s+و\s+(?:(?:مدينه|مدينة)\s+)?(.+)$/);
+await wait(500);
+const raw=String(q||'').replace(/[؟?!.،,؛;]+/g,' ').replace(/\s+/g,' ').trim();
+let pair=raw.match(/(?:المسافه|المسافة|المسافه الجويه|المسافة الجوية|كم تبعد|كم المسافه).*?\bبين\s+(.+?)\s+(?:و|مع)\s+(.+)$/);
+if(!pair)pair=raw.match(/(?:من|بين)\s+(.+?)\s+(?:الى|إلى|ل)\s+(.+)$/);
+if(!pair)pair=raw.match(/^\s*(.+?)\s+(?:الى|إلى)\s+(.+)$/);
+if(!pair)return 'فتحت خريطة شرف. لم أتمكن من تحديد نقطتي الانطلاق والوجهة. قل مثلاً: أعطني المسافة بين حمص في سوريا ودمشق.';
+const clean=s=>s.replace(/^(?:اعطني|أعطني|احسب|احسب لي|كم تبلغ المسافه|كم تبلغ المسافة|المسافه بين|المسافة بين|مدينه|مدينة|قرية|قريه|بلدة|بلده)\s+/,'').replace(/^(?:مدينه|مدينة|قرية|قريه|بلدة|بلده)\s+/,'').replace(/\s+(?:من فضلك|لو سمحت)$/,'').trim();
+const a=clean(pair[1]),b=clean(pair[2]);
+if(!a||!b)return 'لم أتعرف على اسمي المكانين. اذكر نقطة البداية ثم الوجهة مع الدولة إن أمكن.';
 const origin=$('sharafMapOrigin'),dest=$('sharafMapDestination');
-if(!origin||!dest)return 'فتحت خريطة شرف لكن حقول المدن غير موجودة.';
-if(!pair)return 'فتحت خريطة شرف. لم أستطع تحديد المدينتين؛ قل: المسافة بين حمص ودمشق.';
-origin.value=cleanCity(pair[1]);
-dest.value=cleanCity(pair[2]);
-origin.dispatchEvent(new Event('input',{bubbles:true}));
-dest.dispatchEvent(new Event('input',{bubbles:true}));
-const build=$('sharafBuildRoute');
-if(!build)return 'تم فتح الخريطة وملء المدينتين، لكن زر حساب المسار غير موجود.';
-build.click();
-await wait(3500);
-const distance=$('sharafMapDistance')?.innerText?.replace(/\s+/g,' ').trim();
-return distance&&distance!=='اكتب نقطة الانطلاق والوجهة، أو حدد موقعك أولاً.'?'خريطة شرف: '+distance:'تم فتح خريطة شرف وطلب حساب المسافة بين '+origin.value+' و'+dest.value+'.';
+if(!origin||!dest)return 'فتحت خريطة شرف لكن حقول البحث غير جاهزة.';
+origin.value=a;dest.value=b;
+origin.dispatchEvent(new Event('input',{bubbles:true}));dest.dispatchEvent(new Event('input',{bubbles:true}));
+const result=$('sharafMapDistance');if(result)result.textContent='جارٍ البحث عن '+a+' و'+b+' وحساب المسافة…';
+if(typeof window.sharafCalculateMapRoute!=='function')return 'فتحت الخريطة وملأت المكانين، لكن محرك حساب المسافة لم يجهز بعد. اضغط زر حساب المسار داخل الخريطة.';
+try{return await window.sharafCalculateMapRoute({voice:true});}
+catch(e){return 'تعذر حساب المسافة: '+(e?.message||'تحقق من الاتصال واسمَي المكانين.');}
 }
 
 async function calculatorCommand(q){
