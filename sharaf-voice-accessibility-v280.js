@@ -188,11 +188,28 @@ input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));await wa
 return ($('services')?.innerText||'تم البحث في دليل الخدمات.').replace(/\s+/g,' ').slice(0,700);
 }
 async function mapCommand(q){
-await go('sharafmap');const pair=q.match(/بين\\s+(?:مدينة\\s+)?(.+?)\\s+و\\s+(?:مدينة\\s+)?(.+)$/),origin=$('sharafMapOrigin'),dest=$('sharafMapDestination');
-if(pair&&origin&&dest){origin.value=pair[1].replace(/\\s+في\\s+سوريا/g,'').trim()+', سوريا';dest.value=pair[2].replace(/\\s+في\\s+سوريا/g,'').trim()+', سوريا';}
-else{const m=q.match(/(?:الى|إلى|نحو)\\s+(.+)$/),destination=m?.[1]?.replace(/(من فضلك|لو سمحت)/g,'').trim();if(!destination)return 'فتحت خريطة شرف. قل: أعطني المسافة بين حمص ودمشق.';if(!dest)return 'أداة الوجهة غير جاهزة.';dest.value=destination;}
-origin?.dispatchEvent(new Event('input',{bubbles:true}));dest?.dispatchEvent(new Event('input',{bubbles:true}));$('sharafBuildRoute')?.click();await wait(1800);
-return ($('sharafmap')?.innerText||'تم فتح الخريطة وطلب حساب المسار.').replace(/\\s+/g,' ').slice(0,700);
+const opened=await go('sharafmap');
+if(!opened)return 'تعذر فتح قسم خريطة شرف. تحقق من وجود القسم ثم أعد المحاولة.';
+await wait(250);
+const pair=q.match(/بين\s+(?:مدينة\s+)?(.+?)\s+و\s+(?:مدينة\s+)?(.+)$/);
+const origin=$('sharafMapOrigin'),dest=$('sharafMapDestination');
+if(!origin||!dest)return 'فتحت خريطة شرف لكن حقول نقطة الانطلاق والوجهة غير موجودة.';
+if(pair){
+ origin.value=pair[1].replace(/\s+في\s+سوريا/g,'').trim()+', سوريا';
+ dest.value=pair[2].replace(/\s+في\s+سوريا/g,'').trim()+', سوريا';
+}else{
+ const m=q.match(/(?:الى|إلى|نحو)\s+(.+)$/),destination=m?.[1]?.replace(/(من فضلك|لو سمحت)/g,'').trim();
+ if(!destination)return 'فتحت خريطة شرف. لم أتعرف إلى المدينتين. قل: المسافة بين حمص ودمشق.';
+ origin.value='حمص، سوريا';dest.value=destination;
+}
+origin.dispatchEvent(new Event('input',{bubbles:true}));
+dest.dispatchEvent(new Event('input',{bubbles:true}));
+const build=$('sharafBuildRoute');
+if(!build)return 'فتحت الخريطة وملأت المدينتين، لكن زر حساب المسار غير موجود.';
+build.click();
+await wait(2500);
+const distance=$('sharafMapDistance')?.innerText?.replace(/\s+/g,' ').trim();
+return distance&&distance!=='اكتب نقطة الانطلاق والوجهة، أو حدد موقعك أولاً.'?'خريطة شرف: '+distance:'فتحت خريطة شرف وأرسلت طلب حساب المسار بين '+origin.value+' و'+dest.value+'. إذا لم يظهر المسار، تحقق من اتصال الإنترنت.';
 }
 async function calculatorCommand(q){
 await go('calc');const expr=q.replace(/(احسب لي|احسب|كم يساوي|ما ناتج|يساوي|الحاسبة|من فضلك)/g,' ').replace(/زائد/g,'+').replace(/ناقص/g,'-').replace(/ضرب|مضروب في/g,'*').replace(/قسمة على|مقسوم على/g,'/').replace(/\s+/g,' ').trim();
@@ -382,7 +399,7 @@ if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await fin
 if(/(اقرأ|اقرا|اقرئ).*(الصفحه|الصفحة|القسم|المحتوى)/.test(n)){say(await readCurrentSection());return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
-if(/(سجل|سجّل|اضف|أضف|ضيف|دين على|اعرض ديوني|اعرض الديون|كم ديوني|احذف دين|امسح دين|مستحقات)/.test(n)&&typeof window.sharafDebtVoiceCommand==='function'){busy=true;try{say(await window.sharafDebtVoiceCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(سجل|سجّل|اضف|أضف|ضيف|دين على|اعرض ديوني|اعرض الديون|كم ديوني|احذف دين|امسح دين|مستحقات)/.test(n)&&typeof window.sharafDebtVoiceCommand==='function'){busy=true;try{const result=await window.sharafDebtVoiceCommand(q);say(result||'لم تُرجع وظيفة الديون نتيجة.')}catch(e){say('تعذر تنفيذ أمر تسجيل الدين: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اقرأ|اقرا|اعرض|ما هي|ما عندي|شو عندي).*(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات)|^(التنبيهات|الاشعارات)$/.test(n)){busy=true;try{say(await notificationsCommand())}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(القناه التاليه|القناة التالية|القناه اللي بعدها|القناة اللي بعدها)/.test(n)&&$('stv2-next')){$('stv2-next').click();say('انتقلت إلى القناة التالية.');return}
@@ -396,7 +413,7 @@ if(/(دين|ديون|مديون|مستحقات|سداد|سدّد|سدد)/.test(n
 if(/(اخبار|الاخبار|خبر)/.test(n)){busy=true;try{say(await newsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(مباريات|المباريات|الدوري|كرة القدم|كره القدم|نتائج المباريات)/.test(n)){busy=true;try{say(await sportsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(ابحث|فتش).*(دليل|خدمه|خدمات|ورشه|مستشفى|صيدليه|مطعم)/.test(n)){busy=true;try{say(await serviceSearch(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
-if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|كم تبعد|خريطه).*/.test(n)){busy=true;try{say(await mapCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|كم تبعد|خريطه).*/.test(n)){busy=true;try{const result=await mapCommand(n);say(result||'تم فتح خريطة شرف.')}catch(e){say('تعذر تنفيذ طلب الخريطة: '+(e?.message||'خطأ غير معروف'))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(احسب|كم يساوي|ما ناتج)/.test(n)){busy=true;try{say(await calculatorCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(حل|اشرح|جاوب).*(معادله|مساله|سؤال|رياضيات|فيزياء|كيمياء)/.test(n)){busy=true;try{say(await educationCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|ثمن)|^(سعر|ثمن|اسعار)\b/.test(n)){busy=true;try{say(await prices(n))}finally{busy=false;if(active&&hands)restartLater(600)}return}

@@ -39,11 +39,11 @@ $('debtSearch')?.addEventListener('input',render);$('debtFilter')?.addEventListe
 $('debtRecords')?.addEventListener('click',e=>{const del=e.target.closest('[data-debt-delete]'),pay=e.target.closest('[data-debt-pay]');if(del){const x=debts.find(z=>z.id===del.dataset.debtDelete);if(!x)return;if(!confirm('تأكيد حذف دين '+x.name+' بقيمة '+fmt(x.amount-x.paid,x.currency)+'؟'))return;debts=debts.filter(z=>z.id!==x.id);write(debts);render();status('تم حذف السجل.')}if(pay){const x=debts.find(z=>z.id===pay.dataset.debtPay);if(!x)return;const raw=prompt('أدخل قيمة الدفعة بعملة '+x.currency+'. المتبقي '+fmt(x.amount-x.paid,x.currency));if(raw===null)return;const n=Number(raw.replace(',','.'));if(!Number.isFinite(n)||n<=0)return alert('أدخل مبلغاً صحيحاً.');x.paid=Math.min(x.amount,x.paid+n);write(debts);render();status(x.amount===x.paid?'تم تسديد الدين بالكامل.':'تم تسجيل الدفعة الجزئية.');}});
 window.sharafDebtVoiceCommand=async function(q){
  const raw=String(q||'').trim();
- const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\\p{L}\\p{N}\\s.,]/gu,' ').replace(/\\s+/g,' ').trim();
+ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s.,]/gu,' ').replace(/\s+/g,' ').trim();
  const n=norm(raw);
  const open=debts.filter(x=>!x.deleted&&x.amount>x.paid);
  const parsePerson=(pattern)=>{const m=raw.match(pattern);return m?.[1]?.trim().replace(/[،,.]+$/,'').trim()||''};
- const findPerson=()=>parsePerson(/(?:على|لدى|باسم|اسم|اسمه)\\s+([\\p{L}][\\p{L}\\s-]{0,35}?)(?=\\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد|يسدد|يوم|غدا|غداً|بالدولار|بالليرة)|$)/u)||parsePerson(/دين\\s+([\\p{L}][\\p{L}\\s-]{0,35}?)(?=\\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد)|$)/u);
+ const findPerson=()=>{const m=n.match(/(?:على|لدى|باسم|اسم|اسمه)\s+(.+?)(?=\s+(?:بمبلغ|بقيمة|بقيمه|مبلغ|قدر|موعد|يسدد|يوم|غدا|غدا|بالدولار|بالليرة)|\s+\d|$)/);return m?.[1]?.trim()||'';};
  const wordValues={'واحد':1,'واحدة':1,'اثنان':2,'اثنين':2,'ثلاثة':3,'ثلاث':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'ثمانية':8,'تسعة':9,'عشرة':10,'عشرين':20,'ثلاثين':30,'اربعين':40,'أربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'مئة':100,'مائة':100,'مئتين':200,'مائتين':200,'ثلاثمئة':300,'أربعمئة':400,'خمسمئة':500,'ستمئة':600,'سبعمئة':700,'ثمانمئة':800,'تسعمئة':900};
  const amountMatch=raw.match(/([0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)?\s*(?:مليون|ملايين|الف|الاف|آلاف|ألف)?)/);
  const wordAmount=(()=>{const s=n.replace(/(سجل|سجّل|لي|دين|على|علي|لدى|بمبلغ|بقيمة|مبلغ|قدر|مقدار|ليرة|سورية|سوري|ليره)/g,' ').replace(/\s+/g,' ').trim();const m=s.match(/(?:واحد|واحدة|اثنان|اثنين|ثلاثة|ثلاث|اربعة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة|عشرين|ثلاثين|اربعين|أربعين|خمسين|ستين|سبعين|ثمانين|تسعين|مئة|مائة|مئتين|مائتين|ثلاثمئة|أربعمئة|خمسمئة|ستمئة|سبعمئة|ثمانمئة|تسعمئة|ألف|الف|الاف|آلاف|مليون|ملايين)(?:\s+و?\s*)+/);if(!m)return 0;let total=0,part=0;for(const t of m[0].trim().split(/\s+/)){if(['ألف','الف','الاف','آلاف'].includes(t)){total+=(part||1)*1000;part=0}else if(['مليون','ملايين'].includes(t)){total+=(part||1)*1000000;part=0}else part+=wordValues[t]||0}return total+part})();
@@ -55,7 +55,7 @@ window.sharafDebtVoiceCommand=async function(q){
   return selected.length?selected.slice(0,15).map(x=>x.name+'، المتبقي '+fmt(x.amount-x.paid,x.currency)+(x.dueDate?'، موعد السداد '+x.dueDate:'')).join('؛ '):'لا توجد ديون مفتوحة'+(person?' باسم '+person:'')+'.';
  }
  if(/(احذف|امسح|الغ).*(دين|ديون|سجل)/.test(n)){
-  const who=person||parsePerson(/(?:دين|سجل)\\s+(?:على\\s+)?([\\p{L}][\\p{L}\\s-]{0,35})$/u);
+  const who=person||parsePerson(/(?:دين|سجل)\s+(?:على\s+)?([\p{L}][\p{L}\s-]{0,35})$/u);
   if(!who)return 'اذكر اسم الشخص، مثلاً: احذف دين أحمد.';
   await window.showSharafPanel?.('debts');
   const found=debts.filter(x=>norm(x.name)===norm(who)&&x.amount>x.paid);
