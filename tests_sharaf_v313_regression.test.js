@@ -9,7 +9,7 @@ const engineSource = fs.readFileSync(path.join(root, 'sharaf-research-engine-v30
 const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v325.js'), 'utf8');
 const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-v321.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
-const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v232.js'), 'utf8');
+const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v322.js'), 'utf8');
 const context = {
   window: { SharafUnifiedAssistant: { handle: async () => null } },
@@ -58,7 +58,7 @@ for (const [phrase, expected] of [['دين علي','owedTo'],['دين على أ�
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
 assert.ok(html.includes('sharaf-debts-v325.js?v=325') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v325 debt and v321 reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(serviceWorker.includes('sharaf-platform-v328-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v325 cache includes the display cleaner');
+assert.ok(serviceWorker.includes('sharaf-platform-v329-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v325 cache includes the display cleaner');
 assert.ok(html.includes('sharaf-display-clean-v322.js?v=322'), 'reader display cleaner is loaded');
 assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
@@ -76,7 +76,7 @@ console.log('Sharaf v326 regression checks passed: Arabic debt direction, source
 assert.ok(debtSource.includes('دين\\s+(?:علي|على)\\s+'), 'voice debt parser captures person after دين على');
 assert.ok(html.includes('sharaf-matches-tv-v325.css?v=325') && html.includes('sharaf-debts-v325.js?v=325'), 'v325 CSS and debt parser are loaded');
 assert.ok(html.includes("await window.showSharafPanel('television')") && html.includes('requestAnimationFrame(()=>requestAnimationFrame(resolve))'), 'match handoff opens TV before dispatching channel search');
-assert.ok(tvSource.includes("root.dataset.dramaliveV231='1'") && tvSource.includes('window.addEventListener(\'sharaf:find-match-channels\''), 'early TV handoff listener exists');
+assert.ok(tvSource.includes("root.dataset.dramaliveV232='1'") && tvSource.includes('window.addEventListener(\'sharaf:find-match-channels\''), 'early TV handoff listener exists');
 
 const findPersonMatch = debtSource.match(/const findPerson=\(\)=>\{[^\n]+\}/);
 assert.ok(findPersonMatch, 'voice debt person parser exists');
@@ -90,6 +90,10 @@ console.log('Additional v326 mobile layout, debt-name extraction and TV event-or
 const matchesScrollCss = fs.readFileSync(path.join(root, 'sharaf-matches-scroll-v328.css'), 'utf8');
 assert.ok(html.includes('sharaf-matches-scroll-v328.css?v=328'), 'v328 Matches scroll override is loaded');
 assert.ok(matchesScrollCss.includes('#matches #matchList') && matchesScrollCss.includes('overflow:visible!important') && matchesScrollCss.includes('padding-bottom:calc(128px'), 'Matches cards can scroll fully above the fixed bottom navigation');
-assert.ok(tvSource.includes('Search every saved/imported M3U playlist') && tvSource.includes('sourceList'), 'match handoff searches imported M3U playlist entries as well as sports-tagged channels');
-assert.ok(serviceWorker.includes('sharaf-matches-scroll-v328.css?v=328') && serviceWorker.includes('sharaf-tv-dramalive-v232.js?v=328'), 'v328 scrolling and TV handoff fixes are cached for offline startup');
+assert.ok(tvSource.includes('Match against active channels, every saved/imported M3U playlist') && tvSource.includes('sourceList'), 'match handoff searches imported M3U playlist entries as well as sports-tagged channels');
+assert.ok(serviceWorker.includes('sharaf-matches-scroll-v328.css?v=328') && serviceWorker.includes('sharaf-tv-dramalive-v233.js?v=329'), 'v328 scrolling and TV handoff fixes are cached for offline startup');
 console.log('Sharaf v328 regression checks passed: Matches vertical scrolling, bottom navigation clearance, and expanded M3U channel matching.');
+
+assert.ok(tvSource.includes("'tod':/(^|\\s)tod($|\\s)|be\\s*in|bein|بي\\s*ان|بين\\s*سبورت/i"), 'TOD provider searches matching beIN channel names in M3U playlists');
+assert.ok(tvSource.includes('const sportsRx=/(sport|sports|football|soccer|match|bein|\\bssc\\b|\\bsky\\b') , 'sports provider regex uses word boundaries correctly');
+console.log('Sharaf v329 provider matching regression checks passed.');
