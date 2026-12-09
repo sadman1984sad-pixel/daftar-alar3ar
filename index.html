@@ -6031,7 +6031,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   'حمص':{lat:34.7324,lon:36.7137,name:'حمص، سوريا'},'حمص في سوريا':{lat:34.7324,lon:36.7137,name:'حمص، سوريا'},'دمشق':{lat:33.5138,lon:36.2765,name:'دمشق، سوريا'},'دمشق في سوريا':{lat:33.5138,lon:36.2765,name:'دمشق، سوريا'},
   'لندن':{lat:51.5074,lon:-0.1278,name:'لندن، المملكة المتحدة'},'باريس':{lat:48.8566,lon:2.3522,name:'باريس، فرنسا'},'واشنطن':{lat:38.9072,lon:-77.0369,name:'واشنطن العاصمة، الولايات المتحدة'},'موسكو':{lat:55.7558,lon:37.6173,name:'موسكو، روسيا'}
  };
- if(fixed[key])return {...fixed[key],countryLevel:true};
+ if(fixed[key])return {...fixed[key],countryLevel:!['حمص','حمص في سوريا','دمشق','دمشق في سوريا','لندن','باريس','واشنطن','موسكو'].includes(key)};
  const now=Date.now(),pause=Math.max(0,1100-(now-lastGeocodeAt));if(pause)await new Promise(r=>setTimeout(r,pause));lastGeocodeAt=Date.now();
  const u='https://photon.komoot.io/api/?limit=15&lang=en&q='+encodeURIComponent(raw);
  const response=await fetch(u,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('خدمة البحث الجغرافي غير متاحة حالياً. حاول مرة أخرى.');
