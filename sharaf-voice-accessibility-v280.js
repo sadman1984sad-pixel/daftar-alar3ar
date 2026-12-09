@@ -188,11 +188,11 @@ input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));await wa
 return ($('services')?.innerText||'تم البحث في دليل الخدمات.').replace(/\s+/g,' ').slice(0,700);
 }
 async function mapCommand(q){
-await go('sharafmap');const m=q.match(/(?:الى|إلى|نحو)\s+(.+)$/),destination=m?.[1]?.replace(/(من فضلك|لو سمحت)/g,'').trim();
-if(!destination)return 'فتحت خريطة شرف. قل: ارسم طريقاً إلى دمشق أو اسم المدينة المطلوبة.';
-const dest=$('sharafMapDestination');if(!dest)return 'أداة الوجهة غير جاهزة.';
-dest.value=destination;dest.dispatchEvent(new Event('input',{bubbles:true}));$('sharafBuildRoute')?.click();await wait(1000);
-return ($('sharafmap')?.innerText||'أرسلت طلب رسم المسار.').replace(/\s+/g,' ').slice(0,700);
+await go('sharafmap');const pair=q.match(/بين\\s+(?:مدينة\\s+)?(.+?)\\s+و\\s+(?:مدينة\\s+)?(.+)$/),origin=$('sharafMapOrigin'),dest=$('sharafMapDestination');
+if(pair&&origin&&dest){origin.value=pair[1].replace(/\\s+في\\s+سوريا/g,'').trim()+', سوريا';dest.value=pair[2].replace(/\\s+في\\s+سوريا/g,'').trim()+', سوريا';}
+else{const m=q.match(/(?:الى|إلى|نحو)\\s+(.+)$/),destination=m?.[1]?.replace(/(من فضلك|لو سمحت)/g,'').trim();if(!destination)return 'فتحت خريطة شرف. قل: أعطني المسافة بين حمص ودمشق.';if(!dest)return 'أداة الوجهة غير جاهزة.';dest.value=destination;}
+origin?.dispatchEvent(new Event('input',{bubbles:true}));dest?.dispatchEvent(new Event('input',{bubbles:true}));$('sharafBuildRoute')?.click();await wait(1800);
+return ($('sharafmap')?.innerText||'تم فتح الخريطة وطلب حساب المسار.').replace(/\\s+/g,' ').slice(0,700);
 }
 async function calculatorCommand(q){
 await go('calc');const expr=q.replace(/(احسب لي|احسب|كم يساوي|ما ناتج|يساوي|الحاسبة|من فضلك)/g,' ').replace(/زائد/g,'+').replace(/ناقص/g,'-').replace(/ضرب|مضروب في/g,'*').replace(/قسمة على|مقسوم على/g,'/').replace(/\s+/g,' ').trim();
@@ -382,6 +382,7 @@ if(/(ابحث|فتش).*(قناه|قناة)/.test(n)){busy=true;try{say(await fin
 if(/(اقرأ|اقرا|اقرئ).*(الصفحه|الصفحة|القسم|المحتوى)/.test(n)){say(await readCurrentSection());return}
 if(/(الغ الكتم|الغاء الكتم)/.test(n)){muted=false;say('تم إلغاء كتم الصوت.');return}
 if(/(كتم الصوت|اوقف الصوت|الغ الصوت)/.test(n)){muted=true;speechSynthesis?.cancel();show(raw,'تم كتم الرد الصوتي.');return}
+if(/(سجل|سجّل|اضف|أضف|ضيف|دين على|اعرض ديوني|اعرض الديون|كم ديوني|احذف دين|امسح دين|مستحقات)/.test(n)&&typeof window.sharafDebtVoiceCommand==='function'){busy=true;try{say(await window.sharafDebtVoiceCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي|اقرأ|اعرض).*(سعر|اسعار|صرف|دولار|ذهب|فضه|فضة|ليره|بنزين|مازوت|ديزل|غاز|محروقات)|^(سعر|ثمن|اسعار|صرف)\b/.test(n)&&/(دولار|صرف|ليره|ذهب|فضه|فضة|اونصه|اونصة|سوري|بنزين|مازوت|ديزل|غاز|محروقات)/.test(n)){busy=true;try{say(await ratesCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اقرأ|اقرا|اعرض|ما هي|ما عندي|شو عندي).*(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات)|^(التنبيهات|الاشعارات)$/.test(n)){busy=true;try{say(await notificationsCommand())}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(القناه التاليه|القناة التالية|القناه اللي بعدها|القناة اللي بعدها)/.test(n)&&$('stv2-next')){$('stv2-next').click();say('انتقلت إلى القناة التالية.');return}
@@ -395,7 +396,7 @@ if(/(دين|ديون|مديون|مستحقات|سداد|سدّد|سدد)/.test(n
 if(/(اخبار|الاخبار|خبر)/.test(n)){busy=true;try{say(await newsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(مباريات|المباريات|الدوري|كرة القدم|كره القدم|نتائج المباريات)/.test(n)){busy=true;try{say(await sportsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(ابحث|فتش).*(دليل|خدمه|خدمات|ورشه|مستشفى|صيدليه|مطعم)/.test(n)){busy=true;try{say(await serviceSearch(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
-if(/(ارسم طريق|طريق الى|المسافه الى|خريطه).*/.test(n)){busy=true;try{say(await mapCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(ارسم طريق|طريق الى|المسافه الى|المسافه بين|المسافة بين|كم تبعد|خريطه).*/.test(n)){busy=true;try{say(await mapCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(احسب|كم يساوي|ما ناتج)/.test(n)){busy=true;try{say(await calculatorCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(حل|اشرح|جاوب).*(معادله|مساله|سؤال|رياضيات|فيزياء|كيمياء)/.test(n)){busy=true;try{say(await educationCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|ثمن)|^(سعر|ثمن|اسعار)\b/.test(n)){busy=true;try{say(await prices(n))}finally{busy=false;if(active&&hands)restartLater(600)}return}
