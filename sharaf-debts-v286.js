@@ -32,8 +32,8 @@ async function checkReminders(){const now=new Date(),date=today(),time=String(no
  }
  if(changed)write(debts);
 }
-$('addDebt')?.addEventListener('click',()=>{const name=$('debtName').value.trim(),amount=Number($('debtAmount').value);if(!name||!Number.isFinite(amount)||amount<=0)return status('أدخل اسم الشخص والمبلغ أولاً.');
- const msg=addDebt({name,amount,currency:$('debtCurrency').value,type:$('debtType').value,date:$('debtDate').value||today(),dueDate:$('debtDueDate').value,dueTime:$('debtDueTime').value,reminder:$('debtReminder').value,note:$('debtNote').value.trim()});status(msg);if(msg.startsWith('تم')){['debtName','debtAmount','debtDueDate','debtNote'].forEach(id=>$(id).value='');$('debtDate').value=today();}});
+$('addDebt')?.addEventListener('click',async()=>{const name=$('debtName').value.trim(),amount=Number($('debtAmount').value);if(!name||!Number.isFinite(amount)||amount<=0)return status('أدخل اسم الشخص والمبلغ أولاً.');
+ const msg=await window.sharafDebtConfirmAdd({name,amount,currency:$('debtCurrency').value,type:$('debtType').value,date:$('debtDate').value||today(),dueDate:$('debtDueDate').value,dueTime:$('debtDueTime').value,reminder:$('debtReminder').value,note:$('debtNote').value.trim(),source:'manual'});status(msg);if(msg.startsWith('تم تسجيل')){['debtName','debtAmount','debtDueDate','debtNote'].forEach(id=>$(id).value='');$('debtDate').value=today();}});
 $('debtEnableNotifications')?.addEventListener('click',async()=>{if(!('Notification'in window))return status('المتصفح لا يدعم إشعارات النظام.');const p=await Notification.requestPermission();status(p==='granted'?'تم السماح بالإشعارات. ستظهر التذكيرات عند تشغيل المنصة، وقد يقيّد أندرويد عملها بعد إغلاقها.':'لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات الموقع في المتصفح.')});
 $('debtSearch')?.addEventListener('input',render);$('debtFilter')?.addEventListener('change',render);
 $('debtRecords')?.addEventListener('click',e=>{const del=e.target.closest('[data-debt-delete]'),pay=e.target.closest('[data-debt-pay]');if(del){const x=debts.find(z=>z.id===del.dataset.debtDelete);if(!x)return;if(!confirm('تأكيد حذف دين '+x.name+' بقيمة '+fmt(x.amount-x.paid,x.currency)+'؟'))return;debts=debts.filter(z=>z.id!==x.id);write(debts);render();status('تم حذف السجل.')}if(pay){const x=debts.find(z=>z.id===pay.dataset.debtPay);if(!x)return;const raw=prompt('أدخل قيمة الدفعة بعملة '+x.currency+'. المتبقي '+fmt(x.amount-x.paid,x.currency));if(raw===null)return;const n=Number(raw.replace(',','.'));if(!Number.isFinite(n)||n<=0)return alert('أدخل مبلغاً صحيحاً.');x.paid=Math.min(x.amount,x.paid+n);write(debts);render();status(x.amount===x.paid?'تم تسديد الدين بالكامل.':'تم تسجيل الدفعة الجزئية.');}});
@@ -68,10 +68,38 @@ window.sharafDebtVoiceCommand=async function(q){
   let amount=amountMatch?toNumber(amountMatch[1].replace(/مليون|ملايين|الف|الاف|آلاف|ألف/g,'')):wordAmount;if(amountMatch&&/مليون|ملايين/.test(amountMatch[1]))amount*=1e6;else if(amountMatch&&/الف|الاف|آلاف|ألف/.test(amountMatch[1]))amount*=1e3;
   const currency=/دولار|امريكي/.test(n)?'USD':/يورو/.test(n)?'EUR':/ريال سعودي/.test(n)?'SAR':/تركي/.test(n)?'TRY':/درهم/.test(n)?'AED':/لبناني/.test(n)?'LBP':/دينار اردني/.test(n)?'JOD':'SYP';
   await window.showSharafPanel?.('debts');
-  return addDebt({name:person,amount,currency,type:/(علي|انا مدين)/.test(n)?'owedBy':'owedTo',dueDate:'',reminder:'none'});
+  return await window.sharafDebtConfirmAdd({name:person,amount,currency,type:/(علي|انا مدين)/.test(n)?'owedBy':'owedTo',dueDate:'',reminder:'none',source:'voice'});
  }
  if(/(موعد|متى).*(سداد|دين)/.test(n)){await window.showSharafPanel?.('debts');return open.filter(x=>!person||norm(x.name).includes(norm(person))).map(x=>x.name+' موعده '+(x.dueDate||'غير محدد')).join('؛ ')||'لا توجد مواعيد مسجلة.';}
  return null;
+};
+
+
+window.sharafDebtConfirmAdd=async function(data){
+ const item={...data,name:String(data?.name||'').trim()};
+ if(!item.name||!(Number(item.amount)>0))return 'أحتاج اسم الشخص ومبلغاً صحيحاً لتسجيل الدين.';
+ await window.showSharafPanel?.('debts');
+ return await new Promise(resolve=>{
+  const old=document.getElementById('sharafDebtAddConfirm');if(old)old.remove();
+  const dialog=document.createElement('div');dialog.id='sharafDebtAddConfirm';
+  dialog.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.76);overflow-y:auto';
+  const card=document.createElement('section');card.setAttribute('role','alertdialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','sharafDebtAddTitle');
+  card.style.cssText='width:min(440px,100%);max-height:92vh;overflow:auto;background:#092640;color:#fff;border:1px solid #65d8f2;border-radius:16px;padding:20px;box-shadow:0 18px 60px #0009;text-align:right;font-family:inherit';
+  const title=document.createElement('h2');title.id='sharafDebtAddTitle';title.textContent='مراجعة بيانات الدين قبل التسجيل';title.style.cssText='font-size:20px;margin:0 0 8px;text-align:center';
+  const hint=document.createElement('p');hint.textContent='تحقق من الاسم كما سمعه المساعد. يمكنك تصحيحه قبل الحفظ.';hint.style.cssText='line-height:1.7;margin:0 0 12px;text-align:center;color:#ccebf5';
+  const nameLabel=document.createElement('label');nameLabel.textContent='اسم الشخص';nameLabel.style.cssText='display:block;margin:10px 0 6px;font-weight:700';
+  const nameInput=document.createElement('input');nameInput.type='text';nameInput.value=item.name;nameInput.autocomplete='off';nameInput.setAttribute('aria-label','اسم الشخص لتسجيل الدين');nameInput.style.cssText='box-sizing:border-box;width:100%;padding:12px;border:1px solid #78cce5;border-radius:9px;background:#fff;color:#102536;font:inherit;font-size:17px;direction:rtl';
+  const details=document.createElement('p');details.textContent='المبلغ: '+fmt(item.amount,item.currency||'SYP')+' · '+(item.type==='owedBy'?'دين عليّ':'دين لي')+(item.dueDate?' · موعد السداد: '+item.dueDate:'');details.style.cssText='line-height:1.9;margin:12px 0;padding:10px;background:#123b57;border-radius:9px';
+  const note=document.createElement('p');note.textContent=item.note?'ملاحظات: '+item.note:'لا توجد ملاحظات إضافية.';note.style.cssText='line-height:1.7;margin:0 0 14px;color:#d7eaf2;overflow-wrap:anywhere';
+  const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap';
+  const yes=document.createElement('button');yes.type='button';yes.textContent='تأكيد وإضافة الدين';yes.style.cssText='background:#087b62;color:white;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer';
+  const no=document.createElement('button');no.type='button';no.textContent='إلغاء';no.style.cssText='background:#174d70;color:white;border:1px solid #78cce5;border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer';
+  const finish=result=>{dialog.remove();resolve(result)};
+  yes.addEventListener('click',()=>{const corrected=nameInput.value.trim();if(!corrected){nameInput.focus();nameInput.style.borderColor='#ff8585';return}const result=addDebt({...item,name:corrected});if(result.startsWith('تم تسجيل'))status(result);finish(result);});
+  no.addEventListener('click',()=>finish('تم إلغاء تسجيل الدين. لم يُحفظ أي سجل.'));
+  nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();yes.click()}if(e.key==='Escape')no.click()});
+  actions.append(yes,no);card.append(title,hint,nameLabel,nameInput,details,note,actions);dialog.append(card);document.body.append(dialog);nameInput.focus();nameInput.select();
+ });
 };
 
 window.sharafDebtConfirmDelete=async function(q){
