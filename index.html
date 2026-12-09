@@ -5635,7 +5635,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   const alreadyCovered=new Set(['العصر العباسي وحركة العلوم والترجمة','الإمبراطورية المغولية: أكبر إمبراطورية برية متصلة','الدولة العثمانية: من إمارة حدودية إلى إمبراطورية متعددة القارات','العبور الأطلسي والاستعمار والتبادل الكولومبي','الثورة الصناعية وتحول الاقتصاد والمجتمع','الثورة الفرنسية ونهاية النظام الملكي القديم','الحرب العالمية الأولى وسقوط إمبراطوريات','الحرب العالمية الثانية والهولوكوست وإعادة تشكيل العالم']);
  events.push(...expanded.filter(x=>!alreadyCovered.has(x.title)&&!events.some(y=>y.title===x.title)));
 
- events.sort((a,b)=>a.sort-b.sort);
+ events.sort((a,b)=>a.sort-b.sort);window.SharafHistoryEvents=events;
  const root=document.getElementById('historyTimeline'),search=document.getElementById('historySearch'),era=document.getElementById('historyEra'),region=document.getElementById('historyRegion'),count=document.getElementById('historyCount');if(!root)return;
  const labels={prehistory:'ما قبل التاريخ',ancient:'العصور القديمة',classical:'العصور الكلاسيكية',medieval:'العصور الوسطى',earlymodern:'العصر الحديث المبكر',modern:'العصر الحديث',contemporary:'التاريخ المعاصر'};
  const fields=[['geo','الجغرافيا وتغير الحدود'],['rulers','الشعوب والحكام'],['conflict','الحروب والتحولات السياسية'],['heroes','الشخصيات والأبطال'],['economy','الاقتصاد والمعيشة'],['culture','الثقافة والمجتمع'],['knowledge','العلوم والمعرفة']];
@@ -6325,6 +6325,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-smart-services-v255.js?v=255" defer></script>
 <script src="./sharaf-unified-assistant-v300.js?v=300" defer></script>
 <script src="./sharaf-conversation-layer-v299.js?v=299" defer></script>
+<script src="./sharaf-knowledge-v301.js?v=301" defer></script>
 <script src="./sharaf-voice-accessibility-v300.js?v=300" defer></script>
 <script src="./sharaf-voice-position-v279.js?v=279" defer></script>
 </body>
