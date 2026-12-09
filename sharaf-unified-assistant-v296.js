@@ -53,8 +53,8 @@ async function handle(q,ctx){
  if(/(شغل|شغّل|افتح).*(قناه|قناة|التلفزيون|التلفاز)/.test(n)&&ctx.televisionCommand)return ctx.televisionCommand(q);
  if(/(ابحث|فتش).*(قناه|قناة)/.test(n)&&ctx.findTelevisionChannel)return ctx.findTelevisionChannel(q);
  if(/(سعر|ثمن|اسعار|الاسعار|كم سعر|اعطني سعر|اعطيني سعر|بكم|تكلفه|تكلفة)/.test(n)){
-   if(ctx.quickMaterialPrice){const hit=await ctx.quickMaterialPrice(q);if(hit)return hit;}
    if(ctx.priceCommand)return ctx.priceCommand(q);
+   if(ctx.quickMaterialPrice){const hit=await ctx.quickMaterialPrice(q);if(hit)return hit;}
  }
  // A bare material name is a valid price-search request (e.g. "سكر").
  if(n.split(' ').length<=3&&!/(افتح|شغل|شغ ل|اذهب|انتقل|طقس|اخبار|مباريات|الراديو|التلفزيون|قناة|احسب|دين|خريطه|المسافه|المسافة|مرحبا|السلام|مساعده)/.test(n)&&ctx.quickMaterialPrice){
