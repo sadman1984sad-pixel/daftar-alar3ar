@@ -768,7 +768,7 @@ function sharafHandleMatchChannelSearch(detail){
  const all=[...channels,...allKnownChannels(),...satelliteGuide,...globalCatalog],seen=new Set();
  const unique=all.filter(c=>c&&c.url&&!seen.has(c.url)&&seen.add(c.url));
  const sportsRx=/(sport|sports|football|soccer|match|bein|\bssc\b|\bsky\b|tnt|eurosport|dazn|espn|abu dhabi|dubai sport|on time|الكأس|الرياضية|رياضة|سبورت|بي\s*ان|بين\s*سبورت|أبوظبي|دبي)/i;
- const candidates=unique.filter(c=>sportsRx.test([c.name,c.group,c.language].join(' ')));
+ const candidates=unique.filter(c=>sportsRx.test([c.name,c.group,c.language,c.provider].join(' ')));
  const langRank=c=>{const x=String(c.language||'').toLowerCase(),n=String(c.name||'');return /arab|ara|العربية|عربي/i.test(x+' '+n)?0:/english|eng|الإنجليزية|انجليزي/i.test(x+' '+n)?1:2};
  const alias=Object.entries(aliases).find(([key])=>provider===normalize(key));
  const rx=alias?.[1]||null;
