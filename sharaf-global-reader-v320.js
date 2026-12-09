@@ -13,7 +13,7 @@ function repair(overlay){
  if(content)content.classList.add('sharaf-scroll-content');
  document.body.classList.add('sharaf-reader-open');
 }
-function scan(){document.querySelectorAll(rootSel).forEach(repair);if(!document.querySelector(rootSel+':not([hidden])'))document.body.classList.remove('sharaf-reader-open');}
+function scan(){document.querySelectorAll(rootSel).forEach(repair);const active=[...document.querySelectorAll(rootSel)].some(el=>!el.closest('[hidden],[aria-hidden="true"]')&&getComputedStyle(el).display!=='none');if(!active)document.body.classList.remove('sharaf-reader-open');}
 setHeight();window.addEventListener('resize',()=>{setHeight();scan();},{passive:true});window.visualViewport?.addEventListener('resize',()=>{setHeight();scan();},{passive:true});
 const observer=new MutationObserver(records=>{for(const r of records){if(r.type==='childList'){for(const n of r.addedNodes){if(n.nodeType===1){if(n.matches?.(rootSel))repair(n);n.querySelectorAll?.(rootSel).forEach(repair);}}}else if(r.target.nodeType===1)repair(r.target);}scan();});
 observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-hidden','class']});
