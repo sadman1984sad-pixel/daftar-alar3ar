@@ -39,6 +39,14 @@ async function handle(q,ctx){window.__sharafAssistantTurnId=(window.__sharafAssi
  // v304: route explicit platform commands before generic knowledge lookup.
  if(/^(?:افتح|ادخل|انتقل|اذهب).*?(?:قسم\s*)?(?:راديو شرف|الراديو|راديو)$/u.test(n)||(/راديو/.test(n)&&/(افتح|ادخل|انتقل|اذهب)/.test(n))){const ok=await ctx.go('radio',false);const msg=ok?'فتحت قسم راديو شرف.':'تعذر فتح قسم راديو شرف حالياً.';ctx.showQuickResult?.(msg);save('media',raw,msg,'radio');return msg;}
  if(/(المسافه بين|المسافة بين|المسافه من|المسافة من|كم تبعد|كم المسافه|كم المسافة|ارسم طريق|طريق الى|خريطه|خريطة|احسب.*من.*(?:الى|إلى))/.test(n)&&ctx.mapCommand){const r=await ctx.mapCommand(raw);if(r)save('map',raw,r,'sharafmap');return r||'فتحت خريطة شرف.';}
+ // v314: route exact country names before the generic bare-material price fallback.
+ const directCountry=findCountry(raw);
+ if(directCountry && N(directCountry.ar)===n){
+   const profile=await countryProfile(raw,ctx,requestId);
+   if(profile){save('country',raw,profile);return profile;}
+   const msg='تعذر تحميل موسوعة '+directCountry.ar+' حالياً. تحقق من الاتصال وحاول مجدداً.';
+   ctx.showQuickResult?.(msg);return msg;
+ }
  const excludedPriceTopic=/(قصة|قصه|نبي|النبي|تاريخ|حدث|احداث|معلومات|دوله|دولة|بلد|ميسي|رونالدو|لاعب|فريق|نادي|منتخب|عاصمة|عاصمه|مسافه|المسافه|المسافة|خريطه|خريطة|دين|ديون|راديو|قناه|قناة|طقس|اخبار|مباريات)/.test(n);
  const explicitPrice=/(كم سعر|ما سعر|سعر|ثمن|بكم)/.test(n);
  const shortVerbMaterial=/^(?:اعطني|اعطيني|اريد|بدي)\s+[\p{L}]{2,18}(?:\s+[\p{L}]{2,18}){0,2}$/u.test(n)&&!excludedPriceTopic;
