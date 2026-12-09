@@ -2,7 +2,7 @@
 (()=>{'use strict';
 if(window.__sharafUnifiedAssistantV295)return;window.__sharafUnifiedAssistantV295=true;
 const $=id=>document.getElementById(id),norm=s=>String(s||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const cleanQuery=q=>norm(q).replace(/^(يا )?(مساعد شرف|يا شرف|شرف) /,'').replace(/^(اعطني|اعطيني|اعطني لي|اريد|بدي|ما هي|ما هو|ابحث عن|ابحث|فتش عن|فتش|ما قصة|قصة|احكي لي قصة|حدثني عن|حدثني|احكي لي|من هو|من هي) /,'').replace(/(من فضلك|لو سمحت|في المنصة|في كل المنصة)$/,'').trim();
+const cleanQuery=q=>norm(q).replace(/^(يا )?(مساعد شرف|يا شرف|شرف) /,'').replace(/^(اعطني|اعطيني|اعطني لي|اريد|بدي|ما هي|ما هو|ابحث عن|ابحث|فتش عن|فتش|ما قصة|قصة|احكي لي قصة|حدثني عن|حدثني|احكي لي|من هو|من هي) /,'').replace(/^(النبي|الرسول|الشيخ|السيد) /,'').replace(/(من فضلك|لو سمحت|في المنصة|في كل المنصة)$/,'').trim();
 function matchingText(root,query){
  const q=norm(query),tokens=q.split(' ').filter(x=>x.length>1);if(!tokens.length)return [];
  const candidates=[...root.querySelectorAll('article,li,.history-event,.history-card,.religion-card,.religion-result,.culture-card,.card,[data-history-query]')],out=[];
