@@ -6145,11 +6145,11 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   "موسكو":{lat:55.7558,lon:37.6173,name:"موسكو، روسيا",countryLevel:false}
  };
  if(fixed[key])return {...fixed[key]};
- const stripCountry=s=>String(s||'').replace(/\\s*(?:في|،|,)\\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim();
- const localParts=raw.split(/\\s+(?:في|،|,)\\s+/).map(x=>x.trim()).filter(Boolean);
- const hasSyria=/سوريا|السوريه|الجمهوريه العربيه السوريه|\\bsyria\\b/i.test(raw);
- const adminHint=localParts.length>1?localParts[localParts.length-1].replace(/\\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim():'';
- const placeName=stripCountry(localParts[0]||raw).replace(/\\s+(?:في|،|,)\\s+.+$/,'').trim();
+ const stripCountry=s=>String(s||'').replace(/\s*(?:في|،|,)\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim();
+ const localParts=raw.split(/\s+(?:في|،|,)\s+/).map(x=>x.trim()).filter(Boolean);
+ const hasSyria=/سوريا|السوريه|الجمهوريه العربيه السوريه|\bsyria\b/i.test(raw);
+ const adminHint=localParts.length>1?localParts[localParts.length-1].replace(/\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim():'';
+ const placeName=stripCountry(localParts[0]||raw).replace(/\s+(?:في|،|,)\s+.+$/,'').trim();
  const syriaContext=hasSyria||!!adminHint||/^(القصير|تدمر|مشتى الحلو|معلولا)$/i.test(placeName);
  const queries=[raw];
  if(syriaContext){if(adminHint)queries.push(placeName+', '+adminHint+', Syria');queries.push(placeName+', Syria');if(!hasSyria)queries.push(raw+', Syria');}
@@ -6168,7 +6168,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
    if(features.some(x=>norm(x.place)===norm(placeName)&&(!syriaContext||/syria|سوريا/i.test(x.country))))break;
  }
  if(!features.length)throw new Error('لم نعثر على «'+raw+'». جرّب كتابة اسم القرية مع المحافظة ثم سوريا.');
- const cityKey=norm(placeName||raw),adminKey=norm(adminHint),countryKey=norm(stripCountry((raw.match(/(?:في|،|,)\\s*(.+)$/)||[])[1]||''));
+ const cityKey=norm(placeName||raw),adminKey=norm(adminHint),countryKey=norm(stripCountry((raw.match(/(?:في|،|,)\s*(.+)$/)||[])[1]||''));
  const scored=features.map(x=>{
    const names=[x.place,x.city,x.district].map(norm),country=norm(x.country),admin=norm(x.state+' '+x.district);
    const exact=names.includes(cityKey)||norm(x.name)===key,contains=names.some(n=>n.length>2&&(n.includes(cityKey)||cityKey.includes(n)));
