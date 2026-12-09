@@ -38,7 +38,7 @@ function show(item,results){let r=document.getElementById('sharafResearchV307');
  r.querySelector('#sr307Title').textContent=title(item);const b=r.querySelector('#sr307Body');b.replaceChildren();const n=document.createElement('p');n.className='sr307-note';n.textContent=note(item.kind);b.append(n);results.forEach((x,i)=>{const c=document.createElement('article');c.className='sr307-card';const h=document.createElement('h3');h.textContent=(i+1)+'. '+x.title+' ('+(x.lang==='ar'?'العربية':'English')+')';const p=document.createElement('p');p.textContent=x.text||x.snippet;const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح المصدر الأصلي';c.append(h,p,a);b.append(c);});r.hidden=false;document.body.style.overflow='hidden';}
 async function research(q,ctx,item){
  if(activeController)activeController.abort();
- const requestId=++activeRequest,controller=new AbortController();activeController=controller;
+ const requestId=++activeRequest,assistantTurn=window.__sharafAssistantTurnId||0,controller=new AbortController();activeController=controller;
  const timer=setTimeout(()=>controller.abort(),45000);
  try{
   let all=[];
@@ -56,15 +56,15 @@ async function research(q,ctx,item){
   }else{
    let ar=[],en=[];try{ar=await search(item.query,'ar',controller.signal);}catch(e){}if(ar.length<2)try{en=await search(item.query,'en',controller.signal);}catch(e){}all=[...ar,...en];
   }
-  if(requestId!==activeRequest||controller.signal.aborted)return 'تم استبدال نتيجة البحث بطلب أحدث.';
+  if(requestId!==activeRequest||assistantTurn!==(window.__sharafAssistantTurnId||0)||controller.signal.aborted)return 'تم استبدال نتيجة البحث بطلب أحدث.';
   const selected=all.slice(0,item.kind==='prophet'?5:item.kind==='country'?3:4),full=await extracts(selected,controller.signal);
-  if(requestId!==activeRequest||controller.signal.aborted)return 'تم استبدال نتيجة البحث بطلب أحدث.';
+  if(requestId!==activeRequest||assistantTurn!==(window.__sharafAssistantTurnId||0)||controller.signal.aborted)return 'تم استبدال نتيجة البحث بطلب أحدث.';
   const results=item.kind==='prophet'?[...full,...curatedSources(item.subject)]:(full.length?full:selected);
   if(!results.length){const msg='لم أجد نتائج موثوقة ومطابقة تماماً عن '+item.subject+'. لم أعرض نتائج لأشخاص أو موضوعات أخرى؛ جرّب إضافة الاسم أو سياقه.';ctx?.showQuickResult?.(msg);return msg;}
   show(item,results);last={query:item.query,subject:item.subject,kind:item.kind,at:Date.now()};
   const msg=item.kind==='prophet'?'جمعت لشرف '+item.subject+' مواد موسعة من مصادر موسوعية وقرآنية وتراثية، مع روابط مستقلة للتحقق والتوسع.':item.kind==='country'?'عرضت معلومات ومقالات تطابق دولة '+item.subject+' فقط، مع استبعاد نتائج الدول والشخصيات الأخرى.':'بحث شرف عن '+item.subject+' وعرض '+results.length+' مقالات موسوعية مع روابط مصادرها.';
   ctx?.showQuickResult?.(msg);return msg;
- }catch(e){if(requestId!==activeRequest)return 'تم استبدال نتيجة البحث بطلب أحدث.';const msg='تعذر الوصول إلى مصادر البحث حالياً. تحقق من الإنترنت وأعد المحاولة؛ لن أقدم معلومات غير متحقق منها.';ctx?.showQuickResult?.(msg);return msg;}
+ }catch(e){if(requestId!==activeRequest||assistantTurn!==(window.__sharafAssistantTurnId||0))return 'تم استبدال نتيجة البحث بطلب أحدث.';const msg='تعذر الوصول إلى مصادر البحث حالياً. تحقق من الإنترنت وأعد المحاولة؛ لن أقدم معلومات غير متحقق منها.';ctx?.showQuickResult?.(msg);return msg;}
  finally{clearTimeout(timer);if(requestId===activeRequest)activeController=null;}
 }
 const follow=q=>/^(تابع|اكمل|كمل|المزيد|تفاصيل اكثر|اشرح اكثر|توسع|ماذا بعد|وماذا بعد|زدني)$/.test(N(q));
