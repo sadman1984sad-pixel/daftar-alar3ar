@@ -147,13 +147,13 @@ async function playStation(s){
  a.addEventListener('error',()=>{$('radioNowPlaying').textContent='تعذر تشغيل '+(s.name||'المحطة')+'؛ قد يكون البث متوقفاً أو محجوباً في المتصفح أو منطقتك.';state.playing=null;$('radioStop').disabled=true;renderStations()},{once:true});
  try{await a.play()}catch(e){$('radioNowPlaying').textContent='لم يبدأ البث. جرّب محطة أخرى أو افتح موقع المحطة.';state.playing=null;$('radioStop').disabled=true;renderStations()}
 }
-function radioVoiceNorm(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim()}
+function radioVoiceNorm(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim()}
 async function sharafRadioVoicePlay(requestedName){
  const wanted=radioVoiceNorm(requestedName),tokens=wanted.split(' ').filter(x=>x.length>1),found=new Map();
  const key=s=>s&&(s.stationuuid||s.url_resolved||s.url||s.name);
  for(const s of [...(state.stations||[]),...(state.favorites||[])])if(key(s))found.set(key(s),s);
  const queries=[String(requestedName||'').trim()];
- if(/عبد\\s*الباسط|عبدالباسط|عبد\\s*الصمد/i.test(requestedName||''))queries.push('Abdelbaset Abdelsamad','Abdul Basit Quran','Abdussamad');
+ if(/عبد\s*الباسط|عبدالباسط|عبد\s*الصمد/i.test(requestedName||''))queries.push('Abdelbaset Abdelsamad','Abdul Basit Quran','Abdussamad');
  if(/فيروز/.test(requestedName||''))queries.push('Fairuz');
  if(/العربيه|العربية/.test(requestedName||''))queries.push('Radio Arabia');
  async function search(term){
