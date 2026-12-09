@@ -111,14 +111,14 @@ jobs:
             ['sharaf-debt-search-fix-v321.js', 'sv274QuickResult'],
             ['service-worker.js', 'sharaf-debt-search-fix-v321.js?v=321'],
             ['service-worker.js', 'sharaf-debts-v325.js?v=325'],
-            ['service-worker.js', 'sharaf-platform-v330-1'],
+            ['service-worker.js', 'sharaf-platform-v331-1'],
             ['index.html', 'sharaf-display-clean-v322.js?v=322'],
             ['service-worker.js', 'sharaf-display-clean-v322.js?v=322'],
             ['index.html', 'data-watch-provider="beIN SPORTS"'],
             ['sharaf-tv-dramalive-v233.js', 'const providerMatches=rx?candidates.filter'],
             ['sharaf-tv-dramalive-v233.js', 'sharafPlayMatchQueue(ranked,detail)'],
             ['index.html', 'sharaf-matches-tv-v325.css?v=325'],
-            ['service-worker.js', 'sharaf-platform-v330-1'],
+            ['service-worker.js', 'sharaf-platform-v331-1'],
             ['service-worker.js', 'sharaf-tv-dramalive-v233.js?v=329'],
             ['sharaf-section-loader-v250.js', 'sharaf-tv-dramalive-v233.js?v=329'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=318'],
@@ -206,13 +206,13 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          archive="dist/Sharaf-platform-v330-$(git rev-parse --short HEAD).zip"
+          archive="dist/Sharaf-platform-v331-$(git rev-parse --short HEAD).zip"
           mapfile -d '' files < <(find . -type f ! -path './.git/*' ! -path './dist/*' ! -name '*.zip' -print0)
           zip -qr "$archive" "${files[@]}"
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v330-${{ github.sha }}
+          name: Sharaf-platform-v331-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
