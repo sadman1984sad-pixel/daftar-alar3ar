@@ -43,10 +43,16 @@ jobs:
           grep -q 'sharaf-logo-refinement-v280.css?v=280' service-worker.js
           grep -q 'sharaf-founder-logo.png?v=280' index.html
           grep -q 'sharaf-founder-logo.png?v=280' service-worker.js
-          grep -q 'sharaf-platform-v286-1' service-worker.js
+          grep -q 'sharaf-platform-v288-1' service-worker.js
           grep -q 'sharaf-tv-official-catalog-v2' sharaf-tv-dramalive-v229.js
-          grep -q 'sharaf-voice-accessibility-v280.js?v=280' index.html
-          grep -q 'sharaf-voice-accessibility-v280.js?v=280' service-worker.js
+          grep -q 'sharaf-voice-accessibility-v280.js?v=291' index.html
+          grep -q 'sharaf-voice-accessibility-v280.js?v=291' service-worker.js
+          grep -q 'sharaf-debts-v286.js?v=290' index.html
+          grep -q 'sharaf-debts-v286.js?v=290' service-worker.js
+          grep -q 'sharaf-radio-borderless-v288.css?v=288' service-worker.js
+          grep -q 'sharafCalculateMapRoute' index.html
+          grep -q 'المسافة الجوية التقريبية المباشرة' index.html
+          grep -Eq 'كم المسافه|كم تبعد|المسافه الجويه' sharaf-voice-accessibility-v280.js
           grep -q 'sharaf-voice-position-v279.js?v=279' index.html
           grep -q 'sharaf-voice-position-v279.js?v=279' service-worker.js
           grep -q 'stv2-screenshot' sharaf-voice-accessibility-v280.js
@@ -85,6 +91,7 @@ jobs:
           test -s sharaf-smart-services-v255.js
           test -s sharaf-smart-services-v255.css
           test -s sharaf-voice-accessibility-v280.js
+          test -s sharaf-radio-borderless-v288.css
           test -s sharaf-logo-refinement-v280.css
           test -s sharaf-voice-position-v279.js
           test -s sharaf-radio-v239.js
@@ -107,11 +114,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v286-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v288-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v286-${{ github.sha }}
+          name: Sharaf-platform-v288-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
