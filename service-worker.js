@@ -1,9 +1,10 @@
 // v243: refresh borderless header styling and preserve the active weather and radio asset set.
-const CACHE = "sharaf-platform-v279-1";
+const CACHE = "sharaf-platform-v280-1";
 const CORE = [
   "./",
   "./index.html",
-  "./sharaf-voice-accessibility-v275.js?v=275",
+  "./sharaf-voice-accessibility-v280.js?v=280",
+  "./sharaf-logo-refinement-v280.css?v=280",
   "./sharaf-voice-position-v279.js?v=279",
   "./sharaf-section-loader-v249.js?v=249",
   "./sharaf-section-identities-v238.css?v=238",
