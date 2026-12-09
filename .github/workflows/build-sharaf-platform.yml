@@ -70,7 +70,7 @@ jobs:
             ['index.html', 'sharaf-smart-services-v255.js?v=255'],
             ['index.html', 'sharaf-exchange-rates-v253.js?v=253'],
             ['index.html', 'sharaf-notifications-v256.js?v=256'],
-            ['service-worker.js', 'sharaf-platform-v307-1'],
+            ['service-worker.js', 'sharaf-platform-v307-2'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=304'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
