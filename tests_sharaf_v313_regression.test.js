@@ -51,5 +51,5 @@ assert.ok(debtSource.includes("دين\\s+علي") && debtSource.includes("انا
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
 assert.ok(html.includes('sharaf-debts-v286.js?v=321') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v321 debt and reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(serviceWorker.includes('sharaf-platform-v321-1') && serviceWorker.includes('sharaf-debt-search-fix-v321.js?v=321'), 'service worker v321 cache includes the new fixes');
+assert.ok(serviceWorker.includes('sharaf-platform-v321-2') && serviceWorker.includes('sharaf-debt-search-fix-v321.js?v=321'), 'service worker v321 cache includes the new fixes');
 console.log('Sharaf v321 regression checks passed: country relevance, prophet isolation, voice launcher, debt direction, reader scrolling, and navigation.');
