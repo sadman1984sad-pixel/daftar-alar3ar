@@ -189,28 +189,25 @@ return ($('services')?.innerText||'تم البحث في دليل الخدمات.
 }
 async function mapCommand(q){
 const opened=await go('sharafmap');
-if(!opened)return 'تعذر فتح قسم خريطة شرف. تحقق من وجود القسم ثم أعد المحاولة.';
-await wait(250);
-const pair=q.match(/بين\s+(?:مدينة\s+)?(.+?)\s+و\s+(?:مدينة\s+)?(.+)$/);
+if(!opened)return 'تعذر فتح قسم خريطة شرف.';
+await wait(300);
+const cleanCity=s=>s.replace(/^(?:مدينه|مدينة)\s+/,'').replace(/\s+(?:في\s+)?سوريا$/,'').trim()+', سوريا';
+const pair=q.match(/بين\s+(?:(?:مدينه|مدينة)\s+)?(.+?)\s+و\s+(?:(?:مدينه|مدينة)\s+)?(.+)$/);
 const origin=$('sharafMapOrigin'),dest=$('sharafMapDestination');
-if(!origin||!dest)return 'فتحت خريطة شرف لكن حقول نقطة الانطلاق والوجهة غير موجودة.';
-if(pair){
- origin.value=pair[1].replace(/\s+في\s+سوريا/g,'').trim()+', سوريا';
- dest.value=pair[2].replace(/\s+في\s+سوريا/g,'').trim()+', سوريا';
-}else{
- const m=q.match(/(?:الى|إلى|نحو)\s+(.+)$/),destination=m?.[1]?.replace(/(من فضلك|لو سمحت)/g,'').trim();
- if(!destination)return 'فتحت خريطة شرف. لم أتعرف إلى المدينتين. قل: المسافة بين حمص ودمشق.';
- origin.value='حمص، سوريا';dest.value=destination;
-}
+if(!origin||!dest)return 'فتحت خريطة شرف لكن حقول المدن غير موجودة.';
+if(!pair)return 'فتحت خريطة شرف. لم أستطع تحديد المدينتين؛ قل: المسافة بين حمص ودمشق.';
+origin.value=cleanCity(pair[1]);
+dest.value=cleanCity(pair[2]);
 origin.dispatchEvent(new Event('input',{bubbles:true}));
 dest.dispatchEvent(new Event('input',{bubbles:true}));
 const build=$('sharafBuildRoute');
-if(!build)return 'فتحت الخريطة وملأت المدينتين، لكن زر حساب المسار غير موجود.';
+if(!build)return 'تم فتح الخريطة وملء المدينتين، لكن زر حساب المسار غير موجود.';
 build.click();
-await wait(2500);
+await wait(3500);
 const distance=$('sharafMapDistance')?.innerText?.replace(/\s+/g,' ').trim();
-return distance&&distance!=='اكتب نقطة الانطلاق والوجهة، أو حدد موقعك أولاً.'?'خريطة شرف: '+distance:'فتحت خريطة شرف وأرسلت طلب حساب المسار بين '+origin.value+' و'+dest.value+'. إذا لم يظهر المسار، تحقق من اتصال الإنترنت.';
+return distance&&distance!=='اكتب نقطة الانطلاق والوجهة، أو حدد موقعك أولاً.'?'خريطة شرف: '+distance:'تم فتح خريطة شرف وطلب حساب المسافة بين '+origin.value+' و'+dest.value+'.';
 }
+
 async function calculatorCommand(q){
 await go('calc');const expr=q.replace(/(احسب لي|احسب|كم يساوي|ما ناتج|يساوي|الحاسبة|من فضلك)/g,' ').replace(/زائد/g,'+').replace(/ناقص/g,'-').replace(/ضرب|مضروب في/g,'*').replace(/قسمة على|مقسوم على/g,'/').replace(/\s+/g,' ').trim();
 const input=$('calcExpr');if(!input)return 'فتحت الحاسبة لكن خانة العملية غير جاهزة.';
