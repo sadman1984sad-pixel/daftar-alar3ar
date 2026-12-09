@@ -132,16 +132,19 @@ showQuickResult(detail);article.scrollIntoView({behavior:'smooth',block:'center'
 return 'سعر '+material+': '+detail;
 }
 async function weatherCommand(q){
-await go('weather');
-const nq=N(q),knownCities=['دمشق','ريف دمشق','حمص','حماة','حلب','اللاذقية','طرطوس','إدلب','درعا','السويداء','دير الزور','الرقة','الحسكة','القنيطرة'];let city=knownCities.find(name=>nq.includes(N(name)))||'';if(!city){const explicit=nq.match(/(?:في|بمدينة|مدينة)\s+(.+?)(?:\s+(?:اليوم|الان|الآن|غدا|غداً))?$/);if(explicit)city=explicit[1].trim()}
-if(city.length>1){const input=$('weatherGlobalCity'),btn=$('weatherSearchCity');if(input&&btn){input.value=city;btn.click();await wait(1800)}}else{$('refreshWeather')?.click();await wait(900)}
-const info=$('weatherLiveInfo');
-for(let i=0;i<24&&(!info?.querySelector('.weather-hero'));i++)await wait(300);
-const hero=info?.querySelector('.weather-hero');
-let summary=hero?.innerText?.replace(/\s+/g,' ').trim()||$('dashboardWeatherSummary')?.textContent?.trim()||$('weatherLiveStatus')?.textContent?.trim()||'لم تصل بيانات الطقس بعد. تحقق من الاتصال وحاول مرة أخرى.';
-summary='طقس اليوم: '+summary;
-showQuickResult(summary.slice(0,650));
-return summary.slice(0,650);
+ const opened=await go('weather');if(!opened)return 'تعذر فتح قسم طقس شرف.';
+ const nq=N(q),cities=[['ريف دمشق','ريف دمشق'],['دمشق','دمشق'],['حمص','حمص'],['حماة','حماة'],['حلب','حلب'],['اللاذقية','اللاذقية'],['طرطوس','طرطوس'],['إدلب','إدلب'],['درعا','درعا'],['السويداء','السويداء'],['دير الزور','دير الزور'],['الرقة','الرقة'],['الحسكة','الحسكة'],['القنيطرة','القنيطرة'],['damascus','Damascus'],['aleppo','Aleppo'],['homs','Homs'],['latakia','Latakia'],['tartus','Tartus']];
+ let city=cities.find(([alias])=>nq.includes(N(alias)))?.[1]||'';
+ const select=$('weatherCity'),refresh=$('refreshWeather'),globalInput=$('weatherGlobalCity'),globalBtn=$('weatherSearchCity'),info=$('weatherLiveInfo');
+ if(city&&select&&[...select.options].some(o=>N(o.value||o.textContent)===N(city))){
+  const option=[...select.options].find(o=>N(o.value||o.textContent)===N(city));select.value=option.value||option.textContent;
+  select.dispatchEvent(new Event('change',{bubbles:true}));refresh?.click();
+ }else if(city&&globalInput&&globalBtn){globalInput.value=city;globalBtn.click()}else refresh?.click();
+ const initial=info?.innerText||'';
+ for(let i=0;i<30;i++){await wait(300);const current=info?.innerText||'';if(current&&current!==initial&&!/لا توجد قراءة طقس محملة بعد/.test(N(current)))break}
+ const hero=info?.querySelector('.weather-hero');
+ let summary=hero?.innerText?.replace(/\s+/g,' ').trim()||info?.innerText?.replace(/\s+/g,' ').trim()||$('weatherLiveStatus')?.textContent?.trim()||'لم تصل بيانات الطقس بعد. تحقق من الاتصال وحاول مرة أخرى.';
+ summary=(city?'طقس '+city+': ':'طقس اليوم: ')+summary;showQuickResult(summary.slice(0,650));return summary.slice(0,650);
 }
 async function newsCommand(q){
 await go('news');const n=N(q);
@@ -269,7 +272,8 @@ const statusText=$('stv2-player-status')?.textContent?.trim()||'لم تصل صو
 return 'تم اختيار قناة '+label+' لكن لم أتحقق من بدء الصورة. حالة المشغل: '+statusText;
 }
 async function radioCommand(q){
-let name=q.replace(/(شغّل|شغل|افتح|أريد|اريد|من فضلك|لو سمحت|الراديو|الإذاعة|الاذاعه|اذاعة|إذاعة|محطة|محطه|قناة|قناه|القرآن الكريم|القران الكريم|القرآن|القران|على|لي|بصوت|صوت|القارئ|الشيخ)/g,' ').replace(/\s+/g,' ').trim();
+let name=q.replace(/(شغّل|شغل|افتح|أريد|اريد|من فضلك|لو سمحت|الراديو|الإذاعة|الاذاعه|اذاعة|إذاعة|محطة|محطه|قناة|قناه|القرآن الكريم|القران الكريم|القرآن|القران|على|لي|بصوت|صوت|القارئ|الشيخ|باللغة الإنجليزية|بالانجليزية|بالإنجليزي|بالانجليزي)/g,' ').replace(/\s+/g,' ').trim();
+ if(/dance\s*wave|دانس\s*ويف|دانسويف/i.test(q))name='Dance Wave';
 const normalized=N(q);
 if(/عبد\s*الباسط|عبدالباسط|abdul\s*basit|abdulbasit|abdelbaset/i.test(q)||(/باس[طته]/.test(normalized)&&/صمد/.test(normalized)))name='عبدالباسط عبدالصمد';
 if(!name||/^(القرآن الكريم|القران الكريم|قرآن|قران)$/i.test(name))name='القرآن الكريم';
@@ -394,7 +398,7 @@ if(/(ارسم طريق|طريق الى|المسافه الى|خريطه).*/.test
 if(/(احسب|كم يساوي|ما ناتج)/.test(n)){busy=true;try{say(await calculatorCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(حل|اشرح|جاوب).*(معادله|مساله|سؤال|رياضيات|فيزياء|كيمياء)/.test(n)){busy=true;try{say(await educationCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(كم|ما|شو|اعطني|اعطيني|اريد|بدي).*(سعر|ثمن)|^(سعر|ثمن|اسعار)\b/.test(n)){busy=true;try{say(await prices(n))}finally{busy=false;if(active&&hands)restartLater(600)}return}
-if(/(شغل|شغّل|افتح).*(اذاعه|اذاعة|محطه|محطة|الراديو|القرآن|القران|عبدالباسط|عبد الباسط)/.test(n)){busy=true;try{say(await radioCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if((/(شغل|شغّل|افتح).*(اذاعه|اذاعة|محطه|محطة|الراديو|القرآن|القران|عبدالباسط|عبد الباسط)/.test(n)||(/(شغل|شغّل|افتح)/.test(n)&&/(dance\s*wave|دانس\s*ويف|دانسويف)/i.test(q)))){busy=true;try{say(await radioCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(المفضله|المفضلة|القنوات العربيه|القنوات العربية|القنوات المجانيه|القنوات المجانية|كل القنوات|جميع القنوات|المشاهده مؤخرا|اخر ما شاهدت|نايل سات|نايلسات|عرب سات|عربسات|الدليل العالمي|القنوات العالميه|القنوات العالمية|كل الاقمار|دليل البرامج|البرنامج الحالي|البرنامج القادم|ماذا يعرض|اعاده المحاوله|اعادة المحاوله|حاول مجددا|قائمه القنوات|قائمة القنوات|اعرض القنوات|ملء الشاشه|ملء الشاشة|شاشه كامله|شاشة كاملة|وفر البيانات|توفير البيانات|الغ.*توفير البيانات|اوقف.*توفير البيانات|التقط.*صوره|التقط.*صورة|مؤقت.*(15|30|60|90|ساعه|ساعة)|الغ.*المؤقت|اوقف.*المؤقت|وقف.*(البث|التلفزيون)|اوقف.*(البث|التلفزيون)|ايقاف.*(البث|التلفزيون)|احذف.*المفضله|احذف.*المفضلة|ازل.*المفضله|ازل.*المفضلة|شيل.*المفضله|شيل.*المفضلة|الجوده التلقائيه|الجودة التلقائية|اضف.*للمفضله|احفظ.*للمفضله|حفظ.*للمفضله|ابحث.*قناه|ابحث.*قناة|القناه التاليه|القناة التالية|التاليه|القناه السابقه|القناة السابقة|السابقه|اخر قناه|آخر قناة)/.test(n)){
 busy=true;try{const result=await televisionControl(q);if(result){say(result);return}}finally{busy=false;if(active&&hands)restartLater(700)}
 }
