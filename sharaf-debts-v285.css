@@ -1,0 +1,12 @@
+.sharaf-debt-card{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(145deg,var(--card),var(--soft))}
+.debt-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 20px}
+.debt-summary{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--soft);display:flex;flex-direction:column;gap:5px;min-width:0}
+.debt-summary small{color:var(--muted);font-size:12px}.debt-summary strong{font-size:clamp(15px,3.5vw,21px);overflow-wrap:anywhere}
+.debt-record{padding:13px;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.debt-record.is-overdue{border-color:#c45a4a;background:color-mix(in srgb,#c45a4a 8%,var(--soft))}
+.debt-record-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.debt-pill{font-size:11px;padding:4px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.debt-amount{font-size:20px;font-weight:800;margin:8px 0}.debt-amount small{font-size:11px;font-weight:400;color:var(--muted)}
+.debt-late-label{color:#d66b58;font-size:12px}.debt-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.debt-actions button{flex:1;min-width:110px}
+@media(max-width:420px){.sharaf-debt-card{padding:11px}.debt-summary-grid{gap:6px}.debt-summary{padding:9px}}
