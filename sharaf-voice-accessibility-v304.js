@@ -195,7 +195,7 @@ async function mapCommand(q){
  if(!pair)return 'فتحت خريطة شرف. اذكر نقطة البداية والوجهة، مثلاً: احسب المسافة بين الرستن في حمص ومدينة حمص في سوريا.';
  const cleanPlace=s=>String(s||'').replace(/^[،,\s]+|[،,\s]+$/g,'').replace(/^(?:يا مساعد شرف\s*)?(?:اعطني|أعطني|احسب(?: لي)?|كم تبلغ المسافه|كم تبلغ المسافة|المسافه بين|المسافة بين)\s+/i,'').replace(/^(?:مدينة|مدينه|قرية|قريه|بلدة|بلده)\s+/,'').replace(/\s+(?:المدينة|المدينه)$/,'').replace(/\s+/g,' ').trim();
  let a=cleanPlace(pair[1]),b=cleanPlace(pair[2]);
- const placeKey=x=>N(x).replace(/\\b(?:في|دوله|الدوله)\\b/g,' ').replace(/\\s+/g,' ').trim();
+ const placeKey=x=>N(x);
  const ak=placeKey(a),bk=placeKey(b),countries=['سوريا','سوريه','الجمهوريه العربيه السوريه','syria'];
  if((countries.includes(ak)&&!countries.includes(bk))||(countries.includes(bk)&&!countries.includes(ak))){
    const city=countries.includes(ak)?b:a;
