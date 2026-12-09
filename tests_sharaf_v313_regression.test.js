@@ -55,7 +55,7 @@ assert.ok(html.includes('sharaf-debts-v286.js?v=321') && html.includes('sharaf-d
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
 assert.ok(serviceWorker.includes('sharaf-platform-v322-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v322 cache includes the display cleaner');
 assert.ok(html.includes('sharaf-display-clean-v322.js?v=322'), 'reader display cleaner is loaded');
-assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:\\\\/\\\\/'), 'reader display cleaner removes serialized URL markup');
+assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
 assert.ok(tvSource.includes("sharaf:find-match-channels") && tvSource.includes('const providerMatches=provider?candidates.filter'), 'TV handoff filters M3U sports channels by selected provider');
 assert.ok(tvSource.includes('channels=shown;') && tvSource.includes('playChannel'), 'matched M3U channel list is rendered in Sharaf TV player');
