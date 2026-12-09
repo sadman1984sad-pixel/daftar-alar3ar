@@ -745,11 +745,14 @@ window.addEventListener('sharaf:find-match-channels',e=>{
  const candidates=unique.filter(c=>sportsRx.test([c.name,c.group,c.language].join(' ')));
  const langRank=c=>{const x=String(c.language||'').toLowerCase(),n=String(c.name||'');return /arab|ara|العربية|عربي/i.test(x+' '+n)?0:/english|eng|الإنجليزية|انجليزي/i.test(x+' '+n)?1:2};
  candidates.sort((a,b)=>langRank(a)-langRank(b)||String(a.name).localeCompare(String(b.name)));
- channels=candidates;activeViewMode='watchable';activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activePlaylist='match-sources';channelRenderLimit=120;
+ const provider=String(detail.provider||'').trim().toLocaleLowerCase();
+ const providerMatches=provider?candidates.filter(c=>String(c.name||'').toLocaleLowerCase().includes(provider)):[];
+ const shown=providerMatches.length?providerMatches:candidates;
+ channels=shown;activeViewMode='watchable';activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activePlaylist='match-sources';channelRenderLimit=120;
  $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';$('stv2-list-title').textContent='خيارات قنوات المباريات';
  renderChannels();
  const names=[detail.home,detail.away].filter(Boolean).join(' × ');
- status(candidates.length?'خيارات القنوات الرياضية المتاحة في قوائمك ومكتبة شرف. اختر قناة لفتحها داخل المشغل؛ لا يعني ظهورها أنها تنقل هذه المباراة تحديداً. ترتيب العربية ثم الإنجليزية ثم بقية اللغات.':'لم نعثر على قناة رياضية ببث إنترنت في المصادر الحالية. أضف قائمة M3U أو بيانات اشتراكك من إدارة المصادر ثم أعد المحاولة.',!candidates.length);
+ status(shown.length?(provider?(providerMatches.length?'تم العثور على قنوات '+detail.provider+' في قوائم M3U ومصادر تلفزيون شرف. اختر القناة لتشغيلها.':'لم نعثر على '+detail.provider+' بالاسم في قوائم M3U الحالية؛ نعرض بدائل رياضية متاحة. اختر قناة لتشغيلها.'):'خيارات القنوات الرياضية المتاحة في قوائمك ومكتبة شرف. اختر قناة لفتحها داخل المشغل؛ لا يعني ظهورها أنها تنقل هذه المباراة تحديداً.')+' ترتيب العربية ثم الإنجليزية ثم بقية اللغات.':'لم نعثر على قناة رياضية ببث إنترنت في المصادر الحالية. أضف قائمة M3U أو بيانات اشتراكك من إدارة المصادر ثم أعد المحاولة.',!shown.length);
  $('stv2-list-title').textContent='قنوات رياضية للمباراة · '+names;
  const panel=document.getElementById('television');panel?.scrollIntoView({behavior:'smooth',block:'start'});
 });
