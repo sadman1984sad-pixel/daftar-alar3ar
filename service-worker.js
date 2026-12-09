@@ -1,9 +1,9 @@
 // v243: refresh borderless header styling and preserve the active weather and radio asset set.
-const CACHE = "sharaf-platform-v286-1";
+const CACHE = "sharaf-platform-v288-1";
 const CORE = [
   "./",
   "./index.html",
-  "./sharaf-voice-accessibility-v280.js?v=280",
+  "./sharaf-voice-accessibility-v280.js?v=291",
   "./sharaf-logo-refinement-v280.css?v=280",
   "./sharaf-voice-position-v279.js?v=279",
   "./sharaf-section-loader-v249.js?v=249",
@@ -17,9 +17,10 @@ const CORE = [
   "./sharaf-weather-v248.js?v=248",
   "./sharaf-exchange-rates-v253.js?v=253",
   "./sharaf-notifications-v256.js?v=256",
-  "./sharaf-debts-v286.js?v=286",
+  "./sharaf-debts-v286.js?v=290",
   "./sharaf-v286-borderless.css?v=286",
   "./sharaf-debts-v285.css?v=285",
+  "./sharaf-radio-borderless-v288.css?v=288",
   "./sharaf-smart-services-v255.css?v=255",
   "./sharaf-smart-services-v255.js?v=255",
 
@@ -79,6 +80,13 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+
+  // v288: serve the refreshed radio override for the stylesheet URL in existing HTML.
+  if (url.origin === self.location.origin && url.pathname.endsWith("/sharaf-radio-borderless-v286.css")) {
+    const freshUrl = new URL("./sharaf-radio-borderless-v288.css?v=288", self.location.href);
+    event.respondWith(caches.match(freshUrl.href).then(cached => cached || fetch(freshUrl.href)));
+    return;
+  }
   if (LIVE_HOSTS.has(url.hostname)) return;
 
   if (request.mode === "navigate") {
