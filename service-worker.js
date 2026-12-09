@@ -1,5 +1,5 @@
 // v294: expand Arabic and English country aliases for direct-distance map lookups.
-const CACHE = "sharaf-platform-v316-1";
+const CACHE = "sharaf-platform-v317-1";
 const CORE = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const CORE = [
   "./sharaf-unified-assistant-v300.js?v=300",
   "./sharaf-conversation-layer-v299.js?v=299",
   "./sharaf-knowledge-v301.js?v=301",
-  "./sharaf-smart-assistant-v304.js?v=315",
+  "./sharaf-smart-assistant-v304.js?v=317",
   "./sharaf-research-engine-v307.js?v=312",
   "./sharaf-network-resilience-v316.js?v=315",
   "./sharaf-voice-accessibility-v304.js?v=311",
@@ -25,7 +25,7 @@ const CORE = [
   "./sharaf-weather-v248.js?v=248",
   "./sharaf-exchange-rates-v253.js?v=253",
   "./sharaf-notifications-v256.js?v=256",
-  "./sharaf-debts-v286.js?v=315",
+  "./sharaf-debts-v286.js?v=317",
   "./sharaf-v286-borderless.css?v=286",
   "./sharaf-debts-v285.css?v=285",
   "./sharaf-radio-borderless-v288.css?v=288",
