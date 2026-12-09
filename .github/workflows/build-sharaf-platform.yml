@@ -83,7 +83,7 @@ jobs:
             ['index.html', 'sharaf-notifications-v256.js?v=256'],
             ['index.html', 'sharaf-debts-v286.js?v=321'],
             ['index.html', 'sharaf-debt-search-fix-v321.js?v=321'],
-            ['sharaf-debts-v286.js', 'دين\\\\s+علي'],
+            ['sharaf-debts-v286.js', 'type:(/دين'],
             ['sharaf-debt-search-fix-v321.js', 'scrollIntoView'],
             ['sharaf-debt-search-fix-v321.js', 'sv274QuickResult'],
             ['service-worker.js', 'sharaf-debt-search-fix-v321.js?v=321'],
