@@ -10,14 +10,14 @@ const fmt=(n,c)=>Number(n||0).toLocaleString('ar-SY',{maximumFractionDigits:2})+
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const status=s=>{const e=$('debtStatus');if(e)e.textContent=s};
 function classifyDebtDirection(raw){
- const s=String(raw||'').normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().replace(/\\s+/g,' ').trim();
+ const s=String(raw||'').normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().replace(/\s+/g,' ').trim();
  // Only explicit first-person liability phrases mean that the user owes the other person.
  // "دين علي" / "دين على أحمد" mean a debt owed TO the user.
- const owesBy=/(^|\\s)(انا|اني)\\s+(مدين|مديونه|مديون|مطالب|ملزم)/.test(s)
-  ||/(^|\\s)(علي|على)\\s+دين\\s+(ل|لدي|عند)\\s+/.test(s)
-  ||/(مستحق\\s+علي)(\\s|$)/.test(s)
-  ||/(في\\s+ذمتي)/.test(s)
-  ||/(يجب|لازم|يتوجب)\\s+علي\\s+(ان\\s+)?(اسدد|ادفع|اعيد|ارجع)/.test(s);
+ const owesBy=/(^|\s)(انا|اني)\s+(مدين|مديونه|مديون|مطالب|ملزم)/.test(s)
+  ||/(^|\s)(علي|على)\s+دين\s+(?:ل(?:دى)?|عند)/.test(s)
+  ||/(مستحق\s+علي)(\s|$)/.test(s)
+  ||/(في\s+ذمتي)/.test(s)
+  ||/(يجب|لازم|يتوجب)\s+علي\s+(ان\s+)?(اسدد|ادفع|اعيد|ارجع)/.test(s);
  return owesBy?'owedBy':'owedTo';
 }
 window.sharafClassifyDebtDirection=classifyDebtDirection;
@@ -55,7 +55,7 @@ window.sharafDebtVoiceCommand=async function(q){
  const n=norm(raw);
  const open=debts.filter(x=>!x.deleted&&x.amount>x.paid);
  const parsePerson=(pattern)=>{const m=raw.match(pattern);return m?.[1]?.trim().replace(/[،,.]+$/,'').trim()||''};
- const findPerson=()=>{let m=n.match(/(?:لي\s+عند|مدين\s+ل|مستحق\s+ل|دين\s+ل|اسدد\s+ل|ادفع\s+ل|علي\s+ل)\s*(.+?)(?=\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد|يسدد|يوم|غدا)|\s+\d|$)/);if(!m)m=n.match(/(?:على|علي|لدى|باسم|اسم|اسمه)\s+(.+?)(?=\s+(?:بمبلغ|بقيمة|بقيمه|مبلغ|قدر|موعد|يسدد|يوم|غدا|بالدولار|بالليرة)|\s+\d|$)/);return m?.[1]?.trim().replace(/[،,.]+$/,'')||'';};
+ const findPerson=()=>{let m=n.match(/(?:لي\s+عند|مدين\s+ل|مستحق\s+ل|دين\s+ل|اسدد\s+ل|ادفع\s+ل|علي\s+ل)\s*(.+?)(?=\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد|يسدد|يوم|غدا)|\s+\d|$)/);if(!m)m=n.match(/(?:علي|على)\s+دين\s+(?:ل|لدى|عند)\s*(.+?)(?=\s+(?:بمبلغ|بقيمة|مبلغ|قدر|موعد|يسدد|يوم|غدا)|\s+\d|$)/);if(!m)m=n.match(/(?:على|علي|لدى|باسم|اسم|اسمه)\s+(.+?)(?=\s+(?:بمبلغ|بقيمة|بقيمه|مبلغ|قدر|موعد|يسدد|يوم|غدا|بالدولار|بالليرة)|\s+\d|$)/);return m?.[1]?.trim().replace(/[،,.]+$/,'')||'';}
  const wordValues={'واحد':1,'واحدة':1,'اثنان':2,'اثنين':2,'ثلاثة':3,'ثلاث':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'ثمانية':8,'تسعة':9,'عشرة':10,'عشرين':20,'ثلاثين':30,'اربعين':40,'أربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'مئة':100,'مائة':100,'مئتين':200,'مائتين':200,'ثلاثمئة':300,'أربعمئة':400,'خمسمئة':500,'ستمئة':600,'سبعمئة':700,'ثمانمئة':800,'تسعمئة':900};
  const amountMatch=raw.match(/([0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)?\s*(?:مليون|ملايين|الف|الاف|آلاف|ألف)?)/);
  const wordAmount=(()=>{const s=n.replace(/(سجل|سجّل|لي|دين|على|علي|لدى|بمبلغ|بقيمة|مبلغ|قدر|مقدار|ليرة|سورية|سوري|ليره)/g,' ').replace(/\s+/g,' ').trim();const m=s.match(/(?:واحد|واحدة|اثنان|اثنين|ثلاثة|ثلاث|اربعة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة|عشرين|ثلاثين|اربعين|أربعين|خمسين|ستين|سبعين|ثمانين|تسعين|مئة|مائة|مئتين|مائتين|ثلاثمئة|أربعمئة|خمسمئة|ستمئة|سبعمئة|ثمانمئة|تسعمئة|ألف|الف|الاف|آلاف|مليون|ملايين)(?:\s+و?\s*)+/);if(!m)return 0;let total=0,part=0;for(const t of m[0].trim().split(/\s+/)){if(['ألف','الف','الاف','آلاف'].includes(t)){total+=(part||1)*1000;part=0}else if(['مليون','ملايين'].includes(t)){total+=(part||1)*1000000;part=0}else part+=wordValues[t]||0}return total+part})();
