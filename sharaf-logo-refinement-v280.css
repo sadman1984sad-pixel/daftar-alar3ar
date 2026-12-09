@@ -1,0 +1,13 @@
+/* Sharaf v280 — lightweight circular founder mark, no square frame. */
+.brand-head .brand-logo{
+  display:block!important;
+  width:104px!important;height:104px!important;flex:0 0 104px!important;
+  max-width:100%!important;object-fit:cover!important;object-position:center!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;overflow:hidden!important;
+  clip-path:circle(50%)!important;
+  filter:drop-shadow(0 2px 8px #00182c99)!important;
+}
+@media(max-width:420px){
+  .brand-head .brand-logo{width:88px!important;height:88px!important;flex-basis:88px!important}
+}
