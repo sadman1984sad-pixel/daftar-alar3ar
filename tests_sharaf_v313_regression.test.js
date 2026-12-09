@@ -69,4 +69,4 @@ assert.ok(html.includes('sharaf-matches-tv-v325.css?v=325') && html.includes('be
 assert.ok(matchStyles.includes('color:var(--ink,#14243a)') && matchStyles.includes('#matches pre,#matches code{display:none!important}'), 'match broadcast buttons use a defined text color and code blocks are hidden');
 assert.ok(html.includes('application-version\" content=\"325'), 'app metadata identifies v325');
 assert.ok(tvSource.includes("'bein sports':/(be\\s*in|bein|بي\\s*ان|بين\\s*سبورت)/i") && tvSource.includes("'sky sports':/(sky\\s*sports|سكاي\\s*سبورت)/i"), 'provider aliases support English and Arabic channel names');
-console.log('Sharaf v324 regression checks passed: Arabic debt direction, reader rendering, match-to-TV M3U handoff, and existing platform integrations.');
+console.log('Sharaf v325 regression checks passed: Arabic debt direction, reader rendering, match-to-TV M3U handoff, and existing platform integrations.');
