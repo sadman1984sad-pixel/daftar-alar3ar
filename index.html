@@ -2170,7 +2170,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 <link rel="stylesheet" href="./sharaf-v286-borderless.css?v=286">
 <link rel="stylesheet" href="./sharaf-radio-borderless-v286.css?v=287">\n  <link rel="stylesheet" href="./sharaf-reader-scroll-v319.css?v=319">
 <link rel="stylesheet" href="./sharaf-global-reader-v320.css?v=320">
-<link rel="stylesheet" href="./sharaf-matches-tv-v324.css?v=324">
+<link rel="stylesheet" href="./sharaf-matches-tv-v325.css?v=325">
 </head>
 <body>
 
@@ -3682,11 +3682,19 @@ $('matchList').addEventListener('click',async e=>{
  const detail={home:b.dataset.home||match?.dataset.home||'',away:b.dataset.away||match?.dataset.away||'',league:b.dataset.league||match?.dataset.league||'',provider:b.dataset.watchProvider||''};
  const originalLabel=b.textContent;b.disabled=true;b.textContent='جارٍ فتح تلفزيون شرف…';
  try{
+  if(typeof window.showSharafPanel==='function'){
+   const opened=await window.showSharafPanel('television');
+   if(opened===false)throw new Error('قسم تلفزيون شرف غير موجود');
+  }
   if(typeof window.sharafLoadSectionAssets==='function')await window.sharafLoadSectionAssets('television');
-  if(typeof window.showSharafPanel==='function')await window.showSharafPanel('television');
+  const panel=document.getElementById('television');if(!panel)throw new Error('تعذر العثور على قسم تلفزيون شرف');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   window.dispatchEvent(new CustomEvent('sharaf:find-match-channels',{detail}));
- }catch(err){console.error('Sharaf Sport handoff failed',err);const s=document.getElementById('matchStatus');if(s)s.textContent='تعذر فتح تلفزيون شرف. تحقق من الاتصال ثم أعد المحاولة.';}
- finally{if(b.isConnected){b.disabled=false;b.textContent=originalLabel;}}
+ }catch(err){
+  console.error('Sharaf Sport handoff failed',err);
+  const s=document.getElementById('matchStatus');if(s)s.textContent='تعذر فتح تلفزيون شرف: '+(err?.message||'تحقق من الاتصال ثم أعد المحاولة.');
+ }finally{if(b.isConnected){b.disabled=false;b.textContent=originalLabel;}}
 });
 async function fetchLeagueDay(league,date){const url=`https://site.api.espn.com/apis/site/v2/sports/soccer/${league.id}/scoreboard?dates=${syriaDateStamp(date)}`;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14000);try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error(league.id+' HTTP '+r.status);const j=await r.json();return (j.events||[]).map(e=>{const c=e.competitions?.[0]||{},home=c.competitors?.find(t=>t.homeAway==='home'),away=c.competitors?.find(t=>t.homeAway==='away');return {id:e.id,league:league.name,leagueId:league.id,date:e.date,home:home?.team?.displayName||'الفريق الأول',away:away?.team?.displayName||'الفريق الثاني',homeTeam:home?.team||{},awayTeam:away?.team||{},homeScore:home?.score??null,awayScore:away?.score??null,status:e.status,venue:c.venue?.fullName}})}finally{clearTimeout(timer)}}
 async function matchJobsWithLimit(jobs,limit=8){const out=new Array(jobs.length);let cursor=0;const workers=Array.from({length:Math.min(limit,jobs.length)},async()=>{while(true){const i=cursor++;if(i>=jobs.length)return;try{out[i]={status:'fulfilled',value:await jobs[i]()}}catch(reason){out[i]={status:'rejected',reason}}}});await Promise.all(workers);return out;}
@@ -6339,11 +6347,11 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  }));
 })();
 </script>
-<script src="./sharaf-section-loader-v249.js?v=249" defer></script>
+<script src="./sharaf-section-loader-v250.js?v=250" defer></script>
 <script src="./sharaf-weather-v300.js?v=300" defer></script>
 <script src="./sharaf-exchange-rates-v253.js?v=253" defer></script>
 <script src="./sharaf-notifications-v256.js?v=256" defer></script>
-<script src="./sharaf-debts-v323.js?v=323" defer></script>
+<script src="./sharaf-debts-v325.js?v=325" defer></script>
 <script src="./sharaf-smart-services-v255.js?v=255" defer></script>
 <script src="./sharaf-unified-assistant-v300.js?v=300" defer></script>
 <script src="./sharaf-conversation-layer-v299.js?v=299" defer></script>

@@ -1,0 +1,22 @@
+/* Sharaf v325 — strict viewport clipping, mobile-first RTL match controls. */
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+main{width:100%;max-width:1050px;min-width:0;overflow-x:clip}
+main>.panel{width:100%;max-width:100%;min-width:0;overflow-x:clip;position:relative;isolation:isolate}
+main>.panel.active{background:var(--bg,#061322)}
+#matches{width:100%;max-width:100%;min-width:0;overflow:hidden!important;clip-path:inset(0);contain:paint;position:relative;isolation:isolate;background:var(--bg,#061322)}
+#matches>.card,#matchList,.match-card,.match-broadcasts{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+#matchList{overflow:hidden}
+#matches .match-card{overflow:hidden;overflow-wrap:anywhere;position:relative;isolation:isolate}
+#matches .match-card .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;min-width:0}
+#matches .match-card .row>*{width:100%;min-width:0;max-width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.45;padding:9px 7px;font-family:inherit;font-size:clamp(.78rem,3.2vw,.92rem)}
+#matches .match-card .row .match-watch-btn{grid-column:1/-1}
+#matches .match-versus{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:5px}
+#matches .match-team{min-width:0;max-width:100%}
+#matches .match-broadcasts{position:relative;z-index:1;overflow:hidden}
+#matches .match-broadcast-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;direction:rtl;width:100%;min-width:0}
+#matches .match-broadcast-links button{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;min-height:46px;padding:10px 8px;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.45;text-align:center;direction:rtl;font-family:inherit;font-size:clamp(.8rem,3.2vw,.95rem);font-weight:800;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);cursor:pointer}
+#matches .match-broadcast-links button:disabled{opacity:.65;cursor:wait}
+#matches .match-satellite-guide{max-width:100%;overflow-wrap:anywhere}
+#matches .match-satellite-guide ul{padding-inline-start:1.3rem}
+#matches pre,#matches code{display:none!important}
+@media(max-width:380px){#matches .match-broadcast-links{grid-template-columns:minmax(0,1fr)}#matches .match-versus{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)}}
