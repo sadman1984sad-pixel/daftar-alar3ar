@@ -6145,15 +6145,40 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   "موسكو":{lat:55.7558,lon:37.6173,name:"موسكو، روسيا",countryLevel:false}
  };
  if(fixed[key])return {...fixed[key]};
- const now=Date.now(),pause=Math.max(0,1100-(now-lastGeocodeAt));if(pause)await new Promise(r=>setTimeout(r,pause));lastGeocodeAt=Date.now();
- const u='https://photon.komoot.io/api/?limit=15&lang=en&q='+encodeURIComponent(raw);
- const response=await fetch(u,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error('خدمة البحث الجغرافي غير متاحة حالياً. حاول مرة أخرى.');
- const data=await response.json(),features=(data.features||[]).map(f=>{const p=f.properties||{},c=f.geometry?.coordinates||[];return {lat:Number(c[1]),lon:Number(c[0]),name:[p.name,p.city,p.state,p.country].filter(Boolean).join('، '),city:p.city||p.name||'',country:p.country||'',type:p.type||p.osm_value||''};}).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon));
- if(!features.length)throw new Error('لم نعثر على «'+raw+'». أضف اسم الدولة أو المحافظة لتحديده بدقة.');
- const cityKey=norm(raw.replace(/\s+(في|ب|من)\s+.+$/,'')),countryHint=norm((raw.match(/(?:في|دوله|دولة)\s+(.+)$/)||[])[1]||'');
- const scored=features.map(x=>{const name=norm(x.city),country=norm(x.country),exact=name===cityKey||norm(x.name)===key,contains=key.includes(name)&&name.length>2,countryMatch=!!countryHint&&country.includes(countryHint);return {...x,score:(exact?100:0)+(contains?20:0)+(countryMatch?50:0)+(/city|town|village|municipality/i.test(x.type)?10:0)};}).sort((a,b)=>b.score-a.score);
- if(!scored[0]||scored[0].score<20)throw new Error('وجدت نتائج غير مؤكدة لـ«'+raw+'»، ولم أختر موقعاً عشوائياً. أضف اسم الدولة أو المحافظة.');
- if(scored[1]&&scored[0].score===scored[1].score&&Math.abs(scored[0].lat-scored[1].lat)+Math.abs(scored[0].lon-scored[1].lon)>.5)throw new Error('اسم «'+raw+'» له أكثر من موقع محتمل. أضف اسم الدولة أو المحافظة.');
+ const stripCountry=s=>String(s||'').replace(/\s*(?:في|،|,)\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim();
+ const localParts=raw.split(/\s+(?:في|،|,)\s+/).map(x=>x.trim()).filter(Boolean);
+ const hasSyria=/سوريا|السوريه|الجمهوريه العربيه السوريه|\bsyria\b/i.test(raw);
+ const adminHint=localParts.length>1?localParts[localParts.length-1].replace(/\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim():'';
+ const placeName=stripCountry(localParts[0]||raw).replace(/\s+(?:في|،|,)\s+.+$/,'').trim();
+ const syriaContext=hasSyria||!!adminHint||/^(القصير|تدمر|مشتى الحلو|معلولا)$/i.test(placeName);
+ const queries=[raw];
+ if(syriaContext){if(adminHint)queries.push(placeName+', '+adminHint+', Syria');queries.push(placeName+', Syria');if(!hasSyria)queries.push(raw+', Syria');}
+ const uniqueQueries=[...new Set(queries.map(x=>x.trim()).filter(Boolean))].slice(0,3),features=[];
+ for(const query of uniqueQueries){
+   const pause=Math.max(0,1100-(Date.now()-lastGeocodeAt));if(pause)await new Promise(r=>setTimeout(r,pause));lastGeocodeAt=Date.now();
+   const u='https://photon.komoot.io/api/?limit=20&lang=ar&q='+encodeURIComponent(query);
+   let response;try{response=await fetch(u,{headers:{Accept:'application/json'},cache:'no-store'});}catch{continue;}
+   if(!response.ok)continue;
+   const data=await response.json();
+   for(const f of (data.features||[])){
+     const p=f.properties||{},c=f.geometry?.coordinates||[];
+     const item={lat:Number(c[1]),lon:Number(c[0]),name:[p.name,p.city,p.district,p.state,p.country].filter(Boolean).join('، '),city:p.city||p.name||'',place:p.name||'',district:p.district||p.county||'',state:p.state||'',country:p.country||'',type:p.type||p.osm_value||'',query};
+     if(Number.isFinite(item.lat)&&Number.isFinite(item.lon)&&!features.some(x=>Math.abs(x.lat-item.lat)<0.00001&&Math.abs(x.lon-item.lon)<0.00001))features.push(item);
+   }
+   if(features.some(x=>norm(x.place)===norm(placeName)&&(!syriaContext||/syria|سوريا/i.test(x.country))))break;
+ }
+ if(!features.length)throw new Error('لم نعثر على «'+raw+'». جرّب كتابة اسم القرية مع المحافظة ثم سوريا.');
+ const cityKey=norm(placeName||raw),adminKey=norm(adminHint),countryKey=norm(stripCountry((raw.match(/(?:في|،|,)\s*(.+)$/)||[])[1]||''));
+ const scored=features.map(x=>{
+   const names=[x.place,x.city,x.district].map(norm),country=norm(x.country),admin=norm(x.state+' '+x.district);
+   const exact=names.includes(cityKey)||norm(x.name)===key,contains=names.some(n=>n.length>2&&(n.includes(cityKey)||cityKey.includes(n)));
+   const countryMatch=!!countryKey&&(country.includes(countryKey)||countryKey.includes(country)),isSyria=/syria|سوريا/i.test(x.country);
+   const adminMatch=!!adminKey&&(admin.includes(adminKey)||adminKey.includes(norm(x.state))||adminKey.includes(norm(x.district)));
+   const settlement=/city|town|village|municipality|hamlet|suburb|locality|administrative/i.test(x.type);
+   return {...x,score:(exact?120:0)+(contains?25:0)+(countryMatch?45:0)+(syriaContext&&isSyria?85:0)+(adminMatch?90:0)+(settlement?15:0)};
+ }).sort((a,b)=>b.score-a.score);
+ if(!scored[0]||scored[0].score<(syriaContext?100:20))throw new Error('وجدت نتائج غير مؤكدة لـ«'+raw+'»، ولم أختر موقعاً عشوائياً. اكتب اسم القرية مع المحافظة وسوريا.');
+ if(scored[1]&&scored[0].score===scored[1].score&&Math.abs(scored[0].lat-scored[1].lat)+Math.abs(scored[0].lon-scored[1].lon)>.5)throw new Error('اسم «'+raw+'» له أكثر من موقع محتمل. أضف اسم المحافظة أو المنطقة.');
  return scored[0];
 }
  function profile(){return mode.value==='walking'?'foot':mode.value==='cycling'?'bike':'car';}
@@ -6297,7 +6322,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-notifications-v256.js?v=256" defer></script>
 <script src="./sharaf-debts-v286.js?v=290" defer></script>
 <script src="./sharaf-smart-services-v255.js?v=255" defer></script>
-<script src="./sharaf-voice-accessibility-v280.js?v=292" defer></script>
+<script src="./sharaf-voice-accessibility-v280.js?v=294" defer></script>
 <script src="./sharaf-voice-position-v279.js?v=279" defer></script>
 </body>
 </html>
