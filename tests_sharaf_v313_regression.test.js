@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = __dirname;
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const engineSource = fs.readFileSync(path.join(root, 'sharaf-research-engine-v307.js'), 'utf8');
-const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v286.js'), 'utf8');
+const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v323.js'), 'utf8');
 const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-v321.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v229.js'), 'utf8');
@@ -49,14 +49,19 @@ assert.ok(voiceCss.includes('top:112px!important;left:12px!important') && voiceC
 assert.ok(!voicePosition.includes('appendChild') && !voicePosition.includes('insertAdjacentElement'), 'voice launcher is never moved or reparented after first paint');
 assert.ok(engineSource.includes('overflow-y:scroll!important') && engineSource.includes('height:0;max-height:none;min-height:0'), 'research reader has a dedicated flex scroll viewport');
 assert.ok(engineSource.includes('assistantTurn!==(window.__sharafAssistantTurnId||0)'), 'stale research results are blocked when a newer assistant turn starts');
-assert.ok(debtSource.includes("دين\\s+علي") && debtSource.includes("انا\\s+مدين"), 'voice debt direction distinguishes owed-to from owed-by phrases');
+const debtDirectionMatch = debtSource.match(/function classifyDebtDirection\(raw\)\{([\s\S]*?)\n\}/);
+assert.ok(debtDirectionMatch, 'v323 debt direction classifier exists');
+const classifyDebtDirection = new Function('raw', debtDirectionMatch[1]);
+for (const [phrase, expected] of [['دين علي','owedTo'],['دين على أحمد','owedTo'],['مستحق لي عند أحمد','owedTo'],['أنا مدين لأحمد','owedBy'],['علي دين لأحمد','owedBy'],['مستحق عليّ لأحمد','owedBy'],['يجب علي أن أسدد لأحمد','owedBy']]) {
+  assert.equal(classifyDebtDirection(phrase), expected, 'debt direction: ' + phrase);
+}
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
-assert.ok(html.includes('sharaf-debts-v286.js?v=321') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v321 debt and reader fixes are loaded');
+assert.ok(html.includes('sharaf-debts-v323.js?v=323') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v323 debt and v321 reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(serviceWorker.includes('sharaf-platform-v322-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v322 cache includes the display cleaner');
+assert.ok(serviceWorker.includes('sharaf-platform-v323-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v322 cache includes the display cleaner');
 assert.ok(html.includes('sharaf-display-clean-v322.js?v=322'), 'reader display cleaner is loaded');
 assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
 assert.ok(tvSource.includes("sharaf:find-match-channels") && tvSource.includes('const providerMatches=provider?candidates.filter'), 'TV handoff filters M3U sports channels by selected provider');
 assert.ok(tvSource.includes('channels=shown;') && tvSource.includes('playChannel'), 'matched M3U channel list is rendered in Sharaf TV player');
-console.log('Sharaf v322 regression checks passed: debt, reader rendering, match-to-TV M3U handoff, and existing platform integrations.');
+console.log('Sharaf v323 regression checks passed: Arabic debt direction, reader rendering, match-to-TV M3U handoff, and existing platform integrations.');
