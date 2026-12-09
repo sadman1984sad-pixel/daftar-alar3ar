@@ -107,7 +107,7 @@ async function conversationalHandle(q,ctx){
  }
  const result=await baseHandle(raw,ctx);
  if(result){
-  if(/(سعر|ثمن|بكم)/.test(n)){
+  if(/(سعر|ثمن|بكم)/.test(n)||((n.split(' ').length<=3)&&!/(افتح|شغل|طقس|اخبار|مباريات|الراديو|التلفزيون|قناة|دين|خريطه|المسافه|مرحبا)/.test(n)&&/سعر/.test(norm(result)))){
    const material=n.replace(/(اعطني|اعطيني|كم|سعر|ثمن|بكم|اليوم|الان|الآن|من فضلك|لو سمحت)/g,' ').replace(/\s+/g,' ').trim();
    if(material)conversationTopic={kind:'price',material:material.split(' ').slice(-3).join(' ')};
   }else if(/(المسافه|المسافة|خريطه|خريطة)/.test(n))conversationTopic={kind:'map',query:raw};
