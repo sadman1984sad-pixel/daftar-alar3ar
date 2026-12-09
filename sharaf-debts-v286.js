@@ -60,7 +60,7 @@ window.sharafDebtVoiceCommand=async function(q){
   await window.showSharafPanel?.('debts');
   const found=debts.filter(x=>norm(x.name)===norm(who)&&x.amount>x.paid);
   if(found.length!==1)return found.length?'لدى '+who+' أكثر من دين مفتوح. افتح دفتر الديون واختر السجل المطلوب.':'لا يوجد دين مفتوح باسم '+who+'.';
-  const x=found[0];if(!confirm('تأكيد حذف دين '+x.name+' بقيمة '+fmt(x.amount-x.paid,x.currency)+'؟'))return 'تم إلغاء الحذف.';
+  const x=found[0];
   debts=debts.filter(z=>z.id!==x.id);write(debts);render();return 'تم حذف دين '+x.name+'.';
  }
  if(/(سجل|اضف|أضف|اكتب|احفظ).*(دين|مستحق)/.test(n)||/(دين|مستحق).*(على|لدى)/.test(n)){
