@@ -14,7 +14,8 @@ function classify(q){const n=N(q),story=/(قصه|حكايه|سيره|احكي|ح
  if(story&&/(دوله|بلد|دولة)/.test(n))return {kind:'country-story',subject:q,query:q+' تاريخ الدولة وأهم أحداثها'};
  if(/(لاعب|لاعبه|لاعبين|مسيره|هداف|مدرب|حارس مرمى)/.test(n))return {kind:'player',subject:q,query:q+' لاعب كرة قدم السيرة الذاتية المسيرة الأندية والإنجازات'};
  if(/(فريق|نادي|منتخب|تشكيله|بطولات النادي)/.test(n))return {kind:'team',subject:q,query:q+' فريق كرة القدم التاريخ البطولات اللاعبين'};
- if(/(مدينه|بلده|مدينة|بلدة|عاصمه|محافظه|قرية|قريه)/.test(n))return {kind:'city',subject:q,query:q+' مدينة التاريخ الجغرافيا السكان والمعالم'};
+ if(/(ما عاصمه|ما عاصمة|عاصمه|عاصمة)/.test(n))return {kind:'general',subject:q,query:q};
+ if(/(مدينه|بلده|مدينة|بلدة|محافظه|قرية|قريه)/.test(n))return {kind:'city',subject:q,query:q+' مدينة التاريخ الجغرافيا السكان والمعالم'};
  if(/(دوله|بلد|دولة|جمهوريه|مملكه)/.test(n))return {kind:'country',subject:q,query:q+' دولة التاريخ الجغرافيا السكان والاقتصاد'};
  if(story)return {kind:'story',subject:q,query:q+' قصة تاريخية'};
  if(/(ما عاصمه|ما عاصمة|كم عدد سكان|اين تقع|أين تقع|متى تاسس|متى تأسس|من اسس|من أسس|لماذا|كيف نشا|كيف نشأت|ما تاريخ)/.test(n))return {kind:'general',subject:q,query:q};
