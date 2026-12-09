@@ -44,5 +44,5 @@ assert.ok(voiceCss.includes('top:112px!important;left:12px!important') && voiceC
 assert.ok(!voicePosition.includes('appendChild') && !voicePosition.includes('insertAdjacentElement'), 'voice launcher is never moved or reparented after first paint');
 assert.ok(engineSource.includes('overflow-y:scroll!important') && engineSource.includes('height:0;max-height:none;min-height:0'), 'research reader has a dedicated flex scroll viewport');
 assert.ok(engineSource.includes('assistantTurn!==(window.__sharafAssistantTurnId||0)'), 'stale research results are blocked when a newer assistant turn starts');
-assert.ok(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8').includes('sharaf-platform-v313-1'), 'service worker cache is bumped');
-console.log('Sharaf v313 regression checks passed: country relevance, prophet isolation, stable voice launcher, and reader scrolling.');
+assert.ok(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8').includes('sharaf-platform-v319-1'), 'service worker cache is bumped');
+console.log('Sharaf v319 regression checks passed: country relevance, prophet isolation, stable voice launcher, and reader scrolling.');
