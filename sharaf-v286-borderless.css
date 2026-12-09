@@ -1,0 +1,38 @@
+/* Sharaf v286: remove decorative frames from the header and radio panels. */
+html body>header .brand-head,
+html body>header .brand-logo,
+html body>header .dashboard-info,
+html body>header .dashboard-info.weather,
+html body>header .dashboard-info.date{
+ border:0!important;outline:0!important;border-radius:0!important;
+ box-shadow:none!important;-webkit-box-shadow:none!important;
+}
+html body>header .brand-head{background:transparent!important}
+html body>header .brand-logo{background:transparent!important;filter:none!important}
+html body>header .brand-head:before,html body>header .brand-head:after,
+html body>header .brand-logo:before,html body>header .brand-logo:after,
+html body>header .dashboard-info:before,html body>header .dashboard-info:after{content:none!important;display:none!important}
+html body>header .dashboard-info.weather select{border:0!important;border-bottom:1px solid currentColor!important;border-radius:0!important;background:transparent!important}
+html body.radio-active main>#radio .sr-hero,
+html body.radio-active main>#radio .sr-panel,
+html body:has(main>#radio.active) main>#radio .sr-hero,
+html body:has(main>#radio.active) main>#radio .sr-panel,
+html body main>#radio #sharafRadioRoot,
+html body main>#radio .sr-shell{
+ border:0!important;outline:0!important;border-radius:0!important;
+ box-shadow:none!important;-webkit-box-shadow:none!important;
+}
+html body.radio-active main>#radio .sr-hero,
+html body:has(main>#radio.active) main>#radio .sr-hero,
+html body main>#radio .sr-hero{background:transparent!important}
+html body.radio-active main>#radio .sr-panel,
+html body:has(main>#radio.active) main>#radio .sr-panel,
+html body main>#radio .sr-panel{background:rgba(0,0,0,.10)!important}
+html body.radio-active main>#radio .sr-hero:before,
+html body.radio-active main>#radio .sr-hero:after,
+html body.radio-active main>#radio .sr-panel:before,
+html body.radio-active main>#radio .sr-panel:after,
+html body:has(main>#radio.active) main>#radio .sr-hero:before,
+html body:has(main>#radio.active) main>#radio .sr-hero:after,
+html body:has(main>#radio.active) main>#radio .sr-panel:before,
+html body:has(main>#radio.active) main>#radio .sr-panel:after{content:none!important;display:none!important}
