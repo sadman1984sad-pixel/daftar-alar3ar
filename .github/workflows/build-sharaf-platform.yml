@@ -48,7 +48,7 @@ jobs:
           node --check sharaf-voice-position-v279.js
           node --check sharaf-radio-v239.js
           node --check sharaf-radio-v239.js
-      - name: Run v321 regression tests
+      - name: Run v322 regression tests
         run: node tests_sharaf_v313_regression.test.js
       - name: Validate integration references
         run: |
