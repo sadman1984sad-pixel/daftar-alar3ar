@@ -1,0 +1,8 @@
+/* Sharaf v328 — restore natural vertical scrolling in Matches and keep bottom navigation clear. */
+html,body{overflow-x:clip!important}
+#matches{width:100%;max-width:100%;min-width:0;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;overflow-x:clip!important;clip-path:none!important;contain:none!important;position:relative;isolation:isolate;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+#matches>.card{width:100%;max-width:100%;min-width:0;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#matches #matchList{width:100%;max-width:100%;min-width:0;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;overflow-x:clip!important;contain:none!important;clip-path:none!important}
+#matches .match-card{height:auto!important;max-height:none!important;overflow:visible!important;overflow-wrap:anywhere}
+#matches .match-broadcasts,#matches .match-broadcast-links{overflow:visible!important;max-height:none!important}
+@media(max-width:600px){#matches{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}}
