@@ -730,10 +730,15 @@ $('stv2-export-backup').addEventListener('click',exportBackup);$('stv2-import-ba
 $('stv2-voice-search').addEventListener('click',voiceSearch);
 $('stv2-x-save').checked=false;$('stv2-epg-url').value=localStorage.getItem('sharaf_tv_epg_url_v217')||'';
 }
-// Sharaf Sport v281: bridge match cards to the existing in-app TV player.
+// Sharaf Sport v282: include the global M3U catalog cache as well as user playlists and satellite sources.
 window.addEventListener('sharaf:find-match-channels',e=>{
  const detail=e.detail||{};
- const all=[...channels,...allKnownChannels(),...satelliteGuide];
+ let globalCatalog=[];
+ try{
+  const saved=JSON.parse(localStorage.getItem('sharaf-tv-official-catalog-v2')||'null');
+  if(Array.isArray(saved?.channels))globalCatalog=saved.channels;
+ }catch(err){console.warn('Sharaf global TV catalog cache',err);}
+ const all=[...channels,...allKnownChannels(),...satelliteGuide,...globalCatalog];
  const seen=new Set();
  const unique=all.filter(c=>c&&c.url&&!seen.has(c.url)&&seen.add(c.url));
  const sportsRx=/(sport|sports|football|soccer|match|bein|\bssc\b|\bsky\b|tnt|eurosport|dazn|espn|abu dhabi|dubai sport|on time|الكأس|الرياضية|رياضة|سبورت|بي إن|بين سبورت|أبوظبي|دبي)/i;
