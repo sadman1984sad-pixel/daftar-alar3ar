@@ -75,7 +75,7 @@ jobs:
             ['sharaf-smart-assistant-v303.js', 'function footballProfile'],
             ['sharaf-smart-assistant-v303.js', 'function historicalSearch'],
             ['sharaf-smart-assistant-v303.js', 'https://en.wikipedia.org/w/api.php'],
-            ['sharaf-smart-assistant-v303.js', 'function privateQuery'],
+            ['sharaf-smart-assistant-v303.js', 'const privateQuery'],
             ['sharaf-voice-accessibility-v280.js', 'stv2-screenshot'],
             ['sharaf-voice-accessibility-v280.js', 'stv2-sleep'],
             ['index.html', 'id="emergency"'],
