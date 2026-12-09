@@ -35,6 +35,7 @@ jobs:
           node --check sharaf-unified-assistant-v295.js
           node --check sharaf-unified-assistant-v298.js
           node --check sharaf-unified-assistant-v300.js
+          node --check sharaf-knowledge-v301.js
           node --check sharaf-conversation-layer-v299.js
           node --check sharaf-voice-accessibility-v280.js
           node --check sharaf-voice-accessibility-v300.js
@@ -49,10 +50,12 @@ jobs:
           grep -q 'sharaf-logo-refinement-v280.css?v=280' service-worker.js
           grep -q 'sharaf-founder-logo.png?v=280' index.html
           grep -q 'sharaf-founder-logo.png?v=280' service-worker.js
-          grep -q 'sharaf-platform-v300-1' service-worker.js
+          grep -q 'sharaf-platform-v301-1' service-worker.js
           grep -q 'sharaf-tv-official-catalog-v2' sharaf-tv-dramalive-v229.js
           grep -q 'sharaf-unified-assistant-v300.js?v=300' index.html
           grep -q 'sharaf-unified-assistant-v300.js?v=300' service-worker.js
+          grep -q 'sharaf-knowledge-v301.js?v=301' index.html
+          grep -q 'sharaf-knowledge-v301.js?v=301' service-worker.js
           grep -q 'sharaf-voice-accessibility-v300.js?v=300' index.html
           grep -q 'sharaf-voice-accessibility-v300.js?v=300' service-worker.js
           grep -q 'sharaf-conversation-layer-v299.js?v=299' index.html
@@ -99,6 +102,7 @@ jobs:
           test -s sharaf-unified-assistant-v295.js
           test -s sharaf-unified-assistant-v298.js
           test -s sharaf-unified-assistant-v300.js
+          test -s sharaf-knowledge-v301.js
           test -s sharaf-conversation-layer-v299.js
           test -s sharaf-voice-accessibility-v280.js
           test -s sharaf-voice-accessibility-v300.js
@@ -124,11 +128,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v300-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v301-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v300-${{ github.sha }}
+          name: Sharaf-platform-v301-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
