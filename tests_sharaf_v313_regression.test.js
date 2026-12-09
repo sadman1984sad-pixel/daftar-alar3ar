@@ -76,7 +76,7 @@ console.log('Sharaf v326 regression checks passed: Arabic debt direction, source
 assert.ok(debtSource.includes('دين\\s+(?:علي|على)\\s+'), 'voice debt parser captures person after دين على');
 assert.ok(html.includes('sharaf-matches-tv-v325.css?v=325') && html.includes('sharaf-debts-v325.js?v=325'), 'v325 CSS and debt parser are loaded');
 assert.ok(html.includes("await window.showSharafPanel('television')") && html.includes('requestAnimationFrame(()=>requestAnimationFrame(resolve))'), 'match handoff opens TV before dispatching channel search');
-assert.ok(tvSource.includes("root.dataset.dramaliveV231='1'") && tvSource.includes('window.addEventListener(\'sharaf:find-match-channels\''), 'early TV handoff listener exists');
+assert.ok(tvSource.includes("root.dataset.dramaliveV232='1'") && tvSource.includes('window.addEventListener(\'sharaf:find-match-channels\''), 'early TV handoff listener exists');
 
 const findPersonMatch = debtSource.match(/const findPerson=\(\)=>\{[^\n]+\}/);
 assert.ok(findPersonMatch, 'voice debt person parser exists');
