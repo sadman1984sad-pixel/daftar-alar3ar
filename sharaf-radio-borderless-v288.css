@@ -1,0 +1,30 @@
+/* v287: remove the remaining weather and date frames while radio is active. */
+body:has(main>#radio.active) > header .dashboard-info.weather,
+body:has(main>#radio.active) > header .dashboard-info.date{
+ border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;
+}
+body:has(main>#radio.active) > header .dashboard-info.weather *,
+body:has(main>#radio.active) > header .dashboard-info.date *{box-shadow:none!important;outline:0!important}
+
+/* v288: remove the remaining outer frames from the radio section only. */
+html body:has(#radio.active) #radio,
+html body:has(#radio.active) #radio > .sr-shell,
+html body:has(#radio.active) #radio .sr-shell,
+html body:has(#radio.active) #radio .sr-hero,
+html body:has(#radio.active) #radio .sr-panel,
+html body:has(#radio.active) #radio .sr-player,
+html body:has(#radio.active) #radio .sr-station,
+html body:has(#radio.active) #radio .card {
+  border:0!important;outline:0!important;box-shadow:none!important;
+  -webkit-box-shadow:none!important;border-radius:0!important;
+}
+html body:has(#radio.active) #radio .sr-shell *:not(:focus-visible) {
+  border-color:transparent!important;box-shadow:none!important;-webkit-box-shadow:none!important;
+}
+html body:has(#radio.active) #radio .sr-shell::before,
+html body:has(#radio.active) #radio .sr-shell::after,
+html body:has(#radio.active) #radio .sr-hero::before,
+html body:has(#radio.active) #radio .sr-hero::after,
+html body:has(#radio.active) #radio .sr-panel::before,
+html body:has(#radio.active) #radio .sr-panel::after {content:none!important;display:none!important}
+html body:has(#radio.active) #radio :focus-visible {outline:2px solid #d5a052!important;outline-offset:2px}
