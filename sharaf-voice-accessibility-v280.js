@@ -387,7 +387,7 @@ const activePanel=document.querySelector('main>.panel.active');
 const content=(activePanel?.innerText||'').replace(/\s+/g,' ').trim();
 return content?content.slice(0,1400):'لا يوجد محتوى ظاهر لقراءته.';
 }
-async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
+async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');if(window.SharafUnifiedAssistant){try{const handled=await window.SharafUnifiedAssistant.handle(q,{go,sportsCommand,showQuickResult,wait});if(handled){say(handled);return}}catch(error){console.warn('[Sharaf Unified Assistant]',error);say('تعذر تنفيذ الطلب الذكي: '+(error?.message||'حدث خطأ غير متوقع'));return}}
 if(/(رقم|ارقام|الارقام|اعطني|اعطيني|ما هو|ما هي|بدي|اريد).*(اسعاف|طوارء|اطفاء|حريق|شرطه|نجده|الدفاع المدني)|^(الطوارء|ارقام الطوارء|رقم الطوارء|رقم الاسعاف|رقم الاطفاء|رقم الشرطه)$/.test(n)){busy=true;try{say(await emergencyCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
 if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: أعطني سعر السكر، كيف الطقس اليوم، ما مباريات اليوم، رقم الإسعاف أو الإطفاء، شغّل إذاعة القرآن بصوت عبد الباسط عبد الصمد، شغّل قناة العربية، افتح قسماً، أو اقرأ محتوى الصفحة.');return}
