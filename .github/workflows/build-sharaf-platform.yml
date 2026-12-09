@@ -36,10 +36,11 @@ jobs:
           node --check sharaf-unified-assistant-v298.js
           node --check sharaf-unified-assistant-v300.js
           node --check sharaf-knowledge-v301.js
-          node --check sharaf-smart-assistant-v303.js
+          node --check sharaf-smart-assistant-v304.js
+          node --check sharaf-voice-accessibility-v304.js
           node --check sharaf-conversation-layer-v299.js
           node --check sharaf-voice-accessibility-v280.js
-          node --check sharaf-voice-accessibility-v300.js
+          node --check sharaf-voice-accessibility-v304.js
           node --check sharaf-voice-position-v279.js
           node --check sharaf-radio-v239.js
           node --check sharaf-radio-v239.js
@@ -53,29 +54,29 @@ jobs:
             ['index.html', 'sharaf-founder-logo.png?v=280'],
             ['index.html', 'sharaf-unified-assistant-v300.js?v=300'],
             ['index.html', 'sharaf-knowledge-v301.js?v=301'],
-            ['index.html', 'sharaf-smart-assistant-v303.js?v=303'],
+            ['index.html', 'sharaf-smart-assistant-v304.js?v=304'],
             ['index.html', 'sharaf-conversation-layer-v299.js?v=299'],
-            ['index.html', 'sharaf-voice-accessibility-v300.js?v=300'],
+            ['index.html', 'sharaf-voice-accessibility-v304.js?v=304'],
             ['index.html', 'sharaf-weather-v300.js?v=300'],
             ['index.html', 'sharaf-section-loader-v249.js?v=249'],
             ['index.html', 'sharaf-smart-services-v255.js?v=255'],
             ['index.html', 'sharaf-exchange-rates-v253.js?v=253'],
             ['index.html', 'sharaf-notifications-v256.js?v=256'],
-            ['service-worker.js', 'sharaf-platform-v303-2'],
-            ['service-worker.js', 'sharaf-smart-assistant-v303.js?v=303'],
+            ['service-worker.js', 'sharaf-platform-v304-1'],
+            ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=304'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
-            ['service-worker.js', 'sharaf-voice-accessibility-v300.js?v=300'],
+            ['service-worker.js', 'sharaf-voice-accessibility-v304.js?v=304'],
             ['service-worker.js', 'sharaf-weather-v300.js?v=300'],
             ['service-worker.js', 'sharaf-section-loader-v249.js?v=249'],
             ['service-worker.js', 'restcountries.com'],
             ['sharaf-section-loader-v249.js', 'sharaf-radio-v239.js'],
             ['sharaf-section-loader-v249.js', 'sharaf-tv-player-v224'],
-            ['sharaf-smart-assistant-v303.js', 'function countryProfile'],
-            ['sharaf-smart-assistant-v303.js', 'function footballProfile'],
-            ['sharaf-smart-assistant-v303.js', 'function historicalSearch'],
-            ['sharaf-smart-assistant-v303.js', 'https://en.wikipedia.org/w/api.php'],
-            ['sharaf-smart-assistant-v303.js', 'const privateQuery'],
+            ['sharaf-smart-assistant-v304.js', 'function countryProfile'],
+            ['sharaf-smart-assistant-v304.js', 'function footballProfile'],
+            ['sharaf-smart-assistant-v304.js', 'function historicalSearch'],
+            ['sharaf-smart-assistant-v304.js', 'https://en.wikipedia.org/w/api.php'],
+            ['sharaf-smart-assistant-v304.js', 'const privateQuery'],
             ['sharaf-voice-accessibility-v280.js', 'stv2-screenshot'],
             ['sharaf-voice-accessibility-v280.js', 'stv2-sleep'],
             ['index.html', 'id="emergency"'],
@@ -106,10 +107,11 @@ jobs:
           test -s sharaf-unified-assistant-v298.js
           test -s sharaf-unified-assistant-v300.js
           test -s sharaf-knowledge-v301.js
-          test -s sharaf-smart-assistant-v303.js
+          test -s sharaf-smart-assistant-v304.js
+          test -s sharaf-voice-accessibility-v304.js
           test -s sharaf-conversation-layer-v299.js
           test -s sharaf-voice-accessibility-v280.js
-          test -s sharaf-voice-accessibility-v300.js
+          test -s sharaf-voice-accessibility-v304.js
           test -s sharaf-logo-refinement-v280.css
           test -s sharaf-voice-position-v279.js
           test -s sharaf-radio-v239.js
@@ -132,11 +134,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v303-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v304-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v303-${{ github.sha }}
+          name: Sharaf-platform-v304-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
