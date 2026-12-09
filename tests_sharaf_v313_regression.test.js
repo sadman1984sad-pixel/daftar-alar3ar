@@ -6,6 +6,9 @@ const path = require('node:path');
 const root = __dirname;
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const engineSource = fs.readFileSync(path.join(root, 'sharaf-research-engine-v307.js'), 'utf8');
+const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v286.js'), 'utf8');
+const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-v321.js'), 'utf8');
+const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const context = {
   window: { SharafUnifiedAssistant: { handle: async () => null } },
   document: {},
@@ -44,5 +47,9 @@ assert.ok(voiceCss.includes('top:112px!important;left:12px!important') && voiceC
 assert.ok(!voicePosition.includes('appendChild') && !voicePosition.includes('insertAdjacentElement'), 'voice launcher is never moved or reparented after first paint');
 assert.ok(engineSource.includes('overflow-y:scroll!important') && engineSource.includes('height:0;max-height:none;min-height:0'), 'research reader has a dedicated flex scroll viewport');
 assert.ok(engineSource.includes('assistantTurn!==(window.__sharafAssistantTurnId||0)'), 'stale research results are blocked when a newer assistant turn starts');
-assert.ok(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8').includes('sharaf-platform-v319-1'), 'service worker cache is bumped');
-console.log('Sharaf v319 regression checks passed: country relevance, prophet isolation, stable voice launcher, and reader scrolling.');
+assert.ok(debtSource.includes("دين\\s+علي") && debtSource.includes("انا\\s+مدين"), 'voice debt direction distinguishes owed-to from owed-by phrases');
+assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
+assert.ok(html.includes('sharaf-debts-v286.js?v=321') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v321 debt and reader fixes are loaded');
+assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
+assert.ok(serviceWorker.includes('sharaf-platform-v321-1') && serviceWorker.includes('sharaf-debt-search-fix-v321.js?v=321'), 'service worker v321 cache includes the new fixes');
+console.log('Sharaf v321 regression checks passed: country relevance, prophet isolation, voice launcher, debt direction, reader scrolling, and navigation.');
