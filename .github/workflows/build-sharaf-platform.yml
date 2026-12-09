@@ -32,6 +32,7 @@ jobs:
           node --check sharaf-notifications-v256.js
           node --check sharaf-smart-services-v255.js
           node --check sharaf-debts-v286.js
+          node --check sharaf-debt-search-fix-v321.js
           node --check sharaf-unified-assistant-v295.js
           node --check sharaf-unified-assistant-v298.js
           node --check sharaf-unified-assistant-v300.js
@@ -46,7 +47,7 @@ jobs:
           node --check sharaf-voice-position-v279.js
           node --check sharaf-radio-v239.js
           node --check sharaf-radio-v239.js
-      - name: Run v313 regression tests
+      - name: Run v321 regression tests
         run: node tests_sharaf_v313_regression.test.js
       - name: Validate integration references
         run: |
@@ -58,7 +59,7 @@ jobs:
             ['index.html', 'sharaf-founder-logo.png?v=280'],
             ['index.html', 'sharaf-unified-assistant-v300.js?v=300'],
             ['index.html', 'sharaf-knowledge-v301.js?v=301'],
-            ['index.html', 'sharaf-smart-assistant-v304.js?v=304'],
+            ['index.html', 'sharaf-smart-assistant-v304.js?v=318'],
             ['index.html', 'sharaf-research-engine-v307.js?v=312'],
             ['sharaf-research-engine-v307.js', 'function showProphetsIndex'],
             ['sharaf-research-engine-v307.js', 'function prophetQueries'],
@@ -80,8 +81,14 @@ jobs:
             ['index.html', 'sharaf-smart-services-v255.js?v=255'],
             ['index.html', 'sharaf-exchange-rates-v253.js?v=253'],
             ['index.html', 'sharaf-notifications-v256.js?v=256'],
-            ['service-worker.js', 'sharaf-platform-v313-1'],
-            ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=304'],
+            ['index.html', 'sharaf-debts-v286.js?v=321'],
+            ['index.html', 'sharaf-debt-search-fix-v321.js?v=321'],
+            ['sharaf-debts-v286.js', 'دين\\\\s+علي'],
+            ['sharaf-debt-search-fix-v321.js', 'scrollIntoView'],
+            ['sharaf-debt-search-fix-v321.js', 'sv274QuickResult'],
+            ['service-worker.js', 'sharaf-debt-search-fix-v321.js?v=321'],
+            ['service-worker.js', 'sharaf-platform-v321-2'],
+            ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=318'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
             ['service-worker.js', 'sharaf-voice-accessibility-v304.js?v=311'],
@@ -157,11 +164,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v313-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v321-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v313-${{ github.sha }}
+          name: Sharaf-platform-v321-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
