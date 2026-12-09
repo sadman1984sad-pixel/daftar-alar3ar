@@ -8,7 +8,7 @@ const bases={ar:'https://ar.wikipedia.org',en:'https://en.wikipedia.org'};
 let last={query:'',subject:'',kind:'',at:0};
 function classify(q){const n=N(q),story=/(قصه|حكايه|سيره|احكي|حدثني|اروي|روايه)/.test(n);if(privateRx.test(n))return null;
  if(/قصص الانبياء|قصص جميع الانبياء|جميع قصص الانبياء/.test(n))return {kind:'prophets-index',subject:'الأنبياء المذكورون في القرآن',query:'قصص الأنبياء المذكورين في القرآن الكريم'};
-  const prophet=Object.keys(prophets).find(k=>new RegExp('(^| )'+k+'( |$)').test(n));
+  const prophet=Object.keys(prophets).find(k=>new RegExp('(^| )'+N(k)+'( |$)').test(n));
  if(story&&prophet)return {kind:'prophet',subject:prophets[prophet],query:'قصة النبي '+prophets[prophet]+' عليه السلام'};
  if(story&&/(مدينه|بلده|مدينة|بلدة)/.test(n))return {kind:'city-story',subject:q,query:q+' تاريخ المدينة نشأتها وأهم أحداثها'};
  if(story&&/(دوله|بلد|دولة)/.test(n))return {kind:'country-story',subject:q,query:q+' تاريخ الدولة وأهم أحداثها'};
