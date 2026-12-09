@@ -62,7 +62,7 @@ jobs:
             ['index.html', 'sharaf-smart-services-v255.js?v=255'],
             ['index.html', 'sharaf-exchange-rates-v253.js?v=253'],
             ['index.html', 'sharaf-notifications-v256.js?v=256'],
-            ['service-worker.js', 'sharaf-platform-v304-1'],
+            ['service-worker.js', 'sharaf-platform-v306-1'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=304'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
@@ -70,6 +70,9 @@ jobs:
             ['service-worker.js', 'sharaf-weather-v300.js?v=300'],
             ['service-worker.js', 'sharaf-section-loader-v249.js?v=249'],
             ['service-worker.js', 'restcountries.com'],
+            ['index.html', 'https://photon.komoot.io/api/'],
+            ['index.html', 'function airDistance(a,b)'],
+            ['index.html', "routed-'+p+'/route/v1/'+p+'/"],
             ['sharaf-section-loader-v249.js', 'sharaf-radio-v239.js'],
             ['sharaf-section-loader-v249.js', 'sharaf-tv-player-v224'],
             ['sharaf-smart-assistant-v304.js', 'function countryProfile'],
@@ -134,11 +137,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v304-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v306-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v304-${{ github.sha }}
+          name: Sharaf-platform-v306-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
