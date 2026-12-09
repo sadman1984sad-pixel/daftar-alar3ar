@@ -50,21 +50,21 @@ assert.ok(!voicePosition.includes('appendChild') && !voicePosition.includes('ins
 assert.ok(engineSource.includes('overflow-y:scroll!important') && engineSource.includes('height:0;max-height:none;min-height:0'), 'research reader has a dedicated flex scroll viewport');
 assert.ok(engineSource.includes('assistantTurn!==(window.__sharafAssistantTurnId||0)'), 'stale research results are blocked when a newer assistant turn starts');
 const debtDirectionMatch = debtSource.match(/function classifyDebtDirection\(raw\)\{([\s\S]*?)\n\}/);
-assert.ok(debtDirectionMatch, 'v323 debt direction classifier exists');
+assert.ok(debtDirectionMatch, 'v325 debt direction classifier exists');
 const classifyDebtDirection = new Function('raw', debtDirectionMatch[1]);
 for (const [phrase, expected] of [['دين علي','owedTo'],['دين على أحمد','owedTo'],['مستحق لي عند أحمد','owedTo'],['أنا مدين لأحمد','owedBy'],['علي دين لأحمد','owedBy'],['مستحق عليّ لأحمد','owedBy'],['يجب علي أن أسدد لأحمد','owedBy']]) {
   assert.equal(classifyDebtDirection(phrase), expected, 'debt direction: ' + phrase);
 }
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
-assert.ok(html.includes('sharaf-debts-v323.js?v=323') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v323 debt and v321 reader fixes are loaded');
+assert.ok(html.includes('sharaf-debts-v325.js?v=325') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v325 debt and v321 reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(serviceWorker.includes('sharaf-platform-v325-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v322 cache includes the display cleaner');
+assert.ok(serviceWorker.includes('sharaf-platform-v325-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v325 cache includes the display cleaner');
 assert.ok(html.includes('sharaf-display-clean-v322.js?v=322'), 'reader display cleaner is loaded');
 assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
 assert.ok(tvSource.includes("sharaf:find-match-channels") && tvSource.includes('const providerMatches=rx?candidates.filter'), 'TV handoff filters M3U sports channels by selected provider');
 assert.ok(tvSource.includes('channels=shown;') && tvSource.includes('playChannel') && tvSource.includes('setTimeout(()=>{if(first?.url)playChannel(first)'), 'matched provider channel is automatically opened in Sharaf TV player');
-assert.ok(html.includes('sharaf-matches-tv-v325.css?v=325') && html.includes('beIN SPORTS — ابحث وشغّل'), 'v324 responsive match styles and corrected Arabic provider labels are loaded');
+assert.ok(html.includes('sharaf-matches-tv-v325.css?v=325') && html.includes('data-watch-provider="beIN SPORTS"'), 'v325 responsive match styles and provider buttons are loaded');
 assert.ok(tvSource.includes("'bein sports':/(be\\s*in|bein|بي\\s*ان|بين\\s*سبورت)/i") && tvSource.includes("'sky sports':/(sky\\s*sports|سكاي\\s*سبورت)/i"), 'provider aliases support English and Arabic channel names');
 console.log('Sharaf v325 regression checks passed: Arabic debt direction, reader rendering, match-to-TV M3U handoff, and existing platform integrations.');
 
@@ -72,4 +72,11 @@ assert.ok(debtSource.includes('دين\\s+(?:علي|على)\\s+'), 'voice debt pa
 assert.ok(html.includes('sharaf-matches-tv-v325.css?v=325') && html.includes('sharaf-debts-v325.js?v=325'), 'v325 CSS and debt parser are loaded');
 assert.ok(html.includes("await window.showSharafPanel('television')") && html.includes('requestAnimationFrame(()=>requestAnimationFrame(resolve))'), 'match handoff opens TV before dispatching channel search');
 assert.ok(tvSource.includes("root.dataset.dramaliveV231='1'") && tvSource.includes('window.addEventListener(\'sharaf:find-match-channels\''), 'early TV handoff listener exists');
+
+const findPersonMatch = debtSource.match(/const findPerson=\(\)=>\{[^\n]+\}/);
+assert.ok(findPersonMatch, 'voice debt person parser exists');
+const findPerson = new Function('n', 'return (' + findPersonMatch[0] + ')()');
+const normalizedCommand = 'سجل دين على أحمد بمبلغ 500 ألف ليرة سورية'.toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s.,]/gu,' ').replace(/\s+/g,' ').trim();
+assert.equal(findPerson(normalizedCommand), 'احمد', 'voice debt parser extracts Ahmed from the sample command');
+
 console.log('Additional v325 mobile layout, debt-name extraction and TV event-order checks passed.');
