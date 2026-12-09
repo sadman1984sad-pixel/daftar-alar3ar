@@ -120,7 +120,7 @@ return 'وجدت سعر '+material+'. ظهرت بطاقة السعر وانتق�
 }
 async function weatherCommand(q){
 await go('weather');
-const nq=N(q),knownCities=['دمشق','ريف دمشق','حمص','حماة','حلب','اللاذقية','طرطوس','إدلب','درعا','السويداء','دير الزور','الرقة','الحسكة','القنيطرة'];let city=knownCities.find(name=>nq.includes(N(name)))||'';if(!city){const explicit=nq.match(/(?:في|بمدينة|مدينة)\\s+(.+?)(?:\\s+(?:اليوم|الان|الآن|غدا|غداً))?$/);if(explicit)city=explicit[1].trim()}
+const nq=N(q),knownCities=['دمشق','ريف دمشق','حمص','حماة','حلب','اللاذقية','طرطوس','إدلب','درعا','السويداء','دير الزور','الرقة','الحسكة','القنيطرة'];let city=knownCities.find(name=>nq.includes(N(name)))||'';if(!city){const explicit=nq.match(/(?:في|بمدينة|مدينة)\s+(.+?)(?:\s+(?:اليوم|الان|الآن|غدا|غداً))?$/);if(explicit)city=explicit[1].trim()}
 if(city.length>1){const input=$('weatherGlobalCity'),btn=$('weatherSearchCity');if(input&&btn){input.value=city;btn.click();await wait(1800)}}else{$('refreshWeather')?.click();await wait(900)}
 const info=$('weatherLiveInfo');
 for(let i=0;i<24&&(!info?.querySelector('.weather-hero'));i++)await wait(300);
