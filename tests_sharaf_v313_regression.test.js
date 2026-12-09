@@ -11,6 +11,7 @@ const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v230.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v322.js'), 'utf8');
+const matchStyles = fs.readFileSync(path.join(root, 'sharaf-matches-tv-v325.css'), 'utf8');
 const context = {
   window: { SharafUnifiedAssistant: { handle: async () => null } },
   document: {},
@@ -58,12 +59,14 @@ for (const [phrase, expected] of [['دين علي','owedTo'],['دين على أ�
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
 assert.ok(html.includes('sharaf-debts-v323.js?v=323') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v323 debt and v321 reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(serviceWorker.includes('sharaf-platform-v324-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v322 cache includes the display cleaner');
+assert.ok(serviceWorker.includes('sharaf-platform-v325-1') && serviceWorker.includes('sharaf-display-clean-v322.js?v=322'), 'service worker v325 cache includes the display cleaner');
 assert.ok(html.includes('sharaf-display-clean-v322.js?v=322'), 'reader display cleaner is loaded');
 assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
 assert.ok(tvSource.includes("sharaf:find-match-channels") && tvSource.includes('const providerMatches=rx?candidates.filter'), 'TV handoff filters M3U sports channels by selected provider');
 assert.ok(tvSource.includes('channels=shown;') && tvSource.includes('playChannel') && tvSource.includes('setTimeout(()=>{if(first?.url)playChannel(first)'), 'matched provider channel is automatically opened in Sharaf TV player');
-assert.ok(html.includes('sharaf-matches-tv-v324.css?v=324') && html.includes('beIN SPORTS — ابحث وشغّل'), 'v324 responsive match styles and corrected Arabic provider labels are loaded');
+assert.ok(html.includes('sharaf-matches-tv-v325.css?v=325') && html.includes('beIN SPORTS — البحث عن القناة'), 'v325 responsive match styles and Arabic provider labels are loaded');
+assert.ok(matchStyles.includes('color:var(--ink,#14243a)') && matchStyles.includes('#matches pre,#matches code{display:none!important}'), 'match broadcast buttons use a defined text color and code blocks are hidden');
+assert.ok(html.includes('application-version\" content=\"325'), 'app metadata identifies v325');
 assert.ok(tvSource.includes("'bein sports':/(be\\s*in|bein|بي\\s*ان|بين\\s*سبورت)/i") && tvSource.includes("'sky sports':/(sky\\s*sports|سكاي\\s*سبورت)/i"), 'provider aliases support English and Arabic channel names');
 console.log('Sharaf v324 regression checks passed: Arabic debt direction, reader rendering, match-to-TV M3U handoff, and existing platform integrations.');
