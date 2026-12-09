@@ -33,6 +33,7 @@ jobs:
           node --check sharaf-smart-services-v255.js
           node --check sharaf-debts-v286.js
           node --check sharaf-debt-search-fix-v321.js
+          node --check sharaf-display-clean-v322.js
           node --check sharaf-unified-assistant-v295.js
           node --check sharaf-unified-assistant-v298.js
           node --check sharaf-unified-assistant-v300.js
@@ -87,7 +88,11 @@ jobs:
             ['sharaf-debt-search-fix-v321.js', 'scrollIntoView'],
             ['sharaf-debt-search-fix-v321.js', 'sv274QuickResult'],
             ['service-worker.js', 'sharaf-debt-search-fix-v321.js?v=321'],
-            ['service-worker.js', 'sharaf-platform-v321-2'],
+            ['service-worker.js', 'sharaf-platform-v322-1'],
+            ['index.html', 'sharaf-display-clean-v322.js?v=322'],
+            ['service-worker.js', 'sharaf-display-clean-v322.js?v=322'],
+            ['index.html', 'data-watch-provider="beIN SPORTS"'],
+            ['sharaf-tv-dramalive-v229.js', 'const providerMatches=provider?candidates.filter'],
             ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=318'],
             ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
             ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
@@ -164,11 +169,11 @@ jobs:
       - name: Package complete platform
         run: |
           mkdir -p dist
-          zip -qr "dist/Sharaf-platform-v321-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
+          zip -qr "dist/Sharaf-platform-v322-$(git rev-parse --short HEAD).zip" . -x '.git/*' 'dist/*'
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v321-${{ github.sha }}
+          name: Sharaf-platform-v322-${{ github.sha }}
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
