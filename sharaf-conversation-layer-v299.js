@@ -17,7 +17,7 @@ function candidates(){
  document.querySelectorAll('main>.panel').forEach(panel=>{
   const pid=panel.id,section=panel.querySelector('h1,h2,h3')?.textContent?.trim()||pid;
   panel.querySelectorAll('h1,h2,h3,h4,article,li,[data-history-query],.card,.news-item,.directory-entry,.offer-card,.match-card,.sy-result').forEach(el=>{
-   if(seen.has(el)||el.closest('[hidden]')||el.offsetParent===null)return;
+   if(seen.has(el)||el.closest('[hidden]'))return;
    seen.add(el);const text=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
    if(text.length<18||text.length>2600)return;
    out.push({el,panel:pid,section,text});
