@@ -7,7 +7,7 @@ function clean(value){
  s=s.replace(/\[\s*['"]([^'"]+)['"]\s*,\s*\[\s*\/?['"]?https?:\/\/[^'"]+['"]?\s*,\s*['"]([^'"]+)['"]\s*\]\s*\]/g,'$1 — $2');
  s=s.replace(/\[\s*['"]([^'"]+)['"]\s*,\s*['"]?https?:\/\/[^'"]+['"]?\s*\]/g,'$1');
  s=s.replace(/\[\s*\/?['"]?(https?:\/\/[^'"]+)['"]?\s*,?\s*\]/g,'$1');
- s=s.replace(/\[\s*\/?https?:\/\/[^\]\s]+/g,' ');
+ s=s.replace(/\[\s*\/?(https?:\/\/[^\]\s,]+)/g,'$1');
  s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'$1');
  s=s.replace(/\]\s*,\s*\[/g,'، ');
  s=s.replace(/\b(?:url|href|sourceUrl)\s*:\s*['"][^'"]+['"]\s*,?/gi,'');
@@ -17,7 +17,7 @@ function clean(value){
 function linkify(node){
  const raw=node.nodeValue||'',textValue=clean(raw);if(!textValue||textValue===raw&&!/https?:\/\//i.test(raw))return;
  const re=/https?:\/\/[^\s<>"'،؛)\]]+/gi,frag=document.createDocumentFragment();let last=0,m,changed=false;
- while((m=re.exec(textValue))){let url=m[0].replace(/[.,؛،]+$/,'');if(!url)continue;frag.append(document.createTextNode(textValue.slice(last,m.index)));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=url;a.style.cssText='color:#8ce6ff;text-decoration:underline;overflow-wrap:anywhere';frag.append(a);last=m.index+m[0].length;changed=true;}
+ while((m=re.exec(textValue))){const full=m[0],url=full.replace(/[.,؛،,]+$/,'');if(!url)continue;frag.append(document.createTextNode(textValue.slice(last,m.index)));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=url;a.style.cssText='color:#8ce6ff;text-decoration:underline;overflow-wrap:anywhere';frag.append(a);const suffix=full.slice(url.length);if(suffix)frag.append(document.createTextNode(suffix));last=m.index+full.length;changed=true;}
  if(changed){frag.append(document.createTextNode(textValue.slice(last)));node.parentNode?.replaceChild(frag,node);}
  else if(textValue!==raw)node.nodeValue=textValue;
 }
