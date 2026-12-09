@@ -390,7 +390,8 @@ if(/(ملء الشاشه|ملء الشاشة|شاشه كامله|شاشة كام
 if(/(اعد المحاوله|اعادة المحاوله|حاول مجددا)/.test(n)&&$('stv2-retry')){$('stv2-retry').click();say('طلبت إعادة محاولة تشغيل القناة.');return}
 if(/(اوقف الراديو|وقف الراديو|اغلق الراديو)/.test(n)&&$('radioStop')){$('radioStop').click();say('تم إيقاف الراديو.');return}
 if(/(المحطه التاليه|المحطة التالية|الاذاعه التاليه|الإذاعة التالية)/.test(n)&&$('radioNext')){$('radioNext').click();say('انتقلت إلى المحطة التالية.');return}
-if(/(طقس|الطقس|حالة الجو|درجه الحراره|درجة الحرارة|تمطر|مطر)/.test(n)){busy=true;try{say(await weatherCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(دين|ديون|مديون|مستحقات|سداد|سدّد|سدد)/.test(n)&&window.sharafDebtVoiceCommand){busy=true;try{const result=await window.sharafDebtVoiceCommand(q);if(result)say(result)}finally{busy=false;if(active&&hands)restartLater(700)}return}
+ if(/(طقس|الطقس|حالة الجو|درجه الحراره|درجة الحرارة|تمطر|مطر)/.test(n)){busy=true;try{say(await weatherCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(اخبار|الاخبار|خبر)/.test(n)){busy=true;try{say(await newsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(مباريات|المباريات|الدوري|كرة القدم|كره القدم|نتائج المباريات)/.test(n)){busy=true;try{say(await sportsCommand(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/(ابحث|فتش).*(دليل|خدمه|خدمات|ورشه|مستشفى|صيدليه|مطعم)/.test(n)){busy=true;try{say(await serviceSearch(n))}finally{busy=false;if(active&&hands)restartLater(700)}return}
