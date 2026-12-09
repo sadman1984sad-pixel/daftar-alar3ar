@@ -68,7 +68,7 @@ window.sharafDebtVoiceCommand=async function(q){
   let amount=amountMatch?toNumber(amountMatch[1].replace(/مليون|ملايين|الف|الاف|آلاف|ألف/g,'')):wordAmount;if(amountMatch&&/مليون|ملايين/.test(amountMatch[1]))amount*=1e6;else if(amountMatch&&/الف|الاف|آلاف|ألف/.test(amountMatch[1]))amount*=1e3;
   const currency=/دولار|امريكي/.test(n)?'USD':/يورو/.test(n)?'EUR':/ريال سعودي/.test(n)?'SAR':/تركي/.test(n)?'TRY':/درهم/.test(n)?'AED':/لبناني/.test(n)?'LBP':/دينار اردني/.test(n)?'JOD':'SYP';
   await window.showSharafPanel?.('debts');
-  return await window.sharafDebtConfirmAdd({name:person,amount,currency,type:(/دين\\s+علي(?:\\s|$)|علي\\s+دين|انا\\s+مدين|مستحق\\s+علي|في\\s+ذمتي|يجب\\s+ان\\s+اسدد|انا\\s+مطالب\\s+بالسداد/.test(raw.normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').toLowerCase())?'owedBy':'owedTo'),dueDate:'',reminder:'none',source:'voice'});
+  return await window.sharafDebtConfirmAdd({name:person,amount,currency,type:(/دين\s+علي(?:\s|$)|علي\s+دين|انا\s+مدين|مستحق\s+علي|في\s+ذمتي|يجب\s+ان\s+اسدد|انا\s+مطالب\s+بالسداد/.test(raw.normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g,'').toLowerCase())?'owedBy':'owedTo'),dueDate:'',reminder:'none',source:'voice'});
  }
  if(/(موعد|متى).*(سداد|دين)/.test(n)){await window.showSharafPanel?.('debts');return open.filter(x=>!person||norm(x.name).includes(norm(person))).map(x=>x.name+' موعده '+(x.dueDate||'غير محدد')).join('؛ ')||'لا توجد مواعيد مسجلة.';}
  return null;
