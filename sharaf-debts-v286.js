@@ -60,8 +60,7 @@ window.sharafDebtVoiceCommand=async function(q){
   await window.showSharafPanel?.('debts');
   const found=debts.filter(x=>norm(x.name)===norm(who)&&x.amount>x.paid);
   if(found.length!==1)return found.length?'لدى '+who+' أكثر من دين مفتوح. افتح دفتر الديون واختر السجل المطلوب.':'لا يوجد دين مفتوح باسم '+who+'.';
-  const x=found[0];
-  debts=debts.filter(z=>z.id!==x.id);write(debts);render();return 'تم حذف دين '+x.name+'.';
+  return await window.sharafDebtConfirmDelete(raw);
  }
  if(/(سجل|اضف|أضف|اكتب|احفظ).*(دين|مستحق)/.test(n)||/(دين|مستحق).*(على|لدى)/.test(n)){
   if(!person)return 'لم أتعرف إلى اسم الشخص. قل: سجل دين على أحمد بمبلغ 500 ألف ليرة سورية.';
@@ -77,9 +76,9 @@ window.sharafDebtVoiceCommand=async function(q){
 
 window.sharafDebtConfirmDelete=async function(q){
  const raw=String(q||'').trim();
- const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\\p{L}\\p{N}\\s.,]/gu,' ').replace(/\\s+/g,' ').trim();
+ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s.,]/gu,' ').replace(/\s+/g,' ').trim();
  const n=norm(raw);
- const m=n.match(/(?:دين|سجل)\\s+(?:على\\s+)?([\\p{L}][\\p{L}\\s-]{0,35})$/u);
+ const m=n.match(/(?:دين|سجل)\s+(?:على\s+)?([\p{L}][\p{L}\s-]{0,35})$/u);
  const who=m?.[1]?.trim().replace(/[،,.]+$/,'')||'';
  if(!who)return 'اذكر اسم الشخص، مثلاً: احذف دين أحمد.';
  await window.showSharafPanel?.('debts');
