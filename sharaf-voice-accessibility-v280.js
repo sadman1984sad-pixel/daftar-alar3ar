@@ -118,6 +118,19 @@ if(!article){const msg=$('voicePriceStatus')?.textContent||'لم أجد '+materi
 const detail=(article.innerText||'').replace(/\s+/g,' ').trim();showQuickResult(detail);article.scrollIntoView({behavior:'smooth',block:'center'});article.style.outline='2px solid #43c8ff';article.style.outlineOffset='3px';setTimeout(()=>{article.style.outline='';article.style.outlineOffset=''},5000);
 return 'وجدت سعر '+material+'. ظهرت بطاقة السعر وانتقلت مباشرة إلى نتيجتها في قسم الأسعار.';
 }
+async function quickMaterialPrice(q){
+const material=String(q||'').replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').replace(/(من فضلك|لو سمحت|اليوم|الان|الآن|سعر|ثمن|كيلو|الكيلو|مادة|المادة)/g,' ').replace(/\s+/g,' ').trim();
+if(!material||material.length>36||material.split(' ').length>3||/^(افتح|شغل|شغ ل|اذهب|انتقل|ابحث|طقس|اخبار|مباريات|الراديو|التلفزيون|قناة|احسب)/.test(N(material)))return null;
+await go('products');
+const input=$('voicePriceQuery'),btn=$('voicePriceSearch');
+if(!input||!btn)return null;
+input.value=material;btn.click();await wait(350);
+const article=$('voicePriceResults')?.querySelector('.assistant-search-hit');
+if(!article)return null;
+const detail=(article.innerText||'').replace(/\s+/g,' ').trim();
+showQuickResult(detail);article.scrollIntoView({behavior:'smooth',block:'center'});
+return 'سعر '+material+': '+detail;
+}
 async function weatherCommand(q){
 await go('weather');
 const nq=N(q),knownCities=['دمشق','ريف دمشق','حمص','حماة','حلب','اللاذقية','طرطوس','إدلب','درعا','السويداء','دير الزور','الرقة','الحسكة','القنيطرة'];let city=knownCities.find(name=>nq.includes(N(name)))||'';if(!city){const explicit=nq.match(/(?:في|بمدينة|مدينة)\s+(.+?)(?:\s+(?:اليوم|الان|الآن|غدا|غداً))?$/);if(explicit)city=explicit[1].trim()}
@@ -400,6 +413,7 @@ if(/(اصعد|اعلى الصفحه|فوق)/.test(n)){scrollTo({top:0,behavior:'
 const cleaned=N(q).replace(/^(افتح|اذهب الى|انتقل الى|اعرض|ادخل الى|روح على|بدي افتح|اريد فتح)\s*/,'').replace(/^(قسم|صفحه|تبويب)\s*/,'').trim(),id=section(cleaned)||section(cleaned.replace(/^(قسم|صفحه|تبويب)\s*/,''));
 if(id){busy=true;const ok=await go(id);busy=false;say(ok?'تم فتح قسم '+(items().find(x=>x.id===id)?.label||id)+'.':'لم أتمكن من فتح هذا القسم.');if(active&&hands)restartLater(500);return}
 if(/(ارجع|عود|الرئيسيه|الصفحه الرئيسيه)/.test(n)){await go('home');say('عدت إلى الصفحة الرئيسية.');return}
+const barePrice=await quickMaterialPrice(q);if(barePrice){say(barePrice);return}
 const ai=$('assistantInput'),send=$('assistantSend');if(ai&&send){await go('assistant');ai.value=q;send.click();await wait(250);say(($('assistantChat')?.lastElementChild?.innerText||'لم أفهم الطلب.').slice(0,650));return}
 say('لم أفهم الأمر. قل مساعدة لسماع الأوامر المتاحة.')}
 window.SharafVoiceBridge={onResult(text,isFinal=true){if(!active||!isFinal||!String(text||'').trim())return;runCommand(String(text).trim())},onStatus(message){status(String(message||''))},onModelReady(ready,message){status(message||(ready?'أصبح التعرف الصوتي جاهزاً.':'تعذر تجهيز التعرف الصوتي.'))},onError(message){status(String(message||'حدث خطأ في المحرك الصوتي المحلي.'))}};
