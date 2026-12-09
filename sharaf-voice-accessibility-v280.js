@@ -120,7 +120,7 @@ return 'وجدت سعر '+material+'. ظهرت بطاقة السعر وانتق�
 }
 async function weatherCommand(q){
 await go('weather');
-const city=q.replace(/(كيف|ما|شو|اعطني|اعطيني|اخبرني|حالة|طقس|الطقس|الجو|في|بمدينة|مدينة|اليوم|الان|الآن|من فضلك|درجة|الحرارة)/g,' ').replace(/\s+/g,' ').trim();
+const nq=N(q),knownCities=['دمشق','ريف دمشق','حمص','حماة','حلب','اللاذقية','طرطوس','إدلب','درعا','السويداء','دير الزور','الرقة','الحسكة','القنيطرة'];let city=knownCities.find(name=>nq.includes(N(name)))||'';if(!city){const explicit=nq.match(/(?:في|بمدينة|مدينة)\\s+(.+?)(?:\\s+(?:اليوم|الان|الآن|غدا|غداً))?$/);if(explicit)city=explicit[1].trim()}
 if(city.length>1){const input=$('weatherGlobalCity'),btn=$('weatherSearchCity');if(input&&btn){input.value=city;btn.click();await wait(1800)}}else{$('refreshWeather')?.click();await wait(900)}
 const info=$('weatherLiveInfo');
 for(let i=0;i<24&&(!info?.querySelector('.weather-hero'));i++)await wait(300);
@@ -356,7 +356,7 @@ const content=(activePanel?.innerText||'').replace(/\s+/g,' ').trim();
 return content?content.slice(0,1400):'لا يوجد محتوى ظاهر لقراءته.';
 }
 async function runCommand(raw){const q=raw.replace(/^(يا\s+)?(مساعد شرف|يا شرف|شرف)\s*/,'').trim(),n=N(q);if(!n)return;show(raw,'جارٍ تنفيذ الأمر…');
-if(/(رقم|ارقام|الارقام|اعطني|اعطيني|ما هو|ما هي|بدي|اريد).*(اسعاف|طوارئ|اطفاء|حريق|شرطة|نجدة|الدفاع المدني)|^(الطوارئ|ارقام الطوارئ|رقم الطوارئ|رقم الاسعاف|رقم الاطفاء|رقم الشرطة)$/.test(n)){busy=true;try{say(await emergencyCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
+if(/(رقم|ارقام|الارقام|اعطني|اعطيني|ما هو|ما هي|بدي|اريد).*(اسعاف|طوارء|اطفاء|حريق|شرطه|نجده|الدفاع المدني)|^(الطوارء|ارقام الطوارء|رقم الطوارء|رقم الاسعاف|رقم الاطفاء|رقم الشرطه)$/.test(n)){busy=true;try{say(await emergencyCommand(q))}finally{busy=false;if(active&&hands)restartLater(700)}return}
 if(/^(توقف|ايقاف|وقف)( عن)? الاستماع$/.test(n)||n==='اغلق المساعد'){stop();show(raw,'تم إيقاف الاستماع.');return}
 if(n==='مساعدة'||n==='ساعدني'||n==='ماذا استطيع ان افعل'){say('قل: أعطني سعر السكر، كيف الطقس اليوم، ما مباريات اليوم، رقم الإسعاف أو الإطفاء، شغّل إذاعة القرآن بصوت عبد الباسط عبد الصمد، شغّل قناة العربية، افتح قسماً، أو اقرأ محتوى الصفحة.');return}
 if(/(اغلق نافذه المساعد|اغلق نافذة المساعد|اخف المساعد|اخف نافذه المساعد)/.test(n)){stop();close();show(raw,'أغلقت نافذة المساعد وأوقفت الاستماع.');return}
