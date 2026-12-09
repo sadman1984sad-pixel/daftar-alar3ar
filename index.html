@@ -2166,6 +2166,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   <link rel="stylesheet" href="./sharaf-smart-services-v255.css?v=255">
 <link rel="stylesheet" href="./sharaf-logo-refinement-v280.css?v=280">
 <link rel="stylesheet" href="./sharaf-debts-v285.css?v=285">
+<link rel="stylesheet" href="./sharaf-v286-borderless.css?v=286">
 </head>
 <body>
 
@@ -3297,7 +3298,22 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 
   <section id="budget" class="panel"><div class="card"><h2>💰 حاسبة الميزانية المنزلية</h2><p class="hint">أدخل الدخل والمصروفات لمعرفة الرصيد المتبقي. الحساب يتم محلياً على جهازك ولا يرسل بياناتك.</p><div class="grid2"><div><label>الدخل الشهري</label><input id="budgetIncome" type="number" min="0"></div><div><label>المصروفات الشهرية</label><input id="budgetExpense" type="number" min="0"></div></div><button id="calcBudget">احسب الميزانية</button><div id="budgetResult" class="result">أدخل الدخل والمصروفات.</div></div></section>
 
-  <section id="debts" class="panel"><div class="card"><h2>📒 دفتر الديون والمستحقات</h2><p class="hint">سجل شخصي محلي للديون والدفعات. احفظ نسخة احتياطية من بياناتك بانتظام.</p><div class="grid2"><div><label>الاسم أو الوصف</label><input id="debtName" placeholder="اسم الشخص أو الجهة"></div><div><label>المبلغ</label><input id="debtAmount" type="number" min="0" step="any"></div><div><label>النوع</label><select id="debtType"><option>لي مستحق</option><option>عليّ مستحق</option></select></div><div><label>ملاحظات</label><input id="debtNote" placeholder="موعد أو تفاصيل"></div></div><button id="addDebt">إضافة سجل</button><div id="debtRecords" class="news-list"></div></div></section>
+  <section id="debts" class="panel"><div class="card sharaf-debt-card">
+<h2>📒 دفتر ديون شرف</h2><p class="hint">سجل الديون والمستحقات بعملاتها الأصلية، وحدد مواعيد السداد والتنبيهات.</p>
+<div class="debt-summary-grid"><div class="debt-summary"><small>ديون لك</small><strong id="debtOwedToTotal">0</strong></div><div class="debt-summary"><small>ديون عليك</small><strong id="debtOwedByTotal">0</strong></div><div class="debt-summary"><small>مواعيد اليوم</small><strong id="debtDueToday">0</strong></div><div class="debt-summary"><small>متأخرة</small><strong id="debtOverdue">0</strong></div></div>
+<h3>إضافة دين</h3><div class="grid2">
+<div><label for="debtName">اسم الشخص</label><input id="debtName" autocomplete="off" placeholder="مثال: عبد الرحمن"></div>
+<div><label for="debtAmount">المبلغ</label><input id="debtAmount" type="number" min="0.01" step="any" placeholder="المبلغ"></div>
+<div><label for="debtCurrency">العملة</label><select id="debtCurrency"><option value="SYP">ليرة سورية SYP</option><option value="USD">دولار أمريكي USD</option><option value="EUR">يورو EUR</option><option value="SAR">ريال سعودي SAR</option><option value="TRY">ليرة تركية TRY</option><option value="AED">درهم إماراتي AED</option><option value="LBP">ليرة لبنانية LBP</option><option value="JOD">دينار أردني JOD</option></select></div>
+<div><label for="debtType">نوع الدين</label><select id="debtType"><option value="owedTo">لي مستحق (الشخص مدين لي)</option><option value="owedBy">عليّ مستحق (أنا مدين للشخص)</option></select></div>
+<div><label for="debtDate">تاريخ تسجيل الدين</label><input id="debtDate" type="date"></div><div><label for="debtDueDate">موعد السداد</label><input id="debtDueDate" type="date"></div>
+<div><label for="debtDueTime">وقت التنبيه</label><input id="debtDueTime" type="time" value="09:00"></div><div><label for="debtReminder">التذكير</label><select id="debtReminder"><option value="ontime">عند موعد السداد</option><option value="daybefore">قبل الموعد بيوم وعند الموعد</option><option value="none">بدون تنبيه</option></select></div>
+</div><label for="debtNote">ملاحظات</label><textarea id="debtNote" rows="2" placeholder="تفاصيل إضافية"></textarea>
+<div class="row debt-actions"><button type="button" id="addDebt">حفظ الدين</button><button type="button" class="secondary" id="debtEnableNotifications">🔔 تفعيل إشعارات السداد</button></div>
+<div id="debtStatus" class="hint" role="status" aria-live="polite">تعمل التذكيرات داخل المنصة عند فتحها. وقد تتأثر إشعارات أندرويد بقيود الخلفية وتوفير البطارية.</div>
+<h3>سجل الديون</h3><div class="row"><input id="debtSearch" type="search" placeholder="ابحث باسم الشخص"><select id="debtFilter"><option value="all">كل السجلات</option><option value="owedTo">ديون لي</option><option value="owedBy">ديون عليّ</option><option value="open">غير مسددة</option><option value="paid">مسددة</option><option value="overdue">متأخرة</option></select></div><div id="debtRecords" class="news-list"></div>
+<p class="hint">البيانات محفوظة محلياً على هذا الجهاز. احذف السجل بعد مراجعة بياناته وتأكيد الحذف.</p>
+</div></section>
 
   <section id="documents" class="panel"><div class="card"><h2>📄 ماسح المستندات</h2><p class="hint">اختر صورة مستند أو التقطها بالكاميرا، ثم استخدم الطباعة واختر «حفظ بتنسيق PDF» من خيارات الطابعة في الهاتف. هذه الأداة لا تستبدل الماسح الضوئي المعتمد ولا تنفذ OCR للمستندات في هذا القسم.</p><label for="docImages">تصوير أو اختيار صور المستند</label><input id="docImages" type="file" accept="image/*" capture="environment" multiple><div id="docPreview" class="news-list"></div><button id="printDocs" class="secondary">طباعة / حفظ الصور PDF</button></div></section>
 
