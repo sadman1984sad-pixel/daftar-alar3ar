@@ -6148,7 +6148,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  const stripCountry=s=>String(s||'').replace(/\\s*(?:في|،|,)\\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim();
  const localParts=raw.split(/\\s+(?:في|،|,)\\s+/).map(x=>x.trim()).filter(Boolean);
  const hasSyria=/سوريا|السوريه|الجمهوريه العربيه السوريه|\\bsyria\\b/i.test(raw);
- const adminHint=localParts.length>1&&!/^(سوريا|syria)$/i.test(localParts[localParts.length-1])?localParts[localParts.length-1]:'';
+ const adminHint=localParts.length>1?localParts[localParts.length-1].replace(/\\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim():'';
  const placeName=stripCountry(localParts[0]||raw).replace(/\\s+(?:في|،|,)\\s+.+$/,'').trim();
  const syriaContext=hasSyria||!!adminHint||/^(القصير|تدمر|مشتى الحلو|معلولا)$/i.test(placeName);
  const queries=[raw];
@@ -6182,7 +6182,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  return scored[0];
 }
  function profile(){return mode.value==='walking'?'foot':mode.value==='cycling'?'bike':'car';}
- async function getRoutes(a,b){const base='https://routing.openstreetmap.de/routed-'+profile()+'/route/v1/driving/'+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=full&geometries=geojson&steps=true&alternatives=true';const res=await fetch(base,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('خدمة حساب المسار غير متاحة مؤقتاً. جرّب بعد قليل.');const data=await res.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('لم نعثر على طريق مناسب بين النقطتين بهذه الوسيلة. جرّب وسيلة أخرى أو مدينة قريبة.');return data.routes;}
+ async function getRoutes(a,b){const base='https://routing.openstreetmap.de/routed-'+profile()+'/route/v1/'+profile()+'/'+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=full&geometries=geojson&steps=true&alternatives=true';const res=await fetch(base,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('خدمة حساب المسار غير متاحة مؤقتاً. جرّب بعد قليل.');const data=await res.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('لم نعثر على طريق مناسب بين النقطتين بهذه الوسيلة. جرّب وسيلة أخرى أو مدينة قريبة.');return data.routes;}
  function fmt(m){if(m<1000)return Math.round(m)+' متر';return (m/1000).toFixed(1)+' كم';}
  function fmtTime(sec){const n=Math.max(1,Math.round(sec/60)),h=Math.floor(n/60),m=n%60;return h?(h+' ساعة'+(m?' و '+m+' دقيقة':'')):n+' دقيقة';}
  function drawRoute(i){activeRoute=i;clearLayers();const r=routeData[i],coordsLine=r.geometry.coordinates.map(c=>[c[1],c[0]]);const line=L.polyline(coordsLine,{color:'#1687e8',weight:i===0?7:5,opacity:i===0?.95:.48,dashArray:i===0?null:'8 8'}).addTo(map);routeLayers.push(line);const a=window.__sharafMapOrigin,b=window.__sharafMapDest;markers.push(L.marker([a.lat,a.lon]).addTo(map).bindPopup('نقطة الانطلاق: '+esc(a.name)));markers.push(L.marker([b.lat,b.lon]).addTo(map).bindPopup('الوجهة: '+esc(b.name)));map.fitBounds(line.getBounds(),{padding:[28,28]});msg('المسافة: '+fmt(r.distance)+' | المدة التقديرية: '+fmtTime(r.duration)+' | '+({car:'سيارة',bike:'دراجة',foot:'مشياً'}[profile()]));routesEl.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('active',j===i));}
