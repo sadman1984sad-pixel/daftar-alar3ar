@@ -730,6 +730,24 @@ $('stv2-export-backup').addEventListener('click',exportBackup);$('stv2-import-ba
 $('stv2-voice-search').addEventListener('click',voiceSearch);
 $('stv2-x-save').checked=false;$('stv2-epg-url').value=localStorage.getItem('sharaf_tv_epg_url_v217')||'';
 }
+// Sharaf Sport v281: bridge match cards to the existing in-app TV player.
+window.addEventListener('sharaf:find-match-channels',e=>{
+ const detail=e.detail||{};
+ const all=[...channels,...allKnownChannels(),...satelliteGuide];
+ const seen=new Set();
+ const unique=all.filter(c=>c&&c.url&&!seen.has(c.url)&&seen.add(c.url));
+ const sportsRx=/(sport|sports|football|soccer|match|bein|\bssc\b|\bsky\b|tnt|eurosport|dazn|espn|abu dhabi|dubai sport|on time|الكأس|الرياضية|رياضة|سبورت|بي إن|بين سبورت|أبوظبي|دبي)/i;
+ const candidates=unique.filter(c=>sportsRx.test([c.name,c.group,c.language].join(' ')));
+ const langRank=c=>{const x=String(c.language||'').toLowerCase(),n=String(c.name||'');return /arab|ara|العربية|عربي/i.test(x+' '+n)?0:/english|eng|الإنجليزية|انجليزي/i.test(x+' '+n)?1:2};
+ candidates.sort((a,b)=>langRank(a)-langRank(b)||String(a.name).localeCompare(String(b.name)));
+ channels=candidates;activeViewMode='watchable';activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activePlaylist='match-sources';channelRenderLimit=120;
+ $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';$('stv2-list-title').textContent='خيارات قنوات المباريات';
+ renderChannels();
+ const names=[detail.home,detail.away].filter(Boolean).join(' × ');
+ status(candidates.length?'خيارات القنوات الرياضية المتاحة في قوائمك ومكتبة شرف. اختر قناة لفتحها داخل المشغل؛ لا يعني ظهورها أنها تنقل هذه المباراة تحديداً. ترتيب العربية ثم الإنجليزية ثم بقية اللغات.':'لم نعثر على قناة رياضية ببث إنترنت في المصادر الحالية. أضف قائمة M3U أو بيانات اشتراكك من إدارة المصادر ثم أعد المحاولة.',!candidates.length);
+ $('stv2-list-title').textContent='قنوات رياضية للمباراة · '+names;
+ const panel=document.getElementById('television');panel?.scrollIntoView({behavior:'smooth',block:'start'});
+});
 renderShell();bind();renderPlaylists();
 selectSatellite('world');
 switchTab('world');
