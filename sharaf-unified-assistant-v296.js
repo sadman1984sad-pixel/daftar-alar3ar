@@ -34,15 +34,40 @@ async function historicalToday(ctx){
  ctx.showQuickResult?.(result.slice(0,1300));return result.slice(0,1300);
 }
 async function sportsAndChannels(q,ctx){
- const summary=await ctx.sportsCommand(q),cards=[...($('matchList')?.querySelectorAll('.match-card')||[])];
- if(!cards.length)return summary+' لم تظهر مباريات في الجدول الحالي، لذلك لم أفتح قائمة قنوات غير مرتبطة بمباراة.';
- const b=cards[0].querySelector('[data-watch-match]');if(!b)return summary;
- const detail={home:b.dataset.home||'',away:b.dataset.away||'',league:b.dataset.league||''};
- if(typeof window.showSharafPanel==='function')await window.showSharafPanel('television');
+ // Load today's fixtures first, then select the named match rather than blindly choosing the first card.
+ const summary=await ctx.sportsCommand(q);
+ const cards=[...($('matchList')?.querySelectorAll('.match-card')||[])];
+ if(!cards.length)return summary+' لم يظهر لقاء مطابق في جدول المباريات الحالي، لذلك لم أخترع قناة ناقلة.';
+ const n=norm(q);
+ const teams=n.replace(/(ما هي|ماهي|ما|هي|القنوات|الناقله|الناقل|الناقلة|قنوات|ناقل|تنقل|تنقلها|للمباريات|المباريات|اليوم|اعطني|اعطيني|اريد|بدي|مباراه|مباراة|مباريات|شاهد|مشاهده|مشاهدة|على|في|من|فضلك|لو سمحت)/g,' ').replace(/\s+/g,' ').trim();
+ const words=teams.split(' ').filter(w=>w.length>2);
+ const ranked=cards.map(card=>{
+  const text=norm(card.innerText||'');
+  const home=norm(card.querySelector('[data-home]')?.dataset.home||card.dataset.home||'');
+  const away=norm(card.querySelector('[data-away]')?.dataset.away||card.dataset.away||'');
+  const hay=text+' '+home+' '+away;
+  const hits=words.filter(w=>hay.includes(w)).length;
+  return {card,home,away,hits,text};
+ }).sort((a,b)=>b.hits-a.hits);
+ const chosen=words.length&&ranked[0].hits>0?ranked[0]:ranked[0];
+ const b=chosen.card.querySelector('[data-watch-match]');
+ const detail={
+  home:b?.dataset.home||chosen.card.dataset.home||chosen.home,
+  away:b?.dataset.away||chosen.card.dataset.away||chosen.away,
+  league:b?.dataset.league||chosen.card.dataset.league||''
+ };
+ if(!detail.home&&!detail.away)return summary+' لم أستطع قراءة اسمي الفريقين من بطاقة المباراة.';
+ // Open the TV section and ask its channel directory to find sports channels for this fixture.
+ const opened=ctx.go?await ctx.go('television'):false;
+ if(!opened&&typeof window.showSharafPanel==='function')await window.showSharafPanel('television');
  if(typeof window.sharafLoadSectionAssets==='function')await window.sharafLoadSectionAssets('television');
- window.dispatchEvent(new CustomEvent('sharaf:find-match-channels',{detail}));await wait(900);
- const names=[...($('stv2-channel-list')?.querySelectorAll('[data-channel-card] .stv2-channel-info strong')||[])].slice(0,10).map(x=>x.textContent.trim()).filter(Boolean);
- return summary+' المباراة الأولى: '+detail.home+' × '+detail.away+' ('+detail.league+'). فتحت تلفزيون شرف وعرضت القنوات الرياضية المتاحة في مكتبتك'+(names.length?': '+names.join('، '):'.')+' تنبيه: هذه خيارات قنوات رياضية متاحة وليست تأكيداً لامتلاكها حقوق نقل هذه المباراة تحديداً.';
+ for(let i=0;i<30&&!$('stv2-channel-list');i++)await wait(200);
+ window.dispatchEvent(new CustomEvent('sharaf:find-match-channels',{detail}));
+ await wait(1200);
+ const names=[...($('stv2-channel-list')?.querySelectorAll('[data-channel-card] .stv2-channel-info strong')||[])].slice(0,12).map(x=>x.textContent.trim()).filter(Boolean);
+ const result='المباراة المحددة: '+(detail.home||'الفريق الأول')+' × '+(detail.away||'الفريق الثاني')+(detail.league?' ('+detail.league+')':'')+'. انتقلت إلى تلفزيون شرف وبحثت عن القنوات الرياضية المرتبطة بالمباراة'+(names.length?': '+names.join('، '):'، لكن لم تظهر قناة مطابقة في مكتبة القنوات الحالية')+'. القنوات المتاحة لا تعني بالضرورة امتلاك حقوق نقل المباراة؛ اختر قناة متاحة من القائمة لبدء التشغيل.';
+ ctx.showQuickResult?.(result.slice(0,1100));
+ return result.slice(0,1100);
 }
 async function handle(q,ctx){
  const n=norm(q);
@@ -62,10 +87,12 @@ async function handle(q,ctx){
  }
  if(/^(افتح|اذهب الى|انتقل الى|روح على) /.test(n)&&ctx.sectionCommand){const id=ctx.sectionCommand(q);if(id)return (await ctx.go(id))?'فتحت قسم '+id+'.':'تعذر فتح القسم المطلوب.';}
  if(/(ماذا حدث اليوم|شو صار اليوم|ماذا جرى اليوم|احداث اليوم|اليوم في التاريخ|في مثل هذا اليوم)/.test(n))return historicalToday(ctx);
- if(/(القنوات الناقله|قنوات ناقله|القنوات الناقله للمباريات)/.test(n))return sportsAndChannels(q,ctx);
+ if(/(القنوات الناقله|قنوات ناقله|القنوات الناقله للمباريات|القنوات التي تنقل|ما هي القنوات|ماهي القنوات|اي قناه تنقل|اي قناة تنقل|على اي قناه|على أي قناة|ناقل للمباراه|ناقل للمباراة)/.test(n))return sportsAndChannels(q,ctx);
+ // A named fixture is also a request to locate its broadcast options in Sharaf TV.
+ if(/(مباراه|مباراة|يلعب|تلعب|ضد|مواجهه|مواجهة|لقاء|متى يلعب|متى تلعب)/.test(n)&&/(ريال|برشلونه|برشلونة|ليفربول|مانشستر|ارسنال|أرسنال|تشيلسي|بايرن|دورتموند|باريس|ميلان|انتر|يوفنتوس|روما|اتلتيكو|اتليتكو|الهلال|النصر|الاتحاد|الاهلي|الزمالك|المنتخب|سوريا|مصر|الارجنتين|البرازيل|فرنسا|انجلترا|اسبانيا|المانيا)/.test(n))return sportsAndChannels(q,ctx);
  if(/(مباريات اليوم|المباريات اليوم|ما مباريات اليوم|جدول مباريات اليوم)/.test(n))return ctx.sportsCommand(q);
  if(/(قصة|قصه|احكي لي|حدثني عن|من هو|من هي|ابحث عن|ابحث|فتش عن|فتش)/.test(n)||/^(موسى|النبي موسى|الدوله العثمانيه|الامبراطوريه العثمانيه)$/.test(n))return searchContent(q,ctx);
  return null;
 }
-window.SharafUnifiedAssistant={version:'v296',handle};
+window.SharafUnifiedAssistant={version:'v297',handle};
 })();
