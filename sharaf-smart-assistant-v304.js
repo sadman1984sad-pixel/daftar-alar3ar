@@ -38,7 +38,7 @@ async function handle(q,ctx){const raw=String(q||'').trim(),n=N(raw);if(!n)retur
  if(/(احذف|حذف|امسح|الغ|إلغاء).*(دين|مديونيه|مديونية|مستحق)/.test(n)&&ctx.debtCommand){state.pending={kind:'debt-delete',label:raw,run:()=>ctx.debtCommand(raw)};const msg='هذا طلب لحذف سجل مالي. هل تؤكد حذف السجل؟ قل نعم للتأكيد أو لا للإلغاء. لم يُحذف شيء بعد.';ctx.showQuickResult?.(msg);return msg;}
  // v304: route explicit platform commands before generic knowledge lookup.
  if(/^(?:افتح|ادخل|انتقل|اذهب).*?(?:قسم\s*)?(?:راديو شرف|الراديو|راديو)$/u.test(n)||(/راديو/.test(n)&&/(افتح|ادخل|انتقل|اذهب)/.test(n))){const ok=await ctx.go('radio',false);const msg=ok?'فتحت قسم راديو شرف.':'تعذر فتح قسم راديو شرف حالياً.';ctx.showQuickResult?.(msg);save('media',raw,msg,'radio');return msg;}
- if(/(المسافه بين|المسافة بين|المسافه من|المسافة من|كم تبعد|كم المسافه|كم المسافة|ارسم طريق|طريق الى|خريطه|خريطة)/.test(n)&&ctx.mapCommand){const r=await ctx.mapCommand(raw);if(r)save('map',raw,r,'sharafmap');return r||'فتحت خريطة شرف.';}
+ if(/(المسافه بين|المسافة بين|المسافه من|المسافة من|كم تبعد|كم المسافه|كم المسافة|ارسم طريق|طريق الى|خريطه|خريطة|احسب.*من.*(?:الى|إلى))/.test(n)&&ctx.mapCommand){const r=await ctx.mapCommand(raw);if(r)save('map',raw,r,'sharafmap');return r||'فتحت خريطة شرف.';}
  const excludedPriceTopic=/(قصة|قصه|نبي|النبي|تاريخ|حدث|احداث|معلومات|دوله|دولة|بلد|ميسي|رونالدو|لاعب|فريق|نادي|منتخب|عاصمة|عاصمه|مسافه|المسافه|المسافة|خريطه|خريطة|دين|ديون|راديو|قناه|قناة|طقس|اخبار|مباريات)/.test(n);
  const explicitPrice=/(كم سعر|ما سعر|سعر|ثمن|بكم)/.test(n);
  const shortVerbMaterial=/^(?:اعطني|اعطيني|اريد|بدي)\s+[\p{L}]{2,18}(?:\s+[\p{L}]{2,18}){0,2}$/u.test(n)&&!excludedPriceTopic;
