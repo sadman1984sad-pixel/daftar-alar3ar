@@ -156,9 +156,12 @@ const urls={hls:'https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js',mpe
 if(!urls[type])return true;await loadLib(urls[type]);return true;
 }
 function stopPlayback(){if(autoRetryTimer){clearTimeout(autoRetryTimer);autoRetryTimer=null}if(hls){hls.destroy();hls=null}if(mpeg){mpeg.destroy();mpeg=null}if(dash){dash.reset();dash=null}const v=$('stv2-video');try{v.onerror=null;v.onplaying=null;if(typeof v.pause==='function')v.pause();if(v.tagName==='VIDEO'){v.removeAttribute('src');v.load()}}catch{}$('stv2-player-empty').hidden=false}
+// Stop any radio stream before television playback starts.
+window.addEventListener('sharaf:media-will-play',event=>{if(event.detail?.source!=='television')stopPlayback()});
 async function playChannel(c){
 if(!c)return;
 if(!c.url){status('هذه القناة مدرجة كتردد فضائي ولا يتوفر لها رابط بث إنترنت داخل المشغل.',true);return;}
+window.dispatchEvent(new CustomEvent('sharaf:media-will-play',{detail:{source:'television'}}));
 const v=$('stv2-video');if(currentChannel?.id!==c.id)autoRetryCount=0;tvDownloadedBytes=0;updateNetworkStats();setQualityOptions([]);$('stv2-quality').innerHTML='<option value="-1">تلقائي</option>';$('stv2-quality').disabled=true;$('stv2-quality').onchange=null;$('stv2-data-saver').checked=!!tvQualityPrefs.dataSaver;setSubtitleOptions([]);$('stv2-subtitles').onchange=null;$('stv2-player-card').scrollIntoView({behavior:'smooth',block:'center'});stopPlayback();currentChannel=c;syncCurrentFavoriteButton();channelStates[c.id]='testing';$('stv2-player-drawer').hidden=true;
 $('stv2-player-empty').hidden=true;$('stv2-playing-label').textContent=c.name;
 $('stv2-player-status').textContent='جارٍ الاتصال بمصدر البث…';status('جارٍ تشغيل '+c.name+' داخل نافذة تلفزيون شرف…');
