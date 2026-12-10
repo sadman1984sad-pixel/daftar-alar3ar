@@ -132,3 +132,17 @@
  #television .stv2-channel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:380px){#television .stv2-tabs{gap:5px}#television .stv2-tabs button{font-size:10px;padding:7px 3px}#television .stv2-tabs button[data-tab="world"]{font-size:14px}}
+
+
+/* v335: clear playback truth states and compact duplicate source errors. */
+#television .stv2-channel-state.is-unverified{color:#a9c8df;background:rgba(35,91,130,.18);border:1px solid rgba(89,157,198,.35)}
+#television .stv2-channel-state.is-playing{color:#d8fff1;background:rgba(17,145,104,.16);border:1px solid rgba(38,208,153,.5)}
+#television .stv2-channel-state.is-failed{color:#ffd9df;background:rgba(158,45,68,.16);border:1px solid rgba(235,91,120,.45)}
+#television .stv2-status.is-error{padding:9px 12px;max-height:92px;overflow:auto;font-size:12px;line-height:1.55;border-radius:12px}
+#television #stv2-player-status{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+#television .stv2-header-live{color:#b8d7e9}
+@media (orientation:landscape) and (min-width:560px) and (max-height:620px){
+ #television .stv2-redesign{grid-template-columns:minmax(185px,.72fr) minmax(0,1.55fr);grid-template-areas:"header header" "satellites player" "source player" "tabs tabs" "channels channels" "manage manage" "status status" "footer footer"}
+ #television .stv2-player-card{grid-row:2/4;align-self:start}
+ #television .stv2-video-wrap{aspect-ratio:16/9;max-height:54vh}
+}
