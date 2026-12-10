@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id),q=s=>layout.querySelector(s);
 const world=old.querySelector('[data-pane="world"]'),holidays=old.querySelector('[data-pane="holidays"]'),history=old.querySelector('[data-pane="history"]'),sky=old.querySelector('[data-pane="sky"]'),heritage=old.querySelector('[data-pane="heritage"]');
 const worldCards=[...world.querySelectorAll('.sgc-card')],holidayCards=[...holidays.querySelectorAll('.sgc-card')],historyCard=history.querySelector('.sgc-card'),skyCards=[...sky.querySelectorAll('.sgc-card')],heritageCard=heritage.querySelector('.sgc-card');
 const settingsCard=document.createElement('div');settingsCard.className='sgc-card sgc-settings';settingsCard.innerHTML='<h3>التاريخ والمنطقة الزمنية</h3>';
-const dateRow=worldCards[0]?.querySelector('.sgc-date-row');if(dateRow)settingsCard.append(dateRow);
+const dateRow=worldCards[0]?.querySelector('.sgc-grid2');if(dateRow)settingsCard.append(dateRow);
 const converter=worldCards[1];worldCards[0]?.remove();
 const mainToolbar=shell.querySelector('.calendar-toolbar'),almanac=shell.querySelector('.sharaf-day-almanac'),monthHeading=shell.querySelector('.calendar-month-heading'),monthGrid=$('calendarMonthGrid'),selected=$('calendarSelectedDay');
 const heritageNav=shell.querySelector('.sharaf-heritage-nav'),heritagePanel=$('sharafHeritagePanel');
