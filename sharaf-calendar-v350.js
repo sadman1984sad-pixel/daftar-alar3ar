@@ -71,6 +71,11 @@ function refreshCalendarAfterPanelEntry(){
   layout.style.removeProperty('max-height');
  }));
 }
+window.addEventListener('sharaf:calendar-enter',()=>{
+ requestAnimationFrame(()=>requestAnimationFrame(()=>refreshCalendarAfterPanelEntry()));
+ setTimeout(refreshCalendarAfterPanelEntry,180);
+ setTimeout(refreshCalendarAfterPanelEntry,520);
+});
 const wisdomPanel=document.getElementById('wisdom');
 if(wisdomPanel){
  let entryRefreshQueued=false;
