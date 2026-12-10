@@ -1,0 +1,97 @@
+/* Sharaf TV v332 — adaptive portrait / landscape experience. */
+#television .stv2-redesign{
+  display:grid!important;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"header" "player" "source" "status" "tabs" "satellites" "channels" "manage" "footer";
+  gap:12px;width:100%;min-width:0;padding:6px 0 22px;align-items:start;
+}
+#television .stv2-redesign>*{min-width:0;max-width:100%}
+#television .stv2-header{grid-area:header;min-height:112px;padding:17px 16px;border-radius:20px}
+#television .stv2-player-card{grid-area:player;width:100%;min-width:0}
+#television .stv2-source-hub{grid-area:source;width:100%;min-width:0}
+#television .stv2-status{grid-area:status}
+#television .stv2-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#television .stv2-satellites{grid-area:satellites}
+#television .stv2-channel-area{grid-area:channels}
+#television .stv2-manage{grid-area:manage}
+#television .stv2-footer{grid-area:footer}
+#television .stv2-source-hub .stv2-quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#television .stv2-source-hub .stv2-quick-action{min-width:0;min-height:78px;padding:9px 6px}
+#television .stv2-tabs button{min-width:0;min-height:48px;padding:8px 5px;line-height:1.35;white-space:normal}
+#television .stv2-tabs button[data-tab="world"]{
+  grid-column:1/-1;min-height:56px;font-size:15px;
+  border:1px solid #55e8ff;background:linear-gradient(110deg,#087db8,#13b9d6 55%,#07528b);
+  color:#fff;box-shadow:0 0 0 1px #58eaff55,0 0 20px #00cfff55;
+}
+#television .stv2-sat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#television .stv2-channel-list{grid-template-columns:1fr}
+#television .stv2-channel-area,#television .stv2-satellites,#television .stv2-manage,
+#television .stv2-source-hub,#television .stv2-player-card{scroll-margin-top:12px}
+#television .stv2-channel-area,#television .stv2-manage{overflow:visible}
+#television .stv2-channel{min-width:0}
+#television .stv2-channel-info{min-width:0}
+#television .stv2-channel-info strong{overflow-wrap:anywhere}
+#television .stv2-player-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#television .stv2-video-wrap{width:100%;aspect-ratio:16/9}
+#television .stv2-global-library-note{color:#a8eaff}
+@media (orientation:landscape) and (min-width:560px) and (max-height:620px){
+  #television .stv2-redesign{
+    grid-template-columns:minmax(190px,.72fr) minmax(0,1.55fr);
+    grid-template-areas:
+      "header header"
+      "satellites player"
+      "source player"
+      "tabs tabs"
+      "channels channels"
+      "manage manage"
+      "status status"
+      "footer footer";
+    gap:10px;
+  }
+  #television .stv2-header{min-height:88px;padding:12px 16px}
+  #television .stv2-header-mark{width:62px;height:62px;flex-basis:62px;font-size:20px}
+  #television .stv2-header h2{font-size:clamp(22px,3vw,30px)}
+  #television .stv2-header p{font-size:12px}
+  #television .stv2-player-card{grid-row:2/4;align-self:start}
+  #television .stv2-video-wrap{aspect-ratio:16/9}
+  #television .stv2-source-hub .stv2-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #television .stv2-source-hub .stv2-quick-action{min-height:66px}
+  #television .stv2-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #television .stv2-tabs button[data-tab="world"]{grid-column:auto;min-height:52px;font-size:12px}
+  #television .stv2-sat-grid{grid-template-columns:1fr}
+  #television .stv2-channel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #television .stv2-player-tools{display:block}
+}
+@media (orientation:landscape) and (min-width:900px){
+  #television .stv2-redesign{
+    grid-template-columns:minmax(205px,.76fr) minmax(0,1.8fr) minmax(225px,.82fr);
+    grid-template-areas:
+      "header header header"
+      "satellites player source"
+      "tabs tabs tabs"
+      "channels channels manage"
+      "status status status"
+      "footer footer footer";
+    gap:13px;
+  }
+  #television .stv2-header{min-height:125px}
+  #television .stv2-sat-grid{grid-template-columns:1fr}
+  #television .stv2-source-hub .stv2-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #television .stv2-source-hub .stv2-quick-action{min-height:84px}
+  #television .stv2-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #television .stv2-tabs button[data-tab="world"]{grid-column:auto;min-height:54px;font-size:13px}
+  #television .stv2-channel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #television .stv2-manage{align-self:stretch}
+}
+@media (orientation:portrait) and (max-width:700px){
+  #television .stv2-redesign{grid-template-areas:"header" "player" "source" "status" "tabs" "satellites" "channels" "manage" "footer"}
+  #television .stv2-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #television .stv2-tabs button[data-tab="world"]{grid-column:1/-1}
+  #television .stv2-sat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  #television .stv2-redesign{gap:9px}
+  #television .stv2-tabs{gap:5px}
+  #television .stv2-tabs button{font-size:10px;padding:7px 3px}
+  #television .stv2-tabs button[data-tab="world"]{font-size:14px}
+  #television .stv2-source-hub .stv2-quick-action{min-height:72px}
+}
