@@ -122,8 +122,8 @@ console.log('Sharaf v331 live match status regression checks passed.');
 
 
 const calendarRuntime = fs.readFileSync(path.join(root, 'sharaf-calendar-v350.js'), 'utf8');
-assert.ok(html.includes('sharaf-calendar-v350.js?v=350') && html.includes('sharaf-calendar-shell') && !html.includes('id="calendarMonthGrid"') && !html.includes('class="sharaf-day-almanac"'), 'v349 index contains only the clean calendar mount, not legacy calendar markup');
-assert.ok(!html.includes('// Functional dual-calendar') && calendarRuntime.includes('id="calendarMonthGrid"') && calendarRuntime.includes('window.SharafCalendarController'), 'calendar engine is centralized in the single v349 runtime');
+assert.ok(html.includes('sharaf-calendar-v350.js?v=350') && html.includes('sharaf-calendar-shell') && !html.includes('id="calendarMonthGrid"') && !html.includes('class="sharaf-day-almanac"'), 'v350 index contains only the clean calendar mount, not legacy calendar markup');
+assert.ok(!html.includes('// Functional dual-calendar') && calendarRuntime.includes('id="calendarMonthGrid"') && calendarRuntime.includes('window.SharafCalendarController'), 'calendar engine is self-contained in the single v350 runtime');
 assert.ok(calendarRuntime.includes("layout.className='sgc-v350'") && !calendarRuntime.includes('Consolidated module') && !calendarRuntime.includes('calendarStaging'), 'v350 constructs a clean calendar DOM without legacy staging or chained modules');
 assert.ok(html.includes('function matchBuildSummary(data,card)') && html.includes('keyEvents') && html.includes('boxscore.teams'), 'v337 match report parser supports structured ESPN events and team boxscores');
 assert.ok(html.includes('sources:['), 'knowledge archive source directory is a named data section');
