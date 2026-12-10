@@ -9,6 +9,7 @@ const engineSource = fs.readFileSync(path.join(root, 'sharaf-research-engine-v30
 const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v325.js'), 'utf8');
 const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-v321.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+const calendarRuntime = fs.readFileSync(path.join(root, 'sharaf-calendar-v349.js'), 'utf8');
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v326.js'), 'utf8');
 const context = {
@@ -158,6 +159,16 @@ assert.ok(html.includes('function matchScalarText(v)') && html.includes('functio
 assert.ok(html.includes('أصحاب الأهداف') && html.includes('لا تتوفر في المصدر أسماء مؤكدة'), 'v338 match report is Arabic-first and avoids inventing missing scorers');
 assert.ok(/sharaf-platform-v\d+-\d+/.test(serviceWorker), 'calendar service worker cache is versioned');
 console.log('Sharaf v338 calendar identity and Arabic ESPN report regression checks passed.');
+
+// v349: the new calendar is the only visible view; legacy markup is hidden staging only.
+assert.ok(html.includes('id="calendarRuntimeSource" hidden'), 'legacy calendar DOM is hidden before first paint');
+assert.ok(html.includes('sharaf-calendar-v349.js?v=349') && !html.includes('sharaf-calendar-v348.js'), 'only the consolidated v349 calendar runtime is loaded');
+assert.ok(calendarRuntime.includes('shell.replaceChildren(layout)'), 'the new calendar replaces the complete legacy shell');
+assert.ok(calendarRuntime.includes("shell.classList.add('calendar-ready')"), 'calendar boot completes only after the single-view integrity pass');
+assert.ok(calendarRuntime.includes("source.hidden=false;source.removeAttribute('hidden')"), 'a single legacy fallback is restored only if new rendering fails');
+assert.ok(serviceWorker.includes('sharaf-calendar-v349.js?v=349') && serviceWorker.includes('sharaf-platform-v349-1'), 'offline cache points to the v349 single-view calendar');
+assert.doesNotThrow(() => new Function(calendarRuntime), 'consolidated calendar runtime parses without syntax errors');
+console.log('Sharaf v349 single-view calendar regression checks passed.');
 
 // Exercise nested ESPN object payloads, including the failure shown on Android.
 const reportStart = html.indexOf('function matchScalarText(v)');
