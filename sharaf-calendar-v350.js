@@ -1,7 +1,7 @@
 /* Private staging DOM: transformed into the sole visible calendar before this script yields. */
 (()=>{'use strict';
  const shell=document.querySelector('.sharaf-calendar-shell');
- if(!shell||shell.dataset.calendarStaging349)return;
+ if(!shell||shell.dataset.calendarStaging350)return;
  shell.dataset.calendarStaging350='1';
  shell.style.visibility='hidden';
  shell.setAttribute('aria-busy','true');
