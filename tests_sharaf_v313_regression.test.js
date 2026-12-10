@@ -122,7 +122,7 @@ assert.equal(matchStateFns.matchIsLikelyLive(abandoned,matchNow),false,'abandone
 console.log('Sharaf v331 live match status regression checks passed.');
 
 
-assert.ok(html.includes('sharaf-calendar-shell') && html.includes('id="calendarMonthGrid"') && html.includes('id="calendarPrev"'), 'v337 daily almanac and navigable monthly calendar are present');
+assert.ok(html.includes('sharaf-calendar-shell') && calendarRuntime.includes('id="calendarMonthGrid"') && calendarRuntime.includes('id="calendarPrev"'), 'v337 daily almanac and navigable monthly calendar are present in the canonical runtime');
 assert.ok(html.includes('function matchBuildSummary(data,card)') && html.includes('keyEvents') && html.includes('boxscore.teams'), 'v337 match report parser supports structured ESPN events and team boxscores');
 assert.ok(html.includes('sources:['), 'knowledge archive source directory is a named data section');
 const v48Inline = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(x=>x[1]).find(x=>x.includes('// SHARAF v48 — practical reference content.'));
@@ -132,15 +132,15 @@ console.log('Sharaf v337 calendar, match report and knowledge archive regression
 
 // v338 calendar identity and ESPN object-safe Arabic report regressions.
 assert.ok(html.includes('linear-gradient(145deg,#123d31 0%,#09291f 58%,#061e18 100%)'), 'v338 daily calendar uses the approved dark emerald visual identity');
-assert.ok(html.includes('function calendarShiftHijriMonth(direction)') && html.includes('function calendarShiftMonth(direction)'), 'calendar navigation shifts by actual calendar months, including variable-length Hijri months');
-assert.ok(html.includes('calendarShiftMonth(-1)') && html.includes('calendarShiftMonth(1)'), 'calendar previous/next controls use the shared month navigation');
-const calDateStart=html.indexOf('function calendarDate(iso)');
-const calDayStart=html.indexOf('function calendarRenderDay(iso)',calDateStart);
-const calHijriStart=html.indexOf('function calendarHijriParts(iso)',calDayStart);
-const calMonthStart=html.indexOf('function calendarRenderMonth()',calHijriStart);
-const calShiftStart=html.indexOf('function calendarShiftHijriMonth(direction)',calMonthStart);
-const calHandlersStart=html.indexOf("$('calendarPrev')?.addEventListener",calShiftStart);
-const calendarNavigationSource=html.slice(calDateStart,calDayStart)+html.slice(calHijriStart,calMonthStart)+html.slice(calShiftStart,calHandlersStart);
+assert.ok(calendarRuntime.includes('function calendarShiftHijriMonth(direction)') && calendarRuntime.includes('function calendarShiftMonth(direction)'), 'calendar navigation shifts by actual calendar months, including variable-length Hijri months');
+assert.ok(calendarRuntime.includes('calendarShiftMonth(-1)') && calendarRuntime.includes('calendarShiftMonth(1)'), 'calendar previous/next controls use the shared month navigation');
+const calDateStart=calendarRuntime.indexOf('function calendarDate(iso)');
+const calDayStart=calendarRuntime.indexOf('function calendarRenderDay(iso)',calDateStart);
+const calHijriStart=calendarRuntime.indexOf('function calendarHijriParts(iso)',calDayStart);
+const calMonthStart=calendarRuntime.indexOf('function calendarRenderMonth()',calHijriStart);
+const calShiftStart=calendarRuntime.indexOf('function calendarShiftHijriMonth(direction)',calMonthStart);
+const calHandlersStart=calendarRuntime.indexOf("$('calendarPrev')?.addEventListener",calShiftStart);
+const calendarNavigationSource=calendarRuntime.slice(calDateStart,calDayStart)+calendarRuntime.slice(calHijriStart,calMonthStart)+calendarRuntime.slice(calShiftStart,calHandlersStart);
 const calendarContext={Intl,Date,calendarSelectedISO:'2026-12-24',calendarVisibleMonth:'2026-12',calendarMode:'hijri'};
 vm.createContext(calendarContext);vm.runInContext(calendarNavigationSource,calendarContext);
 for(const date of ['2026-12-10','2026-12-24','2027-01-10','2027-02-10','2027-03-10']){
