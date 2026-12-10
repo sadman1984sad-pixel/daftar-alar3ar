@@ -1,4 +1,27 @@
 /* Sharaf Calendar v349 — one canonical runtime; legacy inline controller removed from index.html. */
+/* Create non-visible compatibility nodes for the canonical calendar renderer.
+   These nodes are moved into the new layout and the staging container is discarded. */
+(()=>{
+ const shell=document.querySelector('.sharaf-calendar-shell');
+ if(!shell)return;
+ const source=document.createElement('div');
+ source.id='calendarRuntimeSource';
+ source.hidden=true;
+ source.innerHTML=`
+  <div class="row"><h2>تقويم شرف العالمي</h2><button class="secondary" id="refreshCalendar" type="button">العودة إلى اليوم ↻</button></div>
+  <div class="calendar-toolbar"><button type="button" class="secondary" id="calendarToday">اليوم ▦</button><div class="calendar-mode" role="group" aria-label="طريقة عرض التقويم"><button type="button" class="active" data-cal-mode="gregorian">ميلادي</button><button type="button" data-cal-mode="hijri">هجري</button></div></div>
+  <article class="sharaf-day-almanac" aria-live="polite">
+   <div class="almanac-topline"><span>منصة شرف · التقويم اليومي</span><span id="calendarDayName">—</span></div>
+   <div class="almanac-main-date"><div class="almanac-side"><small>التاريخ الميلادي</small><strong id="gregorianDate">—</strong></div><div class="almanac-calligraphy"><small>التاريخ الهجري</small><strong id="hijriDate">—</strong></div><div class="almanac-side"><small>اليوم</small><strong id="calendarDayNumber">—</strong></div></div>
+   <div class="almanac-prayers" id="calendarPrayerTimes"><span>الفجر <b>—</b></span><span>الشروق <b>—</b></span><span>الظهر <b>—</b></span><span>العصر <b>—</b></span><span>المغرب <b>—</b></span><span>العشاء <b>—</b></span></div>
+   <div class="almanac-footer"><span id="calendarAlmanacDate">—</span><span>التقويم الميلادي والهجري · منصة شرف</span></div>
+  </article>
+  <div class="calendar-month-heading"><button type="button" class="secondary" id="calendarPrev" aria-label="الشهر السابق">‹</button><div><strong id="calendarMonthTitle">—</strong><small id="calendarHijriMonth">—</small></div><button type="button" class="secondary" id="calendarNext" aria-label="الشهر التالي">›</button></div>
+  <div class="sharaf-month-grid" id="calendarMonthGrid" aria-label="الرزنامة الشهرية"></div>
+  <div class="calendar-selected-day" id="calendarSelectedDay" aria-live="polite"><h3>تفاصيل اليوم</h3><p>اختر يوماً من الرزنامة لعرض تاريخه ومناسباته.</p></div>
+ `;
+ shell.replaceChildren(source);
+})();
 try {
 // Functional dual-calendar: daily almanac + navigable monthly grid + selected-day details.
 let calendarMode='gregorian',calendarSelectedISO=syriaDateInput(),calendarVisibleMonth=calendarSelectedISO.slice(0,7);
@@ -277,23 +300,20 @@ document.head.append(style);
  console.error('[Sharaf Calendar v349] calendar synchronization failed:', error);
 }
 
-/* Final single-view integrity pass: remove all detached/legacy calendar views. */
+/* Final v349 guard: one rendered calendar view, no old screen. */
 (()=>{'use strict';
  const shell=document.querySelector('.sharaf-calendar-shell');
  if(!shell)return;
  const view=shell.querySelector(':scope > .sgc-v343');
  if(view){
-   document.querySelectorAll('.sharaf-global-calendar').forEach(node=>node.remove());
-   shell.querySelectorAll(':scope > .sharaf-day-almanac,:scope > .calendar-toolbar,:scope > .calendar-month-heading,:scope > .sharaf-month-grid,:scope > .calendar-selected-day').forEach(node=>node.remove());
-   shell.querySelectorAll(':scope > *').forEach(node=>{if(node!==view)node.remove()});
-   view.hidden=false;
-   view.style.display='block';
- } else {
-   /* If a rendering dependency fails, retain the single calendar template if the enhanced layout cannot initialize. */
-   document.querySelectorAll('.sharaf-global-calendar').forEach(node=>node.remove());
-   shell.querySelectorAll('.sharaf-day-almanac,.calendar-toolbar,.calendar-month-heading,.sharaf-month-grid,.calendar-selected-day').forEach(node=>{node.hidden=false;node.style.display=''});
+  shell.querySelectorAll(':scope > *').forEach(node=>{if(node!==view)node.remove()});
+  document.querySelectorAll('.sharaf-global-calendar').forEach(node=>node.remove());
+  view.hidden=false;view.style.display='block';
+ }else{
+  const source=shell.querySelector('#calendarRuntimeSource');
+  if(source){source.hidden=false;source.removeAttribute('hidden');}
+  shell.querySelector('.calendar-loading')?.remove();
  }
- const wisdom=shell.parentElement?.querySelector(':scope > .card:not(.sharaf-calendar-shell)');
- if(wisdom)wisdom.style.display='';
- shell.style.visibility='visible';shell.removeAttribute('aria-busy');
+ shell.removeAttribute('aria-busy');
+ shell.classList.add('calendar-ready');
 })();
