@@ -251,3 +251,7 @@ body[data-theme="light"] #television .stv2-channel-info small{color:#55748d}
 #television .stv2-data-saver-label input{width:18px;height:18px;flex:0 0 18px;accent-color:#16b8dc}
 #television .stv2-network-stats{display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px 10px;border:1px solid #1c5e80;border-radius:10px;background:#061d33;color:#a9d9ed;font-size:11px;font-weight:700;direction:rtl}
 @media(max-width:680px){#television .stv2-data-saver-label,#television .stv2-network-stats{grid-column:1/-1;width:100%}}
+
+/* Hide the idle prompt as soon as a real stream starts; restore it on stop/failure. */
+#television .stv2-video-wrap.stv2-stream-playing .stv2-player-empty{display:none!important}
+#television .stv2-video-wrap video{position:relative;z-index:1}
