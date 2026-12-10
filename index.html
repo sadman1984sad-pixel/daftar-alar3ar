@@ -3730,7 +3730,7 @@ async function loadMatchSummary(button){
   const eventTime=x=>x?.clock?.displayValue||x?.clock?.value||x?.time_display||x?.displayClock||x?.clock||x?.time||x?.period?.displayValue||'—';
   const athleteName=x=>asText(x?.athlete_name)||asText(x?.athlete)||asText(x?.player)||asText(x?.participants?.[0]?.athlete)||asText(x?.athletes?.[0])||asText(x?.participant)||'';
   const teamName=x=>asText(x?.team_name)||asText(x?.team)||asText(x?.competitor)||'';
-  const rawEvents=[...(Array.isArray(data.keyEvents)?data.keyEvents:[]),...(Array.isArray(data.commentary)?data.commentary:[]),...(Array.isArray(data.plays)?data.plays:[]),...(Array.isArray(data.gameInfo?.events)?data.gameInfo.events:[])];
+  const rawEvents=[...(Array.isArray(data.keyEvents)?data.keyEvents:[]),...(Array.isArray(data.commentary)?data.commentary:(Array.isArray(data.commentary?.items)?data.commentary.items:[])),...(Array.isArray(data.plays)?data.plays:(Array.isArray(data.plays?.items)?data.plays.items:[])),...(Array.isArray(data.gameInfo?.events)?data.gameInfo.events:[])];
   const seen=new Set(),events=rawEvents.filter(x=>x&&typeof x==='object').filter(x=>{const k=String(x.id||'')+'|'+eventText(x)+'|'+eventTime(x);if(seen.has(k))return false;seen.add(k);return true});
   const disallowed=/disallow|disallowed|overturn|overturned|cancelled|canceled|annul|offside|no goal|goal ruled out|var decision|ruled out|ملغ|إلغاء|تسلل|أُلغي|ألغي/i;
   const goalSignal=x=>x?.scoringPlay===true||x?.scoring_play===true||/\bgoal\b|penalty scored|own goal|هدف|ركلة جزاء مسجلة/i.test([eventText(x),x?.type?.name,x?.type?.text,x?.type_slug].map(asText).join(' '));
@@ -3745,7 +3745,7 @@ async function loadMatchSummary(button){
   const recap=asText(article.description)||asText(article.summary)||asText(article.headline)||asText(data.header?.competitions?.[0]?.notes?.[0]?.headline);
   const rosterGroups=[];
   const addRoster=(team,players)=>{if(!Array.isArray(players)||!players.length)return;const names=players.map(p=>{const a=p.athlete||p.player||p;const name=asText(a);if(!name)return '';const role=p.position?.abbreviation||p.position?.displayName||p.position||'';const starter=p.starter===true||p.isStarter===true;return '<li>'+esc(name)+(role?' — '+esc(asText(role)):'')+(starter?' <b>(أساسي)</b>':'')+'</li>'}).filter(Boolean);if(names.length)rosterGroups.push('<div><h4>'+esc(asText(team)||'الفريق')+'</h4><ul>'+names.join('')+'</ul></div>')};
-  const rosterData=Array.isArray(data.rosters)?data.rosters:[];
+  const rosterData=Array.isArray(data.rosters)?data.rosters:(data.rosters&&typeof data.rosters==='object'?Object.values(data.rosters):[]);
   rosterData.forEach(r=>addRoster(r.team||r, r.roster||r.players||r.athletes));
   const boxPlayers=data.boxscore?.players||[];
   boxPlayers.forEach(group=>{const team=group.team||group;const stats=group.statistics||[];const players=stats.flatMap(st=>st.athletes||st.players||[]);addRoster(team,players)});
