@@ -86,10 +86,11 @@ jobs:
           console.log('Packaging '+files.size+' required files.');
           NODE
           zip -q -j dist/Sharaf-platform-v358-production.zip $(cat dist/production-files.txt)
+          git archive --format=zip --output dist/Sharaf-platform-v358-source.zip HEAD
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
           name: Sharaf-platform-v358
-          path: dist/Sharaf-platform-v358-production.zip
+          path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
