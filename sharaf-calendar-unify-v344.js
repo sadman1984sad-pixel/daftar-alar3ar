@@ -20,14 +20,12 @@ function renderSingleDate(){
  set('gregorianDate',greg);set('hijriDate',hijri);set('calendarDayName',weekday);set('calendarDayNumber',day);
  set('calendarAlmanacDate',greg+' · '+hijri);
  const dateInput=$('sgcDate');if(dateInput&&dateInput.value!==iso)dateInput.value=iso;
- window.SharafGlobalCalendar342?.renderDate?.();
+ if($('sgcDate')&&$('sgcZone'))window.SharafGlobalCalendar342?.renderDate?.();
 }
 function removeDuplicateViews(){
  document.querySelectorAll('.sharaf-global-calendar').forEach(node=>{if(!layout.contains(node))node.remove()});
  shell.querySelectorAll('.sharaf-day-almanac').forEach(node=>{if(!layout.contains(node))node.remove()});
  shell.querySelectorAll('.calendar-month-heading,.sharaf-month-grid,.calendar-selected-day').forEach(node=>{if(!layout.contains(node))node.remove()});
- const wisdom=shell.parentElement?.querySelector(':scope > .card:not(.sharaf-calendar-shell)');
- if(wisdom)wisdom.hidden=true;
 }
 removeDuplicateViews();
 renderSingleDate();
