@@ -1,8 +1,8 @@
-/* Sharaf TV v332 — make the retained global catalogue unmistakable. */
+/* Sharaf TV v333 — make the retained global catalogue unmistakable. */
 (()=>{'use strict';
 const root=document.getElementById('sharafTelevisionMount');
-if(!root||root.dataset.adaptiveTv332==='1')return;
-root.dataset.adaptiveTv332='1';
+if(!root||root.dataset.adaptiveTv333==='1')return;
+root.dataset.adaptiveTv333='1';
 const labelLibrary=()=>{
  const tab=root.querySelector('.stv2-tabs [data-tab="world"]');
  if(tab){if(tab.textContent.trim()!=='🌐 المكتبة العالمية')tab.textContent='🌐 المكتبة العالمية';tab.setAttribute('aria-label','فتح المكتبة العالمية للقنوات');tab.title='مكتبة القنوات العالمية حسب الدولة واللغة والتصنيف';}
