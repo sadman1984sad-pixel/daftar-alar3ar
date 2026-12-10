@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1456a0">
-<meta name="application-version" content="331">
+<meta name="application-version" content="332">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
 <link rel="apple-touch-icon" href="./icon-sharaf-192.png">
@@ -3705,7 +3705,71 @@ function startLiveMatchRefresh(){if(matchesRefreshTimer)clearInterval(matchesRef
 document.querySelectorAll('[data-league]').forEach(b=>b.onclick=()=>{activeLeague=b.dataset.league;document.querySelectorAll('[data-league]').forEach(x=>x.classList.toggle('active',x===b));refreshMatches()});$('matchList').addEventListener('click',e=>{const b=e.target.closest('[data-fav-match]');if(!b)return;toggleMatchFavorite(b.dataset.favMatch);b.textContent=getMatchFavorites().includes(String(b.dataset.favMatch))?'★ ضمن المفضلة':'☆ أضف للمفضلة';});
 $('refreshMatches').onclick=refreshMatches;$('matchDate').value=syriaDateInput();$('matchDate').onchange=refreshMatches;startLiveMatchRefresh();
 
-async function loadMatchSummary(button){const id=button.dataset.matchSummary,card=button.closest('.match-card'),box=card?.querySelector('[data-summary-box="'+id+'"]');if(!id||!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;if(box.dataset.loaded==='1')return;button.disabled=true;button.textContent='جارٍ تحميل الملخص…';box.innerHTML='<p class="hint">جارٍ جلب أحداث المباراة من ESPN…</p>';try{const league=card.dataset.matchLeague||'eng.1',url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(league)+'/summary?event='+encodeURIComponent(id);const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);let data;try{let r=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json()}catch(err){const relay='https://api.allorigins.win/raw?url='+encodeURIComponent(url);const r=await fetch(relay,{cache:'no-store'});if(!r.ok)throw err;data=await r.json()}finally{clearTimeout(timer)}const events=Array.isArray(data.keyEvents)?data.keyEvents:[],comments=Array.isArray(data.commentary)?data.commentary:[],all=[...events,...comments],goals=all.filter(x=>x.scoringPlay===true||/goal|penalty scored|own goal/i.test([x.type,x.type_slug,x.type_name,x.text,x.play_type_slug,x.play_text].join(' '))).filter((x,i,a)=>a.findIndex(y=>(y.id&&y.id===x.id)||(y.text||y.play_text)===(x.text||x.play_text))===i);const goalRows=goals.map(x=>'<li><b>'+esc(x.clock||x.time_display||'—')+'</b> — '+esc(x.athlete_name||x.athlete?.displayName||x.player?.displayName||x.text||x.play_text||x.short_text||'هدف')+(x.team_name?' · '+esc(x.team_name):'')+'</li>').join('');const recap=data.article?.description||data.article?.summary||data.news?.articles?.[0]?.description||data.header?.competitions?.[0]?.notes?.map(x=>x.headline||x.text).filter(Boolean).join(' • ')||'';const timeline=all.filter(x=>!goals.includes(x)).filter(x=>x.text||x.play_text).slice(0,12).map(x=>'<li><b>'+esc(x.time_display||x.clock||'')+'</b> '+esc(x.text||x.play_text)+'</li>').join('');const stats=(data.team_stats||[]).slice(0,2).map(t=>'<p>'+esc(t.team_name||'الفريق')+': استحواذ '+esc(t.possession_pct||'—')+'، تسديدات '+esc(t.total_shots||'—')+'، بطاقات صفراء '+esc(t.yellow_cards||'—')+'</p>').join('');box.innerHTML='<h3>ملخص المباراة</h3>'+(recap?'<p>'+esc(recap)+'</p>':'<p class="hint">لم يرفق المصدر ملخصاً تحريرياً لهذه المباراة.</p>')+'<h4>⚽ أصحاب الأهداف</h4>'+(goalRows?'<ul>'+goalRows+'</ul>':'<p class="hint">لم يوفر ESPN أسماء مسجلي الأهداف أو تفاصيلها لهذه المباراة.</p>')+(timeline?'<h4>أبرز أحداث المباراة</h4><ul>'+timeline+'</ul>':'')+(stats?'<h4>إحصاءات متاحة</h4>'+stats:'')+'<p class="hint">المصدر: ESPN. تظهر فقط التفاصيل التي أعادها المصدر لهذه المباراة.</p>';box.dataset.loaded='1'}catch(err){box.innerHTML='<p class="hint">تعذر جلب ملخص المباراة حالياً. أعد المحاولة لاحقاً.</p>';console.warn('Match summary unavailable',err)}finally{button.disabled=false;button.textContent='📋 ملخص المباراة وأصحاب الأهداف'}}
+async function loadMatchSummary(button){
+ const id=button.dataset.matchSummary,card=button.closest('.match-card'),box=card?.querySelector('[data-summary-box="'+id+'"]');
+ if(!id||!box)return;
+ if(!box.hidden){box.hidden=true;return}
+ box.hidden=false;
+ if(box.dataset.loaded==='1')return;
+ button.disabled=true;button.textContent='جارٍ تحميل تفاصيل المباراة…';
+ box.innerHTML='<p class="hint">جارٍ جلب تقرير المباراة وأحداثها وتشكيلاتها من ESPN…</p>';
+ try{
+  const league=card.dataset.matchLeague||'eng.1';
+  const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(league)+'/summary?event='+encodeURIComponent(id);
+  async function getSummary(target,timeout=12000){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+   try{const r=await fetch(target,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}
+   finally{clearTimeout(timer)}
+  }
+  let data;
+  try{data=await getSummary(url)}
+  catch(directError){const relay='https://api.allorigins.win/raw?url='+encodeURIComponent(url);try{data=await getSummary(relay,12000)}catch{throw directError}}
+  const asText=v=>typeof v==='string'?v:(v&&typeof v==='object'?(v.displayName||v.fullName||v.name||v.text||''):'');
+  const eventText=x=>[x?.text,x?.play_text,x?.short_text,x?.description,x?.type?.text,x?.type?.name,x?.type_name,x?.type_slug,x?.play_type_slug,x?.comment,x?.detail].map(asText).filter(Boolean).join(' — ');
+  const eventTime=x=>x?.clock?.displayValue||x?.clock?.value||x?.time_display||x?.displayClock||x?.clock||x?.time||x?.period?.displayValue||'—';
+  const athleteName=x=>asText(x?.athlete_name)||asText(x?.athlete)||asText(x?.player)||asText(x?.participants?.[0]?.athlete)||asText(x?.athletes?.[0])||asText(x?.participant)||'';
+  const teamName=x=>asText(x?.team_name)||asText(x?.team)||asText(x?.competitor)||'';
+  const rawEvents=[...(Array.isArray(data.keyEvents)?data.keyEvents:[]),...(Array.isArray(data.commentary)?data.commentary:[]),...(Array.isArray(data.plays)?data.plays:[]),...(Array.isArray(data.gameInfo?.events)?data.gameInfo.events:[])];
+  const seen=new Set(),events=rawEvents.filter(x=>x&&typeof x==='object').filter(x=>{const k=String(x.id||'')+'|'+eventText(x)+'|'+eventTime(x);if(seen.has(k))return false;seen.add(k);return true});
+  const disallowed=/disallow|disallowed|overturn|overturned|cancelled|canceled|annul|offside|no goal|goal ruled out|var decision|ruled out|ملغ|إلغاء|تسلل|أُلغي|ألغي/i;
+  const goalSignal=x=>x?.scoringPlay===true||x?.scoring_play===true||/\bgoal\b|penalty scored|own goal|هدف|ركلة جزاء مسجلة/i.test([eventText(x),x?.type?.name,x?.type?.text,x?.type_slug].map(asText).join(' '));
+  const cancelled=events.filter(x=>goalSignal(x)&&disallowed.test(eventText(x)));
+  const goals=events.filter(x=>goalSignal(x)&&!disallowed.test(eventText(x)));
+  const renderEvent=(x,kind)=>'<li><b>'+esc(String(eventTime(x)))+'</b> — '+(athleteName(x)?'<strong>'+esc(athleteName(x))+'</strong> · ':'')+esc(eventText(x)||'تفاصيل الحدث')+(teamName(x)?' <span class="hint">('+esc(teamName(x))+')</span>':'')+'</li>';
+  const uniqueRows=arr=>arr.filter((x,i)=>arr.findIndex(y=>String(y.id||'')===String(x.id||'')&&eventText(y)===eventText(x))===i);
+  const goalRows=uniqueRows(goals).map(x=>renderEvent(x,'goal')).join('');
+  const cancelledRows=uniqueRows(cancelled).map(x=>renderEvent(x,'cancelled')).join('');
+  const timeline=uniqueRows(events.filter(x=>!goals.includes(x)&&!cancelled.includes(x)&&eventText(x))).slice(0,24).map(x=>renderEvent(x,'event')).join('');
+  const article=data.article||data.news?.articles?.[0]||{};
+  const recap=asText(article.description)||asText(article.summary)||asText(article.headline)||asText(data.header?.competitions?.[0]?.notes?.[0]?.headline);
+  const rosterGroups=[];
+  const addRoster=(team,players)=>{if(!Array.isArray(players)||!players.length)return;const names=players.map(p=>{const a=p.athlete||p.player||p;const name=asText(a);if(!name)return '';const role=p.position?.abbreviation||p.position?.displayName||p.position||'';const starter=p.starter===true||p.isStarter===true;return '<li>'+esc(name)+(role?' — '+esc(asText(role)):'')+(starter?' <b>(أساسي)</b>':'')+'</li>'}).filter(Boolean);if(names.length)rosterGroups.push('<div><h4>'+esc(asText(team)||'الفريق')+'</h4><ul>'+names.join('')+'</ul></div>')};
+  const rosterData=Array.isArray(data.rosters)?data.rosters:[];
+  rosterData.forEach(r=>addRoster(r.team||r, r.roster||r.players||r.athletes));
+  const boxPlayers=data.boxscore?.players||[];
+  boxPlayers.forEach(group=>{const team=group.team||group;const stats=group.statistics||[];const players=stats.flatMap(st=>st.athletes||st.players||[]);addRoster(team,players)});
+  const substitutions=events.filter(x=>/substitut|substitution|تبديل|دخول|خروج/i.test(eventText(x))).map(x=>renderEvent(x,'sub'));
+  const cards=events.filter(x=>/yellow card|red card|second yellow|بطاقة صفراء|بطاقة حمراء/i.test(eventText(x))).map(x=>renderEvent(x,'card'));
+  const statRows=[];
+  const collectStats=(node,label)=>{if(!node||typeof node!=='object')return;if(Array.isArray(node)){node.forEach((v,i)=>collectStats(v,label||String(i)));return}const name=asText(node.name)||asText(node.label)||label||'';const val=node.displayValue??node.value??node.stat??'';if(name&&val!==''&&typeof val!=='object')statRows.push('<li>'+esc(name)+': '+esc(String(val))+'</li>');for(const [k,v] of Object.entries(node)){if(v&&typeof v==='object'&&(Array.isArray(v)||k==='statistics'||k==='stats'||k==='teams'||k==='leaders'))collectStats(v,k)}};
+  collectStats(data.boxscore?.teams,'');
+  const statsHtml=statRows.length?'<ul>'+[...new Set(statRows)].slice(0,24).join('')+'</ul>':'';
+  const section=(title,rows,empty)=>'<h4>'+title+'</h4>'+(rows?'<ul>'+rows+'</ul>':'<p class="hint">'+empty+'</p>');
+  box.innerHTML='<h3>📋 ملخص المباراة</h3>'+(recap?'<p>'+esc(recap)+'</p>':'<p class="hint">لم يرفق المصدر ملخصاً تحريرياً لهذه المباراة؛ نعرض الأحداث المسجلة بدلاً من اختلاق ملخص.</p>')+
+   section('⚽ مسجلو الأهداف',goalRows,'لم يرد في استجابة المصدر حدث هدف مؤكد أو اسم مسجل؛ لا نعتبر النتيجة وحدها دليلاً على أسماء الهدافين.')+
+   section('🚫 الأهداف الملغاة وقرارات VAR',cancelledRows,'لم يرد في بيانات هذه المباراة حدث واضح لهدف ملغى أو قرار VAR.')+
+   (rosterGroups.length?'<h4>👥 التشكيلات واللاعبون</h4>'+rosterGroups.join(''):'<h4>👥 التشكيلات واللاعبون</h4><p class="hint">لم يوفر المصدر قوائم التشكيل لهذه المباراة.</p>')+
+   section('🔄 التبديلات',substitutions.join(''),'لم تتوفر تفاصيل التبديلات في استجابة المصدر.')+
+   section('🟨 البطاقات',cards.join(''),'لم تتوفر تفاصيل البطاقات في استجابة المصدر.')+
+   (timeline?'<h4>🕒 التسلسل الزمني لأبرز الأحداث</h4><ul>'+timeline+'</ul>':'')+
+   (statsHtml?'<h4>📊 إحصاءات المباراة</h4>'+statsHtml:'')+
+   '<p class="hint">المصدر: ESPN. تُعرض أسماء اللاعبين والأحداث فقط عندما تكون موجودة في بيانات المصدر؛ قد تختلف التفاصيل المتاحة بين البطولات والمباريات.</p>';
+  box.dataset.loaded='1';
+ }catch(err){
+  box.innerHTML='<p class="hint">تعذر جلب تفاصيل المباراة حالياً. تحقق من الاتصال ثم أعد المحاولة.</p>';
+  console.warn('Match details unavailable',err);
+ }finally{button.disabled=false;button.textContent='📋 ملخص المباراة وأصحاب الأهداف'}
+}
 $('matchList')?.addEventListener('click',e=>{const b=e.target.closest('[data-match-summary]');if(b)loadMatchSummary(b)});
 
 // Match reminders: browser notifications are scheduled locally while the page remains open.
