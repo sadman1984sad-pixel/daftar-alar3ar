@@ -58,7 +58,7 @@ for (const [phrase, expected] of [['دين علي','owedTo'],['دين على أ�
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
 assert.ok(html.includes('sharaf-debts-v325.js?v=325') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v325 debt and v321 reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(serviceWorker.includes('sharaf-platform-v336-1') && serviceWorker.includes('sharaf-display-clean-v326.js?v=326'), 'service worker v325 cache includes the display cleaner');
+assert.ok(serviceWorker.includes('sharaf-platform-v340-1') && serviceWorker.includes('sharaf-display-clean-v326.js?v=326'), 'Service Worker v340 cache includes the display cleaner');
 assert.ok(html.includes('sharaf-display-clean-v326.js?v=326'), 'reader display cleaner is loaded');
 assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
@@ -119,3 +119,65 @@ assert.ok(matchStateFns.matchState(staleUnknown,matchNow).includes('يُحتمل
 const abandoned = {date:'2026-12-09T19:00:00Z',status:{type:{name:'STATUS_ABANDONED',state:'pre',description:'Abandoned'}}};
 assert.equal(matchStateFns.matchIsLikelyLive(abandoned,matchNow),false,'abandoned fixtures are not inferred live');
 console.log('Sharaf v331 live match status regression checks passed.');
+
+
+assert.ok(html.includes('sharaf-calendar-shell') && html.includes('id="calendarMonthGrid"') && html.includes('id="calendarPrev"'), 'v337 daily almanac and navigable monthly calendar are present');
+assert.ok(html.includes('function matchBuildSummary(data,card)') && html.includes('keyEvents') && html.includes('boxscore.teams'), 'v337 match report parser supports structured ESPN events and team boxscores');
+assert.ok(html.includes('sources:['), 'knowledge archive source directory is a named data section');
+const v48Inline = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(x=>x[1]).find(x=>x.includes('// SHARAF v48 — practical reference content.'));
+assert.ok(v48Inline && !v48Inline.trimEnd().endsWith('})();'), 'v48 inline script has no unmatched trailing IIFE close');
+console.log('Sharaf v337 calendar, match report and knowledge archive regression checks passed.');
+
+
+// v338 calendar identity and ESPN object-safe Arabic report regressions.
+assert.ok(html.includes('linear-gradient(145deg,#123d31 0%,#09291f 58%,#061e18 100%)'), 'v338 daily calendar uses the approved dark emerald visual identity');
+assert.ok(html.includes('function calendarShiftHijriMonth(direction)') && html.includes('function calendarShiftMonth(direction)'), 'calendar navigation shifts by actual calendar months, including variable-length Hijri months');
+assert.ok(html.includes('calendarShiftMonth(-1)') && html.includes('calendarShiftMonth(1)'), 'calendar previous/next controls use the shared month navigation');
+const calDateStart=html.indexOf('function calendarDate(iso)');
+const calDayStart=html.indexOf('function calendarRenderDay(iso)',calDateStart);
+const calHijriStart=html.indexOf('function calendarHijriParts(iso)',calDayStart);
+const calMonthStart=html.indexOf('function calendarRenderMonth()',calHijriStart);
+const calShiftStart=html.indexOf('function calendarShiftHijriMonth(direction)',calMonthStart);
+const calHandlersStart=html.indexOf("$('calendarPrev')?.addEventListener",calShiftStart);
+const calendarNavigationSource=html.slice(calDateStart,calDayStart)+html.slice(calHijriStart,calMonthStart)+html.slice(calShiftStart,calHandlersStart);
+const calendarContext={Intl,Date,calendarSelectedISO:'2026-12-24',calendarVisibleMonth:'2026-12',calendarMode:'hijri'};
+vm.createContext(calendarContext);vm.runInContext(calendarNavigationSource,calendarContext);
+for(const date of ['2026-12-10','2026-12-24','2027-01-10','2027-02-10','2027-03-10']){
+  calendarContext.calendarSelectedISO=date;
+  const original=calendarContext.calendarHijriParts(date);
+  calendarContext.calendarShiftHijriMonth(1);
+  const next=calendarContext.calendarHijriParts(calendarContext.calendarSelectedISO);
+  assert.notDeepEqual([next.month,next.year],[original.month,original.year],'Hijri next advances to an adjacent month');
+  assert.equal(next.day,original.day,'Hijri next preserves the day number');
+  calendarContext.calendarShiftHijriMonth(-1);
+  const back=calendarContext.calendarHijriParts(calendarContext.calendarSelectedISO);
+  assert.deepEqual([back.day,back.month,back.year],[original.day,original.month,original.year],'Hijri previous returns to the original month and day');
+}
+console.log('Sharaf v340 Hijri month navigation runtime checks passed.');
+assert.ok(html.includes('function matchScalarText(v)') && html.includes('function matchArabicEventLabel(x)'), 'v338 ESPN parser safely unwraps objects and labels events in Arabic');
+assert.ok(html.includes('أصحاب الأهداف') && html.includes('لا تتوفر في المصدر أسماء مؤكدة'), 'v338 match report is Arabic-first and avoids inventing missing scorers');
+assert.ok(serviceWorker.includes('sharaf-platform-v340-1'), 'calendar service worker cache is versioned');
+console.log('Sharaf v338 calendar identity and Arabic ESPN report regression checks passed.');
+
+// Exercise nested ESPN object payloads, including the failure shown on Android.
+const reportStart = html.indexOf('function matchScalarText(v)');
+const reportEnd = html.indexOf('\
+async function loadMatchSummary(button)', reportStart);
+const reportSource = html.slice(reportStart, reportEnd);
+const reportApi = new Function(
+  "const MATCH_PLAYER_AR={'Martin Ødegaard':'مارتن أوديغارد'}; const MATCH_TEAM_AR={'Arsenal':'أرسنال','Real Madrid':'ريال مدريد'};" +
+  "function matchField(o,...ks){for(const k of ks){const v=o?.[k];if(v!==undefined&&v!==null&&v!=='')return v}return ''}" +
+  "function esc(x){return String(x??'').replace(/[&<>\\\"']/g,'_')}" +
+  "function matchArabicPerson(x){return MATCH_PLAYER_AR[x]||x} function matchArabicName(x){return MATCH_TEAM_AR[x]||x}" +
+  reportSource + '; return {matchNormalizeEvent,matchBuildSummary};'
+)();
+const nestedGoal = {id:'goal-1',clock:{displayValue:"12'"},type:{text:'goal'},text:{text:'Goal! Arsenal 1, Real Madrid 2. Martin Ødegaard (Arsenal) left footed shot'},athlete:{displayName:'Martin Ødegaard'},team:{displayName:'Arsenal'},scoringPlay:true};
+const normalizedGoal = reportApi.matchNormalizeEvent(nestedGoal);
+assert.equal(normalizedGoal.athlete,'Martin Ødegaard');
+assert.equal(normalizedGoal.clock,"12'");
+assert.equal(normalizedGoal.scoring,true);
+const reportCard = {querySelector:()=>({textContent:'أرسنال'}),querySelectorAll:()=>[{textContent:'أرسنال'},{textContent:'ريال مدريد'}]};
+const arabicReport = reportApi.matchBuildSummary({keyEvents:[nestedGoal]},reportCard);
+assert.ok(!arabicReport.includes('[object Object]') && !arabicReport.includes('Goal!'), 'v338 nested ESPN objects do not leak as raw objects or English commentary');
+assert.ok(arabicReport.includes('مارتن أوديغارد') && arabicReport.includes('ملخص المباراة'), 'v338 nested goal report displays Arabic player name and summary');
+console.log('Sharaf v338 nested ESPN object functional regression passed.');
