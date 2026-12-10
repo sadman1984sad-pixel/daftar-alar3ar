@@ -9,6 +9,7 @@ const engineSource = fs.readFileSync(path.join(root, 'sharaf-research-engine-v30
 const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v325.js'), 'utf8');
 const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-v321.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+const calendarRuntime = fs.readFileSync(path.join(root, 'sharaf-calendar-v349.js'), 'utf8');
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v326.js'), 'utf8');
 const context = {
@@ -158,6 +159,16 @@ assert.ok(html.includes('function matchScalarText(v)') && html.includes('functio
 assert.ok(html.includes('أصحاب الأهداف') && html.includes('لا تتوفر في المصدر أسماء مؤكدة'), 'v338 match report is Arabic-first and avoids inventing missing scorers');
 assert.ok(/sharaf-platform-v\d+-\d+/.test(serviceWorker), 'calendar service worker cache is versioned');
 console.log('Sharaf v338 calendar identity and Arabic ESPN report regression checks passed.');
+
+// v349: the index keeps only a mount; the calendar runtime owns the controller and view.
+assert.ok(html.includes('id="sharafCalendarRoot"') && !html.includes('id="calendarMonthGrid"'), 'index contains only the new calendar mount');
+assert.ok(!html.includes('function calendarRenderDay(') && !html.includes('function calendarShiftMonth('), 'legacy inline calendar controller is removed');
+assert.ok(html.includes('sharaf-calendar-v349.js?v=349') && !html.includes('sharaf-calendar-v348.js'), 'index loads only the v349 calendar runtime');
+assert.ok(calendarRuntime.includes('function calendarRenderDay(iso)') && calendarRuntime.includes('calendarRuntimeSource'), 'runtime owns the calendar controller and hidden staging nodes');
+assert.ok(calendarRuntime.includes('shell.replaceChildren(layout)'), 'new calendar replaces staging nodes with one final view');
+assert.ok(serviceWorker.includes('sharaf-calendar-v349.js?v=349') && serviceWorker.includes('sharaf-platform-v349-1'), 'offline cache uses v349');
+assert.doesNotThrow(() => new Function(calendarRuntime), 'calendar runtime has valid JavaScript syntax');
+console.log('Sharaf v349 single-runtime calendar regression checks passed.');
 
 // Exercise nested ESPN object payloads, including the failure shown on Android.
 const reportStart = html.indexOf('function matchScalarText(v)');
