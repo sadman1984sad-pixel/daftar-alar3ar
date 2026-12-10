@@ -3213,19 +3213,10 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   </section>
 
   <section id="wisdom" class="panel">
-    <div class="card sharaf-calendar-shell" aria-label="تقويم شرف العالمي">
-      <div class="calendar-loading" role="status">جارٍ تجهيز تقويم شرف العالمي…</div>
-    </div>
-    <div class="card">
-      <div class="row"><h2>مقولة وفكرة اليوم</h2><button class="secondary" id="nextWisdom" type="button">مقولة أخرى</button></div>
-      <div class="news-item"><div class="news-meta"><span id="wisdomCategory">—</span><span>تتجدد عند فتح التطبيق</span></div><h3 id="wisdomText">—</h3><p id="wisdomAuthor" class="hint">—</p></div>
-      <div class="row" style="margin-top:12px"><h2>معلومة عامة</h2><button class="secondary" id="nextFact" type="button">معلومة أخرى</button></div>
-      <div class="result" id="generalFact" aria-live="polite">—</div>
-      <p class="hint">تضم المختارات أفكاراً ومقولات من التراث الديني والفكر والأدب والسياسة والاقتصاد، إلى جانب معلومات عامة قصيرة. تُذكر النسبة للمؤلف عندما تكون معروفة، وتُعرض بعض الأفكار بصياغة موجزة لا باعتبارها اقتباساً حرفياً.</p>
-    </div>
-  </section>
+<div class="card sharaf-calendar-shell" aria-label="تقويم شرف العالمي"><div class="calendar-loading" role="status">جارٍ تجهيز تقويم شرف العالمي…</div></div>
+<div class="card"><div class="row"><h2>مقولة وفكرة اليوم</h2><button class="secondary" id="nextWisdom" type="button">مقولة أخرى</button></div><div class="news-item"><div class="news-meta"><span id="wisdomCategory">—</span><span>تتجدد عند فتح التطبيق</span></div><h3 id="wisdomText">—</h3><p id="wisdomAuthor" class="hint">—</p></div><div class="row" style="margin-top:12px"><h2>معلومة عامة</h2><button class="secondary" id="nextFact" type="button">معلومة أخرى</button></div><div class="result" id="generalFact" aria-live="polite">—</div><p class="hint">تضم المختارات أفكاراً ومقولات من التراث الديني والفكر والأدب والسياسة والاقتصاد، إلى جانب معلومات عامة قصيرة. تُذكر النسبة للمؤلف عندما تكون معروفة، وتُعرض بعض الأفكار بصياغة موجزة لا باعتبارها اقتباساً حرفياً.</p></div></section>
 
-  <section id="backup" class="panel">
+<section id="backup" class="panel">
     <div class="card">
       <h2>النسخ الاحتياطي والتصدير والمشاركة</h2>
       <p class="hint">أنشئ ملفاً واحداً لنقل بيانات منصة شرف يدوياً بين هاتفين. يتضمن المواد والإعدادات وسجل الأسعار واللغة والمفضلة والبيانات المحفوظة محلياً.</p>
@@ -3426,7 +3417,7 @@ async function migrateUsdBase(){
 }
 function persistAllProducts(){return tx('readwrite',(s,res)=>{if(!products.length){res();return}let left=products.length;products.forEach(p=>{const q=s.put(p);q.onsuccess=()=>{if(!--left)res()};q.onerror=()=>res()})})}
 async function repriceProducts(){await migrateUsdBase();const r=rate();if(!(r>0))return;products=products.map(p=>{const costUsd=Number(p.purchaseUsd)>0?Number(p.purchaseUsd):0;const costSyp=costUsd*r,margin=Number(p.profitPercent??10),saleUsd=costUsd*(1+margin/100),saleSyp=saleUsd*r;if(Math.abs(Number(p.purchaseSyp||0)-costSyp)>0.01)logPriceChange(p.name,'تغير تكلفة الشراء بعد تحديث الصرف / ل.س',p.purchaseSyp,costSyp);if(Math.abs(Number(p.retailSyp||0)-saleSyp)>0.01)logPriceChange(p.name,'تغير سعر المبيع بعد تحديث الصرف / ل.س',p.retailSyp,saleSyp);return {...p,purchaseSyp:costSyp,retailSyp:saleSyp,retailUsd:saleUsd,wholesaleSyp:Number(p.wholesaleUsd||0)*r}});await persistAllProducts();render();updatePricePreviews()}
-function updatePricePreviews(){const r=rate(),invoice=num('purchaseSyp'),margin=num('profitPercent'),id=$('editId').value?Number($('editId').value):0,old=id?products.find(x=>x.id===id):null,changed=!old||Math.abs(invoice-Number(old.invoicePurchaseSyp??old.purchaseSyp??0))>0.005;const entryRate=old&&!changed?Number(old.purchaseRateAtEntry||r):r;const baseUsd=old&&!changed?Number(old.purchaseUsd||0):(entryRate>0?invoice/entryRate:0);const currentCost=baseUsd*r,currentUsd=r>0?currentCost/r:0;$('purchaseUsdPreview').textContent='قيمة الفاتورة بالدولار وقت الشراء: '+(baseUsd>0?fmt(baseUsd)+' </script>:'أدخل سعر الصرف أولاً');$('purchaseRatePreview').textContent='سعر الدولار وقت الشراء: '+(entryRate>0?fmt(entryRate)+' ل.س':'—');$('currentUsdPreview').textContent='قيمة الشراء بالدولار حسب الصرف الحالي: '+(r>0&&currentUsd>0?fmt(currentUsd)+' </script>:'—');$('currentCostPreview').textContent='تكلفة الشراء الحالية بالليرة: '+(r>0&&baseUsd>0?fmt(currentCost)+' ل.س':'—');$('sellSypPreview').value=fmt(currentCost*(1+margin/100))+' ل.س';$('wholesaleSypPreview').textContent='بالليرة السورية: '+(r>0?fmt(num('wholesaleUsd')*r):'أدخل سعر الصرف أولاً')}
+function updatePricePreviews(){const r=rate(),invoice=num('purchaseSyp'),margin=num('profitPercent'),id=$('editId').value?Number($('editId').value):0,old=id?products.find(x=>x.id===id):null,changed=!old||Math.abs(invoice-Number(old.invoicePurchaseSyp??old.purchaseSyp??0))>0.005;const entryRate=old&&!changed?Number(old.purchaseRateAtEntry||r):r;const baseUsd=old&&!changed?Number(old.purchaseUsd||0):(entryRate>0?invoice/entryRate:0);const currentCost=baseUsd*r,currentUsd=r>0?currentCost/r:0;$('purchaseUsdPreview').textContent='قيمة الفاتورة بالدولار وقت الشراء: '+(baseUsd>0?fmt(baseUsd)+' $':'أدخل سعر الصرف أولاً');$('purchaseRatePreview').textContent='سعر الدولار وقت الشراء: '+(entryRate>0?fmt(entryRate)+' ل.س':'—');$('currentUsdPreview').textContent='قيمة الشراء بالدولار حسب الصرف الحالي: '+(r>0&&currentUsd>0?fmt(currentUsd)+' $':'—');$('currentCostPreview').textContent='تكلفة الشراء الحالية بالليرة: '+(r>0&&baseUsd>0?fmt(currentCost)+' ل.س':'—');$('sellSypPreview').value=fmt(currentCost*(1+margin/100))+' ل.س';$('wholesaleSypPreview').textContent='بالليرة السورية: '+(r>0?fmt(num('wholesaleUsd')*r):'أدخل سعر الصرف أولاً')}
 
 function activeType(){return settings.rateType==='official'?'السعر الرسمي':'السوق الموازية'}
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains('safetySnapshots'))d.createObjectStore('safetySnapshots',{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
@@ -3516,7 +3507,7 @@ function renderMetals(data,fromCache=false){
   if(!(gold>0)||!(silver>0))throw new Error('بيانات المعادن غير مكتملة');
   const g24=gold/TROY_OUNCE_GRAMS,g21=g24*21/24,g18=g24*18/24,ag=silver/TROY_OUNCE_GRAMS;
   const put=(id,value,suffix='')=>$(id).textContent=fmt(value)+suffix;
-  put('gold24Usd',g24,' </script>);put('gold24Syp',g24*r,' ل.س');put('gold21Usd',g21,' </script>);put('gold21Syp',g21*r,' ل.س');put('gold18Usd',g18,' </script>);put('gold18Syp',g18*r,' ل.س');put('goldOzUsd',gold,' </script>);put('silverUsd',ag,' </script>);put('silverSyp',ag*r,' ل.س');put('silverOzUsd',silver,' </script>);
+  put('gold24Usd',g24,' $');put('gold24Syp',g24*r,' ل.س');put('gold21Usd',g21,' $');put('gold21Syp',g21*r,' ل.س');put('gold18Usd',g18,' $');put('gold18Syp',g18*r,' ل.س');put('goldOzUsd',gold,' $');put('silverUsd',ag,' $');put('silverSyp',ag*r,' ل.س');put('silverOzUsd',silver,' $');
   const stamp=data.gold.updatedAt||data.silver.updatedAt||new Date().toISOString();
   $('metalsStatus').textContent=(fromCache?'آخر أسعار محفوظة':'آخر تحديث')+': '+new Date(stamp).toLocaleString('ar')+' — '+(r>0?'تم التحويل بسعر الصرف المعتمد. أدخل/حدّث سعر الصرف للحصول على قيمة محلية أدق.':'أدخل سعر الصرف لعرض المقابل بالليرة السورية.');
 }
