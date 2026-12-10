@@ -156,7 +156,7 @@ for(const date of ['2026-12-10','2026-12-24','2027-01-10','2027-02-10','2027-03-
 console.log('Sharaf v340 Hijri month navigation runtime checks passed.');
 assert.ok(html.includes('function matchScalarText(v)') && html.includes('function matchArabicEventLabel(x)'), 'v338 ESPN parser safely unwraps objects and labels events in Arabic');
 assert.ok(html.includes('أصحاب الأهداف') && html.includes('لا تتوفر في المصدر أسماء مؤكدة'), 'v338 match report is Arabic-first and avoids inventing missing scorers');
-assert.ok(serviceWorker.includes('sharaf-platform-v340-1'), 'calendar service worker cache is versioned');
+assert.ok(/sharaf-platform-v\d+-\d+/.test(serviceWorker), 'calendar service worker cache is versioned');
 console.log('Sharaf v338 calendar identity and Arabic ESPN report regression checks passed.');
 
 // Exercise nested ESPN object payloads, including the failure shown on Android.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1456a0">
-<meta name="application-version" content="346">
+<meta name="application-version" content="347">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
 <link rel="apple-touch-icon" href="./icon-sharaf-192.png">
@@ -4302,7 +4302,7 @@ function calendarRenderDay(iso){
  $('saveCalendarNote').onclick=()=>{try{localStorage.setItem(key,$('calendarDayNote').value);$('calendarNoteStatus').textContent='تم حفظ ملاحظة هذا اليوم على جهازك.'}catch(e){$('calendarNoteStatus').textContent='تعذر حفظ الملاحظة في مساحة التخزين.'}};
  calendarRenderMonth();
 }
-function calendarHijriParts(iso){const p=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Damascus',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(calendarDate(iso)),v=k=>Number(p.find(x=>x.type===k)?.value||0);return {day:v('day'),month:v('month'),year:v('year')}}
+function calendarHijriParts(iso){const p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{timeZone:'Asia/Damascus',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(calendarDate(iso)),v=k=>Number(p.find(x=>x.type===k)?.value||0);return {day:v('day'),month:v('month'),year:v('year')}}
 function calendarRenderMonth(){
  let dates=[],offset=0,title='',subtitle='';
  if(calendarMode==='hijri'){
@@ -6505,9 +6505,9 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <!-- v321 regression verification and package rebuild -->
 <script src="./sharaf-debt-search-fix-v321.js?v=321" defer></script>
 <script src="./sharaf-calendar-heritage-v341.js?v=341" defer></script>
-<script src="./sharaf-global-calendar-v342.js?v=346" defer></script>
-<script src="./sharaf-calendar-visual-v343.js?v=346" defer></script>
-<script src="./sharaf-calendar-unify-v344.js?v=346" defer></script>
+<script src="./sharaf-global-calendar-v342.js?v=347" defer></script>
+<script src="./sharaf-calendar-visual-v343.js?v=347" defer></script>
+<script src="./sharaf-calendar-unify-v344.js?v=347" defer></script>
 </body>
 </html>
 
