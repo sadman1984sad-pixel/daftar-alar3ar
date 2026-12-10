@@ -4323,7 +4323,7 @@ function calendarRenderMonth(){
  const cells=offset+dates.length;for(let i=cells;i<Math.ceil(cells/7)*7;i++)grid.insertAdjacentHTML('beforeend','<div class="calendar-cell empty" aria-hidden="true"></div>');
 }
 function updateCalendar(){calendarRenderDay(calendarSelectedISO)}
-window.SharafCalendarController={selectDate(iso){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(iso)))return false;calendarMode='gregorian';document.querySelectorAll('[data-cal-mode]').forEach(b=>b.classList.toggle('active',b.dataset.calMode==='gregorian'));calendarSelectedISO=String(iso);calendarVisibleMonth=calendarSelectedISO.slice(0,7);updateCalendar();return true},getSelectedDate(){return calendarSelectedISO},getMode(){return calendarMode}};
+window.SharafCalendarController={selectDate(iso){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso)))return false;calendarMode='gregorian';document.querySelectorAll('[data-cal-mode]').forEach(b=>b.classList.toggle('active',b.dataset.calMode==='gregorian'));calendarSelectedISO=String(iso);calendarVisibleMonth=calendarSelectedISO.slice(0,7);updateCalendar();return true},getSelectedDate(){return calendarSelectedISO},getMode(){return calendarMode}};
 $('calendarMonthGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(!b)return;calendarRenderDay(b.dataset.calendarDate);$('calendarSelectedDay')?.scrollIntoView({behavior:'smooth',block:'nearest'})});
 function calendarShiftHijriMonth(direction){
  const original=calendarHijriParts(calendarSelectedISO);let monthStart='';
