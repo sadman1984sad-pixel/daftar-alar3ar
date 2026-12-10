@@ -1,3 +1,85 @@
+/* Private staging DOM: transformed into the sole visible calendar before this script yields. */
+(()=>{'use strict';
+ const shell=document.querySelector('.sharaf-calendar-shell');
+ if(!shell||shell.dataset.calendarStaging349)return;
+ shell.dataset.calendarStaging349='1';
+ shell.innerHTML=`
+  <div class="row"><h2>تقويم شرف العالمي</h2><button class="secondary" id="refreshCalendar" type="button">العودة إلى اليوم ↻</button></div>
+  <div class="calendar-toolbar"><button type="button" class="secondary" id="calendarToday">اليوم ▦</button><div class="calendar-mode" role="group" aria-label="طريقة عرض التقويم"><button type="button" class="active" data-cal-mode="gregorian">ميلادي</button><button type="button" data-cal-mode="hijri">هجري</button></div></div>
+  <article class="sharaf-day-almanac" aria-live="polite"><div class="almanac-topline"><span>منصة شرف · التقويم اليومي</span><span id="calendarDayName">—</span></div><div class="almanac-main-date"><div class="almanac-side"><small>التاريخ الميلادي</small><strong id="gregorianDate">—</strong></div><div class="almanac-calligraphy"><small>التاريخ الهجري</small><strong id="hijriDate">—</strong></div><div class="almanac-side"><small>اليوم</small><strong id="calendarDayNumber">—</strong></div></div><div class="almanac-prayers" id="calendarPrayerTimes"><span>الفجر <b>—</b></span><span>الشروق <b>—</b></span><span>الظهر <b>—</b></span><span>العصر <b>—</b></span><span>المغرب <b>—</b></span><span>العشاء <b>—</b></span></div><div class="almanac-footer"><span id="calendarAlmanacDate">—</span><span>التقويم الميلادي والهجري · منصة شرف</span></div></article>
+  <div class="calendar-month-heading"><button type="button" class="secondary" id="calendarPrev" aria-label="الشهر السابق">‹</button><div><strong id="calendarMonthTitle">—</strong><small id="calendarHijriMonth">—</small></div><button type="button" class="secondary" id="calendarNext" aria-label="الشهر التالي">›</button></div>
+  <div class="sharaf-month-grid" id="calendarMonthGrid" aria-label="الرزنامة الشهرية"></div><div class="calendar-selected-day" id="calendarSelectedDay" aria-live="polite"><h3>تفاصيل اليوم</h3><p>اختر يوماً من الرزنامة لعرض تاريخه ومناسباته.</p></div>`;
+})();
+
+/* Calendar navigation and daily data engine moved out of index.html. */
+// Functional dual-calendar: daily almanac + navigable monthly grid + selected-day details.
+let calendarMode='gregorian',calendarSelectedISO=syriaDateInput(),calendarVisibleMonth=calendarSelectedISO.slice(0,7);
+const CALENDAR_WEEKDAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const CALENDAR_EVENTS_BY_DATE={'01-01':['1801 — دخول التقويم الميلادي عامه الجديد وفق التقويم الغريغوري الحديث.','1892 — افتتاح جزيرة إليس لاستقبال المهاجرين في نيويورك.'],'02-11':['1979 — انتصار الثورة الإيرانية وإعلان قيام الجمهورية الإسلامية.','1990 — إطلاق سراح نيلسون مانديلا.'],'03-08':['1917 — انطلاق احتجاجات نسائية واسعة في بتروغراد.','1975 — احتفال الأمم المتحدة رسمياً باليوم الدولي للمرأة.'],'04-12':['1961 — يوري غاغارين يصبح أول إنسان يسافر إلى الفضاء.','1981 — إطلاق أول مكوك فضائي أمريكي، كولومبيا.'],'05-01':['1886 — إضراب عمال شيكاغو الذي ارتبط بتاريخ عيد العمال العالمي.','1890 — إحياء عيد العمال في عدد من البلدان.'],'06-05':['1967 — اندلاع حرب الأيام الستة في الشرق الأوسط.','1972 — انعقاد أول مؤتمر للأمم المتحدة حول البيئة البشرية في ستوكهولم.'],'07-20':['1969 — هبوط أبولو 11 على سطح القمر.','1976 — هبوط مركبة فايكنغ 1 على سطح المريخ.'],'08-13':['1961 — بدء بناء جدار برلين.','1926 — ولادة فيدل كاسترو.'],'09-21':['1937 — نشر رواية الهوبيت للكاتب ج. ر. ر. تولكين.','1981 — استقلال بليز عن المملكة المتحدة.'],'10-24':['1945 — دخول ميثاق الأمم المتحدة حيز التنفيذ.','1929 — الخميس الأسود في بورصة نيويورك.'],'11-09':['1989 — فتح معابر جدار برلين وبدء انهياره.'],'12-01':['1918 — أصبحت آيسلندا دولة ذات سيادة باتحادها مع الدنمارك.','1955 — رفضت روزا باركس التخلي عن مقعدها في حافلة بمدينة مونتغمري.','1959 — توقيع معاهدة أنتاركتيكا.']};
+function calendarDate(iso){return new Date(iso+'T12:00:00Z')}
+function calendarISO(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function calendarParts(iso){const d=calendarDate(iso),f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Damascus',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d),v=k=>f.find(x=>x.type===k)?.value;return {year:Number(v('year')),month:Number(v('month'))-1,day:Number(v('day'))}}
+function calendarHijri(iso,opts={}){const d=calendarDate(iso);try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{...opts,timeZone:'Asia/Damascus'}).format(d)}catch(e){return new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{...opts,timeZone:'Asia/Damascus'}).format(d)}}
+function calendarGregorian(iso,opts={}){return new Intl.DateTimeFormat('ar-SY',{...opts,timeZone:'Asia/Damascus'}).format(calendarDate(iso))}
+function calendarRenderDay(iso){
+ calendarSelectedISO=iso;const d=calendarParts(iso),h=calendarHijri(iso,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),g=calendarGregorian(iso,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('gregorianDate').textContent=g;$('hijriDate').textContent=h;$('calendarDayName').textContent=calendarGregorian(iso,{weekday:'long'});$('calendarDayNumber').textContent=String(d.day);$('calendarAlmanacDate').textContent=g+' · '+h;
+ const prayer=$('calendarPrayerTimes');if(iso===syriaDateInput()){
+  let cache=null;try{cache=JSON.parse(localStorage.getItem('daftar_prayer_cache')||'null')}catch{}
+  if(cache?.timings){const names=[['الفجر','Fajr'],['الشروق','Sunrise'],['الظهر','Dhuhr'],['العصر','Asr'],['المغرب','Maghrib'],['العشاء','Isha']];prayer.innerHTML=names.map(([a,b])=>`<span>${a} <b>${esc((cache.timings[b]||'—').split(' ')[0])}</b></span>`).join('')}
+  else prayer.innerHTML='<span class="calendar-prayer-note">مواقيت الصلاة تُعرض بعد تحديث قسم أوقات الصلاة</span>';
+ }else prayer.innerHTML='<span class="calendar-prayer-note">مواقيت الصلاة لهذا التاريخ غير محفوظة</span>';
+ const selected=$('calendarSelectedDay'),eventKey=iso.slice(5),events=CALENDAR_EVENTS_BY_DATE[eventKey]||[];selected.innerHTML='<h3>تفاصيل اليوم</h3><div class="calendar-dual-date"><div><small>الميلادي</small><strong>'+esc(g)+'</strong></div><div><small>الهجري</small><strong>'+esc(h)+'</strong></div></div><h4>المناسبات والأحداث التاريخية</h4>'+(events.length?'<ul class="calendar-event-list">'+events.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>لا توجد أحداث تاريخية محلية مضافة لهذا التاريخ حالياً. يمكنك إضافة ملاحظتك الخاصة أدناه.</p>')+'<label for="calendarDayNote">ملاحظة اليوم</label><textarea id="calendarDayNote" rows="2" placeholder="اكتب ملاحظة لهذا اليوم..."></textarea><button type="button" class="secondary" id="saveCalendarNote">حفظ الملاحظة</button><p class="hint" id="calendarNoteStatus"></p>';
+ const key='sharaf_calendar_note_'+iso;let note='';try{note=localStorage.getItem(key)||''}catch{};const noteBox=$('calendarDayNote');if(noteBox)noteBox.value=note;
+ $('saveCalendarNote').onclick=()=>{try{localStorage.setItem(key,$('calendarDayNote').value);$('calendarNoteStatus').textContent='تم حفظ ملاحظة هذا اليوم على جهازك.'}catch(e){$('calendarNoteStatus').textContent='تعذر حفظ الملاحظة في مساحة التخزين.'}};
+ calendarRenderMonth();
+}
+function calendarHijriParts(iso){const p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{timeZone:'Asia/Damascus',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(calendarDate(iso)),v=k=>Number(p.find(x=>x.type===k)?.value||0);return {day:v('day'),month:v('month'),year:v('year')}}
+function calendarRenderMonth(){
+ let dates=[],offset=0,title='',subtitle='';
+ if(calendarMode==='hijri'){
+  const selected=calendarHijriParts(calendarSelectedISO);let start='';
+  for(let n=-20;n<=20;n++){const d=calendarDate(calendarSelectedISO);d.setUTCDate(d.getUTCDate()+n);const iso=d.toISOString().slice(0,10),hp=calendarHijriParts(iso);if(hp.day===1&&hp.month===selected.month&&hp.year===selected.year){start=iso;break}}
+  if(!start)start=calendarSelectedISO;
+  for(let i=0;i<31;i++){const d=calendarDate(start);d.setUTCDate(d.getUTCDate()+i);const iso=d.toISOString().slice(0,10),hp=calendarHijriParts(iso);if(i>0&&(hp.month!==selected.month||hp.year!==selected.year))break;dates.push({iso,day:hp.day,sub:calendarGregorian(iso,{day:'numeric',month:'short'})})}
+  offset=calendarDate(start).getUTCDay();title=calendarHijri(start,{month:'long',year:'numeric'});subtitle=calendarGregorian(start,{month:'long',year:'numeric'})+' · '+dates.length+' يوماً';
+ }else{
+  const [year,month]=calendarVisibleMonth.split('-').map(Number),first=new Date(Date.UTC(year,month-1,1)),count=new Date(Date.UTC(year,month,0)).getUTCDate();offset=first.getUTCDay();
+  for(let day=1;day<=count;day++){const iso=calendarISO(year,month-1,day);dates.push({iso,day,sub:calendarHijri(iso,{day:'numeric',month:'short'})})}
+  const firstISO=calendarISO(year,month-1,1);title=calendarGregorian(firstISO,{month:'long',year:'numeric'});subtitle=calendarHijri(firstISO,{month:'long',year:'numeric'});
+ }
+ $('calendarMonthTitle').textContent=title;$('calendarHijriMonth').textContent=subtitle;
+ const grid=$('calendarMonthGrid');grid.innerHTML=CALENDAR_WEEKDAYS.map(x=>'<div class="calendar-weekday">'+x+'</div>').join('');
+ for(let i=0;i<offset;i++)grid.insertAdjacentHTML('beforeend','<div class="calendar-cell empty" aria-hidden="true"></div>');
+ dates.forEach(item=>{const isToday=item.iso===syriaDateInput(),isSelected=item.iso===calendarSelectedISO;grid.insertAdjacentHTML('beforeend',`<button type="button" class="calendar-cell${isToday?' today':''}${isSelected?' selected':''}" data-calendar-date="${item.iso}" aria-pressed="${isSelected}"><strong>${item.day}</strong><small>${esc(item.sub)}</small></button>`)});
+ const cells=offset+dates.length;for(let i=cells;i<Math.ceil(cells/7)*7;i++)grid.insertAdjacentHTML('beforeend','<div class="calendar-cell empty" aria-hidden="true"></div>');
+}
+function updateCalendar(){calendarRenderDay(calendarSelectedISO)}
+window.SharafCalendarController={selectDate(iso){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso)))return false;calendarMode='gregorian';document.querySelectorAll('[data-cal-mode]').forEach(b=>b.classList.toggle('active',b.dataset.calMode==='gregorian'));calendarSelectedISO=String(iso);calendarVisibleMonth=calendarSelectedISO.slice(0,7);updateCalendar();return true},getSelectedDate(){return calendarSelectedISO},getMode(){return calendarMode}};
+$('calendarMonthGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(!b)return;calendarRenderDay(b.dataset.calendarDate);$('calendarSelectedDay')?.scrollIntoView({behavior:'smooth',block:'nearest'})});
+function calendarShiftHijriMonth(direction){
+ const original=calendarHijriParts(calendarSelectedISO);let monthStart='';
+ // Find the first day of the adjacent Hijri month instead of adding a fixed 30 days.
+ for(let n=1;n<=65;n++){const d=calendarDate(calendarSelectedISO);d.setUTCDate(d.getUTCDate()+direction*n);const iso=d.toISOString().slice(0,10),hp=calendarHijriParts(iso);if(hp.day===1&&(hp.month!==original.month||hp.year!==original.year)){monthStart=iso;break}}
+ if(!monthStart){const fallback=calendarDate(calendarSelectedISO);fallback.setUTCDate(fallback.getUTCDate()+direction*30);monthStart=fallback.toISOString().slice(0,10)}
+ const start=calendarDate(monthStart);let length=1;
+ for(let n=1;n<=30;n++){const d=calendarDate(monthStart);d.setUTCDate(d.getUTCDate()+n);const hp=calendarHijriParts(d.toISOString().slice(0,10)),base=calendarHijriParts(monthStart);if(hp.month!==base.month||hp.year!==base.year)break;length=n+1}
+ start.setUTCDate(start.getUTCDate()+Math.min(original.day,length)-1);calendarSelectedISO=start.toISOString().slice(0,10);calendarVisibleMonth=calendarSelectedISO.slice(0,7);
+}
+function calendarShiftMonth(direction){
+ if(calendarMode==='hijri'){calendarShiftHijriMonth(direction)}
+ else{const current=calendarParts(calendarSelectedISO),[y,m]=calendarVisibleMonth.split('-').map(Number),d=new Date(Date.UTC(y,m-1+direction,1)),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();calendarVisibleMonth=d.toISOString().slice(0,7);calendarSelectedISO=calendarISO(d.getUTCFullYear(),d.getUTCMonth(),Math.min(current.day,last))}
+ calendarRenderDay(calendarSelectedISO);
+}
+$('calendarPrev')?.addEventListener('click',()=>calendarShiftMonth(-1));
+$('calendarNext')?.addEventListener('click',()=>calendarShiftMonth(1));
+$('calendarToday')?.addEventListener('click',()=>{$('refreshCalendar').click();document.querySelector('.sharaf-day-almanac')?.scrollIntoView({behavior:'smooth',block:'start'})});
+$('refreshCalendar').onclick=()=>{calendarSelectedISO=syriaDateInput();calendarVisibleMonth=calendarSelectedISO.slice(0,7);updateCalendar()};
+document.querySelectorAll('[data-cal-mode]').forEach(b=>b.addEventListener('click',()=>{calendarMode=b.dataset.calMode;document.querySelectorAll('[data-cal-mode]').forEach(x=>x.classList.toggle('active',x===b));calendarVisibleMonth=calendarSelectedISO.slice(0,7);calendarRenderMonth()}));
+
+updateCalendar();
+setInterval(()=>{if(calendarSelectedISO===syriaDateInput())updateCalendar()},60000);
+
 /* Sharaf Calendar v348 — consolidated single-view calendar runtime. */
 
 /* Consolidated module: sharaf-calendar-heritage-v341.js */
