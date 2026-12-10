@@ -121,10 +121,13 @@ assert.equal(matchStateFns.matchIsLikelyLive(abandoned,matchNow),false,'abandone
 console.log('Sharaf v331 live match status regression checks passed.');
 
 
-const calendarRuntime = fs.readFileSync(path.join(root, 'sharaf-calendar-v349.js'), 'utf8');
-assert.ok(html.includes('sharaf-calendar-v349.js?v=349') && html.includes('sharaf-calendar-shell') && !html.includes('id="calendarMonthGrid"') && !html.includes('class="sharaf-day-almanac"'), 'v349 index contains only the clean calendar mount, not legacy calendar markup');
+const calendarRuntime = fs.readFileSync(path.join(root, 'sharaf-calendar-v350.js'), 'utf8');
+assert.ok(html.includes('sharaf-calendar-v350.js?v=350') && html.includes('sharaf-calendar-shell') && !html.includes('id="calendarMonthGrid"') && !html.includes('class="sharaf-day-almanac"'), 'v349 index contains only the clean calendar mount, not legacy calendar markup');
 assert.ok(!html.includes('// Functional dual-calendar') && calendarRuntime.includes('id="calendarMonthGrid"') && calendarRuntime.includes('window.SharafCalendarController'), 'calendar engine is centralized in the single v349 runtime');
 assert.ok(calendarRuntime.includes('shell.replaceChildren(layout)') && calendarRuntime.includes('old.remove()'), 'legacy staging nodes are replaced by exactly one new visual calendar');
+assert.ok(calendarRuntime.includes("shell.style.visibility='hidden'") && calendarRuntime.includes("shell.style.visibility='visible'"), 'calendar staging remains hidden until final view is ready');
+assert.ok(calendarRuntime.includes('source.hidden=true') && calendarRuntime.includes('root.hidden=true'), 'legacy staging and global calendar source are hidden before composition');
+assert.ok(calendarRuntime.includes("shell.replaceChildren(source)"), 'legacy calendar nodes are constructed in a hidden staging container');
 assert.ok(html.includes('function matchBuildSummary(data,card)') && html.includes('keyEvents') && html.includes('boxscore.teams'), 'v337 match report parser supports structured ESPN events and team boxscores');
 assert.ok(html.includes('sources:['), 'knowledge archive source directory is a named data section');
 const v48Inline = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(x=>x[1]).find(x=>x.includes('// SHARAF v48 — practical reference content.'));
