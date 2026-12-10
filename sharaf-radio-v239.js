@@ -136,7 +136,10 @@ function toggleFavorite(s){
  saveFavs();if(state.category==='favorites')renderStations();else renderStations();
 }
 function stopAudio(){if(state.audio){state.audio.pause();state.audio.removeAttribute('src');state.audio.load();state.audio=null}state.playing=null;renderStations();$('radioNowPlaying').textContent='لا توجد محطة قيد التشغيل';$('radioStop').disabled=true}
+// Shared media handoff: only one live audio/video source may play across Sharaf sections.
+window.addEventListener('sharaf:media-will-play',event=>{if(event.detail?.source!=='radio')stopAudio()});
 async function playStation(s){
+ window.dispatchEvent(new CustomEvent('sharaf:media-will-play',{detail:{source:'radio'}}));
  if(state.playing&&(state.playing.stationuuid||state.playing.url_resolved||state.playing.url)===(s.stationuuid||s.url_resolved||s.url)){stopAudio();return}
  stopAudio();
  const url=s.url_resolved||s.url;if(!url){$('radioStatus').textContent='لا يتوفر رابط بث لهذه المحطة.';return}
