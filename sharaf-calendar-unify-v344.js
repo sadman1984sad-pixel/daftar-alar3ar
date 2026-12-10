@@ -1,4 +1,4 @@
-/* Sharaf Calendar v344 — single-view guard and reliable dual-date rendering */
+/* Sharaf Calendar v346 — single-view guard and reliable dual-date rendering */
 (()=>{'use strict';
 const shell=document.querySelector('.sharaf-calendar-shell');
 if(!shell||shell.dataset.calendarUnify344)return;
