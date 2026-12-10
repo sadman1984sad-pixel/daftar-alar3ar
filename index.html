@@ -6310,7 +6310,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  };
  if(fixed[key])return {...fixed[key]};
  const stripCountry=s=>String(s||'').replace(/\s*(?:في|،|,)\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim();
- const normalizedPlaceInput=raw.replace(/^(?:سوريا|سوريه|الجمهورية العربية السورية|syria)\s+/i,'').replace(/\s+(?:سوريا|سوريه|الجمهورية العربية السورية|syria)$/i,'');\n const localParts=normalizedPlaceInput.split(/\s+(?:في|،|,)\s+/).map(x=>x.trim()).filter(Boolean);
+ const normalizedPlaceInput=raw.replace(/^(?:سوريا|سوريه|الجمهورية العربية السورية|syria)\s+/i,'').replace(/\s+(?:سوريا|سوريه|الجمهورية العربية السورية|syria)$/i,'').replace(/[،,]\s*$/,'').trim();\n const localParts=normalizedPlaceInput.split(/\s+(?:في|،|,)\s+/).map(x=>x.trim()).filter(Boolean);
  const hasSyria=/سوريا|السوريه|الجمهوريه العربيه السوريه|\bsyria\b/i.test(raw);
  const adminIndex=localParts.length>2&&/^(?:سوريا|الجمهورية العربية السورية|syria)$/i.test(localParts[localParts.length-1])?localParts.length-2:localParts.length-1;
  const adminHint=localParts.length>1?localParts[adminIndex].replace(/\s*(?:سوريا|الجمهورية العربية السورية|syria)$/i,'').trim():'';
