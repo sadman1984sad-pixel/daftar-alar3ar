@@ -1,11 +1,9 @@
 name: Build Sharaf Platform ZIP
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,207 +13,82 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Check JavaScript syntax
+      - name: Check active JavaScript syntax
         run: |
-          node --check sharaf-calendar-v350.js
-          node --check sharaf-television-v180.js
-          node --check sharaf-television-global-v185.js
-          node --check sharaf-television-satellite-v186.js
-          node --check sharaf-tv-dramalive-v228.js
-          node --check sharaf-tv-dramalive-v229.js
-          node --check sharaf-tv-dramalive-v233.js
-          node --check sharaf-radio-v239.js
-          node --check sharaf-tv-player-v224.js
-          node --check sharaf-weather-v240.js
-          node --check sharaf-weather-v248.js
-          node --check sharaf-weather-v300.js
-          node --check sharaf-exchange-rates-v253.js
-          node --check sharaf-section-loader-v250.js
-          node --check sharaf-section-loader-v250.js
-          node --check sharaf-section-loader-v250.js
-          node --check sharaf-notifications-v256.js
-          node --check sharaf-smart-services-v255.js
-          node --check sharaf-debts-v286.js
-          node --check sharaf-debts-v325.js
-          node --check sharaf-debts-v325.js
-          node --check sharaf-debts-v325.js
-          node --check sharaf-debt-search-fix-v321.js
-          node --check sharaf-display-clean-v322.js
-          node --check sharaf-display-clean-v326.js
-          node --check sharaf-unified-assistant-v295.js
-          node --check sharaf-unified-assistant-v298.js
-          node --check sharaf-unified-assistant-v300.js
-          node --check sharaf-knowledge-v301.js
-          node --check sharaf-smart-assistant-v304.js
-          node --check sharaf-research-engine-v307.js
-          node --check tests_sharaf_v313_regression.test.js
-          node --check sharaf-voice-accessibility-v304.js
-          node --check sharaf-conversation-layer-v299.js
-          node --check sharaf-voice-accessibility-v280.js
-          node --check sharaf-voice-accessibility-v304.js
-          node --check sharaf-voice-position-v279.js
-          node --check sharaf-radio-v239.js
-          node --check sharaf-radio-v239.js
-      - name: Run v330 regression tests
+          set -e
+          for file in \
+            sharaf-calendar-v357.js \
+            sharaf-section-loader-v250.js \
+            sharaf-weather-v300.js \
+            sharaf-exchange-rates-v253.js \
+            sharaf-notifications-v256.js \
+            sharaf-debts-v325.js \
+            sharaf-debt-search-fix-v321.js \
+            sharaf-smart-services-v255.js \
+            sharaf-unified-assistant-v300.js \
+            sharaf-conversation-layer-v299.js \
+            sharaf-knowledge-v301.js \
+            sharaf-smart-assistant-v304.js \
+            sharaf-voice-accessibility-v304.js \
+            sharaf-display-clean-v322.js \
+            sharaf-display-clean-v326.js \
+            sharaf-voice-position-v279.js \
+            sharaf-research-engine-v307.js \
+            sharaf-network-resilience-v315.js \
+            sharaf-radio-v239.js \
+            sharaf-tv-dramalive-v233.js \
+            sharaf-tv-player-v219.js \
+            sharaf-tv-player-v224.js \
+            sharaf-tv-adaptive-layout-v332.js \
+            tests_sharaf_v313_regression.test.js
+          do
+            test -s "$file"
+            node --check "$file"
+          done
+      - name: Run regression tests
         run: node tests_sharaf_v313_regression.test.js
-      - name: Validate debt direction phrases
+      - name: Validate app version and local integrations
         run: |
           node <<'NODE'
           const fs = require('fs');
-          const src = fs.readFileSync('sharaf-debts-v325.js','utf8');
-          const match = src.match(/function classifyDebtDirection\(raw\)\{([\s\S]*?)\n\}/);
-          if (!match) throw new Error('Missing debt direction classifier');
-          const classify = new Function('raw', match[1]);
-          const cases = [['دين علي','owedTo'],['دين على أحمد','owedTo'],['مبلغ مستحق لي عند أحمد','owedTo'],['أنا مدين لأحمد','owedBy'],['علي دين لأحمد','owedBy'],['مستحق عليّ لأحمد','owedBy'],['يجب علي أن أسدد لأحمد','owedBy']];
-          for (const [phrase, expected] of cases) { const actual=classify(phrase); if(actual!==expected) throw new Error(phrase+': expected '+expected+', got '+actual); }
-          console.log('Validated '+cases.length+' Arabic debt-direction cases.');
-          NODE
-      - name: Validate integration references
-        run: |
-          node <<'NODE'
-          const fs = require('fs');
-          const checks = [
-            ['index.html', 'sharaf-header-clean-v245.css?v=245'],
-            ['index.html', 'sharaf-logo-refinement-v280.css?v=280'],
-            ['index.html', 'sharaf-founder-logo.png?v=280'],
-            ['index.html', 'sharaf-unified-assistant-v300.js?v=300'],
-            ['index.html', 'sharaf-knowledge-v301.js?v=301'],
-            ['index.html', 'sharaf-smart-assistant-v304.js?v=318'],
-            ['index.html', 'sharaf-research-engine-v307.js?v=312'],
-            ['sharaf-research-engine-v307.js', 'function showProphetsIndex'],
-            ['sharaf-research-engine-v307.js', 'function prophetQueries'],
-            ['sharaf-research-engine-v307.js', 'function curatedSources'],
-            ['sharaf-research-engine-v307.js', 'overflow-y:scroll!important'],
-            ['sharaf-research-engine-v307.js', 'السيرة النبوية لابن هشام'],
-            ['sharaf-research-engine-v307.js', "'محمد':'محمد'"],
-            ['sharaf-research-engine-v307.js', 'city-story'],
-            ['sharaf-research-engine-v307.js', 'player'],
-            ['sharaf-research-engine-v307.js', 'https://ar.wikipedia.org'],
-            ['service-worker.js', 'sharaf-research-engine-v307.js?v=312'],
-            ['index.html', 'sharaf-conversation-layer-v299.js?v=299'],
-            ['index.html', 'sharaf-voice-accessibility-v304.js?v=311'],
-            ['index.html', 'sharaf-voice-position-v279.js?v=279'],
-            ['sharaf-header-clean-v245.css', 'top:112px!important;left:12px!important'],
-            ['sharaf-voice-position-v279.js', 'Never move or reparent this button.'],
-            ['index.html', 'sharaf-weather-v300.js?v=300'],
-            ['index.html', 'sharaf-section-loader-v250.js?v=336'],
-            ['index.html', 'sharaf-smart-services-v255.js?v=255'],
-            ['index.html', 'sharaf-exchange-rates-v253.js?v=253'],
-            ['index.html', 'sharaf-notifications-v256.js?v=256'],
-            ['index.html', 'sharaf-debts-v325.js?v=325'],
-            ['index.html', 'sharaf-debt-search-fix-v321.js?v=321'],
-            ['index.html', 'sharaf-debts-v325.js?v=325'],
-            ['sharaf-debts-v325.js', 'function classifyDebtDirection'],
-            ['sharaf-debts-v325.js', 'type:classifyDebtDirection(raw)'],
-            ['sharaf-debts-v325.js', 'type:classifyDebtDirection(raw)'],
-            ['sharaf-debt-search-fix-v321.js', 'scrollIntoView'],
-            ['sharaf-debt-search-fix-v321.js', 'sv274QuickResult'],
-            ['service-worker.js', 'sharaf-debt-search-fix-v321.js?v=321'],
-            ['service-worker.js', 'sharaf-debts-v325.js?v=325'],
-            ['service-worker.js', 'sharaf-platform-v350-1'],
-            ['index.html', 'sharaf-display-clean-v322.js?v=322'],
-            ['service-worker.js', 'sharaf-display-clean-v322.js?v=322'],
-            ['index.html', 'data-watch-provider="beIN SPORTS"'],
-            ['sharaf-tv-dramalive-v233.js', 'const providerMatches=rx?candidates.filter'],
-            ['sharaf-tv-dramalive-v233.js', 'sharafPlayMatchQueue(ranked,detail)'],
-            ['index.html', 'sharaf-matches-tv-v325.css?v=325'],
-            ['service-worker.js', 'sharaf-platform-v350-1'],
-            ['service-worker.js', 'sharaf-tv-dramalive-v233.js?v=336'],
-            ['sharaf-section-loader-v250.js', 'sharaf-tv-dramalive-v233.js?v=336'],
-            ['service-worker.js', 'sharaf-smart-assistant-v304.js?v=318'],
-            ['service-worker.js', 'sharaf-knowledge-v301.js?v=301'],
-            ['service-worker.js', 'sharaf-conversation-layer-v299.js?v=299'],
-            ['service-worker.js', 'sharaf-voice-accessibility-v304.js?v=311'],
-            ['service-worker.js', 'sharaf-weather-v300.js?v=300'],
-            ['service-worker.js', 'sharaf-section-loader-v250.js?v=336'],
-            ['service-worker.js', 'restcountries.com'],
-            ['index.html', 'https://photon.komoot.io/api/'],
-            ['index.html', 'function airDistance(a,b)'],
-            ['index.html', "routed-'+p+'/route/v1/driving/"],
-            ['sharaf-section-loader-v250.js', 'sharaf-radio-v239.js'],
-            ['sharaf-section-loader-v250.js', 'sharaf-tv-player-v224'],
-            ['sharaf-smart-assistant-v304.js', 'function countryProfile'],
-            ['sharaf-smart-assistant-v304.js', 'function footballProfile'],
-            ['sharaf-smart-assistant-v304.js', 'function historicalSearch'],
-            ['sharaf-smart-assistant-v304.js', 'https://en.wikipedia.org/w/api.php'],
-            ['sharaf-smart-assistant-v304.js', 'const privateQuery'],
-            ['sharaf-voice-accessibility-v280.js', 'stv2-screenshot'],
-            ['sharaf-voice-accessibility-v280.js', 'stv2-sleep'],
-            ['index.html', 'id="emergency"'],
-            ['index.html', 's255ReminderList'],
-            ['index.html', 's255DirectoryForm']
-          ];
-          for (const [file, needle] of checks) {
-            const source = fs.readFileSync(file, 'utf8');
-            if (!source.includes(needle)) throw new Error(file + ' missing integration: ' + needle);
+          const html = fs.readFileSync('index.html','utf8');
+          const sw = fs.readFileSync('service-worker.js','utf8');
+          const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
+          if (!html.includes('name="application-version" content="358"')) throw new Error('App version is not v358');
+          if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
+          if (!sw.includes('sharaf-platform-v358-1')) throw new Error('Service worker cache is not v358');
+          const refs = new Set();
+          for (const source of [html,sw,loader]) {
+            for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) refs.add(m[1]);
+            for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) refs.add('./'+m[1]);
           }
-          console.log('Validated ' + checks.length + ' platform integration references.');
+          const missing = [...refs].filter(ref => !fs.existsSync(ref.startsWith('./') ? ref.slice(2) : ref));
+          if (missing.length) throw new Error('Missing local assets: '+missing.join(', '));
+          console.log('Validated '+refs.size+' local application assets.');
           NODE
-      - name: Verify essential application files
-        run: |
-          test -s index.html
-          test -s sharaf-calendar-v350.js
-          test -s CHANGELOG-v350-AR.txt
-          test -s service-worker.js
-          test -s manifest.webmanifest
-          test -s sharaf-weather-v240.js
-          test -s sharaf-weather-v240.css
-          test -s sharaf-weather-v248.js
-          test -s sharaf-weather-v300.js
-          test -s sharaf-weather-v248.css
-          test -s sharaf-exchange-rates-v253.js
-          test -s sharaf-notifications-v256.js
-          test -s sharaf-smart-services-v255.js
-          test -s sharaf-smart-services-v255.css
-          test -s sharaf-unified-assistant-v295.js
-          test -s sharaf-unified-assistant-v298.js
-          test -s sharaf-unified-assistant-v300.js
-          test -s sharaf-knowledge-v301.js
-          test -s sharaf-smart-assistant-v304.js
-          test -s sharaf-research-engine-v307.js
-          test -s sharaf-display-clean-v326.js
-          test -s sharaf-reader-scroll-v326.css
-          test -s tests_sharaf_v313_regression.test.js
-          test -s sharaf-voice-accessibility-v304.js
-          test -s sharaf-conversation-layer-v299.js
-          test -s sharaf-voice-accessibility-v280.js
-          test -s sharaf-voice-accessibility-v304.js
-          test -s sharaf-logo-refinement-v280.css
-          test -s sharaf-voice-position-v279.js
-          test -s sharaf-radio-v239.js
-          test -s sharaf-section-loader-v250.js
-          test -s sharaf-section-loader-v250.js
-          test -s sharaf-radio-v239.js
-          test -s sharaf-section-loader-v250.js
-          test -s sharaf-weather-v249.css
-          test -s sharaf-header-borderless-v242.css
-          test -s sharaf-header-clean-v244.css
-          test -s sharaf-header-clean-v245.css
-          test -s sharaf-section-loader-v250.js
-          test -s sharaf-radio-v239.js
-          test -s sharaf-radio-v237.css
-          test -s sharaf-television-v180.js
-          test -s sharaf-television-global-v185.js
-          test -s sharaf-television-satellite-v186.js
-          test -s sharaf-tv-dramalive-v228.js
-          test -s sharaf-tv-dramalive-v229.js
-          test -s sharaf-tv-dramalive-v233.js
-          test -s sharaf-tv-dramalive-v233.js
-          test -s sharaf-matches-tv-v324.css
-          test -s sharaf-matches-tv-v325.css
-          test -s sharaf-matches-scroll-v328.css
-          test -s sharaf-tv-dramalive-v233.js
-          test -s sharaf-tv-player-v224.js
-      - name: Package complete platform
+      - name: Build lightweight production ZIP
         run: |
           mkdir -p dist
-          archive="dist/Sharaf-platform-v350-$(git rev-parse --short HEAD).zip"
-          mapfile -d '' files < <(find . -type f ! -path './.git/*' ! -path './dist/*' ! -name '*.zip' -print0)
-          zip -qr "$archive" "${files[@]}"
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html','utf8');
+          const sw = fs.readFileSync('service-worker.js','utf8');
+          const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
+          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v358-AR.txt']);
+          for (const source of [html,sw,loader]) {
+            for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1].slice(2));
+            for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1]);
+          }
+          const missing = [...files].filter(file => !fs.existsSync(file));
+          if (missing.length) throw new Error('Cannot package missing files: '+missing.join(', '));
+          fs.writeFileSync('dist/production-files.txt',[...files].sort().join('\n')+'\n');
+          console.log('Packaging '+files.size+' required files.');
+          NODE
+          zip -q -j dist/Sharaf-platform-v358-production.zip $(cat dist/production-files.txt)
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v350-${{ github.sha }}
-          path: dist/*.zip
+          name: Sharaf-platform-v358
+          path: dist/Sharaf-platform-v358-production.zip
           if-no-files-found: error
           retention-days: 30

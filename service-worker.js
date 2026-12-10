@@ -1,76 +1,11 @@
 // v294: expand Arabic and English country aliases for direct-distance map lookups.
-const CACHE = "sharaf-platform-v357-1";
+const CACHE = "sharaf-platform-v358-1";
 const CORE = [
-  "./sharaf-global-reader-v320.css?v=320",
-  "./sharaf-global-reader-v320.js?v=320",
-  "./",
   "./index.html",
-  "./sharaf-calendar-v357.js?v=357",
-  "./sharaf-matches-tv-v325.css?v=325",
-  "./sharaf-matches-scroll-v328.css?v=328",
-  "./sharaf-reader-scroll-v326.css?v=326",
-  "./sharaf-display-clean-v326.js?v=326",
-  "./sharaf-reader-scroll-v319.css?v=319",
-  "./sharaf-reader-scroll-v319.js?v=319",
-  "./sharaf-voice-accessibility-v280.js?v=296",
-  "./sharaf-unified-assistant-v300.js?v=300",
-  "./sharaf-conversation-layer-v299.js?v=299",
-  "./sharaf-knowledge-v301.js?v=301",
-  "./sharaf-smart-assistant-v304.js?v=318",
-  "./sharaf-research-engine-v307.js?v=312",
-  "./sharaf-network-resilience-v315.js?v=315",
-  "./sharaf-voice-accessibility-v304.js?v=311",
-  "./sharaf-weather-v300.js?v=300",
-  "./sharaf-logo-refinement-v280.css?v=280",
-  "./sharaf-voice-position-v279.js?v=279",
-  "./sharaf-section-loader-v250.js?v=336",
-  "./sharaf-tv-dramalive-v233.js?v=336",
-  "./sharaf-tv-adaptive-layout-v332.css?v=335",
-  "./sharaf-tv-adaptive-layout-v332.js?v=335",
-  "./sharaf-section-identities-v238.css?v=238",
-
-  "./sharaf-header-refinement-v239.css?v=239",
-  "./sharaf-header-borderless-v242.css?v=243",
-  "./sharaf-header-clean-v244.css?v=244",
-  "./sharaf-header-clean-v245.css?v=245",
-  "./sharaf-weather-v249.css?v=249",
-  "./sharaf-weather-v248.js?v=248",
-  "./sharaf-exchange-rates-v253.js?v=253",
-  "./sharaf-notifications-v256.js?v=256",
-  "./sharaf-debts-v325.js?v=325",
-  "./sharaf-debt-search-fix-v321.js?v=321",
-  "./sharaf-display-clean-v322.js?v=322",
-  "./sharaf-v286-borderless.css?v=286",
-  "./sharaf-debts-v285.css?v=285",
-  "./sharaf-radio-borderless-v288.css?v=288",
-  "./sharaf-smart-services-v255.css?v=255",
-  "./sharaf-smart-services-v255.js?v=255",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   "./manifest.webmanifest",
   "./icon-sharaf-192.png",
   "./icon-sharaf-512.png",
-  "./sharaf-approved-emblem.png",
-  "./sharaf-founder-logo.png?v=280",
-  "./sharaf-world-header.jpg",
-  "./sham-cash-qr.jpg"
+  "./sharaf-calendar-v357.js?v=357"
 ];
 
 const LIVE_HOSTS = new Set([
