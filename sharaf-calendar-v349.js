@@ -289,10 +289,11 @@ document.head.append(style);
    view.hidden=false;
    view.style.display='block';
  } else {
-   /* If a rendering dependency fails, retain one usable legacy calendar instead of two screens. */
+   /* If a rendering dependency fails, retain the single calendar template if the enhanced layout cannot initialize. */
    document.querySelectorAll('.sharaf-global-calendar').forEach(node=>node.remove());
    shell.querySelectorAll('.sharaf-day-almanac,.calendar-toolbar,.calendar-month-heading,.sharaf-month-grid,.calendar-selected-day').forEach(node=>{node.hidden=false;node.style.display=''});
  }
  const wisdom=shell.parentElement?.querySelector(':scope > .card:not(.sharaf-calendar-shell)');
  if(wisdom)wisdom.style.display='';
+ shell.style.visibility='visible';shell.removeAttribute('aria-busy');
 })();
