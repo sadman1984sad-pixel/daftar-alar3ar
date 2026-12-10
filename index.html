@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1456a0">
-<meta name="application-version" content="337">
+<meta name="application-version" content="342">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
 <link rel="apple-touch-icon" href="./icon-sharaf-192.png">
@@ -3214,7 +3214,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
 
   <section id="wisdom" class="panel">
     <div class="card sharaf-calendar-shell">
-      <div class="row"><h2>التقويم الميلادي والهجري</h2><button class="secondary" id="refreshCalendar" type="button">العودة إلى اليوم ↻</button></div>
+      <div class="row"><h2>تقويم شرف العالمي</h2><button class="secondary" id="refreshCalendar" type="button">العودة إلى اليوم ↻</button></div>
       <div class="calendar-toolbar">
         <button type="button" class="secondary" id="calendarToday">اليوم ▦</button>
         <div class="calendar-mode" role="group" aria-label="طريقة عرض التقويم"><button type="button" class="active" data-cal-mode="gregorian">ميلادي</button><button type="button" data-cal-mode="hijri">هجري</button></div>
@@ -6503,6 +6503,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <!-- v321 regression verification and package rebuild -->
 <script src="./sharaf-debt-search-fix-v321.js?v=321" defer></script>
 <script src="./sharaf-calendar-heritage-v341.js?v=341" defer></script>
+<script src="./sharaf-global-calendar-v342.js?v=342" defer></script>
 </body>
 </html>
 
