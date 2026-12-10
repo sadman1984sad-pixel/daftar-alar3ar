@@ -68,9 +68,9 @@ setInterval(()=>{if(calendarSelectedISO===syriaDateInput())updateCalendar()},600
 
 } catch(error) { console.error('[Sharaf Calendar v349] core calendar controller failed:', error); }
 
-/* Sharaf Calendar v348 — consolidated single-view calendar runtime. */
+/* Sharaf Calendar v349 — one canonical calendar runtime. */
 
-/* Consolidated module: sharaf-calendar-heritage-v341.js */
+/* Integrated heritage, seasons, and Syrian agriculture tools. */
 try {
 /* Sharaf Heritage Calendar v341 */
 (()=>{const shell=document.querySelector('.sharaf-calendar-shell');if(!shell||shell.dataset.heritage341)return;shell.dataset.heritage341='1';
@@ -100,10 +100,10 @@ tabs.forEach(([id,label])=>{let b=document.createElement('button');b.type='butto
 const st=document.createElement('style');st.textContent='.sharaf-calendar-shell,.sharaf-calendar-shell *{font-family:inherit!important}.sharaf-calendar-shell .almanac-calligraphy strong{font-family:inherit!important}.sharaf-heritage-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 2px}.sharaf-heritage-nav button{flex:0 0 auto;border:1px solid #b99543;border-radius:12px;background:#103b2d;color:#f5e8bd;padding:10px 13px;font-weight:800}.sharaf-heritage-nav button.active{background:linear-gradient(135deg,#e9cf7c,#b68b31);color:#15291e}.sharaf-heritage-panel{margin:8px 0 22px;padding:15px;border:1px solid #b99543;border-radius:14px;background:linear-gradient(145deg,#123e2e,#051f17);color:#f4edcf;line-height:1.9;overflow-wrap:anywhere}.sharaf-heritage-panel h3{color:#e8cf7d}.heritage-box{padding:12px;margin:9px 0;border:1px solid #8e783e;border-radius:10px;background:#0002}.heritage-box b{color:#f1d783}.heritage-mansions{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}.heritage-mansions span{padding:7px;border:1px solid #8e783e;border-radius:8px}.heritage-mansions b{color:#e8c86d}.sharaf-heritage-panel input,.sharaf-heritage-panel select{width:100%;margin:7px 0;padding:10px;border-radius:8px}.sharaf-calendar-shell{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}';document.head.append(st);
 })();
 } catch (error) {
- console.error('[Sharaf Calendar v349] sharaf-calendar-heritage-v341.js failed:', error);
+ console.error('[Sharaf Calendar v349] heritage tools failed:', error);
 }
 
-/* Consolidated module: sharaf-global-calendar-v342.js */
+/* Integrated world calendars, date conversion, holidays, and astronomy. */
 try {
 /* Sharaf Global Calendar v342 */
 (()=>{'use strict';
@@ -151,10 +151,10 @@ const st=document.createElement('style');st.textContent='.sharaf-global-calendar
 })();
 
 } catch (error) {
- console.error('[Sharaf Calendar v349] sharaf-global-calendar-v342.js failed:', error);
+ console.error('[Sharaf Calendar v349] world calendar tools failed:', error);
 }
 
-/* Consolidated module: sharaf-calendar-visual-v343.js */
+/* Integrated reference-matched visual interface. */
 try {
 /* Sharaf Global Calendar v343 — reference-matched layout */
 (()=>{'use strict';
@@ -228,10 +228,10 @@ old.remove();
 })();
 
 } catch (error) {
- console.error('[Sharaf Calendar v349] sharaf-calendar-visual-v343.js failed:', error);
+ console.error('[Sharaf Calendar v349] calendar visual interface failed:', error);
 }
 
-/* Consolidated module: sharaf-calendar-unify-v344.js */
+/* Single-view integrity and date synchronization. */
 try {
 /* Sharaf Calendar v346 — single-view guard and reliable dual-date rendering */
 (()=>{'use strict';
@@ -274,7 +274,7 @@ const style=document.createElement('style');style.id='sharaf-calendar-unify-v344
 document.head.append(style);
 })();
 } catch (error) {
- console.error('[Sharaf Calendar v349] sharaf-calendar-unify-v344.js failed:', error);
+ console.error('[Sharaf Calendar v349] calendar synchronization failed:', error);
 }
 
 /* Final single-view integrity pass: remove all detached/legacy calendar views. */
