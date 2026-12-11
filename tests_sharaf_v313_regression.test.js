@@ -188,9 +188,7 @@ console.log('Sharaf v338 nested ESPN object functional regression passed.');
 
 // v359 Syrian Premier League integration regressions.
 const syrianLeagueSource = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v359.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="359"'), 'application version is v359');
-assert.ok(html.includes('sharaf-syrian-league-v359.js?v=359'), 'Syrian League integration module is loaded');
-assert.ok(serviceWorker.includes('sharaf-platform-v359-1'), 'Service Worker cache is v359');
+assert.ok(fs.existsSync(path.join(root, 'sharaf-syrian-league-v359.js')), 'v359 Syrian League source remains available for rollback');
 assert.ok(syrianLeagueSource.includes("jednm9whz91ryox"), 'Syrian Premier League Rotascore competition id is configured');
 for (const widgetType of ['matches','standings','top-scorers']) {
   assert.ok(syrianLeagueSource.includes("widgetCard('"+widgetType+"'"), 'Syrian League '+widgetType+' widget is included');
