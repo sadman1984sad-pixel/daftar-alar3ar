@@ -62,7 +62,7 @@ jobs:
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
           if (!html.includes('name="application-version" content="369"')) throw new Error('App version is not v369');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
-          if (!sw.includes('sharaf-platform-v369-1')) throw new Error('Service worker cache is not v360');
+          if (!sw.includes('sharaf-platform-v369-1')) throw new Error('Service worker cache is not v369');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) refs.add(m[1]);
