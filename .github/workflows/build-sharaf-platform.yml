@@ -1,4 +1,5 @@
 name: Build Sharaf Platform ZIP
+# v361: validate the corrected Syrian League widgets and single-screen TV integration
 on:
   push:
     branches: [main]
@@ -19,6 +20,7 @@ jobs:
           for file in \
             sharaf-calendar-v357.js \
             sharaf-syrian-league-v359.js \
+            sharaf-syrian-league-v360.js \
             sharaf-section-loader-v250.js \
             sharaf-weather-v300.js \
             sharaf-exchange-rates-v253.js \
@@ -56,9 +58,9 @@ jobs:
           const html = fs.readFileSync('index.html','utf8');
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
-          if (!html.includes('name="application-version" content="359"')) throw new Error('App version is not v359');
+          if (!html.includes('name="application-version" content="361"')) throw new Error('App version is not v361');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
-          if (!sw.includes('sharaf-platform-v359-1')) throw new Error('Service worker cache is not v359');
+          if (!sw.includes('sharaf-platform-v361-1')) throw new Error('Service worker cache is not v360');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) refs.add(m[1]);
@@ -76,7 +78,7 @@ jobs:
           const html = fs.readFileSync('index.html','utf8');
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
-          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v359-AR.txt']);
+          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v360-AR.txt']);
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1].slice(2));
             for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1]);
@@ -86,12 +88,12 @@ jobs:
           fs.writeFileSync('dist/production-files.txt',[...files].sort().join('\n')+'\n');
           console.log('Packaging '+files.size+' required files.');
           NODE
-          zip -q -j dist/Sharaf-platform-v359-production.zip $(cat dist/production-files.txt)
-          git archive --format=zip --output dist/Sharaf-platform-v359-source.zip HEAD
+          zip -q -j dist/Sharaf-platform-v361-production.zip $(cat dist/production-files.txt)
+          git archive --format=zip --output dist/Sharaf-platform-v361-source.zip HEAD
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v359
+          name: Sharaf-platform-v361
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30

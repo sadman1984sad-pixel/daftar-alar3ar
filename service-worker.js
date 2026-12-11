@@ -1,5 +1,5 @@
 // v294: expand Arabic and English country aliases for direct-distance map lookups.
-const CACHE = "sharaf-platform-v359-1";
+const CACHE = "sharaf-platform-v361-1";
 const CORE = [
   "./index.html",
   "./manifest.webmanifest",
@@ -61,6 +61,22 @@ self.addEventListener("fetch", event => {
   }
 
   if (url.origin !== self.location.origin) return;
+
+  // v360: scripts and styles are network-first so an installed Android PWA
+  // cannot mix a freshly updated page with stale section code. Cached copies
+  // remain available when the device is offline.
+  if (/\.(?:js|css|webmanifest)$/i.test(url.pathname)) {
+    event.respondWith(
+      fetch(new Request(request, { cache: "no-store" })).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)));
+        }
+        return response;
+      }).catch(() => caches.match(request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then(cached => {
