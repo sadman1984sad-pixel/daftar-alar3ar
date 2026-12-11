@@ -184,3 +184,21 @@ const arabicReport = reportApi.matchBuildSummary({keyEvents:[nestedGoal]},report
 assert.ok(!arabicReport.includes('[object Object]') && !arabicReport.includes('Goal!'), 'v338 nested ESPN objects do not leak as raw objects or English commentary');
 assert.ok(arabicReport.includes('مارتن أوديغارد') && arabicReport.includes('ملخص المباراة'), 'v338 nested goal report displays Arabic player name and summary');
 console.log('Sharaf v338 nested ESPN object functional regression passed.');
+
+
+// v359 Syrian Premier League integration regressions.
+const syrianLeagueSource = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v359.js'), 'utf8');
+assert.ok(html.includes('name="application-version" content="359"'), 'application version is v359');
+assert.ok(html.includes('sharaf-syrian-league-v359.js?v=359'), 'Syrian League integration module is loaded');
+assert.ok(serviceWorker.includes('sharaf-platform-v359-1'), 'Service Worker cache is v359');
+assert.ok(syrianLeagueSource.includes("jednm9whz91ryox"), 'Syrian Premier League Rotascore competition id is configured');
+for (const widgetType of ['matches','standings','top-scorers']) {
+  assert.ok(syrianLeagueSource.includes("widgetCard('"+widgetType+"'"), 'Syrian League '+widgetType+' widget is included');
+}
+assert.ok(syrianLeagueSource.includes('prime2tv.com/series/primeleague'), 'official Prime league portal is linked from matches and TV');
+assert.ok(syrianLeagueSource.includes('play.google.com/store/apps/details?id=com.primetv.mobile'), 'Prime TV app listing is linked');
+assert.ok(syrianLeagueSource.includes('whichchannel.tv/football/syria/premier-league/'), 'Ana Sooria broadcast guide is linked');
+assert.ok(syrianLeagueSource.includes('rotascore-credit') && syrianLeagueSource.includes('www.rotascore.com/ar'), 'Rotascore attribution remains visible under widgets');
+assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no unverified direct M3U/HLS stream is embedded');
+assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
+console.log('Sharaf v359 Syrian Premier League integration regression checks passed.');
