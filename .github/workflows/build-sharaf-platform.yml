@@ -66,7 +66,7 @@ jobs:
           const mobileAt = html.indexOf('<script src=\"./sharaf-mobile-v372.js?v=372\" defer></script>');
           if (mobileAt < html.lastIndexOf('</body>') - 200 || mobileAt < 0) throw new Error('Mobile module is not loaded at the end of the document');
           if (html.slice(printAt, mobileAt).includes('sharaf-mobile-v372.js')) throw new Error('Mobile module was accidentally injected into print HTML');
-          if (!mobile.includes('مصادر مشاهدة الدوري السوري')) throw new Error('Syrian TV shortcuts missing');
+          if (!mobile.includes('المباريات والنتائج')) throw new Error('Syrian League mobile fallback links missing');
           if (!html.includes('name="application-version" content="372"')) throw new Error('App version is not v372');
           if (!html.includes('sharaf-mobile-v372.js?v=371')) throw new Error('Mobile fixes v372 are not linked');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
