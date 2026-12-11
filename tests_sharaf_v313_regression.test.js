@@ -205,10 +205,10 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="361"'), 'application version is v361');
+assert.ok(html.includes('name="application-version" content="369"'), 'application version is v369');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=361'), 'v360 Syrian League module is loaded');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=361'), 'section loader URL is cache-busted for v360');
-assert.ok(serviceWorker.includes('sharaf-platform-v361-1'), 'Service Worker cache is v361');
+assert.ok(serviceWorker.includes('sharaf-platform-v369-1'), 'Service Worker cache is v369');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
 assert.ok(!league360.includes('sharafSyrianTvCard') && !league360.includes('function buildTvCard'), 'TV section does not append a duplicate second card');
@@ -218,3 +218,14 @@ assert.ok(league360.includes("type==='matches'?'data-leagues=\"") && league360.i
 assert.ok(league360.includes('domObserver.observe(document.body,{childList:true,subtree:true})'), 'section mounts are observed across lazy section rebuilds');
 assert.ok(/television:\{[\s\S]*?\?v=361/.test(loader360), 'TV assets use the refreshed v360 cache key');
 console.log('Sharaf v360 cache-coherence and section-mount regression checks passed.');
+
+
+// v369: prevent malformed literal newline escapes in active Syrian modules.
+const league369 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
+const freeTv369 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js'), 'utf8');
+const compact369 = fs.readFileSync(path.join(root, 'sharaf-matches-compact-v366.js'), 'utf8');
+assert.ok(!league369.includes(';\\n const'), 'Syrian League declarations contain real line breaks');
+assert.ok(!freeTv369.includes(';\\n const'), 'Syrian TV declarations contain real line breaks');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=369') && html.includes('sharaf-syrian-free-tv-v365.js?v=369') && html.includes('sharaf-matches-compact-v366.js?v=369'), 'all repaired section scripts use the v369 cache key');
+assert.ok(compact369.includes('match-open-details') && compact369.includes('match-compact-details'), 'compact consecutive match rows retain expandable details');
+console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
