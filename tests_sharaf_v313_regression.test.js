@@ -202,3 +202,18 @@ assert.ok(syrianLeagueSource.includes('rotascore-credit') && syrianLeagueSource.
 assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no unverified direct M3U/HLS stream is embedded');
 assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
 console.log('Sharaf v359 Syrian Premier League integration regression checks passed.');
+
+
+// v360 cache-coherence and idempotent section-mount regressions.
+const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
+const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
+assert.ok(html.includes('name="application-version" content="360"'), 'application version is v360');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=360'), 'v360 Syrian League module is loaded');
+assert.ok(html.includes('sharaf-section-loader-v250.js?v=360'), 'section loader URL is cache-busted for v360');
+assert.ok(serviceWorker.includes('sharaf-platform-v360-1'), 'Service Worker cache is v360');
+assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
+assert.ok(league360.includes('if(!document.getElementById(\'sharafSyrianLeagueFilter\')||!document.getElementById(\'sharafSyrianLeaguePanel\'))buildMatchPanel()'), 'match panel can recover if either mount node is replaced');
+assert.ok(league360.includes('if(card.parentElement!==section||card.previousElementSibling!==mount)'), 'TV sports card is restored to its single intended mount');
+assert.ok(league360.includes('domObserver.observe(document.body,{childList:true,subtree:true})'), 'section mounts are observed across lazy section rebuilds');
+assert.ok(/television:\{[\s\S]*?\?v=360/.test(loader360), 'TV assets use the refreshed v360 cache key');
+console.log('Sharaf v360 cache-coherence and section-mount regression checks passed.');
