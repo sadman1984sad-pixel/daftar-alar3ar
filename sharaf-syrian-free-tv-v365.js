@@ -8,6 +8,7 @@
  const YOUTUBE_CHANNEL='UCnXIwIsDkSyaP9BZStgdMHQ';
  const EMBED='https://www.youtube.com/embed/live_stream?channel='+YOUTUBE_CHANNEL;
  const SANA='https://sana.sy/sport/2415204/';
+  const PRIME='https://prime2tv.com/series/primeleague';
  const STYLE='sharaf-syrian-free-tv-v365-style';
  const css=`
  #television .sharaf-syrian-free-card{margin:14px 0;padding:15px;border:1px solid #20a8c5;border-radius:16px;background:linear-gradient(145deg,#092b3b,#071b2a);color:#effaff;box-shadow:0 8px 22px #0004}
@@ -23,15 +24,16 @@
   if(tv&&!tv.querySelector('.sharaf-syrian-free-card')){
    const card=document.createElement('section');card.className='sharaf-syrian-free-card';card.setAttribute('aria-label','القنوات السورية المجانية');
    card.innerHTML='<h3>القنوات السورية المجانية</h3><p><strong>أنا سوريا</strong> — الناقل التلفزيوني المعلن لمباريات الدوري السوري الممتاز. افتح صفحة البث الرسمية على يوتيوب؛ يظهر البث عندما تكون القناة على الهواء.</p><div class=\"sharaf-free-player\"><iframe src=\"'+EMBED+'\" title=\"البث الرسمي لقناة أنا سوريا\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe></div><p><strong>الاستقبال الفضائي:</strong> القناة تُدرج كخيار تلفزيوني، لكن بيانات التردد المتداولة حالياً متضاربة؛ لذلك لم نضع تردداً غير مؤكد.</p><p><strong>الاستقبال الأرضي:</strong> يحتاج إلى مستقبل DVB-T/T2 متوافق وملحق استقبال يدعمه الهاتف. لا يستطيع الهاتف استقبال الإشارة الأرضية وحده.</p><div class="sharaf-free-actions"><a href="'+YOUTUBE+'" target="_blank" rel="noopener noreferrer">فتح البث الرسمي المجاني ↗</a><a href="'+SANA+'" target="_blank" rel="noopener noreferrer">مصدر حقوق النقل التلفزيوني ↗</a></div><p class="sharaf-free-note">لا نعرض رابط بث مباشر غير موثق أو قائمة IPTV غير مرخصة. فتح صفحة يوتيوب لا يضمن وجود بث مباشر في كل وقت.</p>';
+    const primeLink=document.createElement('a');primeLink.className='stv2-prime-league-link';primeLink.href=PRIME;primeLink.target='_blank';primeLink.rel='noopener noreferrer';primeLink.textContent='دوري برايم للمحترفين ↗';card.querySelector('.sharaf-free-actions').appendChild(primeLink);
    const header=tv.querySelector('.stv2-header');if(header)header.insertAdjacentElement('afterend',card);else tv.prepend(card);
   }
   const panel=document.getElementById('sharafSyrianLeaguePanel');
   if(panel&&!panel.querySelector('.sharaf-syrian-free-tv-link')){
    const links=panel.querySelector('.sharaf-syrian-links');
-   if(links){const a=document.createElement('a');a.className='sharaf-syrian-free-tv-link';a.href=YOUTUBE;a.target='_blank';a.rel='noopener noreferrer';a.textContent='البث التلفزيوني المجاني · أنا سوريا ↗';links.appendChild(a);}
+    if(links){const a=document.createElement('a');a.className='sharaf-syrian-free-tv-link';a.href=YOUTUBE;a.target='_blank';a.rel='noopener noreferrer';a.textContent='البث التلفزيوني المجاني · أنا سوريا ↗';links.appendChild(a);const p=document.createElement('a');p.className='stv2-prime-league-link';p.href=PRIME;p.target='_blank';p.rel='noopener noreferrer';p.textContent='دوري برايم للمحترفين ↗';links.appendChild(p);}
   }
  }
  function init(){addStyle();render();const mo=new MutationObserver(render);mo.observe(document.body,{childList:true,subtree:true});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- window.SharafSyrianFreeTV={youtubeLive:YOUTUBE,rightsSource:SANA};
+  window.SharafSyrianFreeTV={youtubeLive:YOUTUBE,rightsSource:SANA,primeLeague:PRIME};
 })();
