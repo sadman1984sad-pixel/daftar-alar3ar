@@ -1,4 +1,5 @@
 name: Build Sharaf Platform ZIP
+# v361: validate the corrected Syrian League widgets and single-screen TV integration
 on:
   push:
     branches: [main]
