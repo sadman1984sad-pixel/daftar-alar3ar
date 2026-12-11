@@ -4,7 +4,9 @@
  * Terrestrial reception requires a compatible DVB-T/T2 receiver; a phone alone cannot tune RF.
  */
 (()=>{'use strict';
- const YOUTUBE='https://www.youtube.com/@ana.sooria/live';\n const YOUTUBE_CHANNEL='UCnXIwIsDkSyaP9BZStgdMHQ';\n const EMBED='https://www.youtube.com/embed/live_stream?channel='+YOUTUBE_CHANNEL;
+ const YOUTUBE='https://www.youtube.com/@ana.sooria/live';
+ const YOUTUBE_CHANNEL='UCnXIwIsDkSyaP9BZStgdMHQ';
+ const EMBED='https://www.youtube.com/embed/live_stream?channel='+YOUTUBE_CHANNEL;
  const SANA='https://sana.sy/sport/2415204/';
  const STYLE='sharaf-syrian-free-tv-v365-style';
  const css=`
