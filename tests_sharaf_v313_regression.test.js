@@ -10,6 +10,7 @@ const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v325.js'), 'utf
 const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-v321.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
+const syrianFreeTvSource = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v326.js'), 'utf8');
 const context = {
   window: { SharafUnifiedAssistant: { handle: async () => null } },
@@ -212,7 +213,7 @@ assert.ok(serviceWorker.includes('sharaf-platform-v369-1'), 'Service Worker cach
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
 assert.ok(!league360.includes('sharafSyrianTvCard') && !league360.includes('function buildTvCard'), 'TV section does not append a duplicate second card');
-assert.ok(tvSource.includes('stv2-prime-league-link') && tvSource.includes('https://prime2tv.com/series/primeleague'), 'official Prime league access is integrated into the existing TV header');
+assert.ok(syrianFreeTvSource.includes('stv2-prime-league-link') && syrianFreeTvSource.includes('https://prime2tv.com/series/primeleague'), 'official Prime league access is integrated into the existing TV header');
 assert.ok(league360.includes("widgetCard('top-scorers'"), 'Rotascore top-scorers widget uses the documented top-scorers type');
 assert.ok(league360.includes("type==='matches'?'data-leagues=\"") && league360.includes("'data-id=\"'+LEAGUE_ID+'\"'"), 'Rotascore standings and scorers use the documented league id attribute');
 assert.ok(league360.includes('domObserver.observe(document.body,{childList:true,subtree:true})'), 'section mounts are observed across lazy section rebuilds');
