@@ -248,5 +248,6 @@ const html371 = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const mobileTag371 = '<script src="./sharaf-mobile-v371.js?v=371" defer></script>';
 assert.ok(html371.lastIndexOf(mobileTag371) > html371.lastIndexOf('</body>') - 200, 'v371 mobile script is loaded at the real document end');
 const printIndex371 = html371.indexOf("w.document.write('");
-assert.ok(printIndex371 < 0 || html371.slice(printIndex371, html371.lastIndexOf('</body>')).indexOf(mobileTag371) < 0, 'v371 script is not injected into print-window HTML');
+const printEnd371 = html371.indexOf('w.document.close()', printIndex371);
+assert.ok(printIndex371 < 0 || printEnd371 < 0 || !html371.slice(printIndex371, printEnd371).includes(mobileTag371), 'v371 script is not injected into print-window HTML');
 console.log('Sharaf v371 inline-script regression passed.');
