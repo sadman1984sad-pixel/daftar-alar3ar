@@ -1,5 +1,5 @@
 name: Build Sharaf Platform ZIP
-# v369: validate Syrian module parsing and cache coherence
+# v370: validate Syrian module parsing and cache coherence
 on:
   push:
     branches: [main]
@@ -23,6 +23,7 @@ jobs:
             sharaf-syrian-league-v360.js \
             sharaf-syrian-free-tv-v365.js \
             sharaf-matches-compact-v366.js \
+            sharaf-mobile-v370.js \
             sharaf-section-loader-v250.js \
             sharaf-weather-v300.js \
             sharaf-exchange-rates-v253.js \
