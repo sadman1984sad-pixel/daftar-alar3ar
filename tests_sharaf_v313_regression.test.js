@@ -206,10 +206,10 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="369"'), 'application version is v369');
-assert.ok(html.includes('sharaf-syrian-league-v360.js?v=369'), 'Syrian League module uses v369 cache key');
+assert.ok(html.includes('name="application-version" content="370"'), 'application version is v369');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=370'), 'Syrian League module uses v369 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
-assert.ok(serviceWorker.includes('sharaf-platform-v369-1'), 'Service Worker cache is v369');
+assert.ok(serviceWorker.includes('sharaf-platform-v370-1'), 'Service Worker cache is v369');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
 assert.ok(!league360.includes('sharafSyrianTvCard') && !league360.includes('function buildTvCard'), 'TV section does not append a duplicate second card');
@@ -227,10 +227,18 @@ const freeTv369 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js
 const compact369 = fs.readFileSync(path.join(root, 'sharaf-matches-compact-v366.js'), 'utf8');
 assert.ok(!league369.includes(';\\n const'), 'Syrian League declarations contain real line breaks');
 assert.ok(!freeTv369.includes(';\\n const'), 'Syrian TV declarations contain real line breaks');
-assert.ok(html.includes('sharaf-syrian-league-v360.js?v=369') && html.includes('sharaf-syrian-free-tv-v365.js?v=369') && html.includes('sharaf-matches-compact-v366.js?v=369'), 'all repaired section scripts use the v369 cache key');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=370') && html.includes('sharaf-syrian-free-tv-v365.js?v=370') && html.includes('sharaf-matches-compact-v366.js?v=370'), 'all repaired section scripts use the v369 cache key');
 assert.ok(compact369.includes('match-open-details') && compact369.includes('match-compact-details'), 'compact consecutive match rows retain expandable details');
 console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
 
 assert.ok(league369.includes("</a>';"), 'Syrian League fallback HTML string is terminated');
 
 assert.ok(!league369.includes("\n  }\n  }\n  function buildMatchPanel"), 'Syrian League fallback has balanced function closure before match panel');
+
+
+// v370 mobile match list, Syrian League and TV shortcuts.
+const mobile370 = fs.readFileSync(path.join(root, 'sharaf-mobile-v370.js'), 'utf8');
+assert.ok(mobile370.includes('MutationObserver(update)') && mobile370.includes('compactV370'), 'v370 observes lazily created match lists');
+assert.ok(mobile370.includes('عرض تفاصيل المباراة') && mobile370.includes('جدول الترتيب ↗'), 'v370 keeps match details on demand and moves standings to links');
+assert.ok(mobile370.includes('مصادر مشاهدة الدوري السوري') && mobile370.includes('prime2tv.com/series/primeleague'), 'v370 exposes Syrian league TV entry points');
+console.log('Sharaf v370 mobile regressions passed.');

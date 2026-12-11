@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1456a0">
-<meta name="application-version" content="369">
+<meta name="application-version" content="370">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-sharaf-192.png">
 <link rel="apple-touch-icon" href="./icon-sharaf-192.png">
@@ -5225,6 +5225,7 @@ setup(animals,'animalGrid','animalSearch','animalFilters','animal');
  const drawList=()=>{const el=$v('shoppingList');if(!el)return;el.replaceChildren();store('list').forEach((x,i)=>{const li=document.createElement('li');li.textContent=x;const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.style.margin='4px';b.onclick=()=>{const a=store('list');a.splice(i,1);save('list',a);drawList()};li.append(b);el.append(li)})};$v('addShoppingItem')?.addEventListener('click',()=>{const x=$v('shoppingItem').value.trim();if(!x)return;const a=store('list');a.push(x);save('list',a);$v('shoppingItem').value='';drawList()});drawList();$v('printShopping')?.addEventListener('click',()=>{const items=store('list');if(!items.length)return alert('قائمة المشتريات فارغة.');const w=window.open('','_blank');if(!w)return alert('اسمح بفتح نافذة الطباعة.');const safe=items.map(x=>'<li>'+esc(x)+'</li>').join('');w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>قائمة مشتريات شرف</title><body style="font-family:Tahoma,Arial;padding:24px"><h2>قائمة مشتريات — منصة شرف</h2><ul>'+safe+'</ul>\n
 
 
+<script src="./sharaf-mobile-v370.js?v=370" defer></script>
 </body></html>');w.document.close();w.onload=()=>w.print()});
 (()=>{'use strict';const root=document.getElementById('religionKnowledgeLibrary');if(!root)return;
 const D={
@@ -6412,9 +6413,9 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-reader-scroll-v319.js?v=319" defer></script>
 <!-- v321 regression verification and package rebuild -->
 <script src="./sharaf-debt-search-fix-v321.js?v=321" defer></script>
-<script src="./sharaf-syrian-league-v360.js?v=369" defer></script>
-<script src="./sharaf-syrian-free-tv-v365.js?v=369" defer></script>
-<script src="./sharaf-matches-compact-v366.js?v=369" defer></script>
+<script src="./sharaf-syrian-league-v360.js?v=370" defer></script>
+<script src="./sharaf-syrian-free-tv-v365.js?v=370" defer></script>
+<script src="./sharaf-matches-compact-v366.js?v=370" defer></script>
 </body>
 </html>
 
