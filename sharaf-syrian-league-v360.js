@@ -6,7 +6,10 @@
 (()=> {
  'use strict';
  const LEAGUE_ID='jednm9whz91ryox';
- const ROTASCORE_URL='https://www.rotascore.com/ar/league/syrian-premier-league/'+LEAGUE_ID;\n const ROTASCORE_MATCHES_URL=ROTASCORE_URL+'/matches';\n const ROTASCORE_STANDINGS_URL=ROTASCORE_URL+'/standings';\n const ROTASCORE_STATS_URL=ROTASCORE_URL+'/statistics';
+ const ROTASCORE_URL='https://www.rotascore.com/ar/league/syrian-premier-league/'+LEAGUE_ID;
+ const ROTASCORE_MATCHES_URL=ROTASCORE_URL+'/matches';
+ const ROTASCORE_STANDINGS_URL=ROTASCORE_URL+'/standings';
+ const ROTASCORE_STATS_URL=ROTASCORE_URL+'/statistics';
  const ANA_SOORIA_GUIDE='https://whichchannel.tv/football/syria/premier-league/';
  const WIDGET_SCRIPT='https://www.rotascore.com/embed/v1.js';
  let widgetPromise=null,active=false;
