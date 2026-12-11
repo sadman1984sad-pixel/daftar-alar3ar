@@ -12,6 +12,7 @@ const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
 const syrianFreeTvSource = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js'), 'utf8');
 const mobileV374Source = fs.readFileSync(path.join(root, 'sharaf-mobile-v374.js'), 'utf8');
+const referenceContentV375 = fs.readFileSync(path.join(root, 'sharaf-reference-content-v375.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v326.js'), 'utf8');
 const context = {
   window: { SharafUnifiedAssistant: { handle: async () => null } },
@@ -207,13 +208,14 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="374"'), 'application version is v374');
+assert.ok(html.includes('name="application-version" content="375"'), 'application version is v375');
 assert.ok(html.includes('sharaf-mobile-v374.js?v=374') && mobileV374Source.includes('window.SharafMobileV374'), 'v374 mobile fixes are loaded and exported');
+assert.ok(html.includes('sharaf-reference-content-v375.js?v=375') && referenceContentV375.includes("getElementById('religionKnowledgeLibrary')"), 'v375 reference content is loaded as an external script rather than left as visible source text');
 const printBlock = html.match(/w\.document\.write\(([\s\S]*?)\);w\.document\.close\(\)/);
 assert.ok(!printBlock || !printBlock[1].toLowerCase().includes('</script'), 'if a print document.write block exists, it cannot prematurely close the surrounding script element');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=371'), 'Syrian League module uses v369 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
-assert.ok(serviceWorker.includes('sharaf-platform-v374-1'), 'Service Worker cache is v374');
+assert.ok(serviceWorker.includes('sharaf-platform-v375-1'), 'Service Worker cache is v375');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
 assert.ok(!league360.includes('sharafSyrianTvCard') && !league360.includes('function buildTvCard'), 'TV section does not append a duplicate second card');
