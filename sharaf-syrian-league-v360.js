@@ -6,7 +6,10 @@
 (()=> {
  'use strict';
  const LEAGUE_ID='jednm9whz91ryox';
- const ROTASCORE_URL='https://www.rotascore.com/ar/league/syrian-premier-league/'+LEAGUE_ID;\n const ROTASCORE_MATCHES_URL=ROTASCORE_URL+'/matches';\n const ROTASCORE_STANDINGS_URL=ROTASCORE_URL+'/standings';\n const ROTASCORE_STATS_URL=ROTASCORE_URL+'/statistics';
+ const ROTASCORE_URL='https://www.rotascore.com/ar/league/syrian-premier-league/'+LEAGUE_ID;
+ const ROTASCORE_MATCHES_URL=ROTASCORE_URL+'/matches';
+ const ROTASCORE_STANDINGS_URL=ROTASCORE_URL+'/standings';
+ const ROTASCORE_STATS_URL=ROTASCORE_URL+'/statistics';
  const ANA_SOORIA_GUIDE='https://whichchannel.tv/football/syria/premier-league/';
  const WIDGET_SCRIPT='https://www.rotascore.com/embed/v1.js';
  let widgetPromise=null,active=false;
@@ -67,9 +70,8 @@
    card.classList.add('is-unavailable');
    let note=card.querySelector('.sharaf-syrian-widget-fallback');
    if(!note){note=document.createElement('p');note.className='sharaf-syrian-widget-fallback';card.appendChild(note);}
-   note.innerHTML=message+' — لم نعرض أرقاماً أو نتائج غير موثقة.<br><a href=\"'+ROTASCORE_MATCHES_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">المباريات والنتائج</a> · <a href=\"'+ROTASCORE_STANDINGS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">جدول الترتيب</a> · <a href=\"'+ROTASCORE_STATS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">الإحصائيات</a> · <a href=\"'+ROTASCORE_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">صفحة الدوري</a>;
+   note.innerHTML=message+' — لم نعرض أرقاماً أو نتائج غير موثقة.<br><a href=\"'+ROTASCORE_MATCHES_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">المباريات والنتائج</a> · <a href=\"'+ROTASCORE_STANDINGS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">جدول الترتيب</a> · <a href=\"'+ROTASCORE_STATS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">الإحصائيات</a> · <a href=\"'+ROTASCORE_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">صفحة الدوري</a>';
   });
- }
  }
  function buildMatchPanel(){
   const section=document.getElementById('matches'),card=section&&(section.querySelector(':scope > .card')||section.querySelector('.card')),filters=document.getElementById('matchFilters');
