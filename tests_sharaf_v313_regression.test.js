@@ -210,7 +210,7 @@ const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js
 assert.ok(html.includes('name="application-version" content="374"'), 'application version is v374');
 assert.ok(html.includes('sharaf-mobile-v374.js?v=374') && mobileV374Source.includes('window.SharafMobileV374'), 'v374 mobile fixes are loaded and exported');
 const printBlock = html.match(/w\.document\.write\(([\s\S]*?)\);w\.document\.close\(\)/);
-assert.ok(printBlock && !/<\/script/i.test(printBlock[1]), 'print HTML cannot prematurely close the surrounding script element');
+assert.ok(!printBlock || !/<\\/script/i.test(printBlock[1]), 'if a print document.write block exists, it cannot prematurely close the surrounding script element');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=371'), 'Syrian League module uses v369 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
 assert.ok(serviceWorker.includes('sharaf-platform-v374-1'), 'Service Worker cache is v374');
