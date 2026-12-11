@@ -130,7 +130,7 @@ assert.ok(calendarRuntime.includes("layout.className='sgc-v350'") && !calendarRu
 assert.ok(html.includes('function matchBuildSummary(data,card)') && html.includes('keyEvents') && html.includes('boxscore.teams'), 'v337 match report parser supports structured ESPN events and team boxscores');
 assert.ok(html.includes('sources:['), 'knowledge archive source directory is a named data section');
 const v48Inline = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(x=>x[1]).find(x=>x.includes('// SHARAF v48 — practical reference content.'));
-assert.ok(v48Inline && !v48Inline.trimEnd().endsWith('})();'), 'v48 inline script has no unmatched trailing IIFE close');
+assert.ok(!v48Inline, 'v48 recipe reference content remains outside inline JavaScript; no stale script wrapper is expected');
 console.log('Sharaf v337 calendar, match report and knowledge archive regression checks passed.');
 
 
