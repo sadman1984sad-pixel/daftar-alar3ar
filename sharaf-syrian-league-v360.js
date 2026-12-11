@@ -72,7 +72,7 @@
  }
  }
  function buildMatchPanel(){
-  const section=document.getElementById('matches'),card=section?.querySelector(':scope > .card'),filters=document.getElementById('matchFilters');
+  const section=document.getElementById('matches'),card=section&&(section.querySelector(':scope > .card')||section.querySelector('.card')),filters=document.getElementById('matchFilters');
   if(!section||!card||!filters)return;
   let button=document.getElementById('sharafSyrianLeagueFilter');
   if(!button){
