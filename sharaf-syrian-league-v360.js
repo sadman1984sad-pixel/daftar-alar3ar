@@ -38,7 +38,8 @@
  `;
  if(!document.getElementById(style.id))document.head.appendChild(style);
  function widgetCard(type,title,description){
-  return '<section class="sharaf-syrian-widget-card"><h4>'+safe(title)+'</h4><p class="sharaf-syrian-meta">'+safe(description)+'</p><div class="rotascore-widget" data-type="'+safe(type)+'" data-leagues="'+LEAGUE_ID+'" data-locale="ar" data-theme="dark"></div><p class="rotascore-credit"><a href="https://www.rotascore.com/ar" target="_blank" rel="noopener noreferrer">Rotascore</a></p></section>';
+  const leagueAttribute=type==='matches'?'data-leagues="'+LEAGUE_ID+'"':'data-id="'+LEAGUE_ID+'"';
+  return '<section class="sharaf-syrian-widget-card"><h4>'+safe(title)+'</h4><p class="sharaf-syrian-meta">'+safe(description)+'</p><div class="rotascore-widget" data-type="'+safe(type)+'" '+leagueAttribute+' data-locale="ar" data-theme="dark"><noscript><a href="'+ROTASCORE_URL+'">الدوري السوري الممتاز · Rotascore</a></noscript></div><p class="rotascore-credit"><a href="https://www.rotascore.com/ar" target="_blank" rel="noopener noreferrer">Rotascore</a></p></section>';
  }
  function loadWidgets(){
   if(widgetPromise)return widgetPromise;
