@@ -258,7 +258,7 @@ const mobile373 = fs.readFileSync(path.join(root, 'sharaf-mobile-v373.js'), 'utf
 assert.ok(html.includes('name="application-version" content="373"'), 'application version is v373');
 assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 mobile module is loaded');
 assert.ok(serviceWorker.includes('sharaf-platform-v373-1'), 'Service Worker cache is v373');
-assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('data-widget-tab'), 'mobile view displays league widgets in-app with internal tabs');
+assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('dataset.widgetTab'), 'mobile view displays league widgets in-app with internal tabs');
 assert.ok(mobile373.includes('المباريات والنتائج') && mobile373.includes('جدول الترتيب') && mobile373.includes('الهدافون والإحصائيات') && mobile373.includes('show(type)'), 'mobile tabs switch league widgets inside the app without external navigation');
 assert.ok(html.includes('function teamCountry(team,leagueId)') && html.includes('Syria|Syrian') && html.includes('Saudi Arabia|Saudi') && html.includes('Morocco|Moroccan'), 'team country mapping includes regional and international competitions');
 assert.ok(html.includes('team-crest-fallback') && html.includes('team-country-name'), 'team names and crest fallback remain visible when logo images fail');
