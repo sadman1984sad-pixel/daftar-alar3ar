@@ -1,5 +1,5 @@
 name: Build Sharaf Platform ZIP
-# v373: validate Syrian module parsing and cache coherence
+# v375: validate extracted reference content and package version coherence
 on:
   push:
     branches: [main]
@@ -24,6 +24,8 @@ jobs:
             sharaf-syrian-free-tv-v365.js \
             sharaf-matches-compact-v366.js \
             sharaf-mobile-v373.js \
+            sharaf-mobile-v374.js \
+            sharaf-reference-content-v375.js \
             sharaf-section-loader-v250.js \
             sharaf-weather-v300.js \
             sharaf-exchange-rates-v253.js \
@@ -62,15 +64,17 @@ jobs:
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
           const mobile = fs.readFileSync('sharaf-mobile-v373.js','utf8');
+          const referenceContent = fs.readFileSync('sharaf-reference-content-v375.js','utf8');
           const printAt = html.indexOf("w.document.write('");
           const mobileAt = html.indexOf('<script src=\"./sharaf-mobile-v373.js?v=373\" defer></script>');
           if (mobileAt < html.lastIndexOf('</body>') - 200 || mobileAt < 0) throw new Error('Mobile module is not loaded at the end of the document');
           if (html.slice(printAt, mobileAt).includes('sharaf-mobile-v373.js')) throw new Error('Mobile module was accidentally injected into print HTML');
           if (!mobile.includes('dataset.widgetTab') || !mobile.includes('show(type)')) throw new Error('Syrian League in-app tabs are missing');
-          if (!html.includes('name="application-version" content="373"')) throw new Error('App version is not v373');
+          if (!html.includes('name="application-version" content="375"')) throw new Error('App version is not v375');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
-          if (!sw.includes('sharaf-platform-v373-1')) throw new Error('Service worker cache is not v373');
+          if (!html.includes('sharaf-reference-content-v375.js?v=375') || !referenceContent.includes("getElementById('religionKnowledgeLibrary')")) throw new Error('Knowledge reference content v375 is not loaded as an external script');
+          if (!sw.includes('sharaf-platform-v375-1')) throw new Error('Service worker cache is not v375');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) refs.add(m[1]);
@@ -88,7 +92,7 @@ jobs:
           const html = fs.readFileSync('index.html','utf8');
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
-          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v373-AR.txt']);
+          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v375-AR.txt']);
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1].slice(2));
             for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1]);
@@ -98,12 +102,12 @@ jobs:
           fs.writeFileSync('dist/production-files.txt',[...files].sort().join('\n')+'\n');
           console.log('Packaging '+files.size+' required files.');
           NODE
-          zip -q -j dist/Sharaf-platform-v373-production.zip $(cat dist/production-files.txt)
-          git archive --format=zip --output dist/Sharaf-platform-v373-source.zip HEAD
+          zip -q -j dist/Sharaf-platform-v375-production.zip $(cat dist/production-files.txt)
+          git archive --format=zip --output dist/Sharaf-platform-v375-source.zip HEAD
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v373
+          name: Sharaf-platform-v375
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
