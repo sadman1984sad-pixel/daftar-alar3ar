@@ -234,3 +234,11 @@ console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
 assert.ok(league369.includes("</a>';"), 'Syrian League fallback HTML string is terminated');
 
 assert.ok(!league369.includes("\n  }\n  }\n  function buildMatchPanel"), 'Syrian League fallback has balanced function closure before match panel');
+
+
+// v370 mobile match list, Syrian League and TV shortcuts.
+const mobile370 = fs.readFileSync(path.join(root, 'sharaf-mobile-v370.js'), 'utf8');
+assert.ok(mobile370.includes('MutationObserver(update)') && mobile370.includes('compactV370'), 'v370 observes lazily created match lists');
+assert.ok(mobile370.includes('عرض تفاصيل المباراة') && mobile370.includes('جدول الترتيب ↗'), 'v370 keeps match details on demand and moves standings to links');
+assert.ok(mobile370.includes('مصادر مشاهدة الدوري السوري') && mobile370.includes('prime2tv.com/series/primeleague'), 'v370 exposes Syrian league TV entry points');
+console.log('Sharaf v370 mobile regressions passed.');
