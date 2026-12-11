@@ -91,7 +91,7 @@ const matchesScrollCss = fs.readFileSync(path.join(root, 'sharaf-matches-scroll-
 assert.ok(html.includes('sharaf-matches-scroll-v328.css?v=328'), 'v328 Matches scroll override is loaded');
 assert.ok(matchesScrollCss.includes('#matches #matchList') && matchesScrollCss.includes('overflow:visible!important') && matchesScrollCss.includes('padding-bottom:calc(128px'), 'Matches cards can scroll fully above the fixed bottom navigation');
 assert.ok(tvSource.includes('Match against active channels, every saved/imported M3U playlist') && tvSource.includes('sourceList'), 'match handoff searches imported M3U playlist entries as well as sports-tagged channels');
-assert.ok(serviceWorker.includes('cache.put(request, copy)') && html.includes('sharaf-section-loader-v250.js?v=336'), 'on-demand cache stores lazy-loaded section assets for offline reuse');
+assert.ok(serviceWorker.includes('cache.put(request, copy)') && html.includes('sharaf-section-loader-v250.js?v=360'), 'on-demand cache stores lazy-loaded section assets for offline reuse');
 console.log('Sharaf v328 regression checks passed: Matches vertical scrolling, bottom navigation clearance, and expanded M3U channel matching.');
 
 assert.ok(tvSource.includes("'tod':/(^|\\s)tod($|\\s)|be\\s*in|bein|بي\\s*ان|بين\\s*سبورت/i"), 'TOD provider searches matching beIN channel names in M3U playlists');
