@@ -261,9 +261,9 @@ console.log('Sharaf v371 inline-script regression passed.');
 
 // v373 in-app Syrian League tabs, restored flags and cache-coherence regressions.
 const mobile373 = fs.readFileSync(path.join(root, 'sharaf-mobile-v373.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="373"'), 'application version is v373');
-assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 mobile module is loaded');
-assert.ok(serviceWorker.includes('sharaf-platform-v373-1'), 'Service Worker cache is v373');
+assert.ok(html.includes('name="application-version" content="375"'), 'application version is v375');
+assert.ok(html.includes('sharaf-mobile-v374.js?v=374'), 'v374 mobile module remains loaded in v375');
+assert.ok(serviceWorker.includes('sharaf-platform-v375-1'), 'Service Worker cache is v375');
 assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('dataset.widgetTab'), 'mobile view displays league widgets in-app with internal tabs');
 assert.ok(mobile373.includes('المباريات والنتائج') && mobile373.includes('جدول الترتيب') && mobile373.includes('الهدافون والإحصائيات') && mobile373.includes('show(type)'), 'mobile tabs switch league widgets inside the app without external navigation');
 assert.ok(html.includes('function teamCountry(team,leagueId)') && html.includes('Syria|Syrian') && html.includes('Saudi Arabia|Saudi') && html.includes('Morocco|Moroccan'), 'team country mapping includes regional and international competitions');
