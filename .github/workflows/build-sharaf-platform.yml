@@ -1,5 +1,5 @@
 name: Build Sharaf Platform ZIP
-# v370: validate Syrian module parsing and cache coherence
+# v371: validate Syrian module parsing and cache coherence
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
             sharaf-syrian-league-v360.js \
             sharaf-syrian-free-tv-v365.js \
             sharaf-matches-compact-v366.js \
-            sharaf-mobile-v370.js \
+            sharaf-mobile-v371.js \
             sharaf-section-loader-v250.js \
             sharaf-weather-v300.js \
             sharaf-exchange-rates-v253.js \
@@ -61,10 +61,16 @@ jobs:
           const html = fs.readFileSync('index.html','utf8');
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
-          if (!html.includes('name="application-version" content="370"')) throw new Error('App version is not v369');
-          if (!html.includes('sharaf-mobile-v370.js?v=370')) throw new Error('Mobile fixes v370 are not linked');
+          const mobile = fs.readFileSync('sharaf-mobile-v371.js','utf8');
+          const printAt = html.indexOf("w.document.write('");
+          const mobileAt = html.indexOf('<script src=\"./sharaf-mobile-v371.js?v=371\" defer></script>');
+          if (mobileAt < html.lastIndexOf('</body>') - 200 || mobileAt < 0) throw new Error('Mobile module is not loaded at the end of the document');
+          if (html.slice(printAt, mobileAt).includes('sharaf-mobile-v371.js')) throw new Error('Mobile module was accidentally injected into print HTML');
+          if (!mobile.includes('مصادر مشاهدة الدوري السوري')) throw new Error('Syrian TV shortcuts missing');
+          if (!html.includes('name="application-version" content="371"')) throw new Error('App version is not v369');
+          if (!html.includes('sharaf-mobile-v371.js?v=371')) throw new Error('Mobile fixes v371 are not linked');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
-          if (!sw.includes('sharaf-platform-v370-1')) throw new Error('Service worker cache is not v369');
+          if (!sw.includes('sharaf-platform-v371-1')) throw new Error('Service worker cache is not v371');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) refs.add(m[1]);
@@ -92,7 +98,7 @@ jobs:
           fs.writeFileSync('dist/production-files.txt',[...files].sort().join('\n')+'\n');
           console.log('Packaging '+files.size+' required files.');
           NODE
-          zip -q -j dist/Sharaf-platform-v370-production.zip $(cat dist/production-files.txt)
+          zip -q -j dist/Sharaf-platform-v371-production.zip $(cat dist/production-files.txt)
           git archive --format=zip --output dist/Sharaf-platform-v369-source.zip HEAD
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
