@@ -65,7 +65,7 @@ self.addEventListener("fetch", event => {
   // v360: scripts and styles are network-first so an installed Android PWA
   // cannot mix a freshly updated page with stale section code. Cached copies
   // remain available when the device is offline.
-  if (/\\.(?:js|css|webmanifest)$/i.test(url.pathname)) {
+  if (/\.(?:js|css|webmanifest)$/i.test(url.pathname)) {
     event.respondWith(
       fetch(new Request(request, { cache: "no-store" })).then(response => {
         if (response && response.ok) {
