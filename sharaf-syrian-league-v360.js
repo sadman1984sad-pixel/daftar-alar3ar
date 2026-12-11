@@ -73,7 +73,6 @@
    note.innerHTML=message+' — لم نعرض أرقاماً أو نتائج غير موثقة.<br><a href=\"'+ROTASCORE_MATCHES_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">المباريات والنتائج</a> · <a href=\"'+ROTASCORE_STANDINGS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">جدول الترتيب</a> · <a href=\"'+ROTASCORE_STATS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">الإحصائيات</a> · <a href=\"'+ROTASCORE_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">صفحة الدوري</a>';
   });
  }
- }
  function buildMatchPanel(){
   const section=document.getElementById('matches'),card=section&&(section.querySelector(':scope > .card')||section.querySelector('.card')),filters=document.getElementById('matchFilters');
   if(!section||!card||!filters)return;
