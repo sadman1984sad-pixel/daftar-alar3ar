@@ -67,7 +67,7 @@ jobs:
           if (mobileAt < html.lastIndexOf('</body>') - 200 || mobileAt < 0) throw new Error('Mobile module is not loaded at the end of the document');
           if (html.slice(printAt, mobileAt).includes('sharaf-mobile-v371.js')) throw new Error('Mobile module was accidentally injected into print HTML');
           if (!mobile.includes('مصادر مشاهدة الدوري السوري')) throw new Error('Syrian TV shortcuts missing');
-          if (!html.includes('name="application-version" content="371"')) throw new Error('App version is not v369');
+          if (!html.includes('name="application-version" content="371"')) throw new Error('App version is not v371');
           if (!html.includes('sharaf-mobile-v371.js?v=371')) throw new Error('Mobile fixes v371 are not linked');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
           if (!sw.includes('sharaf-platform-v371-1')) throw new Error('Service worker cache is not v371');
@@ -88,7 +88,7 @@ jobs:
           const html = fs.readFileSync('index.html','utf8');
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
-          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v360-AR.txt']);
+          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v371-AR.txt']);
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1].slice(2));
             for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1]);
@@ -99,34 +99,11 @@ jobs:
           console.log('Packaging '+files.size+' required files.');
           NODE
           zip -q -j dist/Sharaf-platform-v371-production.zip $(cat dist/production-files.txt)
-          git archive --format=zip --output dist/Sharaf-platform-v369-source.zip HEAD
+          git archive --format=zip --output dist/Sharaf-platform-v371-source.zip HEAD
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-platform-v369
+          name: Sharaf-platform-v371
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
-
-  deploy-pages:
-    environment:
-      name: github-pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-      actions: read
-      contents: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload website files
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
