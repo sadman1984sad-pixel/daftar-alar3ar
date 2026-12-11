@@ -212,7 +212,7 @@ assert.ok(html.includes('sharaf-syrian-league-v360.js?v=360'), 'v360 Syrian Leag
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=360'), 'section loader URL is cache-busted for v360');
 assert.ok(serviceWorker.includes('sharaf-platform-v360-1'), 'Service Worker cache is v360');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
-assert.ok(league360.includes('if(!document.getElementById(\'sharafSyrianLeagueFilter\')||!document.getElementById(\'sharafSyrianLeaguePanel\'))buildMatchPanel()'), 'match panel can recover if either mount node is replaced');
+assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
 assert.ok(league360.includes('if(card.parentElement!==section||card.previousElementSibling!==mount)'), 'TV sports card is restored to its single intended mount');
 assert.ok(league360.includes('domObserver.observe(document.body,{childList:true,subtree:true})'), 'section mounts are observed across lazy section rebuilds');
 assert.ok(/television:\{[\s\S]*?\?v=360/.test(loader360), 'TV assets use the refreshed v360 cache key');
