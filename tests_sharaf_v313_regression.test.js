@@ -207,7 +207,7 @@ const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="369"'), 'application version is v369');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=369'), 'Syrian League module uses v369 cache key');
-assert.ok(html.includes('sharaf-section-loader-v250.js?v=361'), 'section loader URL is cache-busted for v360');
+assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
 assert.ok(serviceWorker.includes('sharaf-platform-v369-1'), 'Service Worker cache is v369');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
@@ -216,7 +216,7 @@ assert.ok(tvSource.includes('stv2-prime-league-link') && tvSource.includes('http
 assert.ok(league360.includes("widgetCard('top-scorers'"), 'Rotascore top-scorers widget uses the documented top-scorers type');
 assert.ok(league360.includes("type==='matches'?'data-leagues=\"") && league360.includes("'data-id=\"'+LEAGUE_ID+'\"'"), 'Rotascore standings and scorers use the documented league id attribute');
 assert.ok(league360.includes('domObserver.observe(document.body,{childList:true,subtree:true})'), 'section mounts are observed across lazy section rebuilds');
-assert.ok(/television:\{[\s\S]*?\?v=361/.test(loader360), 'TV assets use the refreshed v360 cache key');
+assert.ok(/television:\{[\s\S]*?\?v=363/.test(loader360), 'TV assets use the refreshed v360 cache key');
 console.log('Sharaf v360 cache-coherence and section-mount regression checks passed.');
 
 
