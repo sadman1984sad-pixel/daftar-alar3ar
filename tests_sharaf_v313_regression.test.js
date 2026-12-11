@@ -11,6 +11,7 @@ const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
 const syrianFreeTvSource = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js'), 'utf8');
+const referenceContentV375 = fs.readFileSync(path.join(root, 'sharaf-reference-content-v375.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v326.js'), 'utf8');
 const context = {
   window: { SharafUnifiedAssistant: { handle: async () => null } },
@@ -129,7 +130,7 @@ assert.ok(calendarRuntime.includes("layout.className='sgc-v350'") && !calendarRu
 assert.ok(html.includes('function matchBuildSummary(data,card)') && html.includes('keyEvents') && html.includes('boxscore.teams'), 'v337 match report parser supports structured ESPN events and team boxscores');
 assert.ok(html.includes('sources:['), 'knowledge archive source directory is a named data section');
 const v48Inline = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(x=>x[1]).find(x=>x.includes('// SHARAF v48 — practical reference content.'));
-assert.ok(v48Inline && !v48Inline.trimEnd().endsWith('})();'), 'v48 inline script has no unmatched trailing IIFE close');
+assert.ok(!v48Inline, 'v48 recipe reference content remains outside inline JavaScript; no stale script wrapper is expected');
 console.log('Sharaf v337 calendar, match report and knowledge archive regression checks passed.');
 
 
@@ -206,10 +207,10 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="373"'), 'application version is v373');
+assert.ok(html.includes('name="application-version" content="375"'), 'application version is v375');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=371'), 'Syrian League module uses v369 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
-assert.ok(serviceWorker.includes('sharaf-platform-v373-1'), 'Service Worker cache is v373');
+assert.ok(serviceWorker.includes('sharaf-platform-v375-1'), 'Service Worker cache is v375');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
 assert.ok(!league360.includes('sharafSyrianTvCard') && !league360.includes('function buildTvCard'), 'TV section does not append a duplicate second card');
@@ -256,7 +257,8 @@ console.log('Sharaf v371 inline-script regression passed.');
 // v373 in-app Syrian League tabs, restored flags and cache-coherence regressions.
 const mobile373 = fs.readFileSync(path.join(root, 'sharaf-mobile-v373.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="373"'), 'application version is v373');
-assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 mobile module is loaded');
+assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 league module remains loaded');
+assert.ok(html.includes('sharaf-reference-content-v375.js?v=375') && referenceContentV375.includes("getElementById('religionKnowledgeLibrary')"), 'v375 knowledge content is loaded from its external module');
 assert.ok(serviceWorker.includes('sharaf-platform-v373-1'), 'Service Worker cache is v373');
 assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('dataset.widgetTab'), 'mobile view displays league widgets in-app with internal tabs');
 assert.ok(mobile373.includes('المباريات والنتائج') && mobile373.includes('جدول الترتيب') && mobile373.includes('الهدافون والإحصائيات') && mobile373.includes('show(type)'), 'mobile tabs switch league widgets inside the app without external navigation');
