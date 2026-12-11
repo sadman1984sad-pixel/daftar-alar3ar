@@ -231,3 +231,5 @@ assert.ok(compact369.includes('match-open-details') && compact369.includes('matc
 console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
 
 assert.ok(league369.includes("</a>';"), 'Syrian League fallback HTML string is terminated');
+
+assert.ok(!league369.includes("\n  }\n  }\n  function buildMatchPanel"), 'Syrian League fallback has balanced function closure before match panel');
