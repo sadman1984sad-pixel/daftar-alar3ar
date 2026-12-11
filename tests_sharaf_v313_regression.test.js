@@ -251,3 +251,15 @@ const printIndex371 = html371.indexOf("w.document.write('");
 const printEnd371 = html371.indexOf('w.document.close()', printIndex371);
 assert.ok(printIndex371 < 0 || printEnd371 < 0 || !html371.slice(printIndex371, printEnd371).includes(mobileTag371), 'v371 script is not injected into print-window HTML');
 console.log('Sharaf v371 inline-script regression passed.');
+
+
+// v372 mobile Syrian League layout and hidden-state regressions.
+const mobile372 = fs.readFileSync(path.join(root, 'sharaf-mobile-v372.js'), 'utf8');
+assert.ok(html.includes('name="application-version" content="372"'), 'application version is v372');
+assert.ok(html.includes('sharaf-mobile-v372.js?v=372'), 'v372 mobile layout module is loaded');
+assert.ok(serviceWorker.includes('sharaf-platform-v372-1'), 'Service Worker cache is v372');
+assert.ok(mobile372.includes('#matches [hidden]{display:none!important}'), 'hidden match controls cannot be forced visible by .row or .section-tools display rules');
+assert.ok(mobile372.includes('.sharaf-syrian-panel.is-active{display:block!important}'), 'Syrian League panel is displayed only when selected');
+assert.ok(mobile372.includes('max-width:640px') && mobile372.includes('.rotascore-widget{display:none!important}'), 'mobile view avoids clipped third-party Rotascore iframe content');
+assert.ok(mobile372.includes('المباريات والنتائج') && mobile372.includes('جدول الترتيب') && mobile372.includes('الهدافون والإحصائيات'), 'mobile fallback provides direct match, standings and scorer links');
+console.log('Sharaf v372 mobile Syrian League layout regressions passed.');
