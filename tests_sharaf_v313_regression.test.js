@@ -206,7 +206,7 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="369"'), 'application version is v369');
-assert.ok(html.includes('sharaf-syrian-league-v360.js?v=361'), 'v360 Syrian League module is loaded');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=369'), 'Syrian League module uses v369 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=361'), 'section loader URL is cache-busted for v360');
 assert.ok(serviceWorker.includes('sharaf-platform-v369-1'), 'Service Worker cache is v369');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
