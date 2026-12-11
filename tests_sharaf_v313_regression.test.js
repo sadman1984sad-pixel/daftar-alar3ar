@@ -193,7 +193,7 @@ assert.ok(html.includes('sharaf-syrian-league-v359.js?v=359'), 'Syrian League in
 assert.ok(serviceWorker.includes('sharaf-platform-v359-1'), 'Service Worker cache is v359');
 assert.ok(syrianLeagueSource.includes("jednm9whz91ryox"), 'Syrian Premier League Rotascore competition id is configured');
 for (const widgetType of ['matches','standings','top-scorers']) {
-  assert.ok(syrianLeagueSource.includes('data-type="'+widgetType+'"'), 'Syrian League '+widgetType+' widget is included');
+  assert.ok(syrianLeagueSource.includes("widgetCard('"+widgetType+"'"), 'Syrian League '+widgetType+' widget is included');
 }
 assert.ok(syrianLeagueSource.includes('prime2tv.com/series/primeleague'), 'official Prime league portal is linked from matches and TV');
 assert.ok(syrianLeagueSource.includes('play.google.com/store/apps/details?id=com.primetv.mobile'), 'Prime TV app listing is linked');
