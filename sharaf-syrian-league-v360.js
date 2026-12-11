@@ -63,7 +63,7 @@
   let panel=document.getElementById('sharafSyrianLeaguePanel');
   if(!panel){
    panel=document.createElement('section');panel.id='sharafSyrianLeaguePanel';panel.className='sharaf-syrian-panel';panel.setAttribute('aria-label','الدوري السوري الممتاز');
-   panel.innerHTML='<div class="sharaf-syrian-head"><h3>الدوري السوري الممتاز</h3><span class="sharaf-syrian-meta">موسم 2026 / 2027 · دوري برايم للمحترفين</span></div><p class="sharaf-syrian-meta">نتائج ومواعيد وترتيب وهدافو الدوري من ودجات Rotascore المحدثة. قد تختلف التغطية التفصيلية بحسب ما يتيحه مزود البيانات.</p><div class="sharaf-syrian-widgets">'+widgetCard('matches','المباريات والنتائج','المواعيد والنتائج وحالة المباريات')+widgetCard('standings','جدول الترتيب','النقاط والمباريات وفارق الأهداف')+widgetCard('top-scorers','الهدافون والإحصائيات','الهدافون وصناع الأهداف والبطاقات')+'</div><p class="sharaf-syrian-status" id="sharafSyrianWidgetStatus" role="status">اضغط على الدوري السوري لتحميل بيانات البطولة. يتطلب تحديث البيانات اتصالاً بالإنترنت.</p><div class="sharaf-syrian-links"><a href="'+ROTASCORE_URL+'" target="_blank" rel="noopener noreferrer">التفاصيل الكاملة للدوري ↗</a><a href="'+PRIME_LEAGUE_URL+'" target="_blank" rel="noopener noreferrer">ملخصات ومحتوى دوري برايم ↗</a></div>';
+   panel.innerHTML='<div class="sharaf-syrian-head"><h3>الدوري السوري الممتاز</h3><span class="sharaf-syrian-meta">موسم 2026 / 2027 · دوري برايم للمحترفين</span></div><p class="sharaf-syrian-meta">نتائج ومواعيد وترتيب وهدافو الدوري من ودجات Rotascore المحدثة. قد تختلف التغطية التفصيلية بحسب ما يتيحه مزود البيانات.</p><div class="sharaf-syrian-widgets">'+widgetCard('matches','المباريات والنتائج','المواعيد والنتائج وحالة المباريات')+widgetCard('standings','جدول الترتيب','النقاط والمباريات وفارق الأهداف')+widgetCard('scorers','الهدافون والإحصائيات','الهدافون وصناع الأهداف والبطاقات')+'</div><p class="sharaf-syrian-status" id="sharafSyrianWidgetStatus" role="status">اضغط على الدوري السوري لتحميل بيانات البطولة. يتطلب تحديث البيانات اتصالاً بالإنترنت.</p><div class="sharaf-syrian-links"><a href="'+ROTASCORE_URL+'" target="_blank" rel="noopener noreferrer">التفاصيل الكاملة للدوري ↗</a><a href="'+PRIME_LEAGUE_URL+'" target="_blank" rel="noopener noreferrer">ملخصات ومحتوى دوري برايم ↗</a></div>';
   }
   if(panel.previousElementSibling!==filters)filters.insertAdjacentElement('afterend',panel);
   const dateRow=section.querySelector('#matchDate')?.closest('.row'),quickDays=document.getElementById('matchQuickDays'),reminders=section.querySelector('.match-reminder-settings'),status=document.getElementById('matchStatus'),list=document.getElementById('matchList');
@@ -86,25 +86,14 @@
    filters.dataset.sharafSyrianBound='1';
   }
  }
- function buildTvCard(){
-  const section=document.getElementById('television'),mount=document.getElementById('sharafTelevisionMount');
-  if(!section||!mount)return;
-  let card=document.getElementById('sharafSyrianTvCard');
-  if(!card){
-   card=document.createElement('section');card.id='sharafSyrianTvCard';card.className='sharaf-syrian-tv-card';card.setAttribute('aria-label','مشاهدة الدوري السوري');
-   card.innerHTML='<h3>🏆 الرياضة السورية · دوري برايم للمحترفين</h3><p>للمشاهدة، افتح منصة برايم التي تعلن أنها الناقل الرقمي الحصري للدوري، أو راجع صفحة المحتوى الرسمية. النقل التلفزيوني للدوري مرتبط بقناة أنا سوريا. لا نضع رابط M3U أو HLS غير موثّق ولا نتجاوز اشتراك أو حماية المصدر.</p><div class="sharaf-syrian-links"><a href="'+PRIME_LEAGUE_URL+'" target="_blank" rel="noopener noreferrer">افتح دوري برايم للمشاهدة ↗</a><a href="'+PRIME_APP_URL+'" target="_blank" rel="noopener noreferrer">تطبيق Prime TV على Google Play ↗</a><a href="'+ANA_SOORIA_GUIDE+'" target="_blank" rel="noopener noreferrer">دليل قناة أنا سوريا ↗</a></div><p>قد يتطلب تشغيل بعض المحتوى تسجيل الدخول، ويعتمد توفر المباراة على جدول الناقل وحقوق البث والمنطقة.</p>';
-  }
-  if(card.parentElement!==section||card.previousElementSibling!==mount)mount.insertAdjacentElement('afterend',card);
- }
  let domObserver=null;
  function init(){
-  buildMatchPanel();buildTvCard();
+  buildMatchPanel();
   // Observe the document, not only the initial section nodes: section modules may
   // rebuild their mount points when loaded lazily or after app navigation.
   if(!domObserver&&document.body){
    domObserver=new MutationObserver(()=>{
     buildMatchPanel();
-    buildTvCard();
    });
    domObserver.observe(document.body,{childList:true,subtree:true});
   }
