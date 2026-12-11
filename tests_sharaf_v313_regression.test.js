@@ -229,3 +229,5 @@ assert.ok(!freeTv369.includes(';\\n const'), 'Syrian TV declarations contain rea
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=369') && html.includes('sharaf-syrian-free-tv-v365.js?v=369') && html.includes('sharaf-matches-compact-v366.js?v=369'), 'all repaired section scripts use the v369 cache key');
 assert.ok(compact369.includes('match-open-details') && compact369.includes('match-compact-details'), 'compact consecutive match rows retain expandable details');
 console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
+
+assert.ok(league369.includes("</a>';"), 'Syrian League fallback HTML string is terminated');
