@@ -69,7 +69,9 @@
   const dateRow=section.querySelector('#matchDate')?.closest('.row'),quickDays=document.getElementById('matchQuickDays'),reminders=section.querySelector('.match-reminder-settings'),status=document.getElementById('matchStatus'),list=document.getElementById('matchList');
   const toggleNative=hidden=>{[dateRow,quickDays,reminders,status,list].forEach(el=>{if(el)el.hidden=hidden;});};
   const selectSyrian=async()=>{
-   active=!active;panel.classList.toggle('is-active',active);button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));toggleNative(active);
+   const livePanel=document.getElementById('sharafSyrianLeaguePanel'),liveButton=document.getElementById('sharafSyrianLeagueFilter');
+   if(!livePanel||!liveButton)return;
+   active=!active;livePanel.classList.toggle('is-active',active);liveButton.classList.toggle('active',active);liveButton.setAttribute('aria-pressed',String(active));toggleNative(active);
    if(!active)return;
    filters.querySelectorAll('[data-league]').forEach(x=>x.classList.remove('active'));
    const note=document.getElementById('sharafSyrianWidgetStatus');
@@ -77,9 +79,10 @@
    try{await loadWidgets();if(note)note.textContent='تم تحميل ودجات الدوري. يقوم مزود Rotascore بتحديث المباريات المباشرة والأحداث تلقائياً عند توفرها.';}
    catch(error){if(note)note.textContent=(error?.message||'تعذر تحميل البيانات')+' يمكنك فتح صفحة الدوري مباشرة من الروابط أعلاه.';}
   };
+  if(active){panel.classList.add('is-active');button.classList.add('active');button.setAttribute('aria-pressed','true');}
   if(button.dataset.sharafBound!=='1'){button.addEventListener('click',selectSyrian);button.dataset.sharafBound='1';}
   if(filters.dataset.sharafSyrianBound!=='1'){
-   filters.addEventListener('click',event=>{if(event.target.closest('[data-league]')&&active){active=false;panel.classList.remove('is-active');button.classList.remove('active');button.setAttribute('aria-pressed','false');toggleNative(false);}});
+   filters.addEventListener('click',event=>{if(event.target.closest('[data-league]')&&active){active=false;document.getElementById('sharafSyrianLeaguePanel')?.classList.remove('is-active');const liveButton=document.getElementById('sharafSyrianLeagueFilter');liveButton?.classList.remove('active');liveButton?.setAttribute('aria-pressed','false');toggleNative(false);}});
    filters.dataset.sharafSyrianBound='1';
   }
  }
@@ -100,8 +103,8 @@
   // rebuild their mount points when loaded lazily or after app navigation.
   if(!domObserver&&document.body){
    domObserver=new MutationObserver(()=>{
-    if(!document.getElementById('sharafSyrianLeagueFilter')||!document.getElementById('sharafSyrianLeaguePanel'))buildMatchPanel();
-    if(!document.getElementById('sharafSyrianTvCard')||!document.getElementById('sharafTelevisionMount'))buildTvCard();
+    buildMatchPanel();
+    buildTvCard();
    });
    domObserver.observe(document.body,{childList:true,subtree:true});
   }
