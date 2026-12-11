@@ -227,7 +227,7 @@ const freeTv369 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js
 const compact369 = fs.readFileSync(path.join(root, 'sharaf-matches-compact-v366.js'), 'utf8');
 assert.ok(!league369.includes(';\\n const'), 'Syrian League declarations contain real line breaks');
 assert.ok(!freeTv369.includes(';\\n const'), 'Syrian TV declarations contain real line breaks');
-assert.ok(html.includes('sharaf-syrian-league-v360.js?v=370') && html.includes('sharaf-syrian-free-tv-v365.js?v=370') && html.includes('sharaf-matches-compact-v366.js?v=370'), 'all repaired section scripts use the v369 cache key');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=371') && html.includes('sharaf-syrian-free-tv-v365.js?v=371') && html.includes('sharaf-matches-compact-v366.js?v=371'), 'all repaired section scripts use the v369 cache key');
 assert.ok(compact369.includes('match-open-details') && compact369.includes('match-compact-details'), 'compact consecutive match rows retain expandable details');
 console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
 
