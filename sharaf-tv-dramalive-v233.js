@@ -590,14 +590,14 @@ const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v229';
 let autoRefreshRunning=false;
 async function refreshWorldLibraryIfDue(reason='scheduled'){
  if(autoRefreshRunning||activeTab!=='world'||!navigator.onLine||document.hidden)return;
- const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v228-updated')||localStorage.getItem('sharaf-world-library-v225-updated')||localStorage.getItem('sharaf-world-library-v223-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
+ const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v229-updated')||localStorage.getItem('sharaf-world-library-v228-updated')||localStorage.getItem('sharaf-world-library-v225-updated')||localStorage.getItem('sharaf-world-library-v223-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
  if(now-lastSuccess<24*60*60*1000||now-lastAttempt<2*60*60*1000)return;
  autoRefreshRunning=true;
  try{
   localStorage.setItem(AUTO_ATTEMPT_KEY,String(now));
-  const before=Number(localStorage.getItem('sharaf-world-library-v228-updated')||0);
+  const before=Number(localStorage.getItem('sharaf-world-library-v229-updated')||0);
   await loadGlobalGuide(true);
-  const after=Number(localStorage.getItem('sharaf-world-library-v228-updated')||0);
+  const after=Number(localStorage.getItem('sharaf-world-library-v229-updated')||0);
   if(after>before||after>lastSuccess){
    localStorage.setItem(AUTO_REFRESH_KEY,String(after||Date.now()));
    status('تم تحديث مكتبة القنوات تلقائياً من المصادر المتاحة. يستمر تشغيل القناة الحالية دون إيقاف.');

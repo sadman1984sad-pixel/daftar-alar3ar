@@ -1,0 +1,42 @@
+/* Sharaf TV v382 — Control Center */
+#television .stv2-control-center{
+ margin:10px 12px 12px;padding:13px;border:1px solid #245d7e;border-radius:17px;
+ background:linear-gradient(145deg,#10243a 0%,#091625 58%,#0b2630 100%);
+ color:#edf8ff;box-shadow:0 8px 22px rgba(0,0,0,.22);direction:rtl
+}
+#television .stv2-control-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+#television .stv2-control-head strong{display:block;font-size:14px;letter-spacing:.1px}
+#television .stv2-control-head small{display:block;margin-top:4px;color:#9dbbd0;font-size:10px;line-height:1.6}
+#television .stv2-control-mark{flex:0 0 auto;padding:6px 9px;border:1px solid #277b9a;border-radius:9px;background:#0a3348;color:#78e6f4;font-size:10px;font-weight:900;letter-spacing:.7px}
+#television .stv2-control-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#television .stv2-control-stat{min-width:0;padding:9px 8px;border:1px solid #203f5a;border-radius:11px;background:rgba(5,18,32,.72)}
+#television .stv2-control-stat span{display:block;color:#9eb8ca;font-size:10px;line-height:1.5}
+#television .stv2-control-stat b{display:block;margin-top:4px;color:#f4fbff;font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums}
+#television .stv2-control-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid #1d4058}
+#television .stv2-control-updated{color:#a8c4d5;font-size:10px;line-height:1.7}
+#television .stv2-control-actions{display:flex;gap:7px;flex-wrap:wrap}
+#television .stv2-control-actions button{min-height:36px;padding:7px 10px;border:1px solid #287d9e;border-radius:10px;background:#0e4561;color:#f2fbff;font:inherit;font-size:11px;font-weight:800}
+#television .stv2-control-actions button.primary{border-color:#40bfd4;background:linear-gradient(120deg,#08799a,#125c7d)}
+#television .stv2-control-actions button:disabled{opacity:.65}
+#television .stv2-control-message{margin-top:8px;padding:7px 9px;border-radius:9px;background:rgba(4,14,25,.58);color:#a9c9d9;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+#television .stv2-control-message.is-error{color:#ffc0c6;background:rgba(91,20,35,.28)}
+@media(max-width:620px){
+ #television .stv2-control-center{margin:9px 10px 11px;padding:11px}
+ #television .stv2-control-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #television .stv2-control-stat{padding:8px}
+ #television .stv2-control-stat b{font-size:18px}
+ #television .stv2-control-meta{align-items:stretch}
+ #television .stv2-control-updated{width:100%}
+ #television .stv2-control-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #television .stv2-control-actions button{width:100%}
+}
+/* Keep the new control center in the intended visual flow at every orientation. */
+#television .stv2-redesign{grid-template-areas:"header" "control" "player" "source" "status" "tabs" "satellites" "channels" "manage" "footer"}
+#television .stv2-control-center{grid-area:control;min-width:0}
+@media (orientation:landscape) and (min-width:560px) and (max-height:620px){
+ #television .stv2-redesign{grid-template-areas:"header header" "control control" "satellites player" "source player" "tabs tabs" "channels channels" "manage manage" "status status" "footer footer"}
+ #television .stv2-player-card{grid-row:3/5!important}
+}
+@media (orientation:landscape) and (min-width:900px){
+ #television .stv2-redesign{grid-template-areas:"header header header" "control control control" "satellites player source" "tabs tabs tabs" "channels channels manage" "status status status" "footer footer footer"}
+}
