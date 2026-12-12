@@ -48,6 +48,13 @@ const install=()=>{
  }
  // Keep the essential controls visible; place the advanced controls in one optional drawer.
  const actions=player.querySelector('.stv2-player-actions');
+ const legacyPanel=player.querySelector('#stv2-v219-panel');
+ const legacyToggle=player.querySelector('#stv2-v219-toggle');
+ if(actions&&legacyPanel){
+  [...legacyPanel.children].forEach(child=>{if(!child.classList.contains('stv2-v219-panel-head'))actions.appendChild(child)});
+  legacyPanel.remove();
+ }
+ legacyToggle?.remove();
  if(actions&&!actions.dataset.simpleControlsV383){
   actions.dataset.simpleControlsV383='1';
   const primary=document.createElement('div');primary.className='stv2-primary-controls';
