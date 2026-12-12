@@ -207,10 +207,10 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="375"'), 'application version is v375');
+assert.ok(html.includes('name="application-version" content="382"'), 'application version is v382');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=371'), 'Syrian League module uses v369 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
-assert.ok(serviceWorker.includes('sharaf-platform-v375-1'), 'Service Worker cache is v375');
+assert.ok(serviceWorker.includes('sharaf-platform-v382-1'), 'Service Worker cache is v382');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
 assert.ok(!league360.includes('sharafSyrianTvCard') && !league360.includes('function buildTvCard'), 'TV section does not append a duplicate second card');
@@ -265,3 +265,16 @@ assert.ok(mobile373.includes('المباريات والنتائج') && mobile373
 assert.ok(html.includes('function teamCountry(team,leagueId)') && html.includes('Syria|Syrian') && html.includes('Saudi Arabia|Saudi') && html.includes('Morocco|Moroccan'), 'team country mapping includes regional and international competitions');
 assert.ok(html.includes('team-crest-fallback') && html.includes('team-country-name'), 'team names and crest fallback remain visible when logo images fail');
 console.log('Sharaf v373 in-app league tabs and country/team flag regressions passed.');
+
+
+// v382 TV Control Center and global-library refresh timestamp coherence.
+const tvControlCenterV382 = fs.readFileSync(path.join(root, 'sharaf-tv-control-center-v382.js'), 'utf8');
+const tvControlCssV382 = fs.readFileSync(path.join(root, 'sharaf-tv-control-center-v382.css'), 'utf8');
+const tvRefreshBlockV382 = tvSource.slice(tvSource.indexOf('const AUTO_REFRESH_KEY'), tvSource.indexOf('function startWorldAutoRefresh'));
+assert.ok(tvRefreshBlockV382.includes("sharaf-world-library-v229-updated"), 'v382 world refresh reads the v229 library timestamp');
+assert.ok(tvRefreshBlockV382.includes("const before=Number(localStorage.getItem('sharaf-world-library-v229-updated')") && tvRefreshBlockV382.includes("const after=Number(localStorage.getItem('sharaf-world-library-v229-updated')"), 'v382 compares the same timestamp key written by the global catalogue');
+assert.ok(loader.includes('sharaf-tv-control-center-v382.css?v=382') && loader.includes('sharaf-tv-control-center-v382.js?v=382'), 'v382 TV control center is lazy-loaded with the TV section');
+assert.ok(tvControlCenterV382.includes('sharaf_tv_playlists_v200') && tvControlCenterV382.includes('sharaf_tv_favorites_v200') && tvControlCenterV382.includes('sharaf_tv_working_urls_v210'), 'v382 dashboard reads existing TV data stores without replacing them');
+assert.ok(tvControlCenterV382.includes('data-tv-control="refresh"') && tvControlCenterV382.includes('data-tv-control="manage"'), 'v382 dashboard exposes existing refresh and playlist management actions');
+assert.ok(tvControlCssV382.includes('.stv2-control-stats') && tvControlCssV382.includes('@media(max-width:620px)'), 'v382 TV control center has responsive mobile stats');
+console.log('Sharaf v382 TV control center and 24-hour catalogue refresh regressions passed.');
