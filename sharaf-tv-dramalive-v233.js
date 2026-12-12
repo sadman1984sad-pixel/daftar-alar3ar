@@ -338,13 +338,12 @@ async function loadFreeGuide(){
 
 async function loadGlobalGuide(force=false){
  const saved=playlists.find(p=>p.id==='sharaf-world-verified-library-v1');
- if(!force){
-  const savedPlayable=(saved?.channels||[]).filter(c=>c&&c.url&&!failedUrls.includes(c.url));
-  if(savedPlayable.length){loadPlaylist({...saved,channels:savedPlayable});$('stv2-list-title').textContent='مكتبة العالم · '+savedPlayable.length+' قناة قابلة للتجربة';status('المكتبة المحفوظة جاهزة فوراً. تظهر القنوات التي تملك روابط بث فقط؛ صلاحية كل رابط تتأكد عند التشغيل.');return;}
-  // Never let an empty or fully-failed cached playlist hide the built-in public catalogue.
-  channels=satelliteGuide.filter(c=>(c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe'||c.satelliteGroup==='internet')&&c.url&&!failedUrls.includes(c.url));
-  activePlaylist='satellite-world';$('stv2-list-title').textContent='قنوات الإنترنت والفضائيات المتاحة للتجربة · '+channels.length;renderChannels();renderPlaylists();
-  status(channels.length?'لم تتوفر مكتبة محفوظة قابلة للتشغيل؛ عُرضت القنوات ذات روابط البث الموجودة في الدليل المحلي. صلاحية الروابط تُحسم عند بدء التشغيل.':'لا توجد روابط بث متاحة حالياً في الدليل المحلي. أضف قائمة M3U من إدارة القوائم.');return;
+ if(!force&&(saved?.channels||[]).some(c=>c&&c.url&&!failedUrls.includes(c.url))){
+  const savedPlayable=saved.channels.filter(c=>c&&c.url&&!failedUrls.includes(c.url));
+  loadPlaylist({...saved,channels:savedPlayable});
+  $('stv2-list-title').textContent='مكتبة العالم · '+savedPlayable.length+' قناة';
+  status('تم تحميل المكتبة الموثوقة المحفوظة. صلاحية البث قد تختلف حسب البلد والجهاز.');
+  return;
  }
  const feeds=[{name:'Sharaf Verified · مصادر موثوقة',url:new URL('sharaf-tv-verified.m3u',document.baseURI).href,group:'قنوات اجتازت الفحص الدوري',limit:1000,verified:true}];
  const isArabicChannel=(item,feed)=>{
@@ -439,12 +438,12 @@ async function loadGlobalGuide(force=false){
  status('اكتمل التجميع: '+channels.length+' قناة · منها '+arabicCount+' قناة عربية أو ذات أولوية عربية · '+verifiedCount+' قناة اجتازت فحص المصدر. نجح '+results.filter(x=>x.status==='fulfilled').length+' من '+feeds.length+' مصدراً. '+(errors.length?'تعذر الوصول إلى '+errors.length+' مصادر أخرى. ':'')+(savedOk?'حُفظت المكتبة على الجهاز.':'تعذر حفظ المكتبة كاملة بسبب مساحة التخزين؛ تبقى متاحة لهذه الجلسة.'));
 }
 
-const AUTO_REFRESH_KEY='sharaf_tv_world_last_success_v229';
-const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v229';
+const AUTO_REFRESH_KEY='sharaf_tv_world_last_success_v1';
+const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v1';
 let autoRefreshRunning=false;
 async function refreshWorldLibraryIfDue(reason='scheduled'){
  if(autoRefreshRunning||activeTab!=='world'||!navigator.onLine||document.hidden)return;
- const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v229-updated')||localStorage.getItem('sharaf-world-library-v228-updated')||localStorage.getItem('sharaf-world-library-v225-updated')||localStorage.getItem('sharaf-world-library-v223-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
+ const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v1-updated')||localStorage.getItem('sharaf-world-library-v228-updated')||localStorage.getItem('sharaf-world-library-v225-updated')||localStorage.getItem('sharaf-world-library-v223-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
  if(now-lastSuccess<24*60*60*1000||now-lastAttempt<2*60*60*1000)return;
  autoRefreshRunning=true;
  try{
