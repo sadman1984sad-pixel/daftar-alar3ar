@@ -272,7 +272,7 @@ const tvSimpleCssV389 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v389.c
 assert.ok(loader.includes('sharaf-tv-simple-v389.css?v=389'), 'v389 compact TV styling is loaded');
 assert.ok(!loader.includes('sharaf-tv-simple-v383.js?v=') && !loader.includes('sharaf-tv-adaptive-layout-v332.js?v='), 'post-render DOM-moving observers are not active');
 assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.includes('MutationObserver'), 'legacy layout script is identified as a DOM-mutating observer and intentionally not loaded');
-assert.ok(tvSimpleCssV389.includes('.stv2-redesign{display:flex!important') && tvSimpleCssV389.includes('grid-template-areas:none!important') && tvSimpleCssV389.includes('.stv2-source-box{display:block!important'), 'v389 CSS explicitly overrides legacy adaptive grid and hidden source styles');
+assert.ok(tvSimpleCssV389.includes('#television .stv2-redesign{') && tvSimpleCssV389.includes('display:flex!important') && tvSimpleCssV389.includes('grid-template-areas:none!important') && tvSimpleCssV389.includes('#television .stv2-source-box,#television .stv2-manage{display:block!important'), 'v389 CSS explicitly overrides legacy adaptive grid and hidden source styles');
 assert.ok(tvSource.indexOf('stv2-player-card') < tvSource.indexOf('stv2-source-box'), 'player is first in the original TV shell');
 assert.ok(html.includes('name="application-version" content="389"'), 'application version is v389');
 assert.ok(serviceWorker.includes('sharaf-platform-v389-1'), 'Service Worker cache is v389');
