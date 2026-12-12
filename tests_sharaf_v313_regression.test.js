@@ -266,14 +266,16 @@ assert.ok(html.includes('team-crest-fallback') && html.includes('team-country-na
 console.log('Sharaf v373 in-app league tabs and country/team flag regressions passed.');
 
 
-// v382 TV Control Center and global-library refresh timestamp coherence.
-const tvControlCenterV382 = fs.readFileSync(path.join(root, 'sharaf-tv-control-center-v382.js'), 'utf8');
-const tvControlCssV382 = fs.readFileSync(path.join(root, 'sharaf-tv-control-center-v382.css'), 'utf8');
-const tvRefreshBlockV382 = tvSource.slice(tvSource.indexOf('const AUTO_REFRESH_KEY'), tvSource.indexOf('function startWorldAutoRefresh'));
-assert.ok(tvRefreshBlockV382.includes("sharaf-world-library-v229-updated"), 'v382 world refresh reads the v229 library timestamp');
-assert.ok(tvRefreshBlockV382.includes("const before=Number(localStorage.getItem('sharaf-world-library-v229-updated')") && tvRefreshBlockV382.includes("const after=Number(localStorage.getItem('sharaf-world-library-v229-updated')"), 'v382 compares the same timestamp key written by the global catalogue');
-assert.ok(loader.includes('sharaf-tv-control-center-v382.css?v=382') && loader.includes('sharaf-tv-control-center-v382.js?v=382'), 'v382 TV control center is lazy-loaded with the TV section');
-assert.ok(tvControlCenterV382.includes('sharaf_tv_playlists_v200') && tvControlCenterV382.includes('sharaf_tv_favorites_v200') && tvControlCenterV382.includes('sharaf_tv_working_urls_v210'), 'v382 dashboard reads existing TV data stores without replacing them');
-assert.ok(tvControlCenterV382.includes('data-tv-control="refresh"') && tvControlCenterV382.includes('data-tv-control="manage"'), 'v382 dashboard exposes existing refresh and playlist management actions');
-assert.ok(tvControlCssV382.includes('.stv2-control-stats') && tvControlCssV382.includes('@media(max-width:620px)'), 'v382 TV control center has responsive mobile stats');
-console.log('Sharaf v382 TV control center and 24-hour catalogue refresh regressions passed.');
+// v383: simpler phone-first TV layout and verified playback state.
+const tvSimpleJsV383 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v383.js'), 'utf8');
+const tvSimpleCssV383 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v383.css'), 'utf8');
+assert.ok(loader.includes('sharaf-tv-simple-v383.css?v=383') && loader.includes('sharaf-tv-simple-v383.js?v=383'), 'v383 simple TV layout loads with television section');
+assert.ok(!loader.includes('sharaf-tv-control-center-v382'), 'empty v382 control center is no longer loaded');
+assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.includes('stv2-primary-controls') && tvSimpleJsV383.includes('stv2-more-tools'), 'v383 places player first and groups advanced controls');
+assert.ok(tvSimpleJsV383.includes('data-source-action="m3u"') && tvSimpleJsV383.includes('data-source-action="manage"'), 'v383 keeps source import and saved playlists reachable with two simple actions');
+assert.ok(tvSimpleJsV383.includes("world:'القنوات'") && tvSimpleJsV383.includes("favorites:'المفضلة'") && tvSimpleJsV383.includes("recent:'الأخيرة'"), 'v383 reduces the visible navigation to common destinations');
+assert.ok(tvSimpleCssV383.includes('.stv2-player-card.is-live') && tvSimpleCssV383.includes('.stv2-player-card.is-failed'), 'v383 displays real playback states instead of a permanently green indicator');
+assert.ok(tvSource.includes('advanced>=0.25') && tvSource.includes('استمرار الفيديو'), 'v383 confirms video time advances before marking a stream as working');
+assert.ok(html.includes('name="application-version" content="383"'), 'application version is v383');
+assert.ok(serviceWorker.includes('sharaf-platform-v383-1'), 'Service Worker cache is v383');
+console.log('Sharaf v383 simplified TV layout and verified playback regressions passed.');
