@@ -51,8 +51,9 @@ for(const raw of lines){
  const line=raw.trim();if(!line)continue;
  if(line.startsWith('#EXTM3U')){const a=attrsOf(line.slice(7));base=a['x-tvg-url']||a.url||base;continue}
  if(line.startsWith('#EXTINF')){
-  const comma=line.indexOf(','),head=comma>=0?line.slice(8,comma):line.slice(8),a=attrsOf(head),name=comma>=0?line.slice(comma+1).trim():'';
-  meta={name:name||a['tvg-name']||'قناة بدون اسم',logo:a['tvg-logo']||a.logo||'',group:a['group-title']||pendingGroup||'عام',epg:a['tvg-id']||'',tvgName:a['tvg-name']||'',country:a['tvg-country']||'',language:a['tvg-language']||'',referrer:'',userAgent:''};pendingGroup='';continue;
+  const comma=line.indexOf(','),head=comma>=0?line.slice(8,comma):line.slice(8),a=attrsOf(head),rawName=comma>=0?line.slice(comma+1).trim():'';
+  const embeddedTitle=rawName.match(/^\\s*title\\s*=\\s*([^,;]+)[,;]\\s*(.+)$/i),name=embeddedTitle?embeddedTitle[2].trim():rawName,embeddedGroup=embeddedTitle?embeddedTitle[1].trim():'';
+  meta={name:name||a['tvg-name']||'قناة بدون اسم',logo:a['tvg-logo']||a.logo||'',group:a['group-title']||pendingGroup||embeddedGroup||'عام',epg:a['tvg-id']||'',tvgName:a['tvg-name']||'',country:a['tvg-country']||'',language:a['tvg-language']||'',referrer:'',userAgent:''};pendingGroup='';continue;
  }
  if(line.startsWith('#EXTVLCOPT:')){const opt=line.slice(11),eq=opt.indexOf('=');if(meta&&eq>0){const key=opt.slice(0,eq).trim().toLowerCase(),value=opt.slice(eq+1).trim();if(key==='http-referrer'||key==='http-referer')meta.referrer=value;else if(key==='http-user-agent')meta.userAgent=value;}continue;}
  if(line.startsWith('#EXTGRP:')){pendingGroup=line.slice(8).trim()||pendingGroup;if(meta&&!meta.group)meta.group=pendingGroup;continue}
