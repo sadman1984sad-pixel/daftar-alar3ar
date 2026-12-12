@@ -210,7 +210,7 @@ const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="393"'), 'application version matches current v391');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
-assert.ok(html.includes('sharaf-section-loader-v250.js?v=392'), 'section loader URL is cache-busted for v360');
+assert.ok(html.includes('sharaf-section-loader-v250.js?v=393'), 'section loader URL is cache-busted for v360');
 assert.ok(serviceWorker.includes('sharaf-platform-v393-1'), 'Service Worker cache matches current v391');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
@@ -303,7 +303,7 @@ console.log('Sharaf v390 TV identity and match-only stream-link regressions pass
 const tvRefCss392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.css'), 'utf8');
 const tvRefJs392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.js'), 'utf8');
 assert.ok(loader.includes('sharaf-tv-reference-v392.css?v=393') && loader.includes('sharaf-tv-reference-v392.js?v=393'), 'v392 reference layout assets are loaded after the TV player');
-assert.ok(tvRefCss392.includes('.stv391-actions') && tvRefCss391.includes('.stv391-directory') && tvRefCss391.includes('direction:ltr'), 'v392 corrects phone layout, action toolbar and left-satellite/right-channel split');
+assert.ok(tvRefCss392.includes('.stv391-actions') && tvRefCss392.includes('.stv391-directory') && tvRefCss392.includes('direction:ltr'), 'v392 corrects phone layout, action toolbar and left-satellite/right-channel split');
 assert.ok(tvRefJs392.includes('إضافة قائمة M3U') && tvRefJs392.includes('إضافة اشتراك IPTV') && tvRefJs392.includes("makeAction('☆','المفضلة'"), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
 assert.ok(html.includes('name="application-version" content="393"') && serviceWorker.includes('sharaf-platform-v393-1'), 'application and service worker caches are v392');
 console.log('Sharaf v392 reference layout assertions passed.');
