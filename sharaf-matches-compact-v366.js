@@ -9,7 +9,7 @@ const style=document.createElement('style');style.id='sharafMatchesCompactV366';
 #matches .match-card .match-compact-head .match-versus{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);gap:5px}
 #matches .match-card .match-compact-head .team-profile-trigger{min-height:0!important;padding:3px!important;gap:2px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #matches .match-card .match-compact-head .team-profile-trigger small{display:none!important}
-#matches .match-card .match-compact-head .team-crest{width:27px!important;height:27px!important}
+#matches .match-card .match-compact-head .team-country{display:block!important;order:-2!important;font-size:20px!important;line-height:1.15!important;min-height:22px!important}\n#matches .match-card .match-compact-head .team-country-name{display:block!important;order:-1!important;font-size:9px!important;line-height:1.1!important;color:#c8e4d4!important}\n#matches .match-card .match-compact-head .team-crest{width:27px!important;height:27px!important}
 
 #matches .match-card .match-compact-head .team-profile{display:none!important}
 #matches .match-card .match-compact-head .team-profile-trigger strong{font-size:11px!important;line-height:1.25}
