@@ -10,6 +10,7 @@ const debtSource = fs.readFileSync(path.join(root, 'sharaf-debts-v325.js'), 'utf
 const readerFixSource = fs.readFileSync(path.join(root, 'sharaf-debt-search-fix-v321.js'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
 const tvSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
+const loader = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 const syrianFreeTvSource = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js'), 'utf8');
 const referenceContentV375 = fs.readFileSync(path.join(root, 'sharaf-reference-content-v375.js'), 'utf8');
 const displayCleaner = fs.readFileSync(path.join(root, 'sharaf-display-clean-v326.js'), 'utf8');
