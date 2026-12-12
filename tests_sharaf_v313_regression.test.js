@@ -232,9 +232,8 @@ assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380') && html.includes('
 assert.ok(compact369.includes('match-open-details') && compact369.includes('match-compact-details'), 'compact consecutive match rows retain expandable details');
 console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
 
-assert.ok(league369.includes("</a>';"), 'Syrian League fallback HTML string is terminated');
-
-assert.ok(!league369.includes("\n  }\n  }\n  function buildMatchPanel"), 'Syrian League fallback has balanced function closure before match panel');
+assert.ok(league369.includes("panel.innerHTML='<h3") && league369.includes('جدول الترتيب') && league369.includes('الهدافون'), 'native Syrian League panel contains the in-app standings and scorers tabs');
+assert.ok(league369.includes('function boot(){init();') && league369.includes('MutationObserver(init)'), 'native Syrian League module has a balanced lazy-mount bootstrap');
 
 
 // v371 mobile match list, Syrian League and TV shortcuts.
