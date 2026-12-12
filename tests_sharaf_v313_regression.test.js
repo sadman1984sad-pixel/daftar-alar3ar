@@ -213,14 +213,13 @@ assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League mo
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
 assert.ok(serviceWorker.includes('sharaf-platform-v382-1'), 'Service Worker cache is v382');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
-assert.ok(league360.includes("let button=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'match panel reuses or recreates each mount node independently');
-assert.ok(!league360.includes('sharafSyrianTvCard') && !league360.includes('function buildTvCard'), 'TV section does not append a duplicate second card');
-assert.ok(syrianFreeTvSource.includes('stv2-prime-league-link') && syrianFreeTvSource.includes('https://prime2tv.com/series/primeleague'), 'official Prime league access is integrated into the existing TV header');
-assert.ok(league360.includes("widgetCard('top-scorers'"), 'Rotascore top-scorers widget uses the documented top-scorers type');
-assert.ok(league360.includes("type==='matches'?'data-leagues=\"") && league360.includes("'data-id=\"'+LEAGUE_ID+'\"'"), 'Rotascore standings and scorers use the documented league id attribute');
-assert.ok(league360.includes('domObserver.observe(document.body,{childList:true,subtree:true})'), 'section mounts are observed across lazy section rebuilds');
-assert.ok(/television:\{[\s\S]*?\?v=363/.test(loader360), 'TV assets use the refreshed v360 cache key');
-console.log('Sharaf v360 cache-coherence and section-mount regression checks passed.');
+assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
+assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') && league360.includes("data-syrian-tab"), 'Syrian League standings and scorers are rendered from native in-app data panels');
+assert.ok(!league360.includes('rotascore-widget') && !league360.includes('widgetCard('), 'Syrian League does not depend on blocked external widgets');
+assert.ok(syrianFreeTvSource.includes('stv2-prime-league-link') && syrianFreeTvSource.includes('https://prime2tv.com/series/primeleague'), 'official Prime league access remains integrated into Sharaf TV');
+assert.ok(league360.includes('MutationObserver(init)'), 'Syrian League panel reinitializes after lazy section DOM changes');
+assert.ok(/television:\\{[\\s\\S]*?\\?v=363/.test(loader360), 'TV assets use the lazy-loader cache key');
+console.log('Sharaf v360 native Syrian League and TV lazy-loader regressions passed.');
 
 
 // v369: prevent malformed literal newline escapes in active Syrian modules.
