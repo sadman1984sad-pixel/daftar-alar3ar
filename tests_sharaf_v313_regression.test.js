@@ -300,10 +300,11 @@ console.log('Sharaf v390 TV identity and match-only stream-link regressions pass
 
 
 // v391: approved studio reference layout and direct IPTV/M3U entry points.
-const tvRefCss394 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v394.css'), 'utf8');
-const tvRefJs392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-reference-v394.css?v=394') && loader.includes('sharaf-tv-reference-v392.js?v=394'), 'v394 phone layout assets are loaded after the TV player');
-assert.ok(tvRefCss394.includes('.stv391-actions') && tvRefCss394.includes('.stv391-directory') && tvRefCss394.includes('zoom:1!important') && tvRefCss394.includes('flex-direction:column!important'), 'v394 keeps the native phone width, stacks satellite and channel sections, and removes zoom scaling');
-assert.ok(tvRefJs392.includes('إضافة قائمة M3U') && tvRefJs392.includes('إضافة اشتراك IPTV') && tvRefJs392.includes("makeAction('☆','المفضلة'"), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
-assert.ok(html.includes('name="application-version" content="394"') && serviceWorker.includes('sharaf-platform-v394-1'), 'application and service worker caches are v394');
-console.log('Sharaf v392 reference layout assertions passed.');
+const tvRefCss395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.css'), 'utf8');
+const tvRefJs395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.js'), 'utf8');
+assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=395') && loader.includes('sharaf-tv-reference-v395.js?v=395'), 'v395 phone layout assets are loaded after the TV player');
+assert.ok(tvRefCss395.includes('.stv391-actions') && tvRefCss395.includes('.stv391-directory') && tvRefCss395.includes('zoom:1!important') && tvRefCss395.includes('.stv2-redesign>.stv2-group-chips{order:0!important') && tvRefCss395.includes('.stv2-sat-grid{display:flex!important;flex-direction:row!important'), 'v395 places filters and categories above a horizontal satellite selector and single-column channel list');
+assert.ok(tvRefJs395.includes('إضافة قائمة M3U') && tvRefJs395.includes('إضافة اشتراك IPTV') && tvRefJs395.includes("makeAction('☆','المفضلة'"), 'v395 exposes favorites, M3U and IPTV actions with compact player controls');
+assert.ok(tvjs.includes('embeddedTitle') && tvjs.includes('embeddedGroup'), 'M3U parser strips embedded title/category prefixes from channel names');
+assert.ok(html.includes('name="application-version" content="395"') && serviceWorker.includes('sharaf-platform-v395-1'), 'application and service worker caches are v395');
+console.log('Sharaf v395 reference layout assertions passed.');
