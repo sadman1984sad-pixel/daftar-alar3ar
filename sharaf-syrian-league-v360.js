@@ -43,8 +43,8 @@
  `;
  if(!document.getElementById(style.id))document.head.appendChild(style);
  function widgetCard(type,title,description){
-  const leagueAttribute=type==='matches'?'data-leagues="'+LEAGUE_ID+'"':'data-id="'+LEAGUE_ID+'"';
-  return '<section class="sharaf-syrian-widget-card"><h4>'+safe(title)+'</h4><p class="sharaf-syrian-meta">'+safe(description)+'</p><div class="rotascore-widget" data-type="'+safe(type)+'" '+leagueAttribute+' data-locale="ar" data-theme="dark"><noscript><a href="'+ROTASCORE_URL+'">الدوري السوري الممتاز · Rotascore</a></noscript></div><p class="rotascore-credit"><a href="https://www.rotascore.com/ar" target="_blank" rel="noopener noreferrer">Rotascore</a></p></section>';
+  const leagueAttribute='';
+  return '<section class="sharaf-syrian-widget-card"><h4>'+safe(title)+'</h4><p class="sharaf-syrian-meta">'+safe(description)+'</p><p class="sharaf-syrian-widget-fallback">مصدر البيانات الحالي يمنع عرض محتواه داخل التطبيق. لن نعرض إطاراً فارغاً أو أرقاماً غير مؤكدة.</p></section>';
  }
  function loadWidgets(){
   if(widgetPromise)return widgetPromise;
@@ -84,7 +84,7 @@
   let panel=document.getElementById('sharafSyrianLeaguePanel');
   if(!panel){
    panel=document.createElement('section');panel.id='sharafSyrianLeaguePanel';panel.className='sharaf-syrian-panel';panel.setAttribute('aria-label','الدوري السوري الممتاز');
-   panel.innerHTML='<div class="sharaf-syrian-head"><h3>الدوري السوري الممتاز</h3><span class="sharaf-syrian-meta">موسم 2026 / 2027 · دوري برايم للمحترفين</span></div><p class="sharaf-syrian-meta">نتائج ومواعيد وترتيب وهدافو الدوري من ودجات Rotascore المحدثة. قد تختلف التغطية التفصيلية بحسب ما يتيحه مزود البيانات.</p><div class="sharaf-syrian-widgets">'+widgetCard('matches','المباريات والنتائج','المواعيد والنتائج وحالة المباريات')+widgetCard('standings','جدول الترتيب','النقاط والمباريات وفارق الأهداف')+widgetCard('scorers','الهدافون والإحصائيات','الهدافون وصناع الأهداف والبطاقات')+'</div><p class="sharaf-syrian-status" id="sharafSyrianWidgetStatus" role="status">اضغط على الدوري السوري لتحميل بيانات البطولة. يتطلب تحديث البيانات اتصالاً بالإنترنت.</p><p class="sharaf-syrian-status">التفاصيل والإحصائيات تعرض داخل المنصة عند توفرها من مزود البيانات.</p>';
+   panel.innerHTML='<div class="sharaf-syrian-head"><h3>الدوري السوري الممتاز</h3><span class="sharaf-syrian-meta">موسم 2026 / 2027 · دوري برايم للمحترفين</span></div><p class="sharaf-syrian-meta">نتائج ومواعيد وترتيب وهدافو الدوري السوري — عرض داخلي عند توفر مصدر بيانات موثوق.</p><div class="sharaf-syrian-widgets">'+widgetCard('matches','المباريات والنتائج','المواعيد والنتائج وحالة المباريات')+widgetCard('standings','جدول الترتيب','النقاط والمباريات وفارق الأهداف')+widgetCard('scorers','الهدافون والإحصائيات','الهدافون وصناع الأهداف والبطاقات')+'</div><p class="sharaf-syrian-status" id="sharafSyrianWidgetStatus" role="status">عرض البيانات الداخلية متوقف مؤقتاً لأن مزود Rotascore يرفض الاتصال من داخل التطبيق.</p><p class="sharaf-syrian-status">التفاصيل والإحصائيات تعرض داخل المنصة عند توفرها من مزود البيانات.</p>';
   }
   if(panel.previousElementSibling!==filters)filters.insertAdjacentElement('afterend',panel);
   const dateRow=section.querySelector('#matchDate')?.closest('.row'),quickDays=document.getElementById('matchQuickDays'),reminders=section.querySelector('.match-reminder-settings'),status=document.getElementById('matchStatus'),list=document.getElementById('matchList');
@@ -96,8 +96,8 @@
    if(!active)return;
    filters.querySelectorAll('[data-league]').forEach(x=>x.classList.remove('active'));
    const note=document.getElementById('sharafSyrianWidgetStatus');
-   if(note)note.textContent='جارٍ تحميل المباريات والترتيب والهدافين من مزود البيانات…';
-   try{await loadWidgets();if(note)note.textContent='تم تحميل مكتبة مزود البيانات. نتحقق من ظهور المحتوى داخل البطاقات…';setTimeout(()=>{const cards=[...document.querySelectorAll('#sharafSyrianLeaguePanel .sharaf-syrian-widget-card')];const visible=cards.some(card=>{const w=card.querySelector('.rotascore-widget');return w&&(w.querySelector('iframe,table,[class*=match],[class*=event]')||w.textContent.trim().length>30)});if(!visible){showWidgetFallback('لم يُرجع مزود البيانات محتوى قابلاً للعرض داخل التطبيق');if(note)note.textContent='تعذر عرض بيانات الدوري داخل التطبيق حالياً. لا نعرض أرقاماً غير مؤكدة.';}},12000);}
+   if(note)note.textContent='تم إيقاف إطار Rotascore المحجوب. نجهز عرضاً داخلياً بمصدر بيانات قابل للوصول.';
+   try{await loadWidgets();if(note)note.textContent='لم يتم تحميل جدول أو هدافين. أزلنا الإطار المحجوب حتى لا يحجب بقية الصفحة.';setTimeout(()=>{const cards=[...document.querySelectorAll('#sharafSyrianLeaguePanel .sharaf-syrian-widget-card')];const visible=cards.some(card=>{const w=card.querySelector('.rotascore-widget');return w&&(w.querySelector('iframe,table,[class*=match],[class*=event]')||w.textContent.trim().length>30)});if(!visible){showWidgetFallback('لم يُرجع مزود البيانات محتوى قابلاً للعرض داخل التطبيق');if(note)note.textContent='تعذر عرض بيانات الدوري داخل التطبيق حالياً. لا نعرض أرقاماً غير مؤكدة.';}},12000);}
    catch(error){showWidgetFallback(error?.message||'تعذر تحميل البيانات');if(note)note.textContent=(error?.message||'تعذر تحميل البيانات')+' لا توجد بيانات قابلة للعرض الآن داخل المنصة.';}
   };
   if(active){panel.classList.add('is-active');button.classList.add('active');button.setAttribute('aria-pressed','true');}
