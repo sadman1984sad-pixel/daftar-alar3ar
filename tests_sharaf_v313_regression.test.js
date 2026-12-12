@@ -209,7 +209,7 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="382"'), 'application version is v382');
-assert.ok(html.includes('sharaf-syrian-league-v360.js?v=371'), 'Syrian League module uses v369 cache key');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=363'), 'section loader URL is cache-busted for v360');
 assert.ok(serviceWorker.includes('sharaf-platform-v382-1'), 'Service Worker cache is v382');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
@@ -229,7 +229,7 @@ const freeTv369 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v365.js
 const compact369 = fs.readFileSync(path.join(root, 'sharaf-matches-compact-v366.js'), 'utf8');
 assert.ok(!league369.includes(';\\n const'), 'Syrian League declarations contain real line breaks');
 assert.ok(!freeTv369.includes(';\\n const'), 'Syrian TV declarations contain real line breaks');
-assert.ok(html.includes('sharaf-syrian-league-v360.js?v=371') && html.includes('sharaf-syrian-free-tv-v365.js?v=371') && html.includes('sharaf-matches-compact-v366.js?v=371'), 'all repaired section scripts use the v369 cache key');
+assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380') && html.includes('sharaf-syrian-free-tv-v365.js?v=376') && html.includes('sharaf-matches-compact-v366.js?v=378'), 'all repaired section scripts use their current cache keys');
 assert.ok(compact369.includes('match-open-details') && compact369.includes('match-compact-details'), 'compact consecutive match rows retain expandable details');
 console.log('Sharaf v369 Syrian modules syntax/cache regressions passed.');
 
@@ -257,10 +257,10 @@ console.log('Sharaf v371 inline-script regression passed.');
 
 // v373 in-app Syrian League tabs, restored flags and cache-coherence regressions.
 const mobile373 = fs.readFileSync(path.join(root, 'sharaf-mobile-v373.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="375"'), 'application version is v375');
+assert.ok(html.includes('name="application-version" content="382"'), 'application version is v382');
 assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 league module remains loaded');
 assert.ok(html.includes('sharaf-reference-content-v375.js?v=375') && referenceContentV375.includes("getElementById('religionKnowledgeLibrary')"), 'v375 knowledge content is loaded from its external module');
-assert.ok(serviceWorker.includes('sharaf-platform-v375-1'), 'Service Worker cache is v375');
+assert.ok(serviceWorker.includes('sharaf-platform-v382-1'), 'Service Worker cache is v382');
 assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('dataset.widgetTab'), 'mobile view displays league widgets in-app with internal tabs');
 assert.ok(mobile373.includes('المباريات والنتائج') && mobile373.includes('جدول الترتيب') && mobile373.includes('الهدافون والإحصائيات') && mobile373.includes('show(type)'), 'mobile tabs switch league widgets inside the app without external navigation');
 assert.ok(html.includes('function teamCountry(team,leagueId)') && html.includes('Syria|Syrian') && html.includes('Saudi Arabia|Saudi') && html.includes('Morocco|Moroccan'), 'team country mapping includes regional and international competitions');
