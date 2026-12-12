@@ -2,31 +2,31 @@
 (()=>{'use strict';
 const root=document.getElementById('sharafTelevisionMount');if(!root)return;
 const $=s=>root.querySelector(s);
-function makeAction(icon,label,key,primary=false){const b=document.createElement('button');b.type='button';b.className='stv392-action'+(primary?' primary':'');b.dataset.sourceAction=key;b.innerHTML='<span class="ico">'+icon+'</span><span>'+label+'</span>';return b}
+function makeAction(icon,label,key,primary=false){const b=document.createElement('button');b.type='button';b.className='stv391-action'+(primary?' primary':'');b.dataset.sourceAction=key;b.innerHTML='<span class="ico">'+icon+'</span><span>'+label+'</span>';return b}
 function removeSyrianPromo(){
  root.querySelectorAll('a,section,article,div').forEach(el=>{
-  if(el.dataset.stv392PromoRemoved==='1'||el.closest('.stv2-redesign')==null)return;
+  if(el.dataset.stv391PromoRemoved==='1'||el.closest('.stv2-redesign')==null)return;
   const t=(el.innerText||'').trim();
-  if(t.length<180&&(/مصادر مشاهدة الدوري السوري/.test(t)||(/قناة أنا سوريا/.test(t)&&/دوري برايم/.test(t)))){el.dataset.stv392PromoRemoved='1';el.remove();}
+  if(t.length<180&&(/مصادر مشاهدة الدوري السوري/.test(t)||(/قناة أنا سوريا/.test(t)&&/دوري برايم/.test(t)))){el.dataset.stv391PromoRemoved='1';el.remove();}
  });
  root.querySelectorAll('a[href*="prime2tv.com"],.stv2-prime-league-link').forEach(a=>a.remove());
 }
 function arrange(){
- const app=$('.stv2-redesign');if(!app||app.dataset.stv392Ready==='1')return false;
+ const app=$('.stv2-redesign');if(!app||app.dataset.stv391Ready==='1')return false;
  const header=$('.stv2-header'),player=$('.stv2-player-card'),sourcePanel=$('#stv2-source-panel'),sourceBox=$('.stv2-source-box'),status=$('#stv2-status'),tabs=$('.stv2-tabs'),sat=$('.stv2-satellites'),area=$('.stv2-channel-area'),manage=$('.stv2-manage'),footer=$('.stv2-footer');
  if(!header||!player||!sat||!area)return false;
- app.dataset.stv392Ready='1';
+ app.dataset.stv391Ready='1';
  const title=header.querySelector('h2');if(title)title.textContent='تلفزيون شرف';
  const desc=header.querySelector('p');if(desc)desc.textContent='قنوات عالمية وعربية مباشرة';
  const eyebrow=header.querySelector('.stv2-eyebrow');if(eyebrow)eyebrow.textContent='SHARAF TV · LIVE BROADCAST';
  const live=header.querySelector('.stv2-header-live');if(live)live.innerHTML='<i></i> دليل القنوات والبث المباشر';
- const tools=document.createElement('div');tools.className='stv392-actions';
+ const tools=document.createElement('div');tools.className='stv391-actions';
  tools.append(makeAction('☆','المفضلة','favorites'));
  tools.append(makeAction('▱','إدارة المصادر','manage'));
  tools.append(makeAction('▣','إضافة قائمة M3U','m3u'));
  tools.append(makeAction('▣+','إضافة اشتراك IPTV','xtream',true));
- const directory=document.createElement('div');directory.className='stv392-directory';
- const brand=document.createElement('div');brand.className='stv392-brandline';brand.textContent='SHARAF TV  ·  قنواتك بين يديك';
+ const directory=document.createElement('div');directory.className='stv391-directory';
+ const brand=document.createElement('div');brand.className='stv391-brandline';brand.textContent='SHARAF TV  ·  قنواتك بين يديك';
  app.replaceChildren(header,player,tools);
  if(filterRow)app.append(filterRow);
  if(groupChips)app.append(groupChips);
