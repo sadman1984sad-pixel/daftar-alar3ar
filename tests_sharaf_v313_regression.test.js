@@ -208,10 +208,10 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="394"'), 'application version matches current v391');
+assert.ok(html.includes('name="application-version" content="395"'), 'application version matches current v391');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=394'), 'section loader URL is cache-busted for v360');
-assert.ok(serviceWorker.includes('sharaf-platform-v394-1'), 'Service Worker cache matches current v391');
+assert.ok(serviceWorker.includes('sharaf-platform-v395-1'), 'Service Worker cache matches current v391');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
 assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') && league360.includes("data-syrian-tab"), 'Syrian League standings and scorers are rendered from native in-app data panels');
@@ -300,10 +300,11 @@ console.log('Sharaf v390 TV identity and match-only stream-link regressions pass
 
 
 // v391: approved studio reference layout and direct IPTV/M3U entry points.
-const tvRefCss394 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v394.css'), 'utf8');
-const tvRefJs392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-reference-v394.css?v=394') && loader.includes('sharaf-tv-reference-v392.js?v=394'), 'v394 phone layout assets are loaded after the TV player');
-assert.ok(tvRefCss394.includes('.stv391-actions') && tvRefCss394.includes('.stv391-directory') && tvRefCss394.includes('zoom:1!important') && tvRefCss394.includes('flex-direction:column!important'), 'v394 keeps the native phone width, stacks satellite and channel sections, and removes zoom scaling');
-assert.ok(tvRefJs392.includes('إضافة قائمة M3U') && tvRefJs392.includes('إضافة اشتراك IPTV') && tvRefJs392.includes("makeAction('☆','المفضلة'"), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
+const tvRefCss395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.css'), 'utf8');
+const tvRefJs395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.js'), 'utf8');
+assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=395') && loader.includes('sharaf-tv-reference-v395.js?v=395'), 'v394 phone layout assets are loaded after the TV player');
+assert.ok(tvRefCss395.includes('.stv391-actions') && tvRefCss395.includes('.stv395-directory') && tvRefCss395.includes('zoom:1!important') && tvRefCss395.includes('overflow-x:hidden!important'), 'v394 keeps the native phone width, stacks satellite and channel sections, and removes zoom scaling');
+assert.ok(tvRefJs395.includes('إضافة قائمة M3U') && tvRefJs395.includes('إضافة اشتراك IPTV') && tvRefJs395.includes("action('☆','المفضلة'") && tvRefJs395.includes('filters:\'above-channel-directory\''), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
 assert.ok(html.includes('name="application-version" content="394"') && serviceWorker.includes('sharaf-platform-v394-1'), 'application and service worker caches are v394');
-console.log('Sharaf v392 reference layout assertions passed.');
+assert.ok(tv.includes("if(ch===','&&!quote){comma=i;break}"), 'M3U parser ignores commas inside quoted EXTINF attributes');
+console.log('Sharaf v395 TV order and M3U parser assertions passed.');
