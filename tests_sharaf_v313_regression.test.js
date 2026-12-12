@@ -279,3 +279,11 @@ assert.ok(tvSource.includes('advanced>=0.25') && tvSource.includes('استمرا
 assert.ok(html.includes('name="application-version" content="383"'), 'application version is v383');
 assert.ok(serviceWorker.includes('sharaf-platform-v383-1'), 'Service Worker cache is v383');
 console.log('Sharaf v383 simplified TV layout and verified playback regressions passed.');
+
+const tvSingleLayout = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
+const tvLoaderCurrent = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
+assert.ok(tvSingleLayout.indexOf('stv2-player-card') < tvSingleLayout.indexOf('stv2-source-box'), 'TV player is rendered before source actions in the original shell');
+assert.ok(tvSingleLayout.includes('stv2-simple-source') && tvSingleLayout.includes('القنوات'), 'compact source actions and tab labels are rendered directly');
+assert.ok(!tvLoaderCurrent.includes('sharaf-tv-simple-v383.js?v=') && !tvLoaderCurrent.includes('sharaf-tv-adaptive-layout-v332.js?v='), 'observer-based post-render layout scripts are not loaded');
+assert.ok(tvLoaderCurrent.includes('sharaf-tv-dramalive-v233.js?v=388'), 'TV shell renderer is loaded from the current cache-busted asset');
+console.log('Sharaf TV single-render layout regression checks passed.');
