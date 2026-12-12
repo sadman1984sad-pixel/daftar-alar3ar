@@ -306,5 +306,5 @@ assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=395') && loader.includ
 assert.ok(tvRefCss395.includes('.stv391-actions') && tvRefCss395.includes('.stv395-directory') && tvRefCss395.includes('zoom:1!important') && tvRefCss395.includes('overflow-x:hidden!important'), 'v394 keeps the native phone width, stacks satellite and channel sections, and removes zoom scaling');
 assert.ok(tvRefJs395.includes('إضافة قائمة M3U') && tvRefJs395.includes('إضافة اشتراك IPTV') && tvRefJs395.includes("action('☆','المفضلة'") && tvRefJs395.includes('filters:\'above-channel-directory\''), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
 assert.ok(html.includes('name="application-version" content="394"') && serviceWorker.includes('sharaf-platform-v394-1'), 'application and service worker caches are v394');
-assert.ok(tv.includes("if(ch===','&&!quote){comma=i;break}"), 'M3U parser ignores commas inside quoted EXTINF attributes');
+assert.ok(tvSource.includes("if(ch===','&&!quote){comma=i;break}"), 'M3U parser ignores commas inside quoted EXTINF attributes');
 console.log('Sharaf v395 TV order and M3U parser assertions passed.');
