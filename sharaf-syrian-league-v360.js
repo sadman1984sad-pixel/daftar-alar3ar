@@ -23,7 +23,7 @@
  #matches .sharaf-syrian-head h3{margin:0;color:#b8f27b;font-size:clamp(18px,4.5vw,24px)}
  #matches .sharaf-syrian-meta{font-size:12px;color:#b7d5c5;line-height:1.8}
  #matches .sharaf-syrian-widgets{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
- #matches .sharaf-syrian-widget-card{min-width:0;padding:12px;border:1px solid #286b4b;border-radius:14px;background:#0b241b}
+ #matches .sharaf-syrian-widget-card{min-width:0;padding:12px;border:1px solid #286b4b;border-radius:14px;background:#0b241b}\n #matches .sharaf-syrian-widget-card.is-unavailable .rotascore-widget{display:none!important}\n #matches .sharaf-syrian-widget-card.is-unavailable .sharaf-syrian-widget-fallback{margin:8px 0;padding:9px;border:1px dashed #648b75;border-radius:9px;font-size:12px;line-height:1.7;color:#d9eadf}
  #matches .sharaf-syrian-widget-card h4{margin:0 0 9px;color:#d8ff9d;font-size:16px}
  #matches .sharaf-syrian-widget-card .rotascore-widget{min-height:0;min-width:0;width:100%;overflow:hidden}
  #matches .sharaf-syrian-widget-card .rotascore-widget{position:relative;display:block;max-width:100%;overflow:auto!important;overscroll-behavior:contain;isolation:isolate}
@@ -50,7 +50,7 @@
   if(widgetPromise)return widgetPromise;
   widgetPromise=new Promise((resolve,reject)=>{
    const finish=(ok,error)=>{clearTimeout(timer);if(ok)resolve();else{widgetPromise=null;reject(error||new Error('تعذر تحميل مزود الإحصائيات'));}};
-   const timer=setTimeout(()=>finish(false,new Error('انتهت مهلة تحميل بيانات الدوري السوري من Rotascore. لا توجد بيانات مؤكدة لعرضها حالياً.')),10000);
+   const timer=setTimeout(()=>finish(false,new Error('استغرق تحميل بيانات الدوري السوري وقتاً أطول من المتوقع.')),20000);
    const existing=document.querySelector('script[data-sharaf-rotascore="1"]');
    if(existing){
     if(existing.dataset.loaded==='1'){finish(true);return;}
@@ -97,8 +97,8 @@
    filters.querySelectorAll('[data-league]').forEach(x=>x.classList.remove('active'));
    const note=document.getElementById('sharafSyrianWidgetStatus');
    if(note)note.textContent='جارٍ تحميل المباريات والترتيب والهدافين من مزود البيانات…';
-   try{await loadWidgets();if(note)note.textContent='تم تحميل مكتبة مزود البيانات. نتحقق من ظهور المحتوى داخل البطاقات…';setTimeout(()=>{const cards=[...document.querySelectorAll('#sharafSyrianLeaguePanel .sharaf-syrian-widget-card')];const visible=cards.some(card=>{const w=card.querySelector('.rotascore-widget');return w&&(w.querySelector('iframe,table,[class*=match],[class*=event]')||w.textContent.trim().length>30)});if(!visible){showWidgetFallback('لم يُرجع مزود البيانات محتوى قابلاً للعرض داخل التطبيق');if(note)note.textContent='تعذر عرض بيانات الدوري داخل التطبيق حالياً. يمكنك مراجعة المصدر الرسمي من الرابط أدناه.';}},12000);}
-   catch(error){showWidgetFallback(error?.message||'تعذر تحميل البيانات');if(note)note.textContent=(error?.message||'تعذر تحميل البيانات')+' يمكنك مراجعة المصدر الرسمي من الرابط أدناه.';}
+   try{await loadWidgets();if(note)note.textContent='تم تحميل مكتبة مزود البيانات. نتحقق من ظهور المحتوى داخل البطاقات…';setTimeout(()=>{const cards=[...document.querySelectorAll('#sharafSyrianLeaguePanel .sharaf-syrian-widget-card')];const visible=cards.some(card=>{const w=card.querySelector('.rotascore-widget');return w&&(w.querySelector('iframe,table,[class*=match],[class*=event]')||w.textContent.trim().length>30)});if(!visible){showWidgetFallback('لم يُرجع مزود البيانات محتوى قابلاً للعرض داخل التطبيق');if(note)note.textContent='تعذر عرض بيانات الدوري داخل التطبيق حالياً. لا نعرض أرقاماً غير مؤكدة.';}},12000);}
+   catch(error){showWidgetFallback(error?.message||'تعذر تحميل البيانات');if(note)note.textContent=(error?.message||'تعذر تحميل البيانات')+' لا توجد بيانات قابلة للعرض الآن داخل المنصة.';}
   };
   if(active){panel.classList.add('is-active');button.classList.add('active');button.setAttribute('aria-pressed','true');}
   if(button.dataset.sharafBound!=='1'){button.addEventListener('click',selectSyrian);button.dataset.sharafBound='1';}
