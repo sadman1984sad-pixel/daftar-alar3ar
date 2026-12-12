@@ -1,5 +1,10 @@
 name: Refresh Sharaf TV verified M3U
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_sharaf_tv_catalog.py"
+      - ".github/workflows/sharaf-tv-daily.yml"
   schedule:
     - cron: "20 2 * * *"
   workflow_dispatch:
