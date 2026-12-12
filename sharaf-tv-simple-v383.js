@@ -1,4 +1,4 @@
-/* Sharaf TV v383 — one-screen, low-clutter mobile layout. Keeps all existing player and playlist logic. */
+/* Sharaf TV v385 — one-screen, low-clutter mobile layout. Keeps all existing player and playlist logic. */
 (()=>{'use strict';
 const root=document.getElementById('sharafTelevisionMount');
 if(!root)return;
@@ -9,7 +9,7 @@ const install=()=>{
  const sats=app?.querySelector('.stv2-satellites'),channels=app?.querySelector('.stv2-channel-area');
  const manage=app?.querySelector('.stv2-manage'),footer=app?.querySelector('.stv2-footer');
  if(!app||!header||!player||!source||!tabs||!sats||!channels)return false;
- if(app.dataset.simpleTvV383==='1')return true;
+ if(app.dataset.simpleTvV385==='1')return true;
  app.dataset.simpleTvV383='1';
  // Put the screen first, followed by the only source action and channel browsing.
  header.insertAdjacentElement('afterend',player);
@@ -75,9 +75,12 @@ const install=()=>{
  if(manageDesc)manageDesc.textContent='قوائم M3U واشتراكاتك على هذا الجهاز';
  return true;
 };
-if(!install()){
- const observer=new MutationObserver(()=>{if(install())observer.disconnect()});
- observer.observe(root,{childList:true,subtree:true});
- setTimeout(()=>observer.disconnect(),20000);
-}
+// Keep watching the stable mount: the legacy player may rebuild its app shell
+// after initialization. Re-apply the compact layout to each newly-created shell.
+install();
+const observer=new MutationObserver(()=>{
+ const app=root.querySelector('.stv2-app');
+ if(app && app.dataset.simpleTvV383!=='1') install();
+});
+observer.observe(root,{childList:true,subtree:true});
 })();
