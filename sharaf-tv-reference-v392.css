@@ -95,9 +95,53 @@
 #television .stv391-directory .stv2-filter-row,#television .stv391-directory .stv2-group-chips{display:none!important}
 @media(max-width:360px){#television .stv391-directory{grid-template-columns:minmax(88px,.68fr) minmax(0,1.5fr)}#television .stv391-action{min-height:64px;padding:6px 2px}#television .stv391-action .ico{font-size:20px}}
 
-/* v393: keep the complete approved studio composition visible at a smaller, balanced phone scale. */
-@media(max-width:600px){
- #television .stv2-redesign{zoom:.72!important;width:138.89%!important;max-width:none!important}
- #television .stv2-redesign>.stv2-header{min-height:0!important}
- #television .stv2-video-wrap{min-height:0!important}
+
+/* v395: restore the approved visual hierarchy without zooming beyond the phone viewport. */
+#television .stv2-redesign{zoom:1!important;width:100%!important;max-width:100%!important;min-width:0!important;gap:11px!important;padding:4px 0 18px!important;box-sizing:border-box!important}
+#television .stv2-redesign *{box-sizing:border-box}
+#television .stv2-header,#television .stv2-player-card,#television .stv391-actions,
+#television .stv2-filter-row,#television .stv2-group-chips,#television .stv395-directory,
+#television .stv2-manage,#television .stv2-source-box,#television .stv2-footer{width:100%!important;max-width:100%!important;min-width:0!important}
+#television .stv391-actions{direction:ltr;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:1px 0 2px!important}
+#television .stv391-action{min-width:0!important;min-height:68px!important;padding:7px 3px!important;font-size:clamp(9px,2.6vw,12px)!important;white-space:normal!important;line-height:1.25!important}
+#television .stv391-action .ico{font-size:21px!important}
+#television .stv2-redesign>.stv2-filter-row{display:flex!important;order:initial!important;margin:0!important;padding:0!important}
+#television .stv2-filter-row .stv2-search-wrap{display:flex!important;width:100%!important;min-width:0!important}
+#television .stv2-filter-row #stv2-search{width:100%!important;min-width:0!important;min-height:45px!important;font-size:14px!important;border:1px solid #66776b!important;border-radius:14px!important;background:#08120e!important;color:#fff4e4!important}
+#television .stv2-filter-row #stv2-group{display:none!important}
+#television .stv2-redesign>.stv2-group-chips{display:flex!important;order:initial!important;flex-wrap:nowrap!important;gap:7px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 8px!important;scrollbar-width:none!important}
+#television .stv2-group-chips::-webkit-scrollbar{display:none}
+#television .stv2-group-chips button{flex:0 0 auto!important;min-height:34px!important;padding:6px 12px!important;border:1px solid #8a704e!important;border-radius:999px!important;background:#14221b!important;color:#f3e5cf!important;font-size:11px!important}
+#television .stv2-group-chips button.active{background:#075b35!important;border-color:#18df7a!important;color:#c8ffdc!important;box-shadow:0 0 10px #00d97844!important}
+#television .stv395-directory{direction:rtl;display:flex!important;flex-direction:column!important;gap:9px!important;align-items:stretch!important}
+#television .stv395-directory>.stv2-satellites{width:100%!important;margin:0!important;padding:10px!important}
+#television .stv395-directory .stv2-sat-title{margin:0 0 8px!important}
+#television .stv395-directory .stv2-sat-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+#television .stv395-directory .stv2-sat-grid button{min-width:0!important;min-height:42px!important;justify-content:center!important;padding:7px 5px!important;text-align:center!important}
+#television .stv395-directory>.stv2-channel-area{width:100%!important;margin:0!important;padding:10px!important}
+#television .stv395-directory .stv2-channel-list{width:100%!important;max-height:560px!important;overflow-y:auto!important;overflow-x:hidden!important;gap:6px!important}
+#television .stv395-directory .stv2-channel{width:100%!important;min-width:0!important;min-height:62px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:7px 8px!important}
+#television .stv395-directory .stv2-channel-play{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;flex:1!important}
+#television .stv395-directory .stv2-channel-logo{width:38px!important;height:38px!important;flex:0 0 38px!important}
+#television .stv395-directory .stv2-channel-info{display:flex!important;flex-direction:column!important;gap:3px!important;flex:1!important;min-width:0!important;overflow:hidden!important;text-align:right!important}
+#television .stv395-directory .stv2-channel-info strong{display:block!important;width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:12px!important;line-height:1.4!important}
+#television .stv395-directory .stv2-channel-info small{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:10px!important;line-height:1.35!important}
+#television .stv395-directory .stv2-channel-state{font-size:9px!important}
+#television .stv395-directory .stv2-play-icon{flex:0 0 38px!important;width:38px!important;height:38px!important}
+#television .stv2-source-panel[hidden],#television .stv2-country-browser[hidden]{display:none!important}
+#television .stv2-manage{margin-top:3px!important}
+#television .stv2-footer{padding:10px 5px!important;text-align:center!important;line-height:1.6!important}
+@media(min-width:760px){
+ #television .stv395-directory{display:grid!important;grid-template-columns:minmax(190px,.72fr) minmax(0,1.5fr)!important;align-items:start!important}
+ #television .stv395-directory>.stv2-satellites,#television .stv395-directory>.stv2-channel-area{width:100%!important}
+ #television .stv395-directory .stv2-sat-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:360px){
+ #television .stv391-actions{gap:4px!important}
+ #television .stv391-action{min-height:62px!important;font-size:9px!important}
+ #television .stv391-action .ico{font-size:18px!important}
+ #television .stv395-directory>.stv2-channel-area,#television .stv395-directory>.stv2-satellites{padding:7px!important}
+ #television .stv395-directory .stv2-channel{gap:5px!important;padding:5px!important}
+ #television .stv395-directory .stv2-channel-logo{width:32px!important;height:32px!important;flex-basis:32px!important}
+ #television .stv395-directory .stv2-play-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
 }
