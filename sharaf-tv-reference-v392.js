@@ -26,6 +26,9 @@ function arrange(){
  tools.append(makeAction('▣','إضافة قائمة M3U','m3u'));
  tools.append(makeAction('▣+','إضافة اشتراك IPTV','xtream',true));
  const directory=document.createElement('div');directory.className='stv391-directory';
+ const filterRow=$('.stv2-filter-row'),groupChips=$('.stv2-group-chips'),countryToggle=$('#stv2-countries-toggle');
+ const playerTools=player.querySelector('.stv2-player-tools'),playerActions=playerTools?.querySelector('.stv2-player-actions'),playerStatus=playerTools?.querySelector('#stv2-player-status');
+ if(playerTools&&playerActions){const details=document.createElement('details');details.className='stv391-player-settings';const summary=document.createElement('summary');summary.textContent='إعدادات المشغّل';details.append(summary,playerActions);playerTools.replaceChildren(...(playerStatus?[playerStatus]:[]),details)}
  const brand=document.createElement('div');brand.className='stv391-brandline';brand.textContent='SHARAF TV  ·  قنواتك بين يديك';
  app.replaceChildren(header,player,tools);
  if(filterRow)app.append(filterRow);
