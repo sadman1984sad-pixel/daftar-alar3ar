@@ -3,10 +3,6 @@ on:
   schedule:
     - cron: "20 2 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - "scripts/update_sharaf_tv_catalog.py"
-      - ".github/workflows/sharaf-tv-daily.yml"
 permissions:
   contents: write
 concurrency:
