@@ -2869,6 +2869,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <button class="service-tile" data-tab="marketplace"><span class="tile-icon">🏪</span><strong>سوق شرف المحلي</strong></button>
       <button class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
       <button class="service-tile" data-tab="ecosystem"><span class="tile-icon">🌐</span><strong>مركز شرف الموسّع</strong></button>
+      <button class="service-tile" data-tab="sharafworld"><span class="tile-icon">🌍</span><strong>شرف حول العالم</strong><small>اكتشف الدول والمدن والطقس</small></button>
       <button class="service-tile" data-tab="radio"><span class="tile-icon">📻</span><strong>راديو شرف</strong><small>إذاعات العالم · FM</small></button>
     </div></div>
   </section>
@@ -3366,6 +3367,42 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   <p class="sr-status">مصدر محطات الراديو الفضائي عبر الإنترنت: Radio Browser Community. توافر المحطات وجودة البث يعتمدان على مزود كل محطة والبلد والاتصال.</p>
  </div>
 </section>
+
+<section id="sharafworld" class="panel">
+<style>
+#sharafworld .sw-hero{padding:16px;border-radius:16px;background:linear-gradient(135deg,#071c36,#0c4671);border:1px solid #2684b7;color:#fff;text-align:center}
+#sharafworld .sw-globe{font-size:58px}#sharafworld .sw-controls{display:grid;gap:8px;margin-top:12px}
+#sharafworld input,#sharafworld select{width:100%;padding:11px;border-radius:10px;border:1px solid #347da8;background:#06172a;color:#fff}
+#sharafworld .sw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sharafworld .sw-card{padding:13px;margin:11px 0;border:1px solid #1e527b;border-radius:14px;background:linear-gradient(145deg,#0d2c4d,#081d35);color:#eaf6ff}
+#sharafworld .sw-card h3{color:#7de8ff;margin:0 0 10px;font-size:16px}
+#sharafworld .sw-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#sharafworld .sw-facts div,#sharafworld .sw-time{padding:9px;background:#123657;border-radius:9px;min-width:0}
+#sharafworld .sw-facts small,#sharafworld .sw-facts b{display:block}#sharafworld .sw-facts b{font-size:12px;overflow-wrap:anywhere}
+#sharafworld .sw-detail{display:flex;align-items:center;gap:10px}#sharafworld #swFlag{width:52px;height:36px;object-fit:cover}
+#sharafworld iframe{width:100%;height:220px;border:1px solid #28648b;border-radius:10px}
+#sharafworld #swList button{min-width:0;padding:8px;border:1px solid #245b7c;border-radius:9px;background:#103452;color:#fff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+#sharafworld #swList img{width:28px;height:19px;object-fit:cover;vertical-align:middle;margin-left:5px}
+#sharafworld .sw-clockgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#sharafworld .sw-time{text-align:center}#sharafworld .sw-time b,#sharafworld .sw-time strong{display:block}#sharafworld .sw-time strong{color:#8beaff;font-size:15px;margin-top:4px}
+@media(min-width:650px){#sharafworld .sw-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}}
+body[data-theme="light"] #sharafworld .sw-card{background:linear-gradient(145deg,#fff,#e9f5ff);color:#173d5c;border-color:#9ac7e4}
+body[data-theme="light"] #sharafworld .sw-facts div,body[data-theme="light"] #sharafworld .sw-time{background:#e8f4fd;color:#173d5c}
+</style>
+<div id="sharafWorldApp">
+<div class="sw-hero"><div class="sw-globe">🌍</div><h2>شرف حول العالم</h2><p>اكتشف الدول والمدن والثقافات والطقس وتوقيتات العالم.</p>
+<div class="sw-controls"><input id="swSearch" type="search" placeholder="ابحث عن دولة…" aria-label="ابحث عن دولة"><select id="swSelect" aria-label="اختر دولة"><option>جارٍ تحميل الدول…</option></select></div></div>
+<div class="sw-card"><h3>✨ رحلة اليوم</h3><p class="hint">ابدأ رحلتك من دولة تختارها، واكتشف العالم خطوة بخطوة.</p></div>
+<div class="sw-layout"><div>
+<div class="sw-card"><div class="sw-detail"><img id="swFlag" alt="علم الدولة"><h3 id="swName">اختر دولة</h3></div><div id="swFacts">جارٍ تحميل معلومات الدول…</div></div>
+<div class="sw-card"><h3>🗺️ خريطة الدولة</h3><iframe id="swMap" title="خريطة الدولة" loading="lazy"></iframe><a id="swMapLink" target="_blank" rel="noopener">فتح الخريطة كاملة ↗</a></div>
+<div class="sw-card"><h3>🌤️ الطقس في العاصمة</h3><div id="swWeather" class="hint">اختر دولة لعرض الطقس.</div></div></div>
+<div>
+<div class="sw-card"><h3>🕒 التوقيت المحلي</h3><strong id="swClock" style="font-size:28px;color:#8beaff">—</strong><p id="swDate" class="hint"></p><small>المنطقة الزمنية: <span id="swZone">—</span></small></div>
+<div class="sw-card"><h3>🌐 ساعات العالم</h3><div id="swClocks" class="sw-clockgrid"></div></div></div></div>
+<div class="sw-card"><h3>🌎 اكتشف الدول</h3><div id="swList" class="sw-grid"></div></div>
+<p class="hint">بيانات الدول والطقس تعتمد على خدمات عامة عبر الإنترنت وقد تتأخر أو تتعذر. معلومات الطقس تخص العاصمة، ومعلومات الدولة مرجعية وليست بديلاً عن المصادر الرسمية.</p>
+</div></section>
 
 <section id="television" class="panel" aria-label="تلفزيون شرف"><div id="sharafTelevisionMount"></div></section>
 </main>
@@ -6003,6 +6040,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-mobile-v371.js?v=371" defer></script>
 <script src="./sharaf-mobile-v373.js?v=373" defer></script>
 <script src="./sharaf-mobile-v374.js?v=374" defer></script>
+<script src="./sharaf-around-world-v1.js?v=1" defer></script>
 </body>
 </html>
 
