@@ -70,7 +70,7 @@
    card.classList.add('is-unavailable');
    let note=card.querySelector('.sharaf-syrian-widget-fallback');
    if(!note){note=document.createElement('p');note.className='sharaf-syrian-widget-fallback';card.appendChild(note);}
-   note.innerHTML=message+' — لم نعرض أرقاماً أو نتائج غير موثقة.<br><a href=\"'+ROTASCORE_MATCHES_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">المباريات والنتائج</a> · <a href=\"'+ROTASCORE_STANDINGS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">جدول الترتيب</a> · <a href=\"'+ROTASCORE_STATS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">الإحصائيات</a> · <a href=\"'+ROTASCORE_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">صفحة الدوري</a>';
+   note.textContent=message+' — لم نعرض أرقاماً أو نتائج غير موثقة. ستبقى البيانات داخل منصة شرف دون تحويلك إلى موقع خارجي.';
   });
  }
  function buildMatchPanel(){
