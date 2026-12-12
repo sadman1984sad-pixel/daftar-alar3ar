@@ -49,7 +49,7 @@ jobs:
             sharaf-tv-player-v219.js \
             sharaf-tv-player-v224.js \
             sharaf-tv-adaptive-layout-v332.js \
-            sharaf-tv-simple-v393.js \
+            sharaf-tv-simple-v383.js \
             tests_sharaf_v313_regression.test.js
           do
             test -s "$file"
