@@ -5,9 +5,9 @@ if(!root||root.dataset.adaptiveTv333==='1')return;
 root.dataset.adaptiveTv333='1';
 const labelLibrary=()=>{
  const tab=root.querySelector('.stv2-tabs [data-tab="world"]');
- if(tab){if(tab.textContent.trim()!=='🌐 المكتبة العالمية')tab.textContent='🌐 المكتبة العالمية';tab.setAttribute('aria-label','فتح المكتبة العالمية للقنوات');tab.title='مكتبة القنوات العالمية حسب الدولة واللغة والتصنيف';}
+ if(tab){if(tab.textContent.trim()!=='القنوات')tab.textContent='القنوات';tab.setAttribute('aria-label','فتح القنوات العالمية');tab.title='تصفح القنوات العالمية حسب الدولة واللغة والتصنيف';}
  const sat=root.querySelector('.stv2-sat-grid [data-satellite="world"]');
- if(sat){const strong=sat.querySelector('strong');if(strong&&strong.textContent.trim()!=='الدليل العالمي للأقمار')strong.textContent='الدليل العالمي للأقمار';}
+ if(sat){const strong=sat.querySelector('strong');if(strong&&strong.textContent.trim()!=='عالمي')strong.textContent='عالمي';}
 };
 labelLibrary();
 const observer=new MutationObserver(labelLibrary);
