@@ -94,3 +94,10 @@
 #television .stv2-redesign>.stv2-filter-row #stv2-search{min-height:44px!important;font-size:14px!important}
 #television .stv391-directory .stv2-filter-row,#television .stv391-directory .stv2-group-chips{display:none!important}
 @media(max-width:360px){#television .stv391-directory{grid-template-columns:minmax(88px,.68fr) minmax(0,1.5fr)}#television .stv391-action{min-height:64px;padding:6px 2px}#television .stv391-action .ico{font-size:20px}}
+
+/* v393: keep the complete approved studio composition visible at a smaller, balanced phone scale. */
+@media(max-width:600px){
+ #television .stv2-redesign{zoom:.72!important;width:138.89%!important;max-width:none!important}
+ #television .stv2-redesign>.stv2-header{min-height:0!important}
+ #television .stv2-video-wrap{min-height:0!important}
+}
