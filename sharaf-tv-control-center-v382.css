@@ -30,3 +30,13 @@
  #television .stv2-control-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
  #television .stv2-control-actions button{width:100%}
 }
+/* Keep the new control center in the intended visual flow at every orientation. */
+#television .stv2-redesign{grid-template-areas:"header" "control" "player" "source" "status" "tabs" "satellites" "channels" "manage" "footer"}
+#television .stv2-control-center{grid-area:control;min-width:0}
+@media (orientation:landscape) and (min-width:560px) and (max-height:620px){
+ #television .stv2-redesign{grid-template-areas:"header header" "control control" "satellites player" "source player" "tabs tabs" "channels channels" "manage manage" "status status" "footer footer"}
+ #television .stv2-player-card{grid-row:3/5!important}
+}
+@media (orientation:landscape) and (min-width:900px){
+ #television .stv2-redesign{grid-template-areas:"header header header" "control control control" "satellites player source" "tabs tabs tabs" "channels channels manage" "status status status" "footer footer footer"}
+}
