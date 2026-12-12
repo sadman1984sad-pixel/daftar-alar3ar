@@ -303,7 +303,7 @@ console.log('Sharaf v390 TV identity and match-only stream-link regressions pass
 const tvRefCss394 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v394.css'), 'utf8');
 const tvRefJs392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.js'), 'utf8');
 assert.ok(loader.includes('sharaf-tv-reference-v394.css?v=394') && loader.includes('sharaf-tv-reference-v392.js?v=394'), 'v394 phone layout assets are loaded after the TV player');
-assert.ok(tvRefCss392.includes('.stv391-actions') && tvRefCss392.includes('.stv391-directory') && tvRefCss392.includes('direction:ltr'), 'v394 keeps the native phone width, stacks satellite and channel sections, and removes zoom scaling');
+assert.ok(tvRefCss394.includes('.stv391-actions') && tvRefCss394.includes('.stv391-directory') && tvRefCss394.includes('zoom:1!important') && tvRefCss394.includes('flex-direction:column!important'), 'v394 keeps the native phone width, stacks satellite and channel sections, and removes zoom scaling');
 assert.ok(tvRefJs392.includes('إضافة قائمة M3U') && tvRefJs392.includes('إضافة اشتراك IPTV') && tvRefJs392.includes("makeAction('☆','المفضلة'"), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
 assert.ok(html.includes('name="application-version" content="394"') && serviceWorker.includes('sharaf-platform-v394-1'), 'application and service worker caches are v394');
 console.log('Sharaf v392 reference layout assertions passed.');
