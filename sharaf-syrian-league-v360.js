@@ -97,8 +97,8 @@
    filters.querySelectorAll('[data-league]').forEach(x=>x.classList.remove('active'));
    const note=document.getElementById('sharafSyrianWidgetStatus');
    if(note)note.textContent='تم إيقاف إطار Rotascore المحجوب. نجهز عرضاً داخلياً بمصدر بيانات قابل للوصول.';
-   try{await loadWidgets();if(note)note.textContent='لم يتم تحميل جدول أو هدافين. أزلنا الإطار المحجوب حتى لا يحجب بقية الصفحة.';setTimeout(()=>{const cards=[...document.querySelectorAll('#sharafSyrianLeaguePanel .sharaf-syrian-widget-card')];const visible=cards.some(card=>{const w=card.querySelector('.rotascore-widget');return w&&(w.querySelector('iframe,table,[class*=match],[class*=event]')||w.textContent.trim().length>30)});if(!visible){showWidgetFallback('لم يُرجع مزود البيانات محتوى قابلاً للعرض داخل التطبيق');if(note)note.textContent='تعذر عرض بيانات الدوري داخل التطبيق حالياً. لا نعرض أرقاماً غير مؤكدة.';}},12000);}
-   catch(error){showWidgetFallback(error?.message||'تعذر تحميل البيانات');if(note)note.textContent=(error?.message||'تعذر تحميل البيانات')+' لا توجد بيانات قابلة للعرض الآن داخل المنصة.';}
+   showWidgetFallback('مصدر Rotascore يرفض الاتصال داخل التطبيق');
+   if(note)note.textContent='تم إخفاء الإطار المحجوب. جدول الترتيب والهدافون يحتاجان مصدراً بواجهة بيانات قابلة للوصول.';
   };
   if(active){panel.classList.add('is-active');button.classList.add('active');button.setAttribute('aria-pressed','true');}
   if(button.dataset.sharafBound!=='1'){button.addEventListener('click',selectSyrian);button.dataset.sharafBound='1';}
