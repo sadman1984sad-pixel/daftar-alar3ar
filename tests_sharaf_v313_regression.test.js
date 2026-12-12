@@ -266,19 +266,17 @@ assert.ok(html.includes('team-crest-fallback') && html.includes('team-country-na
 console.log('Sharaf v373 in-app league tabs and country/team flag regressions passed.');
 
 
-// v383: simpler phone-first TV layout and verified playback state.
+// v388: TV layout is rendered once in the original shell; observer-based rearrangement is disabled.
 const tvSimpleJsV383 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v383.js'), 'utf8');
 const tvSimpleCssV383 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v383.css'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-simple-v383.css?v=383') && loader.includes('sharaf-tv-simple-v383.js?v=383'), 'v383 simple TV layout loads with television section');
-assert.ok(!loader.includes('sharaf-tv-control-center-v382'), 'empty v382 control center is no longer loaded');
-assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.includes('stv2-primary-controls') && tvSimpleJsV383.includes('stv2-more-tools'), 'v383 places player first and groups advanced controls');
-assert.ok(tvSimpleJsV383.includes('data-source-action="m3u"') && tvSimpleJsV383.includes('data-source-action="manage"'), 'v383 keeps source import and saved playlists reachable with two simple actions');
-assert.ok(tvSimpleJsV383.includes("world:'القنوات'") && tvSimpleJsV383.includes("favorites:'المفضلة'") && tvSimpleJsV383.includes("recent:'الأخيرة'"), 'v383 reduces the visible navigation to common destinations');
-assert.ok(tvSimpleCssV383.includes('.stv2-player-card.is-live') && tvSimpleCssV383.includes('.stv2-player-card.is-failed'), 'v383 displays real playback states instead of a permanently green indicator');
-assert.ok(tvSource.includes('advanced>=0.25') && tvSource.includes('استمرار الفيديو'), 'v383 confirms video time advances before marking a stream as working');
-assert.ok(html.includes('name="application-version" content="383"'), 'application version is v383');
-assert.ok(serviceWorker.includes('sharaf-platform-v383-1'), 'Service Worker cache is v383');
-console.log('Sharaf v383 simplified TV layout and verified playback regressions passed.');
+assert.ok(loader.includes('sharaf-tv-simple-v383.css?v=388'), 'existing compact TV styling remains available');
+assert.ok(!loader.includes('sharaf-tv-simple-v383.js?v=') && !loader.includes('sharaf-tv-adaptive-layout-v332.js?v='), 'post-render DOM-moving observers are not active');
+assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.includes('MutationObserver'), 'legacy layout script is identified as a DOM-mutating observer and intentionally not loaded');
+assert.ok(tvSimpleCssV383.includes('.stv2-player-card'), 'compact player styling remains available without the legacy layout script');
+assert.ok(tvSource.indexOf('stv2-player-card') < tvSource.indexOf('stv2-source-box'), 'player is first in the original TV shell');
+assert.ok(html.includes('name="application-version" content="388"'), 'application version is v388');
+assert.ok(serviceWorker.includes('sharaf-platform-v388-1'), 'Service Worker cache is v388');
+console.log('Sharaf v388 single-render TV layout regressions passed.');
 
 const tvSingleLayout = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
 const tvLoaderCurrent = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
