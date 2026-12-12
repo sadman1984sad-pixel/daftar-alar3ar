@@ -2869,6 +2869,7 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
       <button class="service-tile" data-tab="marketplace"><span class="tile-icon">🏪</span><strong>سوق شرف المحلي</strong></button>
       <button class="service-tile" data-tab="history"><span class="tile-icon">📈</span><strong>سجل الأسعار</strong></button>
       <button class="service-tile" data-tab="ecosystem"><span class="tile-icon">🌐</span><strong>مركز شرف الموسّع</strong></button>
+      <button class="service-tile" data-tab="sharafworld"><span class="tile-icon">🌍</span><strong>شرف حول العالم</strong><small>اكتشف الدول والمدن والطقس</small></button>
       <button class="service-tile" data-tab="radio"><span class="tile-icon">📻</span><strong>راديو شرف</strong><small>إذاعات العالم · FM</small></button>
     </div></div>
   </section>
@@ -3366,6 +3367,8 @@ body[data-theme="light"] #cinema .cinema-player{color:#eaf7ff}
   <p class="sr-status">مصدر محطات الراديو الفضائي عبر الإنترنت: Radio Browser Community. توافر المحطات وجودة البث يعتمدان على مزود كل محطة والبلد والاتصال.</p>
  </div>
 </section>
+
+<section id="sharafworld" class="panel"><div class="card"><h2>🌍 شرف حول العالم</h2><p class="hint">نافذتك لاكتشاف الدول والمدن والثقافات والطقس وتوقيتات العالم.</p><div id="sharafWorldApp"></div></div></section>
 
 <section id="television" class="panel" aria-label="تلفزيون شرف"><div id="sharafTelevisionMount"></div></section>
 </main>
@@ -6003,6 +6006,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-mobile-v371.js?v=371" defer></script>
 <script src="./sharaf-mobile-v373.js?v=373" defer></script>
 <script src="./sharaf-mobile-v374.js?v=374" defer></script>
+<script src="./sharaf-around-world-v1.js?v=1" defer></script>
 </body>
 </html>
 
