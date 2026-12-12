@@ -302,8 +302,8 @@ console.log('Sharaf v390 TV identity and match-only stream-link regressions pass
 // v391: approved studio reference layout and direct IPTV/M3U entry points.
 const tvRefCss392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.css'), 'utf8');
 const tvRefJs392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-reference-v392.css?v=392') && loader.includes('sharaf-tv-reference-v392.js?v=392'), 'v391 reference layout assets are loaded after the TV player');
+assert.ok(loader.includes('sharaf-tv-reference-v392.css?v=392') && loader.includes('sharaf-tv-reference-v392.js?v=392'), 'v392 reference layout assets are loaded after the TV player');
 assert.ok(tvRefCss392.includes('.stv391-actions') && tvRefCss391.includes('.stv391-directory') && tvRefCss391.includes('direction:ltr'), 'v392 corrects phone layout, action toolbar and left-satellite/right-channel split');
-assert.ok(tvRefJs392.includes('إضافة قائمة M3U') && tvRefJs391.includes('إضافة اشتراك IPTV') && tvRefJs391.includes("makeAction('☆','المفضلة'"), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
-assert.ok(html.includes('name="application-version" content="392"') && serviceWorker.includes('sharaf-platform-v392-1'), 'application and service worker caches are v391');
+assert.ok(tvRefJs392.includes('إضافة قائمة M3U') && tvRefJs392.includes('إضافة اشتراك IPTV') && tvRefJs392.includes("makeAction('☆','المفضلة'"), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
+assert.ok(html.includes('name="application-version" content="392"') && serviceWorker.includes('sharaf-platform-v392-1'), 'application and service worker caches are v392');
 console.log('Sharaf v392 reference layout assertions passed.');
