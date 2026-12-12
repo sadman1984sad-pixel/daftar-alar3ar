@@ -297,3 +297,13 @@ assert.ok(syrianTv390.includes('sharaf-syrian-match') && syrianTv390.includes('y
 assert.ok(html.includes('sharaf-syrian-free-tv-v390.js?v=390'), 'v390 Syrian match handoff module is loaded');
 assert.ok(html.includes('name="application-version" content="390"') && serviceWorker.includes('sharaf-platform-v390-1'), 'application and service worker caches are v390');
 console.log('Sharaf v390 TV identity and match-only stream-link regressions passed.');
+
+
+// v391: approved studio reference layout and direct IPTV/M3U entry points.
+const tvRefCss391 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v391.css'), 'utf8');
+const tvRefJs391 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v391.js'), 'utf8');
+assert.ok(loader.includes('sharaf-tv-reference-v391.css?v=391') && loader.includes('sharaf-tv-reference-v391.js?v=391'), 'v391 reference layout assets are loaded after the TV player');
+assert.ok(tvRefCss391.includes('.stv391-actions') && tvRefCss391.includes('.stv391-directory') && tvRefCss391.includes('grid-template-columns:minmax(112px,.78fr)'), 'v391 matches the approved action toolbar and satellite/channel split');
+assert.ok(tvRefJs391.includes('إضافة قائمة M3U') && tvRefJs391.includes('إضافة اشتراك IPTV') && tvRefJs391.includes("makeAction('☆','المفضلة'"), 'v391 exposes favorites, M3U and IPTV actions');
+assert.ok(html.includes('name="application-version" content="391"') && serviceWorker.includes('sharaf-platform-v391-1'), 'application and service worker caches are v391');
+console.log('Sharaf v391 reference layout assertions passed.');
