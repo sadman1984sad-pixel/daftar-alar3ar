@@ -120,7 +120,7 @@ $('stv2-playlist-list').innerHTML=playlists.length?playlists.map(p=>'<div class=
 
 function exportPlaylistFile(p){if(!p?.channels?.length){status('لا توجد قنوات لتصديرها.',true);return}const filename=(String(p.name||'Sharaf-IPTV').replace(/[^\\p{L}\\p{N}_-]+/gu,'-')||'Sharaf-IPTV')+'.m3u';downloadTextFile(filename,m3uFromChannels(p.channels));status('تم تصدير قائمة '+(p.name||'IPTV')+' إلى جهازك.')}
 function renamePlaylist(p){if(!p)return;const value=prompt('اكتب اسماً جديداً للقائمة:',p.name||'قائمة IPTV');if(value===null)return;const name=value.trim();if(!name){status('اسم القائمة لا يمكن أن يكون فارغاً.',true);return}p.name=name;save(STORE,playlists);renderPlaylists();if(activePlaylist===p.id)$('stv2-list-title').textContent=name;status('تم تحديث اسم القائمة.')}
-async function probeVideoStream(channel,timeoutMs=9500){
+async function probeVideoStream(channel,timeoutMs=25000){
  const url=cleanUrl(channel?.url);if(!url||channel.requiresHeaders||channel.userAgent||channel.referrer)return false;
  const video=document.createElement('video');video.muted=true;video.autoplay=true;video.playsInline=true;video.preload='auto';video.setAttribute('playsinline','');video.style.cssText='position:fixed;width:2px;height:2px;left:-20px;bottom:0;opacity:.01;pointer-events:none';document.body.appendChild(video);
  let h=null,m=null,d=null,timer=null,poll=null,settled=false,lastTime=-1,progressAt=0;
@@ -131,7 +131,7 @@ async function probeVideoStream(channel,timeoutMs=9500){
   (async()=>{try{
    if(/\.m3u8(?:$|[?#])/i.test(url)){
     if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;await video.play().catch(()=>{})}
-    else{await ensureLibs('hls');if(!window.Hls||!Hls.isSupported())return finish(false);h=new Hls({enableWorker:true,lowLatencyMode:false,manifestLoadingTimeOut:7000,levelLoadingTimeOut:7000,fragLoadingTimeOut:7000,maxBufferLength:8});h.attachMedia(video);h.loadSource(url);h.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));h.on(Hls.Events.ERROR,(_e,data)=>{if(data.fatal)finish(false)})}
+    else{await ensureLibs('hls');if(!window.Hls||!Hls.isSupported())return finish(false);h=new Hls({enableWorker:true,lowLatencyMode:false,manifestLoadingTimeOut:15000,levelLoadingTimeOut:15000,fragLoadingTimeOut:20000,maxBufferLength:8});h.attachMedia(video);h.loadSource(url);h.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));h.on(Hls.Events.ERROR,(_e,data)=>{if(data.fatal)finish(false)})}
    }else if(/\.mpd(?:$|[?#])/i.test(url)){await ensureLibs('dash');if(!window.dashjs)return finish(false);d=dashjs.MediaPlayer().create();d.initialize(video,url,true);d.on(dashjs.MediaPlayer.events.ERROR,()=>finish(false))}
    else if(/\.ts(?:$|[?#])/i.test(url)){await ensureLibs('mpegts');if(!window.mpegts||!mpegts.isSupported())return finish(false);m=mpegts.createPlayer({type:'mpegts',url,isLive:true},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});m.attachMediaElement(video);m.load();m.play().catch(()=>{})}
    else{video.src=url;await video.play().catch(()=>{})}
