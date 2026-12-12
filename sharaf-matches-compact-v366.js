@@ -10,7 +10,7 @@ const style=document.createElement('style');style.id='sharafMatchesCompactV366';
 #matches .match-card .match-compact-head .team-profile-trigger{min-height:0!important;padding:3px!important;gap:2px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #matches .match-card .match-compact-head .team-profile-trigger small{display:none!important}
 #matches .match-card .match-compact-head .team-crest{width:27px!important;height:27px!important}
-#matches .match-card .match-compact-head .team-country{display:none!important}
+
 #matches .match-card .match-compact-head .team-profile{display:none!important}
 #matches .match-card .match-compact-head .team-profile-trigger strong{font-size:11px!important;line-height:1.25}
 #matches .match-card .match-compact-head .match-score{font-size:18px;font-weight:900}

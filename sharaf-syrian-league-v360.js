@@ -70,7 +70,7 @@
    card.classList.add('is-unavailable');
    let note=card.querySelector('.sharaf-syrian-widget-fallback');
    if(!note){note=document.createElement('p');note.className='sharaf-syrian-widget-fallback';card.appendChild(note);}
-   note.innerHTML=message+' — لم نعرض أرقاماً أو نتائج غير موثقة.<br><a href=\"'+ROTASCORE_MATCHES_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">المباريات والنتائج</a> · <a href=\"'+ROTASCORE_STANDINGS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">جدول الترتيب</a> · <a href=\"'+ROTASCORE_STATS_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">الإحصائيات</a> · <a href=\"'+ROTASCORE_URL+'\" target=\"_blank\" rel=\"noopener noreferrer\">صفحة الدوري</a>';
+   note.textContent=message+' — لم نعرض أرقاماً أو نتائج غير موثقة. ستبقى البيانات داخل منصة شرف دون تحويلك إلى موقع خارجي.';
   });
  }
  function buildMatchPanel(){
@@ -84,7 +84,7 @@
   let panel=document.getElementById('sharafSyrianLeaguePanel');
   if(!panel){
    panel=document.createElement('section');panel.id='sharafSyrianLeaguePanel';panel.className='sharaf-syrian-panel';panel.setAttribute('aria-label','الدوري السوري الممتاز');
-   panel.innerHTML='<div class="sharaf-syrian-head"><h3>الدوري السوري الممتاز</h3><span class="sharaf-syrian-meta">موسم 2026 / 2027 · دوري برايم للمحترفين</span></div><p class="sharaf-syrian-meta">نتائج ومواعيد وترتيب وهدافو الدوري من ودجات Rotascore المحدثة. قد تختلف التغطية التفصيلية بحسب ما يتيحه مزود البيانات.</p><div class="sharaf-syrian-widgets">'+widgetCard('matches','المباريات والنتائج','المواعيد والنتائج وحالة المباريات')+widgetCard('standings','جدول الترتيب','النقاط والمباريات وفارق الأهداف')+widgetCard('top-scorers','الهدافون والإحصائيات','الهدافون وصناع الأهداف والبطاقات')+'</div><p class="sharaf-syrian-status" id="sharafSyrianWidgetStatus" role="status">اضغط على الدوري السوري لتحميل بيانات البطولة. يتطلب تحديث البيانات اتصالاً بالإنترنت.</p><div class="sharaf-syrian-links"><a href="'+ROTASCORE_URL+'" target="_blank" rel="noopener noreferrer">التفاصيل الكاملة للدوري ↗</a></div>';
+   panel.innerHTML='<div class="sharaf-syrian-head"><h3>الدوري السوري الممتاز</h3><span class="sharaf-syrian-meta">موسم 2026 / 2027 · دوري برايم للمحترفين</span></div><p class="sharaf-syrian-meta">نتائج ومواعيد وترتيب وهدافو الدوري من ودجات Rotascore المحدثة. قد تختلف التغطية التفصيلية بحسب ما يتيحه مزود البيانات.</p><div class="sharaf-syrian-widgets">'+widgetCard('matches','المباريات والنتائج','المواعيد والنتائج وحالة المباريات')+widgetCard('standings','جدول الترتيب','النقاط والمباريات وفارق الأهداف')+widgetCard('scorers','الهدافون والإحصائيات','الهدافون وصناع الأهداف والبطاقات')+'</div><p class="sharaf-syrian-status" id="sharafSyrianWidgetStatus" role="status">اضغط على الدوري السوري لتحميل بيانات البطولة. يتطلب تحديث البيانات اتصالاً بالإنترنت.</p><p class="sharaf-syrian-status">التفاصيل والإحصائيات تعرض داخل المنصة عند توفرها من مزود البيانات.</p>';
   }
   if(panel.previousElementSibling!==filters)filters.insertAdjacentElement('afterend',panel);
   const dateRow=section.querySelector('#matchDate')?.closest('.row'),quickDays=document.getElementById('matchQuickDays'),reminders=section.querySelector('.match-reminder-settings'),status=document.getElementById('matchStatus'),list=document.getElementById('matchList');
