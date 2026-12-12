@@ -1,125 +1,31 @@
-/* Sharaf Platform v360 — Syrian Premier League integration.
- * Scores, standings and scorers are embedded from Rotascore's public widgets.
- * Official digital viewing remains with Prime; television coverage is listed by Ana Sooria.
- * No unofficial or unverified M3U/HLS stream is added.
- */
+/* Sharaf v379: native Syrian league data tabs */
 (()=> {
- 'use strict';
- const LEAGUE_ID='jednm9whz91ryox';
- const ROTASCORE_URL='https://www.rotascore.com/ar/league/syrian-premier-league/'+LEAGUE_ID;
- const ROTASCORE_MATCHES_URL=ROTASCORE_URL+'/matches';
- const ROTASCORE_STANDINGS_URL=ROTASCORE_URL+'/standings';
- const ROTASCORE_STATS_URL=ROTASCORE_URL+'/statistics';
- const ANA_SOORIA_GUIDE='https://whichchannel.tv/football/syria/premier-league/';
- const WIDGET_SCRIPT='https://www.rotascore.com/embed/v1.js';
- let widgetPromise=null,active=false;
- const safe=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- const style=document.createElement('style');
- style.id='sharafSyrianLeagueStyles';
- style.textContent=`
- #matches .sharaf-syrian-panel{display:none;margin:14px 0;padding:14px;border:1px solid #238c5a;border-radius:18px;background:linear-gradient(145deg,#0c2d21,#071b16);color:#f1fff5;box-shadow:0 8px 22px #0003}
- #matches .sharaf-syrian-panel.is-active{display:block}
- #matches .sharaf-syrian-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
- #matches .sharaf-syrian-head h3{margin:0;color:#b8f27b;font-size:clamp(18px,4.5vw,24px)}
- #matches .sharaf-syrian-meta{font-size:12px;color:#b7d5c5;line-height:1.8}
- #matches .sharaf-syrian-widgets{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
- #matches .sharaf-syrian-widget-card{min-width:0;padding:12px;border:1px solid #286b4b;border-radius:14px;background:#0b241b}\n #matches .sharaf-syrian-widget-card.is-unavailable .rotascore-widget{display:none!important}\n #matches .sharaf-syrian-widget-card.is-unavailable .sharaf-syrian-widget-fallback{margin:8px 0;padding:9px;border:1px dashed #648b75;border-radius:9px;font-size:12px;line-height:1.7;color:#d9eadf}
- #matches .sharaf-syrian-widget-card h4{margin:0 0 9px;color:#d8ff9d;font-size:16px}
- #matches .sharaf-syrian-widget-card .rotascore-widget{min-height:0;min-width:0;width:100%;overflow:hidden}
- #matches .sharaf-syrian-widget-card .rotascore-widget{position:relative;display:block;max-width:100%;overflow:auto!important;overscroll-behavior:contain;isolation:isolate}
- #matches .sharaf-syrian-widget-card .rotascore-widget iframe{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;display:block!important;float:none!important;transform:none!important;width:100%!important;max-width:100%!important;min-width:0!important;height:clamp(300px,58vh,560px)!important;margin:0!important;border:0!important}
- #matches .sharaf-syrian-widget-card .rotascore-widget table{max-width:100%!important}
- #matches .sharaf-syrian-widget-card{overflow:hidden;contain:layout paint}#matches .sharaf-syrian-widget-card .rotascore-widget:empty{display:none}#matches .sharaf-syrian-widget-card.is-unavailable{min-height:0}#matches .sharaf-syrian-widget-fallback{margin:8px 0 0;padding:10px;border:1px dashed #547b65;border-radius:10px;background:#0a2019;color:#c7ddce;font-size:12px;line-height:1.8}#matches .sharaf-syrian-widget-fallback a{color:#b8f27b;font-weight:800}
- #matches .rotascore-credit{display:block!important;margin:6px 0 0!important;font-size:11px!important;text-align:left!important}
- #matches .rotascore-credit a{color:#b9e9c9!important}
- #matches .sharaf-syrian-links,#television .sharaf-syrian-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
- #matches .sharaf-syrian-links a,#television .sharaf-syrian-links a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #4b9e65;border-radius:11px;background:linear-gradient(130deg,#247b3d,#12502c);color:#fff;text-decoration:none;font-weight:800;font-size:13px}
- #matches .sharaf-syrian-status{margin:8px 0;color:#c6ddce;font-size:12px;line-height:1.8}
- #television .sharaf-syrian-tv-card{margin:14px 0;padding:16px;border:1px solid #1aa6bb;border-radius:18px;background:linear-gradient(145deg,#082d3d,#071b2a);color:#effbff;box-shadow:0 8px 24px #0004}
- #television .sharaf-syrian-tv-card h3{margin:0 0 8px;color:#7cecff;font-size:20px}
- #television .sharaf-syrian-tv-card p{margin:7px 0;color:#c2dce7;font-size:12px;line-height:1.9}
- #television .sharaf-syrian-tv-card .sharaf-syrian-links a{border-color:#287c9a;background:linear-gradient(130deg,#087a9b,#0b4567)}
- @media(min-width:760px){#matches .sharaf-syrian-widgets{grid-template-columns:repeat(2,minmax(0,1fr))}#matches .sharaf-syrian-widget-card:first-child{grid-column:1/-1}}
- `;
- if(!document.getElementById(style.id))document.head.appendChild(style);
- function widgetCard(type,title,description){
-  const leagueAttribute='';
-  return '<section class="sharaf-syrian-widget-card"><h4>'+safe(title)+'</h4><p class="sharaf-syrian-meta">'+safe(description)+'</p><p class="sharaf-syrian-widget-fallback">مصدر البيانات الحالي يمنع عرض محتواه داخل التطبيق. لن نعرض إطاراً فارغاً أو أرقاماً غير مؤكدة.</p></section>';
- }
- function loadWidgets(){
-  if(widgetPromise)return widgetPromise;
-  widgetPromise=new Promise((resolve,reject)=>{
-   const finish=(ok,error)=>{clearTimeout(timer);if(ok)resolve();else{widgetPromise=null;reject(error||new Error('تعذر تحميل مزود الإحصائيات'));}};
-   const timer=setTimeout(()=>finish(false,new Error('استغرق تحميل بيانات الدوري السوري وقتاً أطول من المتوقع.')),20000);
-   const existing=document.querySelector('script[data-sharaf-rotascore="1"]');
-   if(existing){
-    if(existing.dataset.loaded==='1'){finish(true);return;}
-    existing.addEventListener('load',()=>finish(true),{once:true});
-    existing.addEventListener('error',()=>finish(false,new Error('تعذر تحميل مزود الإحصائيات')),{once:true});
-    return;
-   }
-   const script=document.createElement('script');script.src=WIDGET_SCRIPT;script.async=true;script.dataset.sharafRotascore='1';
-   script.onload=()=>{script.dataset.loaded='1';finish(true);};
-   script.onerror=()=>finish(false,new Error('تعذر الاتصال بمزود Rotascore. تحقق من الاتصال أو افتح المصدر الرسمي.'));
-   document.body.appendChild(script);
-  });
-  return widgetPromise;
- }
- function showWidgetFallback(message){
-  document.querySelectorAll('#sharafSyrianLeaguePanel .sharaf-syrian-widget-card').forEach(card=>{
-   card.classList.add('is-unavailable');
-   let note=card.querySelector('.sharaf-syrian-widget-fallback');
-   if(!note){note=document.createElement('p');note.className='sharaf-syrian-widget-fallback';card.appendChild(note);}
-   note.textContent=message+' — لم نعرض أرقاماً أو نتائج غير موثقة. ستبقى البيانات داخل منصة شرف دون تحويلك إلى موقع خارجي.';
-  });
- }
- function buildMatchPanel(){
-  const section=document.getElementById('matches'),card=section&&(section.querySelector(':scope > .card')||section.querySelector('.card')),filters=document.getElementById('matchFilters');
-  if(!section||!card||!filters)return;
-  let button=document.getElementById('sharafSyrianLeagueFilter');
-  if(!button){
-   button=document.createElement('button');button.type='button';button.id='sharafSyrianLeagueFilter';button.textContent='الدوري السوري';button.setAttribute('aria-pressed','false');
-  }
-  if(button.parentElement!==filters)filters.appendChild(button);
-  let panel=document.getElementById('sharafSyrianLeaguePanel');
-  if(!panel){
-   panel=document.createElement('section');panel.id='sharafSyrianLeaguePanel';panel.className='sharaf-syrian-panel';panel.setAttribute('aria-label','الدوري السوري الممتاز');
-   panel.innerHTML='<div class="sharaf-syrian-head"><h3>الدوري السوري الممتاز</h3><span class="sharaf-syrian-meta">موسم 2026 / 2027 · دوري برايم للمحترفين</span></div><p class="sharaf-syrian-meta">نتائج ومواعيد وترتيب وهدافو الدوري السوري — عرض داخلي عند توفر مصدر بيانات موثوق.</p><div class="sharaf-syrian-widgets">'+widgetCard('matches','المباريات والنتائج','المواعيد والنتائج وحالة المباريات')+widgetCard('standings','جدول الترتيب','النقاط والمباريات وفارق الأهداف')+widgetCard('scorers','الهدافون والإحصائيات','الهدافون وصناع الأهداف والبطاقات')+'</div><p class="sharaf-syrian-status" id="sharafSyrianWidgetStatus" role="status">عرض البيانات الداخلية متوقف مؤقتاً لأن مزود Rotascore يرفض الاتصال من داخل التطبيق.</p><p class="sharaf-syrian-status">التفاصيل والإحصائيات تعرض داخل المنصة عند توفرها من مزود البيانات.</p>';
-  }
-  if(panel.previousElementSibling!==filters)filters.insertAdjacentElement('afterend',panel);
-  const dateRow=section.querySelector('#matchDate')?.closest('.row'),quickDays=document.getElementById('matchQuickDays'),reminders=section.querySelector('.match-reminder-settings'),status=document.getElementById('matchStatus'),list=document.getElementById('matchList');
-  const toggleNative=hidden=>{[dateRow,quickDays,reminders,status,list].forEach(el=>{if(el)el.hidden=hidden;});};
-  const selectSyrian=async()=>{
-   const livePanel=document.getElementById('sharafSyrianLeaguePanel'),liveButton=document.getElementById('sharafSyrianLeagueFilter');
-   if(!livePanel||!liveButton)return;
-   active=!active;livePanel.classList.toggle('is-active',active);liveButton.classList.toggle('active',active);liveButton.setAttribute('aria-pressed',String(active));toggleNative(active);
-   if(!active)return;
-   filters.querySelectorAll('[data-league]').forEach(x=>x.classList.remove('active'));
-   const note=document.getElementById('sharafSyrianWidgetStatus');
-   if(note)note.textContent='تم إيقاف إطار Rotascore المحجوب. نجهز عرضاً داخلياً بمصدر بيانات قابل للوصول.';
-   showWidgetFallback('مصدر Rotascore يرفض الاتصال داخل التطبيق');
-   if(note)note.textContent='تم إخفاء الإطار المحجوب. جدول الترتيب والهدافون يحتاجان مصدراً بواجهة بيانات قابلة للوصول.';
-  };
-  if(active){panel.classList.add('is-active');button.classList.add('active');button.setAttribute('aria-pressed','true');}
-  if(button.dataset.sharafBound!=='1'){button.addEventListener('click',selectSyrian);button.dataset.sharafBound='1';}
-  if(filters.dataset.sharafSyrianBound!=='1'){
-   filters.addEventListener('click',event=>{if(event.target.closest('[data-league]')&&active){active=false;document.getElementById('sharafSyrianLeaguePanel')?.classList.remove('is-active');const liveButton=document.getElementById('sharafSyrianLeagueFilter');liveButton?.classList.remove('active');liveButton?.setAttribute('aria-pressed','false');toggleNative(false);}});
-   filters.dataset.sharafSyrianBound='1';
-  }
- }
- let domObserver=null;
- function init(){
-  buildMatchPanel();
-  // Observe the document, not only the initial section nodes: section modules may
-  // rebuild their mount points when loaded lazily or after app navigation.
-  if(!domObserver&&document.body){
-   domObserver=new MutationObserver(()=>{
-    buildMatchPanel();
-   });
-   domObserver.observe(document.body,{childList:true,subtree:true});
-  }
- }
-
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- window.SharafSyrianLeague={leagueId:LEAGUE_ID,rotascoreUrl:ROTASCORE_URL,loadWidgets};
+const D={
+standings:[
+['الكرامة',8,6,2,0,17,1,16,20],['حمص الفداء',9,6,2,1,15,8,7,20],['أهلي حلب',7,5,1,1,10,5,5,16],['الحرية',8,4,2,2,14,10,4,14],['حطين',8,4,2,2,10,11,-1,14],['الجيش السوري',9,3,4,2,10,7,3,13],['الطليعة',8,3,3,2,11,7,4,12],['الشرطة السوري',8,3,1,4,8,8,0,10],['قامشلي سبورت',9,3,1,5,8,12,-4,10],['الوحدة',8,2,2,4,6,10,-4,8],['النواعير',8,2,1,5,4,12,-8,7],['دمشق الأهلي',9,1,3,5,6,9,-3,6],['تشرين',7,1,2,4,3,10,-7,5],['الفتوة',8,0,2,6,2,14,-12,2]],
+scorers:[
+['A. Wishah','الطليعة',4],['ملانجا هورسو مواكو','حمص الفداء',4],['أليف دوس أنجوس','أهلي حلب',3],['أيمن عقيل','حطين',2],['إسلام محمد موسى بطران','الكرامة',2],['السرقبي','الكرامة',2],['المسكيني','الجيش السوري',2],['بوليتينو','حمص الفداء',2],['سليمان رشو','الحرية',2],['صبحي شوفان','حمص الفداء',2],['علي بشماني','الحرية',2],['غابرييل منساه','الطليعة',2],['يوسف الحموي','حمص الفداء',2],['D. Nguh','الحرية',2],['A. Fall','تشرين',1],['A. Haddad','دمشق الأهلي',1],['D. Ekejiuba','الشرطة السوري',1],['I. Bamba','دمشق الأهلي',1],['M. Kamel','الطليعة',1]],
+matches:[
+['10 كانون الأول','الجيش السوري','دمشق الأهلي','2 - 1','انتهت'],['10 كانون الأول','قامشلي سبورت','حمص الفداء','2 - 0','انتهت'],['11 كانون الأول','تشرين','الفتوة','—','تحتاج تأكيد النتيجة'],['11 كانون الأول','الكرامة','الطليعة','—','موعد معلن'],['11 كانون الأول','الوحدة','الشرطة السوري','—','موعد معلن'],['12 كانون الأول','النواعير','الحرية','—','موعد معلن'],['12 كانون الأول','أهلي حلب','حطين','—','موعد معلن']]
+};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const css=document.createElement('style');css.id='sharafSyrianLeagueStyles';css.textContent="#matches .sharaf-syrian-panel{display:none;margin:14px 0;padding:14px;border:1px solid #238c5a;border-radius:18px;background:#08251b;color:#f1fff5}#matches .sharaf-syrian-panel.is-active{display:block}#matches .sharaf-syrian-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}#matches .sharaf-syrian-tabs button{padding:10px 4px;border:1px solid #4b9e65;border-radius:11px;background:#1a5d38;color:#efffe7;font-weight:800;font-size:12px}#matches .sharaf-syrian-tabs button.active{background:#a9e85d;color:#102719}#matches .sharaf-syrian-table-wrap{overflow-x:auto;border:1px solid #286b4b;border-radius:12px}#matches .sharaf-syrian-table{width:100%;min-width:540px;border-collapse:collapse;font-size:12px;text-align:center}#matches .sharaf-syrian-table th{background:#164b32;color:#d9ffad;padding:9px 5px}#matches .sharaf-syrian-table td{padding:9px 5px;border-top:1px solid #28553f;white-space:nowrap}#matches .sharaf-syrian-match{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;padding:12px;border:1px solid #286b4b;border-radius:12px;background:#0b241b}#matches .sharaf-syrian-match .team{flex:1;text-align:center;font-weight:800}#matches .sharaf-syrian-match small{display:block;color:#a9c8b7;font-size:11px}#matches .sharaf-syrian-match b{color:#c9f58b;font-size:18px}";
+if(!document.getElementById(css.id))document.head.appendChild(css);
+let active=false,tab='matches';
+const labels={standings:['#','الفريق','لعب','فاز','تعادل','خسر','له','عليه','الفارق','النقاط'],scorers:['#','اللاعب','الفريق','الأهداف']};
+function grid(rows,key){return '<div class="sharaf-syrian-table-wrap"><table class="sharaf-syrian-table"><thead><tr>'+labels[key].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function draw(){const out=document.getElementById('sharafSyrianData');if(!out)return;if(tab==='standings')out.innerHTML=grid(D.standings,'standings');else if(tab==='scorers')out.innerHTML=grid(D.scorers,'scorers');else out.innerHTML=D.matches.map(m=>'<div class="sharaf-syrian-match"><div class="team">'+esc(m[1])+'<small>'+m[0]+'</small></div><b>'+m[3]+'</b><div class="team">'+esc(m[2])+'<small>'+m[4]+'</small></div></div>').join('');document.querySelectorAll('[data-syrian-tab]').forEach(x=>x.classList.toggle('active',x.dataset.syrianTab===tab));}
+function init(){
+const section=document.getElementById('matches'),card=section&&(section.querySelector(':scope > .card')||section.querySelector('.card')),filters=document.getElementById('matchFilters');if(!section||!card||!filters)return;
+let btn=document.getElementById('sharafSyrianLeagueFilter');if(!btn){btn=document.createElement('button');btn.id='sharafSyrianLeagueFilter';btn.type='button';btn.textContent='الدوري السوري';}if(btn.parentElement!==filters)filters.appendChild(btn);
+let panel=document.getElementById('sharafSyrianLeaguePanel');if(!panel){panel=document.createElement('section');panel.id='sharafSyrianLeaguePanel';panel.className='sharaf-syrian-panel';panel.innerHTML='<h3 style="color:#b8f27b">الدوري السوري الممتاز</h3><p style="color:#b7d5c5">موسم 2026/2027 · آخر تحقق من المصادر: 12 كانون الأول 2026</p><div class="sharaf-syrian-tabs"><button data-syrian-tab="matches">المباريات والنتائج</button><button data-syrian-tab="standings">جدول الترتيب</button><button data-syrian-tab="scorers">الهدافون</button></div><div id="sharafSyrianData"></div><p style="font-size:11px;color:#a9c8b7;line-height:1.8">المصادر: ScorePlus للترتيب (11/12/2026)، Rotascore للمباريات، وإنستاكورة للهدافين. هذه لقطة بيانات مؤرخة وليست تحديثاً مباشراً.</p>';}
+if(panel.previousElementSibling!==filters)filters.insertAdjacentElement('afterend',panel);
+const native=[section.querySelector('#matchDate')?.closest('.row'),document.getElementById('matchQuickDays'),section.querySelector('.match-reminder-settings'),document.getElementById('matchStatus'),document.getElementById('matchList')];const hide=v=>native.forEach(x=>{if(x)x.hidden=v;});
+if(btn.dataset.bound!=='1'){btn.addEventListener('click',()=>{active=!active;panel.classList.toggle('is-active',active);btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));hide(active);if(active)draw();});btn.dataset.bound='1';}
+if(panel.dataset.bound!=='1'){panel.addEventListener('click',e=>{const b=e.target.closest('[data-syrian-tab]');if(b){tab=b.dataset.syrianTab;draw();}});panel.dataset.bound='1';}
+if(filters.dataset.sharafSyrianBound!=='1'){filters.addEventListener('click',e=>{if(e.target.closest('[data-league]')&&active){active=false;panel.classList.remove('is-active');btn.classList.remove('active');btn.setAttribute('aria-pressed','false');hide(false);}});filters.dataset.sharafSyrianBound='1';}
+}
+let observer;function boot(){init();if(!observer&&document.body){observer=new MutationObserver(init);observer.observe(document.body,{childList:true,subtree:true});}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+window.SharafSyrianLeague={data:D,version:'379'};
 })();
