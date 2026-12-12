@@ -10,7 +10,7 @@ const install=()=>{
  const manage=app?.querySelector('.stv2-manage'),footer=app?.querySelector('.stv2-footer');
  if(!app||!header||!player||!source||!tabs||!sats||!channels)return false;
  if(app.dataset.simpleTvV385==='1')return true;
- app.dataset.simpleTvV383='1';
+ app.dataset.simpleTvV385='1';
  // Put the screen first, followed by the only source action and channel browsing.
  header.insertAdjacentElement('afterend',player);
  player.insertAdjacentElement('afterend',source);
@@ -80,7 +80,7 @@ const install=()=>{
 install();
 const observer=new MutationObserver(()=>{
  const app=root.querySelector('.stv2-app');
- if(app && app.dataset.simpleTvV383!=='1') install();
+ if(app && app.dataset.simpleTvV385!=='1') install();
 });
 observer.observe(root,{childList:true,subtree:true});
 })();
