@@ -285,3 +285,15 @@ assert.ok(tvSingleLayout.includes('stv2-simple-source') && tvSingleLayout.includ
 assert.ok(!tvLoaderCurrent.includes('sharaf-tv-simple-v383.js?v=') && !tvLoaderCurrent.includes('sharaf-tv-adaptive-layout-v332.css?v='), 'legacy DOM-moving script and conflicting adaptive grid CSS are not loaded');
 assert.ok(tvLoaderCurrent.includes('sharaf-tv-dramalive-v233.js?v=389'), 'TV shell renderer is loaded from the current cache-busted asset');
 console.log('Sharaf TV single-render layout regression checks passed.');
+
+
+// v390: distinct Sharaf TV identity and Syrian match-only broadcast links.
+const tvIdentity390 = fs.readFileSync(path.join(root, 'sharaf-tv-identity-v390.css'), 'utf8');
+const syrianTv390 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v390.js'), 'utf8');
+assert.ok(loader.includes('sharaf-tv-identity-v390.css?v=390'), 'v390 TV identity stylesheet is loaded');
+assert.ok(tvIdentity390.includes('#television .stv2-header') && tvIdentity390.includes('#television .stv2-player-card') && tvIdentity390.includes('#television .stv2-channel-list'), 'v390 identity styles the TV header, player and channel list');
+assert.ok(!syrianTv390.includes('sharaf-syrian-free-card') && !syrianTv390.includes('<iframe'), 'Syrian football streams are no longer embedded inside the TV section');
+assert.ok(syrianTv390.includes('sharaf-syrian-match') && syrianTv390.includes('youtube.com/@ana.sooria/live') && syrianTv390.includes('prime2tv.com/series/primeleague'), 'Syrian match cards offer YouTube and Prime links only inside Matches');
+assert.ok(html.includes('sharaf-syrian-free-tv-v390.js?v=390'), 'v390 Syrian match handoff module is loaded');
+assert.ok(html.includes('name="application-version" content="390"') && serviceWorker.includes('sharaf-platform-v390-1'), 'application and service worker caches are v390');
+console.log('Sharaf v390 TV identity and match-only stream-link regressions passed.');

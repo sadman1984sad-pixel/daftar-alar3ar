@@ -1,0 +1,39 @@
+/* Sharaf TV v390 — signature "broadcast lounge" identity: calm, minimal, distinct from the platform blue. */
+#television.panel{background:#080e13!important;color:#f3eee4!important}
+#television .stv2-redesign{gap:12px!important;padding:4px 0 20px!important}
+#television .stv2-header{position:relative;min-height:112px!important;padding:19px 17px!important;border:1px solid #8a6740!important;border-radius:20px!important;background:radial-gradient(circle at 12% 18%,#70502a55,transparent 35%),linear-gradient(130deg,#171c20,#202923 58%,#102d2b)!important;box-shadow:0 12px 30px #0007!important}
+#television .stv2-eyebrow{color:#d7b77d!important;font-size:10px!important;letter-spacing:2px!important}
+#television .stv2-header h2{color:#fff4df!important;font-size:27px!important;letter-spacing:.2px}
+#television .stv2-header p{color:#c7c4b8!important;font-size:12px!important}
+#television .stv2-header-live{background:#233b35!important;border:1px solid #5b8d78!important;color:#bce4cb!important}
+#television .stv2-header-mark{background:linear-gradient(145deg,#c59a57,#75512b)!important;color:#151a19!important;border:1px solid #e0c18c!important;box-shadow:0 5px 18px #0006!important}
+#television .stv2-player-card{padding:10px!important;border:1px solid #5e6c60!important;border-radius:18px!important;background:linear-gradient(145deg,#17211f,#0d1516)!important;box-shadow:0 10px 24px #0006!important}
+#television .stv2-player-top{color:#f2e8d5!important}
+#television .stv2-player-top #stv2-playing-label{font-size:13px!important;font-weight:800}
+#television .stv2-live-dot{background:#9a8b70!important}
+#television .stv2-player-card.is-live .stv2-live-dot{background:#61d59a!important;box-shadow:0 0 9px #61d59a!important}
+#television .stv2-video-wrap{border:1px solid #806b49!important;border-radius:13px!important;background:#020606!important;overflow:hidden}
+#television .stv2-player-empty{background:radial-gradient(ellipse at center,#1d3832,#07100f 70%)!important;color:#e9dfc9!important}
+#television .stv2-player-empty strong{color:#e7c68e!important}
+#television .stv2-player-tools{color:#c9c4b6!important}
+#television .stv2-player-actions button,#television .stv2-player-actions select,#television .stv2-simple-source button{border:1px solid #806a48!important;border-radius:10px!important;background:linear-gradient(135deg,#3b4d43,#26332f)!important;color:#f4ead7!important;box-shadow:none!important}
+#television .stv2-source-box,#television .stv2-channel-area,#television .stv2-manage,#television .stv2-satellites{border:1px solid #465d53!important;border-radius:16px!important;background:linear-gradient(145deg,#111e1c,#0b1415)!important}
+#television .stv2-source-box h3,#television .stv2-section-head h3,#television .stv2-sat-title span{color:#e7c68e!important}
+#television .stv2-tabs{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+#television .stv2-tabs button{flex:1 1 105px!important;min-height:40px!important;border:1px solid #536b5e!important;border-radius:10px!important;background:#1a2925!important;color:#d9e5d9!important}
+#television .stv2-tabs button.active{background:#b18a51!important;border-color:#e0c18c!important;color:#111a17!important;box-shadow:0 4px 12px #b18a5133!important}
+#television .stv2-sat-grid button{border:1px solid #5c725f!important;border-radius:11px!important;background:#1a2925!important;color:#e8e4d7!important}
+#television .stv2-sat-grid button.active{background:#355d4b!important;border-color:#82b99a!important}
+#television #stv2-search,#television #stv2-group,#television #stv2-country,#television #stv2-language{background:#081211!important;border:1px solid #52675a!important;color:#f3eee4!important}
+#television .stv2-channel-list{grid-template-columns:1fr!important;gap:7px!important}
+#television .stv2-channel{border:1px solid #40594e!important;border-radius:12px!important;background:linear-gradient(100deg,#192a25,#111c1a)!important;color:#f3eee4!important}
+#television .stv2-channel-info strong{color:#f3e5ca!important}
+#television .stv2-channel-info small{color:#aebfb2!important}
+#television .stv2-channel-play{color:#e6c58e!important}
+#television .stv2-status,#television .stv2-footer{color:#9eafa3!important}
+#television .stv2-more-tools{border-color:#52675a!important;background:#0d1916!important}
+#television .stv2-more-tools summary{color:#dfc18d!important}
+@media(max-width:380px){#television .stv2-header h2{font-size:23px!important}#television .stv2-header-mark{width:54px!important;height:54px!important;flex-basis:54px!important}}
+/* Match links are intentionally scoped to the Syrian League panel, never the TV section. */
+#matches .sharaf-syrian-match .sharaf-syrian-watch-links{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%;margin-top:8px}
+#matches .sharaf-syrian-match .sharaf-syrian-watch-links a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 10px;border:1px solid #6b9b7c;border-radius:9px;background:#153d2a;color:#edfff1;text-decoration:none;font-size:11px;font-weight:800}
