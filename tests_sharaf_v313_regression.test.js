@@ -218,7 +218,7 @@ assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') &
 assert.ok(!league360.includes('rotascore-widget') && !league360.includes('widgetCard('), 'Syrian League does not depend on blocked external widgets');
 assert.ok(syrianFreeTvSource.includes('stv2-prime-league-link') && syrianFreeTvSource.includes('https://prime2tv.com/series/primeleague'), 'official Prime league access remains integrated into Sharaf TV');
 assert.ok(league360.includes('MutationObserver(init)'), 'Syrian League panel reinitializes after lazy section DOM changes');
-assert.ok(/television:\\{[\\s\\S]*?\\?v=363/.test(loader360), 'TV assets use the lazy-loader cache key');
+assert.ok(loader360.includes('television:{css:') && loader360.includes('sharaf-tv-dramalive-v233.js?v=363'), 'TV assets use the lazy-loader cache key');
 console.log('Sharaf v360 native Syrian League and TV lazy-loader regressions passed.');
 
 
