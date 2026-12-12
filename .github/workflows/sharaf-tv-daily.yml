@@ -20,13 +20,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Refresh verified public playlists
+      - name: Refresh public playlist candidates
         run: python3 scripts/update_sharaf_tv_catalog.py
-      - name: Commit updated catalog
+      - name: Validate generated catalogue
         run: |
-          if git diff --quiet -- sharaf-tv-verified.m3u; then echo "No playlist changes."; exit 0; fi
+          test -s sharaf-tv-verified.m3u
+          test "$(grep -c '^#EXTINF' sharaf-tv-verified.m3u)" -ge 10
+          echo "Generated catalogue contains $(grep -c '^#EXTINF' sharaf-tv-verified.m3u) stream entries."
+      - name: Force-add and publish catalogue
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sharaf-tv-verified.m3u
-          git commit -m "Refresh verified Sharaf TV channels"
-          git push
+          git add -f sharaf-tv-verified.m3u
+          if git diff --cached --quiet; then
+            echo "Catalogue is already current; no commit required."
+            exit 0
+          fi
+          git commit -m "Refresh Sharaf TV stream catalogue"
+          git push origin HEAD:main
