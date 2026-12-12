@@ -337,167 +337,15 @@ async function loadFreeGuide(){
 }
 
 async function loadGlobalGuide(force=false){
- const saved=playlists.find(p=>p.id==='sharaf-world-library-v229')||playlists.find(p=>p.id==='sharaf-world-library-v228')||playlists.find(p=>p.id==='sharaf-world-library-v226')||playlists.find(p=>p.id==='sharaf-world-library-v225')||playlists.find(p=>p.id==='sharaf-world-library-v223')||playlists.find(p=>p.id==='sharaf-world-library-v210')||playlists.find(p=>p.id==='sharaf-world-library-v209');
- if(!force){
-  const savedPlayable=(saved?.channels||[]).filter(c=>c&&c.url&&!failedUrls.includes(c.url));
-  if(savedPlayable.length){loadPlaylist({...saved,channels:savedPlayable});$('stv2-list-title').textContent='مكتبة العالم · '+savedPlayable.length+' قناة قابلة للتجربة';status('المكتبة المحفوظة جاهزة فوراً. تظهر القنوات التي تملك روابط بث فقط؛ صلاحية كل رابط تتأكد عند التشغيل.');return;}
-  // Never let an empty or fully-failed cached playlist hide the built-in public catalogue.
-  channels=satelliteGuide.filter(c=>(c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe'||c.satelliteGroup==='internet')&&c.url&&!failedUrls.includes(c.url));
-  activePlaylist='satellite-world';$('stv2-list-title').textContent='قنوات الإنترنت والفضائيات المتاحة للتجربة · '+channels.length;renderChannels();renderPlaylists();
-  status(channels.length?'لم تتوفر مكتبة محفوظة قابلة للتشغيل؛ عُرضت القنوات ذات روابط البث الموجودة في الدليل المحلي. صلاحية الروابط تُحسم عند بدء التشغيل.':'لا توجد روابط بث متاحة حالياً في الدليل المحلي. أضف قائمة M3U من إدارة القوائم.');return;
+ const saved=playlists.find(p=>p.id==='sharaf-world-verified-library-v1');
+ if(!force&&(saved?.channels||[]).some(c=>c&&c.url&&!failedUrls.includes(c.url))){
+  const savedPlayable=saved.channels.filter(c=>c&&c.url&&!failedUrls.includes(c.url));
+  loadPlaylist({...saved,channels:savedPlayable});
+  $('stv2-list-title').textContent='مكتبة العالم · '+savedPlayable.length+' قناة';
+  status('تم تحميل المكتبة الموثوقة المحفوظة. صلاحية البث قد تختلف حسب البلد والجهاز.');
+  return;
  }
- const feeds=[
-  {name:'Nexonic Verified · القنوات العربية',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/languages/ar.m3u',group:'عربي · موثق',limit:1600,verified:true,arabicFeed:true},
-  {name:'IPTV-org · اللغة العربية',url:'https://iptv-org.github.io/iptv/languages/ara.m3u',group:'عربي',limit:1600,arabicFeed:true},
-  {name:'IPTV-org · العالم العربي',url:'https://iptv-org.github.io/iptv/regions/arab.m3u',group:'العالم العربي',limit:1600,arabicFeed:true},
-  {name:'IPTV-org · سورية',url:'https://iptv-org.github.io/iptv/countries/sy.m3u',group:'سورية',limit:350,arabicFeed:true},
-  {name:'IPTV-org · مصر',url:'https://iptv-org.github.io/iptv/countries/eg.m3u',group:'مصر',limit:350,arabicFeed:true},
-  {name:'IPTV-org · السعودية',url:'https://iptv-org.github.io/iptv/countries/sa.m3u',group:'السعودية',limit:350,arabicFeed:true},
-  {name:'IPTV-org · الإمارات',url:'https://iptv-org.github.io/iptv/countries/ae.m3u',group:'الإمارات',limit:300,arabicFeed:true},
-  {name:'IPTV-org · العراق',url:'https://iptv-org.github.io/iptv/countries/iq.m3u',group:'العراق',limit:300,arabicFeed:true},
-  {name:'IPTV-org · لبنان',url:'https://iptv-org.github.io/iptv/countries/lb.m3u',group:'لبنان',limit:250,arabicFeed:true},
-  {name:'IPTV-org · الأردن',url:'https://iptv-org.github.io/iptv/countries/jo.m3u',group:'الأردن',limit:250,arabicFeed:true},
-  {name:'IPTV-org · فلسطين',url:'https://iptv-org.github.io/iptv/countries/ps.m3u',group:'فلسطين',limit:250,arabicFeed:true},
-  {name:'IPTV-org · الكويت',url:'https://iptv-org.github.io/iptv/countries/kw.m3u',group:'الكويت',limit:200,arabicFeed:true},
-  {name:'IPTV-org · قطر',url:'https://iptv-org.github.io/iptv/countries/qa.m3u',group:'قطر',limit:200,arabicFeed:true},
-  {name:'IPTV-org · البحرين',url:'https://iptv-org.github.io/iptv/countries/bh.m3u',group:'البحرين',limit:180,arabicFeed:true},
-  {name:'IPTV-org · عُمان',url:'https://iptv-org.github.io/iptv/countries/om.m3u',group:'عُمان',limit:180,arabicFeed:true},
-  {name:'IPTV-org · اليمن',url:'https://iptv-org.github.io/iptv/countries/ye.m3u',group:'اليمن',limit:180,arabicFeed:true},
-  {name:'IPTV-org · الجزائر',url:'https://iptv-org.github.io/iptv/countries/dz.m3u',group:'الجزائر',limit:220,arabicFeed:true},
-  {name:'IPTV-org · المغرب',url:'https://iptv-org.github.io/iptv/countries/ma.m3u',group:'المغرب',limit:220,arabicFeed:true},
-  {name:'IPTV-org · تونس',url:'https://iptv-org.github.io/iptv/countries/tn.m3u',group:'تونس',limit:180,arabicFeed:true},
-  {name:'IPTV-org · ليبيا',url:'https://iptv-org.github.io/iptv/countries/ly.m3u',group:'ليبيا',limit:180,arabicFeed:true},
-  {name:'IPTV-org · السودان',url:'https://iptv-org.github.io/iptv/countries/sd.m3u',group:'السودان',limit:180,arabicFeed:true},
-  {name:'Nexonic Verified · العالم',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u',group:'قنوات اجتازت الفحص',limit:4200,verified:true},
-  {name:'IPTV Nexus · بث اجتاز الفحص',url:'https://dearbulut.github.io/iptv/playlists/online.m3u',group:'قنوات تم فحصها',limit:4200,verified:true},
-  {name:'IPTV-org · جميع القنوات العالمية',url:'https://iptv-org.github.io/iptv/index.m3u',group:'قنوات العالم',limit:4200},
-  {name:'Nexonic · جميع القنوات المنشورة',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u',group:'قنوات العالم',limit:3000},
-  {name:'IPTV Nexus · أفضل بث لكل قناة',url:'https://dearbulut.github.io/iptv/playlists/best.m3u',group:'أفضل روابط البث',limit:3000},
-  {name:'Free-TV · قنوات مجانية',url:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',group:'قنوات مجانية',limit:1000},
-  {name:'Legal Free IPTV · قنوات مجانية مرخصة',url:'https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u',group:'قنوات مجانية موثقة',limit:1000},
-  {name:'IPTV-org · الرياضة',url:'https://iptv-org.github.io/iptv/categories/sports.m3u',group:'رياضة',limit:900},
-  {name:'IPTV-org · الأخبار',url:'https://iptv-org.github.io/iptv/categories/news.m3u',group:'أخبار',limit:900},
-  {name:'IPTV-org · الأطفال',url:'https://iptv-org.github.io/iptv/categories/kids.m3u',group:'أطفال',limit:600},
-  {name:'IPTV-org · الوثائقيات',url:'https://iptv-org.github.io/iptv/categories/documentary.m3u',group:'وثائقي',limit:600},
-  {name:'IPTV-org · الأفلام',url:'https://iptv-org.github.io/iptv/categories/movies.m3u',group:'أفلام',limit:600},
-  {name:'IPTV-org · أوروبا',url:'https://iptv-org.github.io/iptv/regions/europe.m3u',group:'أوروبا',limit:2200},
-  {name:'IPTV-org · آسيا',url:'https://iptv-org.github.io/iptv/regions/asia.m3u',group:'آسيا',limit:2200},
-  {name:'IPTV-org · أفريقيا',url:'https://iptv-org.github.io/iptv/regions/africa.m3u',group:'أفريقيا',limit:1600},
-  {name:'IPTV-org · الأمريكتان',url:'https://iptv-org.github.io/iptv/regions/americas.m3u',group:'الأمريكتان',limit:2400},
-  {name:'IPTV-org · اللغة الإنجليزية',url:'https://iptv-org.github.io/iptv/languages/eng.m3u',group:'قنوات باللغة الإنجليزية',limit:2200},
-  {name:'IPTV-org · اللغة الفرنسية',url:'https://iptv-org.github.io/iptv/languages/fra.m3u',group:'قنوات باللغة الفرنسية',limit:1200},
-  {name:'Nexonic · جودة 720p',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/quality/720p.m3u',group:'بث 720p',limit:2500,verified:true},
-  {name:'IPTV Nexus · جميع الروابط والنسخ الاحتياطية',url:'https://dearbulut.github.io/iptv/playlists/index.m3u',group:'روابط بديلة واحتياطية',limit:5000},
-  {name:'Adeel Validated · العربية',url:'https://raw.githubusercontent.com/AdeelWajid/iptv_validated_list/main/playlists/languages/ara.m3u',group:'عربي · فحص يومي إضافي',limit:1800,verified:true,arabicFeed:true,excludeHeaderStreams:true},
-  {name:'Adeel Validated · العالم',url:'https://raw.githubusercontent.com/AdeelWajid/iptv_validated_list/main/playlist.m3u',group:'قنوات اجتازت فحصاً يومياً إضافياً',limit:7000,verified:true,excludeHeaderStreams:true},
-  {name:'IPTV Nexus · اللغة العربية',url:'https://dearbulut.github.io/iptv/playlists/language/ara.m3u',group:'قنوات عربية · IPTV Nexus',limit:1000,verified:true,arabicFeed:true},
-  {name:'IPTV Nexus · الإمارات',url:'https://dearbulut.github.io/iptv/playlists/country/ae.m3u',group:'الإمارات · IPTV Nexus',limit:500,verified:true,arabicFeed:true},
-{name:'FreeCastHub · القنوات العامة القانونية',url:'https://raw.githubusercontent.com/freecasthub/public-iptv/main/playlist.m3u',group:'قنوات عامة من جهات بث رسمية',limit:1200,verified:true},
-{name:'FreeCastHub · الأخبار',url:'https://raw.githubusercontent.com/freecasthub/public-iptv/main/news.m3u',group:'أخبار عالمية مجانية',limit:500,verified:true},
-{name:'FreeCastHub · الرياضة',url:'https://raw.githubusercontent.com/freecasthub/public-iptv/main/sports.m3u',group:'رياضة مجانية',limit:500,verified:true},
-{name:'FreeCastHub · التعليم',url:'https://raw.githubusercontent.com/freecasthub/public-iptv/main/education.m3u',group:'تعليم وثقافة',limit:300,verified:true},
-{name:'IPTV-org · أوقيانوسيا',url:'https://iptv-org.github.io/iptv/regions/oceania.m3u',group:'أوقيانوسيا',limit:1000},
-{name:'IPTV-org · ألمانيا',url:'https://iptv-org.github.io/iptv/countries/de.m3u',group:'ألمانيا',limit:400},
-{name:'IPTV-org · المملكة المتحدة',url:'https://iptv-org.github.io/iptv/countries/gb.m3u',group:'المملكة المتحدة',limit:400},
-{name:'IPTV-org · فرنسا',url:'https://iptv-org.github.io/iptv/countries/fr.m3u',group:'فرنسا',limit:350},
-{name:'IPTV-org · الهند',url:'https://iptv-org.github.io/iptv/countries/in.m3u',group:'الهند',limit:500},
-{name:'IPTV-org · تركيا',url:'https://iptv-org.github.io/iptv/countries/tr.m3u',group:'تركيا',limit:350},
-{name:'IPTV-org · اليابان',url:'https://iptv-org.github.io/iptv/countries/jp.m3u',group:'اليابان',limit:350},
-{name:'IPTV-org · أستراليا',url:'https://iptv-org.github.io/iptv/countries/au.m3u',group:'أستراليا',limit:300},
-{name:'IPTV-org · نيوزيلندا',url:'https://iptv-org.github.io/iptv/countries/nz.m3u',group:'نيوزيلندا',limit:200},
-{name:'IPTV-org · كندا',url:'https://iptv-org.github.io/iptv/countries/ca.m3u',group:'كندا',limit:350},
-{name:'IPTV-org · البرازيل',url:'https://iptv-org.github.io/iptv/countries/br.m3u',group:'البرازيل',limit:350},
-{name:'IPTV-org · اللغة الإسبانية',url:'https://iptv-org.github.io/iptv/languages/spa.m3u',group:'لغة · الإسبانية',limit:1600},
-{name:'IPTV-org · اللغة البرتغالية',url:'https://iptv-org.github.io/iptv/languages/por.m3u',group:'لغة · البرتغالية',limit:1000},
-{name:'IPTV-org · اللغة الألمانية',url:'https://iptv-org.github.io/iptv/languages/deu.m3u',group:'لغة · الألمانية',limit:1000},
-{name:'IPTV-org · اللغة الإيطالية',url:'https://iptv-org.github.io/iptv/languages/ita.m3u',group:'لغة · الإيطالية',limit:900},
-{name:'IPTV-org · اللغة الروسية',url:'https://iptv-org.github.io/iptv/languages/rus.m3u',group:'لغة · الروسية',limit:1200},
-{name:'IPTV-org · اللغة الصينية',url:'https://iptv-org.github.io/iptv/languages/zho.m3u',group:'لغة · الصينية',limit:1000},
-{name:'IPTV-org · اللغة اليابانية',url:'https://iptv-org.github.io/iptv/languages/jpn.m3u',group:'لغة · اليابانية',limit:800},
-{name:'IPTV-org · اللغة الهندية',url:'https://iptv-org.github.io/iptv/languages/hin.m3u',group:'لغة · الهندية',limit:900},
-{name:'IPTV-org · اللغة التركية',url:'https://iptv-org.github.io/iptv/languages/tur.m3u',group:'لغة · التركية',limit:900},
-{name:'IPTV-org · اللغة الكورية',url:'https://iptv-org.github.io/iptv/languages/kor.m3u',group:'لغة · الكورية',limit:700},
-{name:'IPTV-org · اللغة الأوردية',url:'https://iptv-org.github.io/iptv/languages/urd.m3u',group:'لغة · الأوردية',limit:700},
-{name:'IPTV-org · اللغة الفارسية',url:'https://iptv-org.github.io/iptv/languages/fas.m3u',group:'لغة · الفارسية',limit:700},
-{name:'IPTV-org · اللغة الإندونيسية',url:'https://iptv-org.github.io/iptv/languages/ind.m3u',group:'لغة · الإندونيسية',limit:700},
-{name:'IPTV-org · اللغة التايلاندية',url:'https://iptv-org.github.io/iptv/languages/tha.m3u',group:'لغة · التايلاندية',limit:600},
-{name:'IPTV-org · اللغة البولندية',url:'https://iptv-org.github.io/iptv/languages/pol.m3u',group:'لغة · البولندية',limit:600},
-{name:'IPTV-org · اللغة الهولندية',url:'https://iptv-org.github.io/iptv/languages/nld.m3u',group:'لغة · الهولندية',limit:600},
-{name:'IPTV-org · اللغة الأوكرانية',url:'https://iptv-org.github.io/iptv/languages/ukr.m3u',group:'لغة · الأوكرانية',limit:600},
-{name:'IPTV-org · اللغة اليونانية',url:'https://iptv-org.github.io/iptv/languages/ell.m3u',group:'لغة · اليونانية',limit:500},
-{name:'IPTV-org · اللغة السويدية',url:'https://iptv-org.github.io/iptv/languages/swe.m3u',group:'لغة · السويدية',limit:400},
-{name:'IPTV-org · اللغة النرويجية',url:'https://iptv-org.github.io/iptv/languages/nor.m3u',group:'لغة · النرويجية',limit:400},
-{name:'IPTV-org · اللغة الرومانية',url:'https://iptv-org.github.io/iptv/languages/ron.m3u',group:'لغة · الرومانية',limit:500},
-{name:'IPTV-org · الولايات المتحدة',url:'https://iptv-org.github.io/iptv/countries/us.m3u',group:'الولايات المتحدة',limit:700},
-{name:'IPTV-org · إسبانيا',url:'https://iptv-org.github.io/iptv/countries/es.m3u',group:'إسبانيا',limit:400},
-{name:'IPTV-org · البرتغال',url:'https://iptv-org.github.io/iptv/countries/pt.m3u',group:'البرتغال',limit:300},
-{name:'IPTV-org · إيطاليا',url:'https://iptv-org.github.io/iptv/countries/it.m3u',group:'إيطاليا',limit:400},
-{name:'IPTV-org · روسيا',url:'https://iptv-org.github.io/iptv/countries/ru.m3u',group:'روسيا',limit:500},
-{name:'IPTV-org · الصين',url:'https://iptv-org.github.io/iptv/countries/cn.m3u',group:'الصين',limit:400},
-{name:'IPTV-org · كوريا الجنوبية',url:'https://iptv-org.github.io/iptv/countries/kr.m3u',group:'كوريا الجنوبية',limit:300},
-{name:'IPTV-org · باكستان',url:'https://iptv-org.github.io/iptv/countries/pk.m3u',group:'باكستان',limit:300},
-{name:'IPTV-org · بنغلادش',url:'https://iptv-org.github.io/iptv/countries/bd.m3u',group:'بنغلادش',limit:250},
-{name:'IPTV-org · إندونيسيا',url:'https://iptv-org.github.io/iptv/countries/id.m3u',group:'إندونيسيا',limit:300},
-{name:'IPTV-org · تايلاند',url:'https://iptv-org.github.io/iptv/countries/th.m3u',group:'تايلاند',limit:250},
-{name:'IPTV-org · بولندا',url:'https://iptv-org.github.io/iptv/countries/pl.m3u',group:'بولندا',limit:300},
-{name:'IPTV-org · هولندا',url:'https://iptv-org.github.io/iptv/countries/nl.m3u',group:'هولندا',limit:250},
-{name:'IPTV-org · أوكرانيا',url:'https://iptv-org.github.io/iptv/countries/ua.m3u',group:'أوكرانيا',limit:250},
-{name:'IPTV-org · اليونان',url:'https://iptv-org.github.io/iptv/countries/gr.m3u',group:'اليونان',limit:200},
-{name:'IPTV-org · السويد',url:'https://iptv-org.github.io/iptv/countries/se.m3u',group:'السويد',limit:200},
-{name:'IPTV-org · النرويج',url:'https://iptv-org.github.io/iptv/countries/no.m3u',group:'النرويج',limit:180},
-{name:'IPTV-org · المكسيك',url:'https://iptv-org.github.io/iptv/countries/mx.m3u',group:'المكسيك',limit:300},
-{name:'IPTV-org · الأرجنتين',url:'https://iptv-org.github.io/iptv/countries/ar.m3u',group:'الأرجنتين',limit:250},
-{name:'IPTV-org · تشيلي',url:'https://iptv-org.github.io/iptv/countries/cl.m3u',group:'تشيلي',limit:200},
-{name:'IPTV-org · كولومبيا',url:'https://iptv-org.github.io/iptv/countries/co.m3u',group:'كولومبيا',limit:250},
-{name:'IPTV-org · جنوب أفريقيا',url:'https://iptv-org.github.io/iptv/countries/za.m3u',group:'جنوب أفريقيا',limit:250},
-{name:'IPTV-org · نيجيريا',url:'https://iptv-org.github.io/iptv/countries/ng.m3u',group:'نيجيريا',limit:250},
-{name:'IPTV-org · كينيا',url:'https://iptv-org.github.io/iptv/countries/ke.m3u',group:'كينيا',limit:200},
-{name:'IPTV-org · غانا',url:'https://iptv-org.github.io/iptv/countries/gh.m3u',group:'غانا',limit:180},
-{name:'IPTV-org · إيران',url:'https://iptv-org.github.io/iptv/countries/ir.m3u',group:'إيران',limit:250},
-{name:'IPTV-org · أفغانستان',url:'https://iptv-org.github.io/iptv/countries/af.m3u',group:'أفغانستان',limit:180},
-{name:'IPTV-org · نيبال',url:'https://iptv-org.github.io/iptv/countries/np.m3u',group:'نيبال',limit:180},
-{name:'IPTV-org · سريلانكا',url:'https://iptv-org.github.io/iptv/countries/lk.m3u',group:'سريلانكا',limit:180},
-{name:'IPTV-org · ماليزيا',url:'https://iptv-org.github.io/iptv/countries/my.m3u',group:'ماليزيا',limit:220},
-{name:'IPTV-org · الفلبين',url:'https://iptv-org.github.io/iptv/countries/ph.m3u',group:'الفلبين',limit:300},
-{name:'IPTV-org · سنغافورة',url:'https://iptv-org.github.io/iptv/countries/sg.m3u',group:'سنغافورة',limit:180},
-{name:'IPTV-org · قبرص',url:'https://iptv-org.github.io/iptv/countries/cy.m3u',group:'قبرص',limit:150},
-{name:'IPTV-org · سويسرا',url:'https://iptv-org.github.io/iptv/countries/ch.m3u',group:'سويسرا',limit:200},
-{name:'IPTV-org · النمسا',url:'https://iptv-org.github.io/iptv/countries/at.m3u',group:'النمسا',limit:200},
-{name:'IPTV-org · بلجيكا',url:'https://iptv-org.github.io/iptv/countries/be.m3u',group:'بلجيكا',limit:200},
-{name:'IPTV-org · أيرلندا',url:'https://iptv-org.github.io/iptv/countries/ie.m3u',group:'أيرلندا',limit:180},
-{name:'IPTV-org · التشيك',url:'https://iptv-org.github.io/iptv/countries/cz.m3u',group:'التشيك',limit:180},
-{name:'IPTV-org · المجر',url:'https://iptv-org.github.io/iptv/countries/hu.m3u',group:'المجر',limit:180},
-{name:'IPTV-org · رومانيا',url:'https://iptv-org.github.io/iptv/countries/ro.m3u',group:'رومانيا',limit:220},
-{name:'IPTV-org · بلغاريا',url:'https://iptv-org.github.io/iptv/countries/bg.m3u',group:'بلغاريا',limit:180},
-{name:'IPTV-org · صربيا',url:'https://iptv-org.github.io/iptv/countries/rs.m3u',group:'صربيا',limit:180},
-{name:'IPTV-org · كرواتيا',url:'https://iptv-org.github.io/iptv/countries/hr.m3u',group:'كرواتيا',limit:160},
-{name:'IPTV-org · سلوفينيا',url:'https://iptv-org.github.io/iptv/countries/si.m3u',group:'سلوفينيا',limit:150},
-{name:'IPTV-org · سلوفاكيا',url:'https://iptv-org.github.io/iptv/countries/sk.m3u',group:'سلوفاكيا',limit:150},
-{name:'IPTV-org · الدنمارك',url:'https://iptv-org.github.io/iptv/countries/dk.m3u',group:'الدنمارك',limit:160},
-{name:'IPTV-org · فنلندا',url:'https://iptv-org.github.io/iptv/countries/fi.m3u',group:'فنلندا',limit:160},
-{name:'IPTV-org · آيسلندا',url:'https://iptv-org.github.io/iptv/countries/is.m3u',group:'آيسلندا',limit:100},
-{name:'IPTV-org · أوروغواي',url:'https://iptv-org.github.io/iptv/countries/uy.m3u',group:'أوروغواي',limit:150},
-{name:'IPTV-org · بيرو',url:'https://iptv-org.github.io/iptv/countries/pe.m3u',group:'بيرو',limit:200},
-{name:'IPTV-org · الإكوادور',url:'https://iptv-org.github.io/iptv/countries/ec.m3u',group:'الإكوادور',limit:160},
-{name:'IPTV-org · فنزويلا',url:'https://iptv-org.github.io/iptv/countries/ve.m3u',group:'فنزويلا',limit:180},
-{name:'IPTV-org · بوليفيا',url:'https://iptv-org.github.io/iptv/countries/bo.m3u',group:'بوليفيا',limit:150},
-{name:'IPTV-org · كوستاريكا',url:'https://iptv-org.github.io/iptv/countries/cr.m3u',group:'كوستاريكا',limit:150},
-{name:'IPTV-org · جمهورية الدومينيكان',url:'https://iptv-org.github.io/iptv/countries/do.m3u',group:'جمهورية الدومينيكان',limit:150},
-{name:'IPTV-org · الرسوم المتحركة',url:'https://iptv-org.github.io/iptv/categories/animation.m3u',group:'الرسوم المتحركة',limit:350},
-{name:'IPTV-org · الكوميديا',url:'https://iptv-org.github.io/iptv/categories/comedy.m3u',group:'الكوميديا',limit:350},
-{name:'IPTV-org · الطبخ',url:'https://iptv-org.github.io/iptv/categories/cooking.m3u',group:'الطبخ',limit:250},
-{name:'IPTV-org · الثقافة',url:'https://iptv-org.github.io/iptv/categories/culture.m3u',group:'الثقافة',limit:350},
-{name:'IPTV-org · التعليم',url:'https://iptv-org.github.io/iptv/categories/education.m3u',group:'التعليم',limit:350},
-{name:'IPTV-org · الترفيه',url:'https://iptv-org.github.io/iptv/categories/entertainment.m3u',group:'الترفيه',limit:500},
-{name:'IPTV-org · العائلة',url:'https://iptv-org.github.io/iptv/categories/family.m3u',group:'العائلة',limit:250},
-{name:'IPTV-org · العامة',url:'https://iptv-org.github.io/iptv/categories/general.m3u',group:'العامة',limit:700},
-{name:'IPTV-org · البرلمان',url:'https://iptv-org.github.io/iptv/categories/legislative.m3u',group:'البرلمان',limit:200},
-{name:'IPTV-org · نمط الحياة',url:'https://iptv-org.github.io/iptv/categories/lifestyle.m3u',group:'نمط الحياة',limit:250},
-{name:'IPTV-org · الموسيقى',url:'https://iptv-org.github.io/iptv/categories/music.m3u',group:'الموسيقى',limit:700},
-{name:'IPTV-org · الدينية',url:'https://iptv-org.github.io/iptv/categories/religious.m3u',group:'الدينية',limit:350},
-{name:'IPTV-org · المسلسلات',url:'https://iptv-org.github.io/iptv/categories/series.m3u',group:'المسلسلات',limit:350},
-{name:'IPTV-org · الطقس',url:'https://iptv-org.github.io/iptv/categories/weather.m3u',group:'الطقس',limit:150},
- ];
+ const feeds=[{name:'Sharaf Verified · مصادر موثوقة',url:new URL('sharaf-tv-verified.m3u',document.baseURI).href,group:'قنوات اجتازت الفحص الدوري',limit:1000,verified:true}];
  const isArabicChannel=(item,feed)=>{
   const langs=String(item.language||'').toLowerCase().split(/[;,]/).map(x=>x.trim());
   const countries=String(item.country||'').toLowerCase().split(/[;,]/).map(x=>x.trim());
@@ -571,13 +419,17 @@ async function loadGlobalGuide(force=false){
   status('لم تنجح أي قائمة في التحميل. قد يمنع الاتصال CORS أو يكون المصدر متوقفاً. '+errors.slice(0,3).join(' | '),true);return;
  }
  merged.sort((a,b)=>(b.arabicPriority||0)-(a.arabicPriority||0)||(Number(b.verified)-Number(a.verified)));
- const finalChannels=normalizeChannels(merged.slice(0,12000),'sharaf-world-v228');
- const p={id:'sharaf-world-library-v229',name:'Sharaf Global IPTV · العالم والعربية أولاً',kind:'مكتبة M3U عالمية متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
+ const finalChannels=normalizeChannels(merged.slice(0,1000),'sharaf-world-verified-v1');
+ const verifiedUrls=finalChannels.filter(c=>c.verified&&c.url).map(c=>c.url);
+ workingUrls=[...new Set([...verifiedUrls,...workingUrls])].slice(0,1200);
+ failedUrls=failedUrls.filter(url=>!verifiedUrls.includes(url));
+ save('sharaf_tv_working_urls_v210',workingUrls);save('sharaf_tv_failed_urls_v222',failedUrls);
+ const p={id:'sharaf-world-verified-library-v1',name:'Sharaf Global IPTV · قنوات موثوقة اجتازت الفحص',kind:'مكتبة موثوقة متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
  playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v221','sharaf-world-library-v222','sharaf-world-library-v223','sharaf-world-library-v225','sharaf-world-library-v228','sharaf-world-library-v229'].includes(x.id));
  playlists.unshift(p);
  let savedOk=save(STORE,playlists);
- if(!savedOk&&p.channels.length>5000){p.channels=p.channels.slice(0,7000);savedOk=save(STORE,playlists)}
- try{localStorage.setItem('sharaf-world-library-v229-updated',String(Date.now()))}catch{}
+ if(!savedOk&&p.channels.length>500){p.channels=p.channels.slice(0,500);savedOk=save(STORE,playlists)}
+ try{localStorage.setItem('sharaf-world-library-v1-updated',String(Date.now()))}catch{}
  activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';channelRenderLimit=80;
  $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
  $('stv2-list-title').textContent='Sharaf Global IPTV · '+channels.length+' قناة';
@@ -586,12 +438,12 @@ async function loadGlobalGuide(force=false){
  status('اكتمل التجميع: '+channels.length+' قناة · منها '+arabicCount+' قناة عربية أو ذات أولوية عربية · '+verifiedCount+' قناة اجتازت فحص المصدر. نجح '+results.filter(x=>x.status==='fulfilled').length+' من '+feeds.length+' مصدراً. '+(errors.length?'تعذر الوصول إلى '+errors.length+' مصادر أخرى. ':'')+(savedOk?'حُفظت المكتبة على الجهاز.':'تعذر حفظ المكتبة كاملة بسبب مساحة التخزين؛ تبقى متاحة لهذه الجلسة.'));
 }
 
-const AUTO_REFRESH_KEY='sharaf_tv_world_last_success_v229';
-const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v229';
+const AUTO_REFRESH_KEY='sharaf_tv_world_last_success_v1';
+const AUTO_ATTEMPT_KEY='sharaf_tv_world_last_attempt_v1';
 let autoRefreshRunning=false;
 async function refreshWorldLibraryIfDue(reason='scheduled'){
  if(autoRefreshRunning||activeTab!=='world'||!navigator.onLine||document.hidden)return;
- const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v229-updated')||localStorage.getItem('sharaf-world-library-v228-updated')||localStorage.getItem('sharaf-world-library-v225-updated')||localStorage.getItem('sharaf-world-library-v223-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
+ const now=Date.now(),lastSuccess=Number(localStorage.getItem(AUTO_REFRESH_KEY)||localStorage.getItem('sharaf-world-library-v1-updated')||localStorage.getItem('sharaf-world-library-v228-updated')||localStorage.getItem('sharaf-world-library-v225-updated')||localStorage.getItem('sharaf-world-library-v223-updated')||localStorage.getItem('sharaf-world-library-v210-updated')||0),lastAttempt=Number(localStorage.getItem(AUTO_ATTEMPT_KEY)||0);
  if(now-lastSuccess<24*60*60*1000||now-lastAttempt<2*60*60*1000)return;
  autoRefreshRunning=true;
  try{
