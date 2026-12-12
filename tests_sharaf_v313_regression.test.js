@@ -269,7 +269,7 @@ console.log('Sharaf v373 in-app league tabs and country/team flag regressions pa
 // v389: TV layout is rendered once in the original shell; observer-based rearrangement is disabled.
 const tvSimpleJsV383 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v383.js'), 'utf8');
 const tvSimpleCssV389 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v389.css'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-simple-v389.css?v=392'), 'v389 compact TV styling is loaded');
+assert.ok(loader.includes('sharaf-tv-simple-v389.css?v=394'), 'v389 compact TV styling is loaded');
 assert.ok(!loader.includes('sharaf-tv-simple-v383.js?v=') && !loader.includes('sharaf-tv-adaptive-layout-v332.js?v='), 'post-render DOM-moving observers are not active');
 assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.includes('MutationObserver'), 'legacy layout script is identified as a DOM-mutating observer and intentionally not loaded');
 assert.ok(tvSimpleCssV389.includes('#television .stv2-redesign{') && tvSimpleCssV389.includes('display:flex!important') && tvSimpleCssV389.includes('grid-template-areas:none!important') && tvSimpleCssV389.includes('#television .stv2-source-box,#television .stv2-manage{display:block!important'), 'v389 CSS explicitly overrides legacy adaptive grid and hidden source styles');
@@ -283,14 +283,14 @@ const tvLoaderCurrent = fs.readFileSync(path.join(root, 'sharaf-section-loader-v
 assert.ok(tvSingleLayout.indexOf('stv2-player-card') < tvSingleLayout.indexOf('stv2-source-box'), 'TV player is rendered before source actions in the original shell');
 assert.ok(tvSingleLayout.includes('stv2-simple-source') && tvSingleLayout.includes('القنوات'), 'compact source actions and tab labels are rendered directly');
 assert.ok(!tvLoaderCurrent.includes('sharaf-tv-simple-v383.js?v=') && !tvLoaderCurrent.includes('sharaf-tv-adaptive-layout-v332.css?v='), 'legacy DOM-moving script and conflicting adaptive grid CSS are not loaded');
-assert.ok(tvLoaderCurrent.includes('sharaf-tv-dramalive-v233.js?v=392'), 'TV shell renderer is loaded from the current cache-busted asset');
+assert.ok(tvLoaderCurrent.includes('sharaf-tv-dramalive-v233.js?v=394'), 'TV shell renderer is loaded from the current cache-busted asset');
 console.log('Sharaf TV single-render layout regression checks passed.');
 
 
 // v390: distinct Sharaf TV identity and Syrian match-only broadcast links.
 const tvIdentity390 = fs.readFileSync(path.join(root, 'sharaf-tv-identity-v390.css'), 'utf8');
 const syrianTv390 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v390.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-identity-v390.css?v=392'), 'TV identity stylesheet is loaded in v391');
+assert.ok(loader.includes('sharaf-tv-identity-v390.css?v=394'), 'TV identity stylesheet is loaded in v391');
 assert.ok(tvIdentity390.includes('#television .stv2-header') && tvIdentity390.includes('#television .stv2-player-card') && tvIdentity390.includes('#television .stv2-channel-list'), 'v390 identity styles the TV header, player and channel list');
 assert.ok(!syrianTv390.includes('sharaf-syrian-free-card') && !syrianTv390.includes('<iframe'), 'Syrian football streams are no longer embedded inside the TV section');
 assert.ok(syrianTv390.includes('sharaf-syrian-match') && syrianTv390.includes('youtube.com/@ana.sooria/live') && syrianTv390.includes('prime2tv.com/series/primeleague'), 'Syrian match cards offer YouTube and Prime links only inside Matches');
@@ -302,7 +302,7 @@ console.log('Sharaf v390 TV identity and match-only stream-link regressions pass
 // v391: approved studio reference layout and direct IPTV/M3U entry points.
 const tvRefCss394 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v394.css'), 'utf8');
 const tvRefJs392 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v392.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-reference-v394.css?v=393') && loader.includes('sharaf-tv-reference-v392.js?v=393'), 'v394 phone layout assets are loaded after the TV player');
+assert.ok(loader.includes('sharaf-tv-reference-v394.css?v=394') && loader.includes('sharaf-tv-reference-v392.js?v=394'), 'v394 phone layout assets are loaded after the TV player');
 assert.ok(tvRefCss392.includes('.stv391-actions') && tvRefCss392.includes('.stv391-directory') && tvRefCss392.includes('direction:ltr'), 'v394 keeps the native phone width, stacks satellite and channel sections, and removes zoom scaling');
 assert.ok(tvRefJs392.includes('إضافة قائمة M3U') && tvRefJs392.includes('إضافة اشتراك IPTV') && tvRefJs392.includes("makeAction('☆','المفضلة'"), 'v392 exposes favorites, M3U and IPTV actions with compact player controls');
 assert.ok(html.includes('name="application-version" content="394"') && serviceWorker.includes('sharaf-platform-v394-1'), 'application and service worker caches are v394');
