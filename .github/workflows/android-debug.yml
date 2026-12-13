@@ -1,0 +1,85 @@
+name: Build independent Sharaf Android APK
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'sharaf-mobile-webview-repair-v1.css'
+      - 'sharaf-mobile-webview-repair-v1.js'
+      - '.github/workflows/android-debug.yml'
+      - '.gitlab-ci.yml'
+      - 'index.html'
+      - '*.js'
+      - '*.css'
+      - '*.json'
+      - '*.webmanifest'
+      - '*.m3u'
+      - '*.png'
+      - '*.jpg'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-debug:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          test -n "$SDKMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install Capacitor dependencies
+        working-directory: android
+        run: npm install --no-audit --no-fund
+
+      - name: Copy and verify complete web assets
+        working-directory: android
+        run: |
+          npm run prepare:web
+          npm run verify:web
+
+      - name: Generate and sync Android project
+        working-directory: android
+        run: |
+          npx cap add android
+          npm run prepare:icons
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: sharaf-android-debug
+          path: android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
