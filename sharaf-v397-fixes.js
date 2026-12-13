@@ -38,7 +38,7 @@ function dedupeCards(){
  });
 }
 const TV_STYLE='sharaf-v397-tv-layout';
-const tvCss=String.raw\`
+const tvCss=String.raw`
 #television .stv2-redesign .stv391-directory.stv397-split{display:grid!important;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:7px!important;align-items:start!important;direction:ltr!important;width:100%!important;min-width:0!important}
 #television .stv397-split>.stv2-satellites{grid-column:1/-1!important;grid-row:1!important;min-width:0!important}
 #television .stv397-split>.stv397-player{grid-column:1!important;grid-row:2!important;min-width:0!important;width:100%!important;margin:0!important;align-self:start!important}
@@ -68,7 +68,7 @@ main{padding-bottom:112px!important}
 #sharafWorldApp #swCompareA,#sharafWorldApp #swCompareB{display:block!important;width:100%!important;min-height:48px!important;color:#fff!important;background:#06172a!important}
 #sharafWorldApp #swDailyTrip .sw-detail{display:flex!important;align-items:center!important;gap:10px!important;min-height:54px}
 #sharafWorldApp #swDailyTrip .sw-flag-fallback{font-size:30px}
-\`;
+`;
 function applyTvLayout(){
  if(!tv)return;
  const app=tv.querySelector('.stv2-redesign'),player=app?.querySelector('.stv2-player-card'),dir=app?.querySelector('.stv391-directory');
