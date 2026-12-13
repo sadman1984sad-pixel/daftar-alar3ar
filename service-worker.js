@@ -1,10 +1,11 @@
 // v405: compact home/footer spacing and refresh app shell.
-const CACHE = "sharaf-platform-v416-1";
+const CACHE = "sharaf-platform-v417-1";
 const CORE = [
   "./index.html",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-v406-mobile-repair.css?v=406",
   "./sharaf-v412-reference-header.css?v=412",
+  "./sharaf-v417-header-controls.css?v=417",
   "./sharaf-tv-first-paint-v398.css?v=398",
   "./sharaf-v396-fixes.css?v=399",
   "./manifest.webmanifest",
