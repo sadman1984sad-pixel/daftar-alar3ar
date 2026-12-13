@@ -24,7 +24,9 @@
  function getPanels(){
   // Use direct children instead of :scope: older Android WebViews have had
   // inconsistent :scope support on Element.querySelectorAll.
-  return Array.from(main.querySelectorAll('.panel'));
+  // Only the root section panels belong to the main navigation. Nested
+  // panels are internal content and must not be hidden by the global switch.
+  return Array.from(main.children||[]).filter(element=>element&&element.classList&&element.classList.contains('panel'));
  }
  function display(target){
   const panels=getPanels();
