@@ -46,15 +46,15 @@ assert.equal(api.relevantProphetTitle('ثوبان مولى النبي محمد',
 assert.equal(api.relevantProphetTitle('تابوت موسى', 'محمد', 'ar'), false);
 assert.equal(api.relevantProphetTitle('Moses in Islam', 'محمد', 'en'), false);
 
-const headerV412 = fs.readFileSync(path.join(root, 'sharaf-v412-reference-header.css'), 'utf8');
-const voiceLauncher = fs.readFileSync(path.join(root, 'sharaf-voice-position-v279.js'), 'utf8');
-assert.ok(html.includes('sharaf-v412-reference-header.css?v=412'), 'approved v412 header layout is loaded after older header layers');
-assert.ok(headerV412.includes('grid-template-areas:"actions title logo"') && headerV412.includes('.header-info-row'), 'header controls stay left, brand centered, profile right, and weather/date share one row');
-assert.ok(html.includes('sharaf-voice-position-v279.js?v=418') && html.includes('sharaf-v417-header-controls.css?v=417'), 'v417 header control stylesheet and voice script are loaded');
-assert.ok(html.indexOf('id="sharafVoiceHeaderLauncher"') > html.indexOf('class="notification-stack no-print"') && html.indexOf('id="sharafVoiceHeaderLauncher"') < html.indexOf('class="notification-stack no-print"') + 700, 'voice assistant is nested directly below the notification button');
-assert.ok(headerV412.includes('.header-info-row') && voiceLauncher.includes("setProperty('position','relative','important')"), 'voice button remains in normal vertical notification stack and weather/date row remains intact');
-const headerV417 = fs.readFileSync(path.join(root, 'sharaf-v417-header-controls.css'), 'utf8');
-assert.ok(headerV417.includes('flex-direction:column!important') && headerV417.includes('gap:5px!important') && !headerV417.includes('position:absolute!important;inset:0!important'), 'menu remains left and notification/voice buttons are stacked beside it');
+const headerMarkup = html.slice(html.indexOf('<header>'), html.indexOf('</header>') + 9);
+const legacyHeaderCss = fs.readFileSync(path.join(root, 'sharaf-header-clean-v245.css'), 'utf8');
+const mobileRepairCss = fs.readFileSync(path.join(root, 'sharaf-mobile-webview-repair-v1.css'), 'utf8');
+assert.ok(headerMarkup.includes('class="brand-head"') && headerMarkup.includes('class="brand-logo"') && headerMarkup.includes('class="brand-title"'), 'v340 header brand composition is preserved');
+assert.ok(headerMarkup.includes('id="sharafHeaderWeather"') && headerMarkup.includes('id="sharafHeaderDate"'), 'v340 weather and date widgets remain in the header');
+assert.ok(headerMarkup.includes('id="sharafVoiceHeaderLauncher"') && headerMarkup.includes('class="notification-stack no-print"'), 'voice and notification controls remain in the original header markup');
+assert.ok(!html.includes('sharaf-v417-header-controls.css') && !html.includes('sharaf-v412-reference-header.css'), 'experimental header override styles are not loaded');
+assert.ok(!mobileRepairCss.includes('grid-template-areas:"title logo"') && !mobileRepairCss.includes('Sharaf visual refinement v2'), 'WebView repair does not override the v340 header layout');
+assert.ok(legacyHeaderCss.includes('#sharafVoiceHeaderLauncher') && legacyHeaderCss.includes('top:112px!important'), 'original voice launcher positioning from v340 remains available');
 assert.ok(engineSource.includes('overflow-y:scroll!important') && engineSource.includes('height:0;max-height:none;min-height:0'), 'research reader has a dedicated flex scroll viewport');
 assert.ok(engineSource.includes('assistantTurn!==(window.__sharafAssistantTurnId||0)'), 'stale research results are blocked when a newer assistant turn starts');
 const debtDirectionMatch = debtSource.match(/function classifyDebtDirection\(raw\)\{([\s\S]*?)\n\}/);
