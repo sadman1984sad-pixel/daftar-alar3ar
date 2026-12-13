@@ -315,6 +315,12 @@ const v396Css = fs.readFileSync(path.join(root, 'sharaf-v396-fixes.css'), 'utf8'
 assert.ok(html.includes('sharaf-v396-fixes.js?v=396') && html.includes('sharaf-v396-fixes.css?v=396'), 'v396 fixes are loaded by the platform');
 assert.ok(v396Js.includes('dedupePlaylists') && v396Js.includes('sharaf_tv_playlists_v200'), 'v396 consolidates duplicate saved IPTV lists');
 assert.ok(v396Js.includes('swCompareBtn') && v396Js.includes('swDailyOpen'), 'v396 repairs country comparison and daily trip actions');
+const worldV1 = fs.readFileSync(path.join(root, 'sharaf-around-world-v1.js'), 'utf8');
+const mobileFixCss = fs.readFileSync(path.join(root, 'sharaf-v396-fixes.css'), 'utf8');
+assert.ok(worldV1.includes('const flagEmoji=code=>') && worldV1.includes('class="sw-flag-emoji"'), 'country directory renders dependable flag glyphs instead of broken remote images');
+assert.ok(mobileFixCss.includes('body>footer{position:static!important') && mobileFixCss.includes('#home.sharaf-dashboard{display:block!important'), 'home footer remains in document flow below the dashboard cards');
+assert.ok(html.includes('sharaf-v396-fixes.css?v=399') && html.includes('sharaf-around-world-v1.js?v=5'), 'v399 mobile and country flag assets are cache-busted');
+assert.ok(serviceWorker.includes('sharaf-platform-v399-1'), 'Service Worker cache matches v399');
 const worldV2 = fs.readFileSync(path.join(root, 'sharaf-around-world-v2.js'), 'utf8');
 assert.ok(worldV2.includes('built=false') && worldV2.includes('if(built||!countries.length)return'), 'world comparison initializes only once when data event and polling overlap');
 assert.ok(worldV2.includes("$('swCompareA').addEventListener('change',compare)") && worldV2.includes('compare();loadRates();'), 'world comparison renders immediately and refreshes when either country changes');
