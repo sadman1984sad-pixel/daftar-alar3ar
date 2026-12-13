@@ -1,5 +1,5 @@
-// v403: refresh app shell and enforce visible active section panels.
-const CACHE = "sharaf-platform-v403-1";
+// v404: refresh app shell and enforce visible active section panels.
+const CACHE = "sharaf-platform-v404-1";
 const CORE = [
   "./index.html",
   "./sharaf-v397-fixes.js?v=397",
