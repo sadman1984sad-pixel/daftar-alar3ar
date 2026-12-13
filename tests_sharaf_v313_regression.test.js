@@ -353,3 +353,15 @@ assert.ok(html.includes('data-nav-menu="true"'), 'bottom More button opens the s
 assert.ok(navigationV400.includes("document.addEventListener('click'") && navigationV400.includes("event.stopImmediatePropagation()"), 'navigation recovery captures clicks before stale handlers');
 assert.ok(navigationV400.includes('main.querySelectorAll(\':scope > .panel\')') && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
 console.log('Sharaf v400 navigation recovery regressions passed.');
+
+
+// v402: all top-level sections remain navigable, while nested data-tab controls
+// are not swallowed by the global section handler.
+const navigationSource = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8');
+assert.ok(navigationSource.includes('Array.from(main.children||[])'), 'navigation enumerates direct main children without :scope');
+assert.ok(navigationSource.includes("if(!getPanels().some(panel=>panel.id===target))return;"), 'global handler ignores non-section data-tab controls');
+assert.ok(navigationSource.includes('window.SharafNavigationV400={navigate,display,openMenu,closeMenu,getPanels}'), 'navigation exposes a deterministic panel list for diagnostics');
+const sectionIds = [...html.matchAll(/<section\\b[^>]*\\bid=["']([^"']+)["'][^>]*class=["'][^"']*\\bpanel\\b[^"']*["']/gi)].map(m=>m[1]);
+assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && sectionIds.includes('sharafworld'), 'main HTML contains expected primary sections');
+assert.ok(sectionIds.length > 30, 'all platform section panels are present in the document');
+console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel discovery and nested-tab event isolation.');
