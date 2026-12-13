@@ -1,9 +1,8 @@
 // v400: refresh app shell and navigation recovery assets.
-const CACHE = "sharaf-platform-v400-1";
+const CACHE = "sharaf-platform-v401-1";
 const CORE = [
   "./index.html",
   "./sharaf-v397-fixes.js?v=397",
-  "./sharaf-navigation-v400.js?v=400",
   "./sharaf-tv-first-paint-v398.css?v=398",
   "./sharaf-v396-fixes.css?v=399",
   "./manifest.webmanifest",

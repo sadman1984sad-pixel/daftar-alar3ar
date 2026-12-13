@@ -79,7 +79,7 @@ jobs:
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
           if (!html.includes('sharaf-reference-content-v375.js?v=375') || !referenceContent.includes("getElementById('religionKnowledgeLibrary')")) throw new Error('Knowledge reference content v375 is not loaded as an external script');
-          if (!sw.includes('sharaf-platform-v400-1')) throw new Error('Service worker cache is not v399');
+          if (!sw.includes('sharaf-platform-v401-1')) throw new Error('Service worker cache is not v399');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) refs.add(m[1]);
