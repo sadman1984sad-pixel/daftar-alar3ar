@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const root=path.resolve('android');
+const root=process.cwd();
 const svg=path.resolve(root,'..','sharaf-app-icon.svg');
 const res=path.join(root,'android','app','src','main','res');
 if(!fs.existsSync(svg)) throw new Error('Sharaf app icon SVG is missing.');
