@@ -346,7 +346,7 @@ console.log('Sharaf v396 regression assertions passed.');
 // v397: service-worker and TV lazy-loader cache-coherence checks.
 assert.ok(serviceWorker.includes('const CACHE = "sharaf-platform-v406-1"'), 'Service Worker cache is v397');
 assert.ok(serviceWorker.includes('./sharaf-v397-fixes.js?v=397') && serviceWorker.includes('./sharaf-v396-fixes.css?v=399'), 'v397 cache pre-caches the existing fixes script and stylesheet');
-assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'index loads the refreshed section loader');
+assert.ok(html.includes('sharaf-section-loader-v250.js?v=406'), 'index loads the refreshed section loader');
 assert.ok(loader.includes('sharaf-tv-dramalive-v233.js?v=406') && loader.includes('sharaf-tv-reference-v395.js?v=398') && loader.includes('sharaf-tv-simple-v389.css?v=398'), 'TV JavaScript and CSS use the v397 cache-busting key');
 console.log('Sharaf v397 service-worker and TV cache-coherence checks passed.');
 
