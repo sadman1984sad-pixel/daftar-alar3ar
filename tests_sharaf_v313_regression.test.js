@@ -209,10 +209,10 @@ console.log('Sharaf v359 Syrian Premier League integration regression checks pas
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="396"'), 'application version matches current v391');
+assert.ok(html.includes('name="application-version" content="406"'), 'application version matches current v406');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
-assert.ok(serviceWorker.includes('sharaf-platform-v405-1'), 'Service Worker cache is bumped for native navigation restoration');
+assert.ok(serviceWorker.includes('sharaf-platform-v406-1'), 'Service Worker cache is bumped for v406 mobile repairs');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
 assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') && league360.includes("data-syrian-tab"), 'Syrian League standings and scorers are rendered from native in-app data panels');
@@ -221,6 +221,12 @@ assert.ok(syrianFreeTvSource.includes('stv2-prime-league-link') && syrianFreeTvS
 assert.ok(league360.includes('MutationObserver(init)'), 'Syrian League panel reinitializes after lazy section DOM changes');
 assert.ok(loader360.includes('television:{css:') && loader360.includes('sharaf-tv-dramalive-v233.js?v=398'), 'TV assets use the v397 lazy-loader cache key');
 console.log('Sharaf v360 native Syrian League and TV lazy-loader regressions passed.');
+const v406css = fs.readFileSync(path.join(root, 'sharaf-v406-mobile-repair.css'), 'utf8');
+const v406js = fs.readFileSync(path.join(root, 'sharaf-v406-mobile-repair.js'), 'utf8');
+assert.ok(html.includes('sharaf-v406-mobile-repair.css?v=406') && html.includes('sharaf-v406-mobile-repair.js?v=406'), 'v406 mobile repairs are loaded after legacy layout patches');
+assert.ok(v406css.includes('#products.panel.active') && v406css.includes('overflow-y:hidden!important'), 'Products table remains horizontal-only so the page can scroll vertically');
+assert.ok(v406css.includes('flex-direction:column!important') && v406css.includes('stv397-split'), 'mobile TV layout overrides the legacy two-column split');
+assert.ok(v406js.includes('stv396-player') && v406js.includes('stv397-player') && v406js.includes('stv2-channel-area'), 'TV order guard handles both legacy player layout classes');
 
 
 // v369: prevent malformed literal newline escapes in active Syrian modules.
