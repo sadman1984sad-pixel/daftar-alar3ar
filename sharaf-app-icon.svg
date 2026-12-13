@@ -1,27 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <radialGradient id="night" cx="32%" cy="24%" r="80%"><stop stop-color="#174d7d"/><stop offset=".52" stop-color="#071d3b"/><stop offset="1" stop-color="#020817"/></radialGradient>
- <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".2" stop-color="#8299b2"/><stop offset=".42" stop-color="#fff"/><stop offset=".68" stop-color="#647b96"/><stop offset="1" stop-color="#eaf7ff"/></linearGradient>
- <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ffaff"/><stop offset=".45" stop-color="#00b8ff"/><stop offset="1" stop-color="#0874d6"/></linearGradient>
- <linearGradient id="silverText" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#c5e8ff"/><stop offset="1" stop-color="#7896b8"/></linearGradient>
- <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
- <clipPath id="globe"><circle cx="256" cy="236" r="132"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123e79"/><stop offset=".48" stop-color="#061a39"/><stop offset="1" stop-color="#020817"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff4b2"/><stop offset=".22" stop-color="#ffdc62"/><stop offset=".55" stop-color="#c88716"/><stop offset=".8" stop-color="#ffe99a"/><stop offset="1" stop-color="#9a5b08"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9ffff"/><stop offset=".45" stop-color="#16d5ff"/><stop offset="1" stop-color="#0870e5"/></linearGradient>
+ <radialGradient id="earth" cx="35%" cy="25%" r="75%"><stop stop-color="#45c9ff"/><stop offset=".45" stop-color="#0757a4"/><stop offset="1" stop-color="#03142e"/></radialGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+ <clipPath id="clip"><circle cx="256" cy="337" r="119"/></clipPath>
 </defs>
-<rect width="512" height="512" rx="112" fill="#020817"/>
-<rect x="7" y="7" width="498" height="498" rx="105" fill="url(#night)" stroke="url(#cyan)" stroke-width="8"/>
-<circle cx="256" cy="246" r="207" fill="none" stroke="#00bfff" stroke-width="16" opacity=".22" filter="url(#glow)"/>
-<circle cx="256" cy="246" r="205" fill="none" stroke="url(#chrome)" stroke-width="14"/>
-<circle cx="256" cy="246" r="187" fill="none" stroke="#6fcfff" stroke-width="3" opacity=".85"/>
-<circle cx="256" cy="236" r="132" fill="#06284a" stroke="url(#cyan)" stroke-width="8"/>
-<g clip-path="url(#globe)" fill="none" stroke="#37cfff" opacity=".62">
- <ellipse cx="256" cy="236" rx="60" ry="132" stroke-width="3"/>
- <ellipse cx="256" cy="236" rx="105" ry="132" stroke-width="2"/>
- <path d="M124 236h264M137 187h238M137 285h238M164 140h184M164 332h184" stroke-width="3"/>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect x="8" y="8" width="496" height="496" rx="105" fill="none" stroke="#00caff" stroke-width="15" opacity=".3" filter="url(#glow)"/>
+<rect x="10" y="10" width="492" height="492" rx="103" fill="none" stroke="url(#cyan)" stroke-width="7"/>
+<rect x="22" y="22" width="468" height="468" rx="91" fill="none" stroke="#8beeff" stroke-width="1.5" opacity=".55"/>
+<path d="M56 165Q256 20 456 165" fill="none" stroke="#39cfff" stroke-width="2" opacity=".35"/>
+<g opacity=".22" fill="#48d9ff">
+ <circle cx="82" cy="104" r="3"/><circle cx="101" cy="88" r="2"/><circle cx="122" cy="78" r="2.5"/><circle cx="145" cy="67" r="2"/><circle cx="166" cy="58" r="2.5"/>
+ <circle cx="430" cy="118" r="3"/><circle cx="410" cy="96" r="2"/><circle cx="389" cy="80" r="2.5"/>
 </g>
-<path d="M164 208c20-35 42-38 55-16 9 15 21 18 31 5 11-15 25-13 34 3 12 20 24 18 40 7 15-10 29-7 40 8-7 38-25 70-52 91-25 19-62 30-97 22-34-9-64-35-79-68 8-19 17-38 28-52z" fill="#0b70ad" opacity=".48"/>
-<path d="M112 305c55 54 236 77 310-5" fill="none" stroke="url(#cyan)" stroke-width="11" stroke-linecap="round"/>
-<path d="M128 320c70 44 185 51 260 4" fill="none" stroke="#f4fbff" stroke-width="3" opacity=".75"/>
-<text x="256" y="278" text-anchor="middle" direction="rtl" font-family="serif" font-size="112" font-weight="700" fill="url(#silverText)" stroke="#183a5b" stroke-width="3" paint-order="stroke">شرف</text>
-<path d="M178 347h156" stroke="url(#chrome)" stroke-width="3" stroke-linecap="round"/>
-<circle cx="256" cy="67" r="7" fill="#eafaff"/><circle cx="256" cy="67" r="18" fill="#00bfff" opacity=".24" filter="url(#glow)"/>
+<!-- globe -->
+<circle cx="256" cy="337" r="126" fill="#00bfff" opacity=".22" filter="url(#glow)"/>
+<circle cx="256" cy="337" r="119" fill="url(#earth)" stroke="url(#cyan)" stroke-width="5"/>
+<g clip-path="url(#clip)">
+ <path d="M125 294l24-27 30-9 16 14 29 2 17 21-9 18-27 7-14 29-24 13-17-19-24-5-10-22z" fill="#37b987" opacity=".92"/>
+ <path d="M242 244l27-13 34 12 13 25-15 19 11 22-17 25-8 37-25 24-21-15 4-30-19-27 8-24-15-22z" fill="#41c99b" opacity=".88"/>
+ <path d="M326 292l33-15 36 12 13 25-17 21-32-3-20 18-25-16z" fill="#39bd91" opacity=".9"/>
+ <path d="M156 370q100 48 200 0" fill="none" stroke="#a4f4ff" stroke-width="3" opacity=".55"/>
+ <ellipse cx="256" cy="337" rx="52" ry="119" fill="none" stroke="#a4eaff" stroke-width="2" opacity=".5"/>
+ <ellipse cx="256" cy="337" rx="91" ry="119" fill="none" stroke="#a4eaff" stroke-width="1.5" opacity=".35"/>
+ <path d="M137 337h238M151 290h210M151 384h210" stroke="#a4eaff" stroke-width="1.5" opacity=".35"/>
+</g>
+<!-- orbital rings -->
+<path d="M66 360Q158 466 361 422Q431 405 454 349" fill="none" stroke="url(#cyan)" stroke-width="9" stroke-linecap="round"/>
+<path d="M72 370Q182 461 385 410" fill="none" stroke="#e4fbff" stroke-width="2" opacity=".65"/>
+<!-- gold title -->
+<text x="256" y="204" text-anchor="middle" direction="rtl" font-family="serif" font-size="126" font-weight="700" fill="#7a4709" opacity=".75">شرف</text>
+<text x="256" y="196" text-anchor="middle" direction="rtl" font-family="serif" font-size="126" font-weight="700" fill="url(#gold)" stroke="#fff0a8" stroke-width="1.5" paint-order="stroke">شرف</text>
+<path d="M145 224Q256 251 367 224" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+<path d="M256 54l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="url(#gold)"/>
+<circle cx="256" cy="79" r="31" fill="#ffc83d" opacity=".12" filter="url(#glow)"/>
+<!-- tiny satellite -->
+<g transform="translate(397 108) rotate(25)">
+ <rect x="-15" y="-13" width="30" height="26" rx="5" fill="url(#gold)" stroke="#fff0ad" stroke-width="2"/>
+ <path d="M-18-8h-34v16h34M18-8h34v16H18" fill="#0875c9" stroke="#8beaff" stroke-width="2"/>
+ <path d="M0 13v15m-10 0h20" stroke="#d9faff" stroke-width="2"/>
+</g>
+<text x="256" y="475" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#d8f6ff" letter-spacing="1">نافذتك إلى العالم</text>
 </svg>
