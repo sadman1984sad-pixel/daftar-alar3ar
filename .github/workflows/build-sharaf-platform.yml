@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
 jobs:
   validate-and-package:
     runs-on: ubuntu-latest
@@ -107,6 +109,11 @@ jobs:
           NODE
           zip -q -j dist/Sharaf-platform-v396-production.zip $(cat dist/production-files.txt)
           git archive --format=zip --output dist/Sharaf-platform-v396-source.zip HEAD
+          mkdir -p dist/site
+          while IFS= read -r file; do
+            mkdir -p "dist/site/$(dirname "$file")"
+            cp "$file" "dist/site/$file"
+          done < dist/production-files.txt
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
@@ -114,3 +121,15 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Upload production site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+      - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request'
+        id: deployment
+        uses: actions/deploy-pages@v4
