@@ -216,7 +216,7 @@ startCandidate();
 
 function switchTab(tab){
 activeTab=tab;root.querySelectorAll('.stv2-tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-if(tab==='world'){activeViewMode='watchable';loadGlobalGuide();return}
+if(tab==='world'){activeViewMode='all';loadGlobalGuide();return}
 if(tab==='directory'){activeViewMode='directory';activeCountry='الكل';selectedSatellite='world';activePlaylist='satellite-world';channels=satelliteGuide;$('stv2-list-title').textContent='دليل الأقمار والترددات';renderChannels();status('دليل الترددات يحتفظ بالقنوات التي لا يتوفر لها رابط بث. القنوات القابلة للمشاهدة موجودة في مكتبة العالم.');return}
 activeViewMode='watchable';activeCountry='الكل';
 if(tab==='free'){loadFreeGuide();return}
@@ -418,19 +418,19 @@ async function loadGlobalGuide(force=false){
   if(saved){status('تعذر تحديث المصادر حالياً؛ احتفظ تلفزيون شرف بالمكتبة السابقة دون حذفها. '+errors.slice(0,3).join(' | '),true);return}
   status('لم تنجح أي قائمة في التحميل. قد يمنع الاتصال CORS أو يكون المصدر متوقفاً. '+errors.slice(0,3).join(' | '),true);return;
  }
- merged.sort((a,b)=>(b.arabicPriority||0)-(a.arabicPriority||0)||(Number(b.verified)-Number(a.verified)));
+ merged.sort((a,b)=>Number(workingUrls.includes(b.url))-Number(workingUrls.includes(a.url))||(b.arabicPriority||0)-(a.arabicPriority||0)||(Number(b.verified)-Number(a.verified)));
  const finalChannels=normalizeChannels(merged.slice(0,1000),'sharaf-world-verified-v1');
  const verifiedUrls=finalChannels.filter(c=>c.verified&&c.url).map(c=>c.url);
  // A successful catalogue/manifest check is NOT proof of playable video; only probeVideoStream may add a URL to workingUrls.
  // Keep previously failed URLs marked failed until a real frame-progress probe succeeds.
  save('sharaf_tv_working_urls_v210',workingUrls);save('sharaf_tv_failed_urls_v222',failedUrls);
- const p={id:'sharaf-world-verified-library-v1',name:'Sharaf Global IPTV · قنوات موثوقة اجتازت الفحص',kind:'مكتبة موثوقة متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
+ const p={id:'sharaf-world-verified-library-v1',name:'Sharaf Global IPTV · دليل القنوات العالمية',kind:'مكتبة موثوقة متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
  playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v221','sharaf-world-library-v222','sharaf-world-library-v223','sharaf-world-library-v225','sharaf-world-library-v228','sharaf-world-library-v229'].includes(x.id));
  playlists.unshift(p);
  let savedOk=save(STORE,playlists);
  if(!savedOk&&p.channels.length>500){p.channels=p.channels.slice(0,500);savedOk=save(STORE,playlists)}
  try{localStorage.setItem('sharaf-world-library-v1-updated',String(Date.now()))}catch{}
- activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';channelRenderLimit=80;
+ activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='all';channelRenderLimit=80;
  $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
  $('stv2-list-title').textContent='Sharaf Global IPTV · '+channels.length+' قناة';
  renderChannels();renderPlaylists();
