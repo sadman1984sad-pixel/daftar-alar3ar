@@ -15,7 +15,7 @@ function isExternal(value) {
 
 function addRef(value, fromFile) {
   const clean = value.split(/[?#]/, 1)[0].trim();
-  if (!clean || isExternal(clean)) return;
+  if (!clean || isExternal(clean) || clean.includes('${')) return;
   const resolved = clean.startsWith('/')
     ? path.join(webDir, clean.replace(/^\/+/, ''))
     : path.resolve(path.dirname(fromFile), clean);
@@ -23,7 +23,10 @@ function addRef(value, fromFile) {
   if (!fs.existsSync(resolved)) missing.add(path.relative(webDir, resolved));
 }
 
-for (const match of html.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+// Inspect actual HTML markup only. Inline scripts may contain JavaScript
+// template strings that resemble src/href attributes but are not static assets.
+const markupOnly = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
+for (const match of markupOnly.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
   addRef(match[1], htmlPath);
 }
 
