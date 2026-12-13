@@ -46,11 +46,9 @@ assert.equal(api.relevantProphetTitle('ثوبان مولى النبي محمد',
 assert.equal(api.relevantProphetTitle('تابوت موسى', 'محمد', 'ar'), false);
 assert.equal(api.relevantProphetTitle('Moses in Islam', 'محمد', 'en'), false);
 
-const voiceCss = fs.readFileSync(path.join(root, 'sharaf-header-clean-v245.css'), 'utf8');
-const voicePosition = fs.readFileSync(path.join(root, 'sharaf-voice-position-v279.js'), 'utf8');
-assert.ok(html.includes('sharaf-voice-position-v279.js?v=279'), 'existing position guard remains loaded');
-assert.ok(voiceCss.includes('top:112px!important;left:12px!important') && voiceCss.includes('top:138px!important;left:16px!important'), 'voice launcher has a first-paint position below the left controls');
-assert.ok(!voicePosition.includes('appendChild') && !voicePosition.includes('insertAdjacentElement'), 'voice launcher is never moved or reparented after first paint');
+const headerV412 = fs.readFileSync(path.join(root, 'sharaf-v412-reference-header.css'), 'utf8');
+assert.ok(html.includes('sharaf-v412-reference-header.css?v=412'), 'approved v412 header layout is loaded after older header layers');
+assert.ok(headerV412.includes('grid-template-areas:"actions title logo"') && headerV412.includes('.header-info-row'), 'header controls stay left, brand centered, profile right, and weather/date share one row');
 assert.ok(engineSource.includes('overflow-y:scroll!important') && engineSource.includes('height:0;max-height:none;min-height:0'), 'research reader has a dedicated flex scroll viewport');
 assert.ok(engineSource.includes('assistantTurn!==(window.__sharafAssistantTurnId||0)'), 'stale research results are blocked when a newer assistant turn starts');
 const debtDirectionMatch = debtSource.match(/function classifyDebtDirection\(raw\)\{([\s\S]*?)\n\}/);
