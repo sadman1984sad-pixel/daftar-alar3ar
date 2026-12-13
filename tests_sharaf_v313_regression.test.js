@@ -227,6 +227,11 @@ assert.ok(html.includes('sharaf-v406-mobile-repair.css?v=406') && html.includes(
 assert.ok(v406css.includes('#products.panel.active') && v406css.includes('overflow-y:hidden!important'), 'Products table remains horizontal-only so the page can scroll vertically');
 assert.ok(v406css.includes('flex-direction:column!important') && v406css.includes('stv397-split'), 'mobile TV layout overrides the legacy two-column split');
 assert.ok(v406js.includes('stv396-player') && v406js.includes('stv397-player') && v406js.includes('stv2-channel-area'), 'TV order guard handles both legacy player layout classes');
+const tvPlayerSource = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
+const sectionLoaderSource = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
+assert.ok(tvPlayerSource.includes("if(tab==='world'){activeViewMode='all';loadGlobalGuide();return}"), 'Global TV directory shows available channels instead of hiding all untested streams');
+assert.ok(tvPlayerSource.includes("activeViewMode='all';channelRenderLimit=80") && tvPlayerSource.includes('workingUrls.includes(b.url)'), 'TV catalogue displays unverified entries while prioritizing previously working channels');
+assert.ok(sectionLoaderSource.includes('sharaf-tv-dramalive-v233.js?v=406'), 'TV player update has a fresh lazy-load cache key');
 
 
 // v369: prevent malformed literal newline escapes in active Syrian modules.
