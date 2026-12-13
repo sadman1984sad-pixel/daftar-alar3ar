@@ -18,3 +18,4 @@ body>footer{position:static!important;inset:auto!important;transform:none!import
 #sharafWorldApp iframe#swMap[hidden]{display:none!important}
 #sharafWorldApp #swMapLink{display:inline-block!important;margin-top:8px}
 @media(max-width:480px){body>footer{margin-top:16px!important;padding-bottom:24px!important}#television .stv2-video-wrap{aspect-ratio:16/9!important}#sharafWorldApp iframe#swMap{height:230px!important;min-height:200px!important}}
+/* CI: rerun Android validation after enabling the workflow on main. */
