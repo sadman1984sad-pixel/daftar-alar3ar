@@ -351,15 +351,15 @@ const navigationV400 = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.j
 assert.ok(html.includes('sharaf-navigation-v400.js?v=400'), 'v400 navigation recovery is loaded by the main page');
 assert.ok(html.includes('data-nav-menu="true"'), 'bottom More button opens the sections drawer');
 assert.ok(navigationV400.includes("document.addEventListener('click'") && navigationV400.includes("event.stopImmediatePropagation()"), 'navigation recovery captures clicks before stale handlers');
-assert.ok(navigationV400.includes('Array.from(main.children||[])') && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
+assert.ok(navigationV400.includes("Array.from(main.querySelectorAll('.panel'))") && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
 console.log('Sharaf v400 navigation recovery regressions passed.');
 
 
 // v402: all top-level sections remain navigable, while nested data-tab controls
 // are not swallowed by the global section handler.
 const navigationSource = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8');
-assert.ok(navigationSource.includes('Array.from(main.children||[])'), 'navigation enumerates direct main children without :scope');
-assert.ok(navigationSource.includes("if(!getPanels().some(panel=>panel.id===target))return;"), 'global handler ignores non-section data-tab controls');
+assert.ok(navigationSource.includes("Array.from(main.querySelectorAll('.panel'))"), 'navigation enumerates all panels inside main without assuming direct-child layout');
+assert.ok(navigationSource.includes("if(!target||!getPanels().some(panel=>panel.id===target))return;"), 'global handler ignores non-section data-tab controls');
 assert.ok(navigationSource.includes('window.SharafNavigationV400={navigate,display,openMenu,closeMenu,getPanels}'), 'navigation exposes a deterministic panel list for diagnostics');
 const sectionIds = [...html.matchAll(/<section[^>]*id=["']([^"']+)["'][^>]*class=["'][^"']*panel[^"']*["']/gi)].map(m=>m[1]);
 assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && sectionIds.includes('sharafworld'), 'main HTML contains expected primary sections');
