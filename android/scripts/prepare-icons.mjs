@@ -13,8 +13,10 @@ for(const [folder,size] of Object.entries(sizes)){
   const dir=path.join(res,folder);
   fs.mkdirSync(dir,{recursive:true});
   const full=await sharp(svg).resize(size,size,{fit:'contain'}).png().toBuffer();
-  const foreground=await sharp(svg).resize(Math.round(size*.68),Math.round(size*.68),{fit:'contain'}).extend({
-    top:Math.round(size*.16),bottom:Math.round(size*.16),left:Math.round(size*.16),right:Math.round(size*.16),
+  const fgSize=Math.round(size*.68);
+  const pad=Math.round(size*.16);
+  const foreground=await sharp(svg).resize(fgSize,fgSize,{fit:'contain'}).extend({
+    top:pad,bottom:pad,left:pad,right:pad,
     background:{r:0,g:0,b:0,alpha:0}
   }).png().toBuffer();
   fs.writeFileSync(path.join(dir,'ic_launcher.png'),full);
@@ -24,6 +26,6 @@ for(const [folder,size] of Object.entries(sizes)){
 
 const values=path.join(res,'values');
 fs.mkdirSync(values,{recursive:true});
-fs.writeFileSync(path.join(values,'ic_launcher_background.xml'),
-  '<?xml version="1.0" encoding="utf-8"?>\\n<resources><color name="ic_launcher_background">#020B1C</color></resources>\\n');
+const xml='<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#020B1C</color></resources>\n';
+fs.writeFileSync(path.join(values,'ic_launcher_background.xml'),xml);
 console.log('Generated legacy and adaptive Sharaf launcher icon assets for all Android densities.');
