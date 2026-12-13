@@ -16,6 +16,7 @@ on:
       - '*.webmanifest'
       - '*.m3u'
       - '*.png'
+      - '*.svg'
       - '*.jpg'
   workflow_dispatch:
 
