@@ -312,7 +312,7 @@ console.log('Sharaf v395 reference layout assertions passed.');
 // v396: responsive TV split view, safe saved-list consolidation and working world controls.
 const v396Js = fs.readFileSync(path.join(root, 'sharaf-v396-fixes.js'), 'utf8');
 const v396Css = fs.readFileSync(path.join(root, 'sharaf-v396-fixes.css'), 'utf8');
-assert.ok(html.includes('sharaf-v396-fixes.js?v=396') && html.includes('sharaf-v396-fixes.css?v=396'), 'v396 fixes are loaded by the platform');
+assert.ok(html.includes('sharaf-v396-fixes.js?v=396') && html.includes('sharaf-v396-fixes.css?v=399'), 'v396 fixes are loaded by the platform');
 assert.ok(v396Js.includes('dedupePlaylists') && v396Js.includes('sharaf_tv_playlists_v200'), 'v396 consolidates duplicate saved IPTV lists');
 assert.ok(v396Js.includes('swCompareBtn') && v396Js.includes('swDailyOpen'), 'v396 repairs country comparison and daily trip actions');
 const worldV1 = fs.readFileSync(path.join(root, 'sharaf-around-world-v1.js'), 'utf8');
