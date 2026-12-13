@@ -100,7 +100,7 @@ return '<article class="stv2-channel" data-channel-card="'+esc(c.id)+'"><div cla
 }
 function renderPlayerDrawer(list=channels){const box=$('stv2-player-channel-list');if(!box)return;const items=(list||[]).filter(c=>c.url).slice(0,200);box.innerHTML=items.length?items.map(c=>'<button type="button" class="stv2-drawer-item" data-play="'+esc(c.id)+'"><span>'+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="">':'TV')+'</span><strong>'+esc(c.name)+'</strong><small>'+(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u))?'سبق التحقق من البث':'اضغط للتشغيل')+'</small></button>').join(''):'<div class="stv2-empty">لا توجد قنوات قابلة للتشغيل ضمن القائمة الحالية.</div>'}
 function selectSatellite(id){
-channelRenderLimit=80;selectedSatellite=id;activePlaylist='satellite-'+id;activeViewMode='watchable';activeCountry='الكل';activeGroup='الكل';$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';
+channelRenderLimit=80;selectedSatellite=id;activePlaylist='satellite-'+id;activeViewMode='all';activeCountry='الكل';activeGroup='الكل';root.querySelectorAll('[data-view-mode]').forEach(x=>x.classList.toggle('active',x.dataset.viewMode==='all'));$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';
 root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x.dataset.satellite===id));
 if(id==='world'){
 channels=satelliteGuide.filter(c=>c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe'||c.satelliteGroup==='internet');
