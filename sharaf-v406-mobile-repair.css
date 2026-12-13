@@ -6,7 +6,7 @@
   main > .panel { height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; }
   #products.panel.active { display:block!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; }
   #products .card { height:auto!important; max-height:none!important; overflow:visible!important; }
-  #products .tablewrap { display:block!important; width:100%!important; max-width:100%!important; height:auto!important; max-height:65vh!important; overflow-x:auto!important; overflow-y:auto!important; -webkit-overflow-scrolling:touch; }
+  #products .tablewrap { display:block!important; width:100%!important; max-width:100%!important; height:auto!important; max-height:none!important; overflow-x:auto!important; overflow-y:hidden!important; -webkit-overflow-scrolling:touch; }
   #products .tablewrap table { min-width:1250px!important; }
   #products .tablewrap th { position:sticky!important; top:0!important; }
   .bottom-nav { position:fixed!important; z-index:1000!important; left:0!important; right:0!important; bottom:0!important; }
