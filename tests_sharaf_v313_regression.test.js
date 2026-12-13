@@ -315,6 +315,9 @@ const v396Css = fs.readFileSync(path.join(root, 'sharaf-v396-fixes.css'), 'utf8'
 assert.ok(html.includes('sharaf-v396-fixes.js?v=396') && html.includes('sharaf-v396-fixes.css?v=396'), 'v396 fixes are loaded by the platform');
 assert.ok(v396Js.includes('dedupePlaylists') && v396Js.includes('sharaf_tv_playlists_v200'), 'v396 consolidates duplicate saved IPTV lists');
 assert.ok(v396Js.includes('swCompareBtn') && v396Js.includes('swDailyOpen'), 'v396 repairs country comparison and daily trip actions');
+const worldV2 = fs.readFileSync(path.join(root, 'sharaf-around-world-v2.js'), 'utf8');
+assert.ok(worldV2.includes('built=false') && worldV2.includes('if(built||!countries.length)return'), 'world comparison initializes only once when data event and polling overlap');
+assert.ok(worldV2.includes("$('swCompareA').addEventListener('change',compare)") && worldV2.includes('compare();loadRates();'), 'world comparison renders immediately and refreshes when either country changes');
 assert.ok(v396Css.includes('.stv396-player') && v396Css.includes('.stv396-channels'), 'v396 places player beside channel list on phone');
 assert.ok(serviceWorker.includes('sharaf-platform-v398-1'), 'Service Worker cache matches v397');
 console.log('Sharaf v396 regression assertions passed.');
