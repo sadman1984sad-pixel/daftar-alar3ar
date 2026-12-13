@@ -2195,10 +2195,13 @@ body>footer{position:relative!important;clear:both!important;z-index:1!important
 </style>
 <link rel="stylesheet" href="./sharaf-v396-fixes.css?v=399">
 
-<style id="sharaf-v402-panel-visibility">
+<style id="sharaf-v403-panel-visibility">
+/* Hide the dashboard even when its legacy ID+class selector forces display:block. */
+main>.panel#home:not(.active),main>.panel#home[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}
 /* Keep the selected in-app section visible in Android WebView despite legacy section skins. */
 main>.panel.active:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}
 main>.panel[hidden],main>.panel:not(.active){display:none!important}
+main>.panel#home.active:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}
 </style>
 </head>
 <body>
