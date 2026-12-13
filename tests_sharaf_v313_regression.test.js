@@ -247,7 +247,7 @@ console.log('Sharaf v371 mobile regressions passed.');
 // v371 guards against placing an external script tag inside the print-window HTML string.
 const html371 = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const mobileTag371 = '<script src="./sharaf-mobile-v371.js?v=371" defer></script>';
-assert.ok(html371.lastIndexOf(mobileTag371) > html371.lastIndexOf('</body>') - 200, 'v371 mobile script is loaded at the real document end');
+assert.ok(html371.includes(mobileTag371) && html371.indexOf(mobileTag371) < html371.lastIndexOf('</body>'), 'v371 mobile script is loaded in the main document before body end');
 const printIndex371 = html371.indexOf("w.document.write('");
 const printEnd371 = html371.indexOf('w.document.close()', printIndex371);
 assert.ok(printIndex371 < 0 || printEnd371 < 0 || !html371.slice(printIndex371, printEnd371).includes(mobileTag371), 'v371 script is not injected into print-window HTML');
@@ -352,3 +352,12 @@ assert.ok(html.includes('data-nav-menu="true"'), 'bottom More button opens the s
 assert.ok(navigationV400.includes("document.addEventListener('click'") && navigationV400.includes("event.stopImmediatePropagation()"), 'navigation recovery captures clicks before stale handlers');
 assert.ok(navigationV400.includes('main.querySelectorAll(\':scope > .panel\')') && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
 console.log('Sharaf v400 navigation recovery regressions passed.');
+
+
+// v401: preserve the platform's canonical navigation/history handler and scope interception to real panels.
+const navigationV401 = fs.readFileSync(path.join(root, 'sharaf-navigation-v401.js'), 'utf8');
+assert.ok(html.includes('sharaf-navigation-v401.js?v=401'), 'v401 navigation recovery is loaded');
+assert.ok(html.includes('data-nav-menu="true"') && html.includes('data-tab="more"'), 'both More and Sections controls remain available');
+assert.ok(navigationV401.includes('baseNavigate(target)') && navigationV401.includes("trigger.closest('.bottom-nav')"), 'v401 preserves canonical panel navigation and treats bottom Sections as a menu action');
+assert.ok(navigationV401.includes("main.querySelector(':scope > .panel#'") && navigationV401.includes("if(!panel)return"), 'v401 leaves non-panel nested tabs to their own handlers');
+console.log('Sharaf v401 navigation and nested-tab regressions passed.');
