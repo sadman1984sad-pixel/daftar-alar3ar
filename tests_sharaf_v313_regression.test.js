@@ -94,7 +94,7 @@ const matchesScrollCss = fs.readFileSync(path.join(root, 'sharaf-matches-scroll-
 assert.ok(html.includes('sharaf-matches-scroll-v328.css?v=328'), 'v328 Matches scroll override is loaded');
 assert.ok(matchesScrollCss.includes('#matches #matchList') && matchesScrollCss.includes('overflow:visible!important') && matchesScrollCss.includes('padding-bottom:calc(128px'), 'Matches cards can scroll fully above the fixed bottom navigation');
 assert.ok(tvSource.includes('Match against active channels, every saved/imported M3U playlist') && tvSource.includes('sourceList'), 'match handoff searches imported M3U playlist entries as well as sports-tagged channels');
-assert.ok(serviceWorker.includes('cache.put(request, copy)') && html.includes('sharaf-section-loader-v250.js?v=397'), 'on-demand cache stores v397 lazy-loaded section assets for offline reuse');
+assert.ok(serviceWorker.includes('cache.put(request, copy)') && html.includes('sharaf-section-loader-v250.js?v=398'), 'on-demand cache stores v397 lazy-loaded section assets for offline reuse');
 console.log('Sharaf v328 regression checks passed: Matches vertical scrolling, bottom navigation clearance, and expanded M3U channel matching.');
 
 assert.ok(tvSource.includes("'tod':/(^|\\s)tod($|\\s)|be\\s*in|bein|بي\\s*ان|بين\\s*سبورت/i"), 'TOD provider searches matching beIN channel names in M3U playlists');
@@ -210,15 +210,15 @@ const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="396"'), 'application version matches current v391');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
-assert.ok(html.includes('sharaf-section-loader-v250.js?v=397'), 'section loader URL is cache-busted for v397');
-assert.ok(serviceWorker.includes('sharaf-platform-v397-1'), 'Service Worker cache matches v397');
+assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
+assert.ok(serviceWorker.includes('sharaf-platform-v398-1'), 'Service Worker cache matches v397');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
 assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') && league360.includes("data-syrian-tab"), 'Syrian League standings and scorers are rendered from native in-app data panels');
 assert.ok(!league360.includes('rotascore-widget') && !league360.includes('widgetCard('), 'Syrian League does not depend on blocked external widgets');
 assert.ok(syrianFreeTvSource.includes('stv2-prime-league-link') && syrianFreeTvSource.includes('https://prime2tv.com/series/primeleague'), 'official Prime league access remains integrated into Sharaf TV');
 assert.ok(league360.includes('MutationObserver(init)'), 'Syrian League panel reinitializes after lazy section DOM changes');
-assert.ok(loader360.includes('television:{css:') && loader360.includes('sharaf-tv-dramalive-v233.js?v=397'), 'TV assets use the v397 lazy-loader cache key');
+assert.ok(loader360.includes('television:{css:') && loader360.includes('sharaf-tv-dramalive-v233.js?v=398'), 'TV assets use the v397 lazy-loader cache key');
 console.log('Sharaf v360 native Syrian League and TV lazy-loader regressions passed.');
 
 
@@ -258,7 +258,7 @@ const mobile373 = fs.readFileSync(path.join(root, 'sharaf-mobile-v373.js'), 'utf
 assert.ok(html.includes('name="application-version" content="396"'), 'application version is v389');
 assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 league module remains loaded');
 assert.ok(html.includes('sharaf-reference-content-v375.js?v=375') && referenceContentV375.includes("getElementById('religionKnowledgeLibrary')"), 'v375 knowledge content is loaded from its external module');
-assert.ok(serviceWorker.includes('sharaf-platform-v397-1'), 'Service Worker cache is v397');
+assert.ok(serviceWorker.includes('sharaf-platform-v398-1'), 'Service Worker cache is v397');
 assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('dataset.widgetTab'), 'mobile view displays league widgets in-app with internal tabs');
 assert.ok(mobile373.includes('المباريات والنتائج') && mobile373.includes('جدول الترتيب') && mobile373.includes('الهدافون والإحصائيات') && mobile373.includes('show(type)'), 'mobile tabs switch league widgets inside the app without external navigation');
 assert.ok(html.includes('function teamCountry(team,leagueId)') && html.includes('Syria|Syrian') && html.includes('Saudi Arabia|Saudi') && html.includes('Morocco|Moroccan'), 'team country mapping includes regional and international competitions');
@@ -269,13 +269,13 @@ console.log('Sharaf v373 in-app league tabs and country/team flag regressions pa
 // v389: TV layout is rendered once in the original shell; observer-based rearrangement is disabled.
 const tvSimpleJsV383 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v383.js'), 'utf8');
 const tvSimpleCssV389 = fs.readFileSync(path.join(root, 'sharaf-tv-simple-v389.css'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-simple-v389.css?v=397'), 'v389 compact TV styling is loaded');
+assert.ok(loader.includes('sharaf-tv-simple-v389.css?v=398'), 'v389 compact TV styling is loaded');
 assert.ok(!loader.includes('sharaf-tv-simple-v383.js?v=') && !loader.includes('sharaf-tv-adaptive-layout-v332.js?v='), 'post-render DOM-moving observers are not active');
 assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.includes('MutationObserver'), 'legacy layout script is identified as a DOM-mutating observer and intentionally not loaded');
 assert.ok(tvSimpleCssV389.includes('#television .stv2-redesign{') && tvSimpleCssV389.includes('display:flex!important') && tvSimpleCssV389.includes('grid-template-areas:none!important') && tvSimpleCssV389.includes('#television .stv2-source-box,#television .stv2-manage{display:block!important'), 'v389 CSS explicitly overrides legacy adaptive grid and hidden source styles');
 assert.ok(tvSource.indexOf('stv2-player-card') < tvSource.indexOf('stv2-source-box'), 'player is first in the original TV shell');
 assert.ok(html.includes('name="application-version" content="396"'), 'application version is v389');
-assert.ok(serviceWorker.includes('sharaf-platform-v397-1'), 'Service Worker cache is v389');
+assert.ok(serviceWorker.includes('sharaf-platform-v398-1'), 'Service Worker cache is v389');
 console.log('Sharaf v389 single-render TV layout regressions passed.');
 
 const tvSingleLayout = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
@@ -283,30 +283,30 @@ const tvLoaderCurrent = fs.readFileSync(path.join(root, 'sharaf-section-loader-v
 assert.ok(tvSingleLayout.indexOf('stv2-player-card') < tvSingleLayout.indexOf('stv2-source-box'), 'TV player is rendered before source actions in the original shell');
 assert.ok(tvSingleLayout.includes('stv2-simple-source') && tvSingleLayout.includes('القنوات'), 'compact source actions and tab labels are rendered directly');
 assert.ok(!tvLoaderCurrent.includes('sharaf-tv-simple-v383.js?v=') && !tvLoaderCurrent.includes('sharaf-tv-adaptive-layout-v332.css?v='), 'legacy DOM-moving script and conflicting adaptive grid CSS are not loaded');
-assert.ok(tvLoaderCurrent.includes('sharaf-tv-dramalive-v233.js?v=397'), 'TV shell renderer is loaded from the current cache-busted asset');
+assert.ok(tvLoaderCurrent.includes('sharaf-tv-dramalive-v233.js?v=398'), 'TV shell renderer is loaded from the current cache-busted asset');
 console.log('Sharaf TV single-render layout regression checks passed.');
 
 
 // v390: distinct Sharaf TV identity and Syrian match-only broadcast links.
 const tvIdentity390 = fs.readFileSync(path.join(root, 'sharaf-tv-identity-v390.css'), 'utf8');
 const syrianTv390 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v390.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-identity-v390.css?v=397'), 'TV identity stylesheet is loaded in v391');
+assert.ok(loader.includes('sharaf-tv-identity-v390.css?v=398'), 'TV identity stylesheet is loaded in v391');
 assert.ok(tvIdentity390.includes('#television .stv2-header') && tvIdentity390.includes('#television .stv2-player-card') && tvIdentity390.includes('#television .stv2-channel-list'), 'v390 identity styles the TV header, player and channel list');
 assert.ok(!syrianTv390.includes('sharaf-syrian-free-card') && !syrianTv390.includes('<iframe'), 'Syrian football streams are no longer embedded inside the TV section');
 assert.ok(syrianTv390.includes('sharaf-syrian-match') && syrianTv390.includes('youtube.com/@ana.sooria/live') && syrianTv390.includes('prime2tv.com/series/primeleague'), 'Syrian match cards offer YouTube and Prime links only inside Matches');
 assert.ok(html.includes('sharaf-syrian-free-tv-v390.js?v=390'), 'Syrian match handoff module remains loaded in v391');
-assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v397-1'), 'application version 396 uses service-worker cache v397');
+assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v398-1'), 'application version 396 uses service-worker cache v397');
 console.log('Sharaf v390 TV identity and match-only stream-link regressions passed.');
 
 
 // v391: approved studio reference layout and direct IPTV/M3U entry points.
 const tvRefCss395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.css'), 'utf8');
 const tvRefJs395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=397') && loader.includes('sharaf-tv-reference-v395.js?v=397'), 'v395 phone layout assets are loaded after the TV player');
+assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=398'), 'v395 phone layout assets are loaded after the TV player');
 assert.ok(tvRefCss395.includes('.stv391-actions') && tvRefCss395.includes('.stv391-directory') && tvRefCss395.includes('zoom:1!important') && tvRefCss395.includes('.stv2-redesign>.stv2-group-chips{order:0!important') && tvRefCss395.includes('.stv2-sat-grid{display:flex!important;flex-direction:row!important'), 'v395 places filters and categories above a horizontal satellite selector and single-column channel list');
 assert.ok(tvRefJs395.includes('إضافة قائمة M3U') && tvRefJs395.includes('إضافة اشتراك IPTV') && tvRefJs395.includes("makeAction('☆','المفضلة'"), 'v395 exposes favorites, M3U and IPTV actions with compact player controls');
 assert.ok(tvSource.includes('embeddedTitle') && tvSource.includes('embeddedGroup'), 'M3U parser strips embedded title/category prefixes from channel names');
-assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v397-1'), 'application version 396 uses service-worker cache v397');
+assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v398-1'), 'application version 396 uses service-worker cache v397');
 console.log('Sharaf v395 reference layout assertions passed.');
 
 // v396: responsive TV split view, safe saved-list consolidation and working world controls.
@@ -316,12 +316,21 @@ assert.ok(html.includes('sharaf-v396-fixes.js?v=396') && html.includes('sharaf-v
 assert.ok(v396Js.includes('dedupePlaylists') && v396Js.includes('sharaf_tv_playlists_v200'), 'v396 consolidates duplicate saved IPTV lists');
 assert.ok(v396Js.includes('swCompareBtn') && v396Js.includes('swDailyOpen'), 'v396 repairs country comparison and daily trip actions');
 assert.ok(v396Css.includes('.stv396-player') && v396Css.includes('.stv396-channels'), 'v396 places player beside channel list on phone');
-assert.ok(serviceWorker.includes('sharaf-platform-v397-1'), 'Service Worker cache matches v397');
+assert.ok(serviceWorker.includes('sharaf-platform-v398-1'), 'Service Worker cache matches v397');
 console.log('Sharaf v396 regression assertions passed.');
 
 // v397: service-worker and TV lazy-loader cache-coherence checks.
-assert.ok(serviceWorker.includes('const CACHE = "sharaf-platform-v397-1"'), 'Service Worker cache is v397');
+assert.ok(serviceWorker.includes('const CACHE = "sharaf-platform-v398-1"'), 'Service Worker cache is v397');
 assert.ok(serviceWorker.includes('./sharaf-v397-fixes.js?v=397') && serviceWorker.includes('./sharaf-v396-fixes.css?v=396'), 'v397 cache pre-caches the existing fixes script and stylesheet');
-assert.ok(html.includes('sharaf-section-loader-v250.js?v=397'), 'index loads the refreshed section loader');
-assert.ok(loader.includes('sharaf-tv-dramalive-v233.js?v=397') && loader.includes('sharaf-tv-reference-v395.js?v=397') && loader.includes('sharaf-tv-simple-v389.css?v=397'), 'TV JavaScript and CSS use the v397 cache-busting key');
+assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'index loads the refreshed section loader');
+assert.ok(loader.includes('sharaf-tv-dramalive-v233.js?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=398') && loader.includes('sharaf-tv-simple-v389.css?v=398'), 'TV JavaScript and CSS use the v397 cache-busting key');
 console.log('Sharaf v397 service-worker and TV cache-coherence checks passed.');
+
+// v398: final TV layout is hidden until its DOM is rebuilt; obsolete TV skin layers are not loaded.
+const tvFirstPaint = fs.readFileSync(path.join(root, 'sharaf-tv-first-paint-v398.css'), 'utf8');
+assert.ok(html.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 first-paint guard loads in document head');
+assert.ok(tvFirstPaint.includes('.stv2-redesign:not([data-stv391-ready="1"])') && tvFirstPaint.includes('visibility:hidden!important'), 'retired TV layout cannot flash before final layout is ready');
+assert.ok(!loader.includes('sharaf-television-v180.css') && !loader.includes('sharaf-television-global-v183.css') && !loader.includes('sharaf-television-satellite-v186.css') && !loader.includes('sharaf-television-global-v185.css'), 'obsolete TV CSS layers are not loaded');
+assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=398'), 'approved TV layout remains the final loaded layout');
+assert.ok(serviceWorker.includes('sharaf-platform-v398-1') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
+console.log('Sharaf v398 final TV layout and first-paint guard checks passed.');

@@ -1,0 +1,3 @@
+/* v398: prevent the retired TV DOM from flashing before the approved layout is assembled. */
+#television .stv2-redesign:not([data-stv391-ready="1"]){visibility:hidden!important;pointer-events:none!important}
+#television .stv2-redesign[data-stv391-ready="1"]{visibility:visible!important;pointer-events:auto!important}
