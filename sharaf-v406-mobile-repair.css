@@ -1,0 +1,48 @@
+/* Sharaf v406: one coherent mobile layout for pricing, television and fixed navigation. */
+@media (max-width: 680px) {
+  html, body { min-height:100%; height:auto!important; overflow-x:hidden!important; overflow-y:auto!important; }
+  body { padding-bottom:calc(94px + env(safe-area-inset-bottom))!important; }
+  main { display:flow-root!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; padding-bottom:calc(104px + env(safe-area-inset-bottom))!important; }
+  main > .panel { height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; }
+  #products.panel.active { display:block!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; }
+  #products .card { height:auto!important; max-height:none!important; overflow:visible!important; }
+  #products .tablewrap { display:block!important; width:100%!important; max-width:100%!important; height:auto!important; max-height:65vh!important; overflow-x:auto!important; overflow-y:auto!important; -webkit-overflow-scrolling:touch; }
+  #products .tablewrap table { min-width:1250px!important; }
+  #products .tablewrap th { position:sticky!important; top:0!important; }
+  .bottom-nav { position:fixed!important; z-index:1000!important; left:0!important; right:0!important; bottom:0!important; }
+  #television, #sharafTelevisionMount, #television .stv2-redesign { width:100%!important; max-width:100%!important; min-width:0!important; overflow-x:hidden!important; box-sizing:border-box!important; }
+  #television .stv2-redesign { display:flex!important; flex-direction:column!important; gap:10px!important; }
+  #television .stv391-directory,
+  #television .stv391-directory.stv396-split,
+  #television .stv391-directory.stv397-split {
+    display:flex!important; flex-direction:column!important; direction:rtl!important;
+    align-items:stretch!important; gap:10px!important; width:100%!important;
+    max-width:100%!important; min-width:0!important; height:auto!important;
+    max-height:none!important; overflow:visible!important;
+  }
+  #television .stv391-directory > .stv2-player-card,
+  #television .stv391-directory > .stv396-player,
+  #television .stv391-directory > .stv397-player {
+    order:0!important; display:block!important; width:100%!important;
+    max-width:100%!important; min-width:0!important; margin:0!important;
+  }
+  #television .stv391-directory > .stv2-satellites,
+  #television .stv391-directory > .stv396-satellites {
+    order:1!important; display:block!important; width:100%!important; max-width:100%!important;
+  }
+  #television .stv391-directory > .stv2-channel-area,
+  #television .stv391-directory > .stv396-channels,
+  #television .stv391-directory > .stv2-channel-area.stv397-channel-area {
+    order:2!important; display:block!important; width:100%!important; max-width:100%!important;
+    min-width:0!important; height:auto!important; max-height:none!important; overflow:visible!important;
+  }
+  #television .stv2-video-wrap { display:block!important; width:100%!important; max-width:100%!important; min-height:0!important; aspect-ratio:16/9!important; }
+  #television .stv2-video-wrap video, #television .stv2-video-wrap iframe { width:100%!important; height:100%!important; object-fit:contain!important; }
+  #television .stv2-channel-list { width:100%!important; max-width:100%!important; max-height:52vh!important; overflow-y:auto!important; overflow-x:hidden!important; overscroll-behavior:contain!important; -webkit-overflow-scrolling:touch; }
+  #television .stv2-channel { width:100%!important; max-width:100%!important; min-width:0!important; box-sizing:border-box!important; }
+  #television .stv2-channel-area { min-width:0!important; }
+}
+@media (min-width:681px) {
+  #products.panel.active { height:auto!important; max-height:none!important; overflow:visible!important; }
+  #products .tablewrap { max-width:100%!important; overflow:auto!important; }
+}
