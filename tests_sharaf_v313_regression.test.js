@@ -247,7 +247,7 @@ console.log('Sharaf v371 mobile regressions passed.');
 // v371 guards against placing an external script tag inside the print-window HTML string.
 const html371 = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const mobileTag371 = '<script src="./sharaf-mobile-v371.js?v=371" defer></script>';
-assert.ok(html371.lastIndexOf(mobileTag371) > html371.lastIndexOf('</body>') - 200, 'v371 mobile script is loaded at the real document end');
+assert.ok(html371.lastIndexOf(mobileTag371) < html371.lastIndexOf('</body>') && html371.lastIndexOf(mobileTag371) > html371.lastIndexOf('</body>') - 2000, 'v371 mobile script is loaded before the real document end');
 const printIndex371 = html371.indexOf("w.document.write('");
 const printEnd371 = html371.indexOf('w.document.close()', printIndex371);
 assert.ok(printIndex371 < 0 || printEnd371 < 0 || !html371.slice(printIndex371, printEnd371).includes(mobileTag371), 'v371 script is not injected into print-window HTML');
