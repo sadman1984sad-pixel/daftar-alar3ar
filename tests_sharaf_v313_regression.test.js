@@ -211,7 +211,7 @@ const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="406"'), 'application version matches current v406');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
-assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
+assert.ok(html.includes('sharaf-section-loader-v250.js?v=406'), 'section loader URL is cache-busted for v406');
 assert.ok(serviceWorker.includes('sharaf-platform-v406-1'), 'Service Worker cache is bumped for v406 mobile repairs');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
