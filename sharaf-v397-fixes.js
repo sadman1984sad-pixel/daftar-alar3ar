@@ -39,7 +39,8 @@ function dedupeCards(){
 }
 const TV_STYLE='sharaf-v397-tv-layout';
 const tvCss=String.raw`
-#television .stv2-redesign .stv391-directory.stv397-split{display:grid!important;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:7px!important;align-items:start!important;direction:ltr!important;width:100%!important;min-width:0!important}
+#television .stv2-status{display:none!important}
+#television .stv2-redesign .stv391-directory.stv397-split{display:grid!important;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:7px!important;align-items:start!important;direction:ltr!important;width:100%!important;min-width:0!important}
 #television .stv397-split>.stv2-satellites{grid-column:1/-1!important;grid-row:1!important;min-width:0!important}
 #television .stv397-split>.stv397-player{grid-column:1!important;grid-row:2!important;min-width:0!important;width:100%!important;margin:0!important;align-self:start!important}
 #television .stv397-split>.stv2-channel-area{grid-column:2!important;grid-row:2!important;min-width:0!important;width:100%!important;max-height:68vh!important;overflow:hidden!important}
@@ -53,13 +54,13 @@ const tvCss=String.raw`
 #television .stv397-split>.stv2-channel-area .stv2-channel-logo{width:24px!important;height:24px!important;flex:0 0 24px!important}
 #television .stv397-split>.stv2-channel-area .stv2-channel-info strong{font-size:9px!important;line-height:1.3!important}
 #television .stv397-split>.stv2-channel-area .stv2-channel-info small{font-size:8px!important}
-#television .stv397-split>.stv2-channel-area .stv2-channel-play button{min-width:26px!important;min-height:26px!important;padding:2px!important;font-size:9px!important}
+#television .stv397-split>.stv2-channel-area .stv2-play-icon{display:none!important}#television .stv397-split>.stv2-channel-area .stv2-channel{cursor:pointer!important}
 #television .stv2-playlist-list .stv2-playlist{min-width:0!important;width:100%!important}
 #television .stv2-playlist-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
 #television .stv2-playlist-actions button{min-width:0!important;padding:5px 3px!important;font-size:10px!important}
 #television .stv2-redesign{overflow-x:hidden!important;min-width:0!important;width:100%!important}
 @media(max-width:390px){#television .stv397-split>.stv397-player{padding:5px!important}#television .stv397-player .stv2-video-wrap{aspect-ratio:1/1!important}#television .stv397-split>.stv2-channel-area{padding:6px!important}#television .stv397-split>.stv2-channel-area .stv2-channel-info strong{font-size:8px!important}}
-@media(min-width:650px){#television .stv2-redesign .stv391-directory.stv397-split{grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr)!important}#television .stv397-player .stv2-video-wrap{aspect-ratio:16/9!important}}
+@media(min-width:650px){#television .stv2-redesign .stv391-directory.stv397-split{grid-template-columns:minmax(260px,1.1fr) minmax(0,.9fr)!important}#television .stv397-player .stv2-video-wrap{aspect-ratio:16/9!important}}
 body>main+footer{position:static!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;width:100%!important;max-width:1050px!important;margin:24px auto 0!important;padding:18px 14px calc(118px + env(safe-area-inset-bottom))!important;z-index:1!important}
 main{padding-bottom:112px!important}
 #home{position:relative!important;overflow:visible!important}
@@ -124,3 +125,14 @@ function init(){patchStorage();applyTvLayout();fixWorld();if(tv)new MutationObse
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 window.SharafV397={dedupe,applyTvLayout,fixWorld};
 })();
+// Make the complete channel row the play target; preserve the existing player handler.
+(()=>{'use strict';
+ const root=document.getElementById('sharafTelevisionMount');if(!root)return;
+ root.addEventListener('click',event=>{
+  const row=event.target.closest?.('#television .stv397-split .stv2-channel-area .stv2-channel');
+  if(!row||event.target.closest('button,a,input,select,textarea'))return;
+  const play=row.querySelector('button[data-play]');if(!play)return;
+  event.preventDefault();event.stopImmediatePropagation();play.click();
+ },true);
+})();
+// stv397-row-tap-to-play
