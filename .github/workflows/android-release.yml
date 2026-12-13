@@ -72,10 +72,13 @@ jobs:
           if not re.search(r"(?m)^\s*buildTypes\s*\{", s):
               raise SystemExit("buildTypes block not found.")
           s = re.sub(r"(?m)^(\s*)buildTypes\s*\{", lambda m: signing + "\n" + m.group(0), s, count=1)
-          m = re.search(r"(?m)^(\s*)release\s*\{", s)
+          build_types_start = s.index("buildTypes {")
+          m = re.search(r"(?m)^(\s*)release\s*\{", s[build_types_start:])
           if not m:
-              raise SystemExit("release build type not found.")
-          s = s[:m.end()] + "\n" + m.group(1) + "    signingConfig signingConfigs.release" + s[m.end():]
+              raise SystemExit("release build type not found inside buildTypes.")
+          insert_at = build_types_start + m.end()
+          indent = m.group(1) + "    "
+          s = s[:insert_at] + "\n" + indent + "signingConfig signingConfigs.release" + s[insert_at:]
           p.write_text(s)
           PY
         env:
