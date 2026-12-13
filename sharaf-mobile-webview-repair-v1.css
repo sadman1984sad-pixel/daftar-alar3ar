@@ -22,8 +22,6 @@ body>footer{position:static!important;inset:auto!important;transform:none!import
 
 
 /* Products page scroll repair: keep the full materials list reachable on Android WebView. */
-html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
-main{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important}
 #products.panel,#products.panel.active{
   display:block;
   height:auto!important;min-height:0!important;max-height:none!important;
