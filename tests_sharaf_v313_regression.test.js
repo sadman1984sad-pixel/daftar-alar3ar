@@ -351,7 +351,7 @@ const navigationV400 = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.j
 assert.ok(html.includes('sharaf-navigation-v400.js?v=400'), 'v400 navigation recovery is loaded by the main page');
 assert.ok(html.includes('data-nav-menu="true"'), 'bottom More button opens the sections drawer');
 assert.ok(navigationV400.includes("document.addEventListener('click'") && navigationV400.includes("event.stopImmediatePropagation()"), 'navigation recovery captures clicks before stale handlers');
-assert.ok(navigationV400.includes('main.querySelectorAll(\':scope > .panel\')') && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
+assert.ok(navigationV400.includes('Array.from(main.children||[])') && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
 console.log('Sharaf v400 navigation recovery regressions passed.');
 
 
