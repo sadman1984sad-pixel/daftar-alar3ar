@@ -5684,10 +5684,17 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 (()=>{
  const notice=document.getElementById('sharafV104OfflineNotice');
  if(!notice)return;
+ let hideTimer=0;
  const update=()=>{
    const offline=!navigator.onLine;
+   clearTimeout(hideTimer);
+   notice.classList.remove('sharaf-notice-fading');
    notice.hidden=!offline;
    notice.style.display=offline?'block':'none';
+   if(offline)hideTimer=setTimeout(()=>{
+     notice.classList.add('sharaf-notice-fading');
+     setTimeout(()=>{notice.hidden=true;notice.style.display='none';notice.classList.remove('sharaf-notice-fading')},280);
+   },4500);
  };
  window.addEventListener('online',update);
  window.addEventListener('offline',update);
