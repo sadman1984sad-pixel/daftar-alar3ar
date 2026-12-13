@@ -430,7 +430,7 @@ async function loadGlobalGuide(force=false){
  let savedOk=save(STORE,playlists);
  if(!savedOk&&p.channels.length>500){p.channels=p.channels.slice(0,500);savedOk=save(STORE,playlists)}
  try{localStorage.setItem('sharaf-world-library-v1-updated',String(Date.now()))}catch{}
- activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';channelRenderLimit=80;
+ activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='all';channelRenderLimit=80;root.querySelectorAll('[data-view-mode]').forEach(x=>x.classList.toggle('active',x.dataset.viewMode==='all'));
  $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
  $('stv2-list-title').textContent='Sharaf Global IPTV · '+channels.length+' قناة';
  renderChannels();renderPlaylists();
