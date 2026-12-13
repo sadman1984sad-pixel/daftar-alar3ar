@@ -37,10 +37,10 @@ def parse(text: str, source_name: str):
             continue
         if line.startswith("#") or pending is None:
             continue
-        if not line.startswith("https://") or not re.search(r"\\.(m3u8|mpd)(?:[?#]|$)", line, re.I):
+        if not line.startswith("https://") or not re.search(r"\.(m3u8|mpd)(?:[?#]|$)", line, re.I):
             pending = None
             continue
-        if re.search(r"(?:user-agent|http-user-agent|http-referrer|referer)\\s*=", pending, re.I):
+        if re.search(r"(?:user-agent|http-user-agent|http-referrer|referer)\s*=", pending, re.I):
             pending = None
             continue
         title = pending if 'group-title="' in pending else pending.replace(",", f' group-title="{source_name}",', 1)
@@ -114,7 +114,7 @@ def main():
     out = ["#EXTM3U"]
     for title, stream in active:
         out.extend((title, stream))
-    Path("sharaf-tv-verified.m3u").write_text("\\n".join(out) + "\\n", encoding="utf-8")
+    Path("sharaf-tv-verified.m3u").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {len(active)} endpoint-verified streams.")
     
 if __name__ == "__main__":
