@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const root=document.getElementById('sharafWorldApp');if(!root||root.dataset.v2)return;root.dataset.v2='1';
 const $=id=>document.getElementById(id),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let countries=[],rates=null;
+let countries=[],rates=null,built=false;
 const key='sharaf_world_trip_check_v1';
 function countryName(c){return c?.translations?.ara?.common||c?.name?.common||'—'}
 function optionList(){return countries.map(c=>'<option value="'+c.cca2+'">'+safe(countryName(c))+'</option>').join('')}
@@ -19,7 +19,7 @@ function build(){
  $('swTripChecklist').addEventListener('change',()=>{const v={};$('swTripChecklist').querySelectorAll('[data-trip]').forEach(x=>v[x.dataset.trip]=x.checked);try{localStorage.setItem(key,JSON.stringify(v))}catch{}});
  $('swTripReset').addEventListener('click',()=>{$('swTripChecklist').querySelectorAll('input').forEach(x=>x.checked=false);try{localStorage.removeItem(key)}catch{}});
  $('swCompareA').innerHTML=optionList();$('swCompareB').innerHTML=optionList();
- $('swCompareBtn').addEventListener('click',compare);
+ $('swCompareBtn').addEventListener('click',compare);$('swCompareA').addEventListener('change',compare);$('swCompareB').addEventListener('change',compare);
  $('swUsdAmount').addEventListener('input',convert);$('swCurrency').addEventListener('change',convert);
  $('swRegionFilter').addEventListener('change',e=>renderCountryList(e.target.value));
  $('swDailyOpen').addEventListener('click',()=>{const c=daily();if(c){$('swSelect').value=c.cca2;$('swSelect').dispatchEvent(new Event('change'));$('swName').scrollIntoView({behavior:'smooth',block:'center'})}});
@@ -27,7 +27,7 @@ function build(){
 function daily(){if(!countries.length)return null;const day=Math.floor(Date.now()/86400000);return countries[(day*37)%countries.length]}
 function renderDaily(){const c=daily();if(!c)return;$('swDailyTrip').innerHTML='<div class="sw-detail"><img src="'+safe(c.flags?.svg||c.flags?.png||'')+'" alt="" style="width:52px;height:35px;object-fit:cover"><div><b>'+safe(countryName(c))+'</b><div class="hint">'+safe(c.capital?.[0]||'العاصمة غير متاحة')+' · '+safe(c.region||'')+'</div></div></div><p class="hint">اقتراح استكشاف يومي يتغير كل يوم، مع معلومات الدولة من الدليل العام.</p>'}
 function compare(){
- const a=countries.find(c=>c.cca2===$('swCompareA').value),b=countries.find(c=>c.cca2===$('swCompareB').value);if(!a||!b)return;
+ const a=countries.find(c=>c.cca2===$('swCompareA').value),b=countries.find(c=>c.cca2===$('swCompareB').value);if(!a||!b){$('swCompareResult').textContent='يرجى اختيار الدولتين لإظهار المقارنة.';return;}
  const fields=[['عدد السكان',c=>Number(c.population||0).toLocaleString('ar')],['المساحة',c=>Number(c.area||0).toLocaleString('ar')+' كم²'],['العاصمة',c=>c.capital?.[0]||'غير متاحة'],['القارة',c=>c.region||'—'],['اللغات',c=>Object.values(c.languages||{}).join('، ')||'—'],['العملات',c=>Object.entries(c.currencies||{}).map(([k,v])=>k+' — '+v.name).join('، ')||'—']];
  $('swCompareResult').innerHTML='<div class="sw-compare-table"><div class="sw-th">البيان</div><div class="sw-th">'+safe(countryName(a))+'</div><div class="sw-th">'+safe(countryName(b))+'</div>'+fields.map(([label,fn])=>'<div>'+label+'</div><div>'+safe(fn(a))+'</div><div>'+safe(fn(b))+'</div>').join('')+'</div>';
 }
@@ -35,7 +35,7 @@ async function loadRates(){try{const r=await fetch('https://api.frankfurter.dev/
 function convert(){if(!rates)return;const code=$('swCurrency').value,amount=Number($('swUsdAmount').value||0),rate=rates.rates?.[code];$('swCurrencyResult').textContent=rate?amount.toLocaleString('en-US')+' USD ≈ '+(amount*rate).toLocaleString('en-US',{maximumFractionDigits:4})+' '+code:'لا يتوفر سعر لهذه العملة في النشرة الحالية.'}
 function renderCountryList(region){const list=$('swList');if(!list)return;const arr=countries.filter(c=>!region||c.region===region);list.innerHTML=arr.slice(0,60).map(c=>'<button type="button" data-code="'+safe(c.cca2)+'"><img src="'+safe(c.flags?.svg||c.flags?.png||'')+'" alt=""> '+safe(countryName(c))+'</button>').join('');}
 const wait=()=>{let n=0;const timer=setInterval(()=>{if(Array.isArray(window.sharafWorldData)&&window.sharafWorldData.length){countries=window.sharafWorldData;clearInterval(timer);ready()}else if(n++>80)clearInterval(timer)},250)};
-function ready(){if(!countries.length)return;build();renderDaily();$('swCompareA').value='SY';$('swCompareB').value='US';loadRates();renderCountryList('');}
+function ready(){if(built||!countries.length)return;built=true;build();renderDaily();$('swCompareA').value=countries.some(c=>c.cca2==='SY')?'SY':countries[0].cca2;$('swCompareB').value=countries.some(c=>c.cca2==='US')?'US':(countries.find(c=>c.cca2!==$('swCompareA').value)||countries[0]).cca2;compare();loadRates();renderCountryList('');}
 window.addEventListener('sharafworld:data',e=>{countries=Array.isArray(e.detail)?e.detail:[];ready()},{once:true});
 const existing=window.sharafWorldData;if(Array.isArray(existing)){countries=existing;ready()}else wait();
 })();
