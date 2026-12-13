@@ -142,3 +142,5 @@ body>header .appearance-row{margin:14px auto 8px!important}
 }
 
 /* Rebuild after resolving shared Android CI workflow. */
+
+/* Rebuild with the CI launcher-icon generation step now enabled on main. */
