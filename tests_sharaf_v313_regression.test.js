@@ -346,22 +346,14 @@ assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=398') && loader.includ
 assert.ok(serviceWorker.includes('sharaf-platform-v400-1') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
 console.log('Sharaf v398 final TV layout and first-paint guard checks passed.');
 
-// v400: every navigation control is routed through the recovery handler; More opens the real drawer.
-const navigationV400 = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8');
-assert.ok(html.includes('sharaf-navigation-v400.js?v=400'), 'v400 navigation recovery is loaded by the main page');
-assert.ok(html.includes('data-nav-menu="true"'), 'bottom More button opens the sections drawer');
-assert.ok(navigationV400.includes("document.addEventListener('click'") && navigationV400.includes("event.stopImmediatePropagation()"), 'navigation recovery captures clicks before stale handlers');
-assert.ok(navigationV400.includes("Array.from(main.children||[]).filter(element=>element&&element.classList&&element.classList.contains('panel'))") && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
-console.log('Sharaf v400 navigation recovery regressions passed.');
+// v401: restore the platform's original in-page navigation handlers.
+assert.ok(!html.includes('sharaf-navigation-v400.js?v=400'), 'global capture-phase navigation override is removed');
+assert.ok(html.includes("document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)))"), 'native section buttons use the original in-app navigation function');
+assert.ok(html.includes('function sharafApplyPanel(target,scrollY=0)') && html.includes('function showSharafPanel(target)'), 'history-aware panel switching remains active');
+assert.ok(!serviceWorker.includes('sharaf-navigation-v400.js?v=400') && serviceWorker.includes('sharaf-platform-v401-1'), 'service worker no longer caches the removed navigation override');
+console.log('Sharaf v401 native navigation restoration checks passed.');
 
-
-// v402: all top-level sections remain navigable, while nested data-tab controls
-// are not swallowed by the global section handler.
-const navigationSource = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8');
-assert.ok(navigationSource.includes("Array.from(main.children||[]).filter(element=>element&&element.classList&&element.classList.contains('panel'))"), 'navigation enumerates all panels inside main without assuming direct-child layout');
-assert.ok(navigationSource.includes("if(!target||!getPanels().some(panel=>panel.id===target))return;"), 'global handler ignores non-section data-tab controls');
-assert.ok(!navigationSource.includes("style.setProperty('display',active?'block':'none','important')") && html.includes('.panel.active{display:block}'), 'navigation uses the shared active/hidden state without conflicting inline display overrides');
-assert.ok(navigationSource.includes('window.SharafNavigationV400={navigate,display,openMenu,closeMenu,getPanels}'), 'navigation exposes a deterministic panel list for diagnostics');
+// Confirm all expected top-level sections remain in the document.
 const sectionIds = [...html.matchAll(/<section[^>]*id=["']([^"']+)["'][^>]*class=["'][^"']*panel[^"']*["']/gi)].map(m=>m[1]);
 assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && sectionIds.includes('sharafworld'), 'main HTML contains expected primary sections');
 assert.ok(sectionIds.length > 30, 'all platform section panels are present in the document');
