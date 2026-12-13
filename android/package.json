@@ -1,0 +1,23 @@
+{
+  "name": "sharaf-platform-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent Android wrapper for Sharaf Platform",
+  "scripts": {
+    "prepare:web": "node scripts/copy-web-assets.mjs",
+    "verify:web": "node scripts/verify-web-assets.mjs",
+    "android:add": "npx cap add android",
+    "android:sync": "npm run prepare:web && npx cap sync android",
+    "android:debug": "npm run prepare:web && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "prepare:icons": "node scripts/prepare-icons.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "typescript": "^5.8.3",
+    "sharp": "^0.34.5"
+  }
+}
