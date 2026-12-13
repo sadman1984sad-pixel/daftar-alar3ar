@@ -19,3 +19,48 @@ body>footer{position:static!important;inset:auto!important;transform:none!import
 #sharafWorldApp #swMapLink{display:inline-block!important;margin-top:8px}
 @media(max-width:480px){body>footer{margin-top:16px!important;padding-bottom:24px!important}#television .stv2-video-wrap{aspect-ratio:16/9!important}#sharafWorldApp iframe#swMap{height:230px!important;min-height:200px!important}}
 /* CI: rerun Android validation after enabling the workflow on main. */
+
+/* Sharaf visual refinement v2: safe-area spacing and balanced header actions */
+header{
+  padding-top:calc(env(safe-area-inset-top, 0px) + 22px)!important;
+  padding-left:max(14px,env(safe-area-inset-left,0px))!important;
+  padding-right:max(14px,env(safe-area-inset-right,0px))!important;
+}
+.brand-head{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 76px!important;
+  grid-template-areas:"title logo" "actions actions"!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:10px 12px!important;
+  width:100%!important;
+}
+.brand-logo{
+  grid-area:logo!important;
+  width:72px!important;height:72px!important;flex:none!important;
+  object-fit:contain!important;margin:0 auto!important;
+}
+.brand-title{grid-area:title!important;min-width:0!important;text-align:right!important}
+.brand-title h1{margin:0 0 3px!important;line-height:1.35!important}
+.brand-title p{margin:0!important;line-height:1.5!important}
+.top-actions{
+  grid-area:actions!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:10px!important;width:100%!important;
+  margin:7px 0 0!important;min-width:0!important;
+}
+.notification-stack{display:contents!important}
+.top-actions .top-icon{
+  position:relative!important;inset:auto!important;float:none!important;
+  width:46px!important;height:46px!important;min-width:46px!important;
+  margin:0!important;border-radius:50%!important;display:grid!important;
+  place-items:center!important;font-size:20px!important;
+}
+#sharafHeaderWeather{margin-top:14px!important}
+@media(max-width:380px){
+ .brand-head{grid-template-columns:minmax(0,1fr) 64px!important;gap:8px!important}
+ .brand-logo{width:62px!important;height:62px!important}
+ .brand-title h1{font-size:20px!important}
+ .top-actions{gap:8px!important}
+ .top-actions .top-icon{width:42px!important;height:42px!important;min-width:42px!important}
+}
