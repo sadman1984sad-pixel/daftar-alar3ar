@@ -59,122 +59,47 @@
 }
 
 
-/* v412: rebuild the mobile header into a deliberate, non-overlapping hierarchy. */
-@media (max-width:680px){
-  body>header{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-auto-flow:row!important;
-    align-items:stretch!important;
-    gap:7px!important;
-    padding: max(12px,env(safe-area-inset-top)) 10px 11px!important;
-    overflow:visible!important;
-  }
-  body>header .brand-head{
-    grid-column:1/-1!important;
-    display:grid!important;
-    grid-template-columns:58px minmax(0,1fr) 72px!important;
-    grid-template-rows:minmax(58px,auto)!important;
-    align-items:center!important;
-    gap:8px!important;
-    min-height:58px!important;
-    height:auto!important;
-    margin:0!important;
-    padding:0!important;
-    position:relative!important;
-    direction:rtl!important;
-    text-align:center!important;
-  }
+
+/* v413: keep weather/date exactly as in v412; only correct logo and header controls. */
+@media(max-width:680px){
   body>header .brand-logo{
-    grid-column:1!important;grid-row:1!important;
-    width:56px!important;height:56px!important;min-width:56px!important;
-    max-width:56px!important;flex:none!important;object-fit:contain!important;
-    margin:0 auto!important;align-self:center!important;
+    transform:translateX(-8px)!important;
   }
-  body>header .brand-title{
-    grid-column:2!important;grid-row:1!important;
-    width:100%!important;min-width:0!important;margin:0!important;
-    padding:0!important;text-align:center!important;
-  }
-  body>header .brand-title h1{
-    font-size:clamp(19px,5.1vw,24px)!important;
-    line-height:1.2!important;white-space:normal!important;margin:0!important;
-  }
-  body>header .brand-title p{font-size:11px!important;line-height:1.35!important;margin:3px 0 0!important}
   body>header .top-actions{
-    grid-column:3!important;grid-row:1!important;
+    direction:ltr!important;
+    display:grid!important;
+    grid-template-columns:32px 32px!important;
+    grid-template-rows:32px 32px!important;
+    grid-template-areas:"bell menu" "mic ."!important;
+    gap:5px!important;
+    align-content:center!important;
+    justify-content:center!important;
+    width:69px!important;height:69px!important;
     position:static!important;inset:auto!important;
-    width:72px!important;height:auto!important;min-height:0!important;
-    display:grid!important;grid-template-columns:repeat(2,32px)!important;
-    grid-template-rows:repeat(2,32px)!important;gap:5px!important;
-    align-content:center!important;justify-content:center!important;
-    margin:0!important;padding:0!important;pointer-events:auto!important;
-    z-index:2!important;
+    margin:0!important;padding:0!important;
+    pointer-events:auto!important;
   }
-  body>header .top-actions #sideMenuToggle,
-  body>header .top-actions #sharafVoiceHeaderLauncher,
-  body>header .top-actions .notification-stack>.top-icon{
-    position:static!important;inset:auto!important;
-    display:grid!important;place-items:center!important;
-    width:32px!important;height:32px!important;min-width:32px!important;
-    min-height:32px!important;max-width:32px!important;max-height:32px!important;
-    padding:0!important;margin:0!important;flex:none!important;
-    font-size:15px!important;pointer-events:auto!important;
+  body>header .top-actions .notification-stack{display:contents!important}
+  body>header .top-actions #sideMenuToggle{
+    grid-area:menu!important;position:static!important;inset:auto!important;
+    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+    margin:0!important;padding:0!important;
   }
-  body>header .top-actions .notification-stack{
-    display:contents!important;position:static!important;
-    width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+  body>header .top-actions .notification-stack>.notification{
+    grid-area:bell!important;position:static!important;inset:auto!important;
+    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+    margin:0!important;padding:0!important;
   }
-  body>header #sharafHeaderWeather{
-    grid-column:1!important;grid-row:2!important;
-    display:flex!important;flex-direction:row!important;
-    align-items:center!important;justify-content:flex-start!important;
-    gap:5px!important;min-width:0!important;width:100%!important;
-    max-width:none!important;min-height:68px!important;height:auto!important;
-    margin:0!important;padding:7px!important;box-sizing:border-box!important;
-    border:1px solid #1c759d!important;border-radius:12px!important;
-    background:#082746!important;overflow:hidden!important;text-align:right!important;
+  body>header .top-actions #sharafVoiceHeaderLauncher{
+    grid-area:mic!important;position:static!important;inset:auto!important;
+    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+    margin:0!important;padding:0!important;font-size:16px!important;
   }
-  body>header #sharafHeaderDate{
-    grid-column:2!important;grid-row:2!important;
-    display:flex!important;flex-direction:row!important;
-    align-items:center!important;justify-content:center!important;
-    gap:5px!important;min-width:0!important;width:100%!important;
-    max-width:none!important;min-height:68px!important;height:auto!important;
-    margin:0!important;padding:7px!important;box-sizing:border-box!important;
-    border:1px solid #1c759d!important;border-radius:12px!important;
-    background:#082746!important;overflow:hidden!important;text-align:right!important;
-  }
-  body>header #sharafHeaderWeather .dash-big-icon,
-  body>header #sharafHeaderDate .dash-big-icon{
-    display:grid!important;place-items:center!important;
-    flex:0 0 24px!important;width:24px!important;font-size:19px!important;
-  }
-  body>header #sharafHeaderWeather>span:last-child{
-    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-    align-content:center!important;gap:3px!important;
-    min-width:0!important;flex:1 1 auto!important;
-  }
-  body>header #sharafHeaderWeather b{font-size:10px!important;line-height:1.25!important;white-space:normal!important}
-  body>header #sharafHeaderWeather select{
-    width:100%!important;max-width:100%!important;min-width:0!important;
-    min-height:25px!important;padding:2px 4px!important;font-size:10px!important;margin:0!important;
-  }
-  body>header #sharafHeaderWeather small{font-size:9px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
-  body>header #sharafHeaderDate>span:last-child{display:grid!important;gap:4px!important;min-width:0!important}
-  body>header #sharafHeaderDate b{font-size:10px!important;line-height:1.4!important;white-space:normal!important}
-  body>header #sharafHeaderDate small{font-size:9px!important;line-height:1.25!important}
-  body>header .ratebox{
-    grid-column:1/-1!important;grid-row:3!important;
-    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:7px!important;width:100%!important;max-width:none!important;margin:0!important;
-  }
-  body>header .rate{min-width:0!important;min-height:54px!important;padding:7px!important}
 }
-@media (max-width:380px){
-  body>header .brand-head{grid-template-columns:50px minmax(0,1fr) 68px!important;gap:5px!important}
-  body>header .brand-logo{width:49px!important;height:49px!important;min-width:49px!important;max-width:49px!important}
-  body>header .top-actions{width:68px!important;grid-template-columns:repeat(2,30px)!important;grid-template-rows:repeat(2,30px)!important;gap:4px!important}
-  body>header .top-actions .top-icon{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
-  body>header #sharafHeaderWeather,body>header #sharafHeaderDate{min-height:72px!important;padding:5px!important}
+@media(max-width:380px){
+  body>header .brand-logo{transform:translateX(-6px)!important}
+  body>header .top-actions{grid-template-columns:30px 30px!important;grid-template-rows:30px 30px!important;width:65px!important;height:65px!important;gap:4px!important}
+  body>header .top-actions #sideMenuToggle,
+  body>header .top-actions .notification-stack>.notification,
+  body>header .top-actions #sharafVoiceHeaderLauncher{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
 }
