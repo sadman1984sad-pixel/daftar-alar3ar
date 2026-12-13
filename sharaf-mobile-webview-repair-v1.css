@@ -41,3 +41,17 @@ body>footer{position:static!important;inset:auto!important;transform:none!import
 }
 #products table{height:auto!important;max-height:none!important}
 #products #productRows tr{height:auto!important}
+
+
+/* Restore the phone-first single-column TV layout; neutralize the older v396 split-view classes. */
+#television .stv391-directory.stv396-split{
+ display:flex!important;flex-direction:column!important;direction:rtl!important;
+ grid-template-columns:none!important;grid-template-rows:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ gap:10px!important;align-items:stretch!important;overflow:visible!important;
+}
+#television .stv391-directory.stv396-split>.stv396-satellites{order:1!important;grid-column:auto!important;grid-row:auto!important;width:100%!important}
+#television .stv391-directory.stv396-split>.stv396-player{order:0!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:100%!important;align-self:stretch!important}
+#television .stv391-directory.stv396-split>.stv396-channels{order:2!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important}
+#television .stv396-player .stv2-video-wrap{aspect-ratio:16/9!important;min-height:0!important}
+#television .stv396-channels .stv2-channel-list{max-height:48vh!important;overflow-y:auto!important;overflow-x:hidden!important}
