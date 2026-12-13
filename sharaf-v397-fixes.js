@@ -111,7 +111,7 @@ function fixWorld(){
   btn.disabled=false;
   const day=Math.floor(Date.now()/86400000),c=data[(day*37)%data.length];
   const image=c.flags?.png||c.flags?.svg||'';
-  host.innerHTML='<div class="sw-detail"><span class="sw-flag-fallback">🌍</span>'+(image?'<img src="'+esc(image)+'" alt="" style="width:52px;height:35px;object-fit:cover" onerror="this.style.display=\\'none\\'">':'')+'<div><b>'+esc(label(c))+'</b><div class="hint">'+esc(c.capital?.[0]||'العاصمة غير متاحة')+' · '+esc(c.region||'')+'</div></div></div><p class="hint">اقتراح استكشاف يومي من دليل الدول.</p>';
+  host.innerHTML='<div class="sw-detail"><span class="sw-flag-fallback">🌍</span>'+(image?'<img src="'+esc(image)+'" alt="" style="width:52px;height:35px;object-fit:cover">':'')+'<div><b>'+esc(label(c))+'</b><div class="hint">'+esc(c.capital?.[0]||'العاصمة غير متاحة')+' · '+esc(c.region||'')+'</div></div></div><p class="hint">اقتراح استكشاف يومي من دليل الدول.</p>';
   btn.onclick=()=>{const sel=world.querySelector('#swSelect');if(sel){sel.value=c.cca2;sel.dispatchEvent(new Event('change',{bubbles:true}))}world.querySelector('#swName')?.scrollIntoView({behavior:'smooth',block:'center'})};
  }
  world.addEventListener('click',e=>{if(e.target.closest('#swCompareBtn')){fill();compare()}},true);
