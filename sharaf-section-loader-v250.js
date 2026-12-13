@@ -3,7 +3,7 @@
  'use strict';
  const groups={
   radio:{css:['./sharaf-radio-v232.css?v=232','./sharaf-radio-v233.css?v=233','./sharaf-radio-v234.css?v=234','./sharaf-radio-v235.css?v=235','./sharaf-radio-v236.css?v=236','./sharaf-radio-v237.css?v=237'],js:['./sharaf-radio-v239.js?v=239']},
-  television:{css:['./sharaf-tv-dramalive-v200.css?v=398','./sharaf-tv-dramalive-v210.css?v=398','./sharaf-tv-player-v219.css?v=398','./sharaf-tv-player-v220.css?v=398','./sharaf-tv-simple-v389.css?v=398','./sharaf-tv-identity-v390.css?v=398','./sharaf-tv-reference-v395.css?v=398'],js:['./sharaf-tv-dramalive-v233.js?v=398','./sharaf-tv-player-v219.js?v=398','./sharaf-tv-player-v224.js?v=398','./sharaf-tv-reference-v395.js?v=398']},
+  television:{css:['./sharaf-tv-dramalive-v200.css?v=398','./sharaf-tv-dramalive-v210.css?v=398','./sharaf-tv-player-v219.css?v=398','./sharaf-tv-player-v220.css?v=398','./sharaf-tv-simple-v389.css?v=398','./sharaf-tv-identity-v390.css?v=398','./sharaf-tv-reference-v395.css?v=398'],js:['./sharaf-tv-dramalive-v233.js?v=406','./sharaf-tv-player-v219.js?v=398','./sharaf-tv-player-v224.js?v=398','./sharaf-tv-reference-v395.js?v=398']},
   sharafworld:{css:[],js:['./sharaf-around-world-v1.js?v=6','./sharaf-around-world-v2.js?v=6']}
  };
  const cssPromises=new Map(),jsPromises=new Map(),sectionPromises=new Map();
