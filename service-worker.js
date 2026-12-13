@@ -1,5 +1,5 @@
 // v294: expand Arabic and English country aliases for direct-distance map lookups.
-const CACHE = "sharaf-platform-v399-1";
+const CACHE = "sharaf-platform-v401-1";
 const CORE = [
   "./index.html",
   "./sharaf-v397-fixes.js?v=397",
@@ -8,7 +8,8 @@ const CORE = [
   "./manifest.webmanifest",
   "./icon-sharaf-192.png",
   "./icon-sharaf-512.png",
-  "./sharaf-calendar-v357.js?v=357"
+  "./sharaf-calendar-v357.js?v=357",
+  "./sharaf-navigation-v401.js?v=401"
 ];
 
 const LIVE_HOSTS = new Set([
