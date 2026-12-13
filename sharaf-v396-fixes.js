@@ -92,7 +92,8 @@ function worldFix(){
  function daily(){
   const countries=data();if(!countries.length)return;
   const day=Math.floor(Date.now()/86400000),c=countries[(day*37)%countries.length],host=root.querySelector('#swDailyTrip');
-  if(!host)return;
+  if(!host||host.dataset.v396Country===c.cca2)return;
+  host.dataset.v396Country=c.cca2;
   const img=c.flags?.png||c.flags?.svg||'';
   host.innerHTML='<div class="sw-detail"><span class="sw-flag-fallback" aria-hidden="true">🌍</span>'+(img?'<img src="'+esc(img)+'" alt="" style="width:52px;height:35px;object-fit:cover" onerror="this.remove()">':'')+'<div><b>'+esc(name(c))+'</b><div class="hint">'+esc(c.capital?.[0]||'العاصمة غير متاحة')+' · '+esc(c.region||'')+'</div></div></div><p class="hint">اقتراح استكشاف يومي يتغير كل يوم، مع معلومات الدولة من الدليل العام.</p>';
   const btn=root.querySelector('#swDailyOpen');if(btn&&!btn.dataset.v396){btn.dataset.v396='1';btn.addEventListener('click',()=>{const sel=root.querySelector('#swSelect');if(sel){sel.value=c.cca2;sel.dispatchEvent(new Event('change',{bubbles:true}))}root.querySelector('#swName')?.scrollIntoView({behavior:'smooth',block:'center'})},true)}
