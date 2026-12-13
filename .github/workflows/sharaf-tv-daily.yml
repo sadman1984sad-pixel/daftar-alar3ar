@@ -1,5 +1,10 @@
 name: Refresh Sharaf TV verified M3U
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/update_sharaf_tv_catalog.py"
+      - ".github/workflows/sharaf-tv-daily.yml"
   push:
     branches: [main]
     paths:
@@ -10,6 +15,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: sharaf-tv-catalog
   cancel-in-progress: false
@@ -19,22 +25,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - name: Refresh public playlist candidates
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
+      - name: Refresh and verify stream endpoints
         run: python3 scripts/update_sharaf_tv_catalog.py
       - name: Validate generated catalogue
         run: |
           test -s sharaf-tv-verified.m3u
           test "$(grep -c '^#EXTINF' sharaf-tv-verified.m3u)" -ge 10
-          echo "Generated catalogue contains $(grep -c '^#EXTINF' sharaf-tv-verified.m3u) stream entries."
-      - name: Force-add and publish catalogue
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f sharaf-tv-verified.m3u
-          if git diff --cached --quiet; then
-            echo "Catalogue is already current; no commit required."
-            exit 0
-          fi
-          git commit -m "Refresh Sharaf TV stream catalogue"
-          git push origin HEAD:main
+          echo "Generated catalogue contains $(grep -c '^#EXTINF' sharaf-tv-verified.m3u) reachable stream endpoints."
+      - name: Propose catalogue update through pull request
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/sharaf-tv-catalogue
+          delete-branch: true
+          commit-message: "Refresh Sharaf TV stream catalogue"
+          title: "Refresh Sharaf TV verified stream catalogue"
+          body: |
+            Automated update of the Sharaf TV M3U catalogue.
+            Every included HLS/DASH manifest endpoint passed an HTTP reachability and manifest-format probe.
+            Review and merge this pull request to publish the refreshed catalogue.
+          add-paths: |
+            sharaf-tv-verified.m3u
