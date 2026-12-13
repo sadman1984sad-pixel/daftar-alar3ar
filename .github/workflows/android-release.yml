@@ -1,0 +1,103 @@
+name: Build signed Sharaf Android Release APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          test -n "$SDKMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Decode and validate signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.SHARAF_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SHARAF_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SHARAF_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SHARAF_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_B64" && test -n "$STORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          mkdir -p "$RUNNER_TEMP/sharaf-signing"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/sharaf-signing/release.jks"
+          keytool -list -keystore "$RUNNER_TEMP/sharaf-signing/release.jks" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          echo "SHARAF_STORE_FILE=$RUNNER_TEMP/sharaf-signing/release.jks" >> "$GITHUB_ENV"
+      - name: Install Capacitor dependencies and prepare web
+        working-directory: android
+        run: |
+          npm install --no-audit --no-fund
+          npm run prepare:web
+          npm run verify:web
+          npx cap add android
+          npm run prepare:icons
+          npx cap sync android
+      - name: Configure release signing
+        working-directory: android/android/app
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("build.gradle")
+          s = p.read_text()
+          if "signingConfigs {" in s:
+              raise SystemExit("Unexpected signingConfigs block; refusing to overwrite.")
+          signing = '''
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("SHARAF_STORE_FILE"))
+                      storePassword System.getenv("STORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+          '''
+          if not re.search(r"(?m)^\s*buildTypes\s*\{", s):
+              raise SystemExit("buildTypes block not found.")
+          s = re.sub(r"(?m)^(\s*)buildTypes\s*\{", lambda m: signing + "\n" + m.group(0), s, count=1)
+          m = re.search(r"(?m)^(\s*)release\s*\{", s)
+          if not m:
+              raise SystemExit("release build type not found.")
+          s = s[:m.end()] + "\n" + m.group(1) + "    signingConfig signingConfigs.release" + s[m.end():]
+          p.write_text(s)
+          PY
+        env:
+          STORE_PASSWORD: ${{ secrets.SHARAF_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SHARAF_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SHARAF_KEY_PASSWORD }}
+      - name: Build signed Release APK
+        working-directory: android/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon clean assembleRelease
+      - name: Verify APK signature
+        working-directory: android/android
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sharaf-android-release-signed
+          path: android/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
