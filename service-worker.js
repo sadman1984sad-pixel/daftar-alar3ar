@@ -1,5 +1,5 @@
-// v294: expand Arabic and English country aliases for direct-distance map lookups.
-const CACHE = "sharaf-platform-v399-1";
+// v400: refresh app shell and navigation recovery assets.
+const CACHE = "sharaf-platform-v400-1";
 const CORE = [
   "./index.html",
   "./sharaf-v397-fixes.js?v=397",
