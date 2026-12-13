@@ -21,8 +21,13 @@
   document.body.classList.add('menu-open');
   return true;
  }
+ function getPanels(){
+  // Use direct children instead of :scope: older Android WebViews have had
+  // inconsistent :scope support on Element.querySelectorAll.
+  return Array.from(main.children||[]).filter(element=>element&&element.classList&&element.classList.contains('panel'));
+ }
  function display(target){
-  const panels=[...main.querySelectorAll(':scope > .panel')];
+  const panels=getPanels();
   const panel=panels.find(x=>x.id===target);
   if(!panel)return false;
   panels.forEach(x=>{
@@ -49,10 +54,14 @@
  document.addEventListener('click',event=>{
   const menuAction=event.target.closest?.('[data-nav-menu]');
   if(menuAction){event.preventDefault();event.stopImmediatePropagation();openMenu();return}
-  const trigger=event.target.closest?.('[data-tab]');
+  const origin=event.target&&event.target.nodeType===1?event.target:event.target?.parentElement;
+  const trigger=origin?.closest?.('[data-tab]');
   if(!trigger)return;
-  event.preventDefault();event.stopImmediatePropagation();navigate(trigger.dataset.tab);
+  const target=trigger.dataset.tab;
+  // Do not hijack nested tabs or unrelated data-tab controls.
+  if(!getPanels().some(panel=>panel.id===target))return;
+  event.preventDefault();event.stopImmediatePropagation();navigate(target);
  },true);
  window.showSharafPanel=navigate;
- window.SharafNavigationV400={navigate,display,openMenu,closeMenu};
+ window.SharafNavigationV400={navigate,display,openMenu,closeMenu,getPanels};
 })();
