@@ -40,7 +40,7 @@
  }
  async function navigate(target){
   const request=++sequence;if(!target)return false;
-  try{if(typeof window.sharafLoadSectionAssets==='function'&&(target==='radio'||target==='television'))await window.sharafLoadSectionAssets(target)}
+  try{if(typeof window.sharafLoadSectionAssets==='function'&&(target==='radio'||target==='television'||target==='sharafworld'))await window.sharafLoadSectionAssets(target)}
   catch(error){console.error('[Sharaf navigation] section assets failed',error)}
   if(request!==sequence)return false;
   if(!display(target)){console.warn('[Sharaf navigation] missing panel:',target);return false}
