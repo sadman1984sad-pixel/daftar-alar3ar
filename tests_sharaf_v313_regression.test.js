@@ -290,7 +290,7 @@ console.log('Sharaf TV single-render layout regression checks passed.');
 // v390: distinct Sharaf TV identity and Syrian match-only broadcast links.
 const tvIdentity390 = fs.readFileSync(path.join(root, 'sharaf-tv-identity-v390.css'), 'utf8');
 const syrianTv390 = fs.readFileSync(path.join(root, 'sharaf-syrian-free-tv-v390.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-identity-v390.css?v=397'), 'TV identity stylesheet is loaded in v391');
+assert.ok(loader.includes('sharaf-tv-identity-v390.css?v=398'), 'TV identity stylesheet is loaded in v391');
 assert.ok(tvIdentity390.includes('#television .stv2-header') && tvIdentity390.includes('#television .stv2-player-card') && tvIdentity390.includes('#television .stv2-channel-list'), 'v390 identity styles the TV header, player and channel list');
 assert.ok(!syrianTv390.includes('sharaf-syrian-free-card') && !syrianTv390.includes('<iframe'), 'Syrian football streams are no longer embedded inside the TV section');
 assert.ok(syrianTv390.includes('sharaf-syrian-match') && syrianTv390.includes('youtube.com/@ana.sooria/live') && syrianTv390.includes('prime2tv.com/series/primeleague'), 'Syrian match cards offer YouTube and Prime links only inside Matches');
@@ -302,7 +302,7 @@ console.log('Sharaf v390 TV identity and match-only stream-link regressions pass
 // v391: approved studio reference layout and direct IPTV/M3U entry points.
 const tvRefCss395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.css'), 'utf8');
 const tvRefJs395 = fs.readFileSync(path.join(root, 'sharaf-tv-reference-v395.js'), 'utf8');
-assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=397') && loader.includes('sharaf-tv-reference-v395.js?v=398'), 'v395 phone layout assets are loaded after the TV player');
+assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=398'), 'v395 phone layout assets are loaded after the TV player');
 assert.ok(tvRefCss395.includes('.stv391-actions') && tvRefCss395.includes('.stv391-directory') && tvRefCss395.includes('zoom:1!important') && tvRefCss395.includes('.stv2-redesign>.stv2-group-chips{order:0!important') && tvRefCss395.includes('.stv2-sat-grid{display:flex!important;flex-direction:row!important'), 'v395 places filters and categories above a horizontal satellite selector and single-column channel list');
 assert.ok(tvRefJs395.includes('إضافة قائمة M3U') && tvRefJs395.includes('إضافة اشتراك IPTV') && tvRefJs395.includes("makeAction('☆','المفضلة'"), 'v395 exposes favorites, M3U and IPTV actions with compact player controls');
 assert.ok(tvSource.includes('embeddedTitle') && tvSource.includes('embeddedGroup'), 'M3U parser strips embedded title/category prefixes from channel names');
