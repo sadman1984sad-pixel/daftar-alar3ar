@@ -9,6 +9,8 @@ const res=path.join(androidRoot,'android','app','src','main','res');
 if(!fs.existsSync(source)) throw new Error('Sharaf app icon source is missing: '+source);
 if(!fs.existsSync(res)) throw new Error('Android resources are missing; run npx cap add android first.');
 
+const sourceMetadata=await sharp(source).metadata();
+if(sourceMetadata.format!=='png'||sourceMetadata.width!==128||sourceMetadata.height!==128) throw new Error('Expected the verified 128x128 Sharaf icon source PNG.');
 async function makeIcon(size){
  const artwork=await sharp(source).resize(size,size,{fit:'cover'}).png().toBuffer();
  return artwork;
