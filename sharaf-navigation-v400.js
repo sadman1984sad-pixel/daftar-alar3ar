@@ -35,9 +35,6 @@
   panels.forEach(x=>{
    const active=x===panel;
    x.hidden=!active;x.classList.toggle('active',active);x.setAttribute('aria-hidden',String(!active));
-   // Force the selected panel's visibility inline so legacy stylesheet rules,
-   // nested panel selectors, or WebView cascade differences cannot keep it hidden.
-   if(x.style&&typeof x.style.setProperty==='function')x.style.setProperty('display',active?'block':'none','important');
   });
   document.querySelectorAll('.bottom-nav button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===target));
   try{localStorage.setItem('sharaf_last_open_panel',target)}catch{}
