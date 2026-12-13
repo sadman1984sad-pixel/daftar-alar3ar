@@ -1,0 +1,66 @@
+/* Sharaf mobile WebView repair: full-width TV, normal-flow footer, reliable map frame. */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+main{width:100%;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+main>.panel{width:100%;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+body>footer{position:static!important;inset:auto!important;transform:none!important;float:none!important;clear:both!important;display:block!important;z-index:auto!important;width:100%!important;max-width:1050px!important;margin:22px auto 0!important;padding:18px 14px calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;line-height:1.9!important}
+#television,#sharafTelevisionMount,#television .stv2-redesign{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-x:hidden!important}
+#television .stv2-redesign{display:flex!important;flex-direction:column!important;gap:10px!important}
+#television .stv391-directory,#television .stv391-directory.stv397-split{display:flex!important;flex-direction:column!important;direction:rtl!important;gap:10px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+#television .stv391-directory>.stv2-player-card,#television .stv391-directory>.stv397-player{order:0!important;display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#television .stv391-directory>.stv2-satellites{order:1!important;display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}
+#television .stv391-directory>.stv2-channel-area{order:2!important;display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;max-height:none!important;overflow:visible!important}
+#television .stv2-video-wrap{display:block!important;width:100%!important;max-width:100%!important;min-height:0!important;aspect-ratio:16/9!important;box-sizing:border-box!important}
+#television .stv2-video-wrap video,#television .stv2-video-wrap iframe{width:100%!important;height:100%!important;object-fit:contain!important}
+#television .stv2-channel-list{width:100%!important;max-width:100%!important;max-height:48vh!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
+#television .stv2-channel{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#sharafWorldApp,#sharafworld{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#sharafWorldApp iframe#swMap{display:block!important;width:100%!important;height:260px!important;min-height:220px!important;max-width:100%!important;border:1px solid #28648b!important;border-radius:10px!important;background:#0a2540!important}
+#sharafWorldApp iframe#swMap[hidden]{display:none!important}
+#sharafWorldApp #swMapLink{display:inline-block!important;margin-top:8px}
+@media(max-width:480px){body>footer{margin-top:16px!important;padding-bottom:24px!important}#television .stv2-video-wrap{aspect-ratio:16/9!important}#sharafWorldApp iframe#swMap{height:230px!important;min-height:200px!important}}
+/* CI: rerun Android validation after enabling the workflow on main. */
+
+/* Sharaf visual refinement v2: safe-area spacing and balanced header actions */
+header{
+  padding-top:calc(env(safe-area-inset-top, 0px) + 22px)!important;
+  padding-left:max(14px,env(safe-area-inset-left,0px))!important;
+  padding-right:max(14px,env(safe-area-inset-right,0px))!important;
+}
+.brand-head{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 76px!important;
+  grid-template-areas:"title logo" "actions actions"!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:10px 12px!important;
+  width:100%!important;
+}
+.brand-logo{
+  grid-area:logo!important;
+  width:72px!important;height:72px!important;flex:none!important;
+  object-fit:contain!important;margin:0 auto!important;
+}
+.brand-title{grid-area:title!important;min-width:0!important;text-align:right!important}
+.brand-title h1{margin:0 0 3px!important;line-height:1.35!important}
+.brand-title p{margin:0!important;line-height:1.5!important}
+.top-actions{
+  grid-area:actions!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:10px!important;width:100%!important;
+  margin:7px 0 0!important;min-width:0!important;
+}
+.notification-stack{display:contents!important}
+.top-actions .top-icon{
+  position:relative!important;inset:auto!important;float:none!important;
+  width:46px!important;height:46px!important;min-width:46px!important;
+  margin:0!important;border-radius:50%!important;display:grid!important;
+  place-items:center!important;font-size:20px!important;
+}
+#sharafHeaderWeather{margin-top:14px!important}
+@media(max-width:380px){
+ .brand-head{grid-template-columns:minmax(0,1fr) 64px!important;gap:8px!important}
+ .brand-logo{width:62px!important;height:62px!important}
+ .brand-title h1{font-size:20px!important}
+ .top-actions{gap:8px!important}
+ .top-actions .top-icon{width:42px!important;height:42px!important;min-width:42px!important}
+}
