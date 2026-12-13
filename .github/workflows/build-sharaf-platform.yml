@@ -12,6 +12,8 @@ permissions:
   id-token: write
 jobs:
   validate-and-package:
+    environment:
+      name: github-pages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
