@@ -15,6 +15,7 @@ function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}cat
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 const QUALITY_PREFS='sharaf_tv_quality_prefs_v216';let tvQualityPrefs=read(QUALITY_PREFS,{dataSaver:false,channels:{}});if(!tvQualityPrefs||typeof tvQualityPrefs!=='object')tvQualityPrefs={dataSaver:false,channels:{}};function saveQualityPrefs(){save(QUALITY_PREFS,tvQualityPrefs)}function formatData(bytes){const mb=bytes/1048576;return mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(1)+' MB'}function updateNetworkStats(){const node=$('stv2-network-stats');if(!node)return;const downlink=Number(navigator.connection?.downlink||0),speed=downlink?downlink.toFixed(1)+' Mbps':'غير متاحة';node.textContent='السرعة: '+speed+' · الاستهلاك: '+formatData(tvDownloadedBytes)}function applyHlsDataPolicy(){if(!hls||!Array.isArray(hls.levels)||!hls.levels.length)return;const eligible=hls.levels.map((level,index)=>({level,index})).filter(x=>Number(x.level.height||0)<=480);if(tvQualityPrefs.dataSaver){const cap=eligible.length?eligible[eligible.length-1].index:0;hls.autoLevelCapping=cap;hls.currentLevel=-1;Array.from($('stv2-quality').options).forEach((o,i)=>{if(i>0){const level=hls.levels[Number(o.value)];o.hidden=!!level&&Number(level.height||0)>480}});$('stv2-player-status').textContent='توفير البيانات نشط: سقف الجودة '+(hls.levels[cap]?.height||'منخفض')+'p'}else{hls.autoLevelCapping=-1;hls.currentLevel=-1;Array.from($('stv2-quality').options).forEach(o=>o.hidden=false)}}function restoreChannelQuality(){if(!hls||!currentChannel)return;if(tvQualityPrefs.dataSaver){applyHlsDataPolicy();return}const saved=tvQualityPrefs.channels?.[currentChannel.id];if(Number.isInteger(saved)&&saved>=0&&saved<hls.levels.length){hls.autoLevelCapping=-1;hls.currentLevel=saved;$('stv2-quality').value=String(saved)}}function saveChannelQuality(value){if(!currentChannel)return;tvQualityPrefs.channels=tvQualityPrefs.channels||{};tvQualityPrefs.channels[currentChannel.id]=Number(value);saveQualityPrefs()}
 function cleanUrl(raw){try{const u=new URL(String(raw||'').trim());return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
+function isMpegTsUrl(raw){try{const u=new URL(String(raw||''));return /\.ts$/i.test(u.pathname)||/^(ts|mpegts)$/i.test(u.searchParams.get('extension')||'')}catch{return /\.ts(?:$|[?#])/i.test(String(raw||''))}}
 function id(){return 'pl-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
 function status(msg,bad){const n=$('stv2-status');if(n){n.textContent=msg;n.classList.toggle('is-error',!!bad)}}
 function safeImage(url){const u=cleanUrl(url);return u?u:''}
@@ -60,12 +61,12 @@ for(const raw of lines){
  if(line.startsWith('#')||!meta)continue;
  let url=line;if(!/^https?:\/\//i.test(url)&&base){try{url=new URL(url,base).href}catch{}}
  const safe=cleanUrl(url);
- if(safe){const type=/\.m3u8(?:$|[?#])/i.test(safe)?'hls':/\.mpd(?:$|[?#])/i.test(safe)?'dash':/\.ts(?:$|[?#])/i.test(safe)?'mpegts':'direct';out.push({...meta,url:safe,type})}
+ if(safe){const type=/\.m3u8(?:$|[?#])/i.test(safe)?'hls':/\.mpd(?:$|[?#])/i.test(safe)?'dash':isMpegTsUrl(safe)?'mpegts':'direct';out.push({...meta,url:safe,type})}
  meta=null;
 }
 return out;
 }
-function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>{const url=cleanUrl(c.url||c.stream_url||c.direct_source||c.source||'');const type=c.type||(/\.m3u8(?:$|[?#])/i.test(url)?'hls':/\.mpd(?:$|[?#])/i.test(url)?'dash':/\.ts(?:$|[?#])/i.test(url)?'mpegts':'direct');return {id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',epg:c.epg||c.epg_channel_id||c.epg_id||c.tvg_id||'',country:c.country||c.tvg_country||'',language:c.language||c.tvg_language||'',referrer:c.referrer||c.http_referrer||'',userAgent:c.userAgent||c.user_agent||c.http_user_agent||'',requiresHeaders:!!(c.userAgent||c.user_agent||c.http_user_agent||c.referrer||c.http_referrer),sourceList:c.sourceList||'',alternates:Array.isArray(c.alternates)?c.alternates:[],verified:!!c.verified,arabicPriority:Number(c.arabicPriority)||0,url,type}}).filter(c=>c.url)}
+function normalizeChannels(items,sourceId){return (items||[]).map((c,i)=>{const url=cleanUrl(c.url||c.stream_url||c.direct_source||c.source||'');const type=c.type||(/\.m3u8(?:$|[?#])/i.test(url)?'hls':/\.mpd(?:$|[?#])/i.test(url)?'dash':isMpegTsUrl(url)?'mpegts':'direct');return {id:String(c.stream_id||c.id||sourceId+'-'+i),name:c.name||c.title||'قناة '+(i+1),logo:safeImage(c.stream_icon||c.logo||c.tvgLogo||c.tvg_logo),group:c.category_name||c.group||c.group_title||'عام',epg:c.epg||c.epg_channel_id||c.epg_id||c.tvg_id||'',country:c.country||c.tvg_country||'',language:c.language||c.tvg_language||'',referrer:c.referrer||c.http_referrer||'',userAgent:c.userAgent||c.user_agent||c.http_user_agent||'',requiresHeaders:!!(c.userAgent||c.user_agent||c.http_user_agent||c.referrer||c.http_referrer),sourceList:c.sourceList||'',alternates:Array.isArray(c.alternates)?c.alternates:[],verified:!!c.verified,arabicPriority:Number(c.arabicPriority)||0,url,type}}).filter(c=>c.url)}
 function currentPlaylist(){return playlists.find(p=>p.id===activePlaylist)||null}
 function loadPlaylist(p){channelRenderLimit=80;activeViewMode='all';root.querySelectorAll('[data-view-mode]').forEach(x=>x.classList.toggle('active',x.dataset.viewMode==='all'));activePlaylist=p.id;channels=p.channels||[];activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';$('stv2-search').value='';$('stv2-country-browser').hidden=true;renderChannels();renderPlaylists();$('stv2-list-title').textContent=p.name||'قنواتك';status('تم تحميل '+channels.length+' قناة من القائمة: '+(p.name||'قائمة IPTV'))}
 function addPlaylist(p){if(!p.channels?.length){status('لم نعثر على قنوات صالحة في القائمة. تحقق من الرابط أو الملف.',true);return}playlists=playlists.filter(x=>x.id!==p.id);playlists.unshift(p);save(STORE,playlists);loadPlaylist(p);$('stv2-source-panel').hidden=true}
@@ -88,7 +89,7 @@ const languageCodes=[...new Set(channels.flatMap(c=>String(c.language||'').split
 $('stv2-language').innerHTML='<option value="الكل">كل اللغات</option>'+languageCodes.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
 $('stv2-language').value=languageCodes.includes(language)?language:'الكل';
 $('stv2-groups').innerHTML=['الكل',...groups.slice(0,18)].map(g=>'<button type="button" class="'+(g===$('stv2-group').value?'active':'')+'" data-group="'+esc(g)+'">'+esc(arabicGroup(g))+'</button>').join('');
-const list=channels.filter(c=>(activeViewMode==='directory'?!c.url:activeViewMode==='failed'?!!c.url&&failedUrls.includes(c.url):activeViewMode==='watchable'?!!c.url&&workingUrls.includes(c.url)&&!failedUrls.includes(c.url):!!c.url)&&(group==='الكل'||c.group===group)&&(country==='الكل'||String(c.country||'').split(/[;,]/).map(x=>x.trim()).includes(country))&&(language==='الكل'||String(c.language||'').split(/[;,]/).map(x=>x.trim()).includes(language))&&(!query||(c.name+' '+c.group+' '+(c.frequency||'')+' '+(c.satellite||'')+' '+(c.country||'')+' '+countryLabel(c.country)+' '+(c.language||'')).toLowerCase().includes(query))).sort((a,b)=>{const rank=c=>{const st=channelStates[c.id]||'idle';return st==='playing'?1000:(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u)))?950:st==='testing'?900:st==='failed'?0:100+(Number(c.arabicPriority)||0)*100+(c.verified?25:0)};return rank(b)-rank(a)});
+const list=channels.filter(c=>(activeViewMode==='directory'?!c.url:activeViewMode==='failed'?!!c.url&&failedUrls.includes(c.url):activeViewMode==='watchable'?!!c.url&&workingUrls.includes(c.url)&&!failedUrls.includes(c.url):true)&&(group==='الكل'||c.group===group)&&(country==='الكل'||String(c.country||'').split(/[;,]/).map(x=>x.trim()).includes(country))&&(language==='الكل'||String(c.language||'').split(/[;,]/).map(x=>x.trim()).includes(language))&&(!query||(c.name+' '+c.group+' '+(c.frequency||'')+' '+(c.satellite||'')+' '+(c.country||'')+' '+countryLabel(c.country)+' '+(c.language||'')).toLowerCase().includes(query))).sort((a,b)=>{const rank=c=>{const st=channelStates[c.id]||'idle';return st==='playing'?1000:(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u)))?950:st==='testing'?900:st==='failed'?0:100+(Number(c.arabicPriority)||0)*100+(c.verified?25:0)};return rank(b)-rank(a)});
 $('stv2-count').textContent=list.length+' من '+channels.length+' قناة';renderPlayerDrawer(list);
 const visibleList=list.slice(0,channelRenderLimit);$('stv2-channel-list').innerHTML=list.length?visibleList.map(c=>{
 const state=channelStates[c.id]||(failedUrls.includes(c.url)?'failed':'idle');
@@ -100,7 +101,7 @@ return '<article class="stv2-channel" data-channel-card="'+esc(c.id)+'"><div cla
 }
 function renderPlayerDrawer(list=channels){const box=$('stv2-player-channel-list');if(!box)return;const items=(list||[]).filter(c=>c.url).slice(0,200);box.innerHTML=items.length?items.map(c=>'<button type="button" class="stv2-drawer-item" data-play="'+esc(c.id)+'"><span>'+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="">':'TV')+'</span><strong>'+esc(c.name)+'</strong><small>'+(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u))?'سبق التحقق من البث':'اضغط للتشغيل')+'</small></button>').join(''):'<div class="stv2-empty">لا توجد قنوات قابلة للتشغيل ضمن القائمة الحالية.</div>'}
 function selectSatellite(id){
-channelRenderLimit=80;selectedSatellite=id;activePlaylist='satellite-'+id;activeViewMode='watchable';activeCountry='الكل';activeGroup='الكل';$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';
+channelRenderLimit=80;selectedSatellite=id;activePlaylist='satellite-'+id;activeViewMode='all';activeCountry='الكل';activeGroup='الكل';root.querySelectorAll('[data-view-mode]').forEach(x=>x.classList.toggle('active',x.dataset.viewMode==='all'));$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';
 root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x.dataset.satellite===id));
 if(id==='world'){
 channels=satelliteGuide.filter(c=>c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe'||c.satelliteGroup==='internet');
@@ -133,7 +134,7 @@ async function probeVideoStream(channel,timeoutMs=25000){
     if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;await video.play().catch(()=>{})}
     else{await ensureLibs('hls');if(!window.Hls||!Hls.isSupported())return finish(false);h=new Hls({enableWorker:true,lowLatencyMode:false,manifestLoadingTimeOut:15000,levelLoadingTimeOut:15000,fragLoadingTimeOut:20000,maxBufferLength:8});h.attachMedia(video);h.loadSource(url);h.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));h.on(Hls.Events.ERROR,(_e,data)=>{if(data.fatal)finish(false)})}
    }else if(/\.mpd(?:$|[?#])/i.test(url)){await ensureLibs('dash');if(!window.dashjs)return finish(false);d=dashjs.MediaPlayer().create();d.initialize(video,url,true);d.on(dashjs.MediaPlayer.events.ERROR,()=>finish(false))}
-   else if(/\.ts(?:$|[?#])/i.test(url)){await ensureLibs('mpegts');if(!window.mpegts||!mpegts.isSupported())return finish(false);m=mpegts.createPlayer({type:'mpegts',url,isLive:true},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});m.attachMediaElement(video);m.load();m.play().catch(()=>{})}
+   else if(isMpegTsUrl(url)){await ensureLibs('mpegts');if(!window.mpegts||!mpegts.isSupported())return finish(false);m=mpegts.createPlayer({type:'mpegts',url,isLive:true},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});m.attachMediaElement(video);m.load();m.play().catch(()=>{})}
    else{video.src=url;await video.play().catch(()=>{})}
   }catch{finish(false)}})();
  });
@@ -184,7 +185,7 @@ const url=candidates[attempt++],thisAttempt=attempt;activeCandidateUrl=url;start
 $('stv2-player-status').textContent='جارٍ اختبار المصدر '+attempt+' من '+candidates.length+'…';
 mark('testing','جارٍ اختبار المصدر '+attempt);
 try{
-if(url.includes('.m3u8')&&!v.canPlayType('application/vnd.apple.mpegurl'))await ensureLibs('hls');else if(url.includes('.mpd'))await ensureLibs('dash');else if(url.includes('.ts')&&!window.mpegts)await ensureLibs('mpegts');
+if(url.includes('.m3u8')&&!v.canPlayType('application/vnd.apple.mpegurl'))await ensureLibs('hls');else if(url.includes('.mpd'))await ensureLibs('dash');else if(isMpegTsUrl(url)&&!window.mpegts)await ensureLibs('mpegts');
 if(v.dataset.generation!==generation||attempt!==thisAttempt)return;
 candidateTimer=setTimeout(()=>{if(!started)tryNext('انتهت مهلة انتظار البث');},20000);
 if(/youtube\.com|youtu\.be/i.test(url))throw Error('رابط YouTube يحتاج مشغلاً مضمناً ولا يعد رابط بث مباشر.');
@@ -205,7 +206,7 @@ if(/\.m3u8(?:$|[?#])/i.test(url)){
  if(!window.dashjs)throw Error('تعذر تحميل مشغل MPEG-DASH.');
  dash=dashjs.MediaPlayer().create();dash.initialize(v,url,true);if(tvQualityPrefs.dataSaver){try{dash.updateSettings({streaming:{abr:{maxBitrate:{video:850}}}})}catch{}}try{const textTracks=dash.getTracksFor('text')||[];setSubtitleOptions(textTracks);$('stv2-subtitles').onchange=()=>{const q=Number($('stv2-subtitles').value);dash.setTextTrack(q)}}catch{}try{const tracks=dash.getBitrateInfoListFor('video')||[];setQualityOptions(tracks.map((t,i)=>({height:t.height||0,bitrate:t.bitrate||0,index:i})));if(tracks.length>1){dash.updateSettings({streaming:{abr:{autoSwitchBitrate:{video:false}}}});$('stv2-quality').onchange=()=>{const q=Number($('stv2-quality').value);if(q<0){dash.updateSettings({streaming:{abr:{autoSwitchBitrate:{video:true}}}})}else{dash.updateSettings({streaming:{abr:{autoSwitchBitrate:{video:false}}}});dash.setQualityFor('video',q)}}}}catch{}
  dash.on(dashjs.MediaPlayer.events.ERROR,()=>tryNext('فشل مصدر DASH'));
-}else if(/\.ts(?:$|[?#])/i.test(url)&&window.mpegts&&mpegts.isSupported()){
+}else if(isMpegTsUrl(url)&&window.mpegts&&mpegts.isSupported()){
  mpeg=mpegts.createPlayer({type:'mpegts',url,isLive:true},{enableWorker:true,enableStashBuffer:true,stashInitialSize:128});
  mpeg.attachMediaElement(v);mpeg.load();mpeg.play().catch(()=>{});
 }else{v.src=url;v.play().catch(()=>{})}
@@ -430,7 +431,7 @@ async function loadGlobalGuide(force=false){
  let savedOk=save(STORE,playlists);
  if(!savedOk&&p.channels.length>500){p.channels=p.channels.slice(0,500);savedOk=save(STORE,playlists)}
  try{localStorage.setItem('sharaf-world-library-v1-updated',String(Date.now()))}catch{}
- activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';channelRenderLimit=80;
+ activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='all';channelRenderLimit=80;root.querySelectorAll('[data-view-mode]').forEach(x=>x.classList.toggle('active',x.dataset.viewMode==='all'));
  $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
  $('stv2-list-title').textContent='Sharaf Global IPTV · '+channels.length+' قناة';
  renderChannels();renderPlaylists();

@@ -19,3 +19,62 @@ body>footer{position:static!important;inset:auto!important;transform:none!import
 #sharafWorldApp #swMapLink{display:inline-block!important;margin-top:8px}
 @media(max-width:480px){body>footer{margin-top:16px!important;padding-bottom:24px!important}#television .stv2-video-wrap{aspect-ratio:16/9!important}#sharafWorldApp iframe#swMap{height:230px!important;min-height:200px!important}}
 /* CI: rerun Android validation after enabling the workflow on main. */
+
+
+/* Products page scroll repair: keep the full materials list reachable on Android WebView. */
+#products.panel,#products.panel.active{
+  display:block;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior-y:auto!important;
+  touch-action:pan-y!important;
+  padding-bottom:calc(132px + env(safe-area-inset-bottom))!important;
+}
+#products .card{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;
+}
+#products .tablewrap{
+  height:auto!important;max-height:none!important;
+  overflow-x:auto!important;overflow-y:visible!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y pan-x!important;
+}
+#products table{height:auto!important;max-height:none!important}
+#products #productRows tr{height:auto!important}
+
+
+
+/* Sharaf TV: restore side-by-side player and channel directory on mobile. */
+#television .stv391-directory.stv396-split{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;
+ grid-template-rows:auto auto!important;
+ direction:ltr!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ gap:7px!important;align-items:start!important;overflow:visible!important;
+}
+#television .stv391-directory.stv396-split>.stv396-player{
+ grid-column:1!important;grid-row:1!important;order:0!important;
+ display:block!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin:0!important;align-self:start!important;
+}
+#television .stv391-directory.stv396-split>.stv396-channels{
+ grid-column:2!important;grid-row:1!important;order:2!important;
+ display:block!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;max-height:68vh!important;overflow:visible!important;
+}
+#television .stv391-directory.stv396-split>.stv396-satellites{
+ grid-column:1/-1!important;grid-row:2!important;order:1!important;
+ display:block!important;width:100%!important;max-width:100%!important;
+}
+#television .stv396-player .stv2-video-wrap{aspect-ratio:4/3!important;min-height:0!important}
+#television .stv396-channels .stv2-channel-list{
+ max-height:62vh!important;overflow-y:auto!important;overflow-x:hidden!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+}
+#television .stv396-channels .stv2-channel{min-width:0!important;gap:3px!important;padding:4px!important}
+@media(max-width:390px){
+ #television .stv391-directory.stv396-split{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:5px!important}
+ #television .stv396-player .stv2-video-wrap{aspect-ratio:1/1!important}
+ #television .stv396-channels .stv2-channel-info strong{font-size:8px!important}
+}
