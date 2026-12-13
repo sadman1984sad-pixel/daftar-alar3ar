@@ -1,5 +1,5 @@
 // v405: compact home/footer spacing and refresh app shell.
-const CACHE = "sharaf-platform-v417-1";
+const CACHE = "sharaf-platform-v418-1";
 const CORE = [
   "./index.html",
   "./sharaf-v397-fixes.js?v=397",
