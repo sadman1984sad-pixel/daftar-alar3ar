@@ -4,18 +4,14 @@ import sharp from 'sharp';
 
 const androidRoot=process.cwd();
 const repoRoot=path.resolve(androidRoot,'..');
-const source=path.join(repoRoot,'sharaf-founder-logo.png');
+const source=path.join(repoRoot,'sharaf-app-icon-source.png');
 const res=path.join(androidRoot,'android','app','src','main','res');
-if(!fs.existsSync(source)) throw new Error('Approved transparent founder logo is missing: '+source);
+if(!fs.existsSync(source)) throw new Error('Sharaf app icon source is missing: '+source);
 if(!fs.existsSync(res)) throw new Error('Android resources are missing; run npx cap add android first.');
 
-// Preserve the approved silver circular founder mark and its transparency.
-// Place it in the Android adaptive-icon safe area without redrawing or recoloring it.
 async function makeIcon(size){
- const artworkSize=Math.round(size*0.72);
- const artwork=await sharp(source).resize(artworkSize,artworkSize,{fit:'contain'}).png().toBuffer();
- return sharp({create:{width:size,height:size,channels:4,background:{r:0,g:0,b:0,alpha:0}}})
-  .composite([{input:artwork,gravity:'centre'}]).png().toBuffer();
+ const artwork=await sharp(source).resize(size,size,{fit:'cover'}).png().toBuffer();
+ return artwork;
 }
 for(const size of [192,512]) fs.writeFileSync(path.join(repoRoot,`icon-sharaf-${size}.png`),await makeIcon(size));
 const sizes={'mipmap-mdpi':48,'mipmap-hdpi':72,'mipmap-xhdpi':96,'mipmap-xxhdpi':144,'mipmap-xxxhdpi':192};
@@ -34,5 +30,5 @@ fs.writeFileSync(path.join(adaptiveDir,'ic_launcher.xml'),adaptive);
 fs.writeFileSync(path.join(adaptiveDir,'ic_launcher_round.xml'),adaptive);
 const valuesDir=path.join(res,'values');fs.mkdirSync(valuesDir,{recursive:true});
 fs.writeFileSync(path.join(valuesDir,'sharaf_launcher_colors.xml'),`<?xml version="1.0" encoding="utf-8"?>
-<resources><color name="sharaf_launcher_background">#00000000</color></resources>`);
-console.log('Regenerated transparent PWA and Android icons from the approved silver circular founder logo.');
+<resources><color name="sharaf_launcher_background">#020b1c</color></resources>`);
+console.log('Generated Sharaf launcher and PWA icons from the approved 3D app artwork.');
