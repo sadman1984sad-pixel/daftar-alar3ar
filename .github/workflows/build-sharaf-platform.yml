@@ -12,8 +12,6 @@ permissions:
   id-token: write
 jobs:
   validate-and-package:
-    environment:
-      name: github-pages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -131,7 +129,13 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/site
+  deploy-pages:
+    if: github.event_name != 'pull_request'
+    needs: validate-and-package
+    environment:
+      name: github-pages
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
-        if: github.event_name != 'pull_request'
         id: deployment
         uses: actions/deploy-pages@v4
