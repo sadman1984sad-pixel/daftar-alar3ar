@@ -35,3 +35,12 @@
  #television .stv391-directory.stv396-split{grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr)!important}
  #television .stv396-player .stv2-video-wrap{aspect-ratio:16/9!important}
 }
+/* v399: keep country flags visible without remote image dependencies; reserve real flow space below the home grid. */
+#sharafWorldApp .sw-flag-emoji,#sharafWorldApp .sw-flag-emoji-detail{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:34px;min-height:26px;font-family:system-ui,sans-serif;font-size:25px;line-height:1;vertical-align:middle}
+#sharafWorldApp .sw-flag-emoji-detail{min-width:52px;min-height:36px;font-size:32px}
+#sharafWorldApp #swList button{display:flex;align-items:center;gap:9px;min-width:0}
+main{display:flow-root!important;position:relative!important;min-height:0!important;overflow:visible!important;padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+#home.sharaf-dashboard{display:block!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:34px!important}
+#home .dashboard-services,#home .dashboard-panels{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;align-content:start!important}
+#home .dashboard-tile{position:relative!important;float:none!important;min-height:108px!important}
+body>footer{position:static!important;display:block!important;float:none!important;clear:both!important;inset:auto!important;transform:none!important;width:100%!important;max-width:1050px!important;margin:30px auto 140px!important;padding:20px 14px calc(140px + env(safe-area-inset-bottom))!important;z-index:auto!important}
