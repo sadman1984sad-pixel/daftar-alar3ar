@@ -232,6 +232,8 @@ const sectionLoaderSource = fs.readFileSync(path.join(root, 'sharaf-section-load
 assert.ok(tvPlayerSource.includes("if(tab==='world'){activeViewMode='all';loadGlobalGuide();return}"), 'Global TV directory shows available channels instead of hiding all untested streams');
 assert.ok(tvPlayerSource.includes("activeViewMode='all';channelRenderLimit=80") && tvPlayerSource.includes('workingUrls.includes(b.url)'), 'TV catalogue displays unverified entries while prioritizing previously working channels');
 assert.ok(sectionLoaderSource.includes('sharaf-tv-dramalive-v233.js?v=406'), 'TV player update has a fresh lazy-load cache key');
+assert.ok(html.includes('<option value="today" selected>هذا اليوم</option>'), 'Matches open on today's fixtures to avoid a slow multi-day initial fetch');
+assert.ok(html.includes('getJson(target,timeoutMs=6500)') && html.includes('getJson(relay,6500)'), 'ESPN and relay requests have bounded timeouts');
 
 
 // v369: prevent malformed literal newline escapes in active Syrian modules.
