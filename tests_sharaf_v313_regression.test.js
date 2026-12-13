@@ -364,3 +364,10 @@ const sectionIds = [...html.matchAll(/<section[^>]*id=["']([^"']+)["'][^>]*class
 assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && sectionIds.includes('sharafworld'), 'main HTML contains expected primary sections');
 assert.ok(sectionIds.length > 30, 'all platform section panels are present in the document');
 console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel discovery and nested-tab event isolation.');
+
+// v403: the dashboard's ID+class display rule must not keep it visible over another section.
+assert.ok(html.includes('#home.sharaf-dashboard{display:block}'), 'legacy dashboard display rule is present and accounted for');
+assert.ok(html.includes('main>.panel#home:not(.active),main>.panel#home[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}'), 'inactive home dashboard is hidden with stronger ID specificity');
+assert.ok(html.includes('main>.panel#home.active:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}'), 'home dashboard is visible only while selected');
+assert.ok(serviceWorker.includes('sharaf-platform-v403-1'), 'service worker cache is bumped for v403 dashboard specificity fix');
+console.log('Sharaf v403 dashboard specificity regression checks passed.');
