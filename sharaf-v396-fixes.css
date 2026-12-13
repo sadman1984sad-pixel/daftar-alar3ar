@@ -1,0 +1,37 @@
+/* Sharaf v396 — split TV player and channel directory for phone screens. */
+#television .stv391-directory.stv396-split{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:7px!important;align-items:start!important;direction:ltr!important}
+#television .stv396-split>.stv396-satellites{grid-column:1/-1!important;grid-row:1!important}
+#television .stv396-split>.stv396-player{grid-column:1!important;grid-row:2!important;min-width:0!important;margin:0!important;align-self:start!important}
+#television .stv396-split>.stv396-channels{grid-column:2!important;grid-row:2!important;min-width:0!important;max-height:70vh!important;overflow:hidden!important}
+#television .stv396-player .stv2-video-wrap{width:100%!important;min-height:0!important;aspect-ratio:4/3!important}
+#television .stv396-player .stv2-player-top{display:flex!important;flex-wrap:wrap!important;gap:4px!important;font-size:10px!important}
+#television .stv396-player .stv2-player-top>*{min-width:0!important}
+#television .stv396-player .stv2-player-tools{padding:5px 0 0!important}
+#television .stv396-player .stv2-player-actions{grid-template-columns:1fr!important}
+#television .stv396-player .stv2-player-actions button,#television .stv396-player .stv2-player-actions select{font-size:9px!important;min-height:31px!important;padding:4px!important}
+#television .stv396-channels .stv2-channel-list{max-height:62vh!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#television .stv396-channels .stv2-section-head h3{font-size:12px!important}
+#television .stv396-channels .stv2-channel{min-height:48px!important;padding:4px!important;gap:4px!important}
+#television .stv396-channels .stv2-channel-logo{width:25px!important;height:25px!important;flex-basis:25px!important}
+#television .stv396-channels .stv2-channel-info strong{font-size:9px!important}
+#television .stv396-channels .stv2-channel-info small{font-size:8px!important}
+#television .stv396-channels .stv2-channel-play button{min-width:28px!important;min-height:28px!important;padding:3px!important;font-size:10px!important}
+#television .stv2-playlist-list .stv2-playlist{min-width:0!important}
+#television .stv2-playlist-list .stv2-playlist>button{width:100%!important;min-width:0!important}
+#television .stv2-playlist-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+#television .stv2-playlist-actions button{min-width:0!important;padding:5px 3px!important;font-size:10px!important}
+#sharafWorldApp #swDailyTrip .sw-detail{display:flex;align-items:center;gap:9px}
+#sharafWorldApp #swDailyTrip .sw-flag-fallback{font-size:30px}
+#sharafWorldApp #swCompareResult{min-width:0!important;width:100%!important}
+@media(max-width:390px){
+ #television .stv391-directory.stv396-split{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;gap:5px!important}
+ #television .stv396-player{padding:5px!important}
+ #television .stv396-player .stv2-video-wrap{aspect-ratio:1/1!important}
+ #television .stv396-channels{padding:6px!important}
+ #television .stv396-player .stv2-player-top{font-size:9px!important}
+ #television .stv396-channels .stv2-channel-info strong{font-size:8px!important}
+}
+@media(min-width:650px){
+ #television .stv391-directory.stv396-split{grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr)!important}
+ #television .stv396-player .stv2-video-wrap{aspect-ratio:16/9!important}
+}
