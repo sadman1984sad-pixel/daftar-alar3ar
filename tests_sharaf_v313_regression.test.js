@@ -359,7 +359,7 @@ console.log('Sharaf v400 navigation recovery regressions passed.');
 // are not swallowed by the global section handler.
 const navigationSource = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8');
 assert.ok(navigationSource.includes("Array.from(main.querySelectorAll('.panel'))"), 'navigation enumerates all panels inside main without assuming direct-child layout');
-assert.ok(navigationSource.includes("if(!getPanels().some(panel=>panel.id===target))return;"), 'global handler ignores non-section data-tab controls');
+assert.ok(navigationSource.includes("if(!target||!getPanels().some(panel=>panel.id===target))return;"), 'global handler ignores non-section data-tab controls');
 assert.ok(navigationSource.includes('window.SharafNavigationV400={navigate,display,openMenu,closeMenu,getPanels}'), 'navigation exposes a deterministic panel list for diagnostics');
 const sectionIds = [...html.matchAll(/<section[^>]*id=["']([^"']+)["'][^>]*class=["'][^"']*panel[^"']*["']/gi)].map(m=>m[1]);
 assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && sectionIds.includes('sharafworld'), 'main HTML contains expected primary sections');
