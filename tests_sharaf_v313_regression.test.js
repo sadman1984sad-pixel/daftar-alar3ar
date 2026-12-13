@@ -374,8 +374,8 @@ console.log('Sharaf v403 dashboard specificity regression checks passed.');
 
 // v404: the bottom More control opens the existing side menu and the home footer follows all tiles in document flow.
 assert.ok(html.includes('document.querySelector(\'[data-nav-menu="true"]\')?.addEventListener(\'click\',openSideMenu)'), 'bottom More control opens the side menu');
-assert.ok(html.includes('id="sharaf-v404-home-footer-flow"'), 'v404 home/footer flow fixes load with the app shell');
-assert.ok(html.includes('#home.sharaf-dashboard{display:flow-root!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:48px!important}'), 'home dashboard uses normal block flow and reserves footer spacing');
-assert.ok(html.includes('body>footer{position:relative!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;z-index:2!important;'), 'page footer is kept in normal flow below dashboard cards');
-assert.ok(serviceWorker.includes('sharaf-platform-v404-1'), 'service worker cache is bumped for v404');
+assert.ok(html.includes('id="sharaf-v405-home-footer-flow"'), 'v404 home/footer flow fixes load with the app shell');
+assert.ok(html.includes('#home.sharaf-dashboard{display:flow-root!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:20px!important}'), 'home dashboard reserves compact footer spacing');
+assert.ok(html.includes('body>footer{position:relative!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;z-index:2!important;') && html.includes('margin:24px auto 0!important;padding:20px 14px calc(88px + env(safe-area-inset-bottom))!important'), 'page footer follows dashboard cards with compact spacing for fixed navigation');
+assert.ok(serviceWorker.includes('sharaf-platform-v405-1'), 'service worker cache is bumped for v405');
 console.log('Sharaf v404 bottom More menu and footer-flow regression checks passed.');
