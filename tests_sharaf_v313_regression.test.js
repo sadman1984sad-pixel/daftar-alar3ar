@@ -325,3 +325,12 @@ assert.ok(serviceWorker.includes('./sharaf-v397-fixes.js?v=397') && serviceWorke
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'index loads the refreshed section loader');
 assert.ok(loader.includes('sharaf-tv-dramalive-v233.js?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=398') && loader.includes('sharaf-tv-simple-v389.css?v=398'), 'TV JavaScript and CSS use the v397 cache-busting key');
 console.log('Sharaf v397 service-worker and TV cache-coherence checks passed.');
+
+// v398: final TV layout is hidden until its DOM is rebuilt; obsolete TV skin layers are not loaded.
+const tvFirstPaint = fs.readFileSync(path.join(root, 'sharaf-tv-first-paint-v398.css'), 'utf8');
+assert.ok(html.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 first-paint guard loads in document head');
+assert.ok(tvFirstPaint.includes('.stv2-redesign:not([data-stv391-ready="1"])') && tvFirstPaint.includes('visibility:hidden!important'), 'retired TV layout cannot flash before final layout is ready');
+assert.ok(!loader.includes('sharaf-television-v180.css') && !loader.includes('sharaf-television-global-v183.css') && !loader.includes('sharaf-television-satellite-v186.css') && !loader.includes('sharaf-television-global-v185.css'), 'obsolete TV CSS layers are not loaded');
+assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=398'), 'approved TV layout remains the final loaded layout');
+assert.ok(serviceWorker.includes('sharaf-platform-v398-1') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
+console.log('Sharaf v398 final TV layout and first-paint guard checks passed.');
