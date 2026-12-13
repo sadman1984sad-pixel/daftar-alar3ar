@@ -60,46 +60,7 @@
 
 
 
-/* v413: keep weather/date exactly as in v412; only correct logo and header controls. */
-@media(max-width:680px){
-  body>header .brand-logo{
-    transform:translateX(-8px)!important;
-  }
-  body>header .top-actions{
-    direction:ltr!important;
-    display:grid!important;
-    grid-template-columns:32px 32px!important;
-    grid-template-rows:32px 32px!important;
-    grid-template-areas:"bell menu" "mic ."!important;
-    gap:5px!important;
-    align-content:center!important;
-    justify-content:center!important;
-    width:69px!important;height:69px!important;
-    position:static!important;inset:auto!important;
-    margin:0!important;padding:0!important;
-    pointer-events:auto!important;
-  }
-  body>header .top-actions .notification-stack{display:contents!important}
-  body>header .top-actions #sideMenuToggle{
-    grid-area:menu!important;position:static!important;inset:auto!important;
-    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
-    margin:0!important;padding:0!important;
-  }
-  body>header .top-actions .notification-stack>.notification{
-    grid-area:bell!important;position:static!important;inset:auto!important;
-    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
-    margin:0!important;padding:0!important;
-  }
-  body>header .top-actions #sharafVoiceHeaderLauncher{
-    grid-area:mic!important;position:static!important;inset:auto!important;
-    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
-    margin:0!important;padding:0!important;font-size:16px!important;
-  }
-}
-@media(max-width:380px){
-  body>header .brand-logo{transform:translateX(-6px)!important}
-  body>header .top-actions{grid-template-columns:30px 30px!important;grid-template-rows:30px 30px!important;width:65px!important;height:65px!important;gap:4px!important}
-  body>header .top-actions #sideMenuToggle,
-  body>header .top-actions .notification-stack>.notification,
-  body>header .top-actions #sharafVoiceHeaderLauncher{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
-}
+
+/* v415: preserve original header button group position; only nudge logo toward its title. */
+@media(max-width:680px){body>header .brand-logo{transform:translateX(-8px)!important}}
+@media(max-width:380px){body>header .brand-logo{transform:translateX(-6px)!important}}
