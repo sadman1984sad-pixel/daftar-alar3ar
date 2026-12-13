@@ -50,11 +50,11 @@ const headerV412 = fs.readFileSync(path.join(root, 'sharaf-v412-reference-header
 const voiceLauncher = fs.readFileSync(path.join(root, 'sharaf-voice-position-v279.js'), 'utf8');
 assert.ok(html.includes('sharaf-v412-reference-header.css?v=412'), 'approved v412 header layout is loaded after older header layers');
 assert.ok(headerV412.includes('grid-template-areas:"actions title logo"') && headerV412.includes('.header-info-row'), 'header controls stay left, brand centered, profile right, and weather/date share one row');
-assert.ok(html.includes('sharaf-voice-position-v279.js?v=417') && html.includes('sharaf-v417-header-controls.css?v=417'), 'v417 header control stylesheet and voice script are loaded');
+assert.ok(html.includes('sharaf-voice-position-v279.js?v=418') && html.includes('sharaf-v417-header-controls.css?v=417'), 'v417 header control stylesheet and voice script are loaded');
 assert.ok(html.indexOf('id="sharafVoiceHeaderLauncher"') > html.indexOf('class="notification-stack no-print"') && html.indexOf('id="sharafVoiceHeaderLauncher"') < html.indexOf('class="notification-stack no-print"') + 700, 'voice assistant is nested directly below the notification button');
 assert.ok(headerV412.includes('.header-info-row') && voiceLauncher.includes("setProperty('position','relative','important')"), 'voice button remains in normal vertical notification stack and weather/date row remains intact');
 const headerV417 = fs.readFileSync(path.join(root, 'sharaf-v417-header-controls.css'), 'utf8');
-assert.ok(headerV417.includes('flex-direction:column!important') && headerV417.includes('left:72px!important'), 'menu remains left and notification/voice buttons are stacked beside it');
+assert.ok(headerV417.includes('flex-direction:column!important') && headerV417.includes('gap:5px!important') && !headerV417.includes('position:absolute!important;inset:0!important'), 'menu remains left and notification/voice buttons are stacked beside it');
 assert.ok(engineSource.includes('overflow-y:scroll!important') && engineSource.includes('height:0;max-height:none;min-height:0'), 'research reader has a dedicated flex scroll viewport');
 assert.ok(engineSource.includes('assistantTurn!==(window.__sharafAssistantTurnId||0)'), 'stale research results are blocked when a newer assistant turn starts');
 const debtDirectionMatch = debtSource.match(/function classifyDebtDirection\(raw\)\{([\s\S]*?)\n\}/);
