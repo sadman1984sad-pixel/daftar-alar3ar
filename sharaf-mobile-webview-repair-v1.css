@@ -140,3 +140,5 @@ body>header .appearance-row{margin:14px auto 8px!important}
  body>header .top-actions{gap:8px!important}
  body>header .top-actions .top-icon{width:40px!important;height:40px!important;min-width:40px!important}
 }
+
+/* Rebuild after resolving shared Android CI workflow. */
