@@ -320,7 +320,8 @@ const worldV1 = fs.readFileSync(path.join(root, 'sharaf-around-world-v1.js'), 'u
 const mobileFixCss = fs.readFileSync(path.join(root, 'sharaf-v396-fixes.css'), 'utf8');
 assert.ok(worldV1.includes('const flagEmoji=code=>') && worldV1.includes('class="sw-flag-emoji"'), 'country directory renders dependable flag glyphs instead of broken remote images');
 assert.ok(mobileFixCss.includes('body>footer{position:static!important') && mobileFixCss.includes('#home.sharaf-dashboard{display:block!important'), 'home footer remains in document flow below the dashboard cards');
-assert.ok(html.includes('sharaf-v396-fixes.css?v=399') && html.includes('sharaf-around-world-v1.js?v=5'), 'v399 mobile and country flag assets are cache-busted');
+assert.ok(html.includes('sharaf-v396-fixes.css?v=399') && !html.includes('sharaf-around-world-v1.js?v=5') && !html.includes('sharaf-around-world-v2.js?v=5'), 'Around the World modules are not eagerly loaded at startup');
+assert.ok(loader.includes("sharafworld:{css:[],js:['./sharaf-around-world-v1.js?v=6','./sharaf-around-world-v2.js?v=6']}") && fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8').includes("target==='sharafworld'"), 'Around the World modules load together only when their section opens');
 assert.ok(serviceWorker.includes('sharaf-platform-v400-1'), 'Service Worker cache matches v399');
 const worldV2 = fs.readFileSync(path.join(root, 'sharaf-around-world-v2.js'), 'utf8');
 assert.ok(worldV2.includes('built=false') && worldV2.includes('if(built||!countries.length)return'), 'world comparison initializes only once when data event and polling overlap');
