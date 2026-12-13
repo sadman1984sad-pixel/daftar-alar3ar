@@ -421,8 +421,8 @@ async function loadGlobalGuide(force=false){
  merged.sort((a,b)=>(b.arabicPriority||0)-(a.arabicPriority||0)||(Number(b.verified)-Number(a.verified)));
  const finalChannels=normalizeChannels(merged.slice(0,1000),'sharaf-world-verified-v1');
  const verifiedUrls=finalChannels.filter(c=>c.verified&&c.url).map(c=>c.url);
- workingUrls=[...new Set([...verifiedUrls,...workingUrls])].slice(0,1200);
- failedUrls=failedUrls.filter(url=>!verifiedUrls.includes(url));
+ // A successful catalogue/manifest check is NOT proof of playable video; only probeVideoStream may add a URL to workingUrls.
+ // Keep previously failed URLs marked failed until a real frame-progress probe succeeds.
  save('sharaf_tv_working_urls_v210',workingUrls);save('sharaf_tv_failed_urls_v222',failedUrls);
  const p={id:'sharaf-world-verified-library-v1',name:'Sharaf Global IPTV · قنوات موثوقة اجتازت الفحص',kind:'مكتبة موثوقة متعددة المصادر',source:feeds.map(x=>x.url).join(' | '),channels:finalChannels};
  playlists=playlists.filter(x=>!['sharaf-world-library-v209','sharaf-world-library-v210','sharaf-world-library-v221','sharaf-world-library-v222','sharaf-world-library-v223','sharaf-world-library-v225','sharaf-world-library-v228','sharaf-world-library-v229'].includes(x.id));
