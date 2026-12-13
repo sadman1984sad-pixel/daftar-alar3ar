@@ -1,0 +1,332 @@
+/* Sharaf v406: one coherent mobile layout for pricing, television and fixed navigation. */
+@media (max-width: 680px) {
+  html, body { min-height:100%; height:auto!important; overflow-x:hidden!important; overflow-y:auto!important; }
+  body { padding-bottom:calc(94px + env(safe-area-inset-bottom))!important; }
+  main { display:flow-root!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; padding-bottom:calc(104px + env(safe-area-inset-bottom))!important; }
+  main > .panel { height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; }
+  #products.panel.active { display:block!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; }
+  #products .card { height:auto!important; max-height:none!important; overflow:visible!important; }
+  #products .tablewrap { display:block!important; width:100%!important; max-width:100%!important; height:auto!important; max-height:none!important; overflow-x:auto!important; overflow-y:hidden!important; -webkit-overflow-scrolling:touch; }
+  #products .tablewrap table { min-width:1250px!important; }
+  #products .tablewrap th { position:sticky!important; top:0!important; }
+  .bottom-nav { position:fixed!important; z-index:1000!important; left:0!important; right:0!important; bottom:0!important; }
+  #television, #sharafTelevisionMount, #television .stv2-redesign { width:100%!important; max-width:100%!important; min-width:0!important; overflow-x:hidden!important; box-sizing:border-box!important; }
+  #television .stv2-redesign { display:flex!important; flex-direction:column!important; gap:10px!important; }
+  #television .stv391-directory,
+  #television .stv391-directory.stv396-split,
+  #television .stv391-directory.stv397-split {
+    display:flex!important; flex-direction:column!important; direction:rtl!important;
+    align-items:stretch!important; gap:10px!important; width:100%!important;
+    max-width:100%!important; min-width:0!important; height:auto!important;
+    max-height:none!important; overflow:visible!important;
+  }
+  #television .stv391-directory > .stv2-player-card,
+  #television .stv391-directory > .stv396-player,
+  #television .stv391-directory > .stv397-player {
+    order:0!important; display:block!important; width:100%!important;
+    max-width:100%!important; min-width:0!important; margin:0!important;
+  }
+  #television .stv391-directory > .stv2-satellites,
+  #television .stv391-directory > .stv396-satellites {
+    order:1!important; display:block!important; width:100%!important; max-width:100%!important;
+  }
+  #television .stv391-directory > .stv2-channel-area,
+  #television .stv391-directory > .stv396-channels,
+  #television .stv391-directory > .stv2-channel-area.stv397-channel-area {
+    order:2!important; display:block!important; width:100%!important; max-width:100%!important;
+    min-width:0!important; height:auto!important; max-height:none!important; overflow:visible!important;
+  }
+  #television .stv2-video-wrap { display:block!important; width:100%!important; max-width:100%!important; min-height:0!important; aspect-ratio:16/9!important; }
+  #television .stv2-video-wrap video, #television .stv2-video-wrap iframe { width:100%!important; height:100%!important; object-fit:contain!important; }
+  #television .stv2-channel-list { width:100%!important; max-width:100%!important; max-height:52vh!important; overflow-y:auto!important; overflow-x:hidden!important; overscroll-behavior:contain!important; -webkit-overflow-scrolling:touch; }
+  #television .stv2-channel { width:100%!important; max-width:100%!important; min-width:0!important; box-sizing:border-box!important; }
+  #television .stv2-channel-area { min-width:0!important; }
+}
+@media (min-width:681px) {
+  #products.panel.active { height:auto!important; max-height:none!important; overflow:visible!important; }
+  #products .tablewrap { max-width:100%!important; overflow:auto!important; }
+}
+
+
+/* v407: use the available horizontal space for the TV player and channel list. */
+@media (min-width:681px) {
+  #television .stv391-directory,
+  #television .stv391-directory.stv396-split,
+  #television .stv391-directory.stv397-split {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr)!important;
+    grid-template-areas:
+      "player channels"
+      "satellites channels"!important;
+    align-items:start!important;
+    align-content:start!important;
+    gap:12px!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #television .stv391-directory > .stv2-player-card,
+  #television .stv391-directory > .stv396-player,
+  #television .stv391-directory > .stv397-player {
+    grid-area:player!important;
+    align-self:start!important;
+    margin:0!important;
+    min-width:0!important;
+  }
+  #television .stv391-directory > .stv2-satellites,
+  #television .stv391-directory > .stv396-satellites {
+    grid-area:satellites!important;
+    align-self:start!important;
+    margin:0!important;
+    min-width:0!important;
+  }
+  #television .stv391-directory > .stv2-channel-area,
+  #television .stv391-directory > .stv396-channels,
+  #television .stv391-directory > .stv2-channel-area.stv397-channel-area {
+    grid-area:channels!important;
+    align-self:start!important;
+    min-width:0!important;
+    margin:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #television .stv2-video-wrap {
+    aspect-ratio:16/9!important;
+    min-height:0!important;
+  }
+}
+@media (max-width:680px) and (orientation:landscape) {
+  #television .stv391-directory,
+  #television .stv391-directory.stv396-split,
+  #television .stv391-directory.stv397-split {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+    grid-template-areas:"player channels" "satellites channels"!important;
+    align-items:start!important;
+    gap:8px!important;
+  }
+  #television .stv391-directory > .stv2-player-card,
+  #television .stv391-directory > .stv396-player,
+  #television .stv391-directory > .stv397-player {grid-area:player!important}
+  #television .stv391-directory > .stv2-satellites,
+  #television .stv391-directory > .stv396-satellites {grid-area:satellites!important}
+  #television .stv391-directory > .stv2-channel-area,
+  #television .stv391-directory > .stv396-channels,
+  #television .stv391-directory > .stv2-channel-area.stv397-channel-area {grid-area:channels!important}
+}
+
+
+/* v408: restore a balanced, unclipped mobile header without changing navigation handlers. */
+@media (max-width:680px) {
+  body > header {
+    min-height:0!important;
+    height:auto!important;
+    overflow:visible!important;
+    padding:12px 10px 14px!important;
+  }
+  body > header .brand-head {
+    position:relative!important;
+    display:grid!important;
+    grid-template-columns:58px minmax(0,1fr) 58px!important;
+    grid-template-rows:auto!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    gap:6px!important;
+    min-height:76px!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+    direction:rtl!important;
+  }
+  body > header .brand-logo {
+    grid-column:1!important;grid-row:1!important;
+    width:54px!important;height:54px!important;
+    min-width:54px!important;max-width:54px!important;
+    margin:0 auto!important;object-fit:contain!important;
+  }
+  body > header .brand-title {
+    grid-column:2!important;grid-row:1!important;
+    width:100%!important;min-width:0!important;
+    align-self:center!important;text-align:center!important;
+    padding:0!important;margin:0!important;
+  }
+  body > header .brand-title h1 {
+    display:block!important;margin:0!important;
+    white-space:nowrap!important;
+    font-size:clamp(21px,6vw,28px)!important;
+    line-height:1.35!important;
+  }
+  body > header .brand-title p {
+    margin:3px 0 0!important;
+    white-space:normal!important;
+    font-size:clamp(13px,3.8vw,17px)!important;
+    line-height:1.4!important;
+  }
+  body > header .top-actions {
+    position:absolute!important;inset:0!important;
+    display:block!important;width:100%!important;height:0!important;
+    margin:0!important;padding:0!important;pointer-events:none!important;
+    z-index:1310!important;
+  }
+  body > header .top-actions #sideMenuToggle {
+    position:absolute!important;top:4px!important;right:2px!important;left:auto!important;
+    width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+    padding:0!important;font-size:18px!important;pointer-events:auto!important;
+  }
+  body > header .top-actions #sharafVoiceHeaderLauncher {
+    position:absolute!important;top:44px!important;right:2px!important;left:auto!important;
+    display:grid!important;place-items:center!important;
+    width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+    padding:0!important;font-size:19px!important;pointer-events:auto!important;
+  }
+  body > header .top-actions .notification-stack {
+    position:absolute!important;top:4px!important;left:2px!important;right:auto!important;
+    display:flex!important;flex-direction:column!important;gap:5px!important;
+    width:36px!important;height:auto!important;pointer-events:none!important;
+  }
+  body > header .top-actions .notification-stack>.top-icon {
+    display:grid!important;place-items:center!important;
+    width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+    flex:0 0 36px!important;padding:0!important;font-size:18px!important;
+    pointer-events:auto!important;
+  }
+  body > header #sharafHeaderWeather,
+  body > header #sharafHeaderDate {
+    position:relative!important;inset:auto!important;
+    display:flex!important;align-items:center!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:8px auto 0!important;padding:8px 10px!important;
+    box-sizing:border-box!important;overflow:visible!important;
+    gap:8px!important;border-radius:12px!important;
+  }
+  body > header #sharafHeaderWeather {justify-content:flex-start!important;text-align:right!important}
+  body > header #sharafHeaderWeather>span:last-child {flex:1 1 auto!important;min-width:0!important}
+  body > header #sharafHeaderWeather select {width:auto!important;max-width:100%!important;min-width:0!important}
+  body > header #sharafHeaderDate {justify-content:center!important}
+  body > header .ratebox {margin:9px auto 0!important}
+}
+@media (max-width:380px) {
+  body > header .brand-head {grid-template-columns:48px minmax(0,1fr) 48px!important;min-height:68px!important}
+  body > header .brand-logo {width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important}
+  body > header .top-actions #sideMenuToggle,
+  body > header .top-actions #sharafVoiceHeaderLauncher,
+  body > header .top-actions .notification-stack>.top-icon {
+    width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;flex-basis:32px!important;
+  }
+}
+
+
+/* v409: compact the oversized dashboard header seen on Android portrait. */
+@media (max-width:680px) {
+  body > header {
+    min-height:0!important;
+    height:auto!important;
+    padding:8px 9px 10px!important;
+    border-radius:0 0 18px 18px!important;
+    overflow:visible!important;
+  }
+  body > header .brand-head {
+    min-height:62px!important;
+    height:auto!important;
+    grid-template-columns:52px minmax(0,1fr) 42px!important;
+    grid-template-rows:auto!important;
+    gap:5px!important;
+    align-items:center!important;
+  }
+  body > header .brand-logo {
+    width:48px!important;height:48px!important;
+    min-width:48px!important;max-width:48px!important;
+  }
+  body > header .brand-title h1 {
+    font-size:clamp(20px,5.8vw,25px)!important;
+    line-height:1.15!important;
+  }
+  body > header .brand-title p {
+    margin:2px 0 0!important;font-size:13px!important;line-height:1.2!important;
+  }
+  body > header .top-actions #sideMenuToggle {
+    top:0!important;right:0!important;width:38px!important;height:38px!important;
+    min-width:38px!important;min-height:38px!important;
+  }
+  body > header .top-actions #sharafVoiceHeaderLauncher {
+    top:42px!important;right:0!important;width:34px!important;height:34px!important;
+    min-width:34px!important;min-height:34px!important;
+  }
+  body > header .top-actions .notification-stack {
+    top:0!important;left:0!important;width:34px!important;gap:5px!important;
+  }
+  body > header .top-actions .notification-stack>.top-icon {
+    width:34px!important;height:34px!important;min-width:34px!important;
+    min-height:34px!important;flex-basis:34px!important;font-size:17px!important;
+  }
+  body > header .appearance-row {
+    margin:7px auto 5px!important;
+    height:auto!important;min-height:0!important;
+  }
+  body > header .appearance-row button {
+    min-height:34px!important;height:34px!important;
+    max-width:180px!important;padding:4px 10px!important;
+    font-size:14px!important;border-radius:11px!important;
+  }
+  body > header #sharafHeaderWeather {
+    position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:9px!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    min-height:48px!important;height:auto!important;margin:4px 0!important;
+    padding:3px 5px!important;box-sizing:border-box!important;
+    overflow:visible!important;text-align:right!important;
+  }
+  body > header #sharafHeaderWeather .dash-big-icon {
+    flex:0 0 36px!important;width:36px!important;height:36px!important;
+    display:grid!important;place-items:center!important;font-size:28px!important;
+  }
+  body > header #sharafHeaderWeather>span:last-child {
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;gap:3px 8px!important;min-width:0!important;
+  }
+  body > header #sharafHeaderWeather b {
+    grid-column:1/-1!important;font-size:12px!important;line-height:1.2!important;
+  }
+  body > header #sharafHeaderWeather select {
+    display:block!important;width:auto!important;max-width:125px!important;
+    margin:0!important;padding:3px 6px!important;font-size:11px!important;
+    min-height:28px!important;
+  }
+  body > header #sharafHeaderWeather small {
+    font-size:10px!important;line-height:1.3!important;white-space:normal!important;
+  }
+  body > header #sharafHeaderDate {
+    position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:7px!important;width:100%!important;min-height:36px!important;height:auto!important;
+    margin:2px auto 4px!important;padding:3px 5px!important;box-sizing:border-box!important;
+  }
+  body > header #sharafHeaderDate .dash-big-icon {font-size:18px!important}
+  body > header #sharafHeaderDate b {font-size:12px!important}
+  body > header #sharafHeaderDate small {font-size:10px!important}
+  body > header .ratebox {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;width:100%!important;margin:5px auto 0!important;
+  }
+  body > header .rate {
+    grid-column:auto!important;min-height:56px!important;height:auto!important;
+    padding:6px 5px!important;border-radius:12px!important;
+  }
+  body > header .rate small {font-size:10px!important;margin:0 0 3px!important}
+  body > header .rate strong {font-size:clamp(13px,3.8vw,17px)!important;margin:0!important}
+  main {
+    padding:9px 9px calc(118px + env(safe-area-inset-bottom))!important;
+  }
+  body {padding-bottom:0!important}
+  .bottom-nav {
+    min-height:68px!important;
+    padding:5px 4px max(5px,env(safe-area-inset-bottom))!important;
+  }
+  .bottom-nav button {min-height:58px!important;padding:3px 1px!important}
+  .bottom-nav button span {font-size:22px!important}
+  .bottom-nav button.active span {font-size:25px!important}
+}

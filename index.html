@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1456a0">
-<meta name="application-version" content="396">
+<meta name="application-version" content="418">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./sharaf-app-icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-sharaf-512.png" type="image/png">
 <link rel="alternate icon" href="./icon-sharaf-192.png">
 <link rel="apple-touch-icon" href="./icon-sharaf-192.png">
 <link rel="stylesheet" href="./sharaf-tv-first-paint-v398.css?v=398">
@@ -2213,6 +2213,7 @@ main{display:flow-root!important;position:relative!important;overflow:visible!im
 body>footer{position:relative!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;z-index:2!important;width:100%!important;max-width:1050px!important;margin:24px auto 0!important;padding:20px 14px calc(88px + env(safe-area-inset-bottom))!important;background:#031329!important;line-height:1.9!important}
 </style>
   <link rel="stylesheet" href="./sharaf-mobile-webview-repair-v1.css?v=1">
+  <link rel="stylesheet" href="./sharaf-v406-mobile-repair.css?v=406">
 </head>
 <body>
 
@@ -3235,7 +3236,7 @@ body>footer{position:relative!important;display:block!important;clear:both!impor
         <button data-league="uefa.nations" type="button">دوري الأمم الأوروبية</button>
         <button id="sharafSyrianLeagueFilter" type="button" aria-pressed="false">الدوري السوري الممتاز</button>
       </div>
-      <div class="row"><div><label for="matchDate">التاريخ المرجعي</label><input id="matchDate" type="date"></div><div><label for="matchDays">الفترة</label><select id="matchDays"><option value="past7" selected>آخر 7 أيام ونتائجها</option><option value="today">هذا اليوم</option><option value="future7">7 أيام قادمة</option></select></div></div>
+      <div class="row"><div><label for="matchDate">التاريخ المرجعي</label><input id="matchDate" type="date"></div><div><label for="matchDays">الفترة</label><select id="matchDays"><option value="past7">آخر 7 أيام ونتائجها</option><option value="today" selected>هذا اليوم</option><option value="future7">7 أيام قادمة</option></select></div></div>
       <div class="section-tools" id="matchQuickDays" aria-label="اختيار يوم المباراة"></div>
       <div class="match-reminder-settings"><label for="matchReminderLead">التذكير قبل المباراة</label><select id="matchReminderLead"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select><button type="button" class="secondary" id="enableMatchNotifications">تفعيل إشعارات المباريات</button><small class="hint">تعمل التذكيرات المحلية ما دامت المنصة مفتوحة أو تعمل في الخلفية؛ إغلاق المتصفح/التطبيق قد يمنع التنبيه.</small></div>
       <div class="result" id="matchStatus" aria-live="polite">اضغط «تحديث المباريات» لعرض مباريات اليوم بتوقيت سوريا.</div>
@@ -3828,7 +3829,7 @@ $('matchList').addEventListener('click',async e=>{
   const s=document.getElementById('matchStatus');if(s)s.textContent='تعذر فتح تلفزيون شرف: '+(err?.message||'تحقق من الاتصال ثم أعد المحاولة.');
  }finally{if(b.isConnected){b.disabled=false;b.textContent=originalLabel;}}
 });
-async function fetchLeagueDay(league,day){const stamp=day.replaceAll('-','');const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+league.id+'/scoreboard?dates='+stamp+'&limit=500';async function getJson(target,timeoutMs=9000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);try{const response=await fetch(target,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timer)}}let data;try{data=await getJson(url)}catch(directError){const relay='https://api.allorigins.win/raw?url='+encodeURIComponent(url);try{data=await getJson(relay,9000)}catch(relayError){throw Error(league.id+' '+day+': '+(relayError?.message||directError?.message||'تعذر الاتصال'))}}return(data.events||[]).map(e=>{const c=e.competitions?.[0]||{},home=c.competitors?.find(t=>t.homeAway==='home'),away=c.competitors?.find(t=>t.homeAway==='away');return{id:e.id,league:league.name,leagueId:league.id,date:e.date,home:home?.team?.displayName||'الفريق الأول',away:away?.team?.displayName||'الفريق الثاني',homeAr:matchArabicName(home?.team?.displayName||'الفريق الأول'),awayAr:matchArabicName(away?.team?.displayName||'الفريق الثاني'),homeTeam:home?.team||{},awayTeam:away?.team||{},homeScore:home?.score??null,awayScore:away?.score??null,status:e.status,venue:c.venue?.fullName}})}
+async function fetchLeagueDay(league,day){const stamp=day.replaceAll('-','');const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+league.id+'/scoreboard?dates='+stamp+'&limit=500';async function getJson(target,timeoutMs=6500){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);try{const response=await fetch(target,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timer)}}let data;try{data=await getJson(url)}catch(directError){const relay='https://api.allorigins.win/raw?url='+encodeURIComponent(url);try{data=await getJson(relay,6500)}catch(relayError){throw Error(league.id+' '+day+': '+(relayError?.message||directError?.message||'تعذر الاتصال'))}}return(data.events||[]).map(e=>{const c=e.competitions?.[0]||{},home=c.competitors?.find(t=>t.homeAway==='home'),away=c.competitors?.find(t=>t.homeAway==='away');return{id:e.id,league:league.name,leagueId:league.id,date:e.date,home:home?.team?.displayName||'الفريق الأول',away:away?.team?.displayName||'الفريق الثاني',homeAr:matchArabicName(home?.team?.displayName||'الفريق الأول'),awayAr:matchArabicName(away?.team?.displayName||'الفريق الثاني'),homeTeam:home?.team||{},awayTeam:away?.team||{},homeScore:home?.score??null,awayScore:away?.score??null,status:e.status,venue:c.venue?.fullName}})}
 async function matchJobsWithLimit(jobs,limit=8){const out=new Array(jobs.length);let cursor=0;const workers=Array.from({length:Math.min(limit,jobs.length)},async()=>{while(true){const i=cursor++;if(i>=jobs.length)return;try{out[i]={status:'fulfilled',value:await jobs[i]()}}catch(reason){out[i]={status:'rejected',reason}}}});await Promise.all(workers);return out;}
 async function refreshMatches(){const status=$('matchStatus'),anchor=$('matchDate').value||syriaDateInput(),mode=$('matchDays')?.value||'past7';let startDate=anchor,endDate=anchor;if(mode==='past7')startDate=shiftIsoDate(anchor,-6);else if(mode==='future7')endDate=shiftIsoDate(anchor,6);const cacheKey='daftar_matches_'+startDate+'_'+endDate;const cachedFirst=localStorage.getItem(cacheKey);if(cachedFirst){try{const cachedData=JSON.parse(cachedFirst),cachedGames=(cachedData.games||[]).filter(g=>activeLeague==='all'||activeLeague==='favorites'||MATCH_LEAGUES.find(l=>l.id===activeLeague)?.name===g.league);renderMatches(activeLeague==='favorites'?cachedGames.filter(g=>getMatchFavorites().includes(String(g.id))):cachedGames);status.textContent='نعرض النتائج المحفوظة مؤقتاً — جارٍ تحديث الأرشيف من المصدر…'}catch{status.textContent='جارٍ تحميل النتائج…'}}else{status.textContent='جارٍ تحميل نتائج الفترة المحددة…';$('matchList').innerHTML=''}const leagues=(activeLeague==='all'||activeLeague==='favorites')?MATCH_LEAGUES:MATCH_LEAGUES.filter(x=>x.id===activeLeague);try{if(!navigator.onLine)throw Error('لا يوجد اتصال بالإنترنت');const days=[];for(let d=startDate;d<=endDate;d=shiftIsoDate(d,1))days.push(d);const jobs=leagues.flatMap(l=>days.map(day=>()=>fetchLeagueDay(l,day)));const results=await matchJobsWithLimit(jobs,6);const games=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);const unique=[...new Map(games.filter(g=>{const gd=syriaDateInput(new Date(g.date));return gd>=startDate&&gd<=endDate}).map(g=>[g.id||g.league+g.date+g.home+g.away,g])).values()];const shown=activeLeague==='favorites'?unique.filter(g=>getMatchFavorites().includes(String(g.id))):unique;const failed=results.filter(x=>x.status==='rejected').length;if(!results.some(x=>x.status==='fulfilled'))throw Error('تعذر الاتصال بمصدر المباريات');localStorage.setItem(cacheKey,JSON.stringify({games:unique,updatedAt:new Date().toISOString()}));renderMatches(shown);status.textContent='الفترة: '+fmtSyriaDate(startDate+'T12:00:00Z')+' – '+fmtSyriaDate(endDate+'T12:00:00Z')+' بتوقيت سوريا • '+shown.length+' مباراة • آخر تحديث '+new Date().toLocaleTimeString('ar',{timeZone:'Asia/Damascus'})+(failed?' — تعذر تحميل '+failed+' طلبات لبعض البطولات':'')+(shown.length?'':' — لا توجد مباريات مسجلة في هذه الفترة.')}catch(e){if(cachedFirst){try{const old=JSON.parse(cachedFirst),games=(old.games||[]).filter(g=>activeLeague==='all'||MATCH_LEAGUES.find(l=>l.id===activeLeague)?.name===g.league);renderMatches(activeLeague==='favorites'?games.filter(g=>getMatchFavorites().includes(String(g.id))):games);status.textContent='تعذر التحديث المباشر. هذه آخر نتائج محفوظة بتاريخ '+new Date(old.updatedAt).toLocaleString('ar',{timeZone:'Asia/Damascus'})+' بتوقيت سوريا.';return}catch{}}$('matchList').innerHTML='<div class="news-item">تعذر تحميل سجل المباريات الآن. تحقق من الاتصال ثم أعد التحديث.</div>';status.textContent='تعذر تحميل النتائج: '+(e?.message||'خطأ اتصال')+'. لم نستبدل النتيجة ببيانات تخمينية.'}}
 function startLiveMatchRefresh(){if(matchesRefreshTimer)clearInterval(matchesRefreshTimer);matchesRefreshTimer=setInterval(()=>{if($('matches')?.classList.contains('active'))refreshMatches()},60000)}
@@ -6045,7 +6046,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 })();
 </script>
 <script src="./sharaf-calendar-v357.js?v=357" defer></script>
-<script src="./sharaf-section-loader-v250.js?v=398" defer></script>
+<script src="./sharaf-section-loader-v250.js?v=406" defer></script>
 <script src="./sharaf-weather-v300.js?v=300" defer></script>
 <script src="./sharaf-exchange-rates-v253.js?v=253" defer></script>
 <script src="./sharaf-notifications-v256.js?v=256" defer></script>
@@ -6075,6 +6076,8 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 <script src="./sharaf-v397-fixes.js?v=397" defer></script>
 
   <script src="./sharaf-mobile-webview-repair-v1.js?v=1" defer></script>
+<link rel="stylesheet" href="./sharaf-v410-final-mobile-layout.css?v=410">
+<link rel="stylesheet" href="./sharaf-v411-mobile-tv-header.css?v=415">
 </body>
 </html>
 
