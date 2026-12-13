@@ -344,3 +344,11 @@ assert.ok(!loader.includes('sharaf-television-v180.css') && !loader.includes('sh
 assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=398'), 'approved TV layout remains the final loaded layout');
 assert.ok(serviceWorker.includes('sharaf-platform-v399-1') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
 console.log('Sharaf v398 final TV layout and first-paint guard checks passed.');
+
+// v400: every navigation control is routed through the recovery handler; More opens the real drawer.
+const navigationV400 = fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8');
+assert.ok(html.includes('sharaf-navigation-v400.js?v=400'), 'v400 navigation recovery is loaded by the main page');
+assert.ok(html.includes('data-nav-menu="true"'), 'bottom More button opens the sections drawer');
+assert.ok(navigationV400.includes("document.addEventListener('click'") && navigationV400.includes("event.stopImmediatePropagation()"), 'navigation recovery captures clicks before stale handlers');
+assert.ok(navigationV400.includes('main.querySelectorAll(\':scope > .panel\')') && navigationV400.includes('x.hidden=!active'), 'navigation recovery switches the actual main panels');
+console.log('Sharaf v400 navigation recovery regressions passed.');
