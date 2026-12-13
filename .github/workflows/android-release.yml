@@ -84,6 +84,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.SHARAF_KEY_PASSWORD }}
       - name: Build signed Release APK
         working-directory: android/android
+        env:
+          STORE_PASSWORD: ${{ secrets.SHARAF_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SHARAF_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SHARAF_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon clean assembleRelease
