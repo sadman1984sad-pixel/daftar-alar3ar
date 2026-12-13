@@ -1,4 +1,5 @@
 'use strict';
+// v399: country flags and dashboard footer regression coverage.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
