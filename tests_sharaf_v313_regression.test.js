@@ -425,7 +425,7 @@ console.log('Sharaf v404 bottom More menu and footer-flow regression checks pass
 const panelIsolationV401 = fs.readFileSync(path.join(root, 'sharaf-panel-isolation-v402.js'), 'utf8');
 assert.ok(html.includes('sharaf-panel-isolation-v402.js?v=402'), 'v402 section isolation guard is loaded');
 assert.ok(panelIsolationV401.includes("const PRICE_PANEL='products'") && panelIsolationV401.includes('moveInvoiceTools') && panelIsolationV401.includes('prices.appendChild(keeper)'), 'invoice and barcode tools are relocated into the Prices panel only');
-assert.ok(panelIsolationV401.includes("panel.style.setProperty('display',active?'block':'none','important')") && panelIsolationV401.includes('panel.hidden=!active'), 'root section visibility is mutually exclusive');
+assert.ok(panelIsolationV401.includes("setStyleIfNeeded(panel,'display',active?'block':'none')") && panelIsolationV401.includes('panel.hidden=!active') && panelIsolationV401.includes('record.addedNodes.length||record.removedNodes.length'), 'v402 keeps root sections mutually exclusive without an attribute-observer loop');
 console.log('Sharaf v401 Prices-only tools and root-panel isolation regressions passed.');
 
 // Cinema V2 pagination: independent genre offsets and reliable loading control state.
