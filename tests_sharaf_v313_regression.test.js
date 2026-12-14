@@ -472,3 +472,5 @@ assert.ok(cinemaV2Source.includes("state.movies.slice(0,24)") && cinemaV2Source.
 assert.ok(cinemaCss.includes('#cinema .scv2-player-placeholder') && cinemaCss.includes('#cinema .scv2-card{flex-basis:44vw'), 'Cinema V2 uses a visible player placeholder and larger mobile posters');
 
 // Regression suite refreshed after Cinema placeholder assertion correction.
+
+// Workflow contract now validates the embedded Cinema playback surface.
