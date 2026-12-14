@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const state={movies:[],series:[],active:'home',view:'home',viewStack:[],current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
+const state={movies:[],series:[],active:'home',view:'home',viewStack:[],listingType:'',loadingMore:false,current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
 const API='https://v3-cinemeta.strem.io';
 const safe=(v)=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
@@ -61,6 +61,7 @@ function setTab(tab){
  if(tab==='anime'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g)));heading='الأنمي والرسوم المتحركة'}
  if(tab==='documentary'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/documentary/i.test(g)));heading='الأفلام الوثائقية'}
  if(tab==='favorites'){items=state.favorites;heading='مفضلتي'}
+ state.listingType=tab==='movies'?'movie':(tab==='series'?'series':'');
  $('scv2ListingTitle').textContent=heading;$('scv2ListingEyebrow').textContent='مكتبة سينما شرف';
  renderListing(items);setView('listing');
 }
@@ -70,6 +71,27 @@ function renderListing(items){
  if(sort==='oldest')arr.sort((a,b)=>String(a.year||'').localeCompare(String(b.year||'')));
  $('scv2ListingGrid').replaceChildren();arr.forEach(x=>$('scv2ListingGrid').append(card(x)));
  if(!arr.length)$('scv2ListingGrid').append(el('p','scv2-empty','لا توجد أعمال في هذا التصنيف بعد.'));
+ $('scv2LoadMore').hidden=!state.listingType;
+ $('scv2LoadMore').disabled=state.loadingMore;
+ $('scv2LoadMore').textContent=state.loadingMore?'جارٍ تحميل المزيد…':'تحميل المزيد من الأفلام';
+}
+async function loadMore(){
+ if(!state.listingType||state.loadingMore)return;
+ state.loadingMore=true;
+ const type=state.listingType,items=type==='series'?state.series:state.movies;
+ const button=$('scv2LoadMore');button.disabled=true;button.textContent='جارٍ تحميل المزيد…';
+ try{
+  const next=await catalog(type,items.length);
+  const seen=new Set(items.map(x=>x.imdb_id));
+  const fresh=next.filter(x=>x.imdb_id&&!seen.has(x.imdb_id));
+  items.push(...fresh);
+  renderListing(items);
+  if(!fresh.length)button.textContent='لا توجد نتائج إضافية حالياً';
+ }catch{
+  button.textContent='تعذر التحميل — حاول مجدداً';
+ }finally{
+  state.loadingMore=false;button.disabled=false;
+ }
 }
 function toggleFav(item){
  const i=state.favorites.findIndex(x=>x.imdb_id===item.imdb_id);
@@ -162,6 +184,7 @@ $('scv2SearchBtn').addEventListener('click',search);$('scv2SearchInput').addEven
 $('scv2HeroExplore').addEventListener('click',()=>setTab('movies'));
 document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.scv2Tab)));
 $('scv2Sort').addEventListener('change',()=>{const items=state.active==='favorites'?state.favorites:state.active==='series'?state.series:state.active==='anime'?state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g))):state.movies;renderListing(items)});
+$('scv2LoadMore').addEventListener('click',loadMore);
 function restorePreviousView(){
  const previous=state.viewStack.pop();
  if(previous){

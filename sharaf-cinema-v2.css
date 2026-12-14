@@ -70,3 +70,5 @@
 @media(max-width:360px){#cinema .scv2-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#cinema .scv2-card{flex-basis:108px}}
 
 #cinema .scv2-player-nav{display:flex;align-items:center;gap:8px}#cinema #scv2PlayerLibrary{width:auto;padding:0 12px;border-radius:9px;background:#d9b36b;color:#171717;font-size:11px;font-weight:900}#cinema #scv2ClosePlayer{flex:0 0 34px}
+
+#cinema .scv2-load-more{display:block;width:min(100%,320px);margin:22px auto 12px;padding:12px 18px;border:1px solid #d9b36b88;border-radius:11px;background:linear-gradient(135deg,#e8c77f,#b88845);color:#151515;font-weight:900;font-size:12px}#cinema .scv2-load-more:disabled{opacity:.6}#cinema .scv2-load-more[hidden]{display:none!important}
