@@ -200,6 +200,7 @@ async function search(){
 }
 $('scv2SearchToggle').addEventListener('click',()=>$('scv2Searchbar').classList.toggle('open'));
 $('scv2SearchBtn').addEventListener('click',search);$('scv2SearchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('scv2SearchBack').addEventListener('click',restorePreviousView);
 $('scv2HeroExplore').addEventListener('click',()=>setTab('movies'));
 document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.scv2Tab)));
 $('scv2Sort').addEventListener('change',()=>{const items=state.active==='favorites'?state.favorites:state.active==='series'?state.series:state.active==='anime'?state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g))):state.movies;renderListing(items)});
