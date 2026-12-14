@@ -1,7 +1,9 @@
 // v405: compact home/footer spacing and refresh app shell.
-const CACHE = "sharaf-platform-v407-1";
+const CACHE = "sharaf-platform-v408-cinema-v2";
 const CORE = [
   "./index.html",
+  "./sharaf-cinema-v2.css?v=1",
+  "./sharaf-cinema-v2.js?v=1",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-tv-first-paint-v398.css?v=398",
   "./sharaf-v396-fixes.css?v=399",
@@ -15,7 +17,7 @@ const LIVE_HOSTS = new Set([
   "liraty.com", "aladhan.com", "api.gold-api.com", "api.rss2json.com",
   "news.google.com", "api.allorigins.win", "corsproxy.io",
   "site.api.espn.com", "lirascope.syria-cloud.sy", "pma.gov.sy",
-  "api.open-meteo.com", "aidb.si", "query.wikidata.org", "api.tvmaze.com",
+  "api.open-meteo.com", "aidb.si", "query.wikidata.org", "api.tvmaze.com", "v3-cinemeta.strem.io",
   "maps.googleapis.com", "maps.gstatic.com", "maps.google.com", "unpkg.com",
   "tile.openstreetmap.org", "photon.komoot.io", "routing.openstreetmap.de", "archive.org", "restcountries.com", "ar.wikipedia.org", "en.wikipedia.org"
 ]);
