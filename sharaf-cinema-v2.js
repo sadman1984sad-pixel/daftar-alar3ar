@@ -105,7 +105,7 @@ async function findLicensed(item){
   const q='mediatype:movies AND title:('+String(title(item)).replace(/[^\w\s\u0600-\u06FF-]/g,' ').trim().slice(0,90)+')';
   const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&rows=12&page=1&output=json';
   const r=await fetch(url);if(!r.ok)throw Error('archive search');const docs=(await r.json()).response?.docs||[];
-  const normalizeTitle=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\\u0600-\\u06ff]+/g,' ').trim();
+  const normalizeTitle=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
   const wanted=normalizeTitle(title(item));
   for(const d of docs){
    if(!LICENSE.test(d.licenseurl||''))continue;
