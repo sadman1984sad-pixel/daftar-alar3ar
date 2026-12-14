@@ -3185,7 +3185,8 @@ body[data-theme="light"] #sharafworld .sw-facts div,body[data-theme="light"] #sh
       <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>حكايات من منطقتنا</small><h2>السينما العربية</h2></div><button type="button" data-scv2-tab="movies">عرض الكل ←</button></div><div class="scv2-poster-row" id="scv2Arabic"></div></section>
       <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>من حول العالم</small><h2>أفلام عالمية</h2></div><button type="button" data-scv2-tab="movies">عرض الكل ←</button></div><div class="scv2-poster-row" id="scv2World"></div></section>
       <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>عوالم مرسومة</small><h2>الأنمي والرسوم المتحركة</h2></div><button type="button" data-scv2-tab="anime">عرض الكل ←</button></div><div class="scv2-poster-row" id="scv2Anime"></div></section>
-      <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>تابع من حيث توقفت</small><h2>أكمل المشاهدة</h2></div></div><div class="scv2-poster-row" id="scv2Continue"></div></section>
+      <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>مصادر مفتوحة</small><h2>أفلام مرخّصة متاحة للمشاهدة</h2></div></div><p id="scv2ArchiveStatus" class="scv2-archive-status">سيتم فحص الترخيص وملفات الفيديو قبل عرض أي فيلم.</p><div class="scv2-poster-row" id="scv2ArchiveShelf"></div><button type="button" class="scv2-load-more" id="scv2ArchiveMore">تحميل المزيد من الأفلام</button></section>
+<section class="scv2-row-section"><div class="scv2-row-heading"><div><small>تابع من حيث توقفت</small><h2>أكمل المشاهدة</h2></div></div><div class="scv2-poster-row" id="scv2Continue"></div></section>
     </main>
     <section id="scv2ListingView" hidden><div class="scv2-listing-head"><div><small id="scv2ListingEyebrow">مكتبة سينما شرف</small><h2 id="scv2ListingTitle">الأفلام</h2></div><select id="scv2Sort"><option value="popular">الأكثر رواجاً</option><option value="newest">الأحدث</option><option value="oldest">الأقدم</option></select></div><div class="scv2-poster-grid" id="scv2ListingGrid"></div><button type="button" id="scv2LoadMore" class="scv2-load-more" hidden>تحميل المزيد من الأفلام</button></section>
     <section id="scv2DetailView" hidden><button type="button" class="scv2-back" id="scv2Back">← العودة للمكتبة</button><div id="scv2Details"></div></section>
@@ -5281,7 +5282,7 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 })();
 </script>
 <link rel="stylesheet" href="./sharaf-cinema-v2.css?v=1">
-<script src="./sharaf-cinema-v2.js?v=4" defer></script>
+<script src="./sharaf-cinema-v2.js?v=5" defer></script>
 </body>
 </html>
 
