@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const state={movies:[],series:[],active:'home',current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
+const state={movies:[],series:[],active:'home',view:'home',viewStack:[],current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
 const API='https://v3-cinemeta.strem.io';
 const safe=(v)=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
@@ -39,10 +39,12 @@ async function loadHome(){
   fillRow('scv2Anime',m.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g))).slice(0,18));
   const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);
   fillRow('scv2Continue',history.filter(Boolean));
-  status('تم تحميل '+m.length+' فيلماً و'+s.length+' مسلسلاً من فهرس الأعمال. توفر المشاهدة يُتحقق منه لكل عمل على حدة.');
+  status('تم تحميل '+m.length+' بطاقة فيلم و'+s.length+' بطاقة مسلسل من فهرس المعلومات. هذه بيانات تعريفية وليست روابط تشغيل؛ يتم فحص المصدر المرخص لكل عمل قبل إظهار المشغّل.');
  }catch(e){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));}
 }
-function setView(which){
+function setView(which,remember=true){
+ if(remember&&state.view!==which)state.viewStack.push({view:state.view,tab:state.active});
+ state.view=which;
  ['scv2HomeView','scv2ListingView','scv2DetailView','scv2SearchView'].forEach(id=>$(id).hidden=true);
  if(which==='home')$('scv2HomeView').hidden=false;
  if(which==='listing')$('scv2ListingView').hidden=false;
@@ -50,7 +52,7 @@ function setView(which){
  if(which==='search')$('scv2SearchView').hidden=false;
 }
 function setTab(tab){
- state.active=tab;document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===tab));
+ state.viewStack=[];state.active=tab;document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===tab));
  $('scv2Hero').hidden=tab!=='home';$('scv2Status').hidden=tab!=='home';
  if(tab==='home'){setView('home');return}
  let items=[],heading='';
@@ -89,7 +91,7 @@ function renderDetails(x){
  const actions=el('div','scv2-detail-actions');const fav=el('button','secondary',state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة');fav.onclick=()=>{toggleFav(x);fav.textContent=state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة'};const watch=el('button','','التحقق من توفر المشاهدة');watch.onclick=()=>findLicensed(x);actions.append(fav,watch);copy.append(actions);hero.append(copy);root.append(hero);
  const genres=Array.isArray(x.genres)?x.genres.join(' · '):'';if(genres){const g=el('section','scv2-detail-section');g.append(el('h3','','التصنيفات'),el('p','',genres));root.append(g)}
  if(x.cast?.length){const cast=el('section','scv2-detail-section');cast.append(el('h3','','طاقم التمثيل'),el('p','',x.cast.slice(0,12).join(' · ')));root.append(cast)}
- const note=el('section','scv2-detail-section');note.append(el('h3','','المشاهدة'),el('p','','معلومات العمل وصوره لا تعني توفر رابط مشاهدة. تتحقق سينما شرف من وجود نسخة مرخصة قبل تفعيل التشغيل.'));root.append(note);
+ const note=el('section','scv2-detail-section');note.append(el('h3','','المشاهدة'));const availability=el('p','','معلومات العمل وصوره لا تعني توفر رابط مشاهدة. تتحقق سينما شرف من وجود نسخة مرخصة قبل تفعيل التشغيل.');availability.id='scv2AvailabilityStatus';note.append(availability);root.append(note);
 }
 const LICENSE=/creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i;
 function archiveFileUrl(identifier,name){return 'https://archive.org/download/'+encodeURIComponent(identifier)+'/'+String(name||'').split('/').map(encodeURIComponent).join('/')}
@@ -98,12 +100,17 @@ function archiveSubtitleMime(name){
  return ext==='srt'?'application/x-subrip':(ext==='ass'||ext==='ssa')?'text/x-ssa':'text/vtt';
 }
 async function findLicensed(item){
- const panel=$('scv2PlayerPanel');panel.hidden=false;$('scv2PlayerTitle').textContent=title(item);$('scv2PlayerStatus').textContent='جارٍ التحقق من المصادر المفتوحة والترخيص…';panel.scrollIntoView({behavior:'smooth',block:'start'});
+ const panel=$('scv2PlayerPanel');panel.hidden=true;const notice=$('scv2AvailabilityStatus');if(notice)notice.textContent='جارٍ التحقق من وجود نسخة مشاهدة مرخصة تطابق هذا العمل…';
  try{
   const q='mediatype:movies AND title:('+String(title(item)).replace(/[^\w\s\u0600-\u06FF-]/g,' ').trim().slice(0,90)+')';
   const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&rows=12&page=1&output=json';
   const r=await fetch(url);if(!r.ok)throw Error('archive search');const docs=(await r.json()).response?.docs||[];
-  for(const d of docs){if(!LICENSE.test(d.licenseurl||''))continue;
+  const normalizeTitle=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\\u0600-\\u06ff]+/g,' ').trim();
+  const wanted=normalizeTitle(title(item));
+  for(const d of docs){
+   if(!LICENSE.test(d.licenseurl||''))continue;
+   if(normalizeTitle(d.title)!==wanted)continue;
+   if(item.year&&d.year&&Math.abs(Number(String(item.year).slice(0,4))-Number(String(d.year).slice(0,4)))>1)continue;
    const mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier));if(!mr.ok)continue;const md=await mr.json();
    const allFiles=(md.files||[]).filter(f=>!f.private&&!String(f.name||'').includes('_thumb'));
    const videos=allFiles.filter(f=>/\.(mp4|webm|ogv)$/i.test(f.name||'')&&(Number(f.size)||0)>0);
@@ -121,10 +128,12 @@ async function findLicensed(item){
    if(!variants.length)continue;
    openPlayer(item,variants[0].url,d.title,variants,subtitles);return;
   }
-  $('scv2PlayerStatus').textContent='لم نعثر على نسخة مشاهدة مرخصة مطابقة لهذا العمل. لن نعرض رابطاً غير موثوق أو محمياً.';
- }catch{$('scv2PlayerStatus').textContent='تعذر التحقق من مصادر المشاهدة الآن. أعد المحاولة لاحقاً.'}
+  if(notice)notice.textContent='لم نعثر على ملف فيديو مرخص يطابق هذا العمل. بقيت معلومات الفيلم متاحة، لكن لا يوجد تشغيل متاح حالياً لهذا العنوان.';
+ }catch{if(notice)notice.textContent='تعذر الاتصال بمصادر التحقق الآن. لم نفتح مشغّلاً فارغاً؛ أعد المحاولة لاحقاً.'}
 }
 function openPlayer(item,src,label,variants=[],subtitles=[]){
+ const panel=$('scv2PlayerPanel');panel.hidden=false;$('scv2PlayerStatus').textContent='تم العثور على ملف مرخص؛ جارٍ تجهيز المشغّل…';
+ const notice=$('scv2AvailabilityStatus');if(notice)notice.textContent='تم العثور على مصدر مرخص. إذا لم يبدأ التشغيل فسنظهر سبب الفشل بدلاً من شاشة فارغة.';
  const nativePlayer=window.Capacitor?.Plugins?.SharafCinemaNative;
  const saved=state.progress[item.imdb_id]?.time||0;
  $('scv2PlayerTitle').textContent=label||title(item);
@@ -153,8 +162,13 @@ $('scv2SearchBtn').addEventListener('click',search);$('scv2SearchInput').addEven
 $('scv2HeroExplore').addEventListener('click',()=>setTab('movies'));
 document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.scv2Tab)));
 $('scv2Sort').addEventListener('change',()=>{const items=state.active==='favorites'?state.favorites:state.active==='series'?state.series:state.active==='anime'?state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g))):state.movies;renderListing(items)});
-$('scv2Back').addEventListener('click',()=>setTab(state.active==='home'?'movies':state.active));
-$('scv2ClosePlayer').addEventListener('click',()=>{const v=$('scv2Video');v.pause();v.removeAttribute('src');v.load();$('scv2PlayerPanel').hidden=true});
+$('scv2Back').addEventListener('click',()=>{
+ const previous=state.viewStack.pop();
+ if(previous){state.active=previous.tab;document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===state.active));$('scv2Hero').hidden=state.active!=='home';$('scv2Status').hidden=state.active!=='home';setView(previous.view,false);}
+ else setTab('home');
+ $('cinema')?.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('scv2ClosePlayer').addEventListener('click',()=>{const v=$('scv2Video');v.pause();v.removeAttribute('src');v.load();$('scv2PlayerPanel').hidden=true;$('scv2DetailView').hidden=false;$('scv2DetailView').scrollIntoView({behavior:'smooth',block:'start'});});
 $('scv2Fullscreen').addEventListener('click',()=>{const v=$('scv2Video');if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){const v=$('scv2Video');if(v&&!v.paused&&v.currentTime>0)save('sharafCinemaV2LastPosition',v.currentTime)}});
 loadHome();
