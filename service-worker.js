@@ -3,6 +3,7 @@ const CACHE = "sharaf-platform-v408-1";
 const CORE = [
   "./index.html",
   "./sharaf-cinema-oscar-v397.css?v=397",
+  "./sharaf-cinema-oscar-v397.js?v=397",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-tv-first-paint-v398.css?v=398",
   "./sharaf-v396-fixes.css?v=399",
