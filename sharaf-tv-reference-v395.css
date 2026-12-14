@@ -152,3 +152,22 @@
  #television .stv2-channel-info strong{font-size:12px!important}
  #television .stv2-play-icon,#television .stv2-channel-logo{flex-basis:38px!important;width:38px!important;height:38px!important}
 }
+
+
+/* v419: keep the player beside the channel list on portrait phones. */
+@media(max-width:680px){
+ #television .stv391-directory{
+  display:grid!important;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)!important;
+  grid-template-rows:auto auto!important;direction:ltr!important;align-items:start!important;
+  gap:7px!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+ #television .stv391-directory>.stv2-player-card{grid-column:1!important;grid-row:1!important;order:0!important;width:100%!important;min-width:0!important;margin:0!important}
+ #television .stv391-directory>.stv2-satellites{grid-column:1/-1!important;grid-row:2!important;order:2!important;width:100%!important;min-width:0!important}
+ #television .stv391-directory>.stv2-channel-area{grid-column:2!important;grid-row:1!important;order:1!important;width:100%!important;min-width:0!important;max-height:68vh!important;overflow:visible!important}
+ #television .stv391-directory .stv2-video-wrap{aspect-ratio:16/9!important;min-height:0!important;width:100%!important}
+ #television .stv391-directory .stv2-channel-list{max-height:62vh!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important}
+}
+@media(max-width:360px){
+ #television .stv391-directory{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;gap:5px!important}
+}
