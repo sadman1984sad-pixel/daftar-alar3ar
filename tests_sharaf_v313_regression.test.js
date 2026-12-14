@@ -446,6 +446,7 @@ const priceHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.ok(priceHtml.includes('id="reverseWholesaleMode"') && priceHtml.includes('id="sellSypPreview"'), 'Prices exposes an optional reverse wholesale mode and editable sale price');
 assert.ok(priceHtml.includes("invoiceSyp>0?invoiceSyp:Number(old?.purchaseSyp||0)"), 'Prices calculates sale values from local SYP invoice data when no exchange rate is available');
 assert.ok(priceHtml.includes("sale/(1+margin/100)"), 'Prices derives wholesale from the entered sale price using the selected margin');
+assert.ok(priceHtml.includes("costUsd>0?costUsd*r:Number(p.purchaseSyp||p.invoicePurchaseSyp||0)"), 'A later exchange-rate refresh preserves SYP-only products entered offline');
 assert.ok(priceHtml.includes('wholesaleFromRetail:reverse'), 'Prices persists the optional reverse-wholesale choice per product');
 // Cinema catalogue cache fallback.
 const cinemaCacheSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
