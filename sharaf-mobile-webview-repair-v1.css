@@ -19,3 +19,12 @@ body>footer{position:static!important;inset:auto!important;transform:none!import
 #sharafWorldApp #swMapLink{display:inline-block!important;margin-top:8px}
 @media(max-width:480px){body>footer{margin-top:16px!important;padding-bottom:24px!important}#television .stv2-video-wrap{aspect-ratio:16/9!important}#sharafWorldApp iframe#swMap{height:230px!important;min-height:200px!important}}
 /* CI: rerun Android validation after enabling the workflow on main. */
+
+
+/* v419: restore vertical page scroll in the materials section without trapping touch gestures. */
+@media(max-width:680px){
+ #products.panel,#products.panel.active{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important;padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+ #products .card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ #products .tablewrap{display:block!important;height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important}
+ #products table{height:auto!important;max-height:none!important}
+}
