@@ -158,7 +158,7 @@ async function loadArchiveShelf(reset=false){
      const md=await mr.json(),lic=md.metadata?.licenseurl||d.licenseurl||'';
      if(!LICENSE.test(lic))return null;
      const files=(md.files||[]).filter(f=>!f.private&&Number(f.size)>0);
-     if(!files.some(f=>/\\.(mp4|webm|ogv)$/i.test(f.name||'')))return null;
+     if(!files.some(f=>/\.(mp4|webm|ogv)$/i.test(f.name||'')))return null;
      const name=md.metadata?.title||d.title||'فيلم مفتوح';
      return {archiveIdentifier:d.identifier,archiveLicense:lic,archiveUrl:'https://archive.org/details/'+encodeURIComponent(d.identifier),imdb_id:'archive:'+d.identifier,name,title:name,year:d.year||md.metadata?.year||'',poster:'https://archive.org/services/img/'+encodeURIComponent(d.identifier),type:'movie',description:'فيلم من أرشيف الإنترنت. الترخيص الظاهر هو ما أعلنه رافع الملف.'};
     }catch{return null}
@@ -178,11 +178,11 @@ async function findArchiveLicensed(item){
   const md=await r.json(),lic=md.metadata?.licenseurl||item.archiveLicense||'';
   if(!LICENSE.test(lic))throw Error('license');
   const files=(md.files||[]).filter(f=>!f.private&&Number(f.size)>0);
-  const videos=files.filter(f=>/\\.(mp4|webm|ogv)$/i.test(f.name||'')).sort((a,b)=>(Number(b.height)||0)-(Number(a.height)||0));
+  const videos=files.filter(f=>/\.(mp4|webm|ogv)$/i.test(f.name||'')).sort((a,b)=>(Number(b.height)||0)-(Number(a.height)||0));
   if(!videos.length)throw Error('video');
   const variants=[],seen=new Set();
   videos.forEach(f=>{const h=Number(f.height)||0,k=h?String(h):f.name;if(seen.has(k))return;seen.add(k);variants.push({url:archiveFileUrl(item.archiveIdentifier,f.name),label:h?h+'p':(f.format||'فيديو')});});
-  const subs=files.filter(f=>/\\.vtt$/i.test(f.name||'')).map(f=>({url:archiveFileUrl(item.archiveIdentifier,f.name),label:f.name,language:/ar|ara/i.test(f.name)?'ar':'en',mimeType:'text/vtt'}));
+  const subs=files.filter(f=>/\.vtt$/i.test(f.name||'')).map(f=>({url:archiveFileUrl(item.archiveIdentifier,f.name),label:f.name,language:/ar|ara/i.test(f.name)?'ar':'en',mimeType:'text/vtt'}));
   openPlayer(item,variants[0].url,item.name,variants,subs);
  }catch{if(notice)notice.textContent='هذا المصدر لم يجتز إعادة الفحص أو لا يحتوي على فيديو صالح.';}
 }
