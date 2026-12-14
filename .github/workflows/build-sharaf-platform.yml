@@ -28,6 +28,7 @@ jobs:
             sharaf-mobile-v373.js \
             sharaf-mobile-v374.js \
             sharaf-panel-isolation-v401.js \
+            sharaf-awalim-timeline-v1.js \
             sharaf-reference-content-v375.js \
             sharaf-section-loader-v250.js \
             sharaf-navigation-v400.js \
@@ -79,6 +80,7 @@ jobs:
           if (!html.includes('name="application-version" content="396"')) throw new Error('App version metadata is not v396');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
+          if (!html.includes('sharaf-awalim-timeline-v1.js?v=1')) throw new Error('Sharaf time-travel timeline controls are not linked');
           if (!html.includes('sharaf-reference-content-v375.js?v=375') || !referenceContent.includes("getElementById('religionKnowledgeLibrary')")) throw new Error('Knowledge reference content v375 is not loaded as an external script');
           if (!sw.includes('sharaf-platform-v407-1')) throw new Error('Service worker cache is not v404');
           const refs = new Set();
