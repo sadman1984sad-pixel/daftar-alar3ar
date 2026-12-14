@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const state={movies:[],series:[],active:'home',view:'home',viewStack:[],listingType:'',loadingMore:false,current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
+const state={movies:[],series:[],active:'home',view:'home',viewStack:[],listingType:'',loadingMore:false,listingMessage:'',offsets:{movie:0,series:0},hasMore:{movie:true,series:true},current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
 const API='https://v3-cinemeta.strem.io';
 const safe=(v)=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
@@ -32,7 +32,7 @@ async function loadHome(){
  status('جارٍ تحميل مكتبة الأفلام والمسلسلات…');
  try{
   const [m,s]=await Promise.all([catalog('movie',0),catalog('series',0)]);
-  state.movies=m;state.series=s;
+  state.movies=m;state.series=s;state.offsets.movie=m.length;state.offsets.series=s.length;state.hasMore.movie=m.length>0;state.hasMore.series=s.length>0;
   fillRow('scv2Trending',m.slice(0,18));
   fillRow('scv2Arabic',m.filter(x=>/[\u0600-\u06FF]/.test(title(x))).slice(0,18));
   fillRow('scv2World',m.filter(x=>!/[\u0600-\u06FF]/.test(title(x))).slice(0,18));
@@ -61,7 +61,7 @@ function setTab(tab){
  if(tab==='anime'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g)));heading='الأنمي والرسوم المتحركة'}
  if(tab==='documentary'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/documentary/i.test(g)));heading='الأفلام الوثائقية'}
  if(tab==='favorites'){items=state.favorites;heading='مفضلتي'}
- state.listingType=tab==='movies'?'movie':(tab==='series'?'series':'');
+ state.listingType=tab==='movies'?'movie':(tab==='series'?'series':'');state.listingMessage='';
  $('scv2ListingTitle').textContent=heading;$('scv2ListingEyebrow').textContent='مكتبة سينما شرف';
  renderListing(items);setView('listing');
 }
@@ -71,26 +71,29 @@ function renderListing(items){
  if(sort==='oldest')arr.sort((a,b)=>String(a.year||'').localeCompare(String(b.year||'')));
  $('scv2ListingGrid').replaceChildren();arr.forEach(x=>$('scv2ListingGrid').append(card(x)));
  if(!arr.length)$('scv2ListingGrid').append(el('p','scv2-empty','لا توجد أعمال في هذا التصنيف بعد.'));
- $('scv2LoadMore').hidden=!state.listingType;
- $('scv2LoadMore').disabled=state.loadingMore;
- $('scv2LoadMore').textContent=state.loadingMore?'جارٍ تحميل المزيد…':'تحميل المزيد من الأفلام';
+ const more=$('scv2LoadMore');
+ more.hidden=!state.listingType||(!state.hasMore[state.listingType]&&!state.listingMessage);
+ more.disabled=state.loadingMore||!state.hasMore[state.listingType];
+ more.textContent=state.loadingMore?'جارٍ تحميل المزيد…':(state.listingMessage||('تحميل المزيد من '+(state.listingType==='series'?'المسلسلات':'الأفلام')));
 }
 async function loadMore(){
- if(!state.listingType||state.loadingMore)return;
- state.loadingMore=true;
+ if(!state.listingType||state.loadingMore||!state.hasMore[state.listingType])return;
+ state.loadingMore=true;state.listingMessage='';
  const type=state.listingType,items=type==='series'?state.series:state.movies;
  const button=$('scv2LoadMore');button.disabled=true;button.textContent='جارٍ تحميل المزيد…';
  try{
-  const next=await catalog(type,items.length);
+  const next=await catalog(type,state.offsets[type]);
+  state.offsets[type]+=next.length;
   const seen=new Set(items.map(x=>x.imdb_id));
   const fresh=next.filter(x=>x.imdb_id&&!seen.has(x.imdb_id));
   items.push(...fresh);
-  renderListing(items);
-  if(!fresh.length)button.textContent='لا توجد نتائج إضافية حالياً';
+  if(!next.length)state.hasMore[type]=false;
+  if(next.length&&!fresh.length)state.listingMessage='لم تصل نتائج جديدة في هذه الدفعة؛ يمكنك المحاولة مجدداً.';
+  else if(next.length<100)state.hasMore[type]=false;
  }catch{
-  button.textContent='تعذر التحميل — حاول مجدداً';
+  state.listingMessage='تعذر التحميل — اضغط للمحاولة مجدداً';
  }finally{
-  state.loadingMore=false;button.disabled=false;
+  state.loadingMore=false;renderListing(items);
  }
 }
 function toggleFav(item){
