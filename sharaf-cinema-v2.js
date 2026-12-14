@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const state={movies:[],series:[],collections:{},active:'home',view:'home',viewStack:[],listingType:'',listingGenre:'',loadingMore:false,listingMessage:'',offsets:{},hasMore:{},current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
+const state={movies:[],series:[],collections:{},active:'home',view:'home',viewStack:[],listingType:'',listingGenre:'',loadingMore:false,listingMessage:'',offsets:{},hasMore:{},current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{}),archiveItems:[],archiveStart:0,archiveBusy:false,archiveDone:false};
 const API='https://v3-cinemeta.strem.io';
 const safe=(v)=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
@@ -44,7 +44,7 @@ async function loadHome(){
   genres.forEach(g=>fillRow('scv2Genre'+g.replace(/[^A-Za-z]/g,''),state.collections[g].slice(0,18)));
   const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);
   fillRow('scv2Continue',history.filter(Boolean));
-  status('تم تحميل '+m.length+' فيلماً في الواجهة الرئيسية، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');
+  status('تم تحميل '+m.length+' فيلماً في الواجهة الرئيسية، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');loadArchiveShelf(true);
  }catch(e){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));}
 }
 function setView(which,remember=true){
@@ -115,6 +115,7 @@ function toggleFav(item){
 async function showDetails(item){
  state.current=item;setView('detail');$('scv2Details').replaceChildren(el('p','scv2-status','جارٍ تحميل تفاصيل العمل…'));
  try{
+  if(item.archiveIdentifier){state.current=item;renderDetails(item);return;}
   let detail=state.cache.get(item.imdb_id);
   if(!detail){const r=await fetch(API+'/meta/'+(item.type||'movie')+'/'+item.imdb_id+'.json');if(!r.ok)throw Error('meta');detail=(await r.json()).meta||item;state.cache.set(item.imdb_id,detail)}
   state.current=detail;renderDetails(detail);
@@ -124,7 +125,8 @@ function renderDetails(x){
  const root=$('scv2Details');root.replaceChildren();
  const hero=el('div','scv2-detail-hero');const img=document.createElement('img');img.src=poster(x);img.alt=title(x);img.loading='lazy';hero.append(img);
  const copy=el('div');copy.append(el('div','scv2-eyebrow','تفاصيل العمل'),el('h2','',title(x)),el('div','scv2-detail-meta',[x.year,x.runtime,x.imdbRating?'★ '+x.imdbRating:''].filter(Boolean).join(' · ')),el('p','',x.description||'لا يتوفر وصف تفصيلي لهذا العمل في الفهرس حالياً.'));
- const actions=el('div','scv2-detail-actions');const fav=el('button','secondary',state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة');fav.onclick=()=>{toggleFav(x);fav.textContent=state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة'};const watch=el('button','','التحقق من توفر المشاهدة');watch.onclick=()=>findLicensed(x);actions.append(fav,watch);copy.append(actions);hero.append(copy);root.append(hero);
+ const actions=el('div','scv2-detail-actions');const fav=el('button','secondary',state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة');fav.onclick=()=>{toggleFav(x);fav.textContent=state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة'};const watch=el('button','','التحقق من توفر المشاهدة');watch.onclick=()=>x.archiveIdentifier?findArchiveLicensed(x):findLicensed(x);actions.append(fav,watch);copy.append(actions);hero.append(copy);root.append(hero);
+ if(x.archiveIdentifier){const a=el('a','scv2-source-link','فتح صفحة الفيلم ومراجعة الترخيص في الأرشيف ↗');a.href=x.archiveUrl;a.target='_blank';a.rel='noopener';root.append(a,el('p','scv2-rights-note','بيانات الترخيص مصدرها الجهة الرافعـة وليست ضماناً قانونياً مستقلاً؛ راجع صفحة العمل وحقوقه.'));}
  const genres=Array.isArray(x.genres)?x.genres.join(' · '):'';if(genres){const g=el('section','scv2-detail-section');g.append(el('h3','','التصنيفات'),el('p','',genres));root.append(g)}
  if(x.cast?.length){const cast=el('section','scv2-detail-section');cast.append(el('h3','','طاقم التمثيل'),el('p','',x.cast.slice(0,12).join(' · ')));root.append(cast)}
  const note=el('section','scv2-detail-section');note.append(el('h3','','المشاهدة'));const availability=el('p','','معلومات العمل وصوره لا تعني توفر رابط مشاهدة. تتحقق سينما شرف من وجود نسخة مرخصة قبل تفعيل التشغيل.');availability.id='scv2AvailabilityStatus';note.append(availability);root.append(note);
@@ -135,6 +137,56 @@ function archiveSubtitleMime(name){
  const ext=String(name||'').split('.').pop().toLowerCase();
  return ext==='srt'?'application/x-subrip':(ext==='ass'||ext==='ssa')?'text/x-ssa':'text/vtt';
 }
+const ARCHIVE_QUERY='mediatype:movies AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons.org/licenses/by/* OR licenseurl:*creativecommons.org/licenses/by-sa/*)';
+async function loadArchiveShelf(reset=false){
+ const host=$('scv2ArchiveShelf'),btn=$('scv2ArchiveMore'),msg=$('scv2ArchiveStatus');
+ if(!host||state.archiveBusy||state.archiveDone)return;
+ if(reset){state.archiveItems=[];state.archiveStart=0;state.archiveDone=false;host.replaceChildren();}
+ state.archiveBusy=true;if(btn){btn.disabled=true;btn.textContent='جارٍ فحص الأفلام…';}
+ if(msg)msg.textContent='يُفحص الترخيص المعلن ووجود ملف فيديو قبل عرض الفيلم.';
+ try{
+  const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(ARCHIVE_QUERY)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&rows=36&start='+state.archiveStart+'&output=json&sort[]=downloads+desc';
+  const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('search');
+  const docs=(await r.json()).response?.docs||[];state.archiveStart+=docs.length;if(docs.length<36)state.archiveDone=true;
+  const seen=new Set(state.archiveItems.map(x=>x.archiveIdentifier));
+  const candidates=docs.filter(d=>d.identifier&&!seen.has(d.identifier)&&LICENSE.test(d.licenseurl||''));
+  const good=[];
+  for(let i=0;i<candidates.length;i+=5){
+   const batch=await Promise.all(candidates.slice(i,i+5).map(async d=>{
+    try{
+     const mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier),{cache:'no-store'});if(!mr.ok)return null;
+     const md=await mr.json(),lic=md.metadata?.licenseurl||d.licenseurl||'';
+     if(!LICENSE.test(lic))return null;
+     const files=(md.files||[]).filter(f=>!f.private&&Number(f.size)>0);
+     if(!files.some(f=>/\\.(mp4|webm|ogv)$/i.test(f.name||'')))return null;
+     const name=md.metadata?.title||d.title||'فيلم مفتوح';
+     return {archiveIdentifier:d.identifier,archiveLicense:lic,archiveUrl:'https://archive.org/details/'+encodeURIComponent(d.identifier),imdb_id:'archive:'+d.identifier,name,title:name,year:d.year||md.metadata?.year||'',poster:'https://archive.org/services/img/'+encodeURIComponent(d.identifier),type:'movie',description:'فيلم من أرشيف الإنترنت. الترخيص الظاهر هو ما أعلنه رافع الملف.'};
+    }catch{return null}
+   }));
+   good.push(...batch.filter(Boolean));if(good.length>=12)break;
+  }
+  good.forEach(x=>{if(!seen.has(x.archiveIdentifier)){seen.add(x.archiveIdentifier);state.archiveItems.push(x);host.append(card(x));}});
+  if(msg)msg.textContent=state.archiveItems.length?'تم فحص '+state.archiveItems.length+' أفلام والعثور على ملفات فيديو. راجع صفحة المصدر للتأكد من الحقوق.':'لم تجتز أفلام هذه الدفعة الفحص؛ حمّل دفعة أخرى.';
+  if(!docs.length)state.archiveDone=true;
+ }catch{if(msg)msg.textContent='تعذر الاتصال بأرشيف الأفلام. أعد المحاولة لاحقاً.';}
+ finally{state.archiveBusy=false;if(btn){btn.disabled=state.archiveDone;btn.textContent=state.archiveDone?'انتهت النتائج':'تحميل المزيد من الأفلام';}}
+}
+async function findArchiveLicensed(item){
+ const notice=$('scv2AvailabilityStatus');if(notice)notice.textContent='إعادة فحص الترخيص وملفات الفيديو…';
+ try{
+  const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(item.archiveIdentifier),{cache:'no-store'});if(!r.ok)throw Error('metadata');
+  const md=await r.json(),lic=md.metadata?.licenseurl||item.archiveLicense||'';
+  if(!LICENSE.test(lic))throw Error('license');
+  const files=(md.files||[]).filter(f=>!f.private&&Number(f.size)>0);
+  const videos=files.filter(f=>/\\.(mp4|webm|ogv)$/i.test(f.name||'')).sort((a,b)=>(Number(b.height)||0)-(Number(a.height)||0));
+  if(!videos.length)throw Error('video');
+  const variants=[],seen=new Set();
+  videos.forEach(f=>{const h=Number(f.height)||0,k=h?String(h):f.name;if(seen.has(k))return;seen.add(k);variants.push({url:archiveFileUrl(item.archiveIdentifier,f.name),label:h?h+'p':(f.format||'فيديو')});});
+  const subs=files.filter(f=>/\\.vtt$/i.test(f.name||'')).map(f=>({url:archiveFileUrl(item.archiveIdentifier,f.name),label:f.name,language:/ar|ara/i.test(f.name)?'ar':'en',mimeType:'text/vtt'}));
+  openPlayer(item,variants[0].url,item.name,variants,subs);
+ }catch{if(notice)notice.textContent='هذا المصدر لم يجتز إعادة الفحص أو لا يحتوي على فيديو صالح.';}
+}
+
 async function findLicensed(item){
  const panel=$('scv2PlayerPanel');panel.hidden=true;const notice=$('scv2AvailabilityStatus');if(notice)notice.textContent='جارٍ التحقق من وجود نسخة مشاهدة مرخصة تطابق هذا العمل…';
  try{
@@ -211,7 +263,7 @@ $('scv2SearchBack').addEventListener('click',restorePreviousView);
 $('scv2HeroExplore').addEventListener('click',()=>setTab('movies'));
 document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.scv2Tab)));
 $('scv2Sort').addEventListener('change',()=>{const items=state.active==='favorites'?state.favorites:state.active==='series'?state.series:state.active==='anime'?state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g))):state.movies;renderListing(items)});
-$('scv2LoadMore').addEventListener('click',loadMore);
+$('scv2LoadMore').addEventListener('click',loadMore);$('scv2ArchiveMore')?.addEventListener('click',()=>loadArchiveShelf(false));
 function restorePreviousView(){
  const previous=state.viewStack.pop();
  if(previous){
