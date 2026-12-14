@@ -2242,6 +2242,25 @@ main>.panel:not(.active){display:none!important}main>.panel.active{display:block
 body[data-theme="light"] #awalim .awalim-hero,body[data-theme="light"] #awalim .awalim-world,body[data-theme="light"] #awalim .awalim-era-detail{background:#eef7ff;color:#153b5b}
 body[data-theme="light"] #awalim .awalim-hero p,body[data-theme="light"] #awalim .awalim-section-head p,body[data-theme="light"] #awalim .awalim-world>p,body[data-theme="light"] #awalim .awalim-era-detail>p{color:#345b79}
 </style>
+
+<style id="sharaf-exclusive-panel-guard">
+/* One top-level page at a time. Nested Awalim world panels are controlled separately. */
+main > section.panel:not(.active),
+main > section.panel[hidden] {
+ display:none!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ pointer-events:none!important;
+}
+main > section.panel.active:not([hidden]) {
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ pointer-events:auto!important;
+}
+#awalim .awalim-world[hidden] {display:none!important}
+#awalim .awalim-world.active:not([hidden]) {display:block!important}
+</style>
 </head>
 <body>
 
@@ -4679,7 +4698,7 @@ function sharafApplyPanel(target,scrollY=0){
  const panels=sharafPanelCache;
  if(!panels.some(panel=>panel.id===target))target='home';
  try{localStorage.setItem('sharaf_last_open_panel',target);}catch(e){}
- panels.forEach(panel=>{const selected=panel.id===target;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));});
+ panels.forEach(panel=>{const selected=panel.id===target;panel.classList.toggle('active',selected);panel.hidden=!selected;panel.setAttribute('aria-hidden',String(!selected));panel.style.setProperty('display',selected?'block':'none','important');panel.style.setProperty('visibility',selected?'visible':'hidden','important');panel.style.setProperty('opacity',selected?'1':'0','important');});
  if(target==='wisdom')window.dispatchEvent(new Event('sharaf:calendar-enter'));
  document.querySelectorAll('.bottom-nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===target));
  if(target==='news')refreshNews();
