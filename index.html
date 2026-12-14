@@ -2213,6 +2213,35 @@ main{display:flow-root!important;position:relative!important;overflow:visible!im
 body>footer{position:relative!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;z-index:2!important;width:100%!important;max-width:1050px!important;margin:24px auto 0!important;padding:20px 14px calc(88px + env(safe-area-inset-bottom))!important;background:#031329!important;line-height:1.9!important}
 </style>
   <link rel="stylesheet" href="./sharaf-mobile-webview-repair-v1.css?v=2">
+
+<style id="awalim-worlds-v1">
+/* Awalim: independent in-section worlds and a lightweight first interactive timeline */
+main>.panel:not(.active){display:none!important}main>.panel.active{display:block!important}
+#awalim .awalim-hero{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #247cb1;background:linear-gradient(125deg,#102d4b,#071b31);color:#eefaff;margin-bottom:12px}
+#awalim .awalim-mark{font-size:42px}#awalim .awalim-hero h2{margin:0 0 7px;color:#55e4ff}#awalim .awalim-hero p,#awalim .awalim-section-head p{margin:0;color:#b7d0e4;line-height:1.8}
+#awalim .awalim-world-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#awalim .awalim-world-btn{min-height:54px;padding:10px 8px;border:1px solid #1d6898;background:#0c2945;color:#e9f7ff;text-align:right}
+#awalim .awalim-world-btn.active{background:linear-gradient(130deg,#087eb5,#07517f);border-color:#42dafa;box-shadow:0 0 13px #00bfff35}
+#awalim .awalim-world{display:none;border:1px solid #1c5c83;padding:14px;background:linear-gradient(145deg,#0b2239,#07182a);color:#eaf7ff}
+#awalim .awalim-world.active{display:block}#awalim .awalim-world[hidden]{display:none!important}
+#awalim .awalim-world h3{color:#58e4f7;margin-top:0}#awalim .awalim-world>p{line-height:1.9;color:#b8cfe2}
+#awalim .awalim-section-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+#awalim .awalim-section-head h3{margin:0 0 7px}.awalim-live-tag{font-size:11px;padding:5px 9px;border:1px solid #278bb4;color:#67e8fa}
+#awalim .awalim-era-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+#awalim .awalim-era{background:#102f4c;border:1px solid #24648b;color:#eaf7ff;text-align:right}
+#awalim .awalim-era.active,#awalim .awalim-milestones button.active{background:#075b8e;border-color:#42dafa}
+#awalim .awalim-era-detail{padding:15px;border:1px solid #287da5;background:#0c2942}
+#awalim .awalim-era-date{color:#6ce7fb;font-weight:700;font-size:13px}#awalim .awalim-era-detail h4{font-size:22px;margin:8px 0;color:#fff}
+#awalim .awalim-era-detail>p{line-height:1.9;color:#c4d8e8}
+#awalim .awalim-milestones{display:grid;gap:8px;margin:14px 0}
+#awalim .awalim-milestones button{display:grid;gap:4px;text-align:right;background:#102f4c;border:1px solid #285e80;color:#effaff}
+#awalim .awalim-milestones strong{color:#6ce7fb;font-size:12px}#awalim .awalim-milestones span{line-height:1.6}
+#awalim .awalim-event-detail{padding:12px;border-right:3px solid #4bd7ed;background:#102c45;line-height:1.9}
+#awalim .awalim-source-note,#awalim .awalim-footnote{font-size:12px;line-height:1.8;color:#9bb7cc;margin:12px 0 0}
+@media(min-width:700px){#awalim .awalim-world-nav{grid-template-columns:repeat(4,minmax(0,1fr))}#awalim .awalim-era-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body[data-theme="light"] #awalim .awalim-hero,body[data-theme="light"] #awalim .awalim-world,body[data-theme="light"] #awalim .awalim-era-detail{background:#eef7ff;color:#153b5b}
+body[data-theme="light"] #awalim .awalim-hero p,body[data-theme="light"] #awalim .awalim-section-head p,body[data-theme="light"] #awalim .awalim-world>p,body[data-theme="light"] #awalim .awalim-era-detail>p{color:#345b79}
+</style>
 </head>
 <body>
 
@@ -2985,59 +3014,69 @@ body>footer{position:relative!important;display:block!important;clear:both!impor
   </section>
 
 
-  <section id="awalim" class="panel">
-    <div class="card" style="border:1px solid #6d65c8;background:linear-gradient(135deg,var(--card),var(--soft))">
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <div aria-hidden="true" style="font-size:2.8rem;line-height:1">🌌</div>
-        <div style="flex:1;min-width:180px">
-          <h2 style="margin:0 0 6px">عوالم شرف</h2>
-          <p class="hint" style="margin:0">نافذتك لاستكشاف الكون والتاريخ والإنسان والاختراعات، عبر عوالم معرفية مستقلة تتوسع تدريجياً.</p>
-        </div>
+  <section id="awalim" class="panel" aria-labelledby="awalimTitle">
+  <div class="awalim-hero">
+    <div class="awalim-mark" aria-hidden="true">🌌</div>
+    <div><h2 id="awalimTitle">عوالم شرف</h2><p>بوابتك إلى التاريخ والعالم والإنسان وثقافات الشعوب وأسرار الطبيعة.</p></div>
+  </div>
+  <nav class="awalim-world-nav" aria-label="عوالم شرف">
+    <button type="button" class="awalim-world-btn active" data-awalim-world="timeline">⏳ رحلة عبر الزمن</button>
+    <button type="button" class="awalim-world-btn" data-awalim-world="discover">🌍 اكتشاف العالم</button>
+    <button type="button" class="awalim-world-btn" data-awalim-world="language">🗣️ لغة الشعوب</button>
+    <button type="button" class="awalim-world-btn" data-awalim-world="human">🫀 جسم الإنسان</button>
+    <button type="button" class="awalim-world-btn" data-awalim-world="detective">🕵️ المحقق شرف</button>
+    <button type="button" class="awalim-world-btn" data-awalim-world="creatures">🦋 موسوعة الكائنات</button>
+    <button type="button" class="awalim-world-btn" data-awalim-world="bridge">🤝 جسر الشعوب</button>
+  </nav>
+  <section class="awalim-world active" data-awalim-panel="timeline">
+    <div class="awalim-section-head"><div><h3>⏳ رحلة عبر الزمن</h3><p>اختر حقبة تاريخية لتفتح نافذتها الزمنية وتتعرف إلى الحضارات والأحداث التي شكّلت عالمنا.</p></div><span class="awalim-live-tag">تجربة تفاعلية أولى</span></div>
+    <div class="awalim-era-grid" role="group" aria-label="اختيار الحقبة التاريخية">
+      <button type="button" class="awalim-era active" data-era="ancient">🏺 فجر الحضارات</button>
+      <button type="button" class="awalim-era" data-era="egypt">𓂀 مصر القديمة</button>
+      <button type="button" class="awalim-era" data-era="classical">🏛️ العالم الكلاسيكي</button>
+      <button type="button" class="awalim-era" data-era="islamic">🌙 العصور الإسلامية</button>
+      <button type="button" class="awalim-era" data-era="middle">🛡️ العصور الوسطى</button>
+      <button type="button" class="awalim-era" data-era="modern">🚀 العصر الحديث</button>
+    </div>
+    <article class="awalim-era-detail" aria-live="polite">
+      <div class="awalim-era-date" id="awalimEraDate">نحو 3500 ق.م – 500 ق.م</div>
+      <h4 id="awalimEraTitle">فجر الحضارات</h4>
+      <p id="awalimEraIntro">شهدت مناطق من بلاد الرافدين ومصر القديمة نشوء المدن والكتابة والإدارة المنظمة، وتطورت شبكات التجارة والزراعة والري.</p>
+      <div class="awalim-milestones" id="awalimMilestones">
+        <button type="button" data-era-event="writing"><strong>نحو 3400 ق.م</strong><span>تطور أنظمة الكتابة في جنوب بلاد الرافدين</span></button>
+        <button type="button" data-era-event="uruk"><strong>الألف الرابع ق.م</strong><span>نمو المدن الكبرى مثل أوروك</span></button>
+        <button type="button" data-era-event="akkad"><strong>نحو 2334 ق.م</strong><span>قيام الإمبراطورية الأكدية وفق التأريخ الشائع</span></button>
       </div>
-      <p class="hint" style="margin:14px 0 0">هذه هي البوابة الرئيسية للعوالم الجديدة. نبدأ بهيكل واضح، ثم نطوّر كل عالم بمحتوى موثوق وتجربة تفاعلية واختبارات مستقلة، دون المساس بأقسام المنصة الحالية أو بياناتك المحفوظة.</p>
-    </div>
-    <div class="service-grid compact-services">
-      <article class="service-tile" style="text-align:right;cursor:default">
-        <span class="tile-icon">🏛️</span><strong>عالم التاريخ</strong>
-        <small>رحلة زمنية بين الحضارات والأحداث والمعالم، مع خرائط وخطوط زمنية.</small>
-        <small style="color:var(--muted)">ضمن خطة التطوير</small>
-      </article>
-      <article class="service-tile" style="text-align:right;cursor:default">
-        <span class="tile-icon">🔭</span><strong>عالم الكون</strong>
-        <small>الكواكب والنجوم والمجرات والظواهر الفلكية، من الأرض إلى أعماق الفضاء.</small>
-        <small style="color:var(--muted)">ضمن خطة التطوير</small>
-      </article>
-      <article class="service-tile" style="text-align:right;cursor:default">
-        <span class="tile-icon">🧬</span><strong>عالم الإنسان</strong>
-        <small>جسم الإنسان والحواس والدماغ والتنوع الحيوي بطريقة تعليمية مبسطة.</small>
-        <small style="color:var(--muted)">ضمن خطة التطوير</small>
-      </article>
-      <article class="service-tile" style="text-align:right;cursor:default">
-        <span class="tile-icon">⚙️</span><strong>عالم الاختراعات</strong>
-        <small>كيف تعمل الأشياء؟ استكشاف الآلات والأجهزة والابتكارات من الداخل.</small>
-        <small style="color:var(--muted)">ضمن خطة التطوير</small>
-      </article>
-      <article class="service-tile" style="text-align:right;cursor:default">
-        <span class="tile-icon">🌍</span><strong>عالم الأرض</strong>
-        <small>الجبال والمحيطات والبراكين والمناخ والموارد الطبيعية حول العالم.</small>
-        <small style="color:var(--muted)">ضمن خطة التطوير</small>
-      </article>
-      <article class="service-tile" style="text-align:right;cursor:default">
-        <span class="tile-icon">🕵️</span><strong>عالم الألغاز</strong>
-        <small>قضايا خيالية وتحديات منطقية تحتاج إلى جمع الأدلة وربط المعلومات.</small>
-        <small style="color:var(--muted)">ضمن خطة التطوير</small>
-      </article>
-    </div>
-    <div class="card">
-      <h3>كيف ستُبنى عوالم شرف؟</h3>
-      <ol>
-        <li>كل عالم له صفحة وهوية وتجربة خاصة به.</li>
-        <li>المعلومات العلمية والتاريخية تُرفق بمصادرها وتاريخ تحديثها.</li>
-        <li>التجارب التفاعلية تعمل على الهاتف وتراعي سرعة الاتصال.</li>
-        <li>لا نعرض أي ميزة على أنها تعمل قبل تنفيذها واختبارها فعلياً.</li>
-      </ol>
-    </div>
+      <div class="awalim-event-detail" id="awalimEventDetail">اختر محطة زمنية من الخط أعلاه لعرض نبذة عنها.</div>
+      <p class="awalim-source-note">التواريخ القديمة تقريبية وقد تختلف بين المراجع؛ ستُرفق بكل محطة مصادرها عند توسيع الموسوعة.</p>
+    </article>
   </section>
+  <section class="awalim-world" data-awalim-panel="discover" hidden><h3>🌍 شرف اكتشاف العالم</h3><p>سيضم كرة أرضية تفاعلية، وبطاقات للدول والمدن واللغات والثقافات والأطعمة والملابس والسكان والاقتصاد. هذا العالم هو التالي بعد اختبار الرحلة الزمنية.</p></section>
+  <section class="awalim-world" data-awalim-panel="language" hidden><h3>🗣️ شرف لغة الشعوب</h3><p>محادثات عملية بالنطق والترجمة والسياق الثقافي: المطاعم والمطارات والفنادق والتسوق، مع تعبيرات لا تُترجم حرفياً.</p></section>
+  <section class="awalim-world" data-awalim-panel="human" hidden><h3>🫀 شرف جسم الإنسان</h3><p>رسم تشريحي تفاعلي للأعضاء ووظائفها، ثم موسوعة دوائية تثقيفية آمنة للتعرف إلى الأدوية ومخاطرها دون تشخيص أو وصف جرعات.</p></section>
+  <section class="awalim-world" data-awalim-panel="detective" hidden><h3>🕵️ المحقق شرف</h3><p>قضايا خيالية وألغاز منطقية؛ اجمع الأدلة وافحص القرائن وابنِ استنتاجك بنفسك.</p></section>
+  <section class="awalim-world" data-awalim-panel="creatures" hidden><h3>🦋 موسوعة الكائنات</h3><p>موسوعة مصورة للحيوانات والنباتات والكائنات البحرية والطيور والحشرات وبيئاتها وخصائصها.</p></section>
+  <section class="awalim-world" data-awalim-panel="bridge" hidden><h3>🤝 جسر الشعوب</h3><p>اكتشف العادات والتقاليد والأعياد والفنون وآداب التعامل، وتعرّف إلى المشتركات الإنسانية بين الثقافات.</p></section>
+  <p class="awalim-footnote">سنطوّر كل عالم منفرداً ونختبره على الهاتف قبل الانتقال إلى العالم التالي. لا تُعرض أي ميزة على أنها مكتملة قبل تنفيذها وتجربتها.</p>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('awalim'); if(!root||root.dataset.ready==='1')return; root.dataset.ready='1';
+ const eraData={
+ ancient:{date:'نحو 3500 ق.م – 500 ق.م',title:'فجر الحضارات',intro:'شهدت مناطق من بلاد الرافدين ومصر القديمة نشوء المدن والكتابة والإدارة المنظمة، وتطورت شبكات التجارة والزراعة والري.',events:[['writing','نحو 3400 ق.م','تطور أنظمة الكتابة في جنوب بلاد الرافدين','ساعدت العلامات المسمارية المبكرة على تسجيل السلع والمعاملات، ثم اتسعت استخداماتها إلى الإدارة والأدب.'],['uruk','الألف الرابع ق.م','نمو المدن الكبرى مثل أوروك','تُعد أوروك من أبرز المراكز الحضرية المبكرة، وارتبط نموها بتخصص العمل والإدارة والعمارة.'],['akkad','نحو 2334 ق.م','قيام الإمبراطورية الأكدية','ارتبط عهد سرجون الأكدي بتوسع سياسي واسع في بلاد الرافدين، وتختلف تفاصيل التسلسل الزمني بحسب المرجع.']]},
+ egypt:{date:'نحو 3100 ق.م – 30 ق.م',title:'مصر القديمة',intro:'تطورت على ضفاف النيل دولة مركزية ذات إدارة وكتابة وفنون وعمارة مميزة، وامتدت تاريخياً عبر أسرات وعصور متعددة.',events:[['unify','نحو 3100 ق.م','بدايات توحيد مصر','يرتبط التأريخ التقليدي ببدايات الدولة المصرية المبكرة وتوحيد أقاليم وادي النيل.'],['pyramids','الألف الثالث ق.م','عصر بناء الأهرامات','شهد عصر الدولة القديمة مشاريع معمارية ضخمة، من بينها مجمعات أهرامات الجيزة.'],['cleopatra','30 ق.م','نهاية العصر البطلمي','انتهى حكم البطالمة وأصبحت مصر ولاية ضمن الإمبراطورية الرومانية.']]},
+ classical:{date:'نحو 800 ق.م – 500 م',title:'العالم الكلاسيكي',intro:'تفاعلت حضارات اليونان وروما وممالك البحر المتوسط في الفلسفة والسياسة والعلوم والقانون والتجارة.',events:[['olympics','776 ق.م تقليدياً','بدايات الألعاب الأولمبية القديمة','ارتبطت الألعاب بمهرجانات دينية ورياضية في العالم اليوناني.'],['alexander','336–323 ق.م','فتوحات الإسكندر','أدت حملات الإسكندر إلى تواصل ثقافي واسع بين شرق المتوسط وغرب آسيا ومصر.'],['rome','27 ق.م','بداية الإمبراطورية الرومانية','بدأ عهد الحكم الإمبراطوري مع أغسطس، وتوسعت مؤسسات روما ونفوذها.']]},
+ islamic:{date:'القرن السابع – القرن الخامس عشر',title:'العصور الإسلامية',intro:'نشأت مراكز علمية وتجارية وثقافية واسعة، وأسهم العلماء والمترجمون والحرفيون في تطور الرياضيات والطب والفلك والفلسفة.',events:[['hijra','622 م','الهجرة النبوية','شكّلت الهجرة من مكة إلى المدينة نقطة محورية في التاريخ الإسلامي وبداية التأريخ الهجري.'],['baghdad','762 م','تأسيس بغداد','أصبحت بغداد مركزاً سياسياً وثقافياً مهماً، وازدهرت فيها حركة الترجمة والعلوم.'],['cordoba','القرنان العاشر والحادي عشر','ازدهار قرطبة','كانت قرطبة من المراكز الحضرية والعلمية البارزة في الأندلس.']]},
+ middle:{date:'نحو القرن الخامس – القرن الخامس عشر',title:'العصور الوسطى',intro:'تعددت الممالك والإمبراطوريات وشبكات التجارة في أوروبا وآسيا وأفريقيا، وتطورت المدن والجامعات والطرق البحرية والبرية.',events:[['constantinople','330 م','تأسيس القسطنطينية عاصمةً إمبراطورية','أصبحت المدينة مركزاً سياسياً وتجارياً مهماً لقرون طويلة.'],['mali','القرن الرابع عشر','ازدهار إمبراطورية مالي','ارتبطت مالي بتجارة الذهب والملح وبمراكز علمية وتجارية في غرب أفريقيا.'],['printing','نحو 1450 م','انتشار الطباعة بالحروف المتحركة في أوروبا','ساهمت الطباعة في توسيع تداول الكتب والأفكار، مع وجود تقاليد طباعة أقدم في شرق آسيا.']]},
+ modern:{date:'من القرن السادس عشر إلى اليوم',title:'العصر الحديث والمعاصر',intro:'تسارعت التحولات العلمية والصناعية والسياسية، ثم ظهرت الاتصالات الرقمية والطب الحديث واستكشاف الفضاء.',events:[['science','القرنان السادس عشر والسابع عشر','الثورة العلمية','تغيرت مناهج دراسة الطبيعة مع تطور الرصد والتجربة والرياضيات.'],['industry','من القرن الثامن عشر','الثورة الصناعية','أعادت الآلات والمصانع والطاقة تشكيل الإنتاج والمدن والعمل.'],['space','1969 م','أول هبوط بشري على القمر','مثّل برنامج أبولو محطة بارزة في تاريخ استكشاف الفضاء.']]}
+ };
+ const $=id=>root.querySelector('#'+id);
+ function selectEra(key){const d=eraData[key];if(!d)return;root.querySelectorAll('[data-era]').forEach(b=>b.classList.toggle('active',b.dataset.era===key));$('awalimEraDate').textContent=d.date;$('awalimEraTitle').textContent=d.title;$('awalimEraIntro').textContent=d.intro;$('awalimMilestones').innerHTML=d.events.map(e=>'<button type="button" data-era-event="'+e[0]+'"><strong>'+e[1]+'</strong><span>'+e[2]+'</span></button>').join('');$('awalimEventDetail').textContent='اختر محطة زمنية من الخط أعلاه لعرض نبذة عنها.';}
+ root.querySelectorAll('[data-era]').forEach(b=>b.addEventListener('click',()=>selectEra(b.dataset.era)));
+ $('awalimMilestones').addEventListener('click',e=>{const b=e.target.closest('[data-era-event]');if(!b)return;const d=eraData[root.querySelector('[data-era].active')?.dataset.era||'ancient'];const event=d.events.find(x=>x[0]===b.dataset.eraEvent);if(event){root.querySelectorAll('[data-era-event]').forEach(x=>x.classList.toggle('active',x===b));$('awalimEventDetail').textContent=event[3];}});
+ root.querySelectorAll('[data-awalim-world]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-awalim-world]').forEach(x=>x.classList.toggle('active',x===b));root.querySelectorAll('[data-awalim-panel]').forEach(p=>{const active=p.dataset.awalimPanel===b.dataset.awalimWorld;p.hidden=!active;p.classList.toggle('active',active);});}));
+})();
+</script>
 
   <nav class="bottom-nav no-print" aria-label="التنقل الرئيسي">
     <button type="button" data-tab="home" class="active"><span>⌂</span><b>الرئيسية</b></button>
