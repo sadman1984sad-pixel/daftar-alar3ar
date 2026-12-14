@@ -444,7 +444,7 @@ console.log('Sharaf Cinema V2 open-film archive shelf regressions passed.');
 // Offline pricing and optional reverse wholesale calculation.
 assert.ok(html.includes('id="reverseWholesaleMode"') && html.includes('id="sellSypPreview"'), 'Prices exposes the optional reverse wholesale input');
 assert.ok(html.includes('wholesaleFromRetail:reverse') && html.includes('retailInput*(1-margin/100)'), 'Prices subtracts the configured percentage directly from the retail price');
-assert.ok(html.includes('const reversePurchaseSyp=reverse&&retailInput>0?retailInput*(1-margin/100):0') && html.includes('purchaseBaseSyp=reversePurchaseSyp>0?reversePurchaseSyp:invoiceSyp'), 'Prices derives the purchase base from retail price in reverse mode');
+assert.ok(html.includes('const reversePurchaseSyp=reverse&&retailInput>0?retailInput/(1+margin/100):0') && html.includes('purchaseBaseSyp=reversePurchaseSyp>0?reversePurchaseSyp:invoiceSyp'), 'Prices derives purchase cost by dividing retail price by one plus the profit rate, matching forward entry');
 assert.ok(html.includes("purchaseBaseSource:reversePurchaseSyp>0?'reverse-retail'") && html.includes("p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''"), 'Prices saves and labels reverse-calculated purchase cost');
 assert.ok(html.includes('سعر الشراء والجملة') && html.includes('currentCost=reversePurchaseSyp>0?reversePurchaseSyp'), 'Prices previews the reverse-calculated purchase cost and its current value');
 assert.ok(html.includes("if(!(costUsd>0))return p"), 'Currency repricing does not overwrite local-only products with zero');
@@ -458,3 +458,6 @@ assert.ok(cinemaV2Source.includes('topCount:state.topCount||0') && cinemaV2Sourc
 // Cinema V2: merged catalogue must render from the merged array and the embedded player belongs to the detail view.
 assert.ok(cinemaV2Source.includes("fillRow('scv2Trending',state.movies.slice(0,18))") && cinemaV2Source.includes("fillRow('scv2Arabic',state.movies.filter") && cinemaV2Source.includes("fillRow('scv2World',state.movies.filter"), 'Cinema V2 renders the merged catalogue without an undefined local variable');
 assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.poster=poster(x)") && html.indexOf('id="scv2PlayerPanel"')>html.indexOf('id="scv2DetailView"') && html.indexOf('id="scv2PlayerPanel"')<html.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
+
+// Forward and reverse entry use the same profit-on-cost convention: retail = cost * (1 + margin).
+assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentCostSyp*(1+margin/100)'), 'Reverse and forward entry use inverse formulas for the same cost-based profit rate');
