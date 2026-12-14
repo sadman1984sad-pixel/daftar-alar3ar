@@ -211,6 +211,7 @@ assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagu
 
 const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
 assert.ok(cinemaSource.includes("if(state.view!=='home'||state.viewStack.length){restorePreviousView();return true}"), 'Cinema back navigation consumes the event and returns to the library instead of leaving the platform');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=4') && serviceWorker.includes('sharaf-cinema-v2.js?v=4'), 'Cinema navigation and player changes use a refreshed offline asset cache key');
 assert.ok(cinemaSource.includes("if(tab==='home'){setView('home',false);return}") && cinemaSource.includes("renderListing(items);setView('listing',false);"), 'Cinema tab changes reset internal history rather than retaining stale views');
 assert.ok(cinemaSource.includes("Promise.resolve(show('home')).catch(()=>{})") && cinemaSource.includes('return true;'), 'Cinema root back returns to the platform home without calling history.back or exitApp');
 assert.ok(cinemaSource.includes("configurePlaybackOptions(item,variants,subtitles,src)") && cinemaSource.includes("quality.onchange"), 'Cinema player configures and switches available playback qualities');
@@ -226,7 +227,7 @@ const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js
 assert.ok(html.includes('name="application-version" content="396"'), 'application version matches current v391');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
-assert.ok(serviceWorker.includes('sharaf-platform-v412-products-offline-pricing'), 'Service Worker cache is bumped for offline product pricing');
+assert.ok(serviceWorker.includes('sharaf-platform-v413-cinema-navigation-quality'), 'Service Worker cache is bumped for offline product pricing');
 assert.ok(html.includes('id="inverseWholesaleEnabled"') && html.includes('id="retailSaleInput"'), 'optional reverse wholesale inputs are present');
 assert.ok(html.includes('const wholesaleUnitSyp=manualSale>0?sale/(1+margin/100):0'), 'reverse wholesale calculation removes the selected profit margin');
 assert.ok(html.includes('wholesaleUnitSyp,') && html.includes('retailSyp:sale'), 'manual sale and derived wholesale prices are persisted');
