@@ -388,3 +388,11 @@ assert.ok(html.includes('#home.sharaf-dashboard{display:flow-root!important;posi
 assert.ok(html.includes('body>footer{position:relative!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;z-index:2!important;') && html.includes('margin:24px auto 0!important;padding:20px 14px calc(88px + env(safe-area-inset-bottom))!important'), 'page footer follows dashboard cards with compact spacing for fixed navigation');
 assert.ok(serviceWorker.includes('sharaf-platform-v407-1'), 'service worker cache is bumped for v405');
 console.log('Sharaf v404 bottom More menu and footer-flow regression checks passed.');
+
+
+// v401: Prices invoice/barcode tools are confined to the Prices root panel.
+const panelIsolationV401 = fs.readFileSync(path.join(root, 'sharaf-panel-isolation-v401.js'), 'utf8');
+assert.ok(html.includes('sharaf-panel-isolation-v401.js?v=401'), 'v401 section isolation guard is loaded');
+assert.ok(panelIsolationV401.includes("const PRICE_PANEL='products'") && panelIsolationV401.includes('moveInvoiceTools') && panelIsolationV401.includes('prices.appendChild(keeper)'), 'invoice and barcode tools are relocated into the Prices panel only');
+assert.ok(panelIsolationV401.includes("panel.style.setProperty('display',active?'block':'none','important')") && panelIsolationV401.includes('panel.hidden=!active'), 'root section visibility is mutually exclusive');
+console.log('Sharaf v401 Prices-only tools and root-panel isolation regressions passed.');
