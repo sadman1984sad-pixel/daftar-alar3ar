@@ -2,6 +2,10 @@ name: Build independent Sharaf Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
