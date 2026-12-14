@@ -45,7 +45,7 @@ async function loadHome(){
   const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);
   fillRow('scv2Continue',history.filter(Boolean));
   status('تم تحميل '+m.length+' فيلماً في الواجهة الرئيسية، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');loadArchiveShelf(true);
- }catch(e){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));}
+ }catch(e){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));loadArchiveShelf(true);}
 }
 function setView(which,remember=true){
  if(remember&&state.view!==which)state.viewStack.push({view:state.view,tab:state.active});
