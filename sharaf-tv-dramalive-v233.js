@@ -100,7 +100,7 @@ return '<article class="stv2-channel" data-channel-card="'+esc(c.id)+'"><div cla
 }
 function renderPlayerDrawer(list=channels){const box=$('stv2-player-channel-list');if(!box)return;const items=(list||[]).filter(c=>c.url).slice(0,200);box.innerHTML=items.length?items.map(c=>'<button type="button" class="stv2-drawer-item" data-play="'+esc(c.id)+'"><span>'+(c.logo?'<img loading="lazy" src="'+esc(c.logo)+'" alt="">':'TV')+'</span><strong>'+esc(c.name)+'</strong><small>'+(workingUrls.includes(c.url)||(c.alternates||[]).some(u=>workingUrls.includes(u))?'سبق التحقق من البث':'اضغط للتشغيل')+'</small></button>').join(''):'<div class="stv2-empty">لا توجد قنوات قابلة للتشغيل ضمن القائمة الحالية.</div>'}
 function selectSatellite(id){
-channelRenderLimit=80;selectedSatellite=id;activePlaylist='satellite-'+id;activeViewMode='watchable';activeCountry='الكل';activeGroup='الكل';$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';
+channelRenderLimit=80;selectedSatellite=id;activePlaylist='satellite-'+id;activeViewMode='all';activeCountry='الكل';activeGroup='الكل';$('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';
 root.querySelectorAll('[data-satellite]').forEach(x=>x.classList.toggle('active',x.dataset.satellite===id));
 if(id==='world'){
 channels=satelliteGuide.filter(c=>c.satelliteGroup==='nilesat'||c.satelliteGroup==='arabsat'||c.satelliteGroup==='europe'||c.satelliteGroup==='internet');
@@ -216,9 +216,9 @@ startCandidate();
 
 function switchTab(tab){
 activeTab=tab;root.querySelectorAll('.stv2-tabs [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-if(tab==='world'){activeViewMode='watchable';loadGlobalGuide();return}
+if(tab==='world'){activeViewMode='all';loadGlobalGuide();return}
 if(tab==='directory'){activeViewMode='directory';activeCountry='الكل';selectedSatellite='world';activePlaylist='satellite-world';channels=satelliteGuide;$('stv2-list-title').textContent='دليل الأقمار والترددات';renderChannels();status('دليل الترددات يحتفظ بالقنوات التي لا يتوفر لها رابط بث. القنوات القابلة للمشاهدة موجودة في مكتبة العالم.');return}
-activeViewMode='watchable';activeCountry='الكل';
+activeViewMode='all';activeCountry='الكل';
 if(tab==='free'){loadFreeGuide();return}
 if(tab==='favorites'){channels=allKnownChannels().filter(c=>favorites.includes(c.url));$('stv2-list-title').textContent='القنوات المفضلة'}
 else if(tab==='recent'){channels=recent.map((c,i)=>({...c,id:'recent-'+i}));$('stv2-list-title').textContent='آخر المشاهدة'}
@@ -430,7 +430,7 @@ async function loadGlobalGuide(force=false){
  let savedOk=save(STORE,playlists);
  if(!savedOk&&p.channels.length>500){p.channels=p.channels.slice(0,500);savedOk=save(STORE,playlists)}
  try{localStorage.setItem('sharaf-world-library-v1-updated',String(Date.now()))}catch{}
- activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='watchable';channelRenderLimit=80;
+ activePlaylist=p.id;channels=p.channels;activeGroup='الكل';activeCountry='الكل';activeLanguage='الكل';activeViewMode='all';root.querySelectorAll('[data-view-mode]').forEach(x=>x.classList.toggle('active',x.dataset.viewMode==='all'));channelRenderLimit=80;
  $('stv2-search').value='';$('stv2-group').value='الكل';$('stv2-country').value='الكل';$('stv2-language').value='الكل';
  $('stv2-list-title').textContent='Sharaf Global IPTV · '+channels.length+' قناة';
  renderChannels();renderPlaylists();
