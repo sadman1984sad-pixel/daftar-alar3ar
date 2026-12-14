@@ -2261,6 +2261,20 @@ main > section.panel.active:not([hidden]) {
 #awalim .awalim-world[hidden] {display:none!important}
 #awalim .awalim-world.active:not([hidden]) {display:block!important}
 </style>
+
+<style id="awalim-mobile-overlap-fix-v1">
+/* Keep the timeline content in normal document flow on narrow Android WebViews. */
+#awalim > .awalim-world {position:relative!important;float:none!important;clear:both!important;inset:auto!important;transform:none!important}
+#awalim > .awalim-world:not(.active),#awalim > .awalim-world[hidden] {display:none!important}
+#awalim > .awalim-world.active:not([hidden]) {display:block!important}
+#awalim .awalim-era-detail,#awalim .awalim-milestones,#awalim .awalim-milestones button,#awalim .awalim-event-detail {position:relative!important;float:none!important;clear:both!important;inset:auto!important;transform:none!important;box-sizing:border-box!important;max-width:100%!important}
+#awalim .awalim-milestones {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+#awalim .awalim-milestones button {width:100%!important;min-height:84px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#awalim .awalim-event-detail {display:block!important;width:100%!important;margin-top:12px!important;line-height:1.9!important}
+#awalim > .awalim-footnote {display:none!important}
+@media(max-width:700px){#awalim .awalim-era-detail{padding:14px!important}#awalim .awalim-milestones{margin:12px 0!important}}
+</style>
+
 </head>
 <body>
 
