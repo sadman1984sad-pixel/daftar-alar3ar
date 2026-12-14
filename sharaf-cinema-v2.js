@@ -55,7 +55,7 @@ function setView(which,remember=true){
 function setTab(tab){
  state.viewStack=[];state.active=tab;document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===tab));
  $('scv2Hero').hidden=tab!=='home';$('scv2Status').hidden=tab!=='home';
- if(tab==='home'){setView('home');return}
+ if(tab==='home'){setView('home',false);return}
  let items=[],heading='';
  if(tab==='movies'){items=state.movies;heading='الأفلام'}
  if(tab==='series'){items=state.series;heading='المسلسلات'}
@@ -64,7 +64,7 @@ function setTab(tab){
  if(tab==='favorites'){items=state.favorites;heading='مفضلتي'}
  state.listingType=tab==='movies'?'movie':(tab==='series'?'series':'');
  $('scv2ListingTitle').textContent=heading;$('scv2ListingEyebrow').textContent='مكتبة سينما شرف';
- renderListing(items);setView('listing');
+ renderListing(items);setView('listing',false);
 }
 function renderListing(items){
  const sort=$('scv2Sort').value;let arr=[...items];
