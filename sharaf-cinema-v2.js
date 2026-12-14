@@ -29,6 +29,8 @@ async function catalog(type,skip=0,search='',genre='',catalogId='top'){
  const res=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('catalog '+res.status);
  const data=await res.json();return (data.metas||[]).map(x=>({...x,type}));
 }
+function saveCatalogSnapshot(){try{const snapshot={at:Date.now(),movies:state.movies.slice(0,36),collections:Object.fromEntries(Object.entries(state.collections).map(([k,v])=>[k,(v||[]).slice(0,24)]))};localStorage.setItem('sharafCinemaV2CatalogCache',JSON.stringify(snapshot))}catch(e){}}
+function restoreCatalogSnapshot(){try{const snapshot=JSON.parse(localStorage.getItem('sharafCinemaV2CatalogCache')||'null');if(!snapshot||!Array.isArray(snapshot.movies))return false;state.movies=snapshot.movies;state.collections=snapshot.collections||{};state.offsets['movie:top']=state.movies.length;state.hasMore['movie:top']=false;Object.keys(state.collections).forEach(g=>{const k='movie:'+g;state.offsets[k]=(state.collections[g]||[]).length;state.hasMore[k]=false});const m=state.movies,genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation'];fillRow('scv2Trending',m.slice(0,18));const arabicCountries=/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia|algeria|uae|united arab|kuwait|qatar|bahrain|oman|palestine|yemen|libya/i;fillRow('scv2Arabic',m.filter(x=>/[\\u0600-\\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||''))).slice(0,18));fillRow('scv2World',m.filter(x=>!(/[\\u0600-\\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||'')))).slice(0,18));fillRow('scv2Anime',(state.collections.Animation||[]).slice(0,18));genres.forEach(g=>fillRow('scv2Genre'+g.replace(/[^A-Za-z]/g,''),(state.collections[g]||[]).slice(0,18)));const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);fillRow('scv2Continue',history.filter(Boolean));status('عُرضت آخر مكتبة محفوظة على هذا الجهاز دون اتصال. قد تتطلب تفاصيل الفيلم والتحقق من المشاهدة اتصالاً بالإنترنت.');return true}catch(e){return false}}
 async function loadHome(){
  status('جارٍ تحميل مكتبة الأفلام وتصنيفاتها…');
  const genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation'];
@@ -38,14 +40,14 @@ async function loadHome(){
   if(!m.length&&!genres.some(g=>state.collections[g].length))throw Error('catalog unavailable');
   fillRow('scv2Trending',m.slice(0,18));
   const arabicCountries=/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia|algeria|uae|united arab|kuwait|qatar|bahrain|oman|palestine|yemen|libya/i;
-  fillRow('scv2Arabic',m.filter(x=>/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||''))).slice(0,18));
-  fillRow('scv2World',m.filter(x=>!(/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||'')))).slice(0,18));
+  fillRow('scv2Arabic',m.filter(x=>/[\\u0600-\\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||''))).slice(0,18));
+  fillRow('scv2World',m.filter(x=>!(/[\\u0600-\\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||'')))).slice(0,18));
   fillRow('scv2Anime',state.collections.Animation.slice(0,18));
   genres.forEach(g=>fillRow('scv2Genre'+g.replace(/[^A-Za-z]/g,''),state.collections[g].slice(0,18)));
   const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);
   fillRow('scv2Continue',history.filter(Boolean));
-  status('تم تحميل '+m.length+' فيلماً في الواجهة الرئيسية، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');loadArchiveShelf(true);
- }catch(e){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));loadArchiveShelf(true);}
+  saveCatalogSnapshot();status('تم تحميل '+m.length+' فيلماً في الواجهة الرئيسية، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');loadArchiveShelf(true);
+ }catch(e){if(!restoreCatalogSnapshot()){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));}loadArchiveShelf(true);}
 }
 function setView(which,remember=true){
  if(remember&&state.view!==which)state.viewStack.push({view:state.view,tab:state.active});
