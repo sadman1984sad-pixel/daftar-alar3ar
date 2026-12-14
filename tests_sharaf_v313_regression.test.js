@@ -220,6 +220,7 @@ assert.ok(cinemaSource.includes("await catalog('movie',0,'',q,'year')") && cinem
 assert.ok(!html.includes('data-scv2-tab="series"') && html.includes('ابحث عن فيلم أو ممثل أو سنة الإنتاج'), 'Cinema user interface is dedicated to films, not television series');
 assert.ok(cinemaSource.includes("tab.startsWith('genre:')") && cinemaSource.includes("state.listingGenre?(state.collections[state.listingGenre]||[])"), 'Cinema genre shelves open full listings with independent pagination');
 assert.ok(cinemaSource.includes("subtitle.onchange") && cinemaSource.includes("WEBVTT"), 'Cinema player supports subtitle selection including SRT-to-WebVTT conversion');
+assert.ok(cinemaSource.includes(String.raw`if(/\.srt$/i.test(trackUrl))`) && cinemaSource.includes(String.raw`content='WEBVTT\n\n'+content.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g`), 'SRT conversion uses real timestamp patterns and WebVTT line breaks');
 assert.ok(cinemaSource.includes("$('scv2SearchBack').addEventListener('click',restorePreviousView)" ) && html.includes('id="scv2SearchBack"'), 'Cinema search results include an in-library return control');
 assert.ok(html.includes('id="scv2Quality"') && html.includes('id="scv2Subtitle"'), 'Cinema player exposes quality and subtitle selectors');
 
