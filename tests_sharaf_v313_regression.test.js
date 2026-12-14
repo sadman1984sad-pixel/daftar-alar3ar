@@ -431,6 +431,6 @@ console.log('Sharaf v401 Prices-only tools and root-panel isolation regressions 
 // Cinema V2 pagination: independent genre offsets and reliable loading control state.
 const cinemaV2Pagination = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
 assert.ok(cinemaV2Pagination.includes('function listingPageKey()') && cinemaV2Pagination.includes('state.offsets[key]=(state.offsets[key]??items.length)+next.length'), 'Cinema V2 tracks each genre catalog offset independently');
-assert.ok(cinemaV2Pagination.includes('if(!next.length)state.hasMore[key]=false') && cinemaV2Pagination.includes('finally{\\n  state.loadingMore=false;renderListing(items);'), 'Cinema V2 stops at empty catalog pages and restores the load-more button after every request');
+assert.ok(cinemaV2Pagination.includes('if(!next.length)state.hasMore[key]=false') && cinemaV2Pagination.includes('finally{\n  state.loadingMore=false;renderListing(items);'), 'Cinema V2 stops at empty catalog pages and restores the load-more button after every request');
 assert.ok(cinemaV2Pagination.includes('more.disabled=state.loadingMore||!state.hasMore[key]'), 'Cinema V2 disables load-more only during requests or after catalog exhaustion');
 console.log('Sharaf Cinema V2 pagination state regressions passed.');
