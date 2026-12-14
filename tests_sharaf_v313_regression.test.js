@@ -391,12 +391,13 @@ assert.ok(sectionIds.length > 30, 'all platform section panels are present in th
 console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel discovery and nested-tab event isolation.');
 
 const cinemaV2Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
+const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
 const cinemaNativePlugin = fs.readFileSync(path.join(root, 'android/plugins/sharaf-cinema-native/android/src/main/java/com/sharaf/cinema/SharafCinemaPlayerActivity.java'), 'utf8');
-assert.ok(cinemaV2Source.includes('window.Capacitor?.Plugins?.SharafCinemaNative') && cinemaV2Source.includes('nativePlayer.openPlayer'), 'Cinema V2 routes authorized Android streams into the native player');
-assert.ok(cinemaV2Source.includes('function playInWebView(item,src,label,variants=[],subtitles=[])') && cinemaV2Source.includes('configurePlaybackOptions(item,variants,subtitles,src)') && cinemaV2Source.includes('JSON.stringify(variants)') && cinemaV2Source.includes('JSON.stringify(subtitles)'), 'Cinema V2 retains web fallback and passes available quality/subtitle tracks to native playback');
+assert.ok(!cinemaV2Source.includes('nativePlayer.openPlayer') && cinemaV2Source.includes('function openPlayer(item,src,label,variants=[],subtitles=[])'), 'Cinema V2 keeps playback inside its embedded page player');
+assert.ok(cinemaV2Source.includes('function playInWebView(item,src,label,variants=[],subtitles=[])') && cinemaV2Source.includes('configurePlaybackOptions(item,variants,subtitles,src)') && cinemaV2Source.includes('video.controls=true'), 'Cinema V2 loads verified sources into the embedded HTML video player with available quality and subtitle controls');
 assert.ok(cinemaNativePlugin.includes('new ExoPlayer.Builder(this)') && cinemaNativePlugin.includes('setSubtitleConfigurations') && cinemaNativePlugin.includes('showQualityPicker'), 'native Cinema player uses Media3 with subtitle and quality selection support');
 assert.ok(cinemaV2Source.includes('viewStack') && cinemaV2Source.includes('setView(previous.view,false)'), 'Cinema V2 maintains an internal back stack between library, search, details and player');
-assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV2Source.includes('const panel=$(\'scv2PlayerPanel\');panel.hidden=false;const notice'), 'Cinema V2 requires a matching licensed title and does not expose an empty player while resolving');
+assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV2Source.includes("panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false"), 'Cinema V2 requires a matching licensed title and does not expose an empty player while resolving');
 assert.ok(cinemaV2Source.includes('معلومات العمل وصوره لا تعني توفر رابط مشاهدة') && cinemaV2Source.includes('findLicensed'), 'Cinema V2 labels catalog records as metadata, not playable films');
 assert.ok(cinemaV2Source.includes('function restorePreviousView()') && cinemaV2Source.includes('function backWithinCinema()') && cinemaV2Source.includes('async function loadMore()'), 'Cinema V2 restores the previous internal library view instead of leaving the app');
 assert.ok(cinemaV2Source.includes("nativeApp.addListener('backButton'") && cinemaV2Source.includes("$('scv2PlayerLibrary').addEventListener"), 'Cinema V2 handles Android back and exposes a direct player-to-library action');
@@ -456,7 +457,7 @@ assert.ok(cinemaV2Source.includes('const merged=new Map()') && cinemaV2Source.in
 assert.ok(cinemaV2Source.includes('topCount:state.topCount||0') && cinemaV2Source.includes("state.offsets['movie:top']=top.length"), 'Cinema V2 preserves the top-catalog offset while displaying the expanded library');
 
 // Cinema V2: merged catalogue must render from the merged array and the embedded player belongs to the detail view.
-assert.ok(cinemaV2Source.includes("fillRow('scv2Trending',state.movies.slice(0,18))") && cinemaV2Source.includes("fillRow('scv2Arabic',state.movies.filter") && cinemaV2Source.includes("fillRow('scv2World',state.movies.filter"), 'Cinema V2 renders the merged catalogue without an undefined local variable');
+assert.ok(cinemaV2Source.includes("fillRow('scv2Trending',state.movies.slice(0,24))") && cinemaV2Source.includes("fillRow('scv2Arabic',state.movies.filter") && cinemaV2Source.includes("fillRow('scv2World',state.movies.filter"), 'Cinema V2 renders the merged catalogue without an undefined local variable');
 assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.poster=poster(x)") && html.indexOf('id="scv2PlayerPanel"')>html.indexOf('id="scv2DetailView"') && html.indexOf('id="scv2PlayerPanel"')<html.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
 
 // Forward and reverse entry use the same profit-on-cost convention: retail = cost * (1 + margin).
