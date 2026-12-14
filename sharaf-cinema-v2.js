@@ -15,6 +15,7 @@ function card(item){
  const art=el('div','scv2-poster');
  const img=document.createElement('img');img.loading='lazy';img.alt=title(item);img.src=poster(item);img.onerror=()=>{img.remove();art.classList.add('scv2-no-poster');art.append(el('span','',title(item).slice(0,30)))};
  art.append(img);
+ if(item.archiveIdentifier)art.append(el('span','scv2-licensed-badge','ملف مرخّص متاح'));
  if(item.imdbRating)art.append(el('span','scv2-rating','★ '+item.imdbRating));
  const fav=el('button','scv2-fav',state.favorites.some(x=>x.imdb_id===item.imdb_id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','إضافة للمفضلة');fav.addEventListener('click',e=>{e.stopPropagation();toggleFav(item);fav.textContent=state.favorites.some(x=>x.imdb_id===item.imdb_id)?'♥':'♡'});
  art.append(fav);box.append(art,el('div','scv2-card-title',title(item)),el('p','scv2-card-meta',meta(item)));
