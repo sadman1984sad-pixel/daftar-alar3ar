@@ -470,3 +470,5 @@ assert.ok(cinemaV2Source.includes("placeholder.hidden=true;video.hidden=false;vi
 assert.ok(cinemaV2Source.includes("video.onplaying=()=>$('scv2PlayerStatus').textContent='يعمل الفيلم الآن داخل سينما شرف.'") && cinemaV2Source.includes("video.onerror=()=>"), 'Cinema V2 reports actual playback and media errors');
 assert.ok(cinemaV2Source.includes("state.movies.slice(0,24)") && cinemaV2Source.includes("state.collections[g].slice(0,24)"), 'Cinema V2 shows larger discovery shelves');
 assert.ok(cinemaCss.includes('#cinema .scv2-player-placeholder') && cinemaCss.includes('#cinema .scv2-card{flex-basis:44vw'), 'Cinema V2 uses a visible player placeholder and larger mobile posters');
+
+// Regression suite refreshed after Cinema placeholder assertion correction.
