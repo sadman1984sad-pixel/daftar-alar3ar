@@ -458,7 +458,7 @@ assert.ok(cinemaV2Source.includes('topCount:state.topCount||0') && cinemaV2Sourc
 
 // Cinema V2: merged catalogue must render from the merged array and the embedded player belongs to the detail view.
 assert.ok(cinemaV2Source.includes("fillRow('scv2Trending',state.movies.slice(0,24))") && cinemaV2Source.includes("fillRow('scv2Arabic',state.movies.filter") && cinemaV2Source.includes("fillRow('scv2World',state.movies.filter"), 'Cinema V2 renders the merged catalogue without an undefined local variable');
-assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.poster=poster(x)") && html.indexOf('id="scv2PlayerPanel"')>html.indexOf('id="scv2DetailView"') && html.indexOf('id="scv2PlayerPanel"')<html.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
+assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true") && html.indexOf('id="scv2PlayerPanel"')>html.indexOf('id="scv2DetailView"') && html.indexOf('id="scv2PlayerPanel"')<html.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
 
 // Forward and reverse entry use the same profit-on-cost convention: retail = cost * (1 + margin).
 assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentCostSyp*(1+margin/100)'), 'Reverse and forward entry use inverse formulas for the same cost-based profit rate');
