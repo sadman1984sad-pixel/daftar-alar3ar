@@ -3553,68 +3553,27 @@ body[data-theme="light"] #sharafworld .sw-facts div,body[data-theme="light"] #sh
 </div></section>
 
 
-<section id="cinema" class="panel" aria-label="سينما شرف">
-  <div class="cinema-redesign-hero">
-    <div class="cinema-redesign-top"><div class="cinema-brand-mark">SHARAF <b>CINEMA</b></div><span class="cinema-top-tag">سينما شرف · عالم الأفلام</span></div>
-    <div class="cinema-redesign-feature">
-      <div class="cinema-redesign-copy">
-        <span class="cinema-kicker">أهلاً بك في سينما شرف</span>
-        <h2>حكاية كل فيلم<br><em>تبدأ من هنا</em></h2>
-        <p class="cinema-hero-lead">اكتشف الأفلام، ابحث عن أعمالك المفضلة، وشاهد الأعمال المتاحة قانونياً داخل مشغّل سينما شرف.</p>
-        <div class="cinema-hero-pills"><span>🎬 أفلام</span><span>🔎 بحث واكتشاف</span><span>▶ مشغّل داخل المنصة</span></div>
-        <button type="button" class="cinema-primary-jump" onclick="document.getElementById('cinemaSearch')?.focus()">ابدأ اكتشاف الأفلام</button>
-      </div>
-      <div class="cinema-redesign-art" aria-hidden="true"><span class="cinema-film-orbit"></span><span class="cinema-film-orbit orbit-two"></span><div class="cinema-film-reel">🎞</div><span class="cinema-art-caption">SHARAF CINEMA</span></div>
-    </div>
-    <div class="cinema-redesign-categories"><span>استكشف:</span><button type="button" data-cinema-pick="">الكل</button><button type="button" data-cinema-pick="action">أكشن</button><button type="button" data-cinema-pick="drama">دراما</button><button type="button" data-cinema-pick="comedy">كوميديا</button><button type="button" data-cinema-pick="animation">رسوم متحركة</button><button type="button" data-cinema-pick="science fiction">خيال علمي</button></div>
+<section id="cinema" class="panel sharaf-cinema-v2" aria-label="سينما شرف">
+  <div class="scv2-shell">
+    <header class="scv2-header"><div class="scv2-brand"><span class="scv2-brand-icon">▶</span><div><strong>SHARAF <em>CINEMA</em></strong><small>عالمك السينمائي في مكان واحد</small></div></div><button type="button" class="scv2-search-toggle" id="scv2SearchToggle" aria-label="بحث">⌕</button></header>
+    <div class="scv2-searchbar" id="scv2Searchbar"><input id="scv2SearchInput" type="search" placeholder="ابحث عن فيلم أو مسلسل أو ممثل…"><button id="scv2SearchBtn" type="button">بحث</button></div>
+    <div class="scv2-tabs" role="tablist" aria-label="أقسام السينما"><button type="button" class="active" data-scv2-tab="home">الرئيسية</button><button type="button" data-scv2-tab="movies">أفلام</button><button type="button" data-scv2-tab="series">مسلسلات</button><button type="button" data-scv2-tab="anime">أنمي</button><button type="button" data-scv2-tab="documentary">وثائقي</button><button type="button" data-scv2-tab="favorites">مفضلتي</button></div>
+    <section class="scv2-hero" id="scv2Hero"><div class="scv2-hero-copy"><span class="scv2-eyebrow">اختيارات سينما شرف</span><h1>ليلتك… <em>تستحق فيلماً عظيماً</em></h1><p>اكتشف عالماً واسعاً من الأفلام والمسلسلات، وتعرّف على قصصها وأبطالها.</p><button type="button" id="scv2HeroExplore">اكتشف المكتبة <b>←</b></button></div><div class="scv2-hero-art" aria-hidden="true"><div class="scv2-orbit"></div><div class="scv2-reel">🎞</div><span>SHARAF ORIGINAL EXPERIENCE</span></div></section>
+    <div class="scv2-status" id="scv2Status" role="status">جارٍ تحميل مكتبة الأفلام…</div>
+    <main id="scv2HomeView">
+      <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>اختيرت لك</small><h2>الأكثر رواجاً</h2></div><button type="button" data-scv2-tab="movies">عرض الكل ←</button></div><div class="scv2-poster-row" id="scv2Trending"></div></section>
+      <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>حكايات من منطقتنا</small><h2>السينما العربية</h2></div><button type="button" data-scv2-tab="movies">عرض الكل ←</button></div><div class="scv2-poster-row" id="scv2Arabic"></div></section>
+      <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>من حول العالم</small><h2>أفلام عالمية</h2></div><button type="button" data-scv2-tab="movies">عرض الكل ←</button></div><div class="scv2-poster-row" id="scv2World"></div></section>
+      <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>عوالم مرسومة</small><h2>الأنمي والرسوم المتحركة</h2></div><button type="button" data-scv2-tab="anime">عرض الكل ←</button></div><div class="scv2-poster-row" id="scv2Anime"></div></section>
+      <section class="scv2-row-section"><div class="scv2-row-heading"><div><small>تابع من حيث توقفت</small><h2>أكمل المشاهدة</h2></div></div><div class="scv2-poster-row" id="scv2Continue"></div></section>
+    </main>
+    <section id="scv2ListingView" hidden><div class="scv2-listing-head"><div><small id="scv2ListingEyebrow">مكتبة سينما شرف</small><h2 id="scv2ListingTitle">الأفلام</h2></div><select id="scv2Sort"><option value="popular">الأكثر رواجاً</option><option value="newest">الأحدث</option><option value="oldest">الأقدم</option></select></div><div class="scv2-poster-grid" id="scv2ListingGrid"></div></section>
+    <section id="scv2DetailView" hidden><button type="button" class="scv2-back" id="scv2Back">← العودة للمكتبة</button><div id="scv2Details"></div></section>
+    <section class="scv2-player-panel" id="scv2PlayerPanel" hidden><div class="scv2-player-heading"><div><small>مشاهدة داخل المنصة</small><h2 id="scv2PlayerTitle">مشغّل سينما شرف</h2></div><button type="button" id="scv2ClosePlayer" aria-label="إغلاق المشغل">✕</button></div><video id="scv2Video" controls playsinline preload="metadata"></video><p id="scv2PlayerStatus">اختر مصدراً مرخصاً للمشاهدة.</p><div class="scv2-player-tools"><label>الترجمة <select id="scv2Subtitle"><option value="">بدون ترجمة</option></select></label><button type="button" id="scv2Fullscreen">ملء الشاشة</button></div></section>
+    <section id="scv2SearchView" hidden><div class="scv2-listing-head"><div><small>نتائج البحث</small><h2 id="scv2SearchTitle">نتائج البحث</h2></div></div><div class="scv2-poster-grid" id="scv2SearchResults"></div></section>
+    <footer class="scv2-footer"><span>SHARAF CINEMA</span><small>معلومات الأعمال من فهارس عامة. المشاهدة متاحة فقط عند توفر مصدر مصرح به.</small></footer>
   </div>
-  <div class="card cinema-discovery-card">
-    <div class="cinema-discovery-heading"><div><span class="cinema-section-eyebrow">مكتبة سينما شرف</span><h3>اكتشف عالم الأفلام</h3></div><span class="cinema-live-dot">بحث واكتشاف</span></div>
-    <div class="cinema-types" role="group" aria-label="نوع البحث">
-      <button type="button" class="active" data-cinema-type="movie">🎬 الأفلام</button>
-      <button type="button" data-cinema-type="favorites">⭐ المفضلة</button>
-      <button type="button" data-cinema-type="person">🎭 الممثلون</button>
-    </div>
-    <div class="cinema-search-row"><input id="cinemaSearch" type="search" placeholder="ابحث باسم الفيلم أو المخرج…" aria-label="ابحث عن فيلم"><button type="button" id="cinemaSearchBtn">بحث</button></div>
-    <div class="cinema-filter-row">
-      <label>السنة <select id="cinemaYear"><option value="">كل السنوات</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option><option value="1979">1979</option><option value="1978">1978</option><option value="1977">1977</option><option value="1976">1976</option><option value="1975">1975</option><option value="1974">1974</option><option value="1973">1973</option><option value="1972">1972</option><option value="1971">1971</option><option value="1970">1970</option><option value="1969">1969</option><option value="1968">1968</option><option value="1967">1967</option><option value="1966">1966</option><option value="1965">1965</option><option value="1964">1964</option><option value="1963">1963</option><option value="1962">1962</option><option value="1961">1961</option><option value="1960">1960</option><option value="1959">1959</option><option value="1958">1958</option><option value="1957">1957</option><option value="1956">1956</option><option value="1955">1955</option><option value="1954">1954</option><option value="1953">1953</option><option value="1952">1952</option><option value="1951">1951</option><option value="1950">1950</option><option value="1949">1949</option><option value="1948">1948</option><option value="1947">1947</option><option value="1946">1946</option><option value="1945">1945</option><option value="1944">1944</option><option value="1943">1943</option><option value="1942">1942</option><option value="1941">1941</option><option value="1940">1940</option><option value="1939">1939</option><option value="1938">1938</option><option value="1937">1937</option><option value="1936">1936</option><option value="1935">1935</option><option value="1934">1934</option><option value="1933">1933</option><option value="1932">1932</option><option value="1931">1931</option><option value="1930">1930</option><option value="1929">1929</option><option value="1928">1928</option><option value="1927">1927</option><option value="1926">1926</option><option value="1925">1925</option><option value="1924">1924</option><option value="1923">1923</option><option value="1922">1922</option><option value="1921">1921</option><option value="1920">1920</option><option value="1919">1919</option><option value="1918">1918</option><option value="1917">1917</option><option value="1916">1916</option><option value="1915">1915</option><option value="1914">1914</option><option value="1913">1913</option><option value="1912">1912</option><option value="1911">1911</option><option value="1910">1910</option><option value="1909">1909</option><option value="1908">1908</option><option value="1907">1907</option><option value="1906">1906</option><option value="1905">1905</option><option value="1904">1904</option><option value="1903">1903</option><option value="1902">1902</option><option value="1901">1901</option><option value="1900">1900</option></select></label>
-      <label>التصنيف <select id="cinemaGenre"><option value="">كل التصنيفات</option><option value="action">أكشن</option><option value="drama">دراما</option><option value="comedy">كوميديا</option><option value="animation">رسوم متحركة</option><option value="science fiction">خيال علمي</option><option value="documentary">وثائقي</option></select></label>
-    </div>
-    <p id="cinemaStatus" class="hint" aria-live="polite">جارٍ تجهيز مكتبة الأفلام…</p>
-    <div id="cinemaResults" class="cinema-grid" aria-live="polite"></div>
-  </div>
-  <div id="cinemaContinue" class="cinema-continue" hidden><div class="cinema-continue-copy"><span>متابعة المشاهدة</span><strong id="cinemaContinueTitle">—</strong><small id="cinemaContinueMeta"></small></div><div class="cinema-continue-actions"><button type="button" id="cinemaContinuePlay">متابعة</button><button type="button" id="cinemaContinueClear" class="secondary">إخفاء</button></div></div>
-  <section class="cinema-player card">
-    <h3>مشغّل سينما شرف</h3>
-    <div class="cinema-video-wrap"><video id="cinemaVideo" controls playsinline preload="metadata"></video></div>
-    <p id="cinemaPlayerStatus" class="hint" aria-live="polite">اختر فيلماً يتوفر له مصدر تشغيل مرخّص، أو أدخل رابط فيديو مباشر تملكه.</p>
-    <div class="cinema-player-actions">
-      <label>رابط فيديو مباشر <input id="cinemaVideoUrl" type="url" inputmode="url" placeholder="https://…"></label>
-      <button type="button" id="cinemaPlayUrl">تشغيل الرابط</button>
-      <button type="button" id="cinemaFullscreen" class="secondary">ملء الشاشة</button>
-      <button type="button" id="cinemaForgetProgress" class="secondary">مسح موضع الاستكمال</button>
-    </div>
-    <div class="cinema-player-settings">
-      <label>ملف فيديو من الجهاز <input id="cinemaLocalVideo" type="file" accept="video/*"></label>
-      <label>ترجمة عربية <input id="cinemaSubtitleFile" type="file" accept=".srt,.vtt,.ass,.ssa"></label>
-      <label>ترجمة إنجليزية <input id="cinemaSubtitleEnglishFile" type="file" accept=".srt,.vtt,.ass,.ssa"></label>
-      <label>اختيار الترجمة <select id="cinemaSubtitleSelect"><option value="">بدون ترجمة</option></select></label>
-      <label>الجودة <select id="cinemaQualitySelect"><option value="auto">تلقائية</option></select></label>
-      <p id="cinemaQualityHint" class="hint"></p>
-      <div id="cinemaFileQualityWrap" hidden><label>جودة الملف <select id="cinemaFileQualitySelect"></select></label></div>
-      <div id="cinemaRemoteSubtitleWrap" hidden><label>ترجمة خارجية <select id="cinemaRemoteSubtitleSelect"></select></label></div>
-    </div>
-  </section>
-  <section id="cinemaOpenLibrary" class="cinema-open-library card">
-    <h3 class="cinema-open-library-title">مكتبة الأفلام المتاحة للمشاهدة قانونياً</h3>
-    <p class="hint">ابحث في الأرشيف المفتوح عن أفلام مرخّصة أو ضمن الملكية العامة. لا تعرض سينما شرف روابط محمية أو تتجاوز الاشتراكات وحقوق النشر.</p>
-    <div class="cinema-search-row"><input id="cinemaOpenSearch" type="search" placeholder="ابحث عن فيلم متاح قانونياً…"><button type="button" id="cinemaOpenSearchBtn">بحث في المكتبة</button><button type="button" id="cinemaTestPlayback" class="secondary">اختبار المشغّل</button></div>
-    <p id="cinemaOpenStatus" class="hint" aria-live="polite">يمكنك البحث في مصادر الأفلام المفتوحة.</p>
-    <div id="cinemaOpenResults"></div>
-  </section>
-  <div id="cinemaDetails" class="cinema-details" hidden></div>
 </section>
-
 <section id="television" class="panel" aria-label="تلفزيون شرف"><div id="sharafTelevisionMount"></div></section>
 </main>
 <footer style="text-align:center;line-height:1.9">منصة شرف — نافذتك إلى العالم<br>جميع الحقوق محفوظة © <span id="copyrightYear"></span><br>تصميم وإنشاء: عبد الرحمن شرف<br>صُنع بعناية لخدمة المستخدمين</footer>
@@ -6261,6 +6220,8 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
  };
 })();
 </script>
+<link rel="stylesheet" href="./sharaf-cinema-v2.css?v=1">
+<script src="./sharaf-cinema-v2.js?v=1" defer></script>
 </body>
 </html>
 
