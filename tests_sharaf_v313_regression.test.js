@@ -216,6 +216,8 @@ assert.ok(cinemaSource.includes("if(tab==='home'){setView('home',false);return}"
 assert.ok(cinemaSource.includes("Promise.resolve(show('home')).catch(()=>{})") && cinemaSource.includes('return true;'), 'Cinema root back returns to the platform home without calling history.back or exitApp');
 assert.ok(cinemaSource.includes("configurePlaybackOptions(item,variants,subtitles,src)") && cinemaSource.includes("quality.onchange"), 'Cinema player configures and switches available playback qualities');
 assert.ok(cinemaSource.includes("genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation']") && cinemaSource.includes("catalog('movie',0,'',g)"), 'Cinema fetches separate movie catalogs by genre');
+assert.ok(cinemaSource.includes("/^\\\\d{4}$/.test(q)?await catalog('movie',0,'',q,'year')"), 'Cinema supports year-based movie catalog searches');
+assert.ok(!html.includes('data-scv2-tab="series"') && html.includes('ابحث عن فيلم أو ممثل أو سنة الإنتاج'), 'Cinema user interface is dedicated to films, not television series');
 assert.ok(cinemaSource.includes("tab.startsWith('genre:')") && cinemaSource.includes("state.listingGenre?(state.collections[state.listingGenre]||[])"), 'Cinema genre shelves open full listings with independent pagination');
 assert.ok(cinemaSource.includes("subtitle.onchange") && cinemaSource.includes("WEBVTT"), 'Cinema player supports subtitle selection including SRT-to-WebVTT conversion');
 assert.ok(html.includes('id="scv2Quality"') && html.includes('id="scv2Subtitle"'), 'Cinema player exposes quality and subtitle selectors');
