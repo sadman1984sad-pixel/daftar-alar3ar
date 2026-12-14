@@ -88,7 +88,7 @@ jobs:
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
           if (!html.includes('sharaf-awalim-timeline-v1.js?v=1')) throw new Error('Sharaf time-travel timeline controls are not linked');
           if (!html.includes('sharaf-reference-content-v375.js?v=375') || !referenceContent.includes("getElementById('religionKnowledgeLibrary')")) throw new Error('Knowledge reference content v375 is not loaded as an external script');
-          if (!sw.includes('sharaf-platform-v407-1')) throw new Error('Service worker cache is not v404');
+          if (!sw.includes('sharaf-platform-v408-cinema-v2')) throw new Error('Service worker cache is not v408 Cinema V2');
           const cinemaRequired = ['cinema','cinemaSearch','cinemaSearchBtn','cinemaYear','cinemaGenre','cinemaStatus','cinemaResults','cinemaVideo','cinemaOpenSearch','cinemaOpenSearchBtn','cinemaOpenStatus','cinemaOpenResults'];
           for (const id of cinemaRequired) {
             if (!html.includes('id="'+id+'"')) throw new Error('Sharaf Cinema mount is missing #'+id);
