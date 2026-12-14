@@ -30,14 +30,14 @@ function arrange(){
  const playerTools=player.querySelector('.stv2-player-tools'),playerActions=playerTools?.querySelector('.stv2-player-actions'),playerStatus=playerTools?.querySelector('#stv2-player-status');
  if(playerTools&&playerActions){const details=document.createElement('details');details.className='stv391-player-settings';const summary=document.createElement('summary');summary.textContent='إعدادات المشغّل';details.append(summary,playerActions);playerTools.replaceChildren(...(playerStatus?[playerStatus]:[]),details)}
  const brand=document.createElement('div');brand.className='stv391-brandline';brand.textContent='SHARAF TV  ·  قنواتك بين يديك';
- app.replaceChildren(header,player,tools);
+ app.replaceChildren(header,tools);
  if(filterRow)app.append(filterRow);
  if(groupChips)app.append(groupChips);
  if(sourcePanel)app.append(sourcePanel);
  if(status)app.append(status);
  if(tabs)app.append(tabs);
  if(countryToggle)countryToggle.hidden=true;
- directory.append(sat,area);app.append(directory);
+ directory.append(player,sat,area);app.append(directory);
  if(manage)app.append(manage);
  if(sourceBox)app.append(sourceBox);
  if(footer)app.append(footer);
