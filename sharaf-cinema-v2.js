@@ -29,23 +29,35 @@ async function catalog(type,skip=0,search='',genre='',catalogId='top'){
  const res=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('catalog '+res.status);
  const data=await res.json();return (data.metas||[]).map(x=>({...x,type}));
 }
+function applyHomeCatalog(m,collections,fromCache=false){
+ state.movies=Array.isArray(m)?m:[];state.collections=collections&&typeof collections==='object'?collections:{};
+ const genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation'];
+ state.offsets['movie:top']=state.movies.length;state.hasMore['movie:top']=state.movies.length>0;
+ genres.forEach(g=>{state.collections[g]=Array.isArray(state.collections[g])?state.collections[g]:[];const k='movie:'+g;state.offsets[k]=state.collections[g].length;state.hasMore[k]=state.collections[g].length>0});
+ const all=state.movies.concat(...genres.map(g=>state.collections[g]));
+ if(!all.length)return false;
+ fillRow('scv2Trending',state.movies.slice(0,18));
+ const arabicCountries=/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia|algeria|uae|united arab|kuwait|qatar|bahrain|oman|palestine|yemen|libya/i;
+ fillRow('scv2Arabic',state.movies.filter(x=>/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||''))).slice(0,18));
+ fillRow('scv2World',state.movies.filter(x=>!(/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||'')))).slice(0,18));
+ fillRow('scv2Anime',state.collections.Animation.slice(0,18));
+ genres.forEach(g=>fillRow('scv2Genre'+g.replace(/[^A-Za-z]/g,''),state.collections[g].slice(0,18)));
+ const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);fillRow('scv2Continue',history.filter(Boolean));
+ status((fromCache?'عُرضت المكتبة المحفوظة على هذا الجهاز. ':'تم تحديث المكتبة: ')+state.movies.length+' فيلماً في الواجهة الرئيسية. بيانات الفهرس لا تعني أن التشغيل متاح لكل عنوان.');return true;
+}
 async function loadHome(){
- status('جارٍ تحميل مكتبة الأفلام وتصنيفاتها…');
+ const KEY='sharafCinemaV2CatalogCache';let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
+ const cachedReady=cached&&applyHomeCatalog(cached.movies,cached.collections,true);
+ status(cachedReady?'عُرضت المكتبة المحفوظة؛ جارٍ تحديثها…':'جارٍ تحميل مكتبة الأفلام وتصنيفاتها…');
  const genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation'];
  try{
   const results=await Promise.allSettled([catalog('movie',0),...genres.map(g=>catalog('movie',0,'',g))]);
-  const m=results[0].status==='fulfilled'?results[0].value:[];state.movies=m;state.collections=Object.fromEntries(genres.map((g,i)=>[g,results[i+1].status==='fulfilled'?results[i+1].value:[]]));state.offsets['movie:top']=m.length;state.hasMore['movie:top']=m.length>0;genres.forEach(g=>{const k='movie:'+g;state.offsets[k]=state.collections[g].length;state.hasMore[k]=state.collections[g].length>0});
-  if(!m.length&&!genres.some(g=>state.collections[g].length))throw Error('catalog unavailable');
-  fillRow('scv2Trending',m.slice(0,18));
-  const arabicCountries=/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia|algeria|uae|united arab|kuwait|qatar|bahrain|oman|palestine|yemen|libya/i;
-  fillRow('scv2Arabic',m.filter(x=>/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||''))).slice(0,18));
-  fillRow('scv2World',m.filter(x=>!(/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||'')))).slice(0,18));
-  fillRow('scv2Anime',state.collections.Animation.slice(0,18));
-  genres.forEach(g=>fillRow('scv2Genre'+g.replace(/[^A-Za-z]/g,''),state.collections[g].slice(0,18)));
-  const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);
-  fillRow('scv2Continue',history.filter(Boolean));
-  status('تم تحميل '+m.length+' فيلماً في الواجهة الرئيسية، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');loadArchiveShelf(true);
- }catch(e){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));loadArchiveShelf(true);}
+  const m=results[0].status==='fulfilled'?results[0].value:[];const collections=Object.fromEntries(genres.map((g,i)=>[g,results[i+1].status==='fulfilled'?results[i+1].value:[]]));
+  if(!m.length&&!genres.some(g=>collections[g].length)){if(!cachedReady)throw Error('catalog unavailable');status('تعذر تحديث الفهرس الآن؛ نعرض النسخة المحفوظة على جهازك.');loadArchiveShelf(true);return;}
+  if(!m.length&&cachedReady){for(const g of genres)if(!collections[g].length)collections[g]=state.collections[g]||[];}
+  if(applyHomeCatalog(m.length?m:state.movies,collections,cachedReady&&!m.length)){try{localStorage.setItem(KEY,JSON.stringify({movies:state.movies,collections:state.collections,savedAt:Date.now()}))}catch{}}
+  loadArchiveShelf(true);
+ }catch(e){status(cachedReady?'تعذر الاتصال بالفهرس؛ بقيت المكتبة المحفوظة ظاهرة ويمكنك تصفحها.':'تعذر تحميل الفهرس. أعد المحاولة عند توفر الإنترنت؛ لم يتم إخفاء بقية المنصة.');if(!cachedReady){fillRow('scv2Trending',[]);fillRow('scv2Arabic',[]);fillRow('scv2World',[]);fillRow('scv2Anime',[]);}loadArchiveShelf(true);}
 }
 function setView(which,remember=true){
  if(remember&&state.view!==which)state.viewStack.push({view:state.view,tab:state.active});
