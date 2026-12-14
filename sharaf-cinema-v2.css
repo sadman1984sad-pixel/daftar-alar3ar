@@ -108,3 +108,11 @@
  #cinema .scv2-player-panel{padding:10px}
  #cinema .scv2-player-placeholder{min-height:175px}
 }
+
+/* Cinema correction: keep the embedded player immediately visible and prevent the fixed app navigation from covering the library. */
+#cinema.sharaf-cinema-v2{overflow:visible!important}
+#cinema .scv2-shell{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+#cinema .scv2-player-panel{scroll-margin-bottom:120px}
+#cinema .scv2-player-placeholder{min-height:190px}
+#cinema .scv2-detail-hero{margin-top:12px}
+@media(max-width:600px){#cinema .scv2-shell{padding-bottom:calc(148px + env(safe-area-inset-bottom))}#cinema .scv2-player-panel{margin-top:10px}}
