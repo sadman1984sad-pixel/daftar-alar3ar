@@ -384,7 +384,7 @@ assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV
 assert.ok(cinemaV2Source.includes('بطاقة فيلم') && cinemaV2Source.includes('ليست روابط تشغيل'), 'Cinema V2 labels catalog records as metadata, not playable films');
 assert.ok(cinemaV2Source.includes('function restorePreviousView()') && cinemaV2Source.includes('function backWithinCinema()') && cinemaV2Source.includes('async function loadMore()'), 'Cinema V2 restores the previous internal library view instead of leaving the app');
 assert.ok(cinemaV2Source.includes("nativeApp.addListener('backButton'") && cinemaV2Source.includes("$('scv2PlayerLibrary').addEventListener"), 'Cinema V2 handles Android back and exposes a direct player-to-library action');
-assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=2'), 'Cinema V2 player navigation and matching script cache key are deployed');
+assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=3'), 'Cinema V2 player navigation and matching script cache key are deployed');
 
 console.log('Sharaf Cinema V2 native playback bridge regression checks passed.');
 
