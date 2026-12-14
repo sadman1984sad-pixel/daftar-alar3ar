@@ -443,7 +443,7 @@ console.log('Sharaf Cinema V2 open-film archive shelf regressions passed.');
 
 // Offline pricing and optional reverse wholesale calculation.
 assert.ok(html.includes('id="reverseWholesaleMode"') && html.includes('id="sellSypPreview"'), 'Prices exposes the optional reverse wholesale input');
-assert.ok(html.includes('wholesaleFromRetail:reverse') && html.includes('retailInput*(1-margin/100)'), 'Prices subtracts the configured percentage directly from the retail price');
+assert.ok(html.includes('wholesaleFromRetail:reverse') && html.includes('retailInput/(1+margin/100)'), 'Prices reverse entry uses the inverse of the forward cost-plus-profit calculation');
 assert.ok(html.includes('const reversePurchaseSyp=reverse&&retailInput>0?retailInput/(1+margin/100):0') && html.includes('purchaseBaseSyp=reversePurchaseSyp>0?reversePurchaseSyp:invoiceSyp'), 'Prices derives purchase cost by dividing retail price by one plus the profit rate, matching forward entry');
 assert.ok(html.includes("purchaseBaseSource:reversePurchaseSyp>0?'reverse-retail'") && html.includes("p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''"), 'Prices saves and labels reverse-calculated purchase cost');
 assert.ok(html.includes('سعر الشراء والجملة') && html.includes('currentCost=reversePurchaseSyp>0?reversePurchaseSyp'), 'Prices previews the reverse-calculated purchase cost and its current value');
