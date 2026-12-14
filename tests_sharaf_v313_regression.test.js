@@ -374,6 +374,21 @@ assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && se
 assert.ok(sectionIds.length > 30, 'all platform section panels are present in the document');
 console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel discovery and nested-tab event isolation.');
 
+// Cinema v397: the restored Cinema panel, its isolated visual layer and first-open catalogue bootstrap.
+const cinemaCssV397 = fs.readFileSync(path.join(root, 'sharaf-cinema-oscar-v397.css'), 'utf8');
+const cinemaRuntimeV397 = fs.readFileSync(path.join(root, 'sharaf-cinema-oscar-v397.js'), 'utf8');
+const cinemaPanelsV397 = [...html.matchAll(/<section id="cinema" class="panel"/g)];
+assert.equal(cinemaPanelsV397.length, 1, 'exactly one Cinema panel is present');
+assert.ok(html.includes('data-tab="cinema"') && html.includes('sharaf-cinema-oscar-v397.css?v=397') && html.includes('sharaf-cinema-oscar-v397.js?v=397'), 'Cinema has navigation entries and its scoped assets are linked');
+assert.ok(html.includes('id="cinemaSearch"') && html.includes('id="cinemaResults"') && html.includes('id="cinemaVideo"') && html.includes('id="cinemaPlayerStatus"'), 'Cinema search, catalogue and player controls are mounted');
+assert.ok(cinemaRuntimeV397.includes('MutationObserver') && cinemaRuntimeV397.includes('cinemaLoadFeatured'), 'Cinema catalogue loads when its panel is first opened');
+assert.ok(cinemaCssV397.includes('#cinema.panel') && !cinemaCssV397.includes('#television'), 'Cinema visual overrides are scoped away from Sharaf TV');
+assert.ok(serviceWorker.includes('./sharaf-cinema-oscar-v397.css?v=397') && serviceWorker.includes('./sharaf-cinema-oscar-v397.js?v=397'), 'Cinema styles and bootstrap are precached');
+const allIdsV397 = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+assert.equal(allIdsV397.length, new Set(allIdsV397).size, 'Cinema restoration does not introduce duplicate DOM IDs');
+console.log('Sharaf Cinema v397 panel, scoped styling and lazy catalogue regressions passed.');
+
+
 // v403: the dashboard's ID+class display rule must not keep it visible over another section.
 assert.ok(html.includes('#home.sharaf-dashboard{display:block}'), 'legacy dashboard display rule is present and accounted for');
 assert.ok(html.includes('main>.panel#home:not(.active),main>.panel#home[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}'), 'inactive home dashboard is hidden with stronger ID specificity');
