@@ -210,7 +210,7 @@ assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no
 assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
 const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
 assert.ok(cinemaSource.includes("if(state.view!=='home'||state.viewStack.length){restorePreviousView();return true}"), 'Cinema back navigation consumes the event and returns to the library instead of leaving the platform');
-assert.ok(html.includes('sharaf-cinema-v2.js?v=8') && serviceWorker.includes('sharaf-cinema-v2.js?v=8') && html.includes('sharaf-cinema-v2.css?v=3') && serviceWorker.includes('sharaf-cinema-v2.css?v=3'), 'Cinema navigation and player changes use a refreshed offline asset cache key');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=9') && serviceWorker.includes('sharaf-cinema-v2.js?v=9') && html.includes('sharaf-cinema-v2.css?v=3') && serviceWorker.includes('sharaf-cinema-v2.css?v=3'), 'Cinema navigation and player changes use a refreshed offline asset cache key');
 assert.ok(cinemaSource.includes("if(tab==='home'){setView('home',false);return}") && cinemaSource.includes("renderListing(items);setView('listing',false);"), 'Cinema tab changes reset internal history rather than retaining stale views');
 assert.ok(cinemaSource.includes("Promise.resolve(show('home')).catch(()=>{})") && cinemaSource.includes('return true;'), 'Cinema root back returns to the platform home without calling history.back or exitApp');
 assert.ok(cinemaSource.includes("configurePlaybackOptions(item,variants,subtitles,src)") && cinemaSource.includes("quality.onchange"), 'Cinema player configures and switches available playback qualities');
@@ -401,7 +401,7 @@ assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV
 assert.ok(cinemaV2Source.includes('معلومات العمل وصوره لا تعني توفر رابط مشاهدة') && cinemaV2Source.includes('findLicensed'), 'Cinema V2 labels catalog records as metadata, not playable films');
 assert.ok(cinemaV2Source.includes('function restorePreviousView()') && cinemaV2Source.includes('function backWithinCinema()') && cinemaV2Source.includes('async function loadMore()'), 'Cinema V2 restores the previous internal library view instead of leaving the app');
 assert.ok(cinemaV2Source.includes("nativeApp.addListener('backButton'") && cinemaV2Source.includes("$('scv2PlayerLibrary').addEventListener"), 'Cinema V2 handles Android back and exposes a direct player-to-library action');
-assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=8'), 'Cinema V2 player navigation and matching script cache key are deployed');
+assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=9'), 'Cinema V2 player navigation and matching script cache key are deployed');
 
 console.log('Sharaf Cinema V2 native playback bridge regression checks passed.');
 

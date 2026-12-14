@@ -49,7 +49,7 @@ async function loadHome(){
   genres.forEach(g=>fillRow('scv2Genre'+g.replace(/[^A-Za-z]/g,''),state.collections[g].slice(0,24)));
   const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);
   fillRow('scv2Continue',history.filter(Boolean));
-  saveCatalogSnapshot();status('تم تحميل '+state.movies.length+' فيلماً من المكتبة العامة والتصنيفات، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');loadArchiveShelf(true);
+  saveCatalogSnapshot();status('تم تحميل '+state.movies.length+' سجلاً تعريفياً للأفلام من الفهرس العام والتصنيفات. هذه ليست أفلاماً قابلة للمشاهدة تلقائياً؛ التشغيل يتطلب ملف فيديو مستقلاً ومصرحاً به.');loadArchiveShelf(true);
  }catch(e){if(!restoreCatalogSnapshot()){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));}loadArchiveShelf(true);}
 }
 function setView(which,remember=true){
@@ -128,7 +128,7 @@ async function showDetails(item){
 }
 function renderDetails(x){
  const root=$('scv2Details');root.replaceChildren();
- const playerPanel=$('scv2PlayerPanel'),video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder');playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true;video.poster=poster(x);video.load();placeholder.hidden=false;placeholder.textContent='اختر «تشغيل داخل سينما شرف» للتحقق من مصدر فيديو مرخّص لهذا الفيلم. بيانات الفيلم وصورته لا تعني توفر رابط مشاهدة.';$('scv2PlayerTitle').textContent=title(x);$('scv2PlayerStatus').textContent='المشغّل المدمج جاهز. سيظهر الفيديو هنا فقط بعد العثور على ملف مرخّص وقابل للتشغيل.';
+ const playerPanel=$('scv2PlayerPanel'),video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder');playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true;video.poster=poster(x);video.load();placeholder.hidden=false;placeholder.textContent='اختر «التحقق من توفر المشاهدة» للتحقق من مصدر فيديو مرخّص لهذا الفيلم. بيانات الفيلم وصورته لا تعني توفر رابط مشاهدة.';$('scv2PlayerTitle').textContent=title(x);$('scv2PlayerStatus').textContent='المشغّل المدمج جاهز. سيظهر الفيديو هنا فقط بعد العثور على ملف مرخّص وقابل للتشغيل.';
  const hero=el('div','scv2-detail-hero');const img=document.createElement('img');img.src=poster(x);img.alt=title(x);img.loading='lazy';hero.append(img);
  const copy=el('div');copy.append(el('div','scv2-eyebrow','تفاصيل العمل'),el('h2','',title(x)),el('div','scv2-detail-meta',[x.year,x.runtime,x.imdbRating?'★ '+x.imdbRating:''].filter(Boolean).join(' · ')),el('p','',x.description||'لا يتوفر وصف تفصيلي لهذا العمل في الفهرس حالياً.'));
  const actions=el('div','scv2-detail-actions');const fav=el('button','secondary',state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة');fav.onclick=()=>{toggleFav(x);fav.textContent=state.favorites.some(y=>y.imdb_id===x.imdb_id)?'♥ في المفضلة':'♡ أضف للمفضلة'};const watch=el('button','','تشغيل داخل سينما شرف');watch.onclick=()=>x.archiveIdentifier?findArchiveLicensed(x):findLicensed(x);actions.append(fav,watch);copy.append(actions);hero.append(copy);root.append(hero);

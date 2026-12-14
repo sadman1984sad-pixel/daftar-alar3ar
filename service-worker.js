@@ -3,7 +3,7 @@ const CACHE = "sharaf-platform-v421-cinema-inline-player";
 const CORE = [
   "./index.html",
   "./sharaf-cinema-v2.css?v=3",
-  "./sharaf-cinema-v2.js?v=8",
+  "./sharaf-cinema-v2.js?v=9",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-panel-isolation-v402.js?v=402",
   "./sharaf-tv-first-paint-v398.css?v=398",
