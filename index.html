@@ -2505,17 +2505,10 @@ main > section.panel.active:not([hidden]) {
   </section>
 
   <section id="cinema" class="panel">
-    <div class="cinema-hero card cinema-redesign-hero">
-      <div class="cinema-redesign-top"><span class="cinema-brand-mark">SHARAF <b>CINEMA</b></span><span class="cinema-top-tag">عالم من الحكايات</span></div>
-      <div class="cinema-redesign-feature"><div class="cinema-redesign-copy">
-        <span class="cinema-kicker">مرحباً بك في وجهتك السينمائية</span><h2>كل فيلم…<br><em>حكاية تستحق المشاهدة</em></h2>
-        <p class="cinema-hero-lead">اكتشف السينما العربية والعالمية، تصفّح مكتبتك، وشغّل الأعمال المتاحة قانونياً داخل مشغّل سينما شرف.</p>
-        <div class="cinema-hero-pills"><span>🎬 مكتبة أفلام</span><span>📺 مسلسلات</span><span>🌍 محتوى عالمي</span></div>
-        <button type="button" class="cinema-primary-jump" onclick="document.getElementById('cinemaSearch')?.focus();document.getElementById('cinemaSearch')?.scrollIntoView({behavior:'smooth',block:'center'});">⌕ ابدأ استكشاف الأفلام</button>
-      </div><div class="cinema-redesign-art" aria-hidden="true"><div class="cinema-film-orbit orbit-one"></div><div class="cinema-film-orbit orbit-two"></div><div class="cinema-film-reel">▶</div><span class="cinema-art-caption">YOUR PRIVATE<br>MOVIE SPACE</span></div></div>
-      <div class="cinema-redesign-categories" aria-label="تصفح حسب التصنيف"><span>تصفّح حسب النوع</span>
-        <button type="button" data-cinema-pick="">الكل</button><button type="button" data-cinema-pick="Action">أكشن</button><button type="button" data-cinema-pick="Drama">دراما</button><button type="button" data-cinema-pick="Comedy">كوميديا</button><button type="button" data-cinema-pick="Science-Fiction">خيال علمي</button><button type="button" data-cinema-pick="Documentary">وثائقي</button>
-      </div></div>
+    <div class="cinema-hero card cinema-redesign-hero cinema-oscar-brandbar">
+      <div class="cinema-redesign-top"><span class="cinema-brand-mark">شرف <b>سينما</b></span><span class="cinema-top-tag">متعة المشاهدة تبدأ هنا</span></div>
+      <div class="cinema-redesign-categories" aria-label="تصفح حسب النوع"><span>الأقسام</span><button type="button" data-cinema-pick="">الكل</button><button type="button" data-cinema-pick="Action">أكشن</button><button type="button" data-cinema-pick="Drama">دراما</button><button type="button" data-cinema-pick="Comedy">كوميديا</button><button type="button" data-cinema-pick="Science-Fiction">خيال علمي</button><button type="button" data-cinema-pick="Documentary">وثائقي</button></div>
+    </div>
     <div class="card cinema-discovery-card">
       <div class="cinema-discovery-heading"><div><span class="cinema-section-eyebrow">اختر ما يناسب مزاجك</span><h3>اكتشف مكتبة شرف</h3></div><span class="cinema-live-dot">مكتبة مفتوحة</span></div>
       <div class="section-tools cinema-types" id="cinemaTypeFilters"><button class="active" type="button" data-cinema-type="movie">الأفلام</button><button type="button" data-cinema-type="series">المسلسلات</button><button type="button" data-cinema-type="person">الممثلون والمخرجون</button><button type="button" data-cinema-type="favorites">مكتبتي المفضلة</button></div>
