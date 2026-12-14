@@ -27,6 +27,7 @@ jobs:
             sharaf-matches-compact-v366.js \
             sharaf-mobile-v373.js \
             sharaf-mobile-v374.js \
+            sharaf-panel-isolation-v401.js \
             sharaf-reference-content-v375.js \
             sharaf-section-loader-v250.js \
             sharaf-navigation-v400.js \
