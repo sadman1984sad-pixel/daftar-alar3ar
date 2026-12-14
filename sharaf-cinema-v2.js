@@ -23,9 +23,9 @@ function card(item){
 }
 function fillRow(id,items){const node=$(id);node.replaceChildren();items.slice(0,24).forEach(x=>node.append(card(x)));if(!items.length)node.append(el('p','scv2-empty','لا توجد نتائج متاحة حالياً.'))}
 function posterFallback(item){return item}
-async function catalog(type,skip=0,search='',genre=''){
+async function catalog(type,skip=0,search='',genre='',catalogId='top'){
  const parts=[];if(genre)parts.push('genre='+encodeURIComponent(genre));if(search)parts.push('search='+encodeURIComponent(search));if(skip>0)parts.push('skip='+skip);
- const url=API+'/catalog/'+type+'/top'+(parts.length?'/'+parts.join('/'):'')+'.json';
+ const url=API+'/catalog/'+type+'/'+catalogId+(parts.length?'/'+parts.join('/'):'')+'.json';
  const res=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('catalog '+res.status);
  const data=await res.json();return (data.metas||[]).map(x=>({...x,type}));
 }
@@ -195,7 +195,7 @@ function playInWebView(item,src,label,variants=[],subtitles=[]){
 async function search(){
  const q=$('scv2SearchInput').value.trim();if(!q)return;
  $('scv2SearchTitle').textContent='نتائج البحث عن: '+q;setView('search');$('scv2SearchResults').replaceChildren(el('p','scv2-status','جارٍ البحث…'));
- try{const [m,s]=await Promise.all([catalog('movie',0,q),catalog('series',0,q)]);const items=[...m,...s];$('scv2SearchResults').replaceChildren();items.forEach(x=>$('scv2SearchResults').append(card(x)));if(!items.length)$('scv2SearchResults').append(el('p','scv2-empty','لا توجد نتائج مطابقة.'));}
+ try{const items=/^\\d{4}$/.test(q)?await catalog('movie',0,'',q,'year'):await catalog('movie',0,q);$('scv2SearchResults').replaceChildren();items.forEach(x=>$('scv2SearchResults').append(card(x)));if(!items.length)$('scv2SearchResults').append(el('p','scv2-empty','لا توجد أفلام مطابقة.'));}
  catch{$('scv2SearchResults').replaceChildren(el('p','scv2-empty','تعذر تنفيذ البحث حالياً.'))}
 }
 $('scv2SearchToggle').addEventListener('click',()=>$('scv2Searchbar').classList.toggle('open'));
