@@ -396,11 +396,11 @@ assert.ok(cinemaV2Source.includes('window.Capacitor?.Plugins?.SharafCinemaNative
 assert.ok(cinemaV2Source.includes('function playInWebView(item,src,label,variants=[],subtitles=[])') && cinemaV2Source.includes('configurePlaybackOptions(item,variants,subtitles,src)') && cinemaV2Source.includes('JSON.stringify(variants)') && cinemaV2Source.includes('JSON.stringify(subtitles)'), 'Cinema V2 retains web fallback and passes available quality/subtitle tracks to native playback');
 assert.ok(cinemaNativePlugin.includes('new ExoPlayer.Builder(this)') && cinemaNativePlugin.includes('setSubtitleConfigurations') && cinemaNativePlugin.includes('showQualityPicker'), 'native Cinema player uses Media3 with subtitle and quality selection support');
 assert.ok(cinemaV2Source.includes('viewStack') && cinemaV2Source.includes('setView(previous.view,false)'), 'Cinema V2 maintains an internal back stack between library, search, details and player');
-assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV2Source.includes('panel.hidden=true;const notice'), 'Cinema V2 requires a matching licensed title and does not expose an empty player while resolving');
+assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV2Source.includes('const panel=$(\'scv2PlayerPanel\');panel.hidden=false;const notice'), 'Cinema V2 requires a matching licensed title and does not expose an empty player while resolving');
 assert.ok(cinemaV2Source.includes('معلومات العمل وصوره لا تعني توفر رابط مشاهدة') && cinemaV2Source.includes('findLicensed'), 'Cinema V2 labels catalog records as metadata, not playable films');
 assert.ok(cinemaV2Source.includes('function restorePreviousView()') && cinemaV2Source.includes('function backWithinCinema()') && cinemaV2Source.includes('async function loadMore()'), 'Cinema V2 restores the previous internal library view instead of leaving the app');
 assert.ok(cinemaV2Source.includes("nativeApp.addListener('backButton'") && cinemaV2Source.includes("$('scv2PlayerLibrary').addEventListener"), 'Cinema V2 handles Android back and exposes a direct player-to-library action');
-assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=6'), 'Cinema V2 player navigation and matching script cache key are deployed');
+assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=7'), 'Cinema V2 player navigation and matching script cache key are deployed');
 
 console.log('Sharaf Cinema V2 native playback bridge regression checks passed.');
 
