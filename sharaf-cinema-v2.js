@@ -33,8 +33,9 @@ async function loadHome(){
  status('جارٍ تحميل مكتبة الأفلام وتصنيفاتها…');
  const genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation'];
  try{
-  const results=await Promise.all([catalog('movie',0),...genres.map(g=>catalog('movie',0,'',g))]);
-  const m=results[0];state.movies=m;state.collections=Object.fromEntries(genres.map((g,i)=>[g,results[i+1]]));
+  const results=await Promise.allSettled([catalog('movie',0),...genres.map(g=>catalog('movie',0,'',g))]);
+  const m=results[0].status==='fulfilled'?results[0].value:[];state.movies=m;state.collections=Object.fromEntries(genres.map((g,i)=>[g,results[i+1].status==='fulfilled'?results[i+1].value:[]]));
+  if(!m.length&&!genres.some(g=>state.collections[g].length))throw Error('catalog unavailable');
   fillRow('scv2Trending',m.slice(0,18));
   const arabicCountries=/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia|algeria|uae|united arab|kuwait|qatar|bahrain|oman|palestine|yemen|libya/i;
   fillRow('scv2Arabic',m.filter(x=>/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||''))).slice(0,18));
