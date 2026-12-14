@@ -116,3 +116,13 @@
 #cinema .scv2-player-placeholder{min-height:190px}
 #cinema .scv2-detail-hero{margin-top:12px}
 @media(max-width:600px){#cinema .scv2-shell{padding-bottom:calc(148px + env(safe-area-inset-bottom))}#cinema .scv2-player-panel{margin-top:10px}}
+
+
+/* v2.1 mobile detail layout: isolate poster and copy so titles never overlay artwork. */
+#cinema .scv2-detail-hero{display:grid!important;grid-template-columns:145px minmax(0,1fr)!important;align-items:start!important;gap:18px!important;position:relative!important;overflow:hidden!important;}
+#cinema .scv2-detail-hero>img{display:block!important;position:static!important;inset:auto!important;float:none!important;width:100%!important;height:auto!important;max-height:300px!important;aspect-ratio:2/3!important;object-fit:cover!important;align-self:start!important;justify-self:stretch!important;z-index:0!important;}
+#cinema .scv2-detail-hero>div{display:block!important;position:relative!important;inset:auto!important;min-width:0!important;width:auto!important;max-width:100%!important;transform:none!important;z-index:1!important;overflow-wrap:anywhere!important;}
+#cinema .scv2-detail-hero h2{position:static!important;display:block!important;margin:4px 0 10px!important;transform:none!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.45!important;}
+#cinema .scv2-detail-hero p{position:static!important;display:block!important;transform:none!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.9!important;}
+@media(max-width:600px){#cinema .scv2-detail-hero{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:14px!important}#cinema .scv2-detail-hero>img{width:min(58%,190px)!important;max-height:280px!important;justify-self:center!important}#cinema .scv2-detail-hero>div{width:100%!important;text-align:start!important}#cinema .scv2-detail-hero h2{font-size:20px!important}}
+#cinema .scv2-player-placeholder{min-height:130px!important;aspect-ratio:16/9!important;max-height:42vh!important}
