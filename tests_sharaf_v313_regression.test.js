@@ -382,6 +382,10 @@ assert.ok(cinemaNativePlugin.includes('new ExoPlayer.Builder(this)') && cinemaNa
 assert.ok(cinemaV2Source.includes('viewStack') && cinemaV2Source.includes('setView(previous.view,false)'), 'Cinema V2 maintains an internal back stack between library, search, details and player');
 assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV2Source.includes('panel.hidden=true;const notice'), 'Cinema V2 requires a matching licensed title and does not expose an empty player while resolving');
 assert.ok(cinemaV2Source.includes('بطاقة فيلم') && cinemaV2Source.includes('ليست روابط تشغيل'), 'Cinema V2 labels catalog records as metadata, not playable films');
+assert.ok(cinemaV2Source.includes('function restorePreviousView()') && cinemaV2Source.includes('function backWithinCinema()'), 'Cinema V2 restores the previous internal library view instead of leaving the app');
+assert.ok(cinemaV2Source.includes("nativeApp.addListener('backButton'") && cinemaV2Source.includes("$('scv2PlayerLibrary').addEventListener"), 'Cinema V2 handles Android back and exposes a direct player-to-library action');
+assert.ok(html.includes('id="scv2PlayerLibrary"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=2'), 'Cinema V2 player navigation and matching script cache key are deployed');
+
 console.log('Sharaf Cinema V2 native playback bridge regression checks passed.');
 
 
