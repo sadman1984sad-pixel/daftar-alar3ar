@@ -443,7 +443,7 @@ console.log('Sharaf Cinema V2 open-film archive shelf regressions passed.');
 
 // Offline pricing and optional reverse wholesale calculation.
 assert.ok(html.includes('id="reverseWholesaleMode"') && html.includes('id="sellSypPreview"'), 'Prices exposes the optional reverse wholesale input');
-assert.ok(html.includes('wholesaleFromRetail:reverse') && html.includes('retailInput/(1+margin/100)'), 'Prices calculates wholesale by removing the configured profit percentage');
+assert.ok(html.includes('wholesaleFromRetail:reverse') && html.includes('retailInput*(1-margin/100)'), 'Prices subtracts the configured percentage directly from the retail price');
 assert.ok(html.includes('const currentCostSyp=ex>0&&purchaseUsd>0?purchaseUsd*ex:(old&&!changedInvoice?Number(old.purchaseSyp||invoiceSyp):invoiceSyp)'), 'Prices retains local SYP calculation when no exchange rate is available');
 assert.ok(html.includes("if(!(costUsd>0))return p"), 'Currency repricing does not overwrite local-only products with zero');
 assert.ok(cinemaV2Source.includes('function saveCatalogSnapshot()') && cinemaV2Source.includes('function restoreCatalogSnapshot()') && cinemaV2Source.includes('sharafCinemaV2CatalogCache'), 'Cinema V2 restores the last saved catalog when remote catalogs are unavailable');
