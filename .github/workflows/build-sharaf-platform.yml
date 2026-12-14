@@ -1,4 +1,4 @@
-name: Build Sharaf Platform ZIP
+name: Validate and deploy Sharaf Platform
 # v395: simplify TV navigation and verify live playback
 on:
   push:
@@ -92,9 +92,9 @@ jobs:
           if (missing.length) throw new Error('Missing local assets: '+missing.join(', '));
           console.log('Validated '+refs.size+' local application assets.');
           NODE
-      - name: Build lightweight production ZIP
+      - name: Prepare production Pages files (no ZIP/APK)
         run: |
-          mkdir -p dist
+          mkdir -p dist/site
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html','utf8');
@@ -102,28 +102,18 @@ jobs:
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
           const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v396-AR.txt','sharaf-v396-fixes.js','sharaf-v396-fixes.css']);
           for (const source of [html,sw,loader]) {
-            for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1].slice(2));
-            for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1]);
+            for (const m of source.matchAll(/["'](\\.\\/[^"']+\\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1].slice(2));
+            for (const m of source.matchAll(/(?:src|href)\\s*=\\s*["']\\.\\/([^"'?#]+\\.(?:js|css|png|jpe?g|webmanifest))[^"']*["']/g)) files.add(m[1]);
           }
           const missing = [...files].filter(file => !fs.existsSync(file));
-          if (missing.length) throw new Error('Cannot package missing files: '+missing.join(', '));
-          fs.writeFileSync('dist/production-files.txt',[...files].sort().join('\n')+'\n');
-          console.log('Packaging '+files.size+' required files.');
+          if (missing.length) throw new Error('Missing production site files: '+missing.join(', '));
+          for (const file of files) {
+            const target = 'dist/site/'+file;
+            fs.mkdirSync(require('path').dirname(target),{recursive:true});
+            fs.copyFileSync(file,target);
+          }
+          console.log('Prepared '+files.size+' site files; no ZIP or APK was created.');
           NODE
-          zip -q -j dist/Sharaf-platform-v396-production.zip $(cat dist/production-files.txt)
-          git archive --format=zip --output dist/Sharaf-platform-v396-source.zip HEAD
-          mkdir -p dist/site
-          while IFS= read -r file; do
-            mkdir -p "dist/site/$(dirname "$file")"
-            cp "$file" "dist/site/$file"
-          done < dist/production-files.txt
-      - name: Upload ZIP artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Sharaf-platform-v396
-          path: dist/*.zip
-          if-no-files-found: error
-          retention-days: 30
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
