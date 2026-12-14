@@ -75,3 +75,58 @@
 #cinema .cinema-source-note p{color:#bcb4a9!important;font-size:11px;line-height:1.9}
 @media(min-width:700px){#cinema .cinema-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#cinema .cinema-card-poster{height:auto!important}#cinema .cinema-card-body{padding:12px!important}#cinema .cinema-card-body h3{font-size:14px!important}}
 @media(max-width:390px){#cinema .cinema-redesign-feature{grid-template-columns:minmax(0,1.35fr) minmax(78px,.65fr)}#cinema .cinema-redesign-art{min-height:145px}#cinema .cinema-film-reel{width:72px;height:72px;font-size:27px}#cinema .cinema-film-orbit{width:118px;height:118px}#cinema .cinema-types{grid-template-columns:repeat(2,minmax(0,1fr))}#cinema .cinema-search-row button{padding-inline:10px;font-size:11px}#cinema .cinema-card-body{padding:8px!important}}
+
+/* v398 — Oscar TV-inspired home: cinematic hero, poster rails and category banners. */
+#cinema .cinema-oscar-brandbar{margin:0 0 8px;padding:10px 14px 7px;border:0;border-radius:0;background:#08090c!important;box-shadow:none}
+#cinema .cinema-oscar-brandbar .cinema-redesign-top{border:0;padding:3px 0 8px}
+#cinema .cinema-oscar-brandbar .cinema-brand-mark{font-size:17px;letter-spacing:0}
+#cinema .cinema-oscar-brandbar .cinema-brand-mark b{color:#e31c35}
+#cinema .cinema-oscar-brandbar .cinema-top-tag{border:0;color:#c7c7c7;font-size:11px}
+#cinema .cinema-oscar-brandbar .cinema-redesign-categories{border:0;padding:5px 0 7px;gap:8px}
+#cinema .cinema-oscar-brandbar .cinema-redesign-categories>span{display:none}
+#cinema .cinema-oscar-brandbar .cinema-redesign-categories button{background:#202024!important;border:1px solid #303035!important;border-radius:18px;color:#eee!important;padding:7px 12px;font-size:11px}
+#cinema .cinema-oscar-home{display:flex;flex-direction:column;gap:19px;padding:0 0 15px;background:#08090c}
+#cinema .cinema-oscar-feature{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:end;gap:12px;min-height:275px;margin:0 0 2px;padding:18px 15px 16px;overflow:hidden;background:#171216;border-radius:0 0 18px 18px}
+#cinema .cinema-oscar-feature:before{content:"";position:absolute;z-index:-2;inset:0;background-image:linear-gradient(90deg,#08090c 0%,#08090cdd 35%,#08090c55 100%),var(--cinema-feature-image);background-position:center;background-size:cover;filter:saturate(.85);transform:scale(1.04)}
+#cinema .cinema-oscar-feature:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#08090c 0%,transparent 65%),linear-gradient(180deg,#08090c33,transparent 30%)}
+#cinema .cinema-oscar-feature-copy{align-self:end;min-width:0;color:#fff}
+#cinema .cinema-oscar-eyebrow{display:inline-block;color:#f2c84b;font-size:11px;font-weight:800;margin-bottom:9px}
+#cinema .cinema-oscar-feature h2{font-size:clamp(23px,6vw,32px);line-height:1.35;margin:0 0 8px;color:#fff;font-weight:900;text-shadow:0 2px 9px #000}
+#cinema .cinema-oscar-feature p{font-size:11px;color:#ddd;line-height:1.8;margin:0 0 13px}
+#cinema .cinema-oscar-feature img{width:100%;height:150px;object-fit:cover;border-radius:12px;box-shadow:0 8px 28px #000a;border:1px solid #ffffff22}
+#cinema .cinema-oscar-feature-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#cinema .cinema-oscar-feature-actions button{background:#bd142b!important;color:#fff!important;border:0;border-radius:7px;padding:9px 16px;font-weight:900;font-size:12px}
+#cinema .cinema-oscar-feature-actions span{font-size:9px;color:#d6d6d6}
+#cinema .cinema-oscar-dots{display:flex;justify-content:center;gap:6px;margin-top:-13px;position:relative;z-index:2}
+#cinema .cinema-oscar-dots i{width:6px;height:6px;border-radius:50%;background:#651421}
+#cinema .cinema-oscar-dots i:first-child{background:#e21b36}
+#cinema .cinema-oscar-shelf{padding:0 12px}
+#cinema .cinema-oscar-shelf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#cinema .cinema-oscar-shelf-head h3{font-size:19px;line-height:1.4;margin:0;color:#f8f8f8;font-weight:900}
+#cinema .cinema-oscar-shelf-head span{font-size:9px;color:#999;white-space:nowrap}
+#cinema .cinema-oscar-shelf-track{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1px 0 7px}
+#cinema .cinema-oscar-shelf-track::-webkit-scrollbar{display:none}
+#cinema .cinema-oscar-poster{position:relative;flex:0 0 116px;min-width:0;display:flex;flex-direction:column;gap:5px;padding:0;background:transparent!important;border:0!important;text-align:right;color:#fff;scroll-snap-align:start}
+#cinema .cinema-oscar-poster img{width:100%;height:166px;object-fit:cover;border-radius:11px;background:#1b1b1d;box-shadow:0 5px 15px #0009}
+#cinema .cinema-oscar-poster-title{font-size:12px;font-weight:800;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+#cinema .cinema-oscar-poster small{font-size:10px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cinema .cinema-oscar-category-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:142px;margin:0 12px;padding:17px 16px;overflow:hidden;border-radius:16px;background:linear-gradient(100deg,#08090cdd,#08090c66),radial-gradient(circle at 18% 50%,#5c1327,#12131c 65%)}
+#cinema .cinema-oscar-category-banner:after{content:"";position:absolute;inset:0;border:1px solid #ffffff18;border-radius:inherit;pointer-events:none}
+#cinema .cinema-oscar-category-banner>div{position:relative;z-index:1;max-width:70%}
+#cinema .cinema-oscar-category-banner span:first-child{font-size:10px;color:#f3c84a}
+#cinema .cinema-oscar-category-banner strong{display:block;margin:5px 0;font-size:19px;color:#fff}
+#cinema .cinema-oscar-category-banner p{font-size:10px;line-height:1.7;color:#c7c7c7;margin:0 0 8px}
+#cinema .cinema-oscar-category-banner button{border:0;border-radius:20px;padding:7px 15px;background:#df1937!important;color:#fff!important;font-size:11px;font-weight:800}
+#cinema .cinema-oscar-category-art{font-size:43px!important;color:#f4d16b!important;text-shadow:0 4px 20px #e21b3688;transform:rotate(-8deg)}
+#cinema .cinema-oscar-series-note,#cinema .cinema-oscar-empty{font-size:11px;line-height:1.8;color:#aaa;background:#17171a;border:1px solid #29292d;border-radius:10px;padding:12px}
+#cinema .cinema-oscar-home~.cinema-discovery-card{margin-top:4px}
+#cinema .cinema-discovery-card{border:0!important;border-radius:0!important;background:#0b0c0f!important;box-shadow:none!important;padding:12px!important}
+#cinema .cinema-types button.active{background:#b81730!important;border-color:#ed324b!important}
+#cinema .cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cinema .cinema-card{border:0!important;border-radius:12px!important;background:#17181b!important}
+#cinema .cinema-card-poster{aspect-ratio:2/3;height:auto!important}
+#cinema .cinema-card-body h3{font-size:13px!important}
+#cinema .cinema-card-actions button{background:#b81730!important;border-color:#d22c42!important}
+#cinema .cinema-player,#cinema .cinema-open-library{margin-inline:12px}
+@media(min-width:600px){#cinema .cinema-oscar-feature{grid-template-columns:minmax(0,1fr) 145px;min-height:340px;padding:24px}#cinema .cinema-oscar-feature img{height:210px}#cinema .cinema-oscar-poster{flex-basis:145px}#cinema .cinema-oscar-poster img{height:210px}#cinema .cinema-oscar-shelf{padding-inline:18px}#cinema .cinema-oscar-category-banner{margin-inline:18px}}
+@media(max-width:360px){#cinema .cinema-oscar-feature{grid-template-columns:minmax(0,1fr) 84px;min-height:245px;padding:13px 11px}#cinema .cinema-oscar-feature img{height:125px}#cinema .cinema-oscar-poster{flex-basis:105px}#cinema .cinema-oscar-poster img{height:150px}#cinema .cinema-oscar-shelf-head h3{font-size:17px}}
