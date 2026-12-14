@@ -215,6 +215,8 @@ assert.ok(html.includes('sharaf-cinema-v2.js?v=4') && serviceWorker.includes('sh
 assert.ok(cinemaSource.includes("if(tab==='home'){setView('home',false);return}") && cinemaSource.includes("renderListing(items);setView('listing',false);"), 'Cinema tab changes reset internal history rather than retaining stale views');
 assert.ok(cinemaSource.includes("Promise.resolve(show('home')).catch(()=>{})") && cinemaSource.includes('return true;'), 'Cinema root back returns to the platform home without calling history.back or exitApp');
 assert.ok(cinemaSource.includes("configurePlaybackOptions(item,variants,subtitles,src)") && cinemaSource.includes("quality.onchange"), 'Cinema player configures and switches available playback qualities');
+assert.ok(cinemaSource.includes("genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation']") && cinemaSource.includes("catalog('movie',0,'',g)"), 'Cinema fetches separate movie catalogs by genre');
+assert.ok(cinemaSource.includes("tab.startsWith('genre:')") && cinemaSource.includes("state.listingGenre?(state.collections[state.listingGenre]||[])"), 'Cinema genre shelves open full listings with independent pagination');
 assert.ok(cinemaSource.includes("subtitle.onchange") && cinemaSource.includes("WEBVTT"), 'Cinema player supports subtitle selection including SRT-to-WebVTT conversion');
 assert.ok(html.includes('id="scv2Quality"') && html.includes('id="scv2Subtitle"'), 'Cinema player exposes quality and subtitle selectors');
 
