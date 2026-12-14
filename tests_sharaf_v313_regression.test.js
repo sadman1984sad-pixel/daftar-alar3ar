@@ -456,7 +456,5 @@ assert.ok(cinemaV2Source.includes('const merged=new Map()') && cinemaV2Source.in
 assert.ok(cinemaV2Source.includes('topCount:state.topCount||0') && cinemaV2Source.includes("state.offsets['movie:top']=top.length"), 'Cinema V2 preserves the top-catalog offset while displaying the expanded library');
 
 // Cinema V2: merged catalogue must render from the merged array and the embedded player belongs to the detail view.
-const cinemaV2Source = require('fs').readFileSync('sharaf-cinema-v2.js','utf8');
-const cinemaHtml = require('fs').readFileSync('index.html','utf8');
 assert.ok(cinemaV2Source.includes("fillRow('scv2Trending',state.movies.slice(0,18))") && cinemaV2Source.includes("fillRow('scv2Arabic',state.movies.filter") && cinemaV2Source.includes("fillRow('scv2World',state.movies.filter"), 'Cinema V2 renders the merged catalogue without an undefined local variable');
-assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.poster=poster(x)") && cinemaHtml.indexOf('id="scv2PlayerPanel"')>cinemaHtml.indexOf('id="scv2DetailView"') && cinemaHtml.indexOf('id="scv2PlayerPanel"')<cinemaHtml.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
+assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.poster=poster(x)") && html.indexOf('id="scv2PlayerPanel"')>html.indexOf('id="scv2DetailView"') && html.indexOf('id="scv2PlayerPanel"')<html.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
