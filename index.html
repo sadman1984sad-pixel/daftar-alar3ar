@@ -2509,6 +2509,37 @@ main > section.panel.active:not([hidden]) {
       <div class="cinema-redesign-top"><span class="cinema-brand-mark">شرف <b>سينما</b></span><span class="cinema-top-tag">متعة المشاهدة تبدأ هنا</span></div>
       <div class="cinema-redesign-categories" aria-label="تصفح حسب النوع"><span>الأقسام</span><button type="button" data-cinema-pick="">الكل</button><button type="button" data-cinema-pick="Action">أكشن</button><button type="button" data-cinema-pick="Drama">دراما</button><button type="button" data-cinema-pick="Comedy">كوميديا</button><button type="button" data-cinema-pick="Science-Fiction">خيال علمي</button><button type="button" data-cinema-pick="Documentary">وثائقي</button></div>
     </div>
+    <div class="cinema-oscar-home" id="cinemaOscarHome" aria-label="واجهة سينما شرف">
+      <section class="cinema-oscar-feature" id="cinemaOscarFeature" aria-label="العمل المميز">
+        <div class="cinema-oscar-feature-copy">
+          <span class="cinema-oscar-eyebrow">اختيار سينما شرف</span>
+          <h2 id="cinemaOscarFeatureTitle">اكتشف عالم السينما</h2>
+          <p id="cinemaOscarFeatureMeta">أفلام مختارة ومعلومات موثوقة</p>
+          <div class="cinema-oscar-feature-actions">
+            <button type="button" id="cinemaOscarFeatureDetails">استكشف العمل</button>
+            <span id="cinemaOscarFeatureLicense">معلومات العمل</span>
+          </div>
+        </div>
+        <img id="cinemaOscarFeaturePoster" src="" alt="ملصق العمل المميز" loading="eager">
+      </section>
+      <div class="cinema-oscar-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <section class="cinema-oscar-shelf" id="cinemaOscarLicensed">
+        <div class="cinema-oscar-shelf-head"><h3>أفلام متاحة للمشاهدة</h3><span>نسخ مرخّصة قابلة للتشغيل</span></div>
+        <div class="cinema-oscar-shelf-track" aria-live="polite"><p class="cinema-oscar-empty">جارٍ تجهيز المكتبة…</p></div>
+      </section>
+      <section class="cinema-oscar-category-banner">
+        <div><span>✦ عالم الرسوم والأنمي</span><strong>قسم الأنمي</strong><p>رسوم متحركة وأعمال أنيميشن من المكتبة المتاحة</p><button type="button" data-cinema-pick="animation">اكتشف الأعمال</button></div>
+        <span class="cinema-oscar-category-art" aria-hidden="true">アニメ</span>
+      </section>
+      <section class="cinema-oscar-shelf" id="cinemaOscarArabic">
+        <div class="cinema-oscar-shelf-head"><h3>أفلام عربية</h3><span>من مكتبة شرف</span></div>
+        <div class="cinema-oscar-shelf-track" aria-live="polite"><p class="cinema-oscar-empty">جارٍ تجهيز المكتبة…</p></div>
+      </section>
+      <section class="cinema-oscar-shelf" id="cinemaOscarForeign">
+        <div class="cinema-oscar-shelf-head"><h3>أفلام أجنبية</h3><span>من مكتبة شرف</span></div>
+        <div class="cinema-oscar-shelf-track" aria-live="polite"><p class="cinema-oscar-empty">جارٍ تجهيز المكتبة…</p></div>
+      </section>
+    </div>
     <div class="card cinema-discovery-card">
       <div class="cinema-discovery-heading"><div><span class="cinema-section-eyebrow">اختر ما يناسب مزاجك</span><h3>اكتشف مكتبة شرف</h3></div><span class="cinema-live-dot">مكتبة مفتوحة</span></div>
       <div class="section-tools cinema-types" id="cinemaTypeFilters"><button class="active" type="button" data-cinema-type="movie">الأفلام</button><button type="button" data-cinema-type="series">المسلسلات</button><button type="button" data-cinema-type="person">الممثلون والمخرجون</button><button type="button" data-cinema-type="favorites">مكتبتي المفضلة</button></div>
