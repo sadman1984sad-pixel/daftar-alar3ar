@@ -6169,6 +6169,33 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
   <script src="./sharaf-panel-isolation-v401.js?v=401" defer></script>
 <script src="./sharaf-awalim-timeline-v1.js?v=1" defer></script>
 <script src="./sharaf-awalim-history-v2.js?v=2" defer></script>
+
+<script>
+// Sharaf Cinema native-player bridge. Browser playback remains the fallback.
+(()=>{
+ const nativePlayer=window.Capacitor?.Plugins?.SharafCinemaNative;
+ const isNative=!!(nativePlayer&&window.Capacitor?.isNativePlatform?.());
+ const api=window.SharafCinemaPlayer;
+ if(!isNative||!api)return;
+ const webPlay=api.play.bind(api);
+ const webPlayVariants=api.playVariants.bind(api);
+ const openNative=(url,title,variants=[],subtitles=[])=>{
+  const payload={url,title:title||'سينما شرف',variants:JSON.stringify(variants||[]),subtitles:JSON.stringify(subtitles||[]),startPosition:0};
+  nativePlayer.openPlayer(payload).catch(error=>{
+   const message=String(error?.message||'');
+   const status=document.getElementById('cinemaStatus');
+   if(status)status.textContent='تعذر فتح المشغّل الأصلي؛ سنستخدم مشغّل الويب. '+message;
+   webPlay(url,title);
+  });
+ };
+ api.play=(url,title)=>{try{const u=new URL(url);if(u.protocol!=='https:')return webPlay(url,title);openNative(u.href,title);return true;}catch{return webPlay(url,title);}};
+ api.playVariants=(sources,title,subtitles=[],key='')=>{
+  const valid=(Array.isArray(sources)?sources:[]).filter(x=>{try{return new URL(x.url).protocol==='https:';}catch{return false;}});
+  if(!valid.length)return webPlayVariants(sources,title,subtitles,key);
+  openNative(valid[0].url,title,valid,subtitles);return true;
+ };
+})();
+</script>
 </body>
 </html>
 
