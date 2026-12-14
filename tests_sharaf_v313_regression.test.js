@@ -208,6 +208,21 @@ assert.ok(syrianLeagueSource.includes('whichchannel.tv/football/syria/premier-le
 assert.ok(syrianLeagueSource.includes('rotascore-credit') && syrianLeagueSource.includes('www.rotascore.com/ar'), 'Rotascore attribution remains visible under widgets');
 assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no unverified direct M3U/HLS stream is embedded');
 assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
+const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
+assert.ok(cinemaSource.includes("if(state.view!=='home'||state.viewStack.length){restorePreviousView();return true}"), 'Cinema back navigation consumes the event and returns to the library instead of leaving the platform');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=4') && serviceWorker.includes('sharaf-cinema-v2.js?v=4'), 'Cinema navigation and player changes use a refreshed offline asset cache key');
+assert.ok(cinemaSource.includes("if(tab==='home'){setView('home',false);return}") && cinemaSource.includes("renderListing(items);setView('listing',false);"), 'Cinema tab changes reset internal history rather than retaining stale views');
+assert.ok(cinemaSource.includes("Promise.resolve(show('home')).catch(()=>{})") && cinemaSource.includes('return true;'), 'Cinema root back returns to the platform home without calling history.back or exitApp');
+assert.ok(cinemaSource.includes("configurePlaybackOptions(item,variants,subtitles,src)") && cinemaSource.includes("quality.onchange"), 'Cinema player configures and switches available playback qualities');
+assert.ok(cinemaSource.includes("genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation']") && cinemaSource.includes("catalog('movie',0,'',g)"), 'Cinema fetches separate movie catalogs by genre');
+assert.ok(cinemaSource.includes('Promise.allSettled([catalog(\'movie\',0)') && cinemaSource.includes("results[i+1].status==='fulfilled'?results[i+1].value:[]"), 'Cinema keeps successful movie shelves when an individual genre source fails');
+assert.ok(cinemaSource.includes("await catalog('movie',0,'',q,'year')") && cinemaSource.includes('/^\\d{4}$/'), 'Cinema supports year-based movie catalog searches');
+assert.ok(!html.includes('data-scv2-tab="series"') && html.includes('ابحث عن فيلم أو ممثل أو سنة الإنتاج'), 'Cinema user interface is dedicated to films, not television series');
+assert.ok(cinemaSource.includes("tab.startsWith('genre:')") && cinemaSource.includes("state.listingGenre?(state.collections[state.listingGenre]||[])"), 'Cinema genre shelves open full listings with independent pagination');
+assert.ok(cinemaSource.includes("subtitle.onchange") && cinemaSource.includes("WEBVTT"), 'Cinema player supports subtitle selection including SRT-to-WebVTT conversion');
+assert.ok(cinemaSource.includes("$('scv2SearchBack').addEventListener('click',restorePreviousView)" ) && html.includes('id="scv2SearchBack"'), 'Cinema search results include an in-library return control');
+assert.ok(html.includes('id="scv2Quality"') && html.includes('id="scv2Subtitle"'), 'Cinema player exposes quality and subtitle selectors');
+
 console.log('Sharaf v359 Syrian Premier League integration regression checks passed.');
 
 
@@ -217,7 +232,7 @@ const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js
 assert.ok(html.includes('name="application-version" content="396"'), 'application version matches current v391');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
-assert.ok(serviceWorker.includes('sharaf-platform-v411-cinema-pagination'), 'Service Worker cache is bumped for native navigation restoration');
+assert.ok(serviceWorker.includes('sharaf-platform-v412-cinema-navigation-quality'), 'Service Worker cache is bumped for native navigation restoration');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
 assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') && league360.includes("data-syrian-tab"), 'Syrian League standings and scorers are rendered from native in-app data panels');
