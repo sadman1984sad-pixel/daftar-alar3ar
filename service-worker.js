@@ -1,5 +1,5 @@
 // v405: compact home/footer spacing and refresh app shell.
-const CACHE = "sharaf-platform-v417-cinema-expanded-catalog";
+const CACHE = "sharaf-platform-v418-reverse-purchase-cost";
 const CORE = [
   "./index.html",
   "./sharaf-cinema-v2.css?v=1",
