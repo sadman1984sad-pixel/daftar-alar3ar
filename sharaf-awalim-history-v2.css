@@ -1,0 +1,40 @@
+
+#awalim [data-awalim-panel="timeline"]{overflow:visible!important}
+#awalim [data-awalim-panel="timeline"]>.awalim-era-grid,#awalim [data-awalim-panel="timeline"]>.awalim-era-detail{display:none!important}
+#awalimHistoryV2{color:#eaf6ff;direction:rtl;text-align:right;margin:16px 0;max-width:100%;min-width:0}
+#awalimHistoryV2 *{box-sizing:border-box}
+#awalimHistoryV2 .ahv2-intro,#awalimHistoryV2 .ahv2-search,#awalimHistoryV2 .ahv2-map,#awalimHistoryV2 .ahv2-eras,#awalimHistoryV2 .ahv2-main,#awalimHistoryV2 .ahv2-sources{padding:15px;border:1px solid #285a7a;background:#0d2940;border-radius:13px;margin-top:12px}
+#awalimHistoryV2 .ahv2-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(130deg,#102b43,#174d70)}
+#awalimHistoryV2 h3,#awalimHistoryV2 h4,#awalimHistoryV2 h5{color:#fff;margin:6px 0 10px}
+#awalimHistoryV2 p{color:#bfd3e4;line-height:1.9;margin:8px 0}
+#awalimHistoryV2 small{color:#7ce6f3}
+#awalimHistoryV2 .ahv2-intro>strong{font-size:28px;color:#7ce6f3;text-align:center;flex:0 0 80px}
+#awalimHistoryV2 .ahv2-intro>strong small{display:block;font-size:10px}
+#awalimHistoryV2 label{display:block;color:#7ce6f3;font-weight:bold;margin-bottom:8px}
+#awalimHistoryV2 input,#awalimHistoryV2 select{width:100%;min-width:0;padding:11px;border:1px solid #477b99;border-radius:8px;background:#102f49;color:#fff;font:inherit}
+#awalimHistoryV2 .ahv2-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:7px;margin-top:9px}
+#awalimHistoryV2 button{font:inherit;cursor:pointer}
+#awalimHistoryV2 .ahv2-filters button,#awalimHistoryV2 #ahv2close{border:1px solid #4d86a6;border-radius:8px;padding:8px;color:#fff;background:#1a577b}
+#awalimHistoryV2 .ahv2-map{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:center}
+#awalimHistoryV2 .ahv2-map iframe{width:100%;height:210px;border:1px solid #3b7797;border-radius:9px}
+#awalimHistoryV2 a{color:#83e9f4;text-decoration:underline}
+#awalimHistoryV2 .ahv2-layout{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,2fr);gap:12px;margin-top:12px;align-items:start}
+#awalimHistoryV2 .ahv2-eras>div{display:grid;gap:6px}
+#awalimHistoryV2 .ahv2-eras button{display:block;text-align:right;padding:9px;border:1px solid #315e7c;border-radius:8px;background:#153b58;color:#e8f7ff}
+#awalimHistoryV2 .ahv2-eras button.active{border-color:#76e5f4;background:#21688b}
+#awalimHistoryV2 .ahv2-eras small{display:block;margin-top:3px}
+#awalimHistoryV2 .ahv2-heading{display:flex;justify-content:space-between;align-items:center}
+#awalimHistoryV2 .ahv2-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#awalimHistoryV2 .ahv2-card{display:flex;flex-direction:column;gap:6px;text-align:right;padding:12px;border:1px solid #3c7898;border-radius:10px;background:linear-gradient(140deg,#1d5b7d,#12324b);color:white;line-height:1.5;min-width:0}
+#awalimHistoryV2 .ahv2-card b{color:#fff}
+#awalimHistoryV2 #ahv2detail{margin-top:12px;padding:15px;border:1px solid #4d88a5;border-right:4px solid #6be4f3;border-radius:10px;background:#102e47;line-height:1.9}
+#awalimHistoryV2 .ahv2-dhead{display:flex;justify-content:space-between;gap:8px}
+#awalimHistoryV2 .ahv2-dgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+#awalimHistoryV2 .ahv2-dgrid h5{color:#7ce7f3;margin-top:14px}
+#awalimHistoryV2 #ahv2images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+#awalimHistoryV2 #ahv2images a{background:#071c2b;border-radius:7px;overflow:hidden;text-decoration:none}
+#awalimHistoryV2 #ahv2images img{width:100%;height:105px;object-fit:cover;display:block}
+#awalimHistoryV2 #ahv2images span{display:block;font-size:10px;padding:5px;overflow-wrap:anywhere}
+#awalimHistoryV2 .ahv2-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#awalimHistoryV2 .ahv2-links a{padding:8px;background:#123750;border-radius:8px}
+@media(max-width:700px){#awalimHistoryV2 .ahv2-filters{grid-template-columns:1fr 1fr}#awalimHistoryV2 .ahv2-map,#awalimHistoryV2 .ahv2-layout,#awalimHistoryV2 .ahv2-dgrid{grid-template-columns:1fr}#awalimHistoryV2 .ahv2-map iframe{height:185px}#awalimHistoryV2 .ahv2-cards{grid-template-columns:1fr}#awalimHistoryV2 .ahv2-eras>div{grid-template-columns:1fr 1fr}#awalimHistoryV2 .ahv2-links{grid-template-columns:1fr}}
