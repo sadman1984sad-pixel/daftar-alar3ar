@@ -130,3 +130,21 @@
 #cinema .cinema-player,#cinema .cinema-open-library{margin-inline:12px}
 @media(min-width:600px){#cinema .cinema-oscar-feature{grid-template-columns:minmax(0,1fr) 145px;min-height:340px;padding:24px}#cinema .cinema-oscar-feature img{height:210px}#cinema .cinema-oscar-poster{flex-basis:145px}#cinema .cinema-oscar-poster img{height:210px}#cinema .cinema-oscar-shelf{padding-inline:18px}#cinema .cinema-oscar-category-banner{margin-inline:18px}}
 @media(max-width:360px){#cinema .cinema-oscar-feature{grid-template-columns:minmax(0,1fr) 84px;min-height:245px;padding:13px 11px}#cinema .cinema-oscar-feature img{height:125px}#cinema .cinema-oscar-poster{flex-basis:105px}#cinema .cinema-oscar-poster img{height:150px}#cinema .cinema-oscar-shelf-head h3{font-size:17px}}
+
+/* v399 — align poster rails and featured stage with the supplied Oscar TV references. */
+#cinema .cinema-oscar-feature{grid-template-columns:minmax(0,1fr) 112px;min-height:300px;border-radius:0;background-color:#111}
+#cinema .cinema-oscar-feature:before{background-image:linear-gradient(90deg,#08090c 0%,#08090cdd 40%,#08090c55 100%),var(--cinema-feature-image);background-position:center;background-size:cover}
+#cinema .cinema-oscar-feature img{height:166px;aspect-ratio:2/3;object-fit:cover;border-radius:11px}
+#cinema .cinema-oscar-feature-actions button{box-shadow:0 4px 16px #a9001f55}
+#cinema .cinema-oscar-shelf-track{direction:rtl}
+#cinema .cinema-oscar-poster{flex-basis:clamp(112px,31vw,145px);text-align:right}
+#cinema .cinema-oscar-poster img{height:auto;aspect-ratio:2/3;object-fit:cover}
+#cinema .cinema-oscar-category-banner{min-height:150px}
+#cinema .cinema-oscar-series-banner{background:linear-gradient(100deg,#08090cee,#08090c77),radial-gradient(circle at 80% 40%,#253e59,#11131c 65%)}
+#cinema .cinema-oscar-series-banner .cinema-oscar-category-art{color:#e9edf4!important}
+#cinema .cinema-oscar-brandbar .cinema-redesign-top{min-height:38px}
+#cinema .cinema-oscar-brandbar .cinema-redesign-categories{direction:rtl}
+#cinema .cinema-oscar-home~.cinema-discovery-card{margin:0 10px 14px}
+#cinema .cinema-discovery-card .cinema-source-hub{background:#111216;border-color:#282a31}
+#cinema .cinema-discovery-card .cinema-free-library-banner{background:#1b1714;border-color:#4a3828}
+@media(max-width:390px){#cinema .cinema-oscar-feature{grid-template-columns:minmax(0,1fr) 98px;min-height:270px;padding:15px 12px}#cinema .cinema-oscar-feature img{height:145px}#cinema .cinema-oscar-poster{flex-basis:116px}#cinema .cinema-oscar-poster img{height:auto}}
