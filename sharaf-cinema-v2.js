@@ -162,7 +162,7 @@ function prepareWebSubtitles(subtitles){
  const video=$('scv2Video'),select=$('scv2Subtitle');
  video.querySelectorAll('track[data-scv2-track]').forEach(track=>track.remove());
  select.replaceChildren(new Option('بدون ترجمة',''));
- const playable=(subtitles||[]).filter(s=>s.url&&(/\\.vtt(?:$|[?#])/i.test(s.url)||/text\\/vtt/i.test(s.mimeType||'')));
+ const playable=(subtitles||[]).filter(s=>s.url&&(/\.vtt(?:$|[?#])/i.test(s.url)||/text\/vtt/i.test(s.mimeType||'')));
  if(!playable.length){select.append(new Option('لا تتوفر ترجمة WebVTT لهذا المصدر',''));return;}
  playable.forEach((s,i)=>{
   const label=(s.language==='ar'?'العربية':s.language==='en'?'الإنجليزية':'ترجمة')+' — '+(s.label||('مسار '+(i+1)));
