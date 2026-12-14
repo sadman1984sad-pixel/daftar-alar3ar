@@ -465,7 +465,7 @@ assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentC
 
 // Cinema V2: embedded player is revealed only in the film detail view and a playable source is required before showing video controls.
 assert.ok(cinemaV2Source.includes("if(which!=='detail')$('scv2PlayerPanel').hidden=true"), 'Cinema V2 keeps the player panel available inside film details');
-assert.ok(html.includes('id="scv2PlayerPlaceholder"') && cinemaV2Source.includes("placeholder.hidden=false;video.hidden=true;video.controls=false"), 'Cinema V2 shows a clear placeholder instead of an empty or fake player');
+assert.ok(html.includes('id="scv2PlayerPlaceholder"') && cinemaV2Source.includes("video.hidden=true;video.controls=false;placeholder.hidden=false"), 'Cinema V2 shows a clear placeholder instead of an empty or fake player');
 assert.ok(cinemaV2Source.includes("placeholder.hidden=true;video.hidden=false;video.controls=true") && cinemaV2Source.includes("playInWebView(item,src,label,variants,subtitles)"), 'Cinema V2 reveals native HTML video controls only after a verified source is found');
 assert.ok(cinemaV2Source.includes("video.onplaying=()=>$('scv2PlayerStatus').textContent='يعمل الفيلم الآن داخل سينما شرف.'") && cinemaV2Source.includes("video.onerror=()=>"), 'Cinema V2 reports actual playback and media errors');
 assert.ok(cinemaV2Source.includes("state.movies.slice(0,24)") && cinemaV2Source.includes("state.collections[g].slice(0,24)"), 'Cinema V2 shows larger discovery shelves');
