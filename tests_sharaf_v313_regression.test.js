@@ -384,7 +384,7 @@ assert.ok(html.includes('id="cinemaSearch"') && html.includes('id="cinemaResults
 assert.ok(cinemaRuntimeV397.includes('MutationObserver') && cinemaRuntimeV397.includes('cinemaLoadFeatured'), 'Cinema catalogue loads when its panel is first opened');
 assert.ok(cinemaCssV397.includes('#cinema.panel') && !cinemaCssV397.includes('#television'), 'Cinema visual overrides are scoped away from Sharaf TV');
 assert.ok(serviceWorker.includes('./sharaf-cinema-oscar-v397.css?v=397') && serviceWorker.includes('./sharaf-cinema-oscar-v397.js?v=397'), 'Cinema styles and bootstrap are precached');
-const allIdsV397 = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const allIdsV397 = [...html.matchAll(/id=["']([^"']+)["']/g)].map(match => match[1]);
 assert.equal(allIdsV397.length, new Set(allIdsV397).size, 'Cinema restoration does not introduce duplicate DOM IDs');
 console.log('Sharaf Cinema v397 panel, scoped styling and lazy catalogue regressions passed.');
 
