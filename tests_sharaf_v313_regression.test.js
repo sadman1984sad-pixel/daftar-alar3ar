@@ -67,7 +67,7 @@ for (const [phrase, expected] of [['دين علي','owedTo'],['دين على أ�
 assert.ok(debtSource.includes("مدين\\s+ل") && debtSource.includes("مستحق عليك (أنت مدين للشخص)") && debtSource.includes("مستحق لك (الشخص مدين لك)"), 'debt creditor extraction and labels are explicit');
 assert.ok(html.includes('sharaf-debts-v325.js?v=325') && html.includes('sharaf-debt-search-fix-v321.js?v=321'), 'v325 debt and v321 reader fixes are loaded');
 assert.ok(readerFixSource.includes('#sharafResearchV307') && readerFixSource.includes('sv274QuickResult') && readerFixSource.includes('scrollIntoView'), 'v321 reader repair and post-result navigation are installed');
-assert.ok(/sharaf-platform-v\d+-\d+/.test(serviceWorker) && serviceWorker.includes('cache.put(request, copy)'), 'Service Worker versioned runtime cache stores requested assets');
+assert.ok(/const CACHE = [\"']sharaf-platform-v\\d+(?:-[a-z0-9-]+)?[\"']/.test(serviceWorker) && serviceWorker.includes('cache.put(request, copy)'), 'Service Worker versioned runtime cache stores requested assets');
 assert.ok(html.includes('sharaf-display-clean-v326.js?v=326'), 'reader display cleaner is loaded');
 assert.ok(displayCleaner.includes('function clean(value)') && displayCleaner.includes('https?:'), 'reader display cleaner removes serialized URL markup');
 assert.ok(html.includes('data-watch-provider="beIN SPORTS"') && html.includes('data-watch-provider="Sky Sports"'), 'match broadcast providers are internal M3U search buttons');
@@ -373,6 +373,14 @@ const sectionIds = [...html.matchAll(/<section[^>]*id=["']([^"']+)["'][^>]*class
 assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && sectionIds.includes('sharafworld'), 'main HTML contains expected primary sections');
 assert.ok(sectionIds.length > 30, 'all platform section panels are present in the document');
 console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel discovery and nested-tab event isolation.');
+
+const cinemaV2Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
+const cinemaNativePlugin = fs.readFileSync(path.join(root, 'android/plugins/sharaf-cinema-native/android/src/main/java/com/sharaf/cinema/SharafCinemaPlayerActivity.java'), 'utf8');
+assert.ok(cinemaV2Source.includes('window.Capacitor?.Plugins?.SharafCinemaNative') && cinemaV2Source.includes('nativePlayer.openPlayer'), 'Cinema V2 routes authorized Android streams into the native player');
+assert.ok(cinemaV2Source.includes('playInWebView(item,src,label)') && cinemaV2Source.includes('JSON.stringify(variants)') && cinemaV2Source.includes('JSON.stringify(subtitles)'), 'Cinema V2 retains web fallback and passes available quality/subtitle tracks to native playback');
+assert.ok(cinemaNativePlugin.includes('new ExoPlayer.Builder(this)') && cinemaNativePlugin.includes('setSubtitleConfigurations') && cinemaNativePlugin.includes('showQualityPicker'), 'native Cinema player uses Media3 with subtitle and quality selection support');
+console.log('Sharaf Cinema V2 native playback bridge regression checks passed.');
+
 
 // v403: the dashboard's ID+class display rule must not keep it visible over another section.
 assert.ok(html.includes('#home.sharaf-dashboard{display:block}'), 'legacy dashboard display rule is present and accounted for');
