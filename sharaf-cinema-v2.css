@@ -68,3 +68,5 @@
 #cinema [hidden]{display:none!important}
 @media(max-width:600px){#cinema .scv2-shell{padding:10px 11px 26px}#cinema .scv2-hero{grid-template-columns:1fr;min-height:0}#cinema .scv2-hero-copy{padding:22px 18px 8px}#cinema .scv2-hero-art{min-height:115px}#cinema .scv2-orbit{width:95px;height:95px;box-shadow:0 0 0 13px #ffffff08,0 0 0 28px #ffffff05}#cinema .scv2-reel{font-size:58px}#cinema .scv2-hero-art>span{bottom:8px}#cinema .scv2-poster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 9px}#cinema .scv2-card{flex-basis:116px}#cinema .scv2-detail-hero{grid-template-columns:105px 1fr;gap:12px;padding:12px}#cinema .scv2-detail-hero h2{font-size:18px}}
 @media(max-width:360px){#cinema .scv2-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#cinema .scv2-card{flex-basis:108px}}
+
+#cinema .scv2-player-nav{display:flex;align-items:center;gap:8px}#cinema #scv2PlayerLibrary{width:auto;padding:0 12px;border-radius:9px;background:#d9b36b;color:#171717;font-size:11px;font-weight:900}#cinema #scv2ClosePlayer{flex:0 0 34px}
