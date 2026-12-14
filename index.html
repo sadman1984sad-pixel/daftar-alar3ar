@@ -4197,6 +4197,51 @@ const CINEMA_SHARAF_FEATURED=[
  {id:'sharaf-spring',title:'Spring',year:'2019',typeLabel:'فيلم قصير · فانتازيا',country:'Blender Foundation',genres:'Animation, Fantasy, Family',description:'فتاة راعية وكلبها يواجهان أرواحاً قديمة للحفاظ على دورة الحياة. حكاية بصرية شاعرية بلا حوار، نحو 8 دقائق.',image:'https://websooty.tech/media/spring/backdrop.jpg',playbackUrl:'https://websooty.tech/media/spring/spring-1080p.mp4',source:'WebSooty · Blender Foundation',license:'CC BY 4.0',watchPage:'https://websooty.tech/watch/spring',director:'Andy Goralczyk',duration:'8 دقائق'}
 ].map(item=>({...item,playbackOptions:[{url:item.playbackUrl,quality:'نسخة MP4 الأصلية',height:0}],subtitles:[]}));
 
+let cinemaOscarHomeItems=[];
+function cinemaOscarShelfCard(item,group){
+ const poster=item.image||cinemaPosterArt(item);
+ return '<button type="button" class="cinema-oscar-poster" data-oscar-item="'+esc(item.id)+'" data-oscar-group="'+group+'"><img src="'+esc(poster)+'" alt="ملصق '+esc(item.title)+'" loading="lazy"><span class="cinema-oscar-poster-title">'+esc(item.title)+'</span><small>'+esc(item.year||'')+' · '+esc(item.typeLabel||'فيلم')+'</small></button>';
+}
+function cinemaOscarRenderShelf(id,items,group){
+ const shelf=document.querySelector('#'+id+' .cinema-oscar-shelf-track');
+ if(!shelf)return;
+ shelf.innerHTML=items.length?items.map(item=>cinemaOscarShelfCard(item,group)).join(''):'<p class="cinema-oscar-empty">ستظهر الأعمال عند توفر بيانات موثوقة.</p>';
+}
+function cinemaRenderOscarHome(items){
+ const licensed=items.filter(x=>x.playbackUrl);
+ const arabic=CINEMA_STARTER_LIBRARY.filter(x=>/فيلم عربي/.test(x.typeLabel||''));
+ const foreign=CINEMA_STARTER_LIBRARY.filter(x=>/فيلم أجنبي/.test(x.typeLabel||''));
+ cinemaOscarHomeItems=[...licensed,...arabic,...foreign];
+ cinemaOscarRenderShelf('cinemaOscarLicensed',licensed,'licensed');
+ cinemaOscarRenderShelf('cinemaOscarArabic',arabic,'arabic');
+ cinemaOscarRenderShelf('cinemaOscarForeign',foreign,'foreign');
+ const featured=licensed[0]||items[0];
+ const hero=document.getElementById('cinemaOscarFeature');
+ if(featured&&hero){
+  const title=document.getElementById('cinemaOscarFeatureTitle'),meta=document.getElementById('cinemaOscarFeatureMeta'),poster=document.getElementById('cinemaOscarFeaturePoster'),license=document.getElementById('cinemaOscarFeatureLicense');
+  title.textContent=featured.title;meta.textContent=[featured.year,featured.typeLabel,featured.duration].filter(Boolean).join(' · ');
+  poster.src=featured.image||cinemaPosterArt(featured);poster.alt='ملصق '+featured.title;
+  hero.style.setProperty('--cinema-feature-image','url("'+String(featured.image||'').replace(/["\\]/g,'')+'")');
+  license.textContent=featured.playbackUrl?'نسخة مرخصة قابلة للتشغيل':'معلومات العمل';
+  document.getElementById('cinemaOscarFeatureDetails').dataset.oscarItem=featured.id;
+ }
+}
+document.getElementById('cinemaOscarHome')?.addEventListener('click',e=>{
+ const button=e.target.closest('[data-oscar-item]');if(!button)return;
+ const item=cinemaOscarHomeItems.find(x=>x.id===button.dataset.oscarItem)||cinemaLastResults.find(x=>x.id===button.dataset.oscarItem);
+ if(!item)return;
+ cinemaLastResults=[item];renderCinema([item]);
+ const detail=document.querySelector('#cinemaResults [data-cinema-open]');
+ if(detail)detail.click();
+ else document.getElementById('cinemaResults')?.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('cinemaOscarFeatureDetails')?.addEventListener('click',e=>{
+ const id=e.currentTarget.dataset.oscarItem,item=cinemaOscarHomeItems.find(x=>x.id===id)||cinemaLastResults.find(x=>x.id===id);
+ if(!item)return;cinemaLastResults=[item];renderCinema([item]);
+ document.querySelector('#cinemaResults [data-cinema-open]')?.click();
+});
+document.getElementById('cinemaOscarFeaturePoster')?.addEventListener('error',e=>{e.currentTarget.src='';e.currentTarget.style.display='none';},{once:true});
+
 const CINEMA_ARCHIVE_CANDIDATES=[
  {id:'The_General_Buster_Keaton',title:'The General',year:'1926',genres:'Comedy, Adventure'},
  {id:'his_girl_friday',title:'His Girl Friday',year:'1940',genres:'Comedy, Romance'},
@@ -4305,6 +4350,7 @@ async function cinemaLoadFeatured(){
   const matches=x=>cinemaYearMatches(x,year)&&cinemaGenreMatches(x,genre);
   let visible=base.filter(matches),note='';
   if(!visible.length&&(year||genre)){visible=base;note=' لا توجد أعمال مطابقة تماماً لهذه السنة والتصنيف في البيانات المتاحة؛ عرضنا المكتبة بدلاً من ترك الصفحة فارغة.';}
+  cinemaRenderOscarHome(base);
   renderCinema(visible);
   status.textContent='مكتبة شرف: جارٍ تحديث الفهرس المفتوح… تظهر معلومات الأعمال أولاً، ولا يتاح التشغيل الداخلي إلا للنسخ المرخّصة ذات ملف مباشر.'+note;
   const requests=await Promise.allSettled([cinemaFetchCuratedArchive(),cinemaFetchPlayableArchive('',48)]);
@@ -4314,6 +4360,7 @@ async function cinemaLoadFeatured(){
   let filtered=all.filter(matches);
   if(!filtered.length&&(year||genre)){const yearOnly=all.filter(x=>cinemaYearMatches(x,year));filtered=yearOnly.length?yearOnly:all;note=' لا توجد نتائج مطابقة للفلاتر المحددة؛ عُرضت الأعمال المتاحة بدلاً من إظهار صفحة فارغة.';}
   if(!filtered.length)filtered=base;
+  cinemaRenderOscarHome(filtered);
   renderCinema(filtered);
   const playable=filtered.filter(x=>!!x.playbackUrl).length,failed=requests.every(x=>x.status==='rejected');
   status.textContent='مكتبة شرف: '+filtered.length+' عملاً؛ منها '+playable+' أعمال لها تشغيل داخلي مباشر وبيانات ترخيص. '+(failed?'تعذر تحديث المصادر الخارجية الآن، وتظهر القائمة الأساسية.':'تم تحديث المصادر المفتوحة.')+note;
