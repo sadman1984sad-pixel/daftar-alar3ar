@@ -45,6 +45,7 @@ async function loadHome(){
 function setView(which,remember=true){
  if(remember&&state.view!==which)state.viewStack.push({view:state.view,tab:state.active});
  state.view=which;
+ $('scv2PlayerPanel').hidden=true;
  ['scv2HomeView','scv2ListingView','scv2DetailView','scv2SearchView'].forEach(id=>$(id).hidden=true);
  if(which==='home')$('scv2HomeView').hidden=false;
  if(which==='listing')$('scv2ListingView').hidden=false;
@@ -155,6 +156,7 @@ async function findLicensed(item){
 }
 function openPlayer(item,src,label,variants=[],subtitles=[]){
  const panel=$('scv2PlayerPanel');panel.hidden=false;$('scv2PlayerStatus').textContent='تم العثور على ملف مرخص؛ جارٍ تجهيز المشغّل…';
+ configurePlaybackOptions(item,variants,subtitles,src);
  const notice=$('scv2AvailabilityStatus');if(notice)notice.textContent='تم العثور على مصدر مرخص. إذا لم يبدأ التشغيل فسنظهر سبب الفشل بدلاً من شاشة فارغة.';
  const nativePlayer=window.Capacitor?.Plugins?.SharafCinemaNative;
  const saved=state.progress[item.imdb_id]?.time||0;
@@ -165,12 +167,23 @@ function openPlayer(item,src,label,variants=[],subtitles=[]){
    url:src,title:label||title(item),variants:JSON.stringify(variants),subtitles:JSON.stringify(subtitles),
    startPosition:Math.max(0,Math.round(saved*1000))
   }).then(()=>{$('scv2PlayerStatus').textContent='تم فتح المشغّل الأصلي. إذا لم يبدأ الفيلم، تحقق من صلاحية المصدر.'})
-    .catch(()=>playInWebView(item,src,label));
+    .catch(()=>playInWebView(item,src,label,variants,subtitles));
   return;
  }
- playInWebView(item,src,label);
+ playInWebView(item,src,label,variants,subtitles);
 }
-function playInWebView(item,src,label){
+function configurePlaybackOptions(item,variants,subtitles,src){
+ const quality=$('scv2Quality'),subtitle=$('scv2Subtitle');
+ const sources=variants.length?variants:[{url:src,label:'النسخة المتاحة'}];
+ quality.replaceChildren();sources.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.label||('جودة '+(i+1));quality.append(o)});
+ quality.dataset.sources=JSON.stringify(sources);quality.hidden=sources.length<2;
+ subtitle.replaceChildren();const none=document.createElement('option');none.value='';none.textContent='بدون ترجمة';subtitle.append(none);
+ subtitles.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.label||('ترجمة '+(i+1));subtitle.append(o)});
+ subtitle.dataset.sources=JSON.stringify(subtitles);subtitle.hidden=!subtitles.length;
+ subtitle.onchange=async()=>{const video=$('scv2Video');video.querySelectorAll('track').forEach(t=>t.remove());if(!subtitle.value){for(const t of video.textTracks)t.mode='disabled';return;}const selected=subtitles[Number(subtitle.value)];try{let trackUrl=selected.url;if(/\\.srt$/i.test(trackUrl)){const response=await fetch(trackUrl);if(!response.ok)throw Error('subtitle');let content=await response.text();content='WEBVTT\\n\\n'+content.replace(/(\\d{2}:\\d{2}:\\d{2}),(\\d{3})/g,'$1.$2');trackUrl=URL.createObjectURL(new Blob([content],{type:'text/vtt'}));}const track=document.createElement('track');track.kind='subtitles';track.label=selected.label||'ترجمة';track.srclang=selected.language||'ar';track.src=trackUrl;track.default=true;video.append(track);setTimeout(()=>{for(const t of video.textTracks)t.mode='showing'},300);}catch{$('scv2PlayerStatus').textContent='تعذر تحميل ملف الترجمة المحدد.'}};
+ quality.onchange=()=>{const selected=sources[Number(quality.value)];if(!selected)return;const video=$('scv2Video'),time=video.currentTime,playing=!video.paused;video.src=selected.url;video.load();video.addEventListener('loadedmetadata',()=>{if(Number.isFinite(time))video.currentTime=Math.min(time,Math.max(0,video.duration-1));if(playing)video.play().catch(()=>{})},{once:true});};
+}
+function playInWebView(item,src,label,variants=[],subtitles=[]){
  const video=$('scv2Video');video.pause();video.src=src;video.load();$('scv2PlayerTitle').textContent=label||title(item);$('scv2PlayerStatus').textContent='تم العثور على ملف فيديو من مصدر مفتوح؛ اضغط تشغيل.';video.onloadedmetadata=()=>{const p=state.progress[item.imdb_id];if(p?.time>5&&p.time<video.duration-10)video.currentTime=p.time};video.ontimeupdate=()=>{if(video.duration>0){state.progress[item.imdb_id]={item,time:video.currentTime,updated:Date.now()};save('sharafCinemaV2Progress',state.progress)}};video.onerror=()=>$('scv2PlayerStatus').textContent='تعذر تشغيل الملف في هذا المتصفح.';video.play().catch(()=>{});$('scv2PlayerPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function search(){
@@ -192,7 +205,7 @@ function restorePreviousView(){
   document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===state.active));
   $('scv2Hero').hidden=state.active!=='home';$('scv2Status').hidden=state.active!=='home';
   setView(previous.view,false);
- }else{setTab('home');return false}
+ }else{setTab('home');$('cinema')?.scrollIntoView({behavior:'smooth',block:'start'});return true}
  $('cinema')?.scrollIntoView({behavior:'smooth',block:'start'});
  return true;
 }
@@ -203,7 +216,10 @@ function closePlayerToDetails(){
 }
 function backWithinCinema(){
  if(!$('scv2PlayerPanel').hidden){closePlayerToDetails();return true}
- return restorePreviousView();
+ if(state.view!=='home'||state.viewStack.length){restorePreviousView();return true}
+ const show=window.showSharafPanel;
+ if(typeof show==='function')Promise.resolve(show('home')).catch(()=>{});
+ return true;
 }
 $('scv2Back').addEventListener('click',()=>{restorePreviousView();});
 $('scv2ClosePlayer').addEventListener('click',closePlayerToDetails);
