@@ -88,13 +88,14 @@ jobs:
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
           if (!html.includes('sharaf-awalim-timeline-v1.js?v=1')) throw new Error('Sharaf time-travel timeline controls are not linked');
           if (!html.includes('sharaf-reference-content-v375.js?v=375') || !referenceContent.includes("getElementById('religionKnowledgeLibrary')")) throw new Error('Knowledge reference content v375 is not loaded as an external script');
-          if (!sw.includes('sharaf-platform-v407-1')) throw new Error('Service worker cache is not v404');
-          const cinemaRequired = ['cinema','cinemaSearch','cinemaSearchBtn','cinemaYear','cinemaGenre','cinemaStatus','cinemaResults','cinemaVideo','cinemaOpenSearch','cinemaOpenSearchBtn','cinemaOpenStatus','cinemaOpenResults'];
+          if (!sw.includes('sharaf-platform-v408-cinema-v2')) throw new Error('Service worker cache is not v408 Cinema V2');
+          const cinemaRequired = ['cinema','scv2SearchToggle','scv2Searchbar','scv2SearchInput','scv2SearchBtn','scv2Trending','scv2Arabic','scv2World','scv2Anime','scv2Continue','scv2PlayerPanel','scv2Video','scv2PlayerStatus','scv2Fullscreen','scv2SearchResults','scv2ListingGrid','scv2Details','scv2Hero'];
           for (const id of cinemaRequired) {
-            if (!html.includes('id="'+id+'"')) throw new Error('Sharaf Cinema mount is missing #'+id);
+            if (!html.includes('id="'+id+'"')) throw new Error('Sharaf Cinema V2 mount is missing #'+id);
           }
           if (!html.includes('data-tab="cinema"')) throw new Error('Sharaf Cinema navigation entry is missing');
-          if (!html.includes('data-cinema-type="movie"')) throw new Error('Sharaf Cinema movie filter is missing');
+          if (!html.includes('data-scv2-tab="movies"') || !html.includes('data-scv2-tab="series"')) throw new Error('Sharaf Cinema V2 movie and series filters are missing');
+          if (!cinema.includes('window.Capacitor?.Plugins?.SharafCinemaNative') || !cinema.includes('nativePlayer.openPlayer')) throw new Error('Cinema V2 native Android playback bridge is missing');
           if ((html.match(/<section id="television"/g)||[]).length !== 1) throw new Error('Television section boundary changed unexpectedly');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
