@@ -162,13 +162,44 @@ $('scv2SearchBtn').addEventListener('click',search);$('scv2SearchInput').addEven
 $('scv2HeroExplore').addEventListener('click',()=>setTab('movies'));
 document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.scv2Tab)));
 $('scv2Sort').addEventListener('change',()=>{const items=state.active==='favorites'?state.favorites:state.active==='series'?state.series:state.active==='anime'?state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g))):state.movies;renderListing(items)});
-$('scv2Back').addEventListener('click',()=>{
+function restorePreviousView(){
  const previous=state.viewStack.pop();
- if(previous){state.active=previous.tab;document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===state.active));$('scv2Hero').hidden=state.active!=='home';$('scv2Status').hidden=state.active!=='home';setView(previous.view,false);}
- else setTab('home');
+ if(previous){
+  state.active=previous.tab;
+  document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===state.active));
+  $('scv2Hero').hidden=state.active!=='home';$('scv2Status').hidden=state.active!=='home';
+  setView(previous.view,false);
+ }else{setTab('home');return false}
  $('cinema')?.scrollIntoView({behavior:'smooth',block:'start'});
+ return true;
+}
+function closePlayerToDetails(){
+ const v=$('scv2Video');v.pause();v.removeAttribute('src');v.load();
+ $('scv2PlayerPanel').hidden=true;$('scv2DetailView').hidden=false;
+ $('scv2DetailView').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function backWithinCinema(){
+ if(!$('scv2PlayerPanel').hidden){closePlayerToDetails();return true}
+ return restorePreviousView();
+}
+$('scv2Back').addEventListener('click',()=>{restorePreviousView();});
+$('scv2ClosePlayer').addEventListener('click',closePlayerToDetails);
+$('scv2PlayerLibrary').addEventListener('click',()=>{
+ closePlayerToDetails();
+ restorePreviousView();
 });
-$('scv2ClosePlayer').addEventListener('click',()=>{const v=$('scv2Video');v.pause();v.removeAttribute('src');v.load();$('scv2PlayerPanel').hidden=true;$('scv2DetailView').hidden=false;$('scv2DetailView').scrollIntoView({behavior:'smooth',block:'start'});});
+const nativeApp=window.Capacitor?.Plugins?.App;
+if(nativeApp&&typeof nativeApp.addListener==='function'){
+ nativeApp.addListener('backButton',event=>{
+  const cinemaActive=$('cinema')?.classList.contains('active');
+  if(cinemaActive&&backWithinCinema())return;
+  if(event?.canGoBack)window.history.back();
+  else if(typeof nativeApp.exitApp==='function')nativeApp.exitApp();
+ }).catch?.(()=>{});
+}
+window.addEventListener('popstate',()=>{
+ if($('cinema')?.classList.contains('active'))backWithinCinema();
+});
 $('scv2Fullscreen').addEventListener('click',()=>{const v=$('scv2Video');if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){const v=$('scv2Video');if(v&&!v.paused&&v.currentTime>0)save('sharafCinemaV2LastPosition',v.currentTime)}});
 loadHome();
