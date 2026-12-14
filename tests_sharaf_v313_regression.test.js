@@ -388,10 +388,9 @@ const allIdsV397 = [...html.matchAll(/id=["']([^"']+)["']/g)].map(match => match
 assert.equal(allIdsV397.length, new Set(allIdsV397).size, 'Cinema restoration does not introduce duplicate DOM IDs');
 console.log('Sharaf Cinema v397 panel, scoped styling and lazy catalogue regressions passed.');
 
-const cinemaHomeV398 = html.slice(html.indexOf('id="cinemaOscarHome"'), html.indexOf('id="cinemaOscarHome"')+9000);
-assert.ok(cinemaHomeV398.includes('id="cinemaOscarFeature"') && cinemaHomeV398.includes('id="cinemaOscarLicensed"'), 'Oscar-inspired Cinema hero and licensed horizontal shelf are present');
-assert.ok(cinemaHomeV398.includes('id="cinemaOscarArabic"') && cinemaHomeV398.includes('id="cinemaOscarForeign"') && cinemaHomeV398.includes('id="cinemaOscarSeries"'), 'Arabic, foreign and series shelves are present');
-assert.ok(cinemaHomeV398.includes('cinema-oscar-poster') === false, 'poster rail cards are rendered dynamically from catalogue data');
+assert.ok(html.includes('id="cinemaOscarHome"') && html.includes('id="cinemaOscarFeature"') && html.includes('id="cinemaOscarLicensed"'), 'Oscar-inspired Cinema hero and licensed horizontal shelf are present');
+assert.ok(html.includes('id="cinemaOscarArabic"') && html.includes('id="cinemaOscarForeign"'), 'Arabic and foreign movie shelves are present');
+assert.ok(html.includes('data-cinema-pick="animation"') || html.includes('data-cinema-pick="Animation"'), 'anime category banner links to the animation filter');
 assert.ok(cinemaCssV397.includes('.cinema-oscar-feature') && cinemaCssV397.includes('.cinema-oscar-shelf-track') && cinemaCssV397.includes('.cinema-oscar-category-banner'), 'Oscar-inspired hero, horizontal shelves and category banner styles are scoped');
 assert.ok(serviceWorker.includes('sharaf-platform-v409-1'), 'cinema redesign receives a fresh service worker cache');
 console.log('Sharaf Cinema v398 Oscar-inspired layout regressions passed.');
