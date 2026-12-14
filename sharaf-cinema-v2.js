@@ -65,10 +65,10 @@ function setTab(tab){
  if(tab.startsWith('genre:')){state.listingGenre=tab.slice(6);items=state.collections[state.listingGenre]||[];heading='أفلام '+state.listingGenre;}
  if(tab==='movies'){items=state.movies;heading='الأفلام'}
  if(tab==='series'){items=state.series;heading='المسلسلات'}
- if(tab==='anime'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g)));heading='الأنمي والرسوم المتحركة'}
- if(tab==='documentary'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/documentary/i.test(g)));heading='الأفلام الوثائقية'}
+ if(tab==='anime'){state.listingGenre='Animation';items=state.collections.Animation||[];heading='الأنمي والرسوم المتحركة'}
+ if(tab==='documentary'){state.listingGenre='Documentary';items=state.collections.Documentary||[];heading='الأفلام الوثائقية'}
  if(tab==='favorites'){items=state.favorites;heading='مفضلتي'}
- state.listingType=(tab==='movies'||tab.startsWith('genre:'))?'movie':(tab==='series'?'series':'');
+ state.listingType=(tab==='movies'||tab.startsWith('genre:')||tab==='anime'||tab==='documentary')?'movie':(tab==='series'?'series':'');
  $('scv2ListingTitle').textContent=heading;$('scv2ListingEyebrow').textContent='مكتبة سينما شرف';
  renderListing(items);setView('listing',false);
 }
@@ -195,7 +195,7 @@ function playInWebView(item,src,label,variants=[],subtitles=[]){
 async function search(){
  const q=$('scv2SearchInput').value.trim();if(!q)return;
  $('scv2SearchTitle').textContent='نتائج البحث عن: '+q;setView('search');$('scv2SearchResults').replaceChildren(el('p','scv2-status','جارٍ البحث…'));
- try{const items=/^\\d{4}$/.test(q)?await catalog('movie',0,'',q,'year'):await catalog('movie',0,q);$('scv2SearchResults').replaceChildren();items.forEach(x=>$('scv2SearchResults').append(card(x)));if(!items.length)$('scv2SearchResults').append(el('p','scv2-empty','لا توجد أفلام مطابقة.'));}
+ try{const items=/^\d{4}$/.test(q)?await catalog('movie',0,'',q,'year'):await catalog('movie',0,q);$('scv2SearchResults').replaceChildren();items.forEach(x=>$('scv2SearchResults').append(card(x)));if(!items.length)$('scv2SearchResults').append(el('p','scv2-empty','لا توجد أفلام مطابقة.'));}
  catch{$('scv2SearchResults').replaceChildren(el('p','scv2-empty','تعذر تنفيذ البحث حالياً.'))}
 }
 $('scv2SearchToggle').addEventListener('click',()=>$('scv2Searchbar').classList.toggle('open'));
