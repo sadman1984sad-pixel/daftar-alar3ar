@@ -82,13 +82,13 @@ jobs:
           if (!mobile.includes('dataset.widgetTab') || !mobile.includes('show(type)')) throw new Error('Syrian League in-app tabs are missing');
           if (!html.includes('name="application-version" content="396"')) throw new Error('App version metadata is not v396');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v2.js?v=3') || !html.includes('sharaf-cinema-v2.css?v=1')) throw new Error('New Sharaf Cinema V2 section or assets are missing');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v2.js?v=4') || !html.includes('sharaf-cinema-v2.css?v=1')) throw new Error('New Sharaf Cinema V2 section or assets are missing');
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('findLicensed')) throw new Error('New Cinema V2 catalogue or legal playback verification is missing');
           if (!cinemaCss.includes('#cinema.sharaf-cinema-v2')) throw new Error('New Cinema V2 isolated visual system is missing');
           if (!html.includes('sharaf-calendar-v357.js?v=357')) throw new Error('Calendar v357 is not linked');
           if (!html.includes('sharaf-awalim-timeline-v1.js?v=1')) throw new Error('Sharaf time-travel timeline controls are not linked');
           if (!html.includes('sharaf-reference-content-v375.js?v=375') || !referenceContent.includes("getElementById('religionKnowledgeLibrary')")) throw new Error('Knowledge reference content v375 is not loaded as an external script');
-          if (!sw.includes('sharaf-platform-v411-cinema-pagination')) throw new Error('Service worker cache is not v408 Cinema V2');
+          if (!sw.includes('sharaf-platform-v412-cinema-navigation-quality')) throw new Error('Service worker cache is not v408 Cinema V2');
           const cinemaRequired = ['cinema','scv2SearchToggle','scv2Searchbar','scv2SearchInput','scv2SearchBtn','scv2Trending','scv2Arabic','scv2World','scv2Anime','scv2Continue','scv2PlayerPanel','scv2Video','scv2PlayerStatus','scv2Fullscreen','scv2SearchResults','scv2ListingGrid','scv2Details','scv2Hero'];
           for (const id of cinemaRequired) {
             if (!html.includes('id="'+id+'"')) throw new Error('Sharaf Cinema V2 mount is missing #'+id);
