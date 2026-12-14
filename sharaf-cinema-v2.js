@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const state={movies:[],series:[],active:'home',view:'home',viewStack:[],listingType:'',loadingMore:false,current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
+const state={movies:[],series:[],collections:{},active:'home',view:'home',viewStack:[],listingType:'',listingGenre:'',loadingMore:false,current:null,cache:new Map(),favorites:load('sharafCinemaV2Favorites',[]),progress:load('sharafCinemaV2Progress',{})};
 const API='https://v3-cinemeta.strem.io';
 const safe=(v)=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
@@ -23,23 +23,27 @@ function card(item){
 }
 function fillRow(id,items){const node=$(id);node.replaceChildren();items.slice(0,24).forEach(x=>node.append(card(x)));if(!items.length)node.append(el('p','scv2-empty','لا توجد نتائج متاحة حالياً.'))}
 function posterFallback(item){return item}
-async function catalog(type,skip=0,search=''){
- const url=search?API+'/catalog/'+type+'/top/search='+encodeURIComponent(search)+'.json':API+'/catalog/'+type+'/top/skip='+skip+'.json';
+async function catalog(type,skip=0,search='',genre=''){
+ const parts=[];if(genre)parts.push('genre='+encodeURIComponent(genre));if(search)parts.push('search='+encodeURIComponent(search));if(skip>0)parts.push('skip='+skip);
+ const url=API+'/catalog/'+type+'/top'+(parts.length?'/'+parts.join('/'):'')+'.json';
  const res=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('catalog '+res.status);
  const data=await res.json();return (data.metas||[]).map(x=>({...x,type}));
 }
 async function loadHome(){
- status('جارٍ تحميل مكتبة الأفلام والمسلسلات…');
+ status('جارٍ تحميل مكتبة الأفلام وتصنيفاتها…');
+ const genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation'];
  try{
-  const [m,s]=await Promise.all([catalog('movie',0),catalog('series',0)]);
-  state.movies=m;state.series=s;
+  const results=await Promise.all([catalog('movie',0),...genres.map(g=>catalog('movie',0,'',g))]);
+  const m=results[0];state.movies=m;state.collections=Object.fromEntries(genres.map((g,i)=>[g,results[i+1]]));
   fillRow('scv2Trending',m.slice(0,18));
-  fillRow('scv2Arabic',m.filter(x=>/[\u0600-\u06FF]/.test(title(x))).slice(0,18));
-  fillRow('scv2World',m.filter(x=>!/[\u0600-\u06FF]/.test(title(x))).slice(0,18));
-  fillRow('scv2Anime',m.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g))).slice(0,18));
+  const arabicCountries=/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia|algeria|uae|united arab|kuwait|qatar|bahrain|oman|palestine|yemen|libya/i;
+  fillRow('scv2Arabic',m.filter(x=>/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||''))).slice(0,18));
+  fillRow('scv2World',m.filter(x=>!(/[\u0600-\u06FF]/.test(title(x))||arabicCountries.test(String(x.country||'')))).slice(0,18));
+  fillRow('scv2Anime',state.collections.Animation.slice(0,18));
+  genres.forEach(g=>fillRow('scv2Genre'+g.replace(/[^A-Za-z]/g,''),state.collections[g].slice(0,18)));
   const history=Object.values(state.progress).sort((a,b)=>(b.updated||0)-(a.updated||0)).map(x=>x.item);
   fillRow('scv2Continue',history.filter(Boolean));
-  status('تم تحميل '+m.length+' بطاقة فيلم و'+s.length+' بطاقة مسلسل من فهرس المعلومات. هذه بيانات تعريفية وليست روابط تشغيل؛ يتم فحص المصدر المرخص لكل عمل قبل إظهار المشغّل.');
+  status('تم تحميل '+m.length+' فيلماً في الواجهة الرئيسية، مع مكتبات مستقلة حسب النوع. هذه بيانات تعريفية؛ لا يظهر التشغيل إلا عند العثور على مصدر مصرح به.');
  }catch(e){status('تعذر تحميل فهرس الأفلام حالياً. تحقق من اتصال الإنترنت ثم أعد تحميل القسم.');$('scv2Trending').replaceChildren(el('p','scv2-empty','تعذر الاتصال بمكتبة الأفلام.'));}
 }
 function setView(which,remember=true){
@@ -57,6 +61,8 @@ function setTab(tab){
  $('scv2Hero').hidden=tab!=='home';$('scv2Status').hidden=tab!=='home';
  if(tab==='home'){setView('home',false);return}
  let items=[],heading='';
+ state.listingGenre='';
+ if(tab.startsWith('genre:')){state.listingGenre=tab.slice(6);items=state.collections[state.listingGenre]||[];heading='أفلام '+state.listingGenre;}
  if(tab==='movies'){items=state.movies;heading='الأفلام'}
  if(tab==='series'){items=state.series;heading='المسلسلات'}
  if(tab==='anime'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g)));heading='الأنمي والرسوم المتحركة'}
@@ -82,7 +88,7 @@ async function loadMore(){
  const type=state.listingType,items=type==='series'?state.series:state.movies;
  const button=$('scv2LoadMore');button.disabled=true;button.textContent='جارٍ تحميل المزيد…';
  try{
-  const next=await catalog(type,items.length);
+  const next=await catalog(type,items.length,'',state.listingGenre);
   const seen=new Set(items.map(x=>x.imdb_id));
   const fresh=next.filter(x=>x.imdb_id&&!seen.has(x.imdb_id));
   items.push(...fresh);
