@@ -80,17 +80,22 @@ async function loadMore(){
  state.loadingMore=true;
  const type=state.listingType,items=type==='series'?state.series:state.movies;
  const button=$('scv2LoadMore');button.disabled=true;button.textContent='جارٍ تحميل المزيد…';
+ let result='more';
  try{
   const next=await catalog(type,items.length);
   const seen=new Set(items.map(x=>x.imdb_id));
   const fresh=next.filter(x=>x.imdb_id&&!seen.has(x.imdb_id));
   items.push(...fresh);
-  renderListing(items);
-  if(!fresh.length)button.textContent='لا توجد نتائج إضافية حالياً';
+  if(!fresh.length)result='end';
+  if(state.listingType===type&&state.view==='listing')renderListing(items);
  }catch{
-  button.textContent='تعذر التحميل — حاول مجدداً';
+  result='error';
  }finally{
-  state.loadingMore=false;button.disabled=false;
+  state.loadingMore=false;
+  if(state.listingType===type&&state.view==='listing'){
+   button.disabled=false;
+   button.textContent=result==='end'?'لا توجد نتائج إضافية حالياً':result==='error'?'تعذر التحميل — حاول مجدداً':'تحميل المزيد من '+(type==='series'?'المسلسلات':'الأفلام');
+  }
  }
 }
 function toggleFav(item){
@@ -153,7 +158,24 @@ async function findLicensed(item){
   if(notice)notice.textContent='لم نعثر على ملف فيديو مرخص يطابق هذا العمل. بقيت معلومات الفيلم متاحة، لكن لا يوجد تشغيل متاح حالياً لهذا العنوان.';
  }catch{if(notice)notice.textContent='تعذر الاتصال بمصادر التحقق الآن. لم نفتح مشغّلاً فارغاً؛ أعد المحاولة لاحقاً.'}
 }
+function prepareWebSubtitles(subtitles){
+ const video=$('scv2Video'),select=$('scv2Subtitle');
+ video.querySelectorAll('track[data-scv2-track]').forEach(track=>track.remove());
+ select.replaceChildren(new Option('بدون ترجمة',''));
+ const playable=(subtitles||[]).filter(s=>s.url&&(/\\.vtt(?:$|[?#])/i.test(s.url)||/text\\/vtt/i.test(s.mimeType||'')));
+ if(!playable.length){select.append(new Option('لا تتوفر ترجمة WebVTT لهذا المصدر',''));return;}
+ playable.forEach((s,i)=>{
+  const label=(s.language==='ar'?'العربية':s.language==='en'?'الإنجليزية':'ترجمة')+' — '+(s.label||('مسار '+(i+1)));
+  select.append(new Option(label,String(i)));
+  const track=document.createElement('track');
+  track.dataset.scv2Track='1';track.kind='subtitles';track.src=s.url;
+  track.srclang=s.language==='ar'?'ar':s.language==='en'?'en':'und';
+  track.label=label;video.append(track);
+ });
+ select.value='';
+}
 function openPlayer(item,src,label,variants=[],subtitles=[]){
+ prepareWebSubtitles(subtitles);
  const panel=$('scv2PlayerPanel');panel.hidden=false;$('scv2PlayerStatus').textContent='تم العثور على ملف مرخص؛ جارٍ تجهيز المشغّل…';
  const notice=$('scv2AvailabilityStatus');if(notice)notice.textContent='تم العثور على مصدر مرخص. إذا لم يبدأ التشغيل فسنظهر سبب الفشل بدلاً من شاشة فارغة.';
  const nativePlayer=window.Capacitor?.Plugins?.SharafCinemaNative;
@@ -222,6 +244,12 @@ if(nativeApp&&typeof nativeApp.addListener==='function'){
 }
 window.addEventListener('popstate',()=>{
  if($('cinema')?.classList.contains('active'))backWithinCinema();
+});
+$('scv2Subtitle').addEventListener('change',()=>{
+ const selected=$('scv2Subtitle').value;
+ $('scv2Video').querySelectorAll('track[data-scv2-track]').forEach((track,index)=>{
+  if(track.track)track.track.mode=selected!==''&&Number(selected)===index?'showing':'disabled';
+ });
 });
 $('scv2Fullscreen').addEventListener('click',()=>{const v=$('scv2Video');if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){const v=$('scv2Video');if(v&&!v.paused&&v.currentTime>0)save('sharafCinemaV2LastPosition',v.currentTime)}});
