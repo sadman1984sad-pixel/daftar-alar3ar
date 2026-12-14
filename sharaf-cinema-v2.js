@@ -68,7 +68,7 @@ function setTab(tab){
  if(tab==='anime'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/animation|anime/i.test(g)));heading='الأنمي والرسوم المتحركة'}
  if(tab==='documentary'){items=state.movies.filter(x=>(x.genres||[]).some(g=>/documentary/i.test(g)));heading='الأفلام الوثائقية'}
  if(tab==='favorites'){items=state.favorites;heading='مفضلتي'}
- state.listingType=tab==='movies'?'movie':(tab==='series'?'series':'');
+ state.listingType=(tab==='movies'||tab.startsWith('genre:'))?'movie':(tab==='series'?'series':'');
  $('scv2ListingTitle').textContent=heading;$('scv2ListingEyebrow').textContent='مكتبة سينما شرف';
  renderListing(items);setView('listing',false);
 }
@@ -85,7 +85,7 @@ function renderListing(items){
 async function loadMore(){
  if(!state.listingType||state.loadingMore)return;
  state.loadingMore=true;
- const type=state.listingType,items=type==='series'?state.series:state.movies;
+ const type=state.listingType,items=state.listingGenre?(state.collections[state.listingGenre]||[]):(type==='series'?state.series:state.movies);
  const button=$('scv2LoadMore');button.disabled=true;button.textContent='جارٍ تحميل المزيد…';
  try{
   const next=await catalog(type,items.length,'',state.listingGenre);
