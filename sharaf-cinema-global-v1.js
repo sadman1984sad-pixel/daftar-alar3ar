@@ -239,8 +239,8 @@ toolbar.append(info,comments,add,media);
 }
 const LICENSE=/creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i;
 function fileURL(id,file){return 'https://archive.org/download/'+encodeURIComponent(id)+'/'+String(file).split('/').map(encodeURIComponent).join('/')}
-async function resolveSources(x){
- $('scv2ServerSheet').hidden=false;$('scv2ServerTitle').textContent='سيرفرات المشاهدة · '+name(x);
+async function resolveSources(x,autoPlay=false){
+ if(!autoPlay)$('scv2ServerSheet').hidden=false;$('scv2ServerTitle').textContent='سيرفرات المشاهدة · '+name(x);
  $('scv2ServerList').replaceChildren(el('p','scv2-server-loading','نفحص المصادر المفتوحة المطابقة لهذا الفيلم…'));
  $('scv2ServerStatus').textContent='يُعرض فقط ملف فيديو اجتاز فحص الترخيص ووجود الملف.';$('scv2PlayerPanel').hidden=false;$('scv2PlayerTitle').textContent=name(x);$('scv2PlayerStatus').textContent='جارٍ التحقق من مصدر الفيلم…';
  state.sources=[];
@@ -268,13 +268,17 @@ async function resolveSources(x){
     $('scv2ServerStatus').textContent='تم فحص '+Math.min(i+2,candidates.length)+' من '+candidates.length+' نتائج محتملة…';
    }
   }
-  renderServers(x);
+  if(!autoPlay)renderServers(x);
  }catch(e){
   const box=el('div','scv2-server-empty');
   box.append(el('p','','تعذر الوصول إلى فهرس الأفلام المرخصة الآن. لم نعثر على مصدر مؤكد، لذلك لن نعرض رابطاً غير متحقق منه.'));
   const retry=el('button','scv2-server-retry','إعادة فحص المصادر');retry.type='button';retry.onclick=()=>resolveSources(x);box.append(retry);
   $('scv2ServerList').replaceChildren(box);
   $('scv2ServerStatus').textContent='توقف الفحص بأمان؛ يمكنك إعادة المحاولة عند تحسن الاتصال.';
+ }
+ if(autoPlay){
+  if(state.sources.length&&state.sources[0].variants?.length)play(x,state.sources[0],state.sources[0].variants[0]);
+  else{$('scv2PlayerPanel').hidden=false;$('scv2PlayerPlaceholder').hidden=false;$('scv2PlayerStatus').textContent='لم نعثر على مصدر مرخّص قابل للتشغيل لهذا الفيلم حالياً. لم نعرض رابطاً وهمياً.';$('scv2PlayerPanel').scrollIntoView({behavior:'smooth',block:'start'});}
  }
 }
 function renderServers(x){const list=$('scv2ServerList');list.replaceChildren();if(!state.sources.length){const box=el('div','scv2-server-empty');box.append(el('p','','لا يوجد حالياً ملف فيديو مطابق اجتاز فحص الترخيص لهذا الفيلم. بيانات الفيلم وملصقه لا تعني أن بثه متاح مجاناً.'));const retry=el('button','scv2-server-retry','إعادة فحص المصادر');retry.type='button';retry.onclick=()=>resolveSources(x);box.append(retry);list.append(box);$('scv2ServerStatus').textContent='لا توجد مصادر تشغيل مؤكدة لهذا العنوان.';return}state.sources.forEach((s,i)=>{const row=el('article','scv2-server-card'),head=el('div','scv2-server-head');head.append(el('strong','', 'السيرفر '+(i+1)+' · '+s.name),el('span','scv2-server-license','مرخّص'));row.append(head);s.variants.forEach(v=>{const group=el('div','scv2-server-variant'),b=el('button','scv2-quality-button','▶  '+v.label),d=el('button','scv2-download-button','↓ تحميل');b.onclick=()=>play(x,s,v);d.onclick=()=>{const a=document.createElement('a');a.href=v.url;a.download=(name(x).replace(/[^\w\u0600-\u06FF-]+/g,'_')||'film')+'.mp4';a.target='_blank';document.body.append(a);a.click();a.remove()};group.append(b,d);row.append(group)});list.append(row)});$('scv2ServerStatus').textContent='تم العثور على '+state.sources.length+' مصدر اجتاز فحص الترخيص ووجود ملف فيديو.'}
