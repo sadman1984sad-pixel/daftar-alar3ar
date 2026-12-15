@@ -229,13 +229,13 @@ async function findLicensed(item){
  panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false;placeholder.textContent='جارٍ البحث عن نسخة فيديو معلنة الترخيص ومطابقة لهذا الفيلم…';
  if(notice)notice.textContent='يجري فحص نتائج متعددة والتحقق من وجود ملفات فيديو فعلية.';
  try{
-  const raw=title(item),safeTitle=raw.replace(/["\\\\]/g,' ').replace(/[^\\w\\s\\u0600-\\u06FF-]/g,' ').trim().slice(0,90);
+  const raw=title(item),safeTitle=raw.replace(/["\\]/g,' ').replace(/[^\w\s\u0600-\u06FF-]/g,' ').trim().slice(0,90);
   const q='mediatype:movies AND title:('+safeTitle+') AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons.org*)';
   const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&rows=50&page=1&output=json&sort[]=downloads+desc';
   const r=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('archive search '+r.status);
   const docs=(await r.json()).response?.docs||[];
-  const norm=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\\u0600-\\u06ff]+/g,' ').trim();
-  const tokens=s=>new Set(norm(s).split(/\\s+/).filter(w=>w.length>1));
+  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
+  const tokens=s=>new Set(norm(s).split(/\s+/).filter(w=>w.length>1));
   const score=(a,b)=>{const A=tokens(a),B=tokens(b);if(!A.size||!B.size)return 0;let hit=0;A.forEach(w=>{if(B.has(w))hit++});return hit/Math.max(A.size,B.size)};
   const wanted=norm(raw),ranked=docs.map(d=>({...d,match:score(raw,d.title)})).filter(d=>LICENSE.test(d.licenseurl||'')&&(norm(d.title)===wanted||d.match>=0.72)).sort((a,b)=>b.match-a.match);
   for(const d of ranked.slice(0,18)){
@@ -243,11 +243,11 @@ async function findLicensed(item){
    const mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier),{cache:'no-store'});if(!mr.ok)continue;
    const md=await mr.json(),allFiles=(md.files||[]).filter(f=>!f.private&&!String(f.name||'').includes('_thumb')&&Number(f.size)>0);
    const lic=md.metadata?.licenseurl||d.licenseurl||'';if(!LICENSE.test(lic))continue;
-   const videos=allFiles.filter(f=>/\\.(mp4|webm|ogv)$/i.test(f.name||'')).sort((a,b)=>(Number(b.height)||0)-(Number(a.height)||0)||(Number(b.size)||0)-(Number(a.size)||0));
+   const videos=allFiles.filter(f=>/\.(mp4|webm|ogv)$/i.test(f.name||'')).sort((a,b)=>(Number(b.height)||0)-(Number(a.height)||0)||(Number(b.size)||0)-(Number(a.size)||0));
    if(!videos.length)continue;
    const variants=[],seen=new Set();
    videos.forEach(f=>{const h=Number(f.height)||0,k=h?String(h):f.name;if(seen.has(k))return;seen.add(k);variants.push({url:archiveFileUrl(d.identifier,f.name),label:h?h+'p':(f.format||'فيديو'),type:'file'});});
-   const subtitles=allFiles.filter(f=>/\\.(srt|vtt|ass|ssa)$/i.test(f.name||'')).map(f=>({url:archiveFileUrl(d.identifier,f.name),label:String(f.name).split('/').pop(),language:/ar|arabic|ara/i.test(f.name)?'ar':'en',mimeType:archiveSubtitleMime(f.name)}));
+   const subtitles=allFiles.filter(f=>/\.(srt|vtt|ass|ssa)$/i.test(f.name||'')).map(f=>({url:archiveFileUrl(d.identifier,f.name),label:String(f.name).split('/').pop(),language:/ar|arabic|ara/i.test(f.name)?'ar':'en',mimeType:archiveSubtitleMime(f.name)}));
    if(variants.length){openPlayer(item,variants[0].url,d.title,variants,subtitles);return}
   }
   placeholder.hidden=false;placeholder.textContent='لم نعثر على نسخة مرخّصة تطابق هذا الفيلم في المصادر المفتوحة التي فُحصت. يمكنك إضافة رابط تملكه من قسم «مصادر المشاهدة» أدناه.';
