@@ -208,28 +208,19 @@ assert.ok(syrianLeagueSource.includes('whichchannel.tv/football/syria/premier-le
 assert.ok(syrianLeagueSource.includes('rotascore-credit') && syrianLeagueSource.includes('www.rotascore.com/ar'), 'Rotascore attribution remains visible under widgets');
 assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no unverified direct M3U/HLS stream is embedded');
 assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
-const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
-const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
-assert.ok(cinemaSource.includes('async function resolveSources(x)') && cinemaSource.includes('function renderServers(x)'), 'Cinema rebuild has real source discovery and server-list rendering');
-assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"'), 'Cinema rebuild includes a server bottom sheet');
-assert.ok(html.includes('sharaf-cinema-global-v1.js?v=437') && serviceWorker.includes('sharaf-cinema-global-v1.js?v=437') && html.includes('sharaf-cinema-v2.css?v=10') && serviceWorker.includes('sharaf-cinema-v2.css?v=10') && serviceWorker.includes('sharaf-platform-v437-cinema-poster-retain') && !serviceWorker.includes('"./cinema/catalog.json"'), 'Cinema engine and stylesheet remain cached while the absent optional catalogue is excluded from precache');
-const cinemaGlobal = fs.readFileSync(path.join(root, 'sharaf-cinema-global-v1.js'), 'utf8');
-assert.ok(cinemaGlobal.includes('إعادة فحص المصادر') && cinemaGlobal.includes("video.style.setProperty('display','none','important')"), 'Cinema source retry and external-provider empty-player handling are present');
-assert.ok(cinemaGlobal.includes('collection:feature_films AND mediatype:movies') && cinemaGlobal.includes('collection:prelinger AND mediatype:movies') && cinemaGlobal.includes('collection:moviesandfilms AND mediatype:movies') && cinemaGlobal.includes('function iaIsFeatureFilm') && cinemaGlobal.includes('>=2100') && cinemaGlobal.includes('>=20000000') && cinemaGlobal.includes('iaStreamReachable') && cinemaGlobal.includes('./cinema/catalog.json'), 'Cinema archive uses multiple curated collections, full-length licence gates and reachable stream checks');
-assert.ok(cinemaGlobal.includes('async function resolveSources(x,autoPlay=false)') && cinemaGlobal.includes('resolveSources(x,false)') && cinemaGlobal.includes('images.metahub.space') && cinemaGlobal.includes('__ia_thumb.jpg'), 'Cinema direct-player navigation and poster fallback chain are present');
-assert.ok(cinemaGlobal.includes('b.append(im);setPosterImage(im,x,') && cinemaGlobal.includes('visual.append(posterImg);setPosterImage(posterImg,x,'), 'Cinema poster elements are attached before image loading and fallback handling');
-assert.ok(cinemaGlobal.includes('function poster(x){return posterCandidates(x)[0]||\'\'}') && cinemaGlobal.includes('archiveIdentifier:sourceRecord.archiveIdentifier') && cinemaGlobal.includes('archiveVariants:sourceRecord.archiveVariants'), 'Cinema player poster helper and licensed source metadata are preserved when details load');
-const cinemaHome = cinemaGlobal.slice(cinemaGlobal.indexOf('async function loadHome(){'), cinemaGlobal.indexOf('\nfunction push(v)'));
-assert.ok(cinemaHome.includes('state.archiveMovies=await archiveCatalog') && !cinemaHome.includes('catalog('), 'Cinema home only populates cards from verified playable archive films');
-assert.ok(cinemaGlobal.includes('const results=await archiveCatalog(q,1)') && !cinemaGlobal.includes('Promise.allSettled([catalog(\'\',0,q),archiveCatalog(q,1)])'), 'Cinema search only returns verified playable films');
-assert.ok(cinemaGlobal.includes('state.favorites.filter(y=>state.archiveMovies.some(x=>key(x)===key(y)))'), 'Cinema favorites are limited to verified playable films');
-assert.ok(cinemaSource.includes("function back()") && cinemaSource.includes("state.stack.pop()"), 'Cinema internal back navigation stays inside the cinema section');
-assert.ok(cinemaSource.includes('sharafCinemaV3Favorites') && cinemaSource.includes('sharafCinemaV3Progress'), 'Cinema rebuild uses isolated fresh storage keys');
-assert.ok(cinemaSource.includes("scv2-detail-layout") && cinemaSource.includes("scv2-metadata-strip") && cinemaSource.includes("scv2-main-watch") && cinemaSource.includes("scv2-main-download"), 'Cinema film page follows the Oscar-style poster, metadata and primary actions structure');
-assert.ok(cinemaSource.includes("scv2-film-toolbar") && cinemaSource.includes("scv2-vote-panel") && cinemaSource.includes("scv2CommentsNotice"), 'Cinema film page includes information, comments, favorites/media and rating controls');
-assert.ok(cinemaCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))") && cinemaCss.includes(".scv2-detail-layout") && cinemaCss.includes(".scv2-metadata-strip"), 'Cinema mobile layout uses a two-column poster shelf and dedicated film details layout');
-assert.ok(cinemaCss.includes("inset:0 0 calc(82px + env(safe-area-inset-bottom)) 0") && cinemaCss.includes("z-index:2147483000"), 'Cinema server sheet stays above page navigation and clear of bottom navigation');
-console.log('Sharaf Cinema clean rebuild navigation regression checks passed.');
+const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v3.js'), 'utf8');
+const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v3.css'), 'utf8');
+assert.ok(cinemaSource.includes('v3-cinemeta.strem.io') && cinemaSource.includes('function validMeta(x)'), 'Cinema V3 uses a fresh metadata catalogue and filters unsuitable titles');
+assert.ok(cinemaSource.includes('function renderDetails(x)') && cinemaSource.includes('function play(x)'), 'Cinema V3 includes dedicated details and direct licensed playback');
+assert.ok(cinemaSource.includes('archiveVariants') && cinemaSource.includes('shcQuality') && cinemaSource.includes('shcSubtitle'), 'Cinema V3 supports verified sources, quality and subtitles');
+assert.ok(cinemaSource.includes('sharafCinemaV4') && cinemaSource.includes('progress') && cinemaSource.includes('favorites'), 'Cinema V3 uses isolated favorites and playback progress');
+assert.ok(cinemaCss.includes('.shc-hero') && cinemaCss.includes('.shc-detail') && cinemaCss.includes('.shc-player'), 'Cinema V3 has a separate visual design system');
+assert.ok(html.includes('<section id="cinema"') && html.includes('sharaf-cinema-v3.js?v=1') && html.includes('sharaf-cinema-v3.css?v=1'), 'Cinema V3 is mounted in its own platform section');
+assert.ok(serviceWorker.includes('sharaf-platform-v438-cinema-rebuild') && serviceWorker.includes('sharaf-cinema-v3.js?v=1'), 'Cinema V3 assets are versioned in the service worker');
+assert.ok(!html.includes('sharaf-cinema-global-v1.js') && !html.includes('sharaf-cinema-v2.css') && !serviceWorker.includes('sharaf-cinema-v2.js'), 'Legacy Cinema assets are no longer loaded');
+assert.ok((html.match(/<section id="television"/g)||[]).length===1 && html.includes('id="matches"'), 'Television and Matches sections remain in the platform');
+console.log('Sharaf Cinema V3 rebuild regression checks passed.');
+
 
 
 // v360 cache-coherence and idempotent section-mount regressions.
