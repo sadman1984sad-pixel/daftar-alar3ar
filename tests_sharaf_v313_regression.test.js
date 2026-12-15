@@ -233,7 +233,7 @@ console.log('Sharaf Cinema clean rebuild navigation regression checks passed.');
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
 assert.ok(html.includes('name="application-version" content="431"'), 'application version matches canonical v428');
-assert.strictEqual(fs.readFileSync(path.join(root, 'VERSION.txt'), 'utf8').trim(), '430', 'VERSION.txt matches the canonical application version');
+assert.strictEqual(fs.readFileSync(path.join(root, 'VERSION.txt'), 'utf8').trim(), '431', 'VERSION.txt matches the canonical application version');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
 assert.ok(serviceWorker.includes('sharaf-platform-v431-cinema-verified-index'), 'Service Worker cache is bumped for native navigation restoration');
