@@ -64,7 +64,7 @@ function encodeArchivePath(id, name) {
         const metadata = await metadataResponse.json();
         const license = metadata.metadata?.licenseurl || doc.licenseurl || '';
         if (!licensePattern.test(license)) continue;
-        const file = (metadata.files || []).find(f => !f.private && Number(f.size) > 0 && /\\.(mp4|webm|ogv)$/i.test(f.name || ''));
+        const file = (metadata.files || []).find(f => !f.private && Number(f.size) > 0 && /\.(mp4|webm|ogv)$/i.test(f.name || ''));
         if (!file) continue;
         const streamUrl = encodeArchivePath(doc.identifier, file.name);
         const streamResponse = await fetch(streamUrl, {
