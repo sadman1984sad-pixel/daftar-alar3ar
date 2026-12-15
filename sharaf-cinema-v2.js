@@ -209,7 +209,7 @@ async function loadArchiveShelf(reset=false){
 }
 async function findArchiveLicensed(item){
  const panel=$('scv2PlayerPanel'),video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder'),notice=$('scv2AvailabilityStatus');
- panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false;placeholder.textContent='جارٍ فحص ملف الفيديو والترخيص قبل تشغيله…';
+ panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false;placeholder.textContent='جارٍ فحص ملف الفيديو والترخيص قبل تشغيله…';panel.scrollIntoView({behavior:'smooth',block:'center'});
  if(notice)notice.textContent='إعادة فحص الترخيص وملفات الفيديو الفعلية لهذا العنوان…';
  try{
   const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(item.archiveIdentifier),{cache:'no-store'});if(!r.ok)throw Error('metadata');
@@ -227,7 +227,7 @@ async function findArchiveLicensed(item){
 
 async function findLicensed(item){
  const panel=$('scv2PlayerPanel'),video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder'),notice=$('scv2AvailabilityStatus');
- panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false;placeholder.textContent='جارٍ البحث عن نسخة فيديو معلنة الترخيص ومطابقة لهذا الفيلم…';
+ panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false;placeholder.textContent='جارٍ البحث عن نسخة فيديو معلنة الترخيص ومطابقة لهذا الفيلم…';panel.scrollIntoView({behavior:'smooth',block:'center'});
  if(notice)notice.textContent='يجري فحص نتائج متعددة والتحقق من وجود ملفات فيديو فعلية.';
  try{
   const raw=title(item),safeTitle=raw.replace(/["\\]/g,' ').replace(/[^\w\s\u0600-\u06FF-]/g,' ').trim().slice(0,90);
