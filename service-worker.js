@@ -1,5 +1,5 @@
-// v425: canonical production cache for the aligned cinema release.
-const CACHE = "sharaf-platform-v425-cinema-source-retry";
+// v426: canonical production cache for the aligned cinema release.
+const CACHE = "sharaf-platform-v426-cinema-source-retry";
 const CORE = [
   "./index.html",
   "./sharaf-cinema-v2.css?v=6",
