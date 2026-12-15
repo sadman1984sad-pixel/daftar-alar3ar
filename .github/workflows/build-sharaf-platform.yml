@@ -91,12 +91,12 @@ jobs:
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
           if (!/^\d+$/.test(appVersion) || !html.includes(`name="application-version" content="${appVersion}"`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-global-v1.js?v=436') || !html.includes('sharaf-cinema-v2.css?v=10')) throw new Error('Clean Sharaf Cinema section or assets are missing');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-global-v1.js?v=437') || !html.includes('sharaf-cinema-v2.css?v=10')) throw new Error('Clean Sharaf Cinema section or assets are missing');
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('async function resolveSources(x,autoPlay=false)') || !cinema.includes('const IA_LICENSE=') || !cinema.includes("async function archiveCatalog(search='',page=1)") || !cinema.includes('archiveVariants')) throw new Error('Clean Cinema catalog or licensed source verification is missing');
           if (!cinema.includes('function renderServers(x)') || !cinema.includes('function play(x,s,v)') || !cinema.includes('video.onplaying=')) throw new Error('Cinema server picker or embedded playback handling is missing');
           if (!cinema.includes('function poster(x)') || !cinema.includes('function setPosterImage(img,x,onFail)') || !cinema.includes("requestAnimationFrame(()=>{const player=$('scv2PlayerPanel')") || !cinema.includes('resolveSources(x,false);') || !cinema.includes('b.append(im);setPosterImage(im,x,') ) throw new Error('Cinema poster fallback, user-gesture playback, or post-render player navigation is missing');
           if (!cinemaCss.includes('#cinema .scv2-server-dialog') || !cinemaCss.includes('#cinema .scv2-detail')) throw new Error('Clean Cinema server sheet and detail design are missing');
-          if (!sw.includes('sharaf-platform-v436-cinema-poster-player')) throw new Error('Service worker cache is not aligned with Cinema v435 cache-install repair');
+          if (!sw.includes('sharaf-platform-v437-cinema-poster-retain')) throw new Error('Service worker cache is not aligned with Cinema v435 cache-install repair');
           const cinemaRequired = ['cinema','scv2SearchToggle','scv2Searchbar','scv2SearchInput','scv2SearchBtn','scv2Trending','scv2Arabic','scv2World','scv2Anime','scv2Continue','scv2PlayerPanel','scv2Video','scv2PlayerPlaceholder','scv2PlayerStatus','scv2Quality','scv2PlayerSubtitle','scv2Fullscreen','scv2LoadMore','scv2SearchResults','scv2ListingGrid','scv2Details','scv2Hero','scv2ServerSheet','scv2ServerList','scv2ServerClose'];
           for (const id of cinemaRequired) {
             if (!html.includes('id="'+id+'"')) throw new Error('Clean Sharaf Cinema mount is missing #'+id);
