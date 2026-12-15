@@ -1,10 +1,10 @@
 // v430: verified cinema catalogue cache for the aligned cinema release.
-const CACHE = "sharaf-platform-v431-cinema-verified-index";
+const CACHE = "sharaf-platform-v432-cinema-verified-index";
 const CORE = [
   "./index.html",
   "./cinema/catalog.json",
-  "./sharaf-cinema-v2.css?v=6",
-  "./sharaf-cinema-global-v1.js?v=431",
+  "./sharaf-cinema-v2.css?v=7",
+  "./sharaf-cinema-global-v1.js?v=432",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-panel-isolation-v402.js?v=402",
   "./sharaf-tv-first-paint-v398.css?v=398",

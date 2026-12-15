@@ -183,3 +183,11 @@
 #cinema #scv2PlayerPanel{min-width:0;overflow:hidden;}
 #cinema .scv2-film-info{scroll-margin-bottom:110px;}
 @media(max-width:420px){#cinema .scv2-film-toolbar button{font-size:10px;line-height:1.55;padding:8px 2px;}#cinema .scv2-detail-layout{grid-template-columns:minmax(0,1fr) 112px;gap:10px;}#cinema .scv2-detail-content{min-width:0;}#cinema .scv2-detail-title{font-size:18px;}}
+
+/* v432: direct player and resilient posters */
+#cinema .scv2-player-panel{scroll-margin-top:18px;scroll-margin-bottom:125px}
+#cinema .scv2-player-panel video{display:block;width:100%;max-height:68vh;min-height:210px;object-fit:contain;background:#000}
+#cinema .scv2-card{min-height:220px}
+#cinema .scv2-card-fallback{display:flex;align-items:center;justify-content:center;min-height:220px;background:linear-gradient(145deg,#173b58,#111923 62%,#332044)}
+#cinema .scv2-card-fallback-title,#cinema .scv2-poster-unavailable-label{padding:18px;color:#eaf7ff;font-weight:800;text-align:center;line-height:1.6}
+#cinema .scv2-detail-visual.scv2-poster-unavailable{display:flex;min-height:190px;align-items:center;justify-content:center;background:linear-gradient(145deg,#173b58,#111923 62%,#332044);border-radius:12px}
