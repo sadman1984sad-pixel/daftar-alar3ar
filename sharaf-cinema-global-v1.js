@@ -1,13 +1,13 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),API='https://v3-cinemeta.strem.io';
-const state={view:'home',stack:[],tab:'home',movies:[],genres:{},current:null,favorites:read('sharafCinemaV3Favorites',[]),progress:read('sharafCinemaV3Progress',{}),sources:[],archiveMovies:[],archivePage:1};
+const state={view:'home',stack:[],tab:'home',movies:[],genres:{},current:null,favorites:read('sharafCinemaV3Favorites',[]),progress:read('sharafCinemaV3Progress',{}),sources:[],archiveMovies:[],archivePage:1,catalogCache:null};
 const GENRES=['Action','Adventure','Comedy','Crime','Documentary','Drama','Family','Fantasy','Horror','Mystery','Romance','Sci-Fi','Thriller','Animation'];
 function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function name(x){return x?.name||x?.title||'فيلم'}function poster(x){return x?.poster||x?.background||''}
 function el(t,c,s){const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n}
 function status(s){$('scv2Status').textContent=s}function key(x){return x.imdb_id||x.id||name(x)}function isFav(x){return state.favorites.some(y=>key(y)===key(x))}
 function card(x){const b=el('button','scv2-card');b.type='button';b.setAttribute('aria-label','تفاصيل '+name(x));const im=document.createElement('img');im.className='scv2-poster';im.loading='lazy';im.src=poster(x);im.alt=name(x);im.onerror=()=>{im.remove();b.classList.add('scv2-card-fallback');b.append(el('span','',name(x)))};b.append(im);if(x.imdbRating)b.append(el('span','scv2-rating','★ '+x.imdbRating));b.append(el('span','scv2-card-fav',isFav(x)?'♥':'♡'),el('span','scv2-card-name',name(x)),el('small','scv2-card-year',x.year||''));b.onclick=()=>details(x);return b}
-function fill(id,items){const n=$(id);if(!n)return;n.replaceChildren();(items||[]).slice(0,4).forEach(x=>n.append(card(x)));if(!items?.length)n.append(el('p','scv2-empty','لا توجد نتائج متاحة حالياً.'))}
+function fill(id,items){const n=$(id);if(!n)return;n.replaceChildren();(items||[]).forEach(x=>n.append(card(x)));if(!items?.length)n.append(el('p','scv2-empty','لا توجد نتائج متاحة حالياً.'))}
 async function requestJSON(url,options={},timeout=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{...options,signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
 async function catalog(genre='',skip=0,search=''){let p='/catalog/movie/top';if(genre)p+='/genre='+encodeURIComponent(genre);if(search)p+='/search='+encodeURIComponent(search);if(skip)p+='/skip='+skip;return(await requestJSON(API+p+'.json',{headers:{Accept:'application/json'}},12000)).metas||[]}
 
@@ -31,6 +31,10 @@ function iaIsFeatureFilm(metadata,files,license){
  const candidates=files.filter(f=>!f.private&&Number(f.size)>=20000000&&/\.(mp4|webm|ogv)$/i.test(f.name||''));
  return candidates.some(f=>iaDurationSeconds(f.length||metadata.runtime||metadata.duration)>=2100);
 }
+async function iaStreamReachable(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ try{const r=await fetch(url,{headers:{Range:'bytes=0-1023'},signal:controller.signal,cache:'no-store'});return r.ok||r.status===206}catch{return false}finally{clearTimeout(timer)}
+}
 async function iaRecord(doc){
  const id=doc.identifier;if(!id)return null;
  let md;try{md=await requestJSON('https://archive.org/metadata/'+encodeURIComponent(id),{},10000)}catch{return null}
@@ -44,28 +48,37 @@ async function iaRecord(doc){
   if(!seen.has(label)){seen.add(label);variants.push({url:iaFileURL(id,f.name),label})}
  });
  if(!variants.length)return null;
+ const reachable=[];for(const v of variants){if(await iaStreamReachable(v.url))reachable.push(v)}if(!reachable.length)return null;
  return {id:'ia:'+id,archiveIdentifier:id,name:m.title||doc.title||id,title:m.title||doc.title||id,
   poster:'https://archive.org/services/img/'+encodeURIComponent(id),year:String(m.year||m.date||doc.year||'').slice(0,4),country:Array.isArray(m.country)?m.country.join(', '):String(m.country||''),runtime:playable[0].length||m.runtime||m.duration||'',
   description:String(m.description||'فيلم طويل من مجموعة Feature Films، بترخيص مفتوح وملف فيديو كامل تم التحقق منه.').replace(/<[^>]*>/g,' ').slice(0,900),
   genres:Array.isArray(m.subject)?m.subject.slice(0,4):String(m.subject||'').split(';').slice(0,4),
-  archiveIdentifier:id,licenseurl:lic,archiveVariants:variants,
+  archiveIdentifier:id,licenseurl:lic,archiveVariants:reachable,
   archiveSubtitles:files.filter(f=>!f.private&&/\.vtt$/i.test(f.name||'')).map(f=>({url:iaFileURL(id,f.name),label:f.name,language:/ar|ara/i.test(f.name)?'ar':'en'}))
  };
 }
 async function archiveCatalog(search='',page=1){
- const suffix=search?' AND title:"'+search.replace(/["\\\\]/g,' ').trim().slice(0,70)+'"':'';
- const queries=['collection:feature_films AND mediatype:movies','mediatype:movies AND licenseurl:*creativecommons.org*'];
- const batches=await Promise.all(queries.map(async base=>{
-  const q=base+suffix;
-  const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
-  return requestJSON(u,{headers:{Accept:'application/json'}},15000);
- }));
- const docs=[...new Map(batches.flatMap(data=>data.response?.docs||[]).filter(d=>d.identifier).map(d=>[d.identifier,d])).values()];
- const records=[];let cursor=0;
- const workers=[];
- for(let w=0;w<6;w++)workers.push((async()=>{while(cursor<docs.length){const d=docs[cursor++];try{const item=await iaRecord(d);if(item)records.push(item)}catch(e){}}})());
- await Promise.all(workers);
- return records;
+ try{
+  if(!state.catalogCache){
+   const data=await requestJSON('./cinema/catalog.json?v=1',{headers:{Accept:'application/json'}},15000);
+   if(data.schema===1&&Array.isArray(data.movies))state.catalogCache=data.movies;
+  }
+  const q=String(search||'').trim().toLocaleLowerCase();
+  const matches=(state.catalogCache||[]).filter(x=>!q||[name(x),x.description||'',...(x.genres||[])].join(' ').toLocaleLowerCase().includes(q));
+  const size=100,from=(Math.max(1,page)-1)*size;
+  return matches.slice(from,from+size);
+ }catch(e){
+  const suffix=search?' AND title:"'+search.replace(/["\\]/g,' ').trim().slice(0,70)+'"':'';
+  const queries=['collection:feature_films AND mediatype:movies','collection:prelinger AND mediatype:movies','collection:moviesandfilms AND mediatype:movies'];
+  const batches=await Promise.all(queries.map(async base=>{
+   const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(base+suffix+' AND licenseurl:*creativecommons.org*')+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
+   return requestJSON(u,{headers:{Accept:'application/json'}},15000);
+  }));
+  const docs=[...new Map(batches.flatMap(data=>data.response?.docs||[]).filter(d=>d.identifier).map(d=>[d.identifier,d])).values()];
+  const records=[];let cursor=0;const workers=[];
+  for(let w=0;w<6;w++)workers.push((async()=>{while(cursor<docs.length){const d=docs[cursor++];try{const item=await iaRecord(d);if(item)records.push(item)}catch(e){}}})());
+  await Promise.all(workers);return records;
+ }
 }
 function ensureFreeCinemaRow(){
  const nav=document.querySelector('#cinema .scv2-tabs');
