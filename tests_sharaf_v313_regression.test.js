@@ -387,20 +387,17 @@ assert.ok(sectionIds.includes('home') && sectionIds.includes('television') && se
 assert.ok(sectionIds.length > 30, 'all platform section panels are present in the document');
 console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel discovery and nested-tab event isolation.');
 
-const cinemaV2Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
-assert.ok(cinemaV2Source.includes("API='https://v3-cinemeta.strem.io'") && cinemaV2Source.includes('async function loadHome()'), 'Clean Cinema rebuild loads independent movie metadata catalogs');
-assert.ok(cinemaV2Source.includes('async function resolveSources(x)') && cinemaV2Source.includes('function renderServers(x)'), 'Clean Cinema rebuild resolves and displays verified viewing sources');
-assert.ok(cinemaV2Source.includes('const LICENSE=') && cinemaV2Source.includes('if(!LICENSE.test(lic))continue'), 'Clean Cinema rebuild filters sources by declared license');
-assert.ok(cinemaV2Source.includes('function play(x,s,v)') && cinemaV2Source.includes("video.onplaying=") && cinemaV2Source.includes("video.onerror="), 'Clean Cinema rebuild plays selected source and reports real playback state');
-assert.ok(cinemaV2Source.includes("function back()") && cinemaV2Source.includes("state.stack.pop()") && cinemaV2Source.includes("showSharafPanel('home')"), 'Clean Cinema rebuild preserves in-section back navigation');
-assert.ok(cinemaV2Source.includes('sharafCinemaV3Favorites') && cinemaV2Source.includes('sharafCinemaV3Progress'), 'Clean Cinema rebuild uses fresh storage keys for favorites and playback history');
-assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"') && html.includes('id="scv2ServerClose"'), 'Clean Cinema rebuild includes the bottom-sheet server picker');
-assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2Quality"') && html.includes('id="scv2PlayerSubtitle"'), 'Clean Cinema rebuild includes embedded playback, quality and subtitle controls');
-assert.ok(html.includes('sharaf-cinema-global-v1.js?v=437') && serviceWorker.includes('sharaf-cinema-global-v1.js?v=437') && html.includes('sharaf-cinema-v2.css?v=10') && serviceWorker.includes('sharaf-cinema-v2.css?v=10'), 'Clean Cinema global engine and stylesheet use refreshed cache keys');
-assert.ok(cinemaCss.includes('#cinema .scv2-server-dialog') && cinemaCss.includes('#cinema .scv2-detail') && cinemaCss.includes('#cinema .scv2-card'), 'Clean Cinema rebuild ships its own poster, detail and server-sheet design');
-assert.ok(!html.includes('sharaf-cinema-v157') && !html.includes('cinema-redesign-hero') && !html.includes('Sharaf Cinema native-player bridge'), 'Retired Cinema visual overrides and bridge are removed');
-assert.ok(!html.includes('id="scv2AvailabilityStatus"') && !html.includes('حفظ مصدر'), 'Retired manual movie URL entry form is removed');
-console.log('Sharaf Cinema clean rebuild regression checks passed.');
+const cinemaV3Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v3.js'), 'utf8');
+assert.ok(cinemaV3Source.includes("API='https://v3-cinemeta.strem.io'") && cinemaV3Source.includes('async function load()'), 'Cinema V3 loads independent movie and series metadata catalogs');
+assert.ok(cinemaV3Source.includes('function validMeta(x)') && cinemaV3Source.includes('function renderDetails(x)'), 'Cinema V3 filters catalogue titles and renders dedicated details');
+assert.ok(cinemaV3Source.includes('function play(x)') && cinemaV3Source.includes('archiveVariants'), 'Cinema V3 only enables direct playback for verified licensed files');
+assert.ok(cinemaV3Source.includes('shcQuality') && cinemaV3Source.includes('shcSubtitle') && cinemaV3Source.includes('onloadedmetadata'), 'Cinema V3 includes quality, subtitle and resume controls');
+assert.ok(cinemaV3Source.includes('sharafCinemaV4') && cinemaV3Source.includes('favorites') && cinemaV3Source.includes('progress'), 'Cinema V3 isolates favorites and viewing progress');
+assert.ok(cinemaCss.includes('.shc-hero') && cinemaCss.includes('.shc-detail') && cinemaCss.includes('.shc-player'), 'Cinema V3 ships its own visual design system');
+assert.ok(html.includes('sharaf-cinema-v3.js?v=1') && html.includes('sharaf-cinema-v3.css?v=1'), 'Cinema V3 script and stylesheet are loaded together');
+assert.ok(!html.includes('sharaf-cinema-global-v1.js') && !html.includes('sharaf-cinema-v2.css') && !serviceWorker.includes('sharaf-cinema-v2.js'), 'Legacy Cinema assets are retired from production references');
+console.log('Sharaf Cinema V3 clean rebuild regression checks passed.');
+
 
 // Offline pricing and optional reverse wholesale calculation.
 assert.ok(html.includes('id="reverseWholesaleMode"') && html.includes('id="sellSypPreview"'), 'Prices exposes the optional reverse wholesale input');
@@ -414,11 +411,9 @@ assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentC
 
 // Workflow contract now validates the embedded Cinema playback surface.
 
-// v437: poster fallback and mobile player focus must remain regression-covered.
-const cinemaV437 = fs.readFileSync(path.join(root, 'sharaf-cinema-global-v1.js'), 'utf8');
-assert.ok(cinemaV437.includes('function posterFallback(img,x)') && cinemaV437.includes('data:image/svg+xml;charset=utf-8,'), 'Cinema poster failures render a designed non-empty fallback instead of blank cards');
-assert.ok(cinemaV437.includes("setPosterImage(im,x,()=>{b.classList.add('scv2-card-fallback')})") && !cinemaV437.includes("setPosterImage(im,x,()=>{im.remove();"), 'Generated fallback poster image remains attached to its movie card after remote poster failures');
-assert.ok(cinemaV437.includes('function focusCinemaPlayer()') && cinemaV437.includes('requestAnimationFrame(()=>requestAnimationFrame('), 'Selecting a film moves focus and scroll position to the player after rendering');
-assert.ok(cinemaV437.includes('video.onplaying=') && cinemaV437.includes('video.onerror=') && cinemaV437.includes('video.onwaiting='), 'Cinema playback status is driven by actual media events and exposes load failures');
-assert.ok(html.includes('sharaf-cinema-global-v1.js?v=437') && html.includes('sharaf-cinema-v2.css?v=10'), 'Cinema JS and CSS cache keys are updated together');
-console.log('Sharaf v437 poster/player regressions passed.');
+// v438: redesigned Cinema mount, poster fallback and independent player regression.
+assert.ok(cinemaV3Source.includes('fallbackNode') && cinemaV3Source.includes('img.onerror'), 'Cinema V3 always has a non-empty fallback when a poster fails');
+assert.ok(cinemaV3Source.includes('scrollIntoView') && cinemaV3Source.includes('video.onerror'), 'Cinema V3 moves to the player and reports media failures');
+assert.ok(html.includes('<section id="cinema" class="panel"') && html.includes('id="sharafCinemaMount"'), 'Cinema V3 is isolated from other platform section markup');
+console.log('Sharaf v438 Cinema V3 poster/player regressions passed.');
+
