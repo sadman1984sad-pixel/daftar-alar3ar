@@ -216,7 +216,7 @@ assert.ok(cinemaSource.includes('archiveVariants') && cinemaSource.includes('shc
 assert.ok(cinemaSource.includes('sharafCinemaV4') && cinemaSource.includes('progress') && cinemaSource.includes('favorites'), 'Cinema V3 uses isolated favorites and playback progress');
 assert.ok(cinemaCss.includes('.shc-hero') && cinemaCss.includes('.shc-detail') && cinemaCss.includes('.shc-player'), 'Cinema V3 has a separate visual design system');
 assert.ok(html.includes('<section id="cinema"') && html.includes('sharaf-cinema-v3.js?v=1') && html.includes('sharaf-cinema-v3.css?v=1'), 'Cinema V3 is mounted in its own platform section');
-assert.ok(serviceWorker.includes('sharaf-platform-v438-cinema-rebuild') && serviceWorker.includes('sharaf-cinema-v3.js?v=1'), 'Cinema V3 assets are versioned in the service worker');
+assert.ok(serviceWorker.includes('sharaf-platform-v440-cinema-rebuild') && serviceWorker.includes('sharaf-cinema-v3.js?v=1'), 'Cinema V3 assets are versioned in the service worker');
 assert.ok(!html.includes('sharaf-cinema-global-v1.js') && !html.includes('sharaf-cinema-v2.css') && !serviceWorker.includes('sharaf-cinema-v2.js'), 'Legacy Cinema assets are no longer loaded');
 assert.ok((html.match(/<section id="television"/g)||[]).length===1 && html.includes('id="matches"'), 'Television and Matches sections remain in the platform');
 console.log('Sharaf Cinema V3 rebuild regression checks passed.');
