@@ -13,48 +13,57 @@ async function catalog(genre='',skip=0,search=''){let p='/catalog/movie/top';if(
 
 const IA_LICENSE=/creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i;
 function iaFileURL(id,file){return 'https://archive.org/download/'+encodeURIComponent(id)+'/'+String(file).split('/').map(encodeURIComponent).join('/')}
+function iaDurationSeconds(value){
+ if(value==null||value==='')return 0;
+ if(typeof value==='number')return value;
+ const raw=String(value).trim();
+ if(/^\d+(?:\.\d+)?$/.test(raw))return Number(raw);
+ const parts=raw.split(':').map(Number);
+ if(parts.some(n=>!Number.isFinite(n)))return 0;
+ return parts.reduce((total,n)=>total*60+n,0);
+}
+function iaIsFeatureFilm(metadata,files,license){
+ const collections=Array.isArray(metadata.collection)?metadata.collection:[metadata.collection||''];
+ const normalized=collections.map(x=>String(x).toLowerCase());
+ if(!normalized.includes('feature_films'))return false;
+ const mediatype=Array.isArray(metadata.mediatype)?metadata.mediatype:[metadata.mediatype||''];
+ if(!mediatype.some(x=>String(x).toLowerCase()==='movies'))return false;
+ if(!IA_LICENSE.test(license||''))return false;
+ const title=String(metadata.title||'').toLowerCase();
+ if(/\b(episode|episodio|gameplay|walkthrough|tournament|match|stream|highlights|trailer|teaser|clip|shorts|news|broadcast|conference|lecture|tutorial|review|reaction|podcast|radio|sermon|worship|concert|music video)\b/i.test(title))return false;
+ const candidates=files.filter(f=>!f.private&&Number(f.size)>=20000000&&/\.(mp4|webm|ogv)$/i.test(f.name||''));
+ return candidates.some(f=>iaDurationSeconds(f.length||metadata.runtime||metadata.duration)>=2100);
+}
 async function iaRecord(doc){
  const id=doc.identifier;if(!id)return null;
- let md;try{md=await requestJSON('https://archive.org/metadata/'+encodeURIComponent(id),{},10000)}catch{return null}const lic=md.metadata?.licenseurl||doc.licenseurl||'';
- if(!IA_LICENSE.test(lic))return null;
- const files=(md.files||[]).filter(f=>!f.private&&Number(f.size)>0&&/\.(mp4|webm|ogv)$/i.test(f.name||''));
- if(!files.length)return null;
+ let md;try{md=await requestJSON('https://archive.org/metadata/'+encodeURIComponent(id),{},10000)}catch{return null}
+ const m=md.metadata||{},lic=m.licenseurl||doc.licenseurl||'',files=md.files||[];
+ if(!iaIsFeatureFilm(m,files,lic))return null;
+ const playable=files.filter(f=>!f.private&&Number(f.size)>=20000000&&iaDurationSeconds(f.length||m.runtime||m.duration)>=2100&&/\.(mp4|webm|ogv)$/i.test(f.name||''));
+ if(!playable.length)return null;
  const variants=[],seen=new Set();
- files.sort((a,b)=>(Number(b.height)||0)-(Number(a.height)||0)).forEach(f=>{
+ playable.sort((a,b)=>(Number(b.height)||0)-(Number(a.height)||0)).forEach(f=>{
   const h=Number(f.height)||0,label=h?h+'p':(f.format||'فيديو');
   if(!seen.has(label)){seen.add(label);variants.push({url:iaFileURL(id,f.name),label})}
  });
  if(!variants.length)return null;
- const m=md.metadata||{};
  return {id:'ia:'+id,archiveIdentifier:id,name:m.title||doc.title||id,title:m.title||doc.title||id,
   poster:'https://archive.org/services/img/'+encodeURIComponent(id),year:String(m.year||m.date||doc.year||'').slice(0,4),
-  description:String(m.description||'فيلم متاح ضمن أرشيف الإنترنت بترخيص مفتوح؛ تحقق من تفاصيل الترخيص قبل إعادة الاستخدام.').replace(/<[^>]*>/g,' ').slice(0,900),
+  description:String(m.description||'فيلم طويل من مجموعة Feature Films، بترخيص مفتوح وملف فيديو كامل تم التحقق منه.').replace(/<[^>]*>/g,' ').slice(0,900),
   genres:Array.isArray(m.subject)?m.subject.slice(0,4):String(m.subject||'').split(';').slice(0,4),
   archiveIdentifier:id,licenseurl:lic,archiveVariants:variants,
-  archiveSubtitles:(md.files||[]).filter(f=>!f.private&&/\.vtt$/i.test(f.name||'')).map(f=>({url:iaFileURL(id,f.name),label:f.name,language:/ar|ara/i.test(f.name)?'ar':'en'}))
+  archiveSubtitles:files.filter(f=>!f.private&&/\.vtt$/i.test(f.name||'')).map(f=>({url:iaFileURL(id,f.name),label:f.name,language:/ar|ara/i.test(f.name)?'ar':'en'}))
  };
 }
 async function archiveCatalog(search='',page=1){
- const collections='collection:(feature_films OR prelinger OR moviesandfilms)';
- const license='(licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)';
- const title=search?' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"':'';
- const queries=[
-  'mediatype:movies AND '+collections+' AND '+license+title,
-  'mediatype:movies AND collection:prelinger AND '+license+title,
-  'mediatype:movies AND collection:feature_films AND '+license+title,
-  'mediatype:movies AND licenseurl:http*publicdomain*'+title,
-  'mediatype:movies AND (licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)'+title
- ];
- let docs=[];
- for(const q of queries){
-  try{
-   const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=24&page='+page+'&output=json&sort[]=downloads+desc';
-   const data=await requestJSON(u,{headers:{Accept:'application/json'}},15000);
-   docs=data.response?.docs||[];
-   if(docs.length)break;
-  }catch(e){}
- }
- const records=[];let cursor=0;const workers=[];for(let w=0;w<5;w++){workers.push((async()=>{while(cursor<docs.length){const d=docs[cursor++];try{const item=await iaRecord(d);if(item)records.push(item)}catch(e){}}})())}await Promise.all(workers);
+ const q='collection:feature_films AND mediatype:movies'+(search?' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"':'');
+ const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
+ const data=await requestJSON(u,{headers:{Accept:'application/json'}},15000);
+ const docs=data.response?.docs||[];
+ const records=[];let cursor=0;
+ const workers=[];
+ for(let w=0;w<6;w++)workers.push((async()=>{while(cursor<docs.length){const d=docs[cursor++];try{const item=await iaRecord(d);if(item)records.push(item)}catch(e){}}})());
+ await Promise.all(workers);
  return records;
 }
 function ensureFreeCinemaRow(){
