@@ -58,7 +58,8 @@ jobs:
             sharaf-tv-simple-v383.js \
             tests_sharaf_v313_regression.test.js \
             tests_sharaf_cinema_v3.test.js \
-            tests_sharaf_cinema_live_smoke.js
+            tests_sharaf_cinema_live_smoke.js \
+            scripts/test-cinema-browser-playback.cjs
           do
             test -s "$file"
             node --check "$file"
@@ -71,6 +72,15 @@ jobs:
         run: node scripts/build-cinema-catalog.mjs
       - name: Verify the generated Cinema catalogue
         run: node scripts/test-cinema-catalog.mjs
+      - name: Install Chrome and Playwright for real media playback verification
+        run: |
+          mkdir -p /tmp/sharaf-cinema-browser
+          npm install --prefix /tmp/sharaf-cinema-browser playwright
+          /tmp/sharaf-cinema-browser/node_modules/.bin/playwright install --with-deps chrome
+      - name: Verify actual MP4 playback in Chrome
+        env:
+          NODE_PATH: /tmp/sharaf-cinema-browser/node_modules
+        run: node scripts/test-cinema-browser-playback.cjs
       - name: Validate app version and local integrations
         run: |
           node <<'NODE'
@@ -91,12 +101,12 @@ jobs:
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
           if (!/^\d+$/.test(appVersion) || !html.includes(`name="application-version" content="${appVersion}"`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=1') || !html.includes('sharaf-cinema-v3.css?v=1')) throw new Error('Clean Sharaf Cinema section or assets are missing');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=2') || !html.includes('sharaf-cinema-v3.css?v=1')) throw new Error('Clean Sharaf Cinema section or assets are missing');
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !cinema.includes('function play(x)') || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
           if (!cinema.includes('function validMeta(x)') || !cinema.includes('sharafCinemaV4')) throw new Error('Sharaf Cinema v3 rebuilt experience or clean content filtering is missing');
           if (!cinemaCss.includes('.shc-hero') || !cinemaCss.includes('.shc-detail') || !cinemaCss.includes('.shc-player')) throw new Error('Sharaf Cinema v3 visual system is missing');
-          if (!sw.includes('sharaf-platform-v440-cinema-rebuild') || !sw.includes('sharaf-cinema-v3.js?v=1')) throw new Error('Service worker cache is not aligned with Cinema v3');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=1') || !html.includes('sharaf-cinema-v3.css?v=1')) throw new Error('Sharaf Cinema v3 assets are not linked');
+          if (!sw.includes('sharaf-platform-v440-cinema-rebuild') || !sw.includes('sharaf-platform-v442-cinema-h264-browser-verified') || !sw.includes('sharaf-cinema-v3.js?v=2')) throw new Error('Service worker cache is not aligned with Cinema v3');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=2') || !html.includes('sharaf-cinema-v3.css?v=1')) throw new Error('Sharaf Cinema v3 assets are not linked');
           if ((html.match(/<section id="television"/g)||[]).length !== 1) throw new Error('Television section boundary changed unexpectedly');
           const refs = new Set();
           for (const source of [html,sw,loader]) {

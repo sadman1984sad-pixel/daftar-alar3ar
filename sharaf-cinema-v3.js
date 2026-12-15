@@ -34,8 +34,10 @@ function play(x){
  const q=state.nodes.quality;
  q.replaceChildren(...variants.map((item,i)=>{const o=$('option','',item.label||('جودة '+(i+1)));o.value=String(i);return o}));
  q.value='0';
+ let currentVariant=0;
  const attachSource=(index,autoplay=true)=>{
   const item=variants[index];if(!item)return;
+  currentVariant=index;
   v.pause();v.src=item.url;v.load();
   playerMessage('جارٍ تحميل نسخة '+(item.label||'الفيديو')+'…');
   if(autoplay)v.play().catch(e=>playerMessage(e?.name==='NotAllowedError'?'اضغط زر التشغيل داخل الفيديو للمتابعة.':'تعذر بدء التشغيل: '+(e?.message||'تحقق من الاتصال والمصدر.')));
@@ -46,7 +48,7 @@ function play(x){
  v.onplaying=()=>playerMessage('الفيديو يعمل الآن داخل سينما شرف.');
  v.onwaiting=()=>playerMessage('جارٍ تحميل بيانات الفيديو…');
  v.onstalled=()=>playerMessage('توقف وصول بيانات الفيديو مؤقتاً؛ ننتظر إعادة التحميل.');
- v.onerror=()=>{const code=v.error?.code;const reason=({1:'أُلغي تحميل الفيديو.',2:'انقطع الاتصال بمصدر الفيديو.',3:'تعذر فك ترميز الفيديو أو أن الترميز غير مدعوم على هذا الجهاز.',4:'صيغة الفيديو أو عنوان المصدر غير مدعوم.'})[code]||'تعذر تحميل الفيديو من المصدر.';playerMessage(reason+' جرّب جودة MP4 أخرى إن توفرت.')};
+ v.onerror=()=>{if(currentVariant+1<variants.length){const next=currentVariant+1;playerMessage('تعذر تشغيل هذه النسخة؛ أجرب جودة MP4 أخرى تلقائياً…');q.value=String(next);attachSource(next,true);return}const code=v.error?.code;const reason=({1:'أُلغي تحميل الفيديو.',2:'انقطع الاتصال بمصدر الفيديو.',3:'تعذر فك ترميز الفيديو أو أن الترميز غير مدعوم على هذا الجهاز.',4:'صيغة الفيديو أو عنوان المصدر غير مدعوم.'})[code]||'تعذر تحميل الفيديو من المصدر.';playerMessage(reason+' لم تنجح أي نسخة MP4 متاحة لهذا الفيلم.')};
  const sub=state.nodes.subtitle;
  sub.replaceChildren($('option','','بدون ترجمة'));
  (x.archiveSubtitles||[]).filter(t=>safeUrl(t.url)).forEach((item,i)=>{const o=$('option','',item.label||('ترجمة '+(i+1)));o.value=String(i);sub.append(o)});
