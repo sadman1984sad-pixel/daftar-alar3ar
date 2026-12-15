@@ -171,7 +171,9 @@ async function details(x){
  renderDetails(x);
  // Scroll after the detail layout has painted; scrolling before the async metadata/render pass can leave the player below the fold on mobile WebViews.
  requestAnimationFrame(()=>{const player=$('scv2PlayerPanel');if(player&&!player.hidden)player.scrollIntoView({behavior:'smooth',block:'start'});});
- resolveSources(x,true);
+ // Mobile browsers may cancel autoplay after asynchronous metadata/source requests.
+ // Present the verified source list and start playback only on the user's direct tap.
+ resolveSources(x,false);
 }
 
 const OFFICIAL_PROVIDERS=[
