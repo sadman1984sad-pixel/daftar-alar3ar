@@ -97,10 +97,13 @@ function openProviderInCinema(p,x){
  closeServers();video.pause();video.hidden=true;video.removeAttribute('src');video.load();
  $('scv2PlayerPlaceholder').hidden=true;
  let frame=$('scv2ProviderFrame');
- if(!frame){frame=document.createElement('iframe');frame.id='scv2ProviderFrame';frame.className='scv2-provider-frame';frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.title='مشاهدة عبر '+p.name;panel.insertBefore(frame,$('scv2PlayerStatus'))}
- frame.hidden=false;frame.src=url;
+ if(!frame){frame=document.createElement('div');frame.id='scv2ProviderFrame';frame.className='scv2-provider-frame';frame.style.cssText='display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:180px;padding:22px;text-align:center;box-sizing:border-box';panel.insertBefore(frame,$('scv2PlayerStatus'))}
+ frame.replaceChildren();
+ const note=el('p','','هذه إحالة إلى المنصة الرسمية وليست بثاً مدمجاً. قد يتطلب العرض حساباً أو اشتراكاً، وقد لا تكون الخدمة متاحة في بلدك.');
+ const link=el('a','scv2-provider-button','فتح '+p.name+' خارج سينما شرف ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='display:inline-block;text-decoration:none;text-align:center';
+ frame.append(note,link);frame.hidden=false;
  $('scv2PlayerTitle').textContent=name(x)+' · '+p.name;
- $('scv2PlayerStatus').textContent='نحاول عرض المنصة الرسمية داخل سينما شرف. قد تمنع بعض المنصات التضمين أو تتطلب تسجيل الدخول أو توفر المحتوى في بلد معين.';
+ $('scv2PlayerStatus').textContent='لم يتم تأكيد توفر هذا الفيلم على المنصة. افتح الخدمة الرسمية للتحقق من توفره في بلدك.';
  panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
@@ -163,8 +166,8 @@ const LICENSE=/creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0
 function fileURL(id,file){return 'https://archive.org/download/'+encodeURIComponent(id)+'/'+String(file).split('/').map(encodeURIComponent).join('/')}
 async function resolveSources(x){
  $('scv2ServerSheet').hidden=false;$('scv2ServerTitle').textContent='سيرفرات المشاهدة · '+name(x);
- $('scv2ServerList').replaceChildren(el('p','scv2-server-loading','جارٍ التحقق من الملفات والترخيص…'));
- $('scv2ServerStatus').textContent='فحص ملفات الفيديو الفعلية ومصادرها.';
+ $('scv2ServerList').replaceChildren(el('p','scv2-server-loading','نفحص المصادر المفتوحة المطابقة لهذا الفيلم…'));
+ $('scv2ServerStatus').textContent='يُعرض فقط ملف فيديو اجتاز فحص الترخيص ووجود الملف.';
  state.sources=[];
  try{
   const ids=x.archiveIdentifier?[x.archiveIdentifier]:[];
@@ -174,16 +177,23 @@ async function resolveSources(x){
   }
   if(!x.archiveIdentifier){
    const q='mediatype:movies AND title:('+name(x).replace(/[^\w\s-]/g,' ').slice(0,70)+') AND (licenseurl:*publicdomain* OR licenseurl:*by/4.0* OR licenseurl:*by-sa/4.0* OR licenseurl:*by/3.0* OR licenseurl:*by-sa/3.0*)';
-   const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&rows=30&output=json&sort[]=downloads+desc';
-   const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('search');
-   const docs=(await r.json()).response?.docs||[],norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+   const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&rows=20&output=json&sort[]=downloads+desc';
+   const data=await requestJSON(u,{headers:{Accept:'application/json'}},12000);
+   const docs=data.response?.docs||[],norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
    const wanted=norm(name(x)),tokens=v=>new Set(norm(v).split(/\s+/).filter(t=>t.length>1));
    const score=v=>{const a=tokens(wanted),b=tokens(v);let n=0;a.forEach(t=>{if(b.has(t))n++});return n/Math.max(1,a.size)};
-   const candidates=docs.filter(d=>IA_LICENSE.test(d.licenseurl||'')&&(norm(d.title)===wanted||score(d.title)>=.8)).sort((a,b)=>score(b.title)-score(a.title)).slice(0,8);
-   for(const d of candidates){if(x.year&&d.year&&Math.abs(Number(String(x.year).slice(0,4))-Number(d.year))>2)continue;const source=await iaRecord(d);if(source)state.sources.push({name:source.name,license:source.licenseurl,variants:source.archiveVariants,subtitles:source.archiveSubtitles})}
+   const candidates=docs.filter(d=>IA_LICENSE.test(d.licenseurl||'')&&(norm(d.title)===wanted||score(d.title)>=.8)).sort((a,b)=>score(b.title)-score(a.title)).filter(d=>!x.year||!d.year||Math.abs(Number(String(x.year).slice(0,4))-Number(d.year))<=2).slice(0,5);
+   for(let i=0;i<candidates.length;i+=2){
+    const batch=await Promise.allSettled(candidates.slice(i,i+2).map(d=>iaRecord(d)));
+    batch.forEach(r=>{if(r.status==='fulfilled'&&r.value)state.sources.push({name:r.value.name,license:r.value.licenseurl,variants:r.value.archiveVariants,subtitles:r.value.archiveSubtitles})});
+    $('scv2ServerStatus').textContent='تم فحص '+Math.min(i+2,candidates.length)+' من '+candidates.length+' نتائج محتملة…';
+   }
   }
   renderServers(x);
- }catch(e){$('scv2ServerList').replaceChildren(el('p','scv2-server-empty','تعذر الوصول إلى فهرس أرشيف الإنترنت حالياً. أعد المحاولة عند توفر الاتصال.'));$('scv2ServerStatus').textContent='تعذر إكمال فحص المصادر.'}
+ }catch(e){
+  $('scv2ServerList').replaceChildren(el('p','scv2-server-empty','تعذر إكمال الفحص بسبب بطء المصدر أو انقطاع الاتصال. أعد المحاولة لاحقاً.'));
+  $('scv2ServerStatus').textContent='انتهى الفحص دون نتيجة مؤكدة؛ لم نعرض روابط غير متحقق منها.';
+ }
 }
 function renderServers(x){const list=$('scv2ServerList');list.replaceChildren();if(!state.sources.length){list.append(el('div','scv2-server-empty','لم نعثر على ملف فيديو مطابق ومرخّص لهذا العنوان. جرّب فيلماً من تبويب الأفلام المجانية المرخصة.'));$('scv2ServerStatus').textContent='لم يتم العثور على مصادر مشاهدة مؤكدة.';return}state.sources.forEach((s,i)=>{const row=el('article','scv2-server-card'),head=el('div','scv2-server-head');head.append(el('strong','', 'السيرفر '+(i+1)+' · '+s.name),el('span','scv2-server-license','مرخّص'));row.append(head);s.variants.forEach(v=>{const group=el('div','scv2-server-variant'),b=el('button','scv2-quality-button','▶  '+v.label),d=el('button','scv2-download-button','↓ تحميل');b.onclick=()=>play(x,s,v);d.onclick=()=>{const a=document.createElement('a');a.href=v.url;a.download=(name(x).replace(/[^\w\u0600-\u06FF-]+/g,'_')||'film')+'.mp4';a.target='_blank';document.body.append(a);a.click();a.remove()};group.append(b,d);row.append(group)});list.append(row)});$('scv2ServerStatus').textContent='تم العثور على '+state.sources.length+' مصدر اجتاز فحص الترخيص ووجود ملف فيديو.'}
 function closeServers(){$('scv2ServerSheet').hidden=true}
