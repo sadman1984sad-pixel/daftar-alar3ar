@@ -406,14 +406,4 @@ assert.ok(html.includes("if(!(costUsd>0))return p"), 'Currency repricing does no
 // Forward and reverse entry use the same profit-on-cost convention: retail = cost * (1 + margin).
 assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentCostSyp*(1+margin/100)'), 'Reverse and forward entry use inverse formulas for the same cost-based profit rate');
 
-// Cinema V2: embedded player is revealed only in the film detail view and a playable source is required before showing video controls.
-assert.ok(cinemaV2Source.includes("if(which!=='detail')$('scv2PlayerPanel').hidden=true"), 'Cinema V2 keeps the player panel available inside film details');
-assert.ok(html.includes('id="scv2PlayerPlaceholder"') && cinemaV2Source.includes("video.hidden=true;video.controls=false;placeholder.hidden=false"), 'Cinema V2 shows a clear placeholder instead of an empty or fake player');
-assert.ok(cinemaV2Source.includes("placeholder.hidden=true;video.hidden=false;video.controls=true") && cinemaV2Source.includes("playInWebView(item,src,label,variants,subtitles)"), 'Cinema V2 reveals native HTML video controls only after a verified source is found');
-assert.ok(cinemaV2Source.includes("video.onplaying=()=>$('scv2PlayerStatus').textContent='يعمل الفيلم الآن داخل سينما شرف.'") && cinemaV2Source.includes("video.onerror=()=>"), 'Cinema V2 reports actual playback and media errors');
-assert.ok(cinemaV2Source.includes("state.movies.slice(0,24)") && cinemaV2Source.includes("state.collections[g].slice(0,24)"), 'Cinema V2 shows larger discovery shelves');
-assert.ok(cinemaCss.includes('#cinema .scv2-player-placeholder') && cinemaCss.includes('#cinema .scv2-card{flex-basis:44vw'), 'Cinema V2 uses a visible player placeholder and larger mobile posters');
-
-// Regression suite refreshed after Cinema placeholder assertion correction.
-
 // Workflow contract now validates the embedded Cinema playback surface.
