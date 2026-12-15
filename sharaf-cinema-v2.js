@@ -249,15 +249,44 @@ function configurePlaybackOptions(item,variants,subtitles,src){
  quality.onchange=()=>{const selected=sources[Number(quality.value)];if(!selected)return;const video=$('scv2Video'),time=video.currentTime,playing=!video.paused;video.src=selected.url;video.load();video.addEventListener('loadedmetadata',()=>{if(Number.isFinite(time))video.currentTime=Math.min(time,Math.max(0,video.duration-1));if(playing)video.play().catch(()=>{})},{once:true});};
 }
 function playInWebView(item,src,label,variants=[],subtitles=[]){
- const video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder');
- placeholder.hidden=true;video.hidden=false;video.controls=true;video.poster=poster(item);video.pause();video.src=src;video.load();
+ const video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder'),quality=$('scv2Quality');
+ const sources=variants.length?variants:[{url:src,label:'النسخة المتاحة'}];
+ let activeIndex=Math.max(0,sources.findIndex(x=>x.url===src));
+ const triedSources=new Set();
+ placeholder.hidden=true;video.hidden=false;video.controls=true;video.poster=poster(item);
  $('scv2PlayerTitle').textContent=label||title(item);
- $('scv2PlayerStatus').textContent='جارٍ تحميل الفيديو داخل سينما شرف…';
- video.onloadedmetadata=()=>{const p=state.progress[item.imdb_id];if(p?.time>5&&p.time<video.duration-10)video.currentTime=p.time;$('scv2PlayerStatus').textContent='الفيديو جاهز. اضغط زر التشغيل داخل المشغّل.'};
+ $('scv2PlayerStatus').textContent='جارٍ تحميل ملف الفيديو داخل مشغّل سينما شرف…';
+ function loadSource(index,manual=false){
+  const selected=sources[index];if(!selected?.url)return;
+  const resumeAt=Number(video.currentTime)||0,wasPlaying=!video.paused;
+  if(manual)triedSources.clear();
+  activeIndex=index;triedSources.add(index);
+  if(quality)quality.value=String(index);
+  video.dataset.activeSourceIndex=String(index);
+  video.src=selected.url;video.load();
+  video.addEventListener('loadedmetadata',()=>{
+   if(resumeAt>5&&Number.isFinite(video.duration))video.currentTime=Math.min(resumeAt,Math.max(0,video.duration-1));
+   const saved=state.progress[item.imdb_id];
+   if(!resumeAt&&saved?.time>5&&saved.time<video.duration-10)video.currentTime=saved.time;
+   if(manual&&wasPlaying)video.play().catch(()=>{});
+   $('scv2PlayerStatus').textContent='تم تحميل بيانات الفيديو. اضغط تشغيل إذا لم يبدأ تلقائياً.';
+  },{once:true});
+  if(!manual)video.play().catch(()=>$('scv2PlayerStatus').textContent='المصدر جاهز. اضغط زر التشغيل داخل المشغّل.');
+ }
+ if(quality)quality.onchange=()=>loadSource(Number(quality.value),true);
+ video.onloadedmetadata=()=>{$('scv2PlayerStatus').textContent='تم تحميل بيانات الفيديو بنجاح.'};
  video.onplaying=()=>$('scv2PlayerStatus').textContent='يعمل الفيلم الآن داخل سينما شرف.';
  video.ontimeupdate=()=>{if(video.duration>0){state.progress[item.imdb_id]={item,time:video.currentTime,updated:Date.now()};save('sharafCinemaV2Progress',state.progress)}};
- video.onerror=()=>{$('scv2PlayerStatus').textContent='تعذر تشغيل ملف الفيديو في هذا المتصفح أو أن المصدر لا يدعم البث المباشر.'};
- video.play().catch(()=>$('scv2PlayerStatus').textContent='الفيديو جاهز. اضغط زر التشغيل داخل المشغّل لبدء المشاهدة.');
+ video.onerror=()=>{
+  const next=sources.findIndex((source,index)=>Boolean(source.url)&&!triedSources.has(index));
+  if(next>=0){
+   $('scv2PlayerStatus').textContent='تعذرت هذه النسخة. يجري الانتقال تلقائياً إلى جودة بديلة…';
+   loadSource(next,false);
+  }else{
+   $('scv2PlayerStatus').textContent='فشل تشغيل جميع النسخ المتاحة. قد يكون الملف محذوفاً أو غير مدعوم أو يمنع المصدر البث. جرّب فيلماً آخر.';
+  }
+ };
+ loadSource(activeIndex,false);
 }
 
 async function search(){
