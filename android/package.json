@@ -12,7 +12,7 @@
     "prepare:icons": "node scripts/prepare-icons.mjs"
   },
   "dependencies": {
-    "@capacitor/android": "7.4.3",
+    "@capacitor/android": "7.6.9",
     "@capacitor/core": "7.4.3"
   },
   "devDependencies": {
