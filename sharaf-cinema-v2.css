@@ -165,3 +165,10 @@
  #cinema .scv2-detail-description{-webkit-line-clamp:4}
  #cinema .scv2-meta-cell small{font-size:9px}
 }
+
+
+#cinema .scv2-provider-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:14px 0}
+#cinema .scv2-provider-button{border:1px solid rgba(170,190,220,.2);background:rgba(35,48,70,.72);color:inherit;border-radius:12px;padding:12px 9px;font:inherit;cursor:pointer;min-height:46px}
+#cinema .scv2-provider-button:active{transform:scale(.98)}
+#cinema .scv2-provider-justwatch{display:inline-flex;margin:8px 0 2px;padding:10px 14px;border-radius:10px;background:rgba(32,132,115,.16);color:inherit;text-decoration:none;border:1px solid rgba(32,180,150,.35)}
+#cinema .scv2-provider-frame{display:block;width:100%;height:min(68vh,680px);min-height:360px;border:0;background:#080b12;border-radius:12px}
