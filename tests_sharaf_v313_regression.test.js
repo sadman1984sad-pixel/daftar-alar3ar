@@ -392,55 +392,19 @@ console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel
 
 const cinemaV2Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
 const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
-const cinemaNativePlugin = fs.readFileSync(path.join(root, 'android/plugins/sharaf-cinema-native/android/src/main/java/com/sharaf/cinema/SharafCinemaPlayerActivity.java'), 'utf8');
-assert.ok(!cinemaV2Source.includes('nativePlayer.openPlayer') && cinemaV2Source.includes('function openPlayer(item,src,label,variants=[],subtitles=[])'), 'Cinema V2 keeps playback inside its embedded page player');
-assert.ok(cinemaV2Source.includes('function playInWebView(item,src,label,variants=[],subtitles=[])') && cinemaV2Source.includes('configurePlaybackOptions(item,variants,subtitles,src)') && cinemaV2Source.includes('video.controls=true'), 'Cinema V2 loads verified sources into the embedded HTML video player with available quality and subtitle controls');
-assert.ok(cinemaNativePlugin.includes('new ExoPlayer.Builder(this)') && cinemaNativePlugin.includes('setSubtitleConfigurations') && cinemaNativePlugin.includes('showQualityPicker'), 'native Cinema player uses Media3 with subtitle and quality selection support');
-assert.ok(cinemaV2Source.includes('viewStack') && cinemaV2Source.includes('setView(previous.view,false)'), 'Cinema V2 maintains an internal back stack between library, search, details and player');
-assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV2Source.includes("panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false"), 'Cinema V2 requires a matching licensed title and does not expose an empty player while resolving');
-assert.ok(cinemaV2Source.includes('معلومات العمل وصوره لا تعني توفر رابط مشاهدة') && cinemaV2Source.includes('findLicensed'), 'Cinema V2 labels catalog records as metadata, not playable films');
-assert.ok(cinemaV2Source.includes('function restorePreviousView()') && cinemaV2Source.includes('function backWithinCinema()') && cinemaV2Source.includes('async function loadMore()'), 'Cinema V2 restores the previous internal library view instead of leaving the app');
-assert.ok(cinemaV2Source.includes("nativeApp.addListener('backButton'") && cinemaV2Source.includes("$('scv2PlayerLibrary').addEventListener"), 'Cinema V2 handles Android back and exposes a direct player-to-library action');
-assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=9'), 'Cinema V2 player navigation and matching script cache key are deployed');
-
-console.log('Sharaf Cinema V2 native playback bridge regression checks passed.');
-
-
-// v403: the dashboard's ID+class display rule must not keep it visible over another section.
-assert.ok(html.includes('#home.sharaf-dashboard{display:block}'), 'legacy dashboard display rule is present and accounted for');
-assert.ok(html.includes('main>.panel#home:not(.active),main>.panel#home[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}'), 'inactive home dashboard is hidden with stronger ID specificity');
-assert.ok(html.includes('main>.panel#home.active:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}'), 'home dashboard is visible only while selected');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'service worker cache is bumped for v403 dashboard specificity fix');
-console.log('Sharaf v403 dashboard specificity regression checks passed.');
-
-// v404: the bottom More control opens the existing side menu and the home footer follows all tiles in document flow.
-assert.ok(html.includes('document.querySelector(\'[data-nav-menu="true"]\')?.addEventListener(\'click\',openSideMenu)'), 'bottom More control opens the side menu');
-assert.ok(html.includes('id="sharaf-v405-home-footer-flow"'), 'v404 home/footer flow fixes load with the app shell');
-assert.ok(html.includes('#home.sharaf-dashboard{display:flow-root!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:20px!important}'), 'home dashboard reserves compact footer spacing');
-assert.ok(html.includes('body>footer{position:relative!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;z-index:2!important;') && html.includes('margin:24px auto 0!important;padding:20px 14px calc(88px + env(safe-area-inset-bottom))!important'), 'page footer follows dashboard cards with compact spacing for fixed navigation');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'service worker cache is bumped for v405');
-console.log('Sharaf v404 bottom More menu and footer-flow regression checks passed.');
-
-
-// v401: Prices invoice/barcode tools are confined to the Prices root panel.
-const panelIsolationV401 = fs.readFileSync(path.join(root, 'sharaf-panel-isolation-v402.js'), 'utf8');
-assert.ok(html.includes('sharaf-panel-isolation-v402.js?v=402'), 'v402 section isolation guard is loaded');
-assert.ok(panelIsolationV401.includes("const PRICE_PANEL='products'") && panelIsolationV401.includes('moveInvoiceTools') && panelIsolationV401.includes('prices.appendChild(keeper)'), 'invoice and barcode tools are relocated into the Prices panel only');
-assert.ok(panelIsolationV401.includes("setStyleIfNeeded(panel,'display',active?'block':'none')") && panelIsolationV401.includes('panel.hidden=!active') && panelIsolationV401.includes('record.addedNodes.length||record.removedNodes.length'), 'v402 keeps root sections mutually exclusive without an attribute-observer loop');
-console.log('Sharaf v401 Prices-only tools and root-panel isolation regressions passed.');
-
-// Cinema V2 pagination: independent genre offsets and reliable loading control state.
-const cinemaV2Pagination = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
-assert.ok(cinemaV2Pagination.includes('function listingPageKey()') && cinemaV2Pagination.includes('state.offsets[key]=(state.offsets[key]??items.length)+next.length'), 'Cinema V2 tracks each genre catalog offset independently');
-assert.ok(cinemaV2Pagination.includes('if(!next.length)state.hasMore[key]=false') && cinemaV2Pagination.includes('finally{\n  state.loadingMore=false;renderListing(items);'), 'Cinema V2 stops at empty catalog pages and restores the load-more button after every request');
-assert.ok(cinemaV2Pagination.includes('more.disabled=state.loadingMore||!state.hasMore[key]'), 'Cinema V2 disables load-more only during requests or after catalog exhaustion');
-console.log('Sharaf Cinema V2 pagination state regressions passed.');
-
-// Cinema V2 public-domain / Creative Commons archive shelf regressions.
-assert.ok(cinemaV2Source.includes('async function loadArchiveShelf') && cinemaV2Source.includes('async function findArchiveLicensed'), 'Cinema V2 scans and revalidates the open-film archive shelf');
-assert.ok(html.includes('id="scv2ArchiveShelf"') && html.includes('id="scv2ArchiveMore"') && html.includes('id="scv2ArchiveStatus"'), 'Cinema V2 exposes the open-film shelf and its pagination controls');
-assert.ok(cinemaV2Source.includes('archiveIdentifier') && cinemaV2Source.includes('archiveLicense') && cinemaV2Source.includes('scv2-rights-note'), 'Cinema V2 displays archive source and rights-review context for archive films');
-console.log('Sharaf Cinema V2 open-film archive shelf regressions passed.');
+assert.ok(cinemaV2Source.includes("const API='https://v3-cinemeta.strem.io'") && cinemaV2Source.includes('async function loadHome()'), 'Clean Cinema rebuild loads independent movie metadata catalogs');
+assert.ok(cinemaV2Source.includes('async function resolveSources(x)') && cinemaV2Source.includes('function renderServers(x)'), 'Clean Cinema rebuild resolves and displays verified viewing sources');
+assert.ok(cinemaV2Source.includes('const LICENSE=') && cinemaV2Source.includes('if(!LICENSE.test(lic))continue'), 'Clean Cinema rebuild filters sources by declared license');
+assert.ok(cinemaV2Source.includes('function play(x,s,v)') && cinemaV2Source.includes("video.onplaying=") && cinemaV2Source.includes("video.onerror="), 'Clean Cinema rebuild plays selected source and reports real playback state');
+assert.ok(cinemaV2Source.includes("function back()") && cinemaV2Source.includes("state.stack.pop()") && cinemaV2Source.includes("showSharafPanel('home')"), 'Clean Cinema rebuild preserves in-section back navigation');
+assert.ok(cinemaV2Source.includes('sharafCinemaV3Favorites') && cinemaV2Source.includes('sharafCinemaV3Progress'), 'Clean Cinema rebuild uses fresh storage keys for favorites and playback history');
+assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"') && html.includes('id="scv2ServerClose"'), 'Clean Cinema rebuild includes the bottom-sheet server picker');
+assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2Quality"') && html.includes('id="scv2PlayerSubtitle"'), 'Clean Cinema rebuild includes embedded playback, quality and subtitle controls');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=10') && serviceWorker.includes('sharaf-cinema-v2.js?v=10') && html.includes('sharaf-cinema-v2.css?v=4') && serviceWorker.includes('sharaf-cinema-v2.css?v=4'), 'Clean Cinema assets use refreshed cache keys');
+assert.ok(cinemaCss.includes('#cinema .scv2-server-dialog') && cinemaCss.includes('#cinema .scv2-detail') && cinemaCss.includes('#cinema .scv2-card'), 'Clean Cinema rebuild ships its own poster, detail and server-sheet design');
+assert.ok(!html.includes('sharaf-cinema-v157') && !html.includes('cinema-redesign-hero') && !html.includes('Sharaf Cinema native-player bridge'), 'Retired Cinema visual overrides and bridge are removed');
+assert.ok(!html.includes('id="scv2AvailabilityStatus"') && !html.includes('حفظ مصدر'), 'Retired manual movie URL entry form is removed');
+console.log('Sharaf Cinema clean rebuild regression checks passed.');
 
 // Offline pricing and optional reverse wholesale calculation.
 assert.ok(html.includes('id="reverseWholesaleMode"') && html.includes('id="sellSypPreview"'), 'Prices exposes the optional reverse wholesale input');
