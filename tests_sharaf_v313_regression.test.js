@@ -426,6 +426,7 @@ assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentC
 // v436: poster fallback and mobile player focus must remain regression-covered.
 const cinemaV436 = fs.readFileSync(path.join(root, 'sharaf-cinema-global-v1.js'), 'utf8');
 assert.ok(cinemaV436.includes('function posterFallback(img,x)') && cinemaV436.includes('data:image/svg+xml;charset=utf-8,'), 'Cinema poster failures render a designed non-empty fallback instead of blank cards');
+assert.ok(cinemaV436.includes("setPosterImage(im,x,()=>{b.classList.add('scv2-card-fallback')})") && !cinemaV436.includes("setPosterImage(im,x,()=>{im.remove();"), 'Generated fallback poster image remains attached to its movie card after remote poster failures');
 assert.ok(cinemaV436.includes('function focusCinemaPlayer()') && cinemaV436.includes('requestAnimationFrame(()=>requestAnimationFrame('), 'Selecting a film moves focus and scroll position to the player after rendering');
 assert.ok(cinemaV436.includes('video.onplaying=') && cinemaV436.includes('video.onerror=') && cinemaV436.includes('video.onwaiting='), 'Cinema playback status is driven by actual media events and exposes load failures');
 assert.ok(html.includes('sharaf-cinema-global-v1.js?v=436') && html.includes('sharaf-cinema-v2.css?v=10'), 'Cinema JS and CSS cache keys are updated together');
