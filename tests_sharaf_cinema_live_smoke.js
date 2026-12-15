@@ -34,9 +34,10 @@ function encodeArchivePath(id, name) {
 
   const queries = [
     'mediatype:movies AND collection:(feature_films OR prelinger OR moviesandfilms) AND (licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)',
+    'mediatype:movies AND collection:prelinger AND (licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)',
+    'mediatype:movies AND collection:feature_films AND (licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)',
     'mediatype:movies AND licenseurl:http*publicdomain*',
-    'mediatype:movies AND (licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)',
-    'mediatype:movies AND collection:prelinger'
+    'mediatype:movies AND (licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)'
   ];
   let docs = [];
   for (const q of queries) {
@@ -51,33 +52,37 @@ function encodeArchivePath(id, name) {
   }
   assert.ok(docs.length > 0, 'Archive.org must return candidate films from at least one supported query');
 
-  let playable = null;
-  for (const doc of docs.slice(0, 12)) {
-    if (!doc.identifier) continue;
-    try {
-      const metadataResponse = await get('https://archive.org/metadata/' + encodeURIComponent(doc.identifier), { headers: jsonHeaders });
-      if (!hasCors(metadataResponse)) continue;
-      const metadata = await metadataResponse.json();
-      const license = metadata.metadata?.licenseurl || doc.licenseurl || '';
-      if (!licensePattern.test(license)) continue;
-      const file = (metadata.files || []).find(f => !f.private && Number(f.size) > 0 && /\.(mp4|webm|ogv)$/i.test(f.name || ''));
-      if (!file) continue;
-      const streamUrl = encodeArchivePath(doc.identifier, file.name);
-      const streamResponse = await fetch(streamUrl, {
-        headers: { Range: 'bytes=0-2047', Origin: 'https://sadman1984sad-pixel.github.io' },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(timeout)
-      });
-      if (!(streamResponse.ok || streamResponse.status === 206)) continue;
-      const bytes = await streamResponse.arrayBuffer();
-      if (bytes.byteLength < 128) continue;
-      playable = { id: doc.identifier, title: metadata.metadata?.title || doc.title, file: file.name, status: streamResponse.status, bytes: bytes.byteLength, contentType: streamResponse.headers.get('content-type') };
-      break;
-    } catch {}
-  }
-  assert.ok(playable, 'At least one openly licensed Archive.org film must provide a reachable video file');
+  const playable = [];
+  let cursor = 0;
+  const workers = Array.from({ length: 5 }, async () => {
+    while (cursor < docs.length) {
+      const doc = docs[cursor++];
+      if (!doc.identifier) continue;
+      try {
+        const metadataResponse = await get('https://archive.org/metadata/' + encodeURIComponent(doc.identifier), { headers: jsonHeaders });
+        if (!hasCors(metadataResponse)) continue;
+        const metadata = await metadataResponse.json();
+        const license = metadata.metadata?.licenseurl || doc.licenseurl || '';
+        if (!licensePattern.test(license)) continue;
+        const file = (metadata.files || []).find(f => !f.private && Number(f.size) > 0 && /\\.(mp4|webm|ogv)$/i.test(f.name || ''));
+        if (!file) continue;
+        const streamUrl = encodeArchivePath(doc.identifier, file.name);
+        const streamResponse = await fetch(streamUrl, {
+          headers: { Range: 'bytes=0-2047', Origin: 'https://sadman1984sad-pixel.github.io' },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(timeout)
+        });
+        if (!(streamResponse.ok || streamResponse.status === 206)) continue;
+        const bytes = await streamResponse.arrayBuffer();
+        if (bytes.byteLength < 128) continue;
+        playable.push({ id: doc.identifier, title: metadata.metadata?.title || doc.title, file: file.name, status: streamResponse.status, bytes: bytes.byteLength, contentType: streamResponse.headers.get('content-type') });
+      } catch {}
+    }
+  });
+  await Promise.all(workers);
+  assert.ok(playable.length > 0, 'At least one openly licensed Archive.org film must provide a reachable video file');
   console.log('CINEMA LIVE SMOKE PASSED');
-  console.log(JSON.stringify({ catalogMovies: catalog.metas.length, details: detail.meta.name, licensedStream: playable }));
+  console.log(JSON.stringify({ catalogMovies: catalog.metas.length, details: detail.meta.name, licensedPlayableCount: playable.length, samples: playable.slice(0,5) }));
 })().catch(error => {
   console.error('CINEMA LIVE SMOKE FAILED:', error.message);
   process.exitCode = 1;
