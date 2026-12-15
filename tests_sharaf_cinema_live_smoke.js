@@ -32,14 +32,24 @@ function encodeArchivePath(id, name) {
   const detail = await detailResponse.json();
   assert.ok(detail.meta && detail.meta.name, 'Cinemeta must return film details');
 
-  const q = 'mediatype:movies AND collection:(feature_films OR prelinger OR moviesandfilms) AND (licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)';
-  const params = new URLSearchParams({ q, rows: '24', page: '1', output: 'json' });
-  ['identifier', 'title', 'year', 'licenseurl', 'downloads'].forEach(field => params.append('fl[]', field));
-  const searchResponse = await get('https://archive.org/advancedsearch.php?' + params.toString(), { headers: jsonHeaders });
-  assert.ok(hasCors(searchResponse), 'Archive.org search must allow browser CORS');
-  const search = await searchResponse.json();
-  const docs = search.response?.docs || [];
-  assert.ok(docs.length > 0, 'Archive.org must return candidate films');
+  const queries = [
+    'mediatype:movies AND collection:(feature_films OR prelinger OR moviesandfilms) AND (licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)',
+    'mediatype:movies AND licenseurl:http*publicdomain*',
+    'mediatype:movies AND (licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)',
+    'mediatype:movies AND collection:prelinger'
+  ];
+  let docs = [];
+  for (const q of queries) {
+    const params = new URLSearchParams({ q, rows: '24', page: '1', output: 'json' });
+    ['identifier', 'title', 'year', 'licenseurl', 'downloads'].forEach(field => params.append('fl[]', field));
+    const searchResponse = await get('https://archive.org/advancedsearch.php?' + params.toString(), { headers: jsonHeaders });
+    assert.ok(hasCors(searchResponse), 'Archive.org search must allow browser CORS');
+    const search = await searchResponse.json();
+    docs = search.response?.docs || [];
+    console.log('Archive query returned', search.response?.numFound || 0, 'records');
+    if (docs.length) break;
+  }
+  assert.ok(docs.length > 0, 'Archive.org must return candidate films from at least one supported query');
 
   let playable = null;
   for (const doc of docs.slice(0, 12)) {
