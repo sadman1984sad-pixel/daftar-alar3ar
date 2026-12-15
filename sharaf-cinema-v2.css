@@ -172,3 +172,14 @@
 #cinema .scv2-provider-button:active{transform:scale(.98)}
 #cinema .scv2-provider-justwatch{display:inline-flex;margin:8px 0 2px;padding:10px 14px;border-radius:10px;background:rgba(32,132,115,.16);color:inherit;text-decoration:none;border:1px solid rgba(32,180,150,.35)}
 #cinema .scv2-provider-frame{display:block;width:100%;height:min(68vh,680px);min-height:360px;border:0;background:#080b12;border-radius:12px}
+
+/* Mobile Cinema detail and source retry fixes */
+#cinema .scv2-film-toolbar{position:relative;z-index:1;clear:both;min-height:74px;margin:16px 0 22px;}
+#cinema .scv2-film-toolbar button{overflow-wrap:anywhere;word-break:normal;white-space:normal;min-width:0;}
+#cinema .scv2-detail-layout,#cinema .scv2-metadata-strip,#cinema .scv2-main-actions,#cinema .scv2-film-toolbar{width:100%;box-sizing:border-box;}
+#cinema .scv2-server-retry{display:inline-flex;align-items:center;justify-content:center;margin:12px auto 4px;padding:12px 20px;border:1px solid #258fd0;border-radius:12px;background:linear-gradient(145deg,#1269a8,#092b55);color:#fff;font-weight:800;min-height:46px;}
+#cinema .scv2-server-empty{line-height:1.9;overflow-wrap:anywhere;}
+#cinema #scv2PlayerPanel video[hidden]{display:none!important;}
+#cinema #scv2PlayerPanel{min-width:0;overflow:hidden;}
+#cinema .scv2-film-info{scroll-margin-bottom:110px;}
+@media(max-width:420px){#cinema .scv2-film-toolbar button{font-size:10px;line-height:1.55;padding:8px 2px;}#cinema .scv2-detail-layout{grid-template-columns:minmax(0,1fr) 112px;gap:10px;}#cinema .scv2-detail-content{min-width:0;}#cinema .scv2-detail-title{font-size:18px;}}
