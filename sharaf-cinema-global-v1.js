@@ -53,10 +53,14 @@ async function iaRecord(doc){
  };
 }
 async function archiveCatalog(search='',page=1){
- const q='mediatype:movies AND licenseurl:*creativecommons.org*'+(search?' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"':'');
- const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
- const data=await requestJSON(u,{headers:{Accept:'application/json'}},15000);
- const docs=data.response?.docs||[];
+ const suffix=search?' AND title:"'+search.replace(/[+\\-&|!(){}\\[\\]^"~*?:\\\\/]/g,' ').trim().slice(0,70)+'"':'';
+ const queries=['collection:feature_films AND mediatype:movies','mediatype:movies AND licenseurl:*creativecommons.org*'];
+ const batches=await Promise.all(queries.map(async base=>{
+  const q=base+suffix;
+  const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
+  return requestJSON(u,{headers:{Accept:'application/json'}},15000);
+ }));
+ const docs=[...new Map(batches.flatMap(data=>data.response?.docs||[]).filter(d=>d.identifier).map(d=>[d.identifier,d])).values()];
  const records=[];let cursor=0;
  const workers=[];
  for(let w=0;w<6;w++)workers.push((async()=>{while(cursor<docs.length){const d=docs[cursor++];try{const item=await iaRecord(d);if(item)records.push(item)}catch(e){}}})());

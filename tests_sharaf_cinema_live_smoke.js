@@ -53,16 +53,18 @@ function isFeatureFilm(metadata, files, license) {
   const detail = await detailResponse.json();
   assert.ok(detail.meta && detail.meta.name, 'Cinemeta must return movie details');
 
-  const q = 'mediatype:movies AND licenseurl:*creativecommons.org*';
-  const params = new URLSearchParams({ q, rows: '100', page: '1', output: 'json', 'sort[]': 'downloads desc' });
-  ['identifier', 'title', 'year', 'licenseurl', 'downloads'].forEach(field => params.append('fl[]', field));
-  const searchResponse = await get('https://archive.org/advancedsearch.php?' + params.toString(), {
-    headers: { Accept: 'application/json', Origin: origin }
-  });
-  assert.ok(hasCors(searchResponse), 'Archive.org search must allow browser CORS');
-  const search = await searchResponse.json();
-  const docs = search.response?.docs || [];
-  assert.ok(docs.length > 0, 'Broad Creative Commons movie search must return candidates');
+  const queries = ['collection:feature_films AND mediatype:movies', 'mediatype:movies AND licenseurl:*creativecommons.org*'];
+  const searches = await Promise.all(queries.map(async q => {
+    const params = new URLSearchParams({ q, rows: '100', page: '1', output: 'json', 'sort[]': 'downloads desc' });
+    ['identifier', 'title', 'year', 'licenseurl', 'downloads'].forEach(field => params.append('fl[]', field));
+    const response = await get('https://archive.org/advancedsearch.php?' + params.toString(), {
+      headers: { Accept: 'application/json', Origin: origin }
+    });
+    assert.ok(hasCors(response), 'Archive.org search must allow browser CORS');
+    return response.json();
+  }));
+  const docs = [...new Map(searches.flatMap(search => search.response?.docs || []).filter(doc => doc.identifier).map(doc => [doc.identifier, doc])).values()];
+  assert.ok(docs.length > 0, 'Combined licensed movie searches must return candidates');
 
   const accepted = [];
   let cursor = 0;
@@ -110,7 +112,7 @@ function isFeatureFilm(metadata, files, license) {
   console.log(JSON.stringify({
     catalogMovies: catalog.metas.length,
     metadataExample: detail.meta.name,
-    licensedMovieCandidates: search.response?.numFound || 0,
+    licensedMovieCandidates: searches.reduce((sum, search) => sum + (search.response?.numFound || 0), 0),
     verifiedFullFeatureFilms: accepted.length,
     samples: accepted.slice(0, 5)
   }));
