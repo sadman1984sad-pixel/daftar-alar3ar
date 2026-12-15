@@ -57,6 +57,53 @@ function push(v){state.stack.push(state.view);state.view=v;showView()}function s
 function back(){if(!$('scv2ServerSheet').hidden){closeServers();return true}if(!$('scv2PlayerPanel').hidden){closePlayer();return true}if(state.stack.length){state.view=state.stack.pop();showView();return true}if(state.view!=='home'){state.view='home';showView();return true}if(typeof window.showSharafPanel==='function')Promise.resolve(window.showSharafPanel('home')).catch(()=>{});return true}
 function listing(tab){state.tab=tab;state.stack=[];let items=[],heading='الأفلام';if(tab==='movies')items=state.movies;else if(tab==='free'){items=state.archiveMovies;heading='أفلام مجانية مرخصة قابلة للتشغيل'}else if(tab==='favorites'){items=state.favorites;heading='مفضلتي'}else if(tab==='anime'){items=state.genres.Animation||[];heading='الأنمي'}else if(tab==='documentary'){items=state.genres.Documentary||[];heading='الأفلام الوثائقية'}else if(tab.startsWith('genre:')){const g=tab.slice(6);items=state.genres[g]||[];heading='أفلام '+g}$('scv2ListingTitle').textContent=heading;$('scv2ListingGrid').replaceChildren();items.forEach(x=>$('scv2ListingGrid').append(card(x)));if(!items.length)$('scv2ListingGrid').append(el('p','scv2-empty','لا توجد أعمال في هذا التصنيف.'));push('listing');document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===tab))}
 async function details(x){push('detail');state.current=x;$('scv2Details').replaceChildren(el('p','scv2-loading','جارٍ تحميل التفاصيل…'));try{if(x.imdb_id){const r=await fetch(API+'/meta/movie/'+x.imdb_id+'.json',{cache:'no-store'});if(r.ok)x=(await r.json()).meta||x}}catch{}state.current=x;renderDetails(x)}
+
+const OFFICIAL_PROVIDERS=[
+ {id:'plex',name:'Plex',url:'https://watch.plex.tv/',search:'https://watch.plex.tv/search?query=',mode:'free'},
+ {id:'tubi',name:'Tubi',url:'https://tubitv.com/',search:'https://tubitv.com/search/'+ '',mode:'free'},
+ {id:'pluto',name:'Pluto TV',url:'https://pluto.tv/',search:'https://pluto.tv/search/details/',mode:'free'},
+ {id:'roku',name:'The Roku Channel',url:'https://therokuchannel.roku.com/',search:'https://therokuchannel.roku.com/search/',mode:'free'},
+ {id:'crackle',name:'Crackle',url:'https://www.crackle.com/',mode:'free'},
+ {id:'filmzie',name:'Filmzie',url:'https://filmzie.com/',mode:'free'},
+ {id:'xumo',name:'Xumo Play',url:'https://play.xumo.com/',mode:'free'},
+ {id:'sling',name:'Sling Freestream',url:'https://www.sling.com/freestream',mode:'free'},
+ {id:'fawesome',name:'Fawesome',url:'https://fawesome.tv/',mode:'free'},
+ {id:'filmrise',name:'FilmRise',url:'https://filmrise.com/',mode:'free'},
+ {id:'fandango',name:'Fandango at Home Free',url:'https://www.vudu.com/',mode:'mixed'},
+ {id:'youtube',name:'YouTube',url:'https://www.youtube.com/',search:'https://www.youtube.com/results?search_query=',mode:'mixed'},
+ {id:'dailymotion',name:'Dailymotion',url:'https://www.dailymotion.com/',search:'https://www.dailymotion.com/search/',mode:'mixed'},
+ {id:'wedotv',name:'wedotv',url:'https://www.wedotv.com/',mode:'free'},
+ {id:'shahid',name:'Shahid',url:'https://shahid.mbc.net/',mode:'mixed'},
+ {id:'starzplay',name:'STARZPLAY',url:'https://starzplay.com/',mode:'mixed'},
+ {id:'rakuten',name:'Rakuten TV',url:'https://www.rakuten.tv/',mode:'mixed'},
+ {id:'itvx',name:'ITVX',url:'https://www.itv.com/watch',mode:'free'},
+ {id:'bbc',name:'BBC iPlayer',url:'https://www.bbc.co.uk/iplayer',mode:'free'},
+ {id:'channel4',name:'Channel 4',url:'https://www.channel4.com/',mode:'free'},
+ {id:'kanopy',name:'Kanopy',url:'https://www.kanopy.com/',mode:'library'},
+ {id:'hoopla',name:'Hoopla',url:'https://www.hoopladigital.com/',mode:'library'}
+];
+function providerSearchUrl(p,x){
+ const q=encodeURIComponent(name(x));
+ if(p.id==='plex')return p.search+q;
+ if(p.id==='youtube')return p.search+q+' full movie';
+ if(p.id==='dailymotion')return p.search+q+'%20full%20movie';
+ if(p.id==='pluto')return p.url;
+ if(p.id==='tubi')return p.url+'search';
+ if(p.id==='roku')return p.url+'?q='+q;
+ return p.url;
+}
+function openProviderInCinema(p,x){
+ const url=providerSearchUrl(p,x),panel=$('scv2PlayerPanel'),video=$('scv2Video');
+ closeServers();video.pause();video.hidden=true;video.removeAttribute('src');video.load();
+ $('scv2PlayerPlaceholder').hidden=true;
+ let frame=$('scv2ProviderFrame');
+ if(!frame){frame=document.createElement('iframe');frame.id='scv2ProviderFrame';frame.className='scv2-provider-frame';frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.title='مشاهدة عبر '+p.name;panel.insertBefore(frame,$('scv2PlayerStatus'))}
+ frame.hidden=false;frame.src=url;
+ $('scv2PlayerTitle').textContent=name(x)+' · '+p.name;
+ $('scv2PlayerStatus').textContent='نحاول عرض المنصة الرسمية داخل سينما شرف. قد تمنع بعض المنصات التضمين أو تتطلب تسجيل الدخول أو توفر المحتوى في بلد معين.';
+ panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
 function renderDetails(x){
  const root=$('scv2Details');root.replaceChildren();
  const layout=el('article','scv2-detail-layout');
@@ -85,7 +132,19 @@ function renderDetails(x){
  const comments=el('button','','●  التعليقات');comments.type='button';comments.onclick=()=>{const p=$('scv2CommentsNotice');p.hidden=false;p.scrollIntoView({behavior:'smooth',block:'center'})};
  const add=el('button','',isFav(x)?'♥  في قائمتي':'＋  أضف لقائمتي');add.type='button';add.onclick=()=>{const i=state.favorites.findIndex(y=>key(y)===key(x));if(i>=0)state.favorites.splice(i,1);else state.favorites.unshift(x);write('sharafCinemaV3Favorites',state.favorites);add.textContent=isFav(x)?'♥  في قائمتي':'＋  أضف لقائمتي'};
  const media=el('button','','▣  الميديا');media.type='button';media.onclick=()=>resolveSources(x);
- toolbar.append(info,comments,add,media);
+ 
+toolbar.append(info,comments,add,media);
+ const watchSources=el('section','scv2-film-info');watchSources.id='scv2OfficialSources';
+ watchSources.append(el('h2','','أين يمكن مشاهدة هذا الفيلم؟'),el('p','','منصات مجانية ورسمية ومكتبات رقمية. يعتمد التشغيل على بلدك وشروط كل منصة.'));
+ const providerGrid=el('div','scv2-provider-grid');
+ OFFICIAL_PROVIDERS.forEach(p=>{
+  const b=el('button','scv2-provider-button',p.name+(p.mode==='free'?' · مجاني':''));b.type='button';
+  b.onclick=()=>openProviderInCinema(p,x);providerGrid.append(b);
+ });
+ const jw=el('a','scv2-provider-justwatch','ابحث عن توفر الفيلم عبر JustWatch ↗');
+ jw.href='https://www.justwatch.com/us/search?q='+encodeURIComponent(name(x));jw.target='_blank';jw.rel='noopener noreferrer';
+ watchSources.append(providerGrid,jw);
+
  const votes=read('sharafCinemaV3Votes',{}),vote=votes[key(x)]||{like:0,dislike:0},votePanel=el('section','scv2-vote-panel');
  const voteHead=el('div','scv2-vote-head');voteHead.append(el('strong','','هل أعجبك الفيلم؟'));
  const voteButtons=el('div','scv2-vote-buttons');
@@ -98,7 +157,7 @@ function renderDetails(x){
  if(x.cast?.length)infoPanel.append(el('h3','','طاقم التمثيل'),el('p','',x.cast.slice(0,16).join(' · ')));
  if(x.director)infoPanel.append(el('p','','الإخراج: '+x.director));
  const commentsPanel=el('section','scv2-comments-notice');commentsPanel.id='scv2CommentsNotice';commentsPanel.hidden=true;commentsPanel.textContent='قسم التعليقات قيد التجهيز.';
- root.append(layout,meta,actions,toolbar,votePanel,infoPanel,commentsPanel);
+ root.append(layout,meta,actions,toolbar,watchSources,votePanel,infoPanel,commentsPanel);
 }
 const LICENSE=/creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i;
 function fileURL(id,file){return 'https://archive.org/download/'+encodeURIComponent(id)+'/'+String(file).split('/').map(encodeURIComponent).join('/')}
@@ -129,7 +188,7 @@ async function resolveSources(x){
 function renderServers(x){const list=$('scv2ServerList');list.replaceChildren();if(!state.sources.length){list.append(el('div','scv2-server-empty','لم نعثر على ملف فيديو مطابق ومرخّص لهذا العنوان. جرّب فيلماً من تبويب الأفلام المجانية المرخصة.'));$('scv2ServerStatus').textContent='لم يتم العثور على مصادر مشاهدة مؤكدة.';return}state.sources.forEach((s,i)=>{const row=el('article','scv2-server-card'),head=el('div','scv2-server-head');head.append(el('strong','', 'السيرفر '+(i+1)+' · '+s.name),el('span','scv2-server-license','مرخّص'));row.append(head);s.variants.forEach(v=>{const group=el('div','scv2-server-variant'),b=el('button','scv2-quality-button','▶  '+v.label),d=el('button','scv2-download-button','↓ تحميل');b.onclick=()=>play(x,s,v);d.onclick=()=>{const a=document.createElement('a');a.href=v.url;a.download=(name(x).replace(/[^\w\u0600-\u06FF-]+/g,'_')||'film')+'.mp4';a.target='_blank';document.body.append(a);a.click();a.remove()};group.append(b,d);row.append(group)});list.append(row)});$('scv2ServerStatus').textContent='تم العثور على '+state.sources.length+' مصدر اجتاز فحص الترخيص ووجود ملف فيديو.'}
 function closeServers(){$('scv2ServerSheet').hidden=true}
 function play(x,s,v){closeServers();const panel=$('scv2PlayerPanel'),video=$('scv2Video');panel.hidden=false;$('scv2PlayerTitle').textContent=name(x);$('scv2PlayerPlaceholder').hidden=true;video.hidden=false;video.controls=true;video.poster=poster(x);video.src=v.url;video.load();$('scv2PlayerStatus').textContent='جارٍ تحميل المصدر: '+v.label;video.onplaying=()=>$('scv2PlayerStatus').textContent='يعمل الفيلم الآن داخل سينما شرف.';video.onerror=()=>$('scv2PlayerStatus').textContent='فشل تشغيل المصدر أو منع المتصفح الوصول إليه.';video.ontimeupdate=()=>{if(video.currentTime>0){state.progress[key(x)]={item:x,time:video.currentTime,updated:Date.now()};write('sharafCinemaV3Progress',state.progress)}};const quality=$('scv2Quality');quality.replaceChildren();s.variants.forEach((q,i)=>quality.append(new Option(q.label,String(i))));quality.hidden=s.variants.length<2;quality.onchange=()=>{const t=video.currentTime,wasPlaying=!video.paused;video.src=s.variants[Number(quality.value)].url;video.load();video.addEventListener('loadedmetadata',()=>{video.currentTime=t;if(wasPlaying)video.play().catch(()=>{})},{once:true})};const sub=$('scv2PlayerSubtitle');sub.replaceChildren(new Option('بدون ترجمة',''));s.subtitles.forEach((q,i)=>sub.append(new Option(q.label,String(i))));sub.onchange=()=>{video.querySelectorAll('track').forEach(t=>t.remove());const q=s.subtitles[Number(sub.value)];if(q){const track=document.createElement('track');track.kind='subtitles';track.label=q.label;track.srclang=q.language;track.src=q.url;track.default=true;video.append(track)}};panel.scrollIntoView({behavior:'smooth',block:'center'});video.play().catch(()=>{})}
-function closePlayer(){const v=$('scv2Video');v.pause();v.removeAttribute('src');v.load();$('scv2PlayerPanel').hidden=true}
+function closePlayer(){const v=$('scv2Video');v.pause();v.removeAttribute('src');v.load();v.hidden=false;const f=$('scv2ProviderFrame');if(f){f.src='about:blank';f.hidden=true}$('scv2PlayerPanel').hidden=true}
 async function search(){const q=$('scv2SearchInput').value.trim();if(!q)return;push('search');$('scv2SearchTitle').textContent='نتائج البحث: '+q;$('scv2SearchResults').replaceChildren(el('p','scv2-loading','جارٍ البحث في المكتبة العالمية والمصادر المفتوحة…'));try{const results=await Promise.allSettled([catalog('',0,q),archiveCatalog(q,1)]);const a=results[0].status==='fulfilled'?results[0].value:[],b=results[1].status==='fulfilled'?results[1].value:[],seen=new Set(a.map(x=>x.imdb_id||name(x).toLowerCase())),merged=[...a,...b.filter(x=>!seen.has(x.archiveIdentifier))];$('scv2SearchResults').replaceChildren();merged.forEach(x=>$('scv2SearchResults').append(card(x)));if(!merged.length)$('scv2SearchResults').append(el('p','scv2-empty','لا توجد نتائج مطابقة في المصادر المتاحة.'))}catch{$('scv2SearchResults').replaceChildren(el('p','scv2-empty','تعذر البحث حالياً.'))}}
 $('scv2SearchToggle').onclick=()=>$('scv2Searchbar').classList.toggle('open');$('scv2SearchBtn').onclick=search;$('scv2SearchInput').onkeydown=e=>{if(e.key==='Enter')search()};$('scv2HeroExplore').onclick=()=>listing('movies');document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.onclick=()=>b.dataset.scv2Tab==='home'?(state.view='home',state.stack=[],showView()):listing(b.dataset.scv2Tab));$('scv2LoadMore').onclick=async()=>{const b=$('scv2LoadMore');b.disabled=true;try{if(state.tab==='free'){const extra=await archiveCatalog('',++state.archivePage),seen=new Set(state.archiveMovies.map(x=>x.archiveIdentifier));const fresh=extra.filter(x=>!seen.has(x.archiveIdentifier));state.archiveMovies.push(...fresh);$('scv2ListingGrid').replaceChildren();state.archiveMovies.forEach(x=>$('scv2ListingGrid').append(card(x)));if(!fresh.length)b.hidden=true}else{const extra=await catalog('',state.movies.length),seen=new Set(state.movies.map(x=>x.imdb_id));const fresh=extra.filter(x=>x.imdb_id&&!seen.has(x.imdb_id));state.movies.push(...fresh);$('scv2ListingGrid').replaceChildren();state.movies.forEach(x=>$('scv2ListingGrid').append(card(x)));if(!fresh.length)b.hidden=true}}catch{}finally{b.disabled=false}};
 $('scv2Back').onclick=back;$('scv2BackListing').onclick=back;$('scv2SearchBack').onclick=back;$('scv2ClosePlayer').onclick=closePlayer;$('scv2PlayerLibrary').onclick=()=>{closePlayer();back()};$('scv2ServerClose').onclick=closeServers;$('scv2ServerSheet').onclick=e=>{if(e.target===$('scv2ServerSheet'))closeServers()};$('scv2Fullscreen').onclick=()=>{const v=$('scv2Video');if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
