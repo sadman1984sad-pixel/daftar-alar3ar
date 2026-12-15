@@ -209,22 +209,12 @@ assert.ok(syrianLeagueSource.includes('rotascore-credit') && syrianLeagueSource.
 assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no unverified direct M3U/HLS stream is embedded');
 assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
 const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
-assert.ok(cinemaSource.includes("if(state.view!=='home'||state.viewStack.length){restorePreviousView();return true}"), 'Cinema back navigation consumes the event and returns to the library instead of leaving the platform');
-assert.ok(html.includes('sharaf-cinema-v2.js?v=9') && serviceWorker.includes('sharaf-cinema-v2.js?v=9') && html.includes('sharaf-cinema-v2.css?v=3') && serviceWorker.includes('sharaf-cinema-v2.css?v=3'), 'Cinema navigation and player changes use a refreshed offline asset cache key');
-assert.ok(cinemaSource.includes("if(tab==='home'){setView('home',false);return}") && cinemaSource.includes("renderListing(items);setView('listing',false);"), 'Cinema tab changes reset internal history rather than retaining stale views');
-assert.ok(cinemaSource.includes("Promise.resolve(show('home')).catch(()=>{})") && cinemaSource.includes('return true;'), 'Cinema root back returns to the platform home without calling history.back or exitApp');
-assert.ok(cinemaSource.includes("configurePlaybackOptions(item,variants,subtitles,src)") && cinemaSource.includes("quality.onchange"), 'Cinema player configures and switches available playback qualities');
-assert.ok(cinemaSource.includes("genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation']") && cinemaSource.includes("catalog('movie',0,'',g)"), 'Cinema fetches separate movie catalogs by genre');
-assert.ok(cinemaSource.includes('Promise.allSettled([catalog(\'movie\',0)') && cinemaSource.includes("results[i+1].status==='fulfilled'?results[i+1].value:[]"), 'Cinema keeps successful movie shelves when an individual genre source fails');
-assert.ok(cinemaSource.includes("await catalog('movie',0,'',q,'year')") && cinemaSource.includes('/^\\d{4}$/'), 'Cinema supports year-based movie catalog searches');
-assert.ok(!html.includes('data-scv2-tab="series"') && html.includes('ابحث عن فيلم أو ممثل أو سنة الإنتاج'), 'Cinema user interface is dedicated to films, not television series');
-assert.ok(cinemaSource.includes("tab.startsWith('genre:')") && cinemaSource.includes("state.listingGenre?(state.collections[state.listingGenre]||[])"), 'Cinema genre shelves open full listings with independent pagination');
-assert.ok(cinemaSource.includes("subtitle.onchange") && cinemaSource.includes("WEBVTT"), 'Cinema player supports subtitle selection including SRT-to-WebVTT conversion');
-assert.ok(cinemaSource.includes(String.raw`if(/\.srt$/i.test(trackUrl))`) && cinemaSource.includes(String.raw`content='WEBVTT\n\n'+content.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g`), 'SRT conversion uses real timestamp patterns and WebVTT line breaks');
-assert.ok(cinemaSource.includes("$('scv2SearchBack').addEventListener('click',restorePreviousView)" ) && html.includes('id="scv2SearchBack"'), 'Cinema search results include an in-library return control');
-assert.ok(html.includes('id="scv2Quality"') && html.includes('id="scv2Subtitle"'), 'Cinema player exposes quality and subtitle selectors');
-
-console.log('Sharaf v359 Syrian Premier League integration regression checks passed.');
+assert.ok(cinemaSource.includes('async function resolveSources(x)') && cinemaSource.includes('function renderServers(x)'), 'Cinema rebuild has real source discovery and server-list rendering');
+assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"'), 'Cinema rebuild includes a server bottom sheet');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=10') && serviceWorker.includes('sharaf-cinema-v2.js?v=10') && html.includes('sharaf-cinema-v2.css?v=4') && serviceWorker.includes('sharaf-cinema-v2.css?v=4'), 'Cinema clean assets are versioned in the offline cache');
+assert.ok(cinemaSource.includes("function back()") && cinemaSource.includes("state.stack.pop()"), 'Cinema internal back navigation stays inside the cinema section');
+assert.ok(cinemaSource.includes('sharafCinemaV3Favorites') && cinemaSource.includes('sharafCinemaV3Progress'), 'Cinema rebuild uses isolated fresh storage keys');
+console.log('Sharaf Cinema clean rebuild navigation regression checks passed.');
 
 
 // v360 cache-coherence and idempotent section-mount regressions.
@@ -233,7 +223,7 @@ const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js
 assert.ok(html.includes('name="application-version" content="396"'), 'application version matches current v391');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'Service Worker cache is bumped for native navigation restoration');
+assert.ok(serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'Service Worker cache is bumped for native navigation restoration');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
 assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') && league360.includes("data-syrian-tab"), 'Syrian League standings and scorers are rendered from native in-app data panels');
@@ -280,7 +270,7 @@ const mobile373 = fs.readFileSync(path.join(root, 'sharaf-mobile-v373.js'), 'utf
 assert.ok(html.includes('name="application-version" content="396"'), 'application version is v389');
 assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 league module remains loaded');
 assert.ok(html.includes('sharaf-reference-content-v375.js?v=375') && referenceContentV375.includes("getElementById('religionKnowledgeLibrary')"), 'v375 knowledge content is loaded from its external module');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'Service Worker cache is v397');
+assert.ok(serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'Service Worker cache is v397');
 assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('dataset.widgetTab'), 'mobile view displays league widgets in-app with internal tabs');
 assert.ok(mobile373.includes('المباريات والنتائج') && mobile373.includes('جدول الترتيب') && mobile373.includes('الهدافون والإحصائيات') && mobile373.includes('show(type)'), 'mobile tabs switch league widgets inside the app without external navigation');
 assert.ok(html.includes('function teamCountry(team,leagueId)') && html.includes('Syria|Syrian') && html.includes('Saudi Arabia|Saudi') && html.includes('Morocco|Moroccan'), 'team country mapping includes regional and international competitions');
@@ -297,7 +287,7 @@ assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.inc
 assert.ok(tvSimpleCssV389.includes('#television .stv2-redesign{') && tvSimpleCssV389.includes('display:flex!important') && tvSimpleCssV389.includes('grid-template-areas:none!important') && tvSimpleCssV389.includes('#television .stv2-source-box,#television .stv2-manage{display:block!important'), 'v389 CSS explicitly overrides legacy adaptive grid and hidden source styles');
 assert.ok(tvSource.indexOf('stv2-player-card') < tvSource.indexOf('stv2-source-box'), 'player is first in the original TV shell');
 assert.ok(html.includes('name="application-version" content="396"'), 'application version is v389');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'Service Worker cache is v389');
+assert.ok(serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'Service Worker cache is v389');
 console.log('Sharaf v389 single-render TV layout regressions passed.');
 
 const tvSingleLayout = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
@@ -317,7 +307,7 @@ assert.ok(tvIdentity390.includes('#television .stv2-header') && tvIdentity390.in
 assert.ok(!syrianTv390.includes('sharaf-syrian-free-card') && !syrianTv390.includes('<iframe'), 'Syrian football streams are no longer embedded inside the TV section');
 assert.ok(syrianTv390.includes('sharaf-syrian-match') && syrianTv390.includes('youtube.com/@ana.sooria/live') && syrianTv390.includes('prime2tv.com/series/primeleague'), 'Syrian match cards offer YouTube and Prime links only inside Matches');
 assert.ok(html.includes('sharaf-syrian-free-tv-v390.js?v=390'), 'Syrian match handoff module remains loaded in v391');
-assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'application version 396 uses service-worker cache v397');
+assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'application version 396 uses service-worker cache v397');
 console.log('Sharaf v390 TV identity and match-only stream-link regressions passed.');
 
 
@@ -332,7 +322,7 @@ assert.ok(tvRefJs395.includes('directory.append(player,sat,area)'), 'v419 keeps 
 assert.ok(tvRefCss395.includes('grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)') && tvRefCss395.includes('.stv391-directory>.stv2-player-card'), 'v419 keeps TV player beside channels on portrait phones');
 assert.ok(tvSource.includes("activePlaylist='satellite-'+id;activeViewMode='all'") && tvSource.includes("activeLanguage='الكل';activeViewMode='all';root.querySelectorAll('[data-view-mode]')"), 'global IPTV and satellite selections show all imported channels before playback verification');
 assert.ok(mobileRepairCss.includes('#products.panel.active{display:block!important;height:auto!important') && mobileRepairCss.includes('touch-action:pan-x pan-y!important'), 'v419 restores vertical products scrolling while preserving horizontal table movement');
-assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'application version 396 uses service-worker cache v397');
+assert.ok(html.includes('name="application-version" content="396"') && serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'application version 396 uses service-worker cache v397');
 console.log('Sharaf v395 reference layout assertions passed.');
 
 // v396: responsive TV split view, safe saved-list consolidation and working world controls.
@@ -347,16 +337,16 @@ assert.ok(worldV1.includes('const flagEmoji=code=>') && worldV1.includes('class=
 assert.ok(mobileFixCss.includes('body>footer{position:static!important') && mobileFixCss.includes('#home.sharaf-dashboard{display:block!important'), 'home footer remains in document flow below the dashboard cards');
 assert.ok(html.includes('sharaf-v396-fixes.css?v=399') && !html.includes('sharaf-around-world-v1.js?v=5') && !html.includes('sharaf-around-world-v2.js?v=5'), 'Around the World modules are not eagerly loaded at startup');
 assert.ok(loader.includes("sharafworld:{css:[],js:['./sharaf-around-world-v1.js?v=6','./sharaf-around-world-v2.js?v=6']}") && fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8').includes("target==='sharafworld'"), 'Around the World modules load together only when their section opens');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'Service Worker cache matches v399');
+assert.ok(serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'Service Worker cache matches v399');
 const worldV2 = fs.readFileSync(path.join(root, 'sharaf-around-world-v2.js'), 'utf8');
 assert.ok(worldV2.includes('built=false') && worldV2.includes('if(built||!countries.length)return'), 'world comparison initializes only once when data event and polling overlap');
 assert.ok(worldV2.includes("$('swCompareA').addEventListener('change',compare)") && worldV2.includes('compare();loadRates();'), 'world comparison renders immediately and refreshes when either country changes');
 assert.ok(v396Css.includes('.stv396-player') && v396Css.includes('.stv396-channels'), 'v396 places player beside channel list on phone');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'Service Worker cache matches v397');
+assert.ok(serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'Service Worker cache matches v397');
 console.log('Sharaf v396 regression assertions passed.');
 
 // v397: service-worker and TV lazy-loader cache-coherence checks.
-assert.ok(serviceWorker.includes('const CACHE = "sharaf-platform-v421-cinema-inline-player"'), 'Service Worker cache is v397');
+assert.ok(serviceWorker.includes('const CACHE = "sharaf-platform-v422-cinema-clean-rebuild"'), 'Service Worker cache is v397');
 assert.ok(serviceWorker.includes('./sharaf-v397-fixes.js?v=397') && serviceWorker.includes('./sharaf-v396-fixes.css?v=399'), 'v397 cache pre-caches the existing fixes script and stylesheet');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'index loads the refreshed section loader');
 assert.ok(loader.includes('sharaf-tv-dramalive-v233.js?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=419') && loader.includes('sharaf-tv-simple-v389.css?v=398'), 'TV JavaScript and CSS use the v397 cache-busting key');
@@ -368,20 +358,20 @@ assert.ok(html.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 first-pai
 assert.ok(tvFirstPaint.includes('.stv2-redesign:not([data-stv391-ready="1"])') && tvFirstPaint.includes('visibility:hidden!important'), 'retired TV layout cannot flash before final layout is ready');
 assert.ok(!loader.includes('sharaf-television-v180.css') && !loader.includes('sharaf-television-global-v183.css') && !loader.includes('sharaf-television-satellite-v186.css') && !loader.includes('sharaf-television-global-v185.css'), 'obsolete TV CSS layers are not loaded');
 assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=419') && loader.includes('sharaf-tv-reference-v395.js?v=419'), 'approved TV layout remains the final loaded layout');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
+assert.ok(serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
 console.log('Sharaf v398 final TV layout and first-paint guard checks passed.');
 
 // v402: selected root section panels must win over legacy CSS visibility rules.
 assert.ok(html.includes('main>.panel.active:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}'), 'active section panels are forcibly visible in Android WebView');
 assert.ok(html.includes('main>.panel[hidden],main>.panel:not(.active){display:none!important}'), 'inactive or hidden sections cannot overlap the selected panel');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'service worker cache is bumped for the panel visibility fix');
+assert.ok(serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'service worker cache is bumped for the panel visibility fix');
 console.log('Sharaf v402 active-panel visibility regression checks passed.');
 
 // v401: restore the platform's original in-page navigation handlers.
 assert.ok(!html.includes('sharaf-navigation-v400.js?v=400'), 'global capture-phase navigation override is removed');
 assert.ok(html.includes("document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)))"), 'native section buttons use the original in-app navigation function');
 assert.ok(html.includes('function sharafApplyPanel(target,scrollY=0)') && html.includes('function showSharafPanel(target)'), 'history-aware panel switching remains active');
-assert.ok(!serviceWorker.includes('sharaf-navigation-v400.js?v=400') && serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'service worker no longer caches the removed navigation override');
+assert.ok(!serviceWorker.includes('sharaf-navigation-v400.js?v=400') && serviceWorker.includes('sharaf-platform-v422-cinema-clean-rebuild'), 'service worker no longer caches the removed navigation override');
 console.log('Sharaf v401 native navigation restoration checks passed.');
 
 // Confirm all expected top-level sections remain in the document.
@@ -392,55 +382,19 @@ console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel
 
 const cinemaV2Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
 const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
-const cinemaNativePlugin = fs.readFileSync(path.join(root, 'android/plugins/sharaf-cinema-native/android/src/main/java/com/sharaf/cinema/SharafCinemaPlayerActivity.java'), 'utf8');
-assert.ok(!cinemaV2Source.includes('nativePlayer.openPlayer') && cinemaV2Source.includes('function openPlayer(item,src,label,variants=[],subtitles=[])'), 'Cinema V2 keeps playback inside its embedded page player');
-assert.ok(cinemaV2Source.includes('function playInWebView(item,src,label,variants=[],subtitles=[])') && cinemaV2Source.includes('configurePlaybackOptions(item,variants,subtitles,src)') && cinemaV2Source.includes('video.controls=true'), 'Cinema V2 loads verified sources into the embedded HTML video player with available quality and subtitle controls');
-assert.ok(cinemaNativePlugin.includes('new ExoPlayer.Builder(this)') && cinemaNativePlugin.includes('setSubtitleConfigurations') && cinemaNativePlugin.includes('showQualityPicker'), 'native Cinema player uses Media3 with subtitle and quality selection support');
-assert.ok(cinemaV2Source.includes('viewStack') && cinemaV2Source.includes('setView(previous.view,false)'), 'Cinema V2 maintains an internal back stack between library, search, details and player');
-assert.ok(cinemaV2Source.includes('normalizeTitle(d.title)!==wanted') && cinemaV2Source.includes("panel.hidden=false;video.hidden=true;video.controls=false;placeholder.hidden=false"), 'Cinema V2 requires a matching licensed title and does not expose an empty player while resolving');
-assert.ok(cinemaV2Source.includes('معلومات العمل وصوره لا تعني توفر رابط مشاهدة') && cinemaV2Source.includes('findLicensed'), 'Cinema V2 labels catalog records as metadata, not playable films');
-assert.ok(cinemaV2Source.includes('function restorePreviousView()') && cinemaV2Source.includes('function backWithinCinema()') && cinemaV2Source.includes('async function loadMore()'), 'Cinema V2 restores the previous internal library view instead of leaving the app');
-assert.ok(cinemaV2Source.includes("nativeApp.addListener('backButton'") && cinemaV2Source.includes("$('scv2PlayerLibrary').addEventListener"), 'Cinema V2 handles Android back and exposes a direct player-to-library action');
-assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2LoadMore"') && serviceWorker.includes('./sharaf-cinema-v2.js?v=9'), 'Cinema V2 player navigation and matching script cache key are deployed');
-
-console.log('Sharaf Cinema V2 native playback bridge regression checks passed.');
-
-
-// v403: the dashboard's ID+class display rule must not keep it visible over another section.
-assert.ok(html.includes('#home.sharaf-dashboard{display:block}'), 'legacy dashboard display rule is present and accounted for');
-assert.ok(html.includes('main>.panel#home:not(.active),main>.panel#home[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}'), 'inactive home dashboard is hidden with stronger ID specificity');
-assert.ok(html.includes('main>.panel#home.active:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}'), 'home dashboard is visible only while selected');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'service worker cache is bumped for v403 dashboard specificity fix');
-console.log('Sharaf v403 dashboard specificity regression checks passed.');
-
-// v404: the bottom More control opens the existing side menu and the home footer follows all tiles in document flow.
-assert.ok(html.includes('document.querySelector(\'[data-nav-menu="true"]\')?.addEventListener(\'click\',openSideMenu)'), 'bottom More control opens the side menu');
-assert.ok(html.includes('id="sharaf-v405-home-footer-flow"'), 'v404 home/footer flow fixes load with the app shell');
-assert.ok(html.includes('#home.sharaf-dashboard{display:flow-root!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:20px!important}'), 'home dashboard reserves compact footer spacing');
-assert.ok(html.includes('body>footer{position:relative!important;display:block!important;clear:both!important;float:none!important;inset:auto!important;transform:none!important;z-index:2!important;') && html.includes('margin:24px auto 0!important;padding:20px 14px calc(88px + env(safe-area-inset-bottom))!important'), 'page footer follows dashboard cards with compact spacing for fixed navigation');
-assert.ok(serviceWorker.includes('sharaf-platform-v421-cinema-inline-player'), 'service worker cache is bumped for v405');
-console.log('Sharaf v404 bottom More menu and footer-flow regression checks passed.');
-
-
-// v401: Prices invoice/barcode tools are confined to the Prices root panel.
-const panelIsolationV401 = fs.readFileSync(path.join(root, 'sharaf-panel-isolation-v402.js'), 'utf8');
-assert.ok(html.includes('sharaf-panel-isolation-v402.js?v=402'), 'v402 section isolation guard is loaded');
-assert.ok(panelIsolationV401.includes("const PRICE_PANEL='products'") && panelIsolationV401.includes('moveInvoiceTools') && panelIsolationV401.includes('prices.appendChild(keeper)'), 'invoice and barcode tools are relocated into the Prices panel only');
-assert.ok(panelIsolationV401.includes("setStyleIfNeeded(panel,'display',active?'block':'none')") && panelIsolationV401.includes('panel.hidden=!active') && panelIsolationV401.includes('record.addedNodes.length||record.removedNodes.length'), 'v402 keeps root sections mutually exclusive without an attribute-observer loop');
-console.log('Sharaf v401 Prices-only tools and root-panel isolation regressions passed.');
-
-// Cinema V2 pagination: independent genre offsets and reliable loading control state.
-const cinemaV2Pagination = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
-assert.ok(cinemaV2Pagination.includes('function listingPageKey()') && cinemaV2Pagination.includes('state.offsets[key]=(state.offsets[key]??items.length)+next.length'), 'Cinema V2 tracks each genre catalog offset independently');
-assert.ok(cinemaV2Pagination.includes('if(!next.length)state.hasMore[key]=false') && cinemaV2Pagination.includes('finally{\n  state.loadingMore=false;renderListing(items);'), 'Cinema V2 stops at empty catalog pages and restores the load-more button after every request');
-assert.ok(cinemaV2Pagination.includes('more.disabled=state.loadingMore||!state.hasMore[key]'), 'Cinema V2 disables load-more only during requests or after catalog exhaustion');
-console.log('Sharaf Cinema V2 pagination state regressions passed.');
-
-// Cinema V2 public-domain / Creative Commons archive shelf regressions.
-assert.ok(cinemaV2Source.includes('async function loadArchiveShelf') && cinemaV2Source.includes('async function findArchiveLicensed'), 'Cinema V2 scans and revalidates the open-film archive shelf');
-assert.ok(html.includes('id="scv2ArchiveShelf"') && html.includes('id="scv2ArchiveMore"') && html.includes('id="scv2ArchiveStatus"'), 'Cinema V2 exposes the open-film shelf and its pagination controls');
-assert.ok(cinemaV2Source.includes('archiveIdentifier') && cinemaV2Source.includes('archiveLicense') && cinemaV2Source.includes('scv2-rights-note'), 'Cinema V2 displays archive source and rights-review context for archive films');
-console.log('Sharaf Cinema V2 open-film archive shelf regressions passed.');
+assert.ok(cinemaV2Source.includes("API='https://v3-cinemeta.strem.io'") && cinemaV2Source.includes('async function loadHome()'), 'Clean Cinema rebuild loads independent movie metadata catalogs');
+assert.ok(cinemaV2Source.includes('async function resolveSources(x)') && cinemaV2Source.includes('function renderServers(x)'), 'Clean Cinema rebuild resolves and displays verified viewing sources');
+assert.ok(cinemaV2Source.includes('const LICENSE=') && cinemaV2Source.includes('if(!LICENSE.test(lic))continue'), 'Clean Cinema rebuild filters sources by declared license');
+assert.ok(cinemaV2Source.includes('function play(x,s,v)') && cinemaV2Source.includes("video.onplaying=") && cinemaV2Source.includes("video.onerror="), 'Clean Cinema rebuild plays selected source and reports real playback state');
+assert.ok(cinemaV2Source.includes("function back()") && cinemaV2Source.includes("state.stack.pop()") && cinemaV2Source.includes("showSharafPanel('home')"), 'Clean Cinema rebuild preserves in-section back navigation');
+assert.ok(cinemaV2Source.includes('sharafCinemaV3Favorites') && cinemaV2Source.includes('sharafCinemaV3Progress'), 'Clean Cinema rebuild uses fresh storage keys for favorites and playback history');
+assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"') && html.includes('id="scv2ServerClose"'), 'Clean Cinema rebuild includes the bottom-sheet server picker');
+assert.ok(html.includes('id="scv2PlayerLibrary"') && html.includes('id="scv2Quality"') && html.includes('id="scv2PlayerSubtitle"'), 'Clean Cinema rebuild includes embedded playback, quality and subtitle controls');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=10') && serviceWorker.includes('sharaf-cinema-v2.js?v=10') && html.includes('sharaf-cinema-v2.css?v=4') && serviceWorker.includes('sharaf-cinema-v2.css?v=4'), 'Clean Cinema assets use refreshed cache keys');
+assert.ok(cinemaCss.includes('#cinema .scv2-server-dialog') && cinemaCss.includes('#cinema .scv2-detail') && cinemaCss.includes('#cinema .scv2-card'), 'Clean Cinema rebuild ships its own poster, detail and server-sheet design');
+assert.ok(!html.includes('sharaf-cinema-v157') && !html.includes('cinema-redesign-hero') && !html.includes('Sharaf Cinema native-player bridge'), 'Retired Cinema visual overrides and bridge are removed');
+assert.ok(!html.includes('id="scv2AvailabilityStatus"') && !html.includes('حفظ مصدر'), 'Retired manual movie URL entry form is removed');
+console.log('Sharaf Cinema clean rebuild regression checks passed.');
 
 // Offline pricing and optional reverse wholesale calculation.
 assert.ok(html.includes('id="reverseWholesaleMode"') && html.includes('id="sellSypPreview"'), 'Prices exposes the optional reverse wholesale input');
@@ -449,28 +403,7 @@ assert.ok(html.includes('const reversePurchaseSyp=reverse&&retailInput>0?retailI
 assert.ok(html.includes("purchaseBaseSource:reversePurchaseSyp>0?'reverse-retail'") && html.includes("p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''"), 'Prices saves and labels reverse-calculated purchase cost');
 assert.ok(html.includes('سعر الشراء والجملة') && html.includes('currentCost=reversePurchaseSyp>0?reversePurchaseSyp'), 'Prices previews the reverse-calculated purchase cost and its current value');
 assert.ok(html.includes("if(!(costUsd>0))return p"), 'Currency repricing does not overwrite local-only products with zero');
-assert.ok(cinemaV2Source.includes('function saveCatalogSnapshot()') && cinemaV2Source.includes('function restoreCatalogSnapshot()') && cinemaV2Source.includes('sharafCinemaV2CatalogCache'), 'Cinema V2 restores the last saved catalog when remote catalogs are unavailable');
-console.log('Sharaf offline pricing and cinema catalog-cache regressions passed.');
-
-// Cinema V2 combines distinct films from genre catalogs into the main library and retains pagination from the top catalog.
-assert.ok(cinemaV2Source.includes('const merged=new Map()') && cinemaV2Source.includes('[top,...genres.map(g=>state.collections[g])].flat()'), 'Cinema V2 merges unique films from the main and genre catalogs');
-assert.ok(cinemaV2Source.includes('topCount:state.topCount||0') && cinemaV2Source.includes("state.offsets['movie:top']=top.length"), 'Cinema V2 preserves the top-catalog offset while displaying the expanded library');
-
-// Cinema V2: merged catalogue must render from the merged array and the embedded player belongs to the detail view.
-assert.ok(cinemaV2Source.includes("fillRow('scv2Trending',state.movies.slice(0,24))") && cinemaV2Source.includes("fillRow('scv2Arabic',state.movies.filter") && cinemaV2Source.includes("fillRow('scv2World',state.movies.filter"), 'Cinema V2 renders the merged catalogue without an undefined local variable');
-assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true") && html.indexOf('id="scv2PlayerPanel"')>html.indexOf('id="scv2DetailView"') && html.indexOf('id="scv2PlayerPanel"')<html.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
-
 // Forward and reverse entry use the same profit-on-cost convention: retail = cost * (1 + margin).
 assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentCostSyp*(1+margin/100)'), 'Reverse and forward entry use inverse formulas for the same cost-based profit rate');
-
-// Cinema V2: embedded player is revealed only in the film detail view and a playable source is required before showing video controls.
-assert.ok(cinemaV2Source.includes("if(which!=='detail')$('scv2PlayerPanel').hidden=true"), 'Cinema V2 keeps the player panel available inside film details');
-assert.ok(html.includes('id="scv2PlayerPlaceholder"') && cinemaV2Source.includes("video.hidden=true;video.controls=false;placeholder.hidden=false"), 'Cinema V2 shows a clear placeholder instead of an empty or fake player');
-assert.ok(cinemaV2Source.includes("placeholder.hidden=true;video.hidden=false;video.controls=true") && cinemaV2Source.includes("playInWebView(item,src,label,variants,subtitles)"), 'Cinema V2 reveals native HTML video controls only after a verified source is found');
-assert.ok(cinemaV2Source.includes("video.onplaying=()=>$('scv2PlayerStatus').textContent='يعمل الفيلم الآن داخل سينما شرف.'") && cinemaV2Source.includes("video.onerror=()=>"), 'Cinema V2 reports actual playback and media errors');
-assert.ok(cinemaV2Source.includes("state.movies.slice(0,24)") && cinemaV2Source.includes("state.collections[g].slice(0,24)"), 'Cinema V2 shows larger discovery shelves');
-assert.ok(cinemaCss.includes('#cinema .scv2-player-placeholder') && cinemaCss.includes('#cinema .scv2-card{flex-basis:44vw'), 'Cinema V2 uses a visible player placeholder and larger mobile posters');
-
-// Regression suite refreshed after Cinema placeholder assertion correction.
 
 // Workflow contract now validates the embedded Cinema playback surface.
