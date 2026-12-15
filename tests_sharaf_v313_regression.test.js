@@ -216,6 +216,10 @@ assert.ok(html.includes('sharaf-cinema-global-v1.js?v=2') && serviceWorker.inclu
 const cinemaGlobal = fs.readFileSync(path.join(root, 'sharaf-cinema-global-v1.js'), 'utf8');
 assert.ok(cinemaGlobal.includes('إعادة فحص المصادر') && cinemaGlobal.includes("video.style.setProperty('display','none','important')"), 'Cinema source retry and external-provider empty-player handling are present');
 assert.ok(cinemaGlobal.includes('collection:feature_films AND mediatype:movies') && cinemaGlobal.includes('function iaIsFeatureFilm') && cinemaGlobal.includes('>=2100') && cinemaGlobal.includes('>=20000000'), 'Cinema archive only accepts licensed full-length feature films with substantial video files');
+const cinemaHome = cinemaGlobal.slice(cinemaGlobal.indexOf('async function loadHome(){'), cinemaGlobal.indexOf('\nfunction push(v)'));
+assert.ok(cinemaHome.includes('state.archiveMovies=await archiveCatalog') && !cinemaHome.includes('catalog('), 'Cinema home only populates cards from verified playable archive films');
+assert.ok(cinemaGlobal.includes('const results=await archiveCatalog(q,1)') && !cinemaGlobal.includes('Promise.allSettled([catalog(\'\',0,q),archiveCatalog(q,1)])'), 'Cinema search only returns verified playable films');
+assert.ok(cinemaGlobal.includes('state.favorites.filter(y=>state.archiveMovies.some(x=>key(x)===key(y)))'), 'Cinema favorites are limited to verified playable films');
 assert.ok(cinemaSource.includes("function back()") && cinemaSource.includes("state.stack.pop()"), 'Cinema internal back navigation stays inside the cinema section');
 assert.ok(cinemaSource.includes('sharafCinemaV3Favorites') && cinemaSource.includes('sharafCinemaV3Progress'), 'Cinema rebuild uses isolated fresh storage keys');
 assert.ok(cinemaSource.includes("scv2-detail-layout") && cinemaSource.includes("scv2-metadata-strip") && cinemaSource.includes("scv2-main-watch") && cinemaSource.includes("scv2-main-download"), 'Cinema film page follows the Oscar-style poster, metadata and primary actions structure');
