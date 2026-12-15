@@ -30,7 +30,7 @@ function iaIsFeatureFilm(metadata,files,license){
  if(!mediatype.some(x=>String(x).toLowerCase()==='movies'))return false;
  if(!IA_LICENSE.test(license||''))return false;
  const title=String(metadata.title||'').toLowerCase();
- if(/\b(episode|episodio|gameplay|walkthrough|tournament|match|stream|highlights|trailer|teaser|clip|shorts|news|broadcast|conference|lecture|tutorial|review|reaction|podcast|radio|sermon|worship|concert|music video)\b/i.test(title))return false;
+ if(/\b(episode|episodio|gameplay|walkthrough|tournament|match|stream|highlights|trailer|teaser|clip|shorts|news|broadcast|conference|lecture|tutorial|review|reaction|podcast|radio|sermon|worship|concert|music video|nudist|naked|grindhouse|exploitation|erotic|pornographic|porn|xxx|sexploitation|double feature|public domain movies)\b/i.test(title))return false;
  const candidates=files.filter(f=>!f.private&&Number(f.size)>=20000000&&/\.(mp4|webm|ogv)$/i.test(f.name||''));
  return candidates.some(f=>iaDurationSeconds(f.length||metadata.runtime||metadata.duration)>=2100);
 }
