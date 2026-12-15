@@ -209,6 +209,7 @@ assert.ok(syrianLeagueSource.includes('rotascore-credit') && syrianLeagueSource.
 assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no unverified direct M3U/HLS stream is embedded');
 assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
 const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
+const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
 assert.ok(cinemaSource.includes('async function resolveSources(x)') && cinemaSource.includes('function renderServers(x)'), 'Cinema rebuild has real source discovery and server-list rendering');
 assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"'), 'Cinema rebuild includes a server bottom sheet');
 assert.ok(html.includes('sharaf-cinema-v2.js?v=11') && serviceWorker.includes('sharaf-cinema-v2.js?v=11') && html.includes('sharaf-cinema-v2.css?v=5') && serviceWorker.includes('sharaf-cinema-v2.css?v=5'), 'Cinema clean assets are versioned in the offline cache');
@@ -385,7 +386,6 @@ assert.ok(sectionIds.length > 30, 'all platform section panels are present in th
 console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel discovery and nested-tab event isolation.');
 
 const cinemaV2Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
-const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
 assert.ok(cinemaV2Source.includes("API='https://v3-cinemeta.strem.io'") && cinemaV2Source.includes('async function loadHome()'), 'Clean Cinema rebuild loads independent movie metadata catalogs');
 assert.ok(cinemaV2Source.includes('async function resolveSources(x)') && cinemaV2Source.includes('function renderServers(x)'), 'Clean Cinema rebuild resolves and displays verified viewing sources');
 assert.ok(cinemaV2Source.includes('const LICENSE=') && cinemaV2Source.includes('if(!LICENSE.test(lic))continue'), 'Clean Cinema rebuild filters sources by declared license');
