@@ -1,5 +1,5 @@
-// v428: canonical production cache for the aligned cinema release.
-const CACHE = "sharaf-platform-v428-cinema-safe-playable";
+// v429: canonical production cache for the aligned cinema release.
+const CACHE = "sharaf-platform-v429-cinema-multisource";
 const CORE = [
   "./index.html",
   "./sharaf-cinema-v2.css?v=6",

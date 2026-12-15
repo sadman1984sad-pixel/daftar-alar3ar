@@ -23,9 +23,6 @@ function iaDurationSeconds(value){
  return parts.reduce((total,n)=>total*60+n,0);
 }
 function iaIsFeatureFilm(metadata,files,license){
- const collections=Array.isArray(metadata.collection)?metadata.collection:[metadata.collection||''];
- const normalized=collections.map(x=>String(x).toLowerCase());
- if(!normalized.includes('feature_films'))return false;
  const mediatype=Array.isArray(metadata.mediatype)?metadata.mediatype:[metadata.mediatype||''];
  if(!mediatype.some(x=>String(x).toLowerCase()==='movies'))return false;
  if(!IA_LICENSE.test(license||''))return false;
@@ -56,10 +53,14 @@ async function iaRecord(doc){
  };
 }
 async function archiveCatalog(search='',page=1){
- const q='collection:feature_films AND mediatype:movies'+(search?' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"':'');
- const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
- const data=await requestJSON(u,{headers:{Accept:'application/json'}},15000);
- const docs=data.response?.docs||[];
+ const suffix=search?' AND title:"'+search.replace(/["\\\\]/g,' ').trim().slice(0,70)+'"':'';
+ const queries=['collection:feature_films AND mediatype:movies','mediatype:movies AND licenseurl:*creativecommons.org*'];
+ const batches=await Promise.all(queries.map(async base=>{
+  const q=base+suffix;
+  const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
+  return requestJSON(u,{headers:{Accept:'application/json'}},15000);
+ }));
+ const docs=[...new Map(batches.flatMap(data=>data.response?.docs||[]).filter(d=>d.identifier).map(d=>[d.identifier,d])).values()];
  const records=[];let cursor=0;
  const workers=[];
  for(let w=0;w<6;w++)workers.push((async()=>{while(cursor<docs.length){const d=docs[cursor++];try{const item=await iaRecord(d);if(item)records.push(item)}catch(e){}}})());
@@ -132,7 +133,14 @@ const OFFICIAL_PROVIDERS=[
  {id:'bbc',name:'BBC iPlayer',url:'https://www.bbc.co.uk/iplayer',mode:'free'},
  {id:'channel4',name:'Channel 4',url:'https://www.channel4.com/',mode:'free'},
  {id:'kanopy',name:'Kanopy',url:'https://www.kanopy.com/',mode:'library'},
- {id:'hoopla',name:'Hoopla',url:'https://www.hoopladigital.com/',mode:'library'}
+ {id:'hoopla',name:'Hoopla',url:'https://www.hoopladigital.com/',mode:'library'},
+ {id:'popcorn',name:'Popcorn · أفلام الملكية العامة',url:'https://www.popcorn.mov/',mode:'catalog'},
+ {id:'prelinger',name:'Prelinger Archives',url:'https://archive.org/details/prelinger',mode:'catalog'},
+ {id:'loc',name:'مكتبة الكونغرس · أفلام',url:'https://www.loc.gov/film-and-videos/',mode:'catalog'},
+ {id:'nara',name:'الأرشيف الوطني الأمريكي',url:'https://www.archives.gov/research/motion-pictures',mode:'catalog'},
+ {id:'europeana',name:'Europeana · التراث المرئي',url:'https://www.europeana.eu/',mode:'catalog'},
+ {id:'openimages',name:'Open Images',url:'https://www.openbeelden.nl/',mode:'catalog'},
+ {id:'wikimedia',name:'Wikimedia Commons · فيديو',url:'https://commons.wikimedia.org/wiki/Category:Videos',mode:'catalog'}
 ];
 function providerSearchUrl(p,x){
  const q=encodeURIComponent(name(x));
@@ -193,7 +201,7 @@ toolbar.append(info,comments,add,media);
  watchSources.append(el('h2','','أين يمكن مشاهدة هذا الفيلم؟'),el('p','','منصات مجانية ورسمية ومكتبات رقمية. يعتمد التشغيل على بلدك وشروط كل منصة.'));
  const providerGrid=el('div','scv2-provider-grid');
  OFFICIAL_PROVIDERS.forEach(p=>{
-  const b=el('button','scv2-provider-button',p.name+(p.mode==='free'?' · مجاني':''));b.type='button';
+  const b=el('button','scv2-provider-button',p.name+(p.mode==='free'?' · مجاني':p.mode==='catalog'?' · مكتبة مفتوحة':p.mode==='library'?' · مكتبة/اشتراك':''));b.type='button';
   b.onclick=()=>openProviderInCinema(p,x);providerGrid.append(b);
  });
  const jw=el('a','scv2-provider-justwatch','ابحث عن توفر الفيلم عبر JustWatch ↗');
