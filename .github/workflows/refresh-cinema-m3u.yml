@@ -1,0 +1,37 @@
+name: Refresh Sharaf Cinema M3U VOD sources
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: cinema-m3u-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and verify curated M3U VOD feeds
+        run: node scripts/refresh-cinema-m3u.mjs
+      - name: Validate generated catalogue
+        run: |
+          node -e "const p=require('./cinema/m3u-catalog.json'); if(!p.items.length || p.counts.verified!==p.items.length) process.exit(1); for(const x of p.items){if(!x.url.startsWith('https://') || !x.evidence || !x.verifiedAt) process.exit(1)} console.log(p.counts)"
+      - name: Publish refreshed catalogue
+        run: |
+          if git diff --quiet -- cinema/m3u-catalog.json; then
+            echo "No catalogue changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cinema/m3u-catalog.json
+          git commit -m "chore(cinema): refresh verified M3U VOD catalogue"
+          git push
