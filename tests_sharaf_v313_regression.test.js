@@ -212,7 +212,7 @@ const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'ut
 const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
 assert.ok(cinemaSource.includes('async function resolveSources(x)') && cinemaSource.includes('function renderServers(x)'), 'Cinema rebuild has real source discovery and server-list rendering');
 assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"'), 'Cinema rebuild includes a server bottom sheet');
-assert.ok(html.includes('sharaf-cinema-v2.js?v=13') && serviceWorker.includes('sharaf-cinema-v2.js?v=12') && html.includes('sharaf-cinema-v2.css?v=6') && serviceWorker.includes('sharaf-cinema-v2.css?v=6'), 'Cinema clean assets are versioned in the offline cache');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=13') && serviceWorker.includes('sharaf-cinema-v2.js?v=13') && html.includes('sharaf-cinema-v2.css?v=6') && serviceWorker.includes('sharaf-cinema-v2.css?v=6'), 'Cinema clean assets are versioned in the offline cache');
 assert.ok(cinemaSource.includes("function back()") && cinemaSource.includes("state.stack.pop()"), 'Cinema internal back navigation stays inside the cinema section');
 assert.ok(cinemaSource.includes('sharafCinemaV3Favorites') && cinemaSource.includes('sharafCinemaV3Progress'), 'Cinema rebuild uses isolated fresh storage keys');
 assert.ok(cinemaSource.includes("scv2-detail-layout") && cinemaSource.includes("scv2-metadata-strip") && cinemaSource.includes("scv2-main-watch") && cinemaSource.includes("scv2-main-download"), 'Cinema film page follows the Oscar-style poster, metadata and primary actions structure');
