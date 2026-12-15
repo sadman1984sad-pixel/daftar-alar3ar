@@ -1,4 +1,4 @@
-// v405: compact home/footer spacing and refresh app shell.
+// v425: canonical production cache for the aligned cinema release.
 const CACHE = "sharaf-platform-v425-cinema-source-retry";
 const CORE = [
   "./index.html",
