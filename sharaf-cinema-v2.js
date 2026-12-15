@@ -130,6 +130,7 @@ function movieKey(x){return String(x.imdb_id||x.id||title(x)).trim()}
 function renderDetails(x){
  const root=$('scv2Details');root.replaceChildren();
  const playerPanel=$('scv2PlayerPanel'),video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder');
+ if(state.playerEngine?.destroy)try{state.playerEngine.destroy()}catch{}state.playerEngine=null;
  playerPanel.hidden=true;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true;video.poster=poster(x);video.load();placeholder.hidden=false;
  placeholder.textContent='اختر مصدراً موثوقاً للمشاهدة أو أضف رابط فيديو تملك حق استخدامه.';
  $('scv2PlayerTitle').textContent=title(x);$('scv2PlayerStatus').textContent='مشغّل سينما شرف جاهز.';
@@ -344,6 +345,7 @@ function restorePreviousView(){
  return true;
 }
 function closePlayerToDetails(){
+ if(state.playerEngine?.destroy)try{state.playerEngine.destroy()}catch{}state.playerEngine=null;
  const v=$('scv2Video');v.pause();v.removeAttribute('src');v.load();
  $('scv2PlayerPanel').hidden=true;$('scv2DetailView').hidden=false;
  $('scv2DetailView').scrollIntoView({behavior:'smooth',block:'start'});
