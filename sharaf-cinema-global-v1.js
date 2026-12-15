@@ -23,9 +23,6 @@ function iaDurationSeconds(value){
  return parts.reduce((total,n)=>total*60+n,0);
 }
 function iaIsFeatureFilm(metadata,files,license){
- const collections=Array.isArray(metadata.collection)?metadata.collection:[metadata.collection||''];
- const normalized=collections.map(x=>String(x).toLowerCase());
- if(!normalized.includes('feature_films'))return false;
  const mediatype=Array.isArray(metadata.mediatype)?metadata.mediatype:[metadata.mediatype||''];
  if(!mediatype.some(x=>String(x).toLowerCase()==='movies'))return false;
  if(!IA_LICENSE.test(license||''))return false;
@@ -56,7 +53,7 @@ async function iaRecord(doc){
  };
 }
 async function archiveCatalog(search='',page=1){
- const q='collection:feature_films AND mediatype:movies'+(search?' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"':'');
+ const q='mediatype:movies AND licenseurl:*creativecommons.org*'+(search?' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"':'');
  const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=100&page='+page+'&output=json&sort[]=downloads+desc';
  const data=await requestJSON(u,{headers:{Accept:'application/json'}},15000);
  const docs=data.response?.docs||[];

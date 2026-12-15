@@ -29,9 +29,7 @@ function encodeArchivePath(id, name) {
     String(name).split('/').map(encodeURIComponent).join('/');
 }
 function isFeatureFilm(metadata, files, license) {
-  const collections = Array.isArray(metadata.collection) ? metadata.collection : [metadata.collection || ''];
   const mediatype = Array.isArray(metadata.mediatype) ? metadata.mediatype : [metadata.mediatype || ''];
-  if (!collections.map(x => String(x).toLowerCase()).includes('feature_films')) return false;
   if (!mediatype.some(x => String(x).toLowerCase() === 'movies')) return false;
   if (!licensePattern.test(license || '')) return false;
   if (excludedTitle.test(String(metadata.title || ''))) return false;
@@ -55,7 +53,7 @@ function isFeatureFilm(metadata, files, license) {
   const detail = await detailResponse.json();
   assert.ok(detail.meta && detail.meta.name, 'Cinemeta must return movie details');
 
-  const q = 'collection:feature_films AND mediatype:movies';
+  const q = 'mediatype:movies AND licenseurl:*creativecommons.org*';
   const params = new URLSearchParams({ q, rows: '100', page: '1', output: 'json', 'sort[]': 'downloads desc' });
   ['identifier', 'title', 'year', 'licenseurl', 'downloads'].forEach(field => params.append('fl[]', field));
   const searchResponse = await get('https://archive.org/advancedsearch.php?' + params.toString(), {
@@ -64,7 +62,7 @@ function isFeatureFilm(metadata, files, license) {
   assert.ok(hasCors(searchResponse), 'Archive.org search must allow browser CORS');
   const search = await searchResponse.json();
   const docs = search.response?.docs || [];
-  assert.ok(docs.length > 0, 'Feature Films collection must return movie candidates');
+  assert.ok(docs.length > 0, 'Broad Creative Commons movie search must return candidates');
 
   const accepted = [];
   let cursor = 0;
@@ -112,7 +110,7 @@ function isFeatureFilm(metadata, files, license) {
   console.log(JSON.stringify({
     catalogMovies: catalog.metas.length,
     metadataExample: detail.meta.name,
-    featureFilmCandidates: search.response?.numFound || 0,
+    licensedMovieCandidates: search.response?.numFound || 0,
     verifiedFullFeatureFilms: accepted.length,
     samples: accepted.slice(0, 5)
   }));
