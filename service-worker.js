@@ -1,8 +1,7 @@
-// v430: verified cinema catalogue cache for the aligned cinema release.
-const CACHE = "sharaf-platform-v434-cinema-gesture-poster-fix";
+// v435: remove a missing optional cinema catalogue from precache so service-worker install can complete; live fallback remains available.
+const CACHE = "sharaf-platform-v435-cinema-cache-install-fix";
 const CORE = [
   "./index.html",
-  "./cinema/catalog.json",
   "./sharaf-cinema-v2.css?v=9",
   "./sharaf-cinema-global-v1.js?v=434",
   "./sharaf-v397-fixes.js?v=397",
