@@ -53,7 +53,7 @@ async function iaRecord(doc){
  };
 }
 async function archiveCatalog(search='',page=1){
- const suffix=search?' AND title:"'+search.replace(/[+\\-&|!(){}\\[\\]^"~*?:\\\\/]/g,' ').trim().slice(0,70)+'"':'';
+ const suffix=search?' AND title:"'+search.replace(/["\\\\]/g,' ').trim().slice(0,70)+'"':'';
  const queries=['collection:feature_films AND mediatype:movies','mediatype:movies AND licenseurl:*creativecommons.org*'];
  const batches=await Promise.all(queries.map(async base=>{
   const q=base+suffix;
