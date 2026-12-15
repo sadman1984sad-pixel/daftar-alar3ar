@@ -169,6 +169,8 @@ async function details(x){
  }catch{}
  state.current=x;
  renderDetails(x);
+ // Scroll after the detail layout has painted; scrolling before the async metadata/render pass can leave the player below the fold on mobile WebViews.
+ requestAnimationFrame(()=>{const player=$('scv2PlayerPanel');if(player&&!player.hidden)player.scrollIntoView({behavior:'smooth',block:'start'});});
  resolveSources(x,true);
 }
 
