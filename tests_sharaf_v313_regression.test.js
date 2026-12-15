@@ -209,22 +209,12 @@ assert.ok(syrianLeagueSource.includes('rotascore-credit') && syrianLeagueSource.
 assert.ok(!syrianLeagueSource.includes('mncdn.com/primetv/live/index.m3u8'), 'no unverified direct M3U/HLS stream is embedded');
 assert.ok(syrianLeagueSource.includes('sharafSyrianLeagueFilter') && syrianLeagueSource.includes('sharafSyrianTvCard'), 'Syrian League appears in both Matches and Sharaf TV');
 const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
-assert.ok(cinemaSource.includes("if(state.view!=='home'||state.viewStack.length){restorePreviousView();return true}"), 'Cinema back navigation consumes the event and returns to the library instead of leaving the platform');
-assert.ok(html.includes('sharaf-cinema-v2.js?v=9') && serviceWorker.includes('sharaf-cinema-v2.js?v=9') && html.includes('sharaf-cinema-v2.css?v=3') && serviceWorker.includes('sharaf-cinema-v2.css?v=3'), 'Cinema navigation and player changes use a refreshed offline asset cache key');
-assert.ok(cinemaSource.includes("if(tab==='home'){setView('home',false);return}") && cinemaSource.includes("renderListing(items);setView('listing',false);"), 'Cinema tab changes reset internal history rather than retaining stale views');
-assert.ok(cinemaSource.includes("Promise.resolve(show('home')).catch(()=>{})") && cinemaSource.includes('return true;'), 'Cinema root back returns to the platform home without calling history.back or exitApp');
-assert.ok(cinemaSource.includes("configurePlaybackOptions(item,variants,subtitles,src)") && cinemaSource.includes("quality.onchange"), 'Cinema player configures and switches available playback qualities');
-assert.ok(cinemaSource.includes("genres=['Action','Comedy','Drama','Thriller','Family','Horror','Sci-Fi','Documentary','Animation']") && cinemaSource.includes("catalog('movie',0,'',g)"), 'Cinema fetches separate movie catalogs by genre');
-assert.ok(cinemaSource.includes('Promise.allSettled([catalog(\'movie\',0)') && cinemaSource.includes("results[i+1].status==='fulfilled'?results[i+1].value:[]"), 'Cinema keeps successful movie shelves when an individual genre source fails');
-assert.ok(cinemaSource.includes("await catalog('movie',0,'',q,'year')") && cinemaSource.includes('/^\\d{4}$/'), 'Cinema supports year-based movie catalog searches');
-assert.ok(!html.includes('data-scv2-tab="series"') && html.includes('ابحث عن فيلم أو ممثل أو سنة الإنتاج'), 'Cinema user interface is dedicated to films, not television series');
-assert.ok(cinemaSource.includes("tab.startsWith('genre:')") && cinemaSource.includes("state.listingGenre?(state.collections[state.listingGenre]||[])"), 'Cinema genre shelves open full listings with independent pagination');
-assert.ok(cinemaSource.includes("subtitle.onchange") && cinemaSource.includes("WEBVTT"), 'Cinema player supports subtitle selection including SRT-to-WebVTT conversion');
-assert.ok(cinemaSource.includes(String.raw`if(/\.srt$/i.test(trackUrl))`) && cinemaSource.includes(String.raw`content='WEBVTT\n\n'+content.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g`), 'SRT conversion uses real timestamp patterns and WebVTT line breaks');
-assert.ok(cinemaSource.includes("$('scv2SearchBack').addEventListener('click',restorePreviousView)" ) && html.includes('id="scv2SearchBack"'), 'Cinema search results include an in-library return control');
-assert.ok(html.includes('id="scv2Quality"') && html.includes('id="scv2Subtitle"'), 'Cinema player exposes quality and subtitle selectors');
-
-console.log('Sharaf v359 Syrian Premier League integration regression checks passed.');
+assert.ok(cinemaSource.includes('async function resolveSources(x)') && cinemaSource.includes('function renderServers(x)'), 'Cinema rebuild has real source discovery and server-list rendering');
+assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"'), 'Cinema rebuild includes a server bottom sheet');
+assert.ok(html.includes('sharaf-cinema-v2.js?v=10') && serviceWorker.includes('sharaf-cinema-v2.js?v=10') && html.includes('sharaf-cinema-v2.css?v=4') && serviceWorker.includes('sharaf-cinema-v2.css?v=4'), 'Cinema clean assets are versioned in the offline cache');
+assert.ok(cinemaSource.includes("function back()") && cinemaSource.includes("state.stack.pop()"), 'Cinema internal back navigation stays inside the cinema section');
+assert.ok(cinemaSource.includes('sharafCinemaV3Favorites') && cinemaSource.includes('sharafCinemaV3Progress'), 'Cinema rebuild uses isolated fresh storage keys');
+console.log('Sharaf Cinema clean rebuild navigation regression checks passed.');
 
 
 // v360 cache-coherence and idempotent section-mount regressions.
@@ -413,17 +403,6 @@ assert.ok(html.includes('const reversePurchaseSyp=reverse&&retailInput>0?retailI
 assert.ok(html.includes("purchaseBaseSource:reversePurchaseSyp>0?'reverse-retail'") && html.includes("p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''"), 'Prices saves and labels reverse-calculated purchase cost');
 assert.ok(html.includes('سعر الشراء والجملة') && html.includes('currentCost=reversePurchaseSyp>0?reversePurchaseSyp'), 'Prices previews the reverse-calculated purchase cost and its current value');
 assert.ok(html.includes("if(!(costUsd>0))return p"), 'Currency repricing does not overwrite local-only products with zero');
-assert.ok(cinemaV2Source.includes('function saveCatalogSnapshot()') && cinemaV2Source.includes('function restoreCatalogSnapshot()') && cinemaV2Source.includes('sharafCinemaV2CatalogCache'), 'Cinema V2 restores the last saved catalog when remote catalogs are unavailable');
-console.log('Sharaf offline pricing and cinema catalog-cache regressions passed.');
-
-// Cinema V2 combines distinct films from genre catalogs into the main library and retains pagination from the top catalog.
-assert.ok(cinemaV2Source.includes('const merged=new Map()') && cinemaV2Source.includes('[top,...genres.map(g=>state.collections[g])].flat()'), 'Cinema V2 merges unique films from the main and genre catalogs');
-assert.ok(cinemaV2Source.includes('topCount:state.topCount||0') && cinemaV2Source.includes("state.offsets['movie:top']=top.length"), 'Cinema V2 preserves the top-catalog offset while displaying the expanded library');
-
-// Cinema V2: merged catalogue must render from the merged array and the embedded player belongs to the detail view.
-assert.ok(cinemaV2Source.includes("fillRow('scv2Trending',state.movies.slice(0,24))") && cinemaV2Source.includes("fillRow('scv2Arabic',state.movies.filter") && cinemaV2Source.includes("fillRow('scv2World',state.movies.filter"), 'Cinema V2 renders the merged catalogue without an undefined local variable');
-assert.ok(cinemaV2Source.includes("playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true") && html.indexOf('id="scv2PlayerPanel"')>html.indexOf('id="scv2DetailView"') && html.indexOf('id="scv2PlayerPanel"')<html.indexOf('id="scv2SearchView"'), 'Cinema V2 embeds the player within the film details view');
-
 // Forward and reverse entry use the same profit-on-cost convention: retail = cost * (1 + margin).
 assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentCostSyp*(1+margin/100)'), 'Reverse and forward entry use inverse formulas for the same cost-based profit rate');
 
