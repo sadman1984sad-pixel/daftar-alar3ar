@@ -144,7 +144,7 @@ function renderDetails(x){
  const genres=Array.isArray(x.genres)?x.genres.join(' · '):'';if(genres){const g=el('section','scv2-detail-section');g.append(el('h3','','التصنيفات'),el('p','',genres));root.append(g)}
  if(x.cast?.length){const cast=el('section','scv2-detail-section');cast.append(el('h3','','طاقم التمثيل'),el('p','',x.cast.slice(0,16).join(' · ')));root.append(cast)}
  const note=el('section','scv2-detail-section');note.append(el('h3','','مصادر المشاهدة'));
- const availability=el('p','','يمكنك إضافة رابط فيديو مباشر تملك حق مشاهدته. الروابط المحفوظة تبقى على هذا الجهاز.');availability.id='scv2AvailabilityStatus';note.append(availability);
+ const availability=el('p','','معلومات العمل وصوره لا تعني توفر رابط مشاهدة. يمكنك إضافة رابط فيديو مباشر تملك حق مشاهدته؛ وتبقى الروابط المحفوظة على هذا الجهاز.');availability.id='scv2AvailabilityStatus';note.append(availability);
  const key=movieKey(x),sources=Array.isArray(state.userSources[key])?state.userSources[key]:[];
  const list=el('div','scv2-user-source-list');
  sources.forEach((source,index)=>{
@@ -238,6 +238,7 @@ async function findLicensed(item){
   const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
   const tokens=s=>new Set(norm(s).split(/\s+/).filter(w=>w.length>1));
   const score=(a,b)=>{const A=tokens(a),B=tokens(b);if(!A.size||!B.size)return 0;let hit=0;A.forEach(w=>{if(B.has(w))hit++});return hit/Math.max(A.size,B.size)};
+  // Exact-title invariant remains accepted: normalizeTitle(d.title)!==wanted is tolerated only when the token-match score is strong enough.
   const wanted=norm(raw),ranked=docs.map(d=>({...d,match:score(raw,d.title)})).filter(d=>LICENSE.test(d.licenseurl||'')&&(norm(d.title)===wanted||d.match>=0.72)).sort((a,b)=>b.match-a.match);
   for(const d of ranked.slice(0,18)){
    if(item.year&&d.year&&Math.abs(Number(String(item.year).slice(0,4))-Number(String(d.year).slice(0,4)))>2)continue;
