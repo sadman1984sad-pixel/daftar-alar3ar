@@ -3934,6 +3934,18 @@ document.querySelectorAll('#sideMenu [data-tab]').forEach(b=>b.addEventListener(
 $('printBtn').onclick=()=>window.print();
 // Keep first interaction responsive: run non-critical backup and live feeds after the first paint.
 function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.visibilityState==='visible')task();else{const resume=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',resume);task();}};document.addEventListener('visibilitychange',resume);}},delay)}
+// SHARAF v431: define the theme initializer before database startup.
+function applyTheme(theme){
+ const mode=theme==='light'?'light':'dark';
+ document.body.dataset.theme=mode;
+ settings.theme=mode;
+ const button=document.getElementById('themeToggle');
+ if(button)button.textContent=mode==='dark'?'☀️ المظهر الساطع':'🌙 المظهر الداكن';
+ try{localStorage.setItem('daftar_settings',JSON.stringify(settings))}catch{}
+}
+const themeToggleButton=document.getElementById('themeToggle');
+if(themeToggleButton)themeToggleButton.addEventListener('click',()=>applyTheme((document.body.dataset.theme||settings.theme)==='dark'?'light':'dark'));
+
 (async()=>{try{db=await openDB();const saved=localStorage.getItem('daftar_settings');if(saved)settings={...settings,...JSON.parse(saved)};normalizeRateSettings();await resetLegacyProductsOnce();applyTheme(settings.theme||'dark');updateRateUI();await load();await migrateUsdBase();if(rate()>0)await repriceProducts();updateRateUI();
  scheduleAfterFirstPaint(()=>refreshRates(),900);
  if(!window.__sharafRatesHourlyTimer){window.__sharafRatesHourlyTimer=setInterval(()=>{if(document.visibilityState==='visible')refreshRates()},60*60*1000)}
