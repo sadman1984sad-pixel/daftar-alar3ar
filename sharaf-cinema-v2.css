@@ -191,3 +191,13 @@
 #cinema .scv2-card-fallback{display:flex;align-items:center;justify-content:center;min-height:220px;background:linear-gradient(145deg,#173b58,#111923 62%,#332044)}
 #cinema .scv2-card-fallback-title,#cinema .scv2-poster-unavailable-label{padding:18px;color:#eaf7ff;font-weight:800;text-align:center;line-height:1.6}
 #cinema .scv2-detail-visual.scv2-poster-unavailable{display:flex;min-height:190px;align-items:center;justify-content:center;background:linear-gradient(145deg,#173b58,#111923 62%,#332044);border-radius:12px}
+
+/* v433: visible archive artwork, compact provider directory, mobile player */
+#cinema .scv2-provider-details{margin-top:12px;border:1px solid #ffffff20;border-radius:12px;padding:10px}
+#cinema .scv2-provider-details>summary{cursor:pointer;color:#d9eaff;font-weight:800;padding:8px;list-style-position:inside}
+#cinema .scv2-provider-details:not([open]) .scv2-provider-grid{display:none}
+#cinema .scv2-detail-visual{min-width:0}
+#cinema .scv2-poster-unavailable{display:flex;min-height:180px;align-items:center;justify-content:center;background:linear-gradient(145deg,#173b58,#111923 62%,#332044);border-radius:12px}
+#cinema .scv2-poster-unavailable-label{padding:16px;text-align:center;color:#eaf7ff;font-weight:800}
+#cinema .scv2-player-panel{scroll-margin-top:12px}
+#cinema #scv2Video{min-height:210px;object-fit:contain}
