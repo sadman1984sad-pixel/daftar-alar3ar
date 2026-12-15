@@ -95,7 +95,7 @@ jobs:
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !cinema.includes('function play(x)') || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
           if (!cinema.includes('function validMeta(x)') || !cinema.includes('sharafCinemaV4')) throw new Error('Sharaf Cinema v3 rebuilt experience or clean content filtering is missing');
           if (!cinemaCss.includes('.shc-hero') || !cinemaCss.includes('.shc-detail') || !cinemaCss.includes('.shc-player')) throw new Error('Sharaf Cinema v3 visual system is missing');
-          if (!sw.includes('sharaf-platform-v438-cinema-rebuild') || !sw.includes('sharaf-cinema-v3.js?v=1')) throw new Error('Service worker cache is not aligned with Cinema v3');
+          if (!sw.includes('sharaf-platform-v440-cinema-rebuild') || !sw.includes('sharaf-cinema-v3.js?v=1')) throw new Error('Service worker cache is not aligned with Cinema v3');
           if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=1') || !html.includes('sharaf-cinema-v3.css?v=1')) throw new Error('Sharaf Cinema v3 assets are not linked');
           if ((html.match(/<section id="television"/g)||[]).length !== 1) throw new Error('Television section boundary changed unexpectedly');
           const refs = new Set();
