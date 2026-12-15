@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const timeout = 25000;
 const origin = 'https://sadman1984sad-pixel.github.io';
 const licensePattern = /creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i;
-const excludedTitle = /\b(episode|episodio|gameplay|walkthrough|tournament|match|stream|highlights|trailer|teaser|clip|shorts|news|broadcast|conference|lecture|tutorial|review|reaction|podcast|radio|sermon|worship|concert|music video)\b/i;
+const excludedTitle = /\b(episode|episodio|gameplay|walkthrough|tournament|match|stream|highlights|trailer|teaser|clip|shorts|news|broadcast|conference|lecture|tutorial|review|reaction|podcast|radio|sermon|worship|concert|music video|nudist|naked|grindhouse|exploitation|erotic|pornographic|porn|xxx|sexploitation|double feature|public domain movies)\b/i;
 
 async function get(url, options = {}) {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeout) });
