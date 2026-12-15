@@ -73,7 +73,38 @@ function ensureFreeCinemaRow(){
  if(home&&!$('scv2ArchiveFree')){const sec=el('section','scv2-row-section');sec.id='scv2ArchiveFree';const h=el('div','scv2-row-heading');const copy=el('div');copy.append(el('small','','من أرشيف مفتوح المصدر'),el('h2','','أفلام مجانية مرخصة قابلة للتشغيل'));const all=el('button','','عرض المكتبة ←');all.type='button';all.onclick=()=>listing('free');h.append(copy,all);sec.append(h,el('div','scv2-poster-row'));sec.querySelector('.scv2-poster-row').id='scv2ArchivePosters';home.insertBefore(sec,$('scv2Continue')?.parentElement||home.lastElementChild)}
 }
 
-async function loadHome(){status('جارٍ تحميل مكتبة الأفلام…');ensureFreeCinemaRow();state.genres={};state.archiveMovies=[];GENRES.forEach(g=>fill('scv2Genre'+g.replace(/[^A-Za-z]/g,''),[]));fill('scv2ArchivePosters',[]);fill('scv2Continue',Object.values(state.progress).sort((a,b)=>b.updated-a.updated).map(x=>x.item));const ar=x=>/[\u0600-\u06FF]/.test(name(x))||/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia/i.test(x.country||'');try{const top=await catalog();state.movies=top.filter(x=>x?.imdb_id).map(x=>({...x,type:'movie'}));fill('scv2Trending',state.movies);fill('scv2Arabic',state.movies.filter(ar));fill('scv2World',state.movies.filter(x=>!ar(x)));status('ظهرت الأفلام الأساسية؛ جارٍ تحميل التصنيفات وبقية المكتبة…')}catch(e){state.movies=[];fill('scv2Trending',[]);fill('scv2Arabic',[]);fill('scv2World',[]);status('تعذر الاتصال بفهرس بيانات الأفلام. سنحاول تحميل المصادر المفتوحة…')}const genreTask=(async()=>{for(let i=0;i<GENRES.length;i+=3){const batch=GENRES.slice(i,i+3);const results=await Promise.allSettled(batch.map(g=>catalog(g)));results.forEach((r,j)=>{const g=batch[j],items=r.status==='fulfilled'?r.value:[];state.genres[g]=items;fill('scv2Genre'+g.replace(/[^A-Za-z]/g,''),items);if(g==='Animation')fill('scv2Anime',items)});}const all=new Map(state.movies.map(x=>[x.imdb_id,x]));Object.values(state.genres).flat().forEach(x=>{if(x?.imdb_id&&!all.has(x.imdb_id))all.set(x.imdb_id,{...x,type:'movie'})});state.movies=[...all.values()];fill('scv2Trending',state.movies);fill('scv2Arabic',state.movies.filter(ar));fill('scv2World',state.movies.filter(x=>!ar(x)))} )();const archiveTask=(async()=>{try{state.archiveMovies=await archiveCatalog();fill('scv2ArchivePosters',state.archiveMovies)}catch(e){state.archiveMovies=[];fill('scv2ArchivePosters',[])} })();await Promise.all([genreTask,archiveTask]);if(!state.movies.length&&!state.archiveMovies.length){status('تعذر تحميل الأفلام الآن. تحقق من الاتصال ثم اضغط إعادة المحاولة.')}else{status('تم تحميل '+state.movies.length+' سجلاً تعريفياً و'+state.archiveMovies.length+' فيلماً مرخصاً بملفات فيديو تم التحقق منها.')}}
+async function loadHome(){
+ status('نفحص الأفلام ومصادر التشغيل الفعلية…');
+ ensureFreeCinemaRow();
+ state.genres={};state.archiveMovies=[];state.archivePage=1;
+ GENRES.forEach(g=>{state.genres[g]=[];fill('scv2Genre'+g.replace(/[^A-Za-z]/g,''),[])});
+ fill('scv2ArchivePosters',[]);
+ fill('scv2Continue',Object.values(state.progress).filter(x=>x.item?.archiveIdentifier).sort((a,b)=>b.updated-a.updated).map(x=>x.item));
+ try{
+  state.archiveMovies=await archiveCatalog('',1);
+  state.movies=state.archiveMovies;
+  const ar=x=>/[\u0600-\u06FF]/.test(name(x))||/egypt|syria|lebanon|saudi|iraq|jordan|morocco|tunisia|palestine/i.test(String(x.country||''));
+  fill('scv2Trending',state.movies);
+  fill('scv2Arabic',state.movies.filter(ar));
+  fill('scv2World',state.movies.filter(x=>!ar(x)));
+  GENRES.forEach(g=>{
+   const needle=g.toLowerCase().replace(/[^a-z]/g,'');
+   const items=state.movies.filter(x=>(x.genres||[]).some(t=>String(t).toLowerCase().replace(/[^a-z]/g,'').includes(needle)));
+   state.genres[g]=items;fill('scv2Genre'+g.replace(/[^A-Za-z]/g,''),items);
+  });
+  fill('scv2Anime',state.genres.Animation||[]);
+  fill('scv2ArchivePosters',state.archiveMovies);
+  if(!state.movies.length){
+   status('لم نعثر الآن على أفلام طويلة مرخصة اجتازت فحص التشغيل. لن نعرض أفلاماً شكلية بلا مصدر؛ اضغط إعادة المحاولة لاحقاً.');
+  }else{
+   status('المكتبة تعرض '+state.movies.length+' أفلام طويلة مرخصة فقط، اجتازت فحص ملف الفيديو وإمكانية الوصول إليه.');
+  }
+ }catch(e){
+  state.movies=[];state.archiveMovies=[];
+  fill('scv2Trending',[]);fill('scv2Arabic',[]);fill('scv2World',[]);fill('scv2ArchivePosters',[]);
+  status('تعذر التحقق من مكتبة الأفلام حالياً. لم نعرض عناوين غير مؤكدة التشغيل؛ تحقق من الاتصال ثم أعد المحاولة.');
+ }
+}
 function push(v){state.stack.push(state.view);state.view=v;showView()}function showView(){['scv2HomeView','scv2ListingView','scv2DetailView','scv2SearchView'].forEach(id=>$(id).hidden=true);$(({home:'scv2HomeView',listing:'scv2ListingView',detail:'scv2DetailView',search:'scv2SearchView'})[state.view]).hidden=false;$('scv2Hero').hidden=state.view!=='home';$('scv2Status').hidden=state.view!=='home'}
 function back(){if(!$('scv2ServerSheet').hidden){closeServers();return true}if(!$('scv2PlayerPanel').hidden){closePlayer();return true}if(state.stack.length){state.view=state.stack.pop();showView();return true}if(state.view!=='home'){state.view='home';showView();return true}if(typeof window.showSharafPanel==='function')Promise.resolve(window.showSharafPanel('home')).catch(()=>{});return true}
 function listing(tab){state.tab=tab;state.stack=[];let items=[],heading='الأفلام';if(tab==='movies')items=state.movies;else if(tab==='free'){items=state.archiveMovies;heading='أفلام مجانية مرخصة قابلة للتشغيل'}else if(tab==='favorites'){items=state.favorites;heading='مفضلتي'}else if(tab==='anime'){items=state.genres.Animation||[];heading='الأنمي'}else if(tab==='documentary'){items=state.genres.Documentary||[];heading='الأفلام الوثائقية'}else if(tab.startsWith('genre:')){const g=tab.slice(6);items=state.genres[g]||[];heading='أفلام '+g}$('scv2ListingTitle').textContent=heading;$('scv2ListingGrid').replaceChildren();items.forEach(x=>$('scv2ListingGrid').append(card(x)));if(!items.length)$('scv2ListingGrid').append(el('p','scv2-empty','لا توجد أعمال في هذا التصنيف.'));push('listing');document.querySelectorAll('#cinema [data-scv2-tab]').forEach(b=>b.classList.toggle('active',b.dataset.scv2Tab===tab))}
