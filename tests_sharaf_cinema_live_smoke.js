@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 
 const timeout = 20000;
 const jsonHeaders = { Accept: 'application/json', Origin: 'https://sadman1984sad-pixel.github.io' };
-const licensePattern = /creativecommons\\.org\\/(licenses\\/(by|by-sa)\\/(2\\.0|2\\.5|3\\.0|4\\.0)|publicdomain\\/(mark|zero)\\/1\\.0)/i;
+const licensePattern = /creativecommons\.org\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|publicdomain\/(mark|zero)\/1\.0)/i;
 
 async function get(url, options = {}) {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeout) });
@@ -33,10 +33,9 @@ function encodeArchivePath(id, name) {
   assert.ok(detail.meta && detail.meta.name, 'Cinemeta must return film details');
 
   const q = 'mediatype:movies AND collection:(feature_films OR prelinger OR moviesandfilms) AND (licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)';
-  const searchUrl = 'https://archive.org/advancedsearch.php?' + new URLSearchParams({
-    q, 'fl[]': 'identifier', 'fl[]': 'title', 'rows': '24', 'page': '1', 'output': 'json'
-  }).toString();
-  const searchResponse = await get(searchUrl, { headers: jsonHeaders });
+  const params = new URLSearchParams({ q, rows: '24', page: '1', output: 'json' });
+  ['identifier', 'title', 'year', 'licenseurl', 'downloads'].forEach(field => params.append('fl[]', field));
+  const searchResponse = await get('https://archive.org/advancedsearch.php?' + params.toString(), { headers: jsonHeaders });
   assert.ok(hasCors(searchResponse), 'Archive.org search must allow browser CORS');
   const search = await searchResponse.json();
   const docs = search.response?.docs || [];
@@ -51,7 +50,7 @@ function encodeArchivePath(id, name) {
       const metadata = await metadataResponse.json();
       const license = metadata.metadata?.licenseurl || doc.licenseurl || '';
       if (!licensePattern.test(license)) continue;
-      const file = (metadata.files || []).find(f => !f.private && Number(f.size) > 0 && /\\.(mp4|webm|ogv)$/i.test(f.name || ''));
+      const file = (metadata.files || []).find(f => !f.private && Number(f.size) > 0 && /\.(mp4|webm|ogv)$/i.test(f.name || ''));
       if (!file) continue;
       const streamUrl = encodeArchivePath(doc.identifier, file.name);
       const streamResponse = await fetch(streamUrl, {
