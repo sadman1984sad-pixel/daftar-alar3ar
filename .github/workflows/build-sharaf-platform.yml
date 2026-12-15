@@ -91,7 +91,7 @@ jobs:
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
           if (!/^\d+$/.test(appVersion) || !html.includes(`name="application-version" content="${appVersion}"`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-global-v1.js?v=2') || !html.includes('sharaf-cinema-v2.css?v=6')) throw new Error('Clean Sharaf Cinema section or assets are missing');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-global-v1.js?v=430') || !html.includes('sharaf-cinema-v2.css?v=6')) throw new Error('Clean Sharaf Cinema section or assets are missing');
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('async function resolveSources(x)') || !cinema.includes('const IA_LICENSE=') || !cinema.includes("async function archiveCatalog(search='',page=1)") || !cinema.includes('archiveVariants')) throw new Error('Clean Cinema catalog or licensed source verification is missing');
           if (!cinema.includes('function renderServers(x)') || !cinema.includes('function play(x,s,v)') || !cinema.includes('video.onplaying=')) throw new Error('Cinema server picker or embedded playback handling is missing');
           if (!cinemaCss.includes('#cinema .scv2-server-dialog') || !cinemaCss.includes('#cinema .scv2-detail')) throw new Error('Clean Cinema server sheet and detail design are missing');
