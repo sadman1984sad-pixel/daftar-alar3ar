@@ -382,7 +382,7 @@ console.log('Sharaf v402 navigation regression checks passed: WebView-safe panel
 
 const cinemaV2Source = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'utf8');
 const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
-assert.ok(cinemaV2Source.includes("const API='https://v3-cinemeta.strem.io'") && cinemaV2Source.includes('async function loadHome()'), 'Clean Cinema rebuild loads independent movie metadata catalogs');
+assert.ok(cinemaV2Source.includes("API='https://v3-cinemeta.strem.io'") && cinemaV2Source.includes('async function loadHome()'), 'Clean Cinema rebuild loads independent movie metadata catalogs');
 assert.ok(cinemaV2Source.includes('async function resolveSources(x)') && cinemaV2Source.includes('function renderServers(x)'), 'Clean Cinema rebuild resolves and displays verified viewing sources');
 assert.ok(cinemaV2Source.includes('const LICENSE=') && cinemaV2Source.includes('if(!LICENSE.test(lic))continue'), 'Clean Cinema rebuild filters sources by declared license');
 assert.ok(cinemaV2Source.includes('function play(x,s,v)') && cinemaV2Source.includes("video.onplaying=") && cinemaV2Source.includes("video.onerror="), 'Clean Cinema rebuild plays selected source and reports real playback state');
