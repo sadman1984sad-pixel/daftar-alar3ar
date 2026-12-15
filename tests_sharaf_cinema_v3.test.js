@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs');
+const js=fs.readFileSync('sharaf-cinema-v3.js','utf8');
+const css=fs.readFileSync('sharaf-cinema-v3.css','utf8');
+const html=fs.readFileSync('index.html','utf8');
+const sw=fs.readFileSync('service-worker.js','utf8');
+for(const token of ['sharafCinemaV4','v3-cinemeta.strem.io','function validMeta(x)','function renderDetails(x)','function play(x)','archiveVariants','SHARAF CINEMA']) if(!js.includes(token)) throw Error('Cinema v3 missing '+token);
+for(const token of ['.shc-hero','.shc-detail','.shc-player','.shc-card']) if(!css.includes(token)) throw Error('Cinema v3 stylesheet missing '+token);
+if(!html.includes('sharaf-cinema-v3.js?v=1')||!html.includes('sharaf-cinema-v3.css?v=1')) throw Error('Cinema v3 assets are not mounted');
+if(!sw.includes('sharaf-platform-v438-cinema-rebuild')) throw Error('Cinema v3 cache key is missing');
+if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
+if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
+console.log('Sharaf Cinema v3 structural checks passed');
