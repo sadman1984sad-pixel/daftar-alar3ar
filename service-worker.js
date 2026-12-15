@@ -1,9 +1,9 @@
 // v435: remove a missing optional cinema catalogue from precache so service-worker install can complete; live fallback remains available.
-const CACHE = "sharaf-platform-v435-cinema-cache-install-fix";
+const CACHE = "sharaf-platform-v436-cinema-poster-player";
 const CORE = [
   "./index.html",
-  "./sharaf-cinema-v2.css?v=9",
-  "./sharaf-cinema-global-v1.js?v=434",
+  "./sharaf-cinema-v2.css?v=10",
+  "./sharaf-cinema-global-v1.js?v=436",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-panel-isolation-v402.js?v=402",
   "./sharaf-tv-first-paint-v398.css?v=398",

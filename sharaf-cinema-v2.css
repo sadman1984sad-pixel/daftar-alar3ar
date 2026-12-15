@@ -201,3 +201,11 @@
 #cinema .scv2-poster-unavailable-label{padding:16px;text-align:center;color:#eaf7ff;font-weight:800}
 #cinema .scv2-player-panel{scroll-margin-top:12px}
 #cinema #scv2Video{min-height:210px;object-fit:contain}
+
+/* v436: visible poster fallback and predictable mobile player focus */
+#cinema .scv2-card{min-height:0}
+#cinema .scv2-poster{background:linear-gradient(145deg,#153f6c,#10131d);color:#eaf8ff}
+#cinema .scv2-poster-generated{object-fit:cover!important;opacity:1!important}
+#cinema .scv2-player-panel{scroll-margin-top:14px;position:relative;z-index:3;min-height:190px}
+#cinema #scv2Video{width:100%;min-height:210px;max-height:62vh;object-fit:contain;touch-action:pan-y}
+#cinema .scv2-player-panel:focus{outline:2px solid #35c9f3;outline-offset:3px}
