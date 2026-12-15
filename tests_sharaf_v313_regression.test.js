@@ -413,7 +413,7 @@ assert.ok(html.includes('retailInput/(1+margin/100)') && html.includes('currentC
 
 // v438: redesigned Cinema mount, poster fallback and independent player regression.
 assert.ok(cinemaV3Source.includes('fallbackNode') && cinemaV3Source.includes('img.onerror'), 'Cinema V3 always has a non-empty fallback when a poster fails');
-assert.ok(cinemaV3Source.includes('scrollIntoView') && cinemaV3Source.includes('video.onerror'), 'Cinema V3 moves to the player and reports media failures');
+assert.ok(cinemaV3Source.includes('scrollIntoView') && cinemaV3Source.includes('v.onerror'), 'Cinema V3 moves to the player and reports media failures');
 assert.ok(html.includes('<section id="cinema" class="panel"') && html.includes('id="sharafCinemaMount"'), 'Cinema V3 is isolated from other platform section markup');
 console.log('Sharaf v438 Cinema V3 poster/player regressions passed.');
 
