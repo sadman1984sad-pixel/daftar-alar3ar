@@ -1,0 +1,33 @@
+name: Build Sharaf Cinema catalogue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: write
+jobs:
+  build-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and verify rights-gated catalogue
+        run: |
+          node scripts/build-cinema-catalog.mjs
+          node scripts/test-cinema-catalog.mjs
+      - name: Publish refreshed catalogue
+        run: |
+          if git diff --quiet -- cinema/catalog.json; then
+            echo "Catalogue unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cinema/catalog.json
+          git commit -m "chore(cinema): refresh verified playable catalogue"
+          git push
