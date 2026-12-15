@@ -243,9 +243,13 @@ async function resolveSources(x){
  $('scv2ServerStatus').textContent='يُعرض فقط ملف فيديو اجتاز فحص الترخيص ووجود الملف.';
  state.sources=[];
  try{
-  const ids=x.archiveIdentifier?[x.archiveIdentifier]:[];
-  for(const id of ids){
-   const source=await iaRecord({identifier:id,title:name(x),licenseurl:x.licenseurl,year:x.year});
+  // Catalogue entries already contain licence-checked, Range-verified variants.
+  // Reuse them directly instead of re-fetching IA metadata and rejecting a valid
+  // catalogue item because a second metadata request is temporarily unavailable.
+  if(x.archiveIdentifier&&Array.isArray(x.archiveVariants)&&x.archiveVariants.length){
+   state.sources.push({name:name(x),license:x.licenseurl,variants:x.archiveVariants,subtitles:x.archiveSubtitles||[]});
+  }else if(x.archiveIdentifier){
+   const source=await iaRecord({identifier:x.archiveIdentifier,title:name(x),licenseurl:x.licenseurl,year:x.year});
    if(source)state.sources.push({name:source.name,license:source.licenseurl,variants:source.archiveVariants,subtitles:source.archiveSubtitles});
   }
   if(!x.archiveIdentifier){
