@@ -32,7 +32,7 @@
 #cinema .scv2-poster-row{display:flex;gap:11px;overflow-x:auto;padding:2px 1px 9px;scroll-snap-type:x mandatory;scrollbar-width:none}
 #cinema .scv2-poster-row::-webkit-scrollbar{display:none}
 #cinema .scv2-card{position:relative;display:flex;flex:0 0 42vw;max-width:190px;min-width:125px;flex-direction:column;align-items:stretch;overflow:hidden;text-align:start;padding:0;border:1px solid #ffffff16;border-radius:13px;background:#141418;color:white;scroll-snap-align:start}
-#cinema .scv2-poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#202026}
+#cinema .scv2-poster{display:block;width:100%;height:clamp(185px,56vw,260px);aspect-ratio:2/3;object-fit:cover;background:linear-gradient(145deg,#25252d,#11131a)}
 #cinema .scv2-card-fallback{aspect-ratio:2/3;justify-content:center;align-items:center;padding:12px;background:linear-gradient(145deg,#30121a,#151519)}
 #cinema .scv2-rating{position:absolute;top:8px;right:8px;padding:5px 7px;border-radius:8px;background:#08080bd9;color:#f5d477;font-size:10px}
 #cinema .scv2-card-fav{position:absolute;top:8px;left:8px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b0b0dc9;color:white;font-size:17px}
@@ -108,8 +108,8 @@
 #cinema .scv2-row-heading h2{font-size:clamp(21px,5vw,27px);color:#53d9f4}
 #cinema .scv2-row-heading button{padding:10px 13px;border:1px solid #2788c4;border-radius:13px;background:linear-gradient(145deg,#1269a8,#092b55);color:#fff;font-size:12px;white-space:nowrap}
 #cinema .scv2-detail-layout{direction:ltr;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(125px,.8fr);gap:14px;align-items:start;padding:17px 14px;border:1px solid #34343a;border-radius:20px;background:#151519}
-#cinema .scv2-detail-visual{grid-column:2;grid-row:1;min-width:0}
-#cinema .scv2-detail-poster{display:block;width:100%;height:auto;max-width:none;aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px #0009}
+#cinema .scv2-detail-visual{grid-column:2;grid-row:1;min-width:0;min-height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#25252d,#11131a)}
+#cinema .scv2-detail-poster{display:block;width:100%;height:220px;max-width:none;aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px #0009}
 #cinema .scv2-detail-content{grid-column:1;grid-row:1;min-width:0;direction:rtl;text-align:right;align-self:center}
 #cinema .scv2-detail-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:#e4bd70;margin-bottom:7px}
 #cinema .scv2-detail-title{font-size:clamp(19px,5vw,29px);line-height:1.45;color:#fff;margin:0 0 8px;font-weight:900;overflow-wrap:anywhere}
