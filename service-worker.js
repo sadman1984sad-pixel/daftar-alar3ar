@@ -1,5 +1,5 @@
 // v435: remove a missing optional cinema catalogue from precache so service-worker install can complete; live fallback remains available.
-const CACHE = "sharaf-platform-v438-cinema-rebuild";
+const CACHE = "sharaf-platform-v440-cinema-rebuild";
 const CORE = [
   "./index.html",
   "./sharaf-cinema-v3.css?v=1",
