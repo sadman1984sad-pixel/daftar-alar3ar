@@ -142,7 +142,7 @@ toolbar.append(info,comments,add,media);
   b.onclick=()=>openProviderInCinema(p,x);providerGrid.append(b);
  });
  const jw=el('a','scv2-provider-justwatch','ابحث عن توفر الفيلم عبر JustWatch ↗');
- jw.href='https://www.justwatch.com/us/search?q='+encodeURIComponent(name(x));jw.target='_blank';jw.rel='noopener noreferrer';
+ jw.href='https://www.justwatch.com/search?q='+encodeURIComponent(name(x));jw.target='_blank';jw.rel='noopener noreferrer';
  watchSources.append(providerGrid,jw);
 
  const votes=read('sharafCinemaV3Votes',{}),vote=votes[key(x)]||{like:0,dislike:0},votePanel=el('section','scv2-vote-panel');
