@@ -37,11 +37,23 @@ async function iaRecord(doc){
 async function archiveCatalog(search='',page=1){
  const collections='collection:(feature_films OR prelinger OR moviesandfilms)';
  const license='(licenseurl:http*publicdomain* OR licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)';
- let q='mediatype:movies AND '+collections+' AND '+license;
- if(search)q+=' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"';
- const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=24&page='+page+'&output=json&sort[]=downloads+desc';
- const data=await requestJSON(u,{headers:{Accept:'application/json'}},15000);
- const docs=data.response?.docs||[];
+ const title=search?' AND title:"'+search.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim().slice(0,70)+'"':'';
+ const queries=[
+  'mediatype:movies AND '+collections+' AND '+license+title,
+  'mediatype:movies AND collection:prelinger AND '+license+title,
+  'mediatype:movies AND collection:feature_films AND '+license+title,
+  'mediatype:movies AND licenseurl:http*publicdomain*'+title,
+  'mediatype:movies AND (licenseurl:http*by/4.0* OR licenseurl:http*by-sa/4.0* OR licenseurl:http*by/3.0* OR licenseurl:http*by-sa/3.0*)'+title
+ ];
+ let docs=[];
+ for(const q of queries){
+  try{
+   const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=downloads&rows=24&page='+page+'&output=json&sort[]=downloads+desc';
+   const data=await requestJSON(u,{headers:{Accept:'application/json'}},15000);
+   docs=data.response?.docs||[];
+   if(docs.length)break;
+  }catch(e){}
+ }
  const records=[];let cursor=0;const workers=[];for(let w=0;w<5;w++){workers.push((async()=>{while(cursor<docs.length){const d=docs[cursor++];try{const item=await iaRecord(d);if(item)records.push(item)}catch(e){}}})())}await Promise.all(workers);
  return records;
 }
