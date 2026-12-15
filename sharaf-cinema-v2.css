@@ -116,3 +116,15 @@
 #cinema .scv2-player-placeholder{min-height:190px}
 #cinema .scv2-detail-hero{margin-top:12px}
 @media(max-width:600px){#cinema .scv2-shell{padding-bottom:calc(148px + env(safe-area-inset-bottom))}#cinema .scv2-player-panel{margin-top:10px}}
+
+/* Sharaf Cinema v3: reliable source management and adaptive playback */
+#cinema .scv2-user-source-list{display:grid;gap:8px;margin:12px 0}
+#cinema .scv2-user-source{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px;border:1px solid #d9b36b55;border-radius:11px;background:#0b1725}
+#cinema .scv2-user-source span{min-width:0;overflow-wrap:anywhere;color:#f2e4c8;font-size:12px;font-weight:800}
+#cinema .scv2-user-source button{min-width:64px;padding:8px 10px;font-size:11px}
+#cinema .scv2-source-form{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px;padding:12px;border:1px dashed #d9b36b66;border-radius:12px;background:#0b1522}
+#cinema .scv2-source-form input{width:100%;min-width:0;padding:11px;border:1px solid #40536a;border-radius:9px;background:#070e18;color:#fff}
+#cinema .scv2-source-form button{min-height:42px;background:linear-gradient(135deg,#e6c27b,#ad7b3b);color:#17120a}
+#cinema .scv2-player-panel video{touch-action:pan-y}
+#cinema .scv2-player-panel video::-webkit-media-controls{z-index:2}
+@media(max-width:390px){#cinema .scv2-user-source{grid-template-columns:minmax(0,1fr) auto}#cinema .scv2-user-source button:last-child{grid-column:2}}
