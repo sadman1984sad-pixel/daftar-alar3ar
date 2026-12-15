@@ -10,4 +10,6 @@ if(!html.includes('sharaf-cinema-v3.js?v=1')||!html.includes('sharaf-cinema-v3.c
 if(!sw.includes('sharaf-platform-v438-cinema-rebuild')) throw Error('Cinema v3 cache key is missing');
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
+if(!js.includes('تشغيل مباشر موثّق')||!js.includes('لا يتوفر تشغيل مباشر داخل شرف')||!js.includes('function itemId(x)')) throw Error('Playable catalogue separation or stable favorite IDs are missing');
+if(js.includes('watch.plex.tv/search')||js.includes('tubitv.com/search')||js.includes('pluto.tv/search')) throw Error('Misleading generic provider search buttons remain');
 console.log('Sharaf Cinema v3 structural checks passed');
