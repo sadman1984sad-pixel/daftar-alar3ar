@@ -48,7 +48,7 @@ async function iaRecord(doc){
  });
  if(!variants.length)return null;
  return {id:'ia:'+id,archiveIdentifier:id,name:m.title||doc.title||id,title:m.title||doc.title||id,
-  poster:'https://archive.org/services/img/'+encodeURIComponent(id),year:String(m.year||m.date||doc.year||'').slice(0,4),
+  poster:'https://archive.org/services/img/'+encodeURIComponent(id),year:String(m.year||m.date||doc.year||'').slice(0,4),country:Array.isArray(m.country)?m.country.join(', '):String(m.country||''),runtime:playable[0].length||m.runtime||m.duration||'',
   description:String(m.description||'فيلم طويل من مجموعة Feature Films، بترخيص مفتوح وملف فيديو كامل تم التحقق منه.').replace(/<[^>]*>/g,' ').slice(0,900),
   genres:Array.isArray(m.subject)?m.subject.slice(0,4):String(m.subject||'').split(';').slice(0,4),
   archiveIdentifier:id,licenseurl:lic,archiveVariants:variants,
