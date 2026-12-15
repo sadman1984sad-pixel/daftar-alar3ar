@@ -22,7 +22,7 @@ function setPosterImage(img,x,onFail){
 }
 function el(t,c,s){const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n}
 function status(s){$('scv2Status').textContent=s}function key(x){return x.imdb_id||x.id||name(x)}function isFav(x){return state.favorites.some(y=>key(y)===key(x))}
-function card(x){const b=el('button','scv2-card');b.type='button';b.setAttribute('aria-label','مشاهدة '+name(x));const im=document.createElement('img');im.className='scv2-poster';im.alt=name(x);setPosterImage(im,x,()=>{im.remove();b.classList.add('scv2-card-fallback');if(!b.querySelector('.scv2-card-fallback-title'))b.append(el('span','scv2-card-fallback-title',name(x)))});b.append(im);if(x.imdbRating)b.append(el('span','scv2-rating','★ '+x.imdbRating));b.append(el('span','scv2-card-fav',isFav(x)?'♥':'♡'),el('span','scv2-card-name',name(x)),el('small','scv2-card-year',x.year||''));b.onclick=()=>details(x);return b}
+function card(x){const b=el('button','scv2-card');b.type='button';b.setAttribute('aria-label','مشاهدة '+name(x));const im=document.createElement('img');im.className='scv2-poster';im.alt=name(x);im.decoding='async';b.append(im);setPosterImage(im,x,()=>{im.remove();b.classList.add('scv2-card-fallback');if(!b.querySelector('.scv2-card-fallback-title'))b.append(el('span','scv2-card-fallback-title',name(x)))});if(x.imdbRating)b.append(el('span','scv2-rating','★ '+x.imdbRating));b.append(el('span','scv2-card-fav',isFav(x)?'♥':'♡'),el('span','scv2-card-name',name(x)),el('small','scv2-card-year',x.year||''));b.onclick=()=>details(x);return b}
 function fill(id,items){const n=$(id);if(!n)return;n.replaceChildren();(items||[]).forEach(x=>n.append(card(x)));if(!items?.length)n.append(el('p','scv2-empty','لا توجد نتائج متاحة حالياً.'))}
 async function requestJSON(url,options={},timeout=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{...options,signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
 async function catalog(genre='',skip=0,search=''){let p='/catalog/movie/top';if(genre)p+='/genre='+encodeURIComponent(genre);if(search)p+='/search='+encodeURIComponent(search);if(skip)p+='/skip='+skip;return(await requestJSON(API+p+'.json',{headers:{Accept:'application/json'}},12000)).metas||[]}
@@ -170,8 +170,9 @@ async function details(x){
  state.current=x;
  renderDetails(x);
  // Scroll after the detail layout has painted; scrolling before the async metadata/render pass can leave the player below the fold on mobile WebViews.
+ // Do not call video.play() after asynchronous source checks: mobile browsers can interrupt it with pause(). The user starts playback from a source button, preserving the tap gesture.
  requestAnimationFrame(()=>{const player=$('scv2PlayerPanel');if(player&&!player.hidden)player.scrollIntoView({behavior:'smooth',block:'start'});});
- resolveSources(x,true);
+ resolveSources(x,false);
 }
 
 const OFFICIAL_PROVIDERS=[
@@ -234,7 +235,7 @@ function renderDetails(x){
  const root=$('scv2Details');root.replaceChildren();
  const layout=el('article','scv2-detail-layout');
  const visual=el('div','scv2-detail-visual');
- const posterImg=document.createElement('img');posterImg.className='scv2-detail-poster';posterImg.alt=name(x);setPosterImage(posterImg,x,()=>{posterImg.remove();visual.classList.add('scv2-poster-unavailable');visual.append(el('span','scv2-poster-unavailable-label',name(x)))});visual.append(posterImg);
+ const posterImg=document.createElement('img');posterImg.className='scv2-detail-poster';posterImg.alt=name(x);posterImg.decoding='async';visual.append(posterImg);setPosterImage(posterImg,x,()=>{posterImg.remove();visual.classList.add('scv2-poster-unavailable');if(!visual.querySelector('.scv2-poster-unavailable-label'))visual.append(el('span','scv2-poster-unavailable-label',name(x)))});
  const body=el('div','scv2-detail-content');
  body.append(el('div','scv2-detail-kicker','SHARAF CINEMA'));
  body.append(el('h1','scv2-detail-title',name(x)));
