@@ -131,7 +131,7 @@ function renderDetails(x){
  const root=$('scv2Details');root.replaceChildren();
  const playerPanel=$('scv2PlayerPanel'),video=$('scv2Video'),placeholder=$('scv2PlayerPlaceholder');
  if(state.playerEngine?.destroy)try{state.playerEngine.destroy()}catch{}state.playerEngine=null;
- playerPanel.hidden=true;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true;video.poster=poster(x);video.load();placeholder.hidden=false;
+ playerPanel.hidden=false;video.pause();video.removeAttribute('src');video.controls=false;video.hidden=true;video.poster=poster(x);video.load();placeholder.hidden=false;
  placeholder.textContent='اختر مصدراً موثوقاً للمشاهدة أو أضف رابط فيديو تملك حق استخدامه.';
  $('scv2PlayerTitle').textContent=title(x);$('scv2PlayerStatus').textContent='مشغّل سينما شرف جاهز.';
  const hero=el('div','scv2-detail-hero'),img=document.createElement('img');img.src=poster(x);img.alt=title(x);img.loading='lazy';hero.append(img);
