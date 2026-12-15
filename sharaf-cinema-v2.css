@@ -165,3 +165,5 @@
  #cinema .scv2-detail-description{-webkit-line-clamp:4}
  #cinema .scv2-meta-cell small{font-size:9px}
 }
+
+#cinema #scv2Licensed .scv2-card{border-color:#2c806b}#cinema #scv2Licensed .scv2-card:after{content:'مجاني مرخص';position:absolute;bottom:53px;right:7px;padding:4px 7px;border-radius:7px;background:#145b48;color:#d7ffed;font-size:9px;font-weight:900}
