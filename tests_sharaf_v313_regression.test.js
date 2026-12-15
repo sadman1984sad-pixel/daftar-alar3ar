@@ -394,7 +394,7 @@ assert.ok(cinemaV3Source.includes('function play(x)') && cinemaV3Source.includes
 assert.ok(cinemaV3Source.includes('shcQuality') && cinemaV3Source.includes('shcSubtitle') && cinemaV3Source.includes('onloadedmetadata'), 'Cinema V3 includes quality, subtitle and resume controls');
 assert.ok(cinemaV3Source.includes('sharafCinemaV4') && cinemaV3Source.includes('favorites') && cinemaV3Source.includes('progress'), 'Cinema V3 isolates favorites and viewing progress');
 assert.ok(cinemaCss.includes('.shc-hero') && cinemaCss.includes('.shc-detail') && cinemaCss.includes('.shc-player'), 'Cinema V3 ships its own visual design system');
-assert.ok(html.includes('sharaf-cinema-v3.js?v=1') && html.includes('sharaf-cinema-v3.css?v=1'), 'Cinema V3 script and stylesheet are loaded together');
+assert.ok(html.includes('sharaf-cinema-v3.js?v=2') && html.includes('sharaf-cinema-v3.css?v=1'), 'Cinema V3 script and stylesheet are loaded together');
 assert.ok(!html.includes('sharaf-cinema-global-v1.js') && !html.includes('sharaf-cinema-v2.css') && !serviceWorker.includes('sharaf-cinema-v2.js'), 'Legacy Cinema assets are retired from production references');
 console.log('Sharaf Cinema V3 clean rebuild regression checks passed.');
 
