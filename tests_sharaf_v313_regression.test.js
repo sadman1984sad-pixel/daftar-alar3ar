@@ -212,7 +212,7 @@ const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.js'), 'ut
 const cinemaCss = fs.readFileSync(path.join(root, 'sharaf-cinema-v2.css'), 'utf8');
 assert.ok(cinemaSource.includes('async function resolveSources(x)') && cinemaSource.includes('function renderServers(x)'), 'Cinema rebuild has real source discovery and server-list rendering');
 assert.ok(html.includes('id="scv2ServerSheet"') && html.includes('id="scv2ServerList"'), 'Cinema rebuild includes a server bottom sheet');
-assert.ok(html.includes('sharaf-cinema-global-v1.js?v=2') && serviceWorker.includes('sharaf-cinema-global-v1.js?v=2') && html.includes('sharaf-cinema-v2.css?v=6') && serviceWorker.includes('sharaf-cinema-v2.css?v=6') && serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'Cinema global engine and stylesheet are versioned in the offline cache');
+assert.ok(html.includes('sharaf-cinema-global-v1.js?v=2') && serviceWorker.includes('sharaf-cinema-global-v1.js?v=2') && html.includes('sharaf-cinema-v2.css?v=6') && serviceWorker.includes('sharaf-cinema-v2.css?v=6') && serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'Cinema global engine and stylesheet are versioned in the offline cache');
 const cinemaGlobal = fs.readFileSync(path.join(root, 'sharaf-cinema-global-v1.js'), 'utf8');
 assert.ok(cinemaGlobal.includes('إعادة فحص المصادر') && cinemaGlobal.includes("video.style.setProperty('display','none','important')"), 'Cinema source retry and external-provider empty-player handling are present');
 assert.ok(cinemaGlobal.includes('collection:feature_films AND mediatype:movies') && cinemaGlobal.includes('function iaIsFeatureFilm') && cinemaGlobal.includes('>=2100') && cinemaGlobal.includes('>=20000000'), 'Cinema archive only accepts licensed full-length feature films with substantial video files');
@@ -228,11 +228,11 @@ console.log('Sharaf Cinema clean rebuild navigation regression checks passed.');
 // v360 cache-coherence and idempotent section-mount regressions.
 const league360 = fs.readFileSync(path.join(root, 'sharaf-syrian-league-v360.js'), 'utf8');
 const loader360 = fs.readFileSync(path.join(root, 'sharaf-section-loader-v250.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="425"'), 'application version matches canonical v425');
+assert.ok(html.includes('name="application-version" content="426"'), 'application version matches canonical v426');
 assert.strictEqual(fs.readFileSync(path.join(root, 'VERSION.txt'), 'utf8').trim(), '425', 'VERSION.txt matches the canonical application version');
 assert.ok(html.includes('sharaf-syrian-league-v360.js?v=380'), 'Syrian League module uses v380 cache key');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'section loader URL is cache-busted for v397');
-assert.ok(serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'Service Worker cache is bumped for native navigation restoration');
+assert.ok(serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'Service Worker cache is bumped for native navigation restoration');
 assert.ok(serviceWorker.includes('cache: "no-store"') && serviceWorker.includes('scripts and styles are network-first'), 'same-origin scripts and styles refresh before cached fallback');
 assert.ok(league360.includes("let btn=document.getElementById('sharafSyrianLeagueFilter')") && league360.includes("let panel=document.getElementById('sharafSyrianLeaguePanel')"), 'Syrian League panel reuses or creates its filter and panel nodes');
 assert.ok(league360.includes('standings:[') && league360.includes('scorers:[') && league360.includes("data-syrian-tab"), 'Syrian League standings and scorers are rendered from native in-app data panels');
@@ -276,10 +276,10 @@ console.log('Sharaf v371 inline-script regression passed.');
 
 // v373 in-app Syrian League tabs, restored flags and cache-coherence regressions.
 const mobile373 = fs.readFileSync(path.join(root, 'sharaf-mobile-v373.js'), 'utf8');
-assert.ok(html.includes('name="application-version" content="425"'), 'application version is canonical v425');
+assert.ok(html.includes('name="application-version" content="426"'), 'application version is canonical v426');
 assert.ok(html.includes('sharaf-mobile-v373.js?v=373'), 'v373 league module remains loaded');
 assert.ok(html.includes('sharaf-reference-content-v375.js?v=375') && referenceContentV375.includes("getElementById('religionKnowledgeLibrary')"), 'v375 knowledge content is loaded from its external module');
-assert.ok(serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'Service Worker cache is v397');
+assert.ok(serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'Service Worker cache is v397');
 assert.ok(mobile373.includes('.rotascore-widget{display:block!important') && mobile373.includes('dataset.widgetTab'), 'mobile view displays league widgets in-app with internal tabs');
 assert.ok(mobile373.includes('المباريات والنتائج') && mobile373.includes('جدول الترتيب') && mobile373.includes('الهدافون والإحصائيات') && mobile373.includes('show(type)'), 'mobile tabs switch league widgets inside the app without external navigation');
 assert.ok(html.includes('function teamCountry(team,leagueId)') && html.includes('Syria|Syrian') && html.includes('Saudi Arabia|Saudi') && html.includes('Morocco|Moroccan'), 'team country mapping includes regional and international competitions');
@@ -295,8 +295,8 @@ assert.ok(!loader.includes('sharaf-tv-simple-v383.js?v=') && !loader.includes('s
 assert.ok(tvSimpleJsV383.includes('insertAdjacentElement') && tvSimpleJsV383.includes('MutationObserver'), 'legacy layout script is identified as a DOM-mutating observer and intentionally not loaded');
 assert.ok(tvSimpleCssV389.includes('#television .stv2-redesign{') && tvSimpleCssV389.includes('display:flex!important') && tvSimpleCssV389.includes('grid-template-areas:none!important') && tvSimpleCssV389.includes('#television .stv2-source-box,#television .stv2-manage{display:block!important'), 'v389 CSS explicitly overrides legacy adaptive grid and hidden source styles');
 assert.ok(tvSource.indexOf('stv2-player-card') < tvSource.indexOf('stv2-source-box'), 'player is first in the original TV shell');
-assert.ok(html.includes('name="application-version" content="425"'), 'application version is v389');
-assert.ok(serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'Service Worker cache is v389');
+assert.ok(html.includes('name="application-version" content="426"'), 'application version is v389');
+assert.ok(serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'Service Worker cache is v389');
 console.log('Sharaf v389 single-render TV layout regressions passed.');
 
 const tvSingleLayout = fs.readFileSync(path.join(root, 'sharaf-tv-dramalive-v233.js'), 'utf8');
@@ -316,7 +316,7 @@ assert.ok(tvIdentity390.includes('#television .stv2-header') && tvIdentity390.in
 assert.ok(!syrianTv390.includes('sharaf-syrian-free-card') && !syrianTv390.includes('<iframe'), 'Syrian football streams are no longer embedded inside the TV section');
 assert.ok(syrianTv390.includes('sharaf-syrian-match') && syrianTv390.includes('youtube.com/@ana.sooria/live') && syrianTv390.includes('prime2tv.com/series/primeleague'), 'Syrian match cards offer YouTube and Prime links only inside Matches');
 assert.ok(html.includes('sharaf-syrian-free-tv-v390.js?v=390'), 'Syrian match handoff module remains loaded in v391');
-assert.ok(html.includes('name="application-version" content="425"') && serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'application version 425 uses service-worker cache v425');
+assert.ok(html.includes('name="application-version" content="426"') && serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'application version 426 uses service-worker cache v426');
 console.log('Sharaf v390 TV identity and match-only stream-link regressions passed.');
 
 
@@ -331,7 +331,7 @@ assert.ok(tvRefJs395.includes('directory.append(player,sat,area)'), 'v419 keeps 
 assert.ok(tvRefCss395.includes('grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)') && tvRefCss395.includes('.stv391-directory>.stv2-player-card'), 'v419 keeps TV player beside channels on portrait phones');
 assert.ok(tvSource.includes("activePlaylist='satellite-'+id;activeViewMode='all'") && tvSource.includes("activeLanguage='الكل';activeViewMode='all';root.querySelectorAll('[data-view-mode]')"), 'global IPTV and satellite selections show all imported channels before playback verification');
 assert.ok(mobileRepairCss.includes('#products.panel.active{display:block!important;height:auto!important') && mobileRepairCss.includes('touch-action:pan-x pan-y!important'), 'v419 restores vertical products scrolling while preserving horizontal table movement');
-assert.ok(html.includes('name="application-version" content="425"') && serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'application version 396 uses service-worker cache v397');
+assert.ok(html.includes('name="application-version" content="426"') && serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'application version 396 uses service-worker cache v397');
 console.log('Sharaf v395 reference layout assertions passed.');
 
 // v396: responsive TV split view, safe saved-list consolidation and working world controls.
@@ -346,16 +346,16 @@ assert.ok(worldV1.includes('const flagEmoji=code=>') && worldV1.includes('class=
 assert.ok(mobileFixCss.includes('body>footer{position:static!important') && mobileFixCss.includes('#home.sharaf-dashboard{display:block!important'), 'home footer remains in document flow below the dashboard cards');
 assert.ok(html.includes('sharaf-v396-fixes.css?v=399') && !html.includes('sharaf-around-world-v1.js?v=5') && !html.includes('sharaf-around-world-v2.js?v=5'), 'Around the World modules are not eagerly loaded at startup');
 assert.ok(loader.includes("sharafworld:{css:[],js:['./sharaf-around-world-v1.js?v=6','./sharaf-around-world-v2.js?v=6']}") && fs.readFileSync(path.join(root, 'sharaf-navigation-v400.js'), 'utf8').includes("target==='sharafworld'"), 'Around the World modules load together only when their section opens');
-assert.ok(serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'Service Worker cache matches v399');
+assert.ok(serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'Service Worker cache matches v399');
 const worldV2 = fs.readFileSync(path.join(root, 'sharaf-around-world-v2.js'), 'utf8');
 assert.ok(worldV2.includes('built=false') && worldV2.includes('if(built||!countries.length)return'), 'world comparison initializes only once when data event and polling overlap');
 assert.ok(worldV2.includes("$('swCompareA').addEventListener('change',compare)") && worldV2.includes('compare();loadRates();'), 'world comparison renders immediately and refreshes when either country changes');
 assert.ok(v396Css.includes('.stv396-player') && v396Css.includes('.stv396-channels'), 'v396 places player beside channel list on phone');
-assert.ok(serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'Service Worker cache matches v397');
+assert.ok(serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'Service Worker cache matches v397');
 console.log('Sharaf v396 regression assertions passed.');
 
 // v397: service-worker and TV lazy-loader cache-coherence checks.
-assert.ok(serviceWorker.includes('const CACHE = "sharaf-platform-v425-cinema-source-retry"'), 'Service Worker cache is v397');
+assert.ok(serviceWorker.includes('const CACHE = "sharaf-platform-v426-cinema-quality-gate"'), 'Service Worker cache is v397');
 assert.ok(serviceWorker.includes('./sharaf-v397-fixes.js?v=397') && serviceWorker.includes('./sharaf-v396-fixes.css?v=399'), 'v397 cache pre-caches the existing fixes script and stylesheet');
 assert.ok(html.includes('sharaf-section-loader-v250.js?v=398'), 'index loads the refreshed section loader');
 assert.ok(loader.includes('sharaf-tv-dramalive-v233.js?v=398') && loader.includes('sharaf-tv-reference-v395.js?v=419') && loader.includes('sharaf-tv-simple-v389.css?v=398'), 'TV JavaScript and CSS use the v397 cache-busting key');
@@ -367,20 +367,20 @@ assert.ok(html.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 first-pai
 assert.ok(tvFirstPaint.includes('.stv2-redesign:not([data-stv391-ready="1"])') && tvFirstPaint.includes('visibility:hidden!important'), 'retired TV layout cannot flash before final layout is ready');
 assert.ok(!loader.includes('sharaf-television-v180.css') && !loader.includes('sharaf-television-global-v183.css') && !loader.includes('sharaf-television-satellite-v186.css') && !loader.includes('sharaf-television-global-v185.css'), 'obsolete TV CSS layers are not loaded');
 assert.ok(loader.includes('sharaf-tv-reference-v395.css?v=419') && loader.includes('sharaf-tv-reference-v395.js?v=419'), 'approved TV layout remains the final loaded layout');
-assert.ok(serviceWorker.includes('sharaf-platform-v425-cinema-source-retry') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
+assert.ok(serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate') && serviceWorker.includes('sharaf-tv-first-paint-v398.css?v=398'), 'v398 cache includes the first-paint guard');
 console.log('Sharaf v398 final TV layout and first-paint guard checks passed.');
 
 // v402: selected root section panels must win over legacy CSS visibility rules.
 assert.ok(html.includes('main>.panel.active:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}'), 'active section panels are forcibly visible in Android WebView');
 assert.ok(html.includes('main>.panel[hidden],main>.panel:not(.active){display:none!important}'), 'inactive or hidden sections cannot overlap the selected panel');
-assert.ok(serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'service worker cache is bumped for the panel visibility fix');
+assert.ok(serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'service worker cache is bumped for the panel visibility fix');
 console.log('Sharaf v402 active-panel visibility regression checks passed.');
 
 // v401: restore the platform's original in-page navigation handlers.
 assert.ok(!html.includes('sharaf-navigation-v400.js?v=400'), 'global capture-phase navigation override is removed');
 assert.ok(html.includes("document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showSharafPanel(button.dataset.tab)))"), 'native section buttons use the original in-app navigation function');
 assert.ok(html.includes('function sharafApplyPanel(target,scrollY=0)') && html.includes('function showSharafPanel(target)'), 'history-aware panel switching remains active');
-assert.ok(!serviceWorker.includes('sharaf-navigation-v400.js?v=400') && serviceWorker.includes('sharaf-platform-v425-cinema-source-retry'), 'service worker no longer caches the removed navigation override');
+assert.ok(!serviceWorker.includes('sharaf-navigation-v400.js?v=400') && serviceWorker.includes('sharaf-platform-v426-cinema-quality-gate'), 'service worker no longer caches the removed navigation override');
 console.log('Sharaf v401 native navigation restoration checks passed.');
 
 // Confirm all expected top-level sections remain in the document.
