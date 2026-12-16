@@ -1,5 +1,14 @@
 name: Sharaf Cinema standalone playback proof
 on:
+  push:
+    branches: [feature/sharaf-cinema-standalone]
+    paths:
+      - 'cinema-standalone.html'
+      - 'sharaf-cinema-standalone.*'
+      - 'scripts/refresh-sharaf-cinema-standalone.mjs'
+      - 'scripts/test-sharaf-cinema-playback.cjs'
+      - 'cinema/m3u-sources.json'
+      - '.github/workflows/sharaf-cinema-standalone-refresh.yml'
   pull_request:
     branches: [main]
     paths:
