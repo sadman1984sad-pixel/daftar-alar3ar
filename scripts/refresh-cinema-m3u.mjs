@@ -4,6 +4,9 @@ import {mkdir,writeFile} from 'node:fs/promises';
 const SOURCES=[
  {id:'publicdomainm3u-movies',name:'OnlineM3U PublicDomainM3U · Movies',type:'movie',url:'https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/movies.m3u',evidence:'https://github.com/OnlineM3U/publicdomainm3u'},
  {id:'publicdomainm3u-series',name:'OnlineM3U PublicDomainM3U · Series',type:'series',url:'https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/series.m3u',evidence:'https://github.com/OnlineM3U/publicdomainm3u'},
+ {id:'nexonic-vod-movies',name:'Nexonic IPTV · Free VOD Movies',type:'movie',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
+ {id:'nexonic-open-films',name:'Nexonic IPTV · Open Media Films',type:'movie',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/films.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
+ {id:'nexonic-vod-series',name:'Nexonic IPTV · Free VOD Series',type:'series',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  {id:'legalfree-vod-movies',name:'Legal Free IPTV Playlist · Movies',type:'movie',url:'https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u',evidence:'https://github.com/biskyt/legalFreeIPTVplaylist'},
  {id:'legalfree-vod-series',name:'Legal Free IPTV Playlist · Series',type:'series',url:'https://biskyt.github.io/legalFreeIPTVplaylist/series.m3u',evidence:'https://github.com/biskyt/legalFreeIPTVplaylist'}
 ];
