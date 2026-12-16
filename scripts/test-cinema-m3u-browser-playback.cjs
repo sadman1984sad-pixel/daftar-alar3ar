@@ -4,17 +4,48 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const catalog = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'cinema', 'm3u-catalog.json'), 'utf8'));
 const movies = (catalog.items || []).filter(movie => movie.type === 'movie' && Array.isArray(movie.variants) && movie.variants.length);
-const candidates = movies.map(movie => ({
+const priorityTitles = [
+  'The Dead Creeper (2009)',
+  'Film Grozy Dla Dzieci (horror Film For Kids) (2007)',
+  'Infection [2004] (2004)'
+];
+const playable = movie => ({
   title: movie.title,
+  poster: movie.poster || '',
   variants: movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && /\.mp4(?:$|[?#])/i.test(v.url || '') && v.evidence)
-})).filter(movie => movie.variants.length).slice(0, 24);
+}).filter ? null : null;
+const byTitle = new Map(movies.map(movie => [movie.title, movie]));
+const prioritized = priorityTitles.map(title => byTitle.get(title)).filter(Boolean).map(movie => ({
+  title: movie.title, poster: movie.poster || '',
+  variants: movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && /\.mp4(?:$|[?#])/i.test(v.url || '') && v.evidence)
+})).filter(movie => movie.variants.length);
+const remaining = movies.filter(movie => !priorityTitles.includes(movie.title)).map(movie => ({
+  title: movie.title, poster: movie.poster || '',
+  variants: movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && /\.mp4(?:$|[?#])/i.test(v.url || '') && v.evidence)
+})).filter(movie => movie.variants.length);
+const candidates = [...prioritized, ...remaining].slice(0, 24);
+if (prioritized.length !== priorityTitles.length) throw new Error('A movie shown in the user screenshots is missing from the M3U catalogue.');
 if (candidates.length < 3) throw new Error('Fewer than three real M3U MP4 movie candidates exist.');
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
   const passed = [];
   const failed = [];
+  const posterResults = [];
   try {
     for (const movie of candidates) {
+      if (priorityTitles.includes(movie.title) && movie.poster) {
+        const imagePage = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        try {
+          const poster = await imagePage.evaluate(async url => await new Promise(resolve => {
+            const img = new Image(); const timer = setTimeout(() => resolve({ ok: false, reason: 'poster timeout' }), 12000);
+            img.onload = () => { clearTimeout(timer); resolve({ ok: img.naturalWidth > 0, width: img.naturalWidth, height: img.naturalHeight }); };
+            img.onerror = () => { clearTimeout(timer); resolve({ ok: false, reason: 'poster error' }); };
+            img.referrerPolicy = 'no-referrer'; img.src = url;
+          }), movie.poster);
+          posterResults.push({ title: movie.title, ...poster });
+          console.log(poster.ok ? 'M3U POSTER OK:' : 'M3U POSTER FAILED:', movie.title, JSON.stringify(poster));
+        } finally { await imagePage.close().catch(() => {}); }
+      }
       for (const variant of movie.variants.slice(0, 3)) {
         const page = await browser.newPage();
         try {
@@ -67,7 +98,8 @@ if (candidates.length < 3) throw new Error('Fewer than three real M3U MP4 movie 
   } finally {
     await browser.close();
   }
-  const summary = { catalogueMovies: movies.length, testedVariants: passed.length + failed.length, playableMovies: passed.length, failedAttempts: failed.length, samples: passed };
+  const summary = { catalogueMovies: movies.length, priorityMovies: priorityTitles, testedVariants: passed.length + failed.length, playableMovies: passed.length, failedAttempts: failed.length, posters: posterResults, samples: passed };
   console.log('M3U_CHROME_PLAYBACK_SUMMARY', JSON.stringify(summary));
   if (passed.length < 3) throw new Error('M3U playback gate failed: fewer than three actual M3U movies played and advanced in Chrome.');
+  if (posterResults.length !== priorityTitles.length || posterResults.filter(x => x.ok).length < 2) throw new Error('Cinema poster gate failed: fewer than two of the three movies shown in the user screenshots loaded real artwork.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
