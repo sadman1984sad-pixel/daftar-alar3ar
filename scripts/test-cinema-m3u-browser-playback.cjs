@@ -138,7 +138,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     }, null, { timeout: 30000 });
     const loadStatus = await page.locator('#shcStatus').textContent();
     if (!loadStatus.includes('تم تحميل مكتبة M3U فقط')) throw new Error('Actual Sharaf Cinema UI could not load its M3U catalogue: ' + loadStatus);
-    await page.waitForFunction(() => document.querySelectorAll('#cinema .shc-card').length > 0, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('#cinema .shc-card').length > 0, null, { timeout: 15000 });
 
     const controls = await page.evaluate(() => ({
       quality: !!document.querySelector('#shcQuality'),
