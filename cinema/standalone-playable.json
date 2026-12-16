@@ -15,7 +15,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "Night.Of.The.Living.Dead_1080p",
+      "poster": "https://archive.org/services/img/Night.Of.The.Living.Dead_1080p"
     },
     {
       "title": "Popeye the Sailor meets Sinbad the Sailor (1936)",
@@ -29,7 +31,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "Popeye_meetsSinbadtheSailor",
+      "poster": "https://archive.org/services/img/Popeye_meetsSinbadtheSailor"
     },
     {
       "title": "House on Haunted Hill (1959)",
@@ -43,7 +47,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "house_on_haunted_hill_ipod",
+      "poster": "https://archive.org/services/img/house_on_haunted_hill_ipod"
     },
     {
       "title": "Carnival of Souls (1962)",
@@ -57,7 +63,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CarnivalofSouls",
+      "poster": "https://archive.org/services/img/CarnivalofSouls"
     },
     {
       "title": "Teenagers from Outer Space (1959)",
@@ -71,7 +79,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "teenagers_from_outerspace",
+      "poster": "https://archive.org/services/img/teenagers_from_outerspace"
     },
     {
       "title": "White Zombie (1932)",
@@ -85,7 +95,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "white_zombie",
+      "poster": "https://archive.org/services/img/white_zombie"
     },
     {
       "title": "The Most Dangerous Game (1932)",
@@ -99,7 +111,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "TheMostDangerousGame",
+      "poster": "https://archive.org/services/img/TheMostDangerousGame"
     },
     {
       "title": "The Screaming Skull (1958)",
@@ -113,7 +127,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "TheScreamingSkull",
+      "poster": "https://archive.org/services/img/TheScreamingSkull"
     },
     {
       "title": "The Vampire Bat (1933)",
@@ -127,7 +143,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "TheVampireBat",
+      "poster": "https://archive.org/services/img/TheVampireBat"
     },
     {
       "title": "Nosferatu (1922)",
@@ -141,7 +159,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "nosferatu-1922_202504",
+      "poster": "https://archive.org/services/img/nosferatu-1922_202504"
     },
     {
       "title": "Charlie Chaplin's 'The Vagabond' (1916)",
@@ -155,7 +175,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1916_07_10_TheVagabond",
+      "poster": "https://archive.org/services/img/CC_1916_07_10_TheVagabond"
     },
     {
       "title": "Charlie Chaplin's 'The Pawnshop' (1916)",
@@ -169,7 +191,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1916_10_02_ThePawnshop",
+      "poster": "https://archive.org/services/img/CC_1916_10_02_ThePawnshop"
     },
     {
       "title": "Charlie Chaplin's 'The Rink' (1916)",
@@ -183,7 +207,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1916_12_04_TheRink",
+      "poster": "https://archive.org/services/img/CC_1916_12_04_TheRink"
     },
     {
       "title": "Charlie Chaplin's 'The Floorwalker' (1916)",
@@ -197,7 +223,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1916_05_15_TheFloorwalker",
+      "poster": "https://archive.org/services/img/CC_1916_05_15_TheFloorwalker"
     },
     {
       "title": "Charlie Chaplin's 'The Cure' (1917)",
@@ -211,7 +239,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1917_04_16_TheCure",
+      "poster": "https://archive.org/services/img/CC_1917_04_16_TheCure"
     },
     {
       "title": "The Lost World (1925)",
@@ -225,7 +255,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "lost_world",
+      "poster": "https://archive.org/services/img/lost_world"
     },
     {
       "title": "Meet John Doe (1941)",
@@ -239,7 +271,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "meet_john_doe",
+      "poster": "https://archive.org/services/img/meet_john_doe"
     },
     {
       "title": "Charlie Chaplin's 'Charlie Shanghaied' (1915)",
@@ -253,7 +287,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1915_10_04_CharlieShanghaied",
+      "poster": "https://archive.org/services/img/CC_1915_10_04_CharlieShanghaied"
     },
     {
       "title": "The Phantom of the Opera (1925)",
@@ -267,7 +303,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "ThePhantomoftheOpera",
+      "poster": "https://archive.org/services/img/ThePhantomoftheOpera"
     },
     {
       "title": "Charlie Chaplin's 'The Count' (1916)",
@@ -281,7 +319,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1916_09_04_TheCount",
+      "poster": "https://archive.org/services/img/CC_1916_09_04_TheCount"
     },
     {
       "title": "The Iron Mask (1929)",
@@ -295,7 +335,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "iron_mask",
+      "poster": "https://archive.org/services/img/iron_mask"
     },
     {
       "title": "Charlie Chaplin's 'One A.M.' (1916)",
@@ -309,7 +351,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1916_08_07_One_A_M",
+      "poster": "https://archive.org/services/img/CC_1916_08_07_One_A_M"
     },
     {
       "title": "Charlie Chaplin's 'Kids Auto Race At Venice' (1914)",
@@ -323,7 +367,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "CC_1914_02_07_KidsAutoRaceAtVenice",
+      "poster": "https://archive.org/services/img/CC_1914_02_07_KidsAutoRaceAtVenice"
     },
     {
       "title": "Mr. Robinson Crusoe (1932)",
@@ -337,7 +383,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "mr_robinson_crusoe",
+      "poster": "https://archive.org/services/img/mr_robinson_crusoe"
     },
     {
       "title": "Battleship Potemkin (1925)",
@@ -351,7 +399,9 @@
       "transportVerified": true,
       "playbackVerified": true,
       "playbackTestedAt": "2026-12-16T07:50:16.076Z",
-      "playbackEvidence": "Chromium video currentTime advanced >= 1 second"
+      "playbackEvidence": "Chromium video currentTime advanced >= 1 second",
+      "archiveIdentifier": "BattleshipPotemkin",
+      "poster": "https://archive.org/services/img/BattleshipPotemkin"
     }
   ]
 }
