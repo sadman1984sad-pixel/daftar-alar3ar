@@ -24,14 +24,14 @@ jobs:
       - name: Validate generated catalogue
         run: |
           node -e "const p=require('./cinema/m3u-catalog.json'); if(!p.items.length || p.counts.verified!==p.items.length) process.exit(1); for(const x of p.items){if(!x.url.startsWith('https://') || !x.evidence || !x.verifiedAt) process.exit(1)} console.log(p.counts)"
-      - name: Publish refreshed catalogue
+      - name: Stage and publish refreshed catalogue
         run: |
-          if git diff --quiet -- cinema/m3u-catalog.json; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f cinema/m3u-catalog.json
+          if git diff --cached --quiet -- cinema/m3u-catalog.json; then
             echo "No catalogue changes"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cinema/m3u-catalog.json
           git commit -m "chore(cinema): refresh verified M3U VOD catalogue"
           git push
