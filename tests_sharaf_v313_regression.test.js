@@ -13,6 +13,7 @@ if(!sw.includes('sharaf-platform-v447-cinema-arabic-player')) throw Error('Cinem
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
 if(!js.includes('api.mymemory.translated.net/get')||!js.includes('findCinemetaMetadata')||!js.includes('imageCandidates')) throw Error('Arabic titles, M3U metadata enrichment and alternate poster loading are missing');
+if(!js.includes('metaLookupTried')||!js.includes('findCinemetaMetadata(x).then(meta=>')) throw Error('Failed M3U posters must try matching metadata artwork before using a placeholder');
 if(html.includes('sharaf-cinema-live.js')) throw Error('Cinema must use one VOD player; live channels belong to Television');
 if(!js.includes('m3u8')||!js.includes('mpegts')||!js.includes('shaka')||!js.includes('الفيديو يعمل الآن داخل سينما شرف')||!js.includes('تعذر فك ترميز الفيديو')) throw Error('Android MP4-first playback or in-player media diagnostics are missing');
 if(!js.includes('window.SharafCinemaPlayM3U=')||!js.includes('state.nodes.player.scrollIntoView')) throw Error('M3U selections must use the single main Cinema player and scroll directly to it');
