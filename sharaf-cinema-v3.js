@@ -16,7 +16,7 @@ function imageCandidates(x){
  // Prefer a poster explicitly supplied by the playlist; Archive thumbnails are often landscape previews.
  add(x?.poster);add(x?.posterFallback);
  const posterId=archiveId(x?.poster)||archiveId(x?.posterFallback)||archiveId(x?.background);
- const streamId=archiveId(x?.archiveVariants?.[0]?.url);
+ const streamId=archiveId(x?.archiveVariants?.[0]?.url)||archiveId(x?.variants?.[0]?.url)||archiveId(x?.sources?.[0]?.url);
  const id=posterId||streamId;
  if(id)add('https://archive.org/services/img/'+encodeURIComponent(id));
  if(id)add('https://archive.org/download/'+encodeURIComponent(id)+'/__ia_thumb.jpg');
