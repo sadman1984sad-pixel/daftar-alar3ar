@@ -25,7 +25,7 @@ if(!m3uJs.includes('window.SharafCinemaPlayM3U')) throw Error('M3U catalogue mus
 if(!m3uJs.includes("'2020-2026'")||!m3uJs.includes("'2010-2019'")||!m3uJs.includes("'2000-2009'")||!m3uJs.includes("'classic'")||!m3uJs.includes("'unknown'")) throw Error('Agreed release-year groups are missing');
 
 
-if(!js.includes('تشغيل مباشر موثّق')||!js.includes('لا يتوفر تشغيل مباشر داخل شرف')||!js.includes('function itemId(x)')) throw Error('Playable catalogue separation or stable favorite IDs are missing');
+if(!js.includes('أفلام من ملفات M3U فقط')||!js.includes('دليل معلوماتي فقط')||!js.includes('function itemId(x)')) throw Error('M3U-only playable library and separate metadata-only titles are missing');
 if(js.includes('watch.plex.tv/search')||js.includes('tubitv.com/search')||js.includes('pluto.tv/search')) throw Error('Misleading generic provider search buttons remain');
 if(!js.includes('async function attach(')) throw Error('Cinema source attachment flow is missing');
 
