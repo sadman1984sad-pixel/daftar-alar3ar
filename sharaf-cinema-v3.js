@@ -40,7 +40,7 @@ function bindPoster(img,x,placeholder=null){
   }).catch(()=>{clearTimeout(lookupTimer);fallback()});
  };
  const tryCandidate=()=>{
-  clearTimer();if(!img.isConnected)return;
+  clearTimer();
   if(nextIndex>=candidates.length){tryMetadataArtwork();return}
   const candidate=candidates[nextIndex++];
   img.onload=()=>{clearTimer();if(img.naturalWidth>0){if(placeholder?.isConnected)placeholder.remove()}else tryCandidate()};
