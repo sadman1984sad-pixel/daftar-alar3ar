@@ -13,5 +13,5 @@ if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poste
 if(!js.includes('m3u8')||!js.includes('mpegts')||!js.includes('shaka')||!js.includes('الفيديو يعمل الآن داخل سينما شرف')||!js.includes('تعذر فك ترميز الفيديو')) throw Error('Android MP4-first playback or in-player media diagnostics are missing');
 if(!js.includes('تشغيل مباشر موثّق')||!js.includes('لا يتوفر تشغيل مباشر داخل شرف')||!js.includes('function itemId(x)')) throw Error('Playable catalogue separation or stable favorite IDs are missing');
 if(js.includes('watch.plex.tv/search')||js.includes('tubitv.com/search')||js.includes('pluto.tv/search')) throw Error('Misleading generic provider search buttons remain');
-if(!js.includes('const attachSource=')) throw Error('Cinema source attachment flow is missing');
+if(!js.includes('async function attach(')) throw Error('Cinema source attachment flow is missing');
 console.log('Sharaf Cinema v3 structural checks passed');
