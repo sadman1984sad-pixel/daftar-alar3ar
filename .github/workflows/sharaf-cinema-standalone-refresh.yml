@@ -1,0 +1,40 @@
+name: Sharaf Cinema standalone daily source verification
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: sharaf-cinema-standalone-refresh
+  cancel-in-progress: false
+jobs:
+  discover-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Discover M3U candidates and verify item-level rights
+        run: node scripts/refresh-sharaf-cinema-standalone.mjs
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Require actual playback before approval
+        run: node scripts/test-sharaf-cinema-playback.cjs
+      - name: Publish only actually playable and rights-verified items
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f cinema/standalone-playable.json
+          if git diff --cached --quiet -- cinema/standalone-playable.json; then
+            echo "No approved playback catalogue changes"
+            exit 0
+          fi
+          git commit -m "chore(cinema): refresh standalone verified playback catalogue"
+          git push
