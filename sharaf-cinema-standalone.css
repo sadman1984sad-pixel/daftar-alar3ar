@@ -13,3 +13,8 @@
 .sc-action-btn{border:1px solid var(--gold);background:var(--gold);color:#17130b;padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:700}
 .sc-action-btn.secondary{background:transparent;color:var(--white);border-color:var(--line)}
 @media(max-width:520px){.sc-detail-head{grid-template-columns:105px 1fr;gap:13px}.sc-detail-copy h3{font-size:18px}.sc-detail{padding:14px}}
+
+.sc-player-heading{display:flex;align-items:center;gap:18px}
+#sc-video,#sc-embed{display:block;width:100%;max-height:72vh;aspect-ratio:16/9;margin-top:18px;background:#000;border:1px solid var(--line);border-radius:12px}
+#sc-video[hidden],#sc-embed[hidden]{display:none}
+.sc-source-info{margin-top:10px;color:var(--muted);font-size:11px}
