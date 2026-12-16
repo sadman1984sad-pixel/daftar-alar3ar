@@ -90,6 +90,7 @@ jobs:
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
           const mobile = fs.readFileSync('sharaf-mobile-v373.js','utf8');
           const cinema = fs.readFileSync('sharaf-cinema-v3.js','utf8');
+          const cinemaM3U = fs.readFileSync('sharaf-cinema-m3u.js','utf8');
           const cinemaCss = fs.readFileSync('sharaf-cinema-v3.css','utf8');
           const referenceContent = fs.readFileSync('sharaf-reference-content-v375.js','utf8');
           const printAt = html.indexOf("w.document.write('");
@@ -101,12 +102,13 @@ jobs:
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
           if (!/^\d+$/.test(appVersion) || !html.includes(`name="application-version" content="${appVersion}"`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=5') || !html.includes('sharaf-cinema-v3.css?v=3')) throw new Error('Clean Sharaf Cinema section or assets are missing');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=6') || !html.includes('sharaf-cinema-v3.css?v=3')) throw new Error('Clean Sharaf Cinema section or assets are missing');
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !/function play\(x(?:,preferredIndex=0)?\)/.test(cinema) || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
           if (!cinema.includes('function validMeta(x)') || !cinema.includes('sharafCinemaV4')) throw new Error('Sharaf Cinema v3 rebuilt experience or clean content filtering is missing');
+          if (!cinemaM3U.includes('PAGE_SIZE=10') || !cinemaM3U.includes('function renderYears()') || !cinemaM3U.includes('function rebuild()') || !cinemaM3U.includes('playSequence')) throw new Error('Cinema M3U pagination, year filtering, or single-player switching is missing');
           if (!cinemaCss.includes('.shc-hero') || !cinemaCss.includes('.shc-detail') || !cinemaCss.includes('.shc-player')) throw new Error('Sharaf Cinema v3 visual system is missing');
-          if (!sw.includes('sharaf-platform-v440-cinema-rebuild') || !sw.includes('sharaf-platform-v442-cinema-h264-browser-verified') || !sw.includes('sharaf-cinema-v3.js?v=5')) throw new Error('Service worker cache is not aligned with Cinema v3');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=5') || !html.includes('sharaf-cinema-v3.css?v=3')) throw new Error('Sharaf Cinema v3 assets are not linked');
+          if (!sw.includes('sharaf-platform-v444-cinema-paginated-m3u') || !sw.includes('sharaf-cinema-v3.js?v=6') || !sw.includes('sharaf-cinema-m3u.js?v=3')) throw new Error('Service worker cache is not aligned with paginated Cinema M3U assets');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=6') || !html.includes('sharaf-cinema-v3.css?v=3') || !html.includes('sharaf-cinema-m3u.js?v=3') || !html.includes('sharaf-cinema-m3u.css?v=2')) throw new Error('Sharaf Cinema v3 and paginated M3U assets are not linked');
           if ((html.match(/<section id="television"/g)||[]).length !== 1) throw new Error('Television section boundary changed unexpectedly');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
