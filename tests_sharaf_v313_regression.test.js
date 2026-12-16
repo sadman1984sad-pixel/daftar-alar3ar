@@ -9,7 +9,7 @@ for(const token of ['sharafCinemaV4','v3-cinemeta.strem.io','function validMeta(
 for(const token of ['.shc-hero','.shc-detail','.shc-player','.shc-card']) if(!css.includes(token)) throw Error('Cinema v3 stylesheet missing '+token);
 if(!html.includes('sharaf-cinema-v3.js?v=7')||!html.includes('sharaf-cinema-v3.css?v=4')) throw Error('Cinema v3 assets are not mounted');
 if(!html.includes('sharaf-cinema-m3u.js?v=4')||!html.includes('sharaf-cinema-m3u.css?v=3')) throw Error('Cinema M3U assets are not mounted');
-if(!sw.includes('sharaf-platform-v440-cinema-rebuild')||!sw.includes('sharaf-platform-v444-cinema-paginated-m3u')) throw Error('Cinema v3 cache key is missing');
+if(!sw.includes('sharaf-platform-v440-cinema-rebuild')||!sw.includes('sharaf-platform-v445-cinema-single-player')) throw Error('Cinema v3 cache key is missing');
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
 if(!js.includes('m3u8')||!js.includes('mpegts')||!js.includes('shaka')||!js.includes('الفيديو يعمل الآن داخل سينما شرف')||!js.includes('تعذر فك ترميز الفيديو')) throw Error('Android MP4-first playback or in-player media diagnostics are missing');
@@ -17,6 +17,8 @@ if(!js.includes('window.SharafCinemaPlayM3U=')||!js.includes('state.nodes.player
 const m3uJs=fs.readFileSync('sharaf-cinema-m3u.js','utf8');
 if(m3uJs.includes('shcM3UPlayer')||m3uJs.includes('shcM3UVideo')||m3uJs.includes('shc-m3u-player')) throw Error('Duplicate M3U video player must not be present');
 if(!m3uJs.includes('window.SharafCinemaPlayM3U')) throw Error('M3U catalogue must delegate playback to the main Cinema player');
+if(!m3uJs.includes("'2020-2026'")||!m3uJs.includes("'2010-2019'")||!m3uJs.includes("'2000-2009'")||!m3uJs.includes("'classic'")||!m3uJs.includes("'unknown'")) throw Error('Agreed release-year groups are missing');
+
 
 if(!js.includes('تشغيل مباشر موثّق')||!js.includes('لا يتوفر تشغيل مباشر داخل شرف')||!js.includes('function itemId(x)')) throw Error('Playable catalogue separation or stable favorite IDs are missing');
 if(js.includes('watch.plex.tv/search')||js.includes('tubitv.com/search')||js.includes('pluto.tv/search')) throw Error('Misleading generic provider search buttons remain');
