@@ -6,6 +6,11 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(process.cwd());
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'cinema', 'm3u-catalog.json'), 'utf8'));
+const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v3.js'), 'utf8');
+if (!cinemaSource.includes('if(!img.isConnected)return;if(img.naturalWidth>=80&&img.naturalHeight>=100)') ||
+    !cinemaSource.includes('img.onerror=()=>{if(img.isConnected)tryCandidate()}')) {
+  throw new Error('Cinema poster fallback is not protected from late image-load events.');
+}
 const movies = (catalog.items || []).filter(item => item.type === 'movie' && Array.isArray(item.variants));
 const isMp4 = value => /[.]mp4(?:$|[?#])/i.test(value || '');
 const targets = movies.filter(item => /the dead creeper|infection.*2004|film grozy dla dzieci/i.test(item.title));
