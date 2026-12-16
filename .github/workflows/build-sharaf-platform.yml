@@ -12,7 +12,11 @@ on:
       - 'scripts/refresh-sharaf-cinema-standalone.mjs'
       - 'scripts/test-sharaf-cinema-playback.cjs'
       - '.github/workflows/sharaf-cinema-standalone-refresh.yml'
+      - '.github/workflows/build-sharaf-platform.yml'
   workflow_dispatch:
+concurrency:
+  group: sharaf-platform-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   pages: write
