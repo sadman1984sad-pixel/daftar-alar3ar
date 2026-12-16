@@ -13,6 +13,7 @@ if(!sw.includes('sharaf-platform-v448-cinema-device-media')) throw Error('Cinema
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
 if(!css.includes('.shc-poster-frame .shc-poster-placeholder')) throw Error('Cinema cards must never have an empty poster while artwork is loading');
+if(js.includes('clearTimer();if(!img.isConnected)return;')) throw Error('Poster requests must start while cards are being assembled off-DOM');
 if(!js.includes('/__ia_thumb.jpg')||!js.includes("img.referrerPolicy='no-referrer'")||!js.includes("img.loading='eager'")||!js.includes('5000')||!js.includes('shc-poster-frame')||!js.includes('shc-poster-placeholder')) throw Error('Cinema Archive thumbnail fallback and bounded image loading are missing');
 if(!js.includes('بقي المصدر عند 0:00')||!js.includes('armProgressWatch')) throw Error('Cinema must recover from a stalled 0:00 stream and retry alternate sources');
 for(const token of ['shcPlaybackRate','shcVolume','shcBrightness','shc-extra-controls','نافذة عائمة','لقطة شاشة']) if(!js.includes(token)) throw Error('Cinema player control missing '+token);
