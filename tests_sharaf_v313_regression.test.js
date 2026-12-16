@@ -14,6 +14,11 @@ if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy c
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
 if(!js.includes('m3u8')||!js.includes('mpegts')||!js.includes('shaka')||!js.includes('الفيديو يعمل الآن داخل سينما شرف')||!js.includes('تعذر فك ترميز الفيديو')) throw Error('Android MP4-first playback or in-player media diagnostics are missing');
 if(!js.includes('window.SharafCinemaPlayM3U=')||!js.includes('state.nodes.player.scrollIntoView')) throw Error('M3U selections must use the single main Cinema player and scroll directly to it');
+if(!js.includes("['recent','أفلام حديثة خارج M3U']")) throw Error('Separate recent non-M3U tab is missing');
+if(!js.includes("'أفلام من قوائم M3U فقط'")) throw Error('Home catalogue must be limited to M3U titles');
+if(!js.includes('y>=2020&&y<=2026&&!m3uNameKey.has(key)')) throw Error('Recent metadata-only tab must exclude M3U titles and only show recent years');
+if(!js.includes("const archive=[];")) throw Error('Non-M3U archive sources must not enter the M3U playable catalogue');
+
 const m3uJs=fs.readFileSync('sharaf-cinema-m3u.js','utf8');
 if(m3uJs.includes('shcM3UPlayer')||m3uJs.includes('shcM3UVideo')||m3uJs.includes('shc-m3u-player')) throw Error('Duplicate M3U video player must not be present');
 if(!m3uJs.includes('window.SharafCinemaPlayM3U')) throw Error('M3U catalogue must delegate playback to the main Cinema player');
