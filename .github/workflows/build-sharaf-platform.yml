@@ -101,12 +101,12 @@ jobs:
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
           if (!/^\d+$/.test(appVersion) || !html.includes(`name="application-version" content="${appVersion}"`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=2') || !html.includes('sharaf-cinema-v3.css?v=1')) throw new Error('Clean Sharaf Cinema section or assets are missing');
-          if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !cinema.includes('function play(x)') || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=5') || !html.includes('sharaf-cinema-v3.css?v=3')) throw new Error('Clean Sharaf Cinema section or assets are missing');
+          if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !/function play\(x(?:,preferredIndex=0)?\)/.test(cinema) || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
           if (!cinema.includes('function validMeta(x)') || !cinema.includes('sharafCinemaV4')) throw new Error('Sharaf Cinema v3 rebuilt experience or clean content filtering is missing');
           if (!cinemaCss.includes('.shc-hero') || !cinemaCss.includes('.shc-detail') || !cinemaCss.includes('.shc-player')) throw new Error('Sharaf Cinema v3 visual system is missing');
-          if (!sw.includes('sharaf-platform-v440-cinema-rebuild') || !sw.includes('sharaf-platform-v442-cinema-h264-browser-verified') || !sw.includes('sharaf-cinema-v3.js?v=2')) throw new Error('Service worker cache is not aligned with Cinema v3');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=2') || !html.includes('sharaf-cinema-v3.css?v=1')) throw new Error('Sharaf Cinema v3 assets are not linked');
+          if (!sw.includes('sharaf-platform-v440-cinema-rebuild') || !sw.includes('sharaf-platform-v442-cinema-h264-browser-verified') || !sw.includes('sharaf-cinema-v3.js?v=5')) throw new Error('Service worker cache is not aligned with Cinema v3');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=5') || !html.includes('sharaf-cinema-v3.css?v=3')) throw new Error('Sharaf Cinema v3 assets are not linked');
           if ((html.match(/<section id="television"/g)||[]).length !== 1) throw new Error('Television section boundary changed unexpectedly');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
