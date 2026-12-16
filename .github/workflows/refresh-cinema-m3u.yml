@@ -1,8 +1,14 @@
 name: Refresh Sharaf Cinema M3U VOD sources
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh-cinema-m3u.mjs'
+      - 'scripts/refresh-cinema-live-channels.mjs'
+      - '.github/workflows/refresh-cinema-m3u.yml'
   schedule:
-    - cron: '35 */6 * * *'
+    - cron: '41 1 * * *'
 permissions:
   contents: write
 concurrency:
@@ -21,15 +27,17 @@ jobs:
           node-version: 22
       - name: Fetch and verify curated M3U VOD feeds
         run: node scripts/refresh-cinema-m3u.mjs
+      - name: Fetch live movie and series channels
+        run: node scripts/refresh-cinema-live-channels.mjs
       - name: Validate generated catalogue
         run: |
-          node -e "const p=require('./cinema/m3u-catalog.json'); if(!p.items.length || p.counts.verified!==p.items.length) process.exit(1); for(const x of p.items){if(!x.url.startsWith('https://') || !x.evidence || !x.verifiedAt) process.exit(1)} console.log(p.counts)"
+          node -e "const p=require('./cinema/m3u-catalog.json'); if(!p.items.length || !p.counts.verifiedVariants) process.exit(1); for(const x of p.items){if(!x.variants?.length || x.variants.some(v=>!v.url.startsWith('https://') || !v.evidence)) process.exit(1)} console.log(p.counts)"
       - name: Stage and publish refreshed catalogue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f cinema/m3u-catalog.json
-          if git diff --cached --quiet -- cinema/m3u-catalog.json; then
+          git add -f cinema/m3u-catalog.json cinema/live-movie-channels.json
+          if git diff --cached --quiet; then
             echo "No catalogue changes"
             exit 0
           fi

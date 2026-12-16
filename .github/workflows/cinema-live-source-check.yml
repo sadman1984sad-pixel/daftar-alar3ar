@@ -1,0 +1,28 @@
+name: Cinema live channels source validation
+on:
+  pull_request:
+    paths:
+      - 'scripts/refresh-cinema-live-channels.mjs'
+      - 'sharaf-cinema-live.js'
+      - 'index.html'
+      - '.github/workflows/cinema-live-source-check.yml'
+permissions:
+  contents: read
+jobs:
+  validate-live-channels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check live channel player syntax
+        run: node --check sharaf-cinema-live.js && node --check scripts/refresh-cinema-live-channels.mjs
+      - name: Build current live movie and series channel catalogue
+        run: node scripts/refresh-cinema-live-channels.mjs
+      - name: Validate channel source grouping
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('cinema/live-movie-channels.json','utf8')); if(!p.items.length) throw Error('No live channels'); for(const x of p.items){if(!x.variants.length) throw Error('No variants: '+x.title); for(const v of x.variants){if(!v.url.startsWith('https://') || !v.evidence || v.health!=='playlist-responded') throw Error('Invalid channel source: '+x.title)}} console.log(JSON.stringify(p.counts,null,2))"
