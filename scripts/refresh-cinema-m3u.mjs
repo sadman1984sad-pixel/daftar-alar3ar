@@ -1,7 +1,7 @@
 // Refresh many openly licensed/public-domain M3U VOD feeds.
 // Only direct HTTPS MP4 files from reviewed media hosts are admitted.
 // Entries are grouped by normalized title so one film can expose alternate playlist sources.
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const N='https://nexonic-technologies.github.io/nexonic-iptv/playlists';
 const SOURCES=[
  {id:'online-movies',name:'OnlineM3U · Public domain movies',type:'movie',url:'https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/movies.m3u',evidence:'https://github.com/OnlineM3U/publicdomainm3u'},
