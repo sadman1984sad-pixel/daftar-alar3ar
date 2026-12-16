@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/refresh-cinema-m3u.mjs'
+      - 'scripts/refresh-cinema-live-channels.mjs'
+      - 'sharaf-cinema-live.js'
       - 'sharaf-cinema-v3.js'
       - '.github/workflows/refresh-cinema-m3u.yml'
       - '.github/workflows/cinema-m3u-pr-check.yml'
@@ -21,6 +23,11 @@ jobs:
           node-version: 22
       - name: Build and verify M3U source index
         run: node scripts/refresh-cinema-m3u.mjs
+      - name: Build live movie and series channel index
+        run: node scripts/refresh-cinema-live-channels.mjs
+      - name: Validate live channel sources
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('cinema/live-movie-channels.json','utf8')); if(!p.items.length || !p.counts.playlistResponded) throw Error('No responding live movie/series channels'); for(const x of p.items){if(!x.variants?.length || x.variants.some(v=>!v.url.startsWith('https://') || !v.evidence)) throw Error('Invalid live channel: '+x.title)} console.log(JSON.stringify(p.counts,null,2))"
       - name: Validate grouped titles and alternate sources
         run: |
           node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('cinema/m3u-catalog.json','utf8')); if(!p.items.length || !p.counts.verifiedVariants) throw Error('No verified VOD entries'); for(const x of p.items){if(!x.variants?.length) throw Error('Missing variants: '+x.title); for(const v of x.variants){if(!v.url.startsWith('https://') || !v.evidence || !v.verification) throw Error('Unverified variant: '+x.title)}} console.log(JSON.stringify(p.counts,null,2))"
