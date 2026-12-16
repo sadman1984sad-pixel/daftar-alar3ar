@@ -1,16 +1,36 @@
 {
-  "schema": 1,
-  "statusText": "مصدران خارجيان مسجلان: OnlineM3U Public Domain Movies وLegal Free IPTV Movies. تعرض هذه اللوحة حالة التسجيل فقط؛ لا يوجد تحديث يومي فعّال بعد في المعاينة، ولا يُعتمد أي عنصر قبل فحص حقوقه واختبار تشغيله.",
+  "schema": 2,
+  "statusText": "تُقرأ قوائم M3U المتعددة في عملية التحديث، ثم تُفحص حقوق كل عنصر وصحة ملف الفيديو. لا يظهر الفيلم كمتاح حتى يجتاز اختبار تشغيل المتصفح. لا توجد ضمانة أن كل عنوان في القوائم سيعمل في كل بلد أو جهاز.",
   "sources": [
     {
-      "name": "OnlineM3U – Public Domain Movies",
+      "name": "OnlineM3U – أفلام الملكية العامة",
       "url": "https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/movies.m3u",
-      "note": "قائمة M3U عامة؛ تحتاج إلى فحص حقوق كل عنوان واختبار بثه."
+      "type": "أفلام",
+      "note": "قائمة VOD عامة؛ تُفحص روابطها وحقوقها قبل اعتمادها."
     },
     {
-      "name": "Legal Free IPTV Playlist – Movies",
+      "name": "OnlineM3U – المسلسلات",
+      "url": "https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/series.m3u",
+      "type": "مسلسلات",
+      "note": "قائمة حلقات عامة؛ يجري التحقق من كل حلقة."
+    },
+    {
+      "name": "Legal Free IPTV – الأفلام",
       "url": "https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u",
-      "note": "قائمة M3U إضافية؛ لا تُعتمد عناصرها تلقائياً دون تحقق."
+      "type": "أفلام",
+      "note": "قائمة يذكر ناشرها أنها تضم أفلاماً عامة أو مفتوحة الترخيص، ويضع مرجع الحقوق لكل عنصر."
+    },
+    {
+      "name": "Nexonic – أفلام VOD مفتوحة",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u",
+      "type": "أفلام",
+      "note": "قائمة VOD متجددة؛ تُعاد مراجعة الترخيص والملف والتشغيل محلياً."
+    },
+    {
+      "name": "Nexonic – مسلسلات VOD مفتوحة",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u",
+      "type": "مسلسلات",
+      "note": "قائمة حلقات VOD؛ لا تُعتمد إلا بعد فحص كل حلقة."
     }
   ]
 }
