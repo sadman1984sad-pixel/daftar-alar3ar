@@ -9,11 +9,6 @@ const priorityTitles = [
   'Film Grozy Dla Dzieci (horror Film For Kids) (2007)',
   'Infection [2004] (2004)'
 ];
-const playable = movie => ({
-  title: movie.title,
-  poster: movie.poster || '',
-  variants: movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && /\.mp4(?:$|[?#])/i.test(v.url || '') && v.evidence)
-}).filter ? null : null;
 const byTitle = new Map(movies.map(movie => [movie.title, movie]));
 const prioritized = priorityTitles.map(title => byTitle.get(title)).filter(Boolean).map(movie => ({
   title: movie.title, poster: movie.poster || '',
@@ -31,6 +26,7 @@ if (candidates.length < 3) throw new Error('Fewer than three real M3U MP4 movie 
   const passed = [];
   const failed = [];
   const posterResults = [];
+  const priorityPlayback = [];
   try {
     for (const movie of candidates) {
       if (priorityTitles.includes(movie.title) && movie.poster) {
@@ -47,7 +43,7 @@ if (candidates.length < 3) throw new Error('Fewer than three real M3U MP4 movie 
         } finally { await imagePage.close().catch(() => {}); }
       }
       for (const variant of movie.variants.slice(0, 3)) {
-        const page = await browser.newPage();
+        const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
         try {
           await page.setContent('<!doctype html><meta charset="utf-8"><video id="v" muted playsinline preload="auto" controls></video>');
           const result = await page.evaluate(async url => {
@@ -81,6 +77,7 @@ if (candidates.length < 3) throw new Error('Fewer than three real M3U MP4 movie 
           }, variant.url);
           if (result.ok) {
             passed.push({ title: movie.title, source: variant.sourceName, duration: result.duration, currentTime: result.currentTime });
+            if (priorityTitles.includes(movie.title)) priorityPlayback.push(movie.title);
             console.log('M3U MOVIE PLAYBACK OK:', movie.title, JSON.stringify(result));
             break;
           }
@@ -98,8 +95,9 @@ if (candidates.length < 3) throw new Error('Fewer than three real M3U MP4 movie 
   } finally {
     await browser.close();
   }
-  const summary = { catalogueMovies: movies.length, priorityMovies: priorityTitles, testedVariants: passed.length + failed.length, playableMovies: passed.length, failedAttempts: failed.length, posters: posterResults, samples: passed };
+  const summary = { catalogueMovies: movies.length, priorityMovies: priorityTitles, priorityPlayback, testedVariants: passed.length + failed.length, playableMovies: passed.length, failedAttempts: failed.length, posters: posterResults, samples: passed };
   console.log('M3U_CHROME_PLAYBACK_SUMMARY', JSON.stringify(summary));
   if (passed.length < 3) throw new Error('M3U playback gate failed: fewer than three actual M3U movies played and advanced in Chrome.');
+  if (priorityPlayback.length !== priorityTitles.length) throw new Error('Reported movie playback gate failed: at least one of the three movies shown in the user screenshots did not play.');
   if (posterResults.length !== priorityTitles.length || posterResults.filter(x => x.ok).length < 2) throw new Error('Cinema poster gate failed: fewer than two of the three movies shown in the user screenshots loaded real artwork.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
