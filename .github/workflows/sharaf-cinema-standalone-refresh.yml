@@ -10,7 +10,7 @@ on:
       - '.github/workflows/sharaf-cinema-standalone-refresh.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: sharaf-cinema-playback-${{ github.event.pull_request.number || github.ref }}
@@ -34,6 +34,14 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Require at least five actual playable titles
         run: node scripts/test-sharaf-cinema-playback.cjs
+      - name: Publish tested catalogue to preview branch
+        if: success() && github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cinema/standalone-playable.json
+          git commit -m "chore(cinema): publish tested standalone preview catalogue" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
       - name: Upload candidate and playback evidence, even on failure
         if: always()
         uses: actions/upload-artifact@v4
