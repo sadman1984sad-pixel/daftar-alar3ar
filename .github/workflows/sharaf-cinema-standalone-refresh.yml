@@ -1,40 +1,47 @@
-name: Sharaf Cinema standalone daily source verification
+name: Sharaf Cinema standalone playback proof
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cinema-standalone.html'
+      - 'sharaf-cinema-standalone.*'
+      - 'scripts/refresh-sharaf-cinema-standalone.mjs'
+      - 'scripts/test-sharaf-cinema-playback.cjs'
+      - '.github/workflows/sharaf-cinema-standalone-refresh.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '41 4 * * *'
 permissions:
-  contents: write
+  contents: read
+  actions: read
 concurrency:
-  group: sharaf-cinema-standalone-refresh
-  cancel-in-progress: false
+  group: sharaf-cinema-playback-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
-  discover-and-test:
+  discover-and-playback-proof:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Discover M3U candidates and verify item-level rights
+      - name: Discover candidates and verify item-level public licenses
         run: node scripts/refresh-sharaf-cinema-standalone.mjs
-      - name: Install Chromium test runner
+      - name: Install Chromium
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Require actual playback before approval
+      - name: Require at least five actual playable titles
         run: node scripts/test-sharaf-cinema-playback.cjs
-      - name: Publish only actually playable and rights-verified items
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f cinema/standalone-playable.json
-          if git diff --cached --quiet -- cinema/standalone-playable.json; then
-            echo "No approved playback catalogue changes"
-            exit 0
-          fi
-          git commit -m "chore(cinema): refresh standalone verified playback catalogue"
-          git push
+      - name: Upload candidate and playback evidence, even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sharaf-cinema-playback-evidence
+          path: |
+            cinema/standalone-candidates.json
+            cinema/standalone-playable.json
+            cinema/standalone-playback-report.json
+          if-no-files-found: warn
+          retention-days: 14
