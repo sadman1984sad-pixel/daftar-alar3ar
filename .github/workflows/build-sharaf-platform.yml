@@ -81,6 +81,10 @@ jobs:
         env:
           NODE_PATH: /tmp/sharaf-cinema-browser/node_modules
         run: node scripts/test-cinema-browser-playback.cjs
+      - name: Verify actual playback of movies from the M3U catalogue in Chrome
+        env:
+          NODE_PATH: /tmp/sharaf-cinema-browser/node_modules
+        run: node scripts/test-cinema-m3u-browser-playback.cjs
       - name: Validate app version and local integrations
         run: |
           node <<'NODE'
