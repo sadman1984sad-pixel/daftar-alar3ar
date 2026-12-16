@@ -1,0 +1,26 @@
+name: Cinema M3U pull request checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/refresh-cinema-m3u.mjs'
+      - 'sharaf-cinema-v3.js'
+      - '.github/workflows/refresh-cinema-m3u.yml'
+      - '.github/workflows/cinema-m3u-pr-check.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and verify M3U source index
+        run: node scripts/refresh-cinema-m3u.mjs
+      - name: Validate grouped titles and alternate sources
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('cinema/m3u-catalog.json','utf8')); if(!p.items.length || !p.counts.verifiedVariants) throw Error('No verified VOD entries'); for(const x of p.items){if(!x.variants?.length) throw Error('Missing variants: '+x.title); for(const v of x.variants){if(!v.url.startsWith('https://') || !v.evidence || !v.verification) throw Error('Unverified variant: '+x.title)}} console.log(JSON.stringify(p.counts,null,2))"
