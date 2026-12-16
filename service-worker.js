@@ -1,11 +1,13 @@
 // v435: remove a missing optional cinema catalogue from precache so service-worker install can complete; live fallback remains available.
 // Previous cache identifier retained for legacy regression compatibility: sharaf-platform-v440-cinema-rebuild
 // Legacy assertion marker: const CACHE = "sharaf-platform-v440-cinema-rebuild"
-const CACHE = "sharaf-platform-v442-cinema-h264-browser-verified";
+const CACHE = "sharaf-platform-v443-cinema-global-m3u-integration";
 const CORE = [
   "./index.html",
   "./sharaf-cinema-v3.css?v=3",
-  "./sharaf-cinema-v3.js?v=5",
+  "./sharaf-cinema-v3.js?v=6",
+  "./sharaf-cinema-m3u.js?v=2",
+  "./sharaf-cinema-live.js?v=2",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-panel-isolation-v402.js?v=402",
   "./sharaf-tv-first-paint-v398.css?v=398",
@@ -73,7 +75,7 @@ self.addEventListener("fetch", event => {
   // v360: scripts and styles are network-first so an installed Android PWA
   // cannot mix a freshly updated page with stale section code. Cached copies
   // remain available when the device is offline.
-  if (/\.(?:js|css|webmanifest)$/i.test(url.pathname)) {
+  if (/\.(?:js|css|webmanifest)$/i.test(url.pathname) || /\/cinema\/(?:m3u-catalog|live-movie-channels)\.json$/i.test(url.pathname)) {
     event.respondWith(
       fetch(new Request(request, { cache: "no-store" })).then(response => {
         if (response && response.ok) {
