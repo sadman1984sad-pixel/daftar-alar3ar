@@ -54,7 +54,7 @@ function normalizeMetaTitle(value){return String(value||'').toLocaleLowerCase().
 function sameReleaseYear(a,b){const ya=Number(String(a||'').match(/\b(18|19|20)\d{2}\b/)?.[0]||0),yb=Number(String(b||'').match(/\b(18|19|20)\d{2}\b/)?.[0]||0);return !ya||!yb||Math.abs(ya-yb)<=1}
 function card(x,translateTitle=false){
  const b=$('button','shc-card');b.type='button';b.setAttribute('aria-label','تفاصيل '+name(x));
- const img=$('img','shc-poster');bindPoster(img,x);b.append(img);
+ const img=$('img','shc-poster');b.append(img);bindPoster(img,x);
  const title=$('span','shc-card-title',name(x)),original=$('small','shc-card-original',name(x));original.hidden=true;
  b.append(title,original,$('small','shc-card-meta',[yearOf(x)||x.year,x.type==='series'?'مسلسل':'فيلم'].filter(Boolean).join(' · ')),$('small','shc-card-status',x.archiveVariants?.length?'رابط M3U متاح للتجربة':'لا يوجد بث ضمن M3U'));
  if(translateTitle)applyArabicText(title,original,name(x));
@@ -125,7 +125,7 @@ async function details(x){
 function renderDetails(x){
  const m=state.nodes.spotlight;m.replaceChildren();
  const back=$('button','shc-btn','← العودة');back.onclick=()=>showTab(state.tab==='home'?'movies':state.tab);m.append(back);
- const detail=$('article','shc-detail'),img=$('img','shc-detail-poster');bindPoster(img,x);
+ const detail=$('article','shc-detail'),img=$('img','shc-detail-poster');
  const body=$('div','shc-detail-copy'),title=$('h2','shc-detail-title',name(x));
  const originalTitle=$('small','shc-original-title',name(x));originalTitle.hidden=true;
  const descText=String(x.description||'').trim(),desc=$('p','shc-description',descText||'لم يتوفر ملخص موثوق لهذا العمل في مصدر البيانات حالياً.');
@@ -138,7 +138,7 @@ function renderDetails(x){
  actions.append(fav);body.append($('small','shc-kicker','سينما شرف'),title,originalTitle,desc,originalDesc,meta);
  if(x.director){const directors=Array.isArray(x.director)?x.director.join('، '):String(x.director);body.append($('p','shc-person-line','إخراج: '+directors))}
  if(Array.isArray(x.cast)&&x.cast.length)body.append($('p','shc-person-line','بطولة: '+x.cast.slice(0,10).join('، ')));
- body.append(actions);detail.append(img,body);m.append(detail);
+ body.append(actions);detail.append(img,body);m.append(detail);bindPoster(img,x);
  if(/[A-Za-z]/.test(name(x)))applyArabicText(title,originalTitle,name(x));
  if(descText&&/[A-Za-z]/.test(descText)){originalDesc.textContent='الوصف الأصلي: '+descText;applyArabicText(desc,originalDesc,descText.slice(0,440))}
  if(x.licenseVerified&&x.playable&&Array.isArray(x.archiveVariants)&&x.archiveVariants.length>1)m.append($('p','shc-status','عثرنا على '+x.archiveVariants.length+' نسخ من قوائم M3U متعددة. يمكنك التبديل بينها من قائمة المصادر داخل المشغّل.'));
