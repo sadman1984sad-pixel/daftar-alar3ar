@@ -32,5 +32,6 @@ if(!js.includes("['series','مسلسلات M3U']")||!js.includes("['movies','أ�
 if(js.includes("['recent','أفلام حديثة خارج M3U']")) throw Error('Non-M3U recent discovery tab must stay removed');
 if(!js.includes('shc-library-pager')||!js.includes('shown.slice(first,first+10)')) throw Error('Cinema library must paginate 10 titles per page');
 if(!js.includes('2020–2026')||!js.includes('2010–2019')||!js.includes('2000–2009')||!js.includes('كلاسيكيات قبل 2000')) throw Error('Cinema year group navigation is missing');
+if(!js.includes('renderGenreButtons();renderCollection()')||js.includes('state.nodes.genreBar.replaceChildren();const isSeries=')) throw Error('Cinema genre filters must remain visible after tab selection and filtering');
 if(!m3uJs.includes('main Cinema V3 interface owns all M3U browsing')) throw Error('Duplicate M3U catalogue panel must remain disabled');
 console.log('Sharaf Cinema v3 structural checks passed');
