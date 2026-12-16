@@ -36,9 +36,9 @@ const mime = {
 const testHtml = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/sharaf-cinema-v3.css?v=7"></head>
+<link rel="stylesheet" href="/sharaf-cinema-v3.css?v=8"></head>
 <body><section id="cinema" aria-label="سينما شرف"></section>
-<script src="/sharaf-cinema-v3.js?v=10"></script></body></html>`;
+<script src="/sharaf-cinema-v3.js?v=11"></script></body></html>`;
 
 function startServer() {
   const server = http.createServer((req, res) => {
@@ -179,15 +179,15 @@ async function playThroughSharafPlayer(page, movie, variant) {
       const imgs = [...document.querySelectorAll('#cinema img.shc-poster')];
       return {
         requested: imgs.length,
-        loaded: imgs.filter(img => img.complete && img.naturalWidth >= 80 && img.naturalHeight >= 100).length,
-        unresolved: imgs.filter(img => !img.complete || img.naturalWidth < 80 || img.naturalHeight < 100).length,
+        loaded: imgs.filter(img => img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 150 && img.naturalHeight / img.naturalWidth >= 1.05 && img.naturalHeight / img.naturalWidth <= 2.2).length,
+        unresolved: imgs.filter(img => !img.complete || img.naturalWidth < 120 || img.naturalHeight < 150 || img.naturalHeight / img.naturalWidth < 1.05 || img.naturalHeight / img.naturalWidth > 2.2).length,
         titleFallbacks: document.querySelectorAll('#cinema .shc-poster-placeholder').length,
         visiblePlaceholders: [...document.querySelectorAll('#cinema .shc-poster-placeholder')].filter(n => !n.hidden).length,
         blankSlots: [...document.querySelectorAll('#cinema .shc-poster-frame')].filter(frame => {
           const img = frame.querySelector('img.shc-poster');
           const placeholder = frame.querySelector('.shc-poster-placeholder');
-          const usable = img && img.complete && img.naturalWidth >= 80 && img.naturalHeight >= 100;
-          const fallbackVisible = placeholder && !placeholder.hidden && placeholder.getBoundingClientRect().width > 0;
+          const usable = img && img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 150 && img.naturalHeight / img.naturalWidth >= 1.05 && img.naturalHeight / img.naturalWidth <= 2.2;
+          const fallbackVisible = placeholder && !placeholder.hidden && placeholder.getBoundingClientRect().width > 0 && placeholder.getBoundingClientRect().height > 0;
           return !usable && !fallbackVisible;
         }).length,
         sample: imgs.slice(0, 8).map(img => ({ title: img.alt, loaded: img.complete && img.naturalWidth >= 80 && img.naturalHeight >= 100, width: img.naturalWidth, height: img.naturalHeight }))
@@ -211,8 +211,10 @@ async function playThroughSharafPlayer(page, movie, variant) {
         const image = card?.querySelector('img.shc-poster');
         return {
           title,
-          loaded: !!image && image.complete && image.naturalWidth >= 80 && image.naturalHeight >= 100,
+          loaded: !!image && image.complete && image.naturalWidth >= 120 && image.naturalHeight >= 150 && image.naturalHeight / image.naturalWidth >= 1.05 && image.naturalHeight / image.naturalWidth <= 2.2,
           width: image?.naturalWidth || 0,
+          height: image?.naturalHeight || 0,
+          fallbackVisible: !!card?.querySelector(".shc-poster-placeholder:not([hidden])"),
           height: image?.naturalHeight || 0,
           fallback: !!card?.querySelector('.shc-poster-fallback'),
           imageUrl: image?.currentSrc || ''
@@ -255,8 +257,10 @@ async function playThroughSharafPlayer(page, movie, variant) {
     };
     console.log('SHARAF_APP_M3U_PLAYBACK_SUMMARY', JSON.stringify(summary));
     if (pageErrors.length) throw new Error('Sharaf Cinema raised browser errors: ' + pageErrors.join(' | '));
-    if (posterSummary.loaded < 1 || posterSummary.blankSlots > 0 || targetPosterCount < Math.min(2, posterTargetResults.length)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
+    if (posterSummary.loaded < Math.min(8,posterSummary.requested) || posterSummary.blankSlots > 0 || posterTargetResults.some(item=>!item.loaded&&!item.fallbackVisible)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + '/' + posterSummary.requested + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', target fallbacks=' + posterTargetResults.filter(item=>item.fallbackVisible).length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
 
+    await page.locator('#cinema .shc-tabs button[data-tab="movies"]').click();
+    await page.waitForFunction(() => !!document.querySelector('#cinema .shc-library-pager'), null, { timeout: 12000 });
     const layout = await page.evaluate(() => {
       const rect = selector => {
         const node = document.querySelector(selector);
@@ -264,6 +268,10 @@ async function playThroughSharafPlayer(page, movie, variant) {
         const r = node.getBoundingClientRect();
         return { top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height };
       };
+      const pagerButtons = [...document.querySelectorAll('#cinema .shc-library-pager button')].map(node => {
+        const r=node.getBoundingClientRect();
+        return {width:r.width,height:r.height,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,text:node.textContent};
+      });
       return {
         viewportWidth: window.innerWidth,
         cinemaWidth: document.querySelector('#cinema')?.clientWidth || 0,
@@ -271,27 +279,35 @@ async function playThroughSharafPlayer(page, movie, variant) {
         tabs: rect('#cinema .shc-tabs'),
         genres: rect('#cinema .shc-genrebar'),
         status: rect('#cinema #shcStatus'),
-        bottomNav: rect('.bottom-nav')
+        pager: rect('#cinema .shc-library-pager'),
+        pagerButtons
       };
     });
     if (layout.cinemaScrollWidth > layout.cinemaWidth + 2) throw new Error('Cinema causes horizontal page overflow: ' + JSON.stringify(layout));
     if (layout.tabs && layout.genres && layout.tabs.bottom > layout.genres.top + 2) throw new Error('Cinema tabs overlap the genre bar: ' + JSON.stringify(layout));
     if (layout.genres && layout.status && layout.genres.bottom > layout.status.top + 2) throw new Error('Cinema genre bar overlaps the loading status: ' + JSON.stringify(layout));
+    if (layout.pagerButtons.length!==2 || layout.pagerButtons.some(b=>b.width<80||b.height>60||b.scrollWidth>b.clientWidth+2)) throw new Error('Cinema pager buttons are too narrow or wrap vertically: ' + JSON.stringify(layout.pagerButtons));
 
-    await page.locator('#cinema .shc-card').first().click();
+    await page.locator('#cinema #shcMain .shc-card').first().click();
     await page.waitForFunction(() => !!document.querySelector('#cinema .shc-detail'), null, { timeout: 15000 });
     const detailLayout = await page.evaluate(() => {
       const detail = document.querySelector('#cinema .shc-detail')?.getBoundingClientRect();
       const tabs = document.querySelector('#cinema .shc-tabs')?.getBoundingClientRect();
+      const genres = document.querySelector('#cinema .shc-genrebar')?.getBoundingClientRect();
       const actions = document.querySelector('#cinema .shc-actions')?.getBoundingClientRect();
+      const player = document.querySelector('#cinema .shc-player')?.getBoundingClientRect();
       return {
         detail: detail ? {top:detail.top,bottom:detail.bottom,left:detail.left,right:detail.right} : null,
         tabs: tabs ? {top:tabs.top,bottom:tabs.bottom} : null,
-        actions: actions ? {top:actions.top,bottom:actions.bottom} : null
+        genres: genres ? {top:genres.top,bottom:genres.bottom} : null,
+        actions: actions ? {top:actions.top,bottom:actions.bottom} : null,
+        player: player ? {top:player.top,bottom:player.bottom} : null
       };
     });
-    if (!detailLayout.detail || !detailLayout.tabs || detailLayout.tabs.top < detailLayout.detail.bottom - 2) throw new Error('Cinema detail card overlaps category tabs: ' + JSON.stringify(detailLayout));
+    if (!detailLayout.detail || !detailLayout.tabs || detailLayout.tabs.bottom > detailLayout.detail.top + 2) throw new Error('Cinema navigation overlaps detail content: ' + JSON.stringify(detailLayout));
+    if (detailLayout.genres && detailLayout.genres.bottom > detailLayout.detail.top + 2) throw new Error('Cinema genres overlap detail content: ' + JSON.stringify(detailLayout));
     if (detailLayout.actions && (detailLayout.actions.top < detailLayout.detail.top || detailLayout.actions.bottom > detailLayout.detail.bottom + 2)) throw new Error('Cinema favorite/action buttons escape the detail card: ' + JSON.stringify(detailLayout));
+    if (detailLayout.player && detailLayout.player.top < detailLayout.detail.bottom - 2) throw new Error('Cinema player overlaps the film details: ' + JSON.stringify(detailLayout));
     if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
   } finally {
     await browser.close();
