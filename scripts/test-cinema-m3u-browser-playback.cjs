@@ -134,7 +134,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
   const imageResponses = [];
   const imageFailures = [];
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     await page.addInitScript(() => {
       try { localStorage.setItem('sharaf_last_open_panel', 'cinema'); } catch {}
     });
