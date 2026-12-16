@@ -213,3 +213,114 @@
   #cinema .shc-actions button{max-width:100%;white-space:normal}
   #cinema .shc-tabs,#cinema .shc-genrebar,#cinema .shc-year-groups{padding-inline:2px}
 }
+
+
+/* Final Android phone layout: navigation stays before details/player and never floats over text. */
+#cinema .shc-app{display:flex;flex-direction:column;gap:0;min-width:0;width:100%;box-sizing:border-box}
+#cinema nav.shc-tabs,
+#cinema nav.shc-genrebar,
+#cinema nav.shc-year-groups{
+  position:static!important;
+  inset:auto!important;
+  float:none!important;
+  transform:none!important;
+  z-index:auto!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain;
+  margin:10px 0;
+}
+#cinema .shc-tabs>button,
+#cinema .shc-genrebar>button,
+#cinema .shc-year-groups>button{
+  position:static!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:max-content;
+  max-width:none;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+}
+#cinema .shc-spotlight,
+#cinema .shc-detail,
+#cinema .shc-player,
+#cinema #shcMain,
+#cinema .shc-source-list,
+#cinema .shc-library-pager{
+  position:static!important;
+  float:none!important;
+  clear:both;
+  transform:none!important;
+  min-width:0;
+  max-width:100%;
+  width:100%;
+  box-sizing:border-box;
+  z-index:auto!important;
+}
+#cinema .shc-spotlight{scroll-margin-top:12px;margin:12px 0 18px}
+#cinema .shc-detail{display:grid;align-items:start}
+#cinema .shc-detail-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+#cinema .shc-library-pager{
+  display:grid!important;
+  grid-template-columns:minmax(82px,auto) minmax(0,1fr) minmax(82px,auto);
+  align-items:center;
+  justify-content:stretch;
+  gap:7px;
+  margin:18px 0 28px;
+}
+#cinema .shc-library-pager>button{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:82px!important;
+  max-width:100%;
+  min-height:44px;
+  padding:9px 8px!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  text-align:center;
+}
+#cinema .shc-library-pager>.shc-status{
+  min-width:0;
+  width:100%;
+  margin:0;
+  padding:8px 5px;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+#cinema .shc-player{
+  display:block;
+  margin:14px 0 22px;
+  scroll-margin-top:12px;
+  scroll-margin-bottom:calc(142px + env(safe-area-inset-bottom));
+}
+#cinema .shc-player video{display:block;position:static;width:100%;max-width:100%;min-width:0;aspect-ratio:16/9}
+#cinema .shc-poster-frame .shc-poster-placeholder{
+  z-index:1;
+  pointer-events:none;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#cinema .shc-poster-frame .shc-poster{
+  z-index:2;
+  min-width:0;
+}
+@media(max-width:440px){
+  #cinema .shc-app{padding-left:9px;padding-right:9px;padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+  #cinema .shc-library-pager{grid-template-columns:82px minmax(0,1fr) 82px;gap:5px}
+  #cinema .shc-library-pager>button{min-width:82px!important;padding-inline:5px!important;font-size:13px}
+  #cinema .shc-library-pager>.shc-status{font-size:12px}
+  #cinema .shc-tabs,#cinema .shc-genrebar,#cinema .shc-year-groups{padding-inline:1px}
+  #cinema .shc-detail{grid-template-columns:minmax(96px,34%) minmax(0,1fr);gap:9px;padding:10px}
+  #cinema .shc-detail-copy>*{max-width:100%;min-width:0}
+}
