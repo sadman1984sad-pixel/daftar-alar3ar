@@ -12,7 +12,8 @@ if(!html.includes('sharaf-cinema-m3u.js?v=5')||!html.includes('sharaf-cinema-m3u
 if(!sw.includes('sharaf-platform-v448-cinema-device-media')) throw Error('Cinema Arabic/player cache key is missing');
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
-if(!js.includes('/__ia_thumb.jpg')||!js.includes("img.referrerPolicy='no-referrer'")||!js.includes("img.loading='eager'")||!js.includes('9000')) throw Error('Cinema Archive thumbnail fallback and bounded image loading are missing');
+if(!css.includes('.shc-poster-frame .shc-poster-placeholder')) throw Error('Cinema cards must never have an empty poster while artwork is loading');
+if(!js.includes('/__ia_thumb.jpg')||!js.includes("img.referrerPolicy='no-referrer'")||!js.includes("img.loading='eager'")||!js.includes('5000')||!js.includes('shc-poster-frame')||!js.includes('shc-poster-placeholder')) throw Error('Cinema Archive thumbnail fallback and bounded image loading are missing');
 if(!js.includes('بقي المصدر عند 0:00')||!js.includes('armProgressWatch')) throw Error('Cinema must recover from a stalled 0:00 stream and retry alternate sources');
 for(const token of ['shcPlaybackRate','shcVolume','shcBrightness','shc-extra-controls','نافذة عائمة','لقطة شاشة']) if(!js.includes(token)) throw Error('Cinema player control missing '+token);
 if(!js.includes('api.mymemory.translated.net/get')||!js.includes('findCinemetaMetadata')||!js.includes('imageCandidates')) throw Error('Arabic titles, M3U metadata enrichment and alternate poster loading are missing');
