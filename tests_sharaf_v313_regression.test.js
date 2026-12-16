@@ -12,6 +12,11 @@ if(!sw.includes('sharaf-platform-v440-cinema-rebuild')||!sw.includes('sharaf-pla
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
 if(!js.includes('m3u8')||!js.includes('mpegts')||!js.includes('shaka')||!js.includes('الفيديو يعمل الآن داخل سينما شرف')||!js.includes('تعذر فك ترميز الفيديو')) throw Error('Android MP4-first playback or in-player media diagnostics are missing');
+if(!js.includes('window.SharafCinemaPlayM3U=')||!js.includes('state.nodes.player.scrollIntoView')) throw Error('M3U selections must use the single main Cinema player and scroll directly to it');
+const m3uJs=fs.readFileSync('sharaf-cinema-m3u.js','utf8');
+if(m3uJs.includes('shcM3UPlayer')||m3uJs.includes('shcM3UVideo')||m3uJs.includes('shc-m3u-player')) throw Error('Duplicate M3U video player must not be present');
+if(!m3uJs.includes('window.SharafCinemaPlayM3U')) throw Error('M3U catalogue must delegate playback to the main Cinema player');
+
 if(!js.includes('تشغيل مباشر موثّق')||!js.includes('لا يتوفر تشغيل مباشر داخل شرف')||!js.includes('function itemId(x)')) throw Error('Playable catalogue separation or stable favorite IDs are missing');
 if(js.includes('watch.plex.tv/search')||js.includes('tubitv.com/search')||js.includes('pluto.tv/search')) throw Error('Misleading generic provider search buttons remain');
 if(!js.includes('async function attach(')) throw Error('Cinema source attachment flow is missing');
