@@ -29,6 +29,7 @@ function bindPoster(img,x,placeholder=null){
  const fallback=()=>{clearTimer();if(img.isConnected)img.remove();if(placeholder?.isConnected)placeholder.hidden=false};
  const tryMetadataArtwork=()=>{
   clearTimer();
+  if(!img.isConnected)return;
   if(metaLookupTried||!(x?.title||x?.name))return fallback();
   metaLookupTried=true;
   const lookupTimer=setTimeout(fallback,7000);
@@ -41,10 +42,11 @@ function bindPoster(img,x,placeholder=null){
  };
  const tryCandidate=()=>{
   clearTimer();
+  if(!img.isConnected)return;
   if(nextIndex>=candidates.length){tryMetadataArtwork();return}
   const candidate=candidates[nextIndex++];
-  img.onload=()=>{clearTimer();if(img.naturalWidth>=80&&img.naturalHeight>=100){if(placeholder?.isConnected)placeholder.remove()}else tryCandidate()};
-  img.onerror=()=>tryCandidate();
+  img.onload=()=>{clearTimer();if(!img.isConnected)return;if(img.naturalWidth>=80&&img.naturalHeight>=100){if(placeholder?.isConnected)placeholder.remove()}else tryCandidate()};
+  img.onerror=()=>{if(img.isConnected)tryCandidate()};
   img.src=candidate;
   timer=setTimeout(()=>{if(img.isConnected&&(!img.complete||img.naturalWidth<80||img.naturalHeight<100))tryCandidate()},5000);
  };
