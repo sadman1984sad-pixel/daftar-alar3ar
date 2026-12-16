@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(process.cwd());
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'cinema', 'm3u-catalog.json'), 'utf8'));
 const movies = (catalog.items || []).filter(item => item.type === 'movie' && Array.isArray(item.variants));
-const isMp4 = value => /\\.mp4(?:$|[?#])/i.test(value || '');
+const isMp4 = value => /[.]mp4(?:$|[?#])/i.test(value || '');
 const targets = movies.filter(item => /the dead creeper|infection.*2004|film grozy dla dzieci/i.test(item.title));
 const seen = new Set(targets.map(item => item.id || item.title));
 const candidates = [
@@ -135,7 +135,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     await page.waitForFunction(() => {
       const text = document.querySelector('#shcStatus')?.textContent || '';
       return text.includes('تم تحميل مكتبة M3U فقط') || text.includes('تعذر تحميل فهرس M3U');
-    }, { timeout: 30000 });
+    }, null, { timeout: 30000 });
     const loadStatus = await page.locator('#shcStatus').textContent();
     if (!loadStatus.includes('تم تحميل مكتبة M3U فقط')) throw new Error('Actual Sharaf Cinema UI could not load its M3U catalogue: ' + loadStatus);
     await page.waitForFunction(() => document.querySelectorAll('#cinema .shc-card').length > 0, { timeout: 15000 });
