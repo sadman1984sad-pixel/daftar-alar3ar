@@ -60,7 +60,8 @@ async function play(x,preferredIndex=0){
  v.onerror=()=>{if(!manual)next()};
  v.onloadedmetadata=()=>{const saved=state.progress.find(p=>p.id===x.archiveIdentifier);if(saved?.time>0&&Number.isFinite(v.duration)&&saved.time<v.duration)try{v.currentTime=saved.time}catch{}};
  v.oncanplay=()=>playerMessage('المصدر جاهز.');v.onplaying=()=>playerMessage('الفيديو يعمل الآن داخل سينما شرف.');v.onwaiting=()=>playerMessage('جارٍ تحميل بيانات الفيديو…');
- state.nodes.player.classList.remove('shc-hidden');state.nodes.player.classList.remove('shc-hidden');state.nodes.app.scrollIntoView({behavior:'smooth',block:'start'});await attach(Math.min(Math.max(0,preferredIndex),variants.length-1),true);
+ state.nodes.player.classList.remove('shc-hidden');state.nodes.player.classList.remove('shc-hidden');state.nodes.player.scrollIntoView({behavior:'smooth',block:'start'});await attach(Math.min(Math.max(0,preferredIndex),variants.length-1),true);
 }
+window.SharafCinemaPlayM3U=(x)=>{const url=safeUrl(x?.url);if(!url){status('رابط الفيلم غير صالح.');return}const path=new URL(url).pathname.toLowerCase();const ext=path.split('.').pop()||'mp4';const item={id:x.id||url,archiveIdentifier:x.id||url,name:x.title||'فيلم',title:x.title||'فيلم',type:'movie',archiveVariants:[{url,label:x.source||'مصدر M3U',type:ext.toUpperCase()}],archiveSubtitles:[]};play(item,0)};
 load();
 })();
