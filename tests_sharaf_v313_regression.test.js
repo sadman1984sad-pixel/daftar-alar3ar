@@ -4,7 +4,7 @@ const js=fs.readFileSync('sharaf-cinema-v3.js','utf8');
 const css=fs.readFileSync('sharaf-cinema-v3.css','utf8');
 const html=fs.readFileSync('index.html','utf8');
 const sw=fs.readFileSync('service-worker.js','utf8');
-if(!/function play\\(x(?:,preferredIndex=0)?\\)/.test(js)) throw Error('Cinema v3 play signature is missing');
+if(!/function play\(x(?:,preferredIndex=0)?\)/.test(js)) throw Error('Cinema v3 play signature is missing');
 for(const token of ['sharafCinemaV4','v3-cinemeta.strem.io','function validMeta(x)','function renderDetails(x)','renderGenreButtons','shcGenreBar','Hls','shaka','mpegts','archiveVariants','SHARAF CINEMA']) if(!js.includes(token)) throw Error('Cinema v3 missing '+token);
 for(const token of ['.shc-hero','.shc-detail','.shc-player','.shc-card']) if(!css.includes(token)) throw Error('Cinema v3 stylesheet missing '+token);
 if(!html.includes('sharaf-cinema-v3.js?v=3')||!html.includes('sharaf-cinema-v3.css?v=2')) throw Error('Cinema v3 assets are not mounted');
