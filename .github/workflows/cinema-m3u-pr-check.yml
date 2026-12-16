@@ -6,6 +6,7 @@ on:
       - 'scripts/refresh-cinema-live-channels.mjs'
       - 'sharaf-cinema-live.js'
       - 'sharaf-cinema-v3.js'
+      - 'index.html'
       - '.github/workflows/refresh-cinema-m3u.yml'
       - '.github/workflows/cinema-m3u-pr-check.yml'
 permissions:
@@ -21,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check cinema JavaScript syntax
+        run: node --check sharaf-cinema-v3.js && node --check sharaf-cinema-live.js && node --check scripts/refresh-cinema-m3u.mjs && node --check scripts/refresh-cinema-live-channels.mjs
       - name: Build and verify M3U source index
         run: node scripts/refresh-cinema-m3u.mjs
       - name: Build live movie and series channel index
