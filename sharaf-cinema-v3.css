@@ -95,3 +95,21 @@
  #cinema .shc-source-item{align-items:flex-start;flex-direction:column}
  #cinema .shc-card-title{font-size:13px}
 }
+
+
+/* Mobile playback controls inspired by receiver-style video players */
+#cinema .shc-extra-controls{margin:12px 0;padding:11px 12px;border:1px solid #344b65;border-radius:14px;background:#0d1726}
+#cinema .shc-extra-controls>summary{cursor:pointer;color:#80dff4;font-weight:800;padding:5px 2px}
+#cinema .shc-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px;align-items:center}
+#cinema .shc-control-grid select,#cinema .shc-control-grid button{min-width:0;width:100%;box-sizing:border-box;background:#14243a;border:1px solid #375674;color:#f3f6fc;border-radius:10px;padding:10px;font:inherit}
+#cinema .shc-control-label{display:flex;flex-direction:column;gap:6px;min-width:0;color:#c5d3e2;font-size:12px}
+#cinema .shc-control-label input[type=range]{width:100%;accent-color:#55cbed}
+#cinema .shc-extra-controls button{cursor:pointer}
+@media(max-width:440px){#cinema .shc-control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#cinema .shc-control-grid button,#cinema .shc-control-grid select{font-size:12px;padding:9px 6px}}
+
+
+/* Never show an empty poster panel while remote artwork is loading */
+#cinema .shc-poster-frame{display:block;position:relative;width:100%;min-width:0;aspect-ratio:2/3;min-height:150px;overflow:hidden;background:#182438}
+#cinema .shc-poster-frame .shc-poster-placeholder{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;padding:14px;text-align:center;direction:rtl;line-height:1.65;color:#dbe7f2;background:linear-gradient(145deg,#21374e,#101a2a);font-size:12px;font-weight:800}
+#cinema .shc-poster-frame .shc-poster{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;background:transparent}
+#cinema .shc-poster-frame .shc-poster-placeholder[hidden]{display:none!important}
