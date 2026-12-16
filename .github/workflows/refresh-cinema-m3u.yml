@@ -13,7 +13,7 @@ permissions:
   contents: write
   pull-requests: write
 concurrency:
-  group: cinema-m3u-refresh
+  group: cinema-m3u-refresh-fast-v2
   cancel-in-progress: false
 jobs:
   refresh:
