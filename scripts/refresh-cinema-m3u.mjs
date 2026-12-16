@@ -41,11 +41,12 @@ const releaseYear=x=>{const y=Number(x.year||String(x.title||'').match(/\b(18|19
 const groups=new Map();for(const x of listed){const key=x.type+':'+norm(x.title)+':'+releaseYear(x);if(!norm(x.title))continue;let g=groups.get(key);if(!g){g={id:'m3u:'+key,title:x.title,group:x.group,poster:x.poster,type:x.type,year:x.year||'',imdb_id:x.imdb_id||'',tmdb_id:x.tmdb_id||'',description:x.description||'',country:x.country||'',language:x.language||'',variants:[],sources:[],genres:[],verifiedAt:new Date().toISOString()};groups.set(key,g)}if(!g.poster&&x.poster)g.poster=x.poster;if(!g.year&&x.year)g.year=x.year;if(!g.imdb_id&&x.imdb_id)g.imdb_id=x.imdb_id;if(!g.tmdb_id&&x.tmdb_id)g.tmdb_id=x.tmdb_id;if(!g.description&&x.description)g.description=x.description;if(!g.country&&x.country)g.country=x.country;if(!g.language&&x.language)g.language=x.language;for(const genre of (x.genres||[]))if(!g.genres.includes(genre))g.genres.push(genre);if(!g.variants.some(v=>v.url===x.url))g.variants.push({url:x.url,label:x.sourceName+' · '+new URL(x.url).pathname.split('.').pop().toUpperCase(),sourceId:x.sourceId,sourceName:x.sourceName,evidence:x.evidence,verification:x.verification,sampleVerified:!!x.sampleVerified});if(!g.sources.includes(x.sourceName))g.sources.push(x.sourceName)}// Retain the previously published M3U library so a feed outage cannot empty Cinema.
 let previousItems=[];
 try{const previous=JSON.parse(await readFile('cinema/m3u-catalog.json','utf8'));previousItems=Array.isArray(previous.items)?previous.items:[]}catch{}
-for(const old of previousItems){
+for(const [previousIndex,old] of previousItems.entries()){
  const titleKey=norm(old.title);if(!titleKey||!old.type||!Array.isArray(old.variants))continue;
  const key=old.type+':'+titleKey+':'+releaseYear(old);
  let g=groups.get(key);
  if(!g){g={...old,id:old.id||'m3u:'+key,variants:[],sources:Array.isArray(old.sources)?old.sources.slice():[],genres:Array.isArray(old.genres)?old.genres.slice():[],verifiedAt:old.verifiedAt||new Date().toISOString()};groups.set(key,g)}
+ if(g.previousIndex===undefined)g.previousIndex=previousIndex;
  if(!g.poster&&old.poster)g.poster=old.poster;
  if(!g.year&&old.year)g.year=old.year;
  if(!g.imdb_id&&old.imdb_id)g.imdb_id=old.imdb_id;
@@ -63,7 +64,7 @@ for(const old of previousItems){
 const knownVariant=v=>!!(v.sampleVerified||v.retainedFromPrevious||/HTTP range or static manifest/.test(v.verification||''));
 for(const g of groups.values())g.variants.sort((a,b)=>Number(knownVariant(b))-Number(knownVariant(a)));
 const items=[...groups.values()].map(g=>({...g,sourceCount:(g.sources||[]).length,variantCount:g.variants.length}));
-items.sort((a,b)=>Number(b.variants.some(knownVariant))-Number(a.variants.some(knownVariant))||String(a.title).localeCompare(String(b.title)));
+items.sort((a,b)=>(a.previousIndex??Number.MAX_SAFE_INTEGER)-(b.previousIndex??Number.MAX_SAFE_INTEGER)||Number(b.variants.some(knownVariant))-Number(a.variants.some(knownVariant))||String(a.title).localeCompare(String(b.title)));
 if(!passed.length)throw Error('No M3U variants passed the per-feed sample check; previous catalogue preserved. '+JSON.stringify(reports));
 const catalogueVariants=items.reduce((n,item)=>n+item.variants.length,0);
 const verifiedVariants=items.reduce((n,item)=>n+item.variants.filter(knownVariant).length,0);
