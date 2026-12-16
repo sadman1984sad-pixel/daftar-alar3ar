@@ -8,7 +8,7 @@ const root = path.resolve(process.cwd());
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'cinema', 'm3u-catalog.json'), 'utf8'));
 const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v3.js'), 'utf8');
 if (!cinemaSource.includes('timer=null,finalFallback=false') ||
-    !cinemaSource.includes('if(finalFallback)return;if(img.naturalWidth>=80&&img.naturalHeight>=100)') ||
+    !cinemaSource.includes('if(finalFallback)return;if(suitablePoster(img))') ||
     !cinemaSource.includes('img.onerror=()=>{if(!finalFallback)tryCandidate()}')) {
   throw new Error('Cinema poster fallback is not protected from late image-load events.');
 }
@@ -190,7 +190,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
           const fallbackVisible = placeholder && !placeholder.hidden && placeholder.getBoundingClientRect().width > 0 && placeholder.getBoundingClientRect().height > 0;
           return !usable && !fallbackVisible;
         }).length,
-        sample: imgs.slice(0, 8).map(img => ({ title: img.alt, loaded: img.complete && img.naturalWidth >= 80 && img.naturalHeight >= 100, width: img.naturalWidth, height: img.naturalHeight }))
+        sample: imgs.slice(0, 8).map(img => ({ title: img.alt, loaded: img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 150 && img.naturalHeight/img.naturalWidth >= 1.05 && img.naturalHeight/img.naturalWidth <= 2.2, width: img.naturalWidth, height: img.naturalHeight }))
       };
     });
     console.log('SHARAF_CINEMA_POSTER_SUMMARY', JSON.stringify(posterSummary));
