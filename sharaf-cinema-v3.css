@@ -59,3 +59,12 @@
 #cinema .shc-source-item .shc-btn{flex:none;padding:8px 12px;font-size:12px}
 #cinema .shc-spotlight .shc-detail{margin-top:0}
 @media(max-width:440px){#cinema .shc-source-item{align-items:flex-start;flex-direction:column}}
+
+#cinema .shc-library-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#cinema .shc-library-filters select{min-width:0;width:100%;background:#111a29;border:1px solid #36516c;border-radius:12px;color:#f4f6fb;padding:12px;font:inherit}
+#cinema .shc-year-groups{display:flex;gap:8px;overflow-x:auto;padding:3px 0 13px;scrollbar-width:thin}
+#cinema .shc-year-groups button{white-space:nowrap;border:1px solid #38516b;background:#122034;color:#dce6f3;border-radius:22px;padding:9px 13px;font:inherit}
+#cinema .shc-year-groups button.active{background:#e7c47b;color:#111827;border-color:#e7c47b;font-weight:800}
+#cinema .shc-card-status{display:block;padding:0 9px 10px;color:#69d9f4;font-size:10px;font-weight:700}
+#cinema .shc-library-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 28px}
+#cinema .shc-library-pager .shc-status{margin:0;padding:8px 10px;text-align:center}
