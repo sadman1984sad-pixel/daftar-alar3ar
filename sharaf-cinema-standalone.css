@@ -18,3 +18,5 @@
 #sc-video,#sc-embed{display:block;width:100%;max-height:72vh;aspect-ratio:16/9;margin-top:18px;background:#000;border:1px solid var(--line);border-radius:12px}
 #sc-video[hidden],#sc-embed[hidden]{display:none}
 .sc-source-info{margin-top:10px;color:var(--muted);font-size:11px}
+
+.sc-categories select{background:#172235;color:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;max-width:180px}.sc-credit{color:#c7d0df;font-size:12px;line-height:1.8}.sc-info-flag{color:var(--gold)!important}.sc-card:focus-visible,.sc-categories button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
