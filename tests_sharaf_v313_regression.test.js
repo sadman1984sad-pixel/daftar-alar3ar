@@ -7,7 +7,7 @@ const sw=fs.readFileSync('service-worker.js','utf8');
 if(!/function play\(x(?:,preferredIndex=0)?\)/.test(js)) throw Error('Cinema v3 play signature is missing');
 for(const token of ['sharafCinemaV4','v3-cinemeta.strem.io','function validMeta(x)','function renderDetails(x)','renderGenreButtons','shcGenreBar','Hls','shaka','mpegts','archiveVariants','SHARAF CINEMA']) if(!js.includes(token)) throw Error('Cinema v3 missing '+token);
 for(const token of ['.shc-hero','.shc-detail','.shc-player','.shc-card']) if(!css.includes(token)) throw Error('Cinema v3 stylesheet missing '+token);
-if(!html.includes('sharaf-cinema-v3.js?v=5')||!html.includes('sharaf-cinema-v3.css?v=3')) throw Error('Cinema v3 assets are not mounted');
+if(!html.includes('sharaf-cinema-v3.js?v=6')||!html.includes('sharaf-cinema-v3.css?v=3')) throw Error('Cinema v3 assets are not mounted');
 if(!sw.includes('sharaf-platform-v440-cinema-rebuild')||!sw.includes('sharaf-platform-v442-cinema-h264-browser-verified')) throw Error('Cinema v3 cache key is missing');
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
