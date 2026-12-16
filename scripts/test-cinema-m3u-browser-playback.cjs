@@ -163,6 +163,35 @@ async function playThroughSharafPlayer(page, movie, variant) {
     });
     console.log('SHARAF_CINEMA_POSTER_SUMMARY', JSON.stringify(posterSummary));
     if (posterSummary.loaded < 1) throw new Error('No poster image loaded in the actual Sharaf Cinema interface.');
+    const posterTargetResults = [];
+    for (const movie of targets.slice(0, 3)) {
+      const search = page.locator('#cinema input[type="search"]');
+      await search.fill(movie.title);
+      await page.locator('#cinema .shc-search').evaluate(form => form.requestSubmit());
+      await page.waitForFunction(title =>
+        [...document.querySelectorAll('#cinema .shc-card')].some(card => card.getAttribute('aria-label') === 'تفاصيل ' + title),
+        movie.title,
+        { timeout: 12000 }
+      );
+      await page.waitForTimeout(10000);
+      const result = await page.evaluate(title => {
+        const card = [...document.querySelectorAll('#cinema .shc-card')].find(node => node.getAttribute('aria-label') === 'تفاصيل ' + title);
+        const image = card?.querySelector('img.shc-poster');
+        return {
+          title,
+          loaded: !!image && image.complete && image.naturalWidth > 0,
+          width: image?.naturalWidth || 0,
+          fallback: !!card?.querySelector('.shc-poster-fallback'),
+          imageUrl: image?.currentSrc || ''
+        };
+      }, movie.title);
+      posterTargetResults.push(result);
+    }
+    console.log('SHARAF_CINEMA_TARGET_POSTERS', JSON.stringify(posterTargetResults));
+    const targetPosterCount = posterTargetResults.filter(item => item.loaded).length;
+    if (posterTargetResults.length && targetPosterCount < Math.min(2, posterTargetResults.length)) {
+      throw new Error('Fewer than two of the screenshot-reference M3U movie posters loaded in the actual Cinema cards.');
+    }
 
     for (const movie of candidates) {
       const variants = movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && isMp4(v.url) && v.evidence).slice(0, 2);
@@ -188,6 +217,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
       failedAttempts: failed.length,
       samples: passed,
       posters: posterSummary,
+      targetedPosters: posterTargetResults,
       pageErrors
     };
     console.log('SHARAF_APP_M3U_PLAYBACK_SUMMARY', JSON.stringify(summary));
