@@ -295,19 +295,22 @@ async function playThroughSharafPlayer(page, movie, variant) {
       const tabs = document.querySelector('#cinema .shc-tabs')?.getBoundingClientRect();
       const genres = document.querySelector('#cinema .shc-genrebar')?.getBoundingClientRect();
       const actions = document.querySelector('#cinema .shc-actions')?.getBoundingClientRect();
-      const player = document.querySelector('#cinema .shc-player')?.getBoundingClientRect();
+      const spotlight = document.querySelector('#cinema .shc-spotlight');
+      const player = document.querySelector('#cinema .shc-player');
+      const playerFollowsDetail = !!(spotlight && player &&
+        (spotlight.compareDocumentPosition(player) & Node.DOCUMENT_POSITION_FOLLOWING));
       return {
         detail: detail ? {top:detail.top,bottom:detail.bottom,left:detail.left,right:detail.right} : null,
         tabs: tabs ? {top:tabs.top,bottom:tabs.bottom} : null,
         genres: genres ? {top:genres.top,bottom:genres.bottom} : null,
         actions: actions ? {top:actions.top,bottom:actions.bottom} : null,
-        player: player ? {top:player.top,bottom:player.bottom} : null
+        playerFollowsDetail
       };
     });
     if (!detailLayout.detail || !detailLayout.tabs || detailLayout.tabs.bottom > detailLayout.detail.top + 2) throw new Error('Cinema navigation overlaps detail content: ' + JSON.stringify(detailLayout));
     if (detailLayout.genres && detailLayout.genres.bottom > detailLayout.detail.top + 2) throw new Error('Cinema genres overlap detail content: ' + JSON.stringify(detailLayout));
     if (detailLayout.actions && (detailLayout.actions.top < detailLayout.detail.top || detailLayout.actions.bottom > detailLayout.detail.bottom + 2)) throw new Error('Cinema favorite/action buttons escape the detail card: ' + JSON.stringify(detailLayout));
-    if (detailLayout.player && detailLayout.player.top < detailLayout.detail.bottom - 2) throw new Error('Cinema player overlaps the film details: ' + JSON.stringify(detailLayout));
+    if (!detailLayout.playerFollowsDetail) throw new Error('Cinema player must follow the details section in normal document flow: ' + JSON.stringify(detailLayout));
     if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
   } finally {
     await browser.close();
