@@ -1,73 +1,203 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const http = require('node:http');
 const { chromium } = require('playwright');
-const catalog = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'cinema', 'm3u-catalog.json'), 'utf8'));
-const movies = (catalog.items || []).filter(movie => movie.type === 'movie' && Array.isArray(movie.variants) && movie.variants.length);
-const candidates = movies.map(movie => ({
-  title: movie.title,
-  variants: movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && /\.mp4(?:$|[?#])/i.test(v.url || '') && v.evidence)
-})).filter(movie => movie.variants.length).slice(0, 24);
-if (candidates.length < 3) throw new Error('Fewer than three real M3U MP4 movie candidates exist.');
+
+const root = path.resolve(process.cwd());
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'cinema', 'm3u-catalog.json'), 'utf8'));
+const movies = (catalog.items || []).filter(item => item.type === 'movie' && Array.isArray(item.variants));
+const isMp4 = value => /\\.mp4(?:$|[?#])/i.test(value || '');
+const targets = movies.filter(item => /the dead creeper|infection.*2004|film grozy dla dzieci/i.test(item.title));
+const seen = new Set(targets.map(item => item.id || item.title));
+const candidates = [
+  ...targets,
+  ...movies.filter(item => !seen.has(item.id || item.title) && item.variants.some(v => isMp4(v.url)))
+].slice(0, 36);
+if (candidates.length < 3) throw new Error('Fewer than three distinct M3U movie candidates are available.');
+
+const mime = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml'
+};
+const testHtml = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/sharaf-cinema-v3.css?v=7"></head>
+<body><section id="cinema" aria-label="سينما شرف"></section>
+<script src="/sharaf-cinema-v3.js?v=10"></script></body></html>`;
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    let pathname;
+    try { pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); }
+    catch { res.writeHead(400).end('Bad URL'); return; }
+    if (pathname === '/cinema-test.html' || pathname === '/') {
+      res.writeHead(200, { 'content-type': mime['.html'], 'cache-control': 'no-store' });
+      res.end(testHtml);
+      return;
+    }
+    const target = path.resolve(root, '.' + pathname);
+    if (!target.startsWith(root + path.sep)) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    fs.readFile(target, (error, body) => {
+      if (error) { res.writeHead(404).end('Not found'); return; }
+      res.writeHead(200, {
+        'content-type': mime[path.extname(target).toLowerCase()] || 'application/octet-stream',
+        'cache-control': 'no-store',
+        'access-control-allow-origin': '*'
+      });
+      res.end(body);
+    });
+  });
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+async function playThroughSharafPlayer(page, movie, variant) {
+  const payload = {
+    id: movie.id || movie.title,
+    title: movie.title,
+    url: variant.url,
+    source: variant.sourceName || variant.label || 'M3U'
+  };
+  return page.evaluate(async data => {
+    const video = document.querySelector('#shcPlayer video');
+    if (!video || typeof window.SharafCinemaPlayM3U !== 'function') {
+      return { ok: false, reason: 'Sharaf player bridge is not mounted' };
+    }
+    video.muted = true;
+    return new Promise(resolve => {
+      let complete = false;
+      let progressTimer = null;
+      const finish = result => {
+        if (complete) return;
+        complete = true;
+        clearTimeout(timeout);
+        if (progressTimer) clearInterval(progressTimer);
+        video.removeEventListener('error', onError);
+        video.removeEventListener('playing', onPlaying);
+        resolve({
+          ...result,
+          currentTime: video.currentTime,
+          readyState: video.readyState,
+          networkState: video.networkState,
+          errorCode: video.error?.code || null,
+          status: document.querySelector('#shcPlayerStatus')?.textContent || ''
+        });
+      };
+      const timeout = setTimeout(() => finish({ ok: false, reason: 'timeout waiting for real app player playback' }), 18500);
+      const onError = () => finish({ ok: false, reason: 'media error' });
+      const onPlaying = () => {
+        const started = performance.now();
+        const initial = video.currentTime;
+        progressTimer = setInterval(() => {
+          if (video.currentTime >= initial + 0.5) finish({ ok: true, duration: video.duration });
+          else if (performance.now() - started > 9000) finish({ ok: false, reason: 'video started but time did not advance' });
+        }, 200);
+      };
+      video.addEventListener('error', onError, { once: true });
+      video.addEventListener('playing', onPlaying, { once: true });
+      window.SharafCinemaPlayM3U(data);
+    });
+  }, payload);
+}
+
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const server = await startServer();
+  const address = server.address();
+  const origin = `http://127.0.0.1:${address.port}`;
+  const browser = await chromium.launch({
+    channel: 'chrome',
+    headless: true,
+    args: ['--autoplay-policy=no-user-gesture-required']
+  });
   const passed = [];
   const failed = [];
+  const targetedResults = [];
+  let posterSummary = null;
+  const pageErrors = [];
   try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    page.on('pageerror', error => pageErrors.push(error.message));
+    await page.goto(origin + '/cinema-test.html', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => {
+      const text = document.querySelector('#shcStatus')?.textContent || '';
+      return text.includes('تم تحميل مكتبة M3U فقط') || text.includes('تعذر تحميل فهرس M3U');
+    }, { timeout: 30000 });
+    const loadStatus = await page.locator('#shcStatus').textContent();
+    if (!loadStatus.includes('تم تحميل مكتبة M3U فقط')) throw new Error('Actual Sharaf Cinema UI could not load its M3U catalogue: ' + loadStatus);
+    await page.waitForFunction(() => document.querySelectorAll('#cinema .shc-card').length > 0, { timeout: 15000 });
+
+    const controls = await page.evaluate(() => ({
+      quality: !!document.querySelector('#shcQuality'),
+      subtitles: !!document.querySelector('#shcSubtitle'),
+      speed: !!document.querySelector('#shcPlaybackRate'),
+      volume: !!document.querySelector('#shcVolume'),
+      brightness: !!document.querySelector('#shcBrightness'),
+      floatingWindow: !!document.querySelector('#cinema .shc-extra-controls')
+    }));
+    if (Object.values(controls).some(value => !value)) throw new Error('One or more expected Cinema player controls are missing.');
+
+    await page.waitForTimeout(18000);
+    posterSummary = await page.evaluate(() => {
+      const imgs = [...document.querySelectorAll('#cinema img.shc-poster')];
+      return {
+        requested: imgs.length,
+        loaded: imgs.filter(img => img.complete && img.naturalWidth > 0).length,
+        unresolved: imgs.filter(img => !img.complete || img.naturalWidth === 0).length,
+        titleFallbacks: document.querySelectorAll('#cinema .shc-poster-fallback').length,
+        sample: imgs.slice(0, 8).map(img => ({ title: img.alt, loaded: img.complete && img.naturalWidth > 0, width: img.naturalWidth }))
+      };
+    });
+    console.log('SHARAF_CINEMA_POSTER_SUMMARY', JSON.stringify(posterSummary));
+    if (posterSummary.loaded < 1) throw new Error('No poster image loaded in the actual Sharaf Cinema interface.');
+
     for (const movie of candidates) {
-      for (const variant of movie.variants.slice(0, 3)) {
-        const page = await browser.newPage();
-        try {
-          await page.setContent('<!doctype html><meta charset="utf-8"><video id="v" muted playsinline preload="auto" controls></video>');
-          const result = await page.evaluate(async url => {
-            const video = document.getElementById('v');
-            return await new Promise(resolve => {
-              let finished = false;
-              const end = value => { if (finished) return; finished = true; clearTimeout(timer); resolve(value); };
-              const timer = setTimeout(() => end({
-                ok: false, reason: 'timeout', readyState: video.readyState,
-                networkState: video.networkState, duration: video.duration,
-                currentTime: video.currentTime, errorCode: video.error?.code || null
-              }), 14000);
-              video.addEventListener('error', () => end({
-                ok: false, reason: video.error?.message || 'media error',
-                errorCode: video.error?.code || null, readyState: video.readyState,
-                networkState: video.networkState
-              }), { once: true });
-              video.addEventListener('playing', () => {
-                const started = performance.now();
-                const tick = () => {
-                  if (video.currentTime >= 0.5) end({ ok: true, duration: video.duration, currentTime: video.currentTime });
-                  else if (performance.now() - started > 9000) end({ ok: false, reason: 'time did not advance', currentTime: video.currentTime });
-                  else setTimeout(tick, 200);
-                };
-                tick();
-              }, { once: true });
-              video.src = url;
-              video.load();
-              video.play().catch(error => end({ ok: false, reason: error.name + ': ' + error.message }));
-            });
-          }, variant.url);
-          if (result.ok) {
-            passed.push({ title: movie.title, source: variant.sourceName, duration: result.duration, currentTime: result.currentTime });
-            console.log('M3U MOVIE PLAYBACK OK:', movie.title, JSON.stringify(result));
-            break;
-          }
-          failed.push({ title: movie.title, source: variant.sourceName, ...result });
-          console.log('M3U MOVIE PLAYBACK FAILED:', movie.title, JSON.stringify(result));
-        } catch (error) {
-          failed.push({ title: movie.title, source: variant.sourceName, reason: error.message });
-          console.log('M3U MOVIE PLAYBACK EXCEPTION:', movie.title, error.message);
-        } finally {
-          await page.close().catch(() => {});
+      const variants = movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && isMp4(v.url) && v.evidence).slice(0, 2);
+      for (const variant of variants) {
+        const result = await playThroughSharafPlayer(page, movie, variant);
+        const row = { title: movie.title, source: variant.sourceName || variant.label, ...result };
+        if (targets.includes(movie)) targetedResults.push(row);
+        if (result.ok) {
+          if (!passed.some(item => item.title === movie.title)) passed.push(row);
+          console.log('SHARAF APP PLAYER PLAYBACK OK:', movie.title, JSON.stringify(result));
+          break;
         }
+        failed.push(row);
+        console.log('SHARAF APP PLAYER PLAYBACK FAILED:', movie.title, JSON.stringify(result));
       }
       if (passed.length >= 3) break;
     }
+    const summary = {
+      catalogueMovies: movies.length,
+      targetedMovies: targetedResults,
+      testedVariants: passed.length + failed.length,
+      playableMovies: passed.length,
+      failedAttempts: failed.length,
+      samples: passed,
+      posters: posterSummary,
+      pageErrors
+    };
+    console.log('SHARAF_APP_M3U_PLAYBACK_SUMMARY', JSON.stringify(summary));
+    if (pageErrors.length) throw new Error('Sharaf Cinema raised browser errors: ' + pageErrors.join(' | '));
+    if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
   } finally {
     await browser.close();
+    await new Promise(resolve => server.close(resolve));
   }
-  const summary = { catalogueMovies: movies.length, testedVariants: passed.length + failed.length, playableMovies: passed.length, failedAttempts: failed.length, samples: passed };
-  console.log('M3U_CHROME_PLAYBACK_SUMMARY', JSON.stringify(summary));
-  if (passed.length < 3) throw new Error('M3U playback gate failed: fewer than three actual M3U movies played and advanced in Chrome.');
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => {
+  console.error('SHARAF CINEMA APP PLAYBACK GATE FAILED:', error);
+  process.exitCode = 1;
+});
