@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const ROOT=document.getElementById('cinema');if(!ROOT||ROOT.dataset.sharafCinemaV3==='1')return;ROOT.dataset.sharafCinemaV3='1';
-const API='https://v3-cinemeta.strem.io',CATALOG='./cinema/catalog.json?v=2',STORE='sharafCinemaV4';
+const API='https://v3-cinemeta.strem.io',STORE='sharafCinemaV4';
 const $=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const state={all:[],free:[],view:'home',selected:null,tab:'home',genre:'الكل',year:'all',availability:'all',page:1,favorites:read('favorites',[]),progress:(()=>{const p=read('progress',[]);return Array.isArray(p)?p:Object.values(p||{})})()};
 function read(k,d){try{return JSON.parse(localStorage.getItem(STORE+':'+k)||'null')??d}catch{return d}}
