@@ -20,4 +20,92 @@
 .sc-source-info{margin-top:10px;color:var(--muted);font-size:11px}
 
 .sc-categories select{background:#172235;color:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;max-width:180px}.sc-credit{color:#c7d0df;font-size:12px;line-height:1.8}.sc-info-flag{color:var(--gold)!important}.sc-card:focus-visible,.sc-categories button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-\n/* Mobile preview corrections */\nhtml,body,#sharaf-cinema-standalone{max-width:100%;overflow-x:hidden}.sc-player{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0}.sc-player-heading{width:100%;min-width:0}.sc-player-heading>div:last-child{min-width:0}.sc-player #sc-video,.sc-player #sc-embed{width:100%;max-width:100%;min-width:0;flex:none;aspect-ratio:16/9;max-height:70vh}.sc-detail,.sc-detail-head,.sc-detail-copy{min-width:0;max-width:100%}.sc-detail-head{grid-template-columns:minmax(95px,150px) minmax(0,1fr)}.sc-detail-copy h3,.sc-detail-description,.sc-credit,.sc-rights-note{overflow-wrap:anywhere}.sc-m3u-panel{margin:28px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#101827}.sc-m3u-panel h2{font-size:20px;margin:7px 0}.sc-m3u-panel p{color:var(--muted);line-height:1.8;font-size:13px}.sc-m3u-panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none}.sc-m3u-panel li{min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px}.sc-m3u-panel a{display:block;color:var(--gold);overflow-wrap:anywhere}.sc-m3u-panel small{display:block;color:var(--muted);margin-top:5px;line-height:1.6}@media(max-width:520px){.sc-m3u-panel ul{grid-template-columns:1fr}.sc-player{padding:14px}.sc-detail-head{grid-template-columns:95px minmax(0,1fr)}}\n
+
+/* Mobile preview corrections */
+html,body,#sharaf-cinema-standalone{max-width:100%;overflow-x:hidden}.sc-player{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0}.sc-player-heading{width:100%;min-width:0}.sc-player-heading>div:last-child{min-width:0}.sc-player #sc-video,.sc-player #sc-embed{width:100%;max-width:100%;min-width:0;flex:none;aspect-ratio:16/9;max-height:70vh}.sc-detail,.sc-detail-head,.sc-detail-copy{min-width:0;max-width:100%}.sc-detail-head{grid-template-columns:minmax(95px,150px) minmax(0,1fr)}.sc-detail-copy h3,.sc-detail-description,.sc-credit,.sc-rights-note{overflow-wrap:anywhere}.sc-m3u-panel{margin:28px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#101827}.sc-m3u-panel h2{font-size:20px;margin:7px 0}.sc-m3u-panel p{color:var(--muted);line-height:1.8;font-size:13px}.sc-m3u-panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none}.sc-m3u-panel li{min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px}.sc-m3u-panel a{display:block;color:var(--gold);overflow-wrap:anywhere}.sc-m3u-panel small{display:block;color:var(--muted);margin-top:5px;line-height:1.6}@media(max-width:520px){.sc-m3u-panel ul{grid-template-columns:1fr}.sc-player{padding:14px}.sc-detail-head{grid-template-columns:95px minmax(0,1fr)}}
+
+
+/* Stable mobile layout: player is always stacked, never floated beside its label */
+#sharaf-cinema-standalone,
+#sharaf-cinema-standalone main,
+.sc-player,
+.sc-detail,
+.sc-detail-head,
+.sc-detail-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+.sc-player {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  margin: 28px 0;
+  padding: 16px;
+}
+.sc-player-heading {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+}
+.sc-player-heading > div:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sc-player-heading p,
+.sc-detail-description,
+.sc-detail-copy,
+.sc-credit,
+.sc-rights-note {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#sc-video,
+#sc-embed {
+  display: block;
+  position: relative;
+  float: none;
+  clear: both;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+  margin: 0;
+  flex: 0 0 auto;
+  background: #000;
+  border-radius: 12px;
+}
+#sc-video[hidden],
+#sc-embed[hidden] { display: none; }
+.sc-detail-head {
+  grid-template-columns: minmax(95px, 150px) minmax(0, 1fr);
+}
+.sc-detail-poster { min-width: 0; }
+.sc-grid { min-width: 0; }
+.sc-card { min-width: 0; overflow: hidden; }
+.sc-poster { display: block; width: 100%; }
+.sc-m3u-panel { min-width: 0; overflow: hidden; }
+.sc-m3u-panel ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.sc-m3u-panel li { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  #sharaf-cinema-standalone { padding-inline: 12px; }
+  .sc-player { padding: 13px; }
+  .sc-player-heading { align-items: flex-start; }
+  .sc-player-heading > div:last-child { width: auto; }
+  #sc-video, #sc-embed { width: 100%; max-height: 58vh; }
+  .sc-detail-head { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+  .sc-m3u-panel ul { grid-template-columns: 1fr; }
+  .sc-categories { flex-wrap: wrap; }
+  .sc-categories button, .sc-categories select { flex: 0 0 auto; }
+}
