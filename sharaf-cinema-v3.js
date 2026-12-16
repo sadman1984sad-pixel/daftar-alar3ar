@@ -21,10 +21,24 @@ function imageCandidates(x){
  return list;
 }
 function bindPoster(img,x){
- const candidates=imageCandidates(x);let index=0;
+ const candidates=imageCandidates(x);let index=0,metaLookupTried=false;
  img.alt=name(x);img.loading='lazy';img.decoding='async';img.referrerPolicy='strict-origin-when-cross-origin';
- if(!candidates.length){img.replaceWith(fallbackNode(name(x)));return}
- img.onerror=()=>{index++;if(index<candidates.length){img.src=candidates[index];return}if(img.isConnected)img.replaceWith(fallbackNode(name(x)))};
+ const fallback=()=>{if(img.isConnected)img.replaceWith(fallbackNode(name(x)))};
+ const tryMetadataArtwork=()=>{
+  if(metaLookupTried||!(x?.title||x?.name))return fallback();
+  metaLookupTried=true;
+  findCinemetaMetadata(x).then(meta=>{
+   const poster=safeUrl(meta?.poster),background=safeUrl(meta?.background);
+   const next=[poster,background].find(value=>value&&!candidates.includes(value));
+   if(next&&img.isConnected){candidates.push(next);img.src=next}else fallback();
+  }).catch(fallback);
+ };
+ if(!candidates.length){tryMetadataArtwork();return}
+ img.onerror=()=>{
+  index++;
+  if(index<candidates.length){img.src=candidates[index];return}
+  tryMetadataArtwork();
+ };
  img.src=candidates[0];
 }
 function decodeTranslation(value){return String(value||'').replace(/&#39;|&#x27;/gi,"'").replace(/&quot;/gi,'"').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>')}
