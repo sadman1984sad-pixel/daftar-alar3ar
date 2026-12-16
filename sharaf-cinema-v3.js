@@ -12,7 +12,7 @@ function fallbackNode(title){const replacement=$('div','shc-poster shc-poster-fa
 const translationPending=new Map();
 function imageCandidates(x){
  const list=[];const add=value=>{const u=safeUrl(value);if(u&&!list.includes(u))list.push(u)};
- const archiveId=value=>{try{const u=new URL(String(value||''));if(!/(^|\.)archive\.org$/i.test(u.hostname))return '';const parts=u.pathname.split('/').filter(Boolean);if(parts[0]==='download'&&parts[1])return parts[1];if(parts[0]==='services'&&parts[1]==='img'&&parts[2])return parts[2];if(parts[0]==='details'&&parts[1])return parts[1];return ''}catch{return ''}};if(!/(^|\\.)archive\\.org$/i.test(u.hostname))return '';const parts=u.pathname.split('/').filter(Boolean);if(parts[0]==='download'&&parts[1])return parts[1];if(parts[0]==='services'&&parts[1]==='img'&&parts[2])return parts[2];if(parts[0]==='details'&&parts[1])return parts[1];return ''}catch{return ''}};
+ const archiveId=value=>{try{const u=new URL(String(value||''));if(!/(^|\.)archive\.org$/i.test(u.hostname))return '';const parts=u.pathname.split('/').filter(Boolean);if(parts[0]==='download'&&parts[1])return parts[1];if(parts[0]==='services'&&parts[1]==='img'&&parts[2])return parts[2];if(parts[0]==='details'&&parts[1])return parts[1];return ''}catch{return ''}};
  // Prefer a poster explicitly supplied by the playlist; Archive thumbnails are often landscape previews.
  add(x?.poster);add(x?.posterFallback);
  const posterId=archiveId(x?.poster)||archiveId(x?.posterFallback)||archiveId(x?.background);
