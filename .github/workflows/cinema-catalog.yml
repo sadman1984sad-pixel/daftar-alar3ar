@@ -20,14 +20,14 @@ jobs:
         run: |
           node scripts/build-cinema-catalog.mjs
           node scripts/test-cinema-catalog.mjs
-      - name: Publish refreshed catalogue
+      - name: Stage and publish refreshed catalogue
         run: |
-          if git diff --quiet -- cinema/catalog.json; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f cinema/catalog.json
+          if git diff --cached --quiet -- cinema/catalog.json; then
             echo "Catalogue unchanged"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cinema/catalog.json
           git commit -m "chore(cinema): refresh verified playable catalogue"
           git push
