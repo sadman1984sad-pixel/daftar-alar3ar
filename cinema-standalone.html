@@ -14,7 +14,7 @@
 <section class="sc-toolbar" id="library"><div><span class="sc-eyebrow">المكتبة السينمائية</span><h2>ماذا تشاهد اليوم؟</h2></div><form id="sc-search"><input id="sc-query" type="search" placeholder="ابحث عن فيلم أو مسلسل…" aria-label="ابحث عن فيلم أو مسلسل"><button>بحث</button></form></section>
 <nav class="sc-categories" aria-label="تصنيفات المكتبة"><button class="active" data-kind="movie">أفلام</button><button data-kind="series">مسلسلات</button><button data-kind="all">الكل</button><button data-kind="favorites">المفضلة</button><select id="sc-genre" aria-label="تصفية حسب النوع"><option value="">كل الأنواع</option></select></nav>
 <div id="sc-status" class="sc-status" role="status">جارٍ تحميل فهرس الأفلام…</div>
-<section id="sc-grid" class="sc-grid" aria-live="polite"></section>
+<section class="sc-m3u-panel" aria-labelledby="sc-m3u-title"><div><span class="sc-eyebrow">مصادر القوائم</span><h2 id="sc-m3u-title">مصادر M3U وتحديث المكتبة</h2><p id="sc-m3u-status">جارٍ تحميل حالة المصادر…</p></div><ul id="sc-m3u-list"></ul></section><section id="sc-grid" class="sc-grid" aria-live="polite"></section>
 <section id="sc-detail" class="sc-detail" hidden></section>
 <section class="sc-player" id="sc-player"><div class="sc-player-heading"><div class="sc-player-icon">▶</div><div><b>مشغّل سينما شرف</b><p id="sc-player-status">اختر عملاً اجتاز التحقق من الترخيص والتشغيل لبدء المشاهدة.</p></div></div><video id="sc-video" controls playsinline preload="metadata" hidden></video><iframe id="sc-embed" title="مشغل المصدر الرسمي" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe><div id="sc-source-info" class="sc-source-info" hidden></div></section>
 </main>

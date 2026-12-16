@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "statusText": "هذه مصادر قوائم M3U التي يفحصها محرك الاكتشاف. الفحص والتحديث التلقائي اليومي لم يُفعّلا بعد في المعاينة المستقلة؛ حالة كل مصدر لا تُعرض كقناة أو فيلم عامل إلا بعد التحقق من الحقوق والتشغيل.",
+  "sources": [
+    {
+      "name": "OnlineM3U – Public Domain Movies",
+      "url": "https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/movies.m3u",
+      "note": "قائمة M3U عامة؛ تحتاج إلى فحص حقوق كل عنوان واختبار بثه."
+    },
+    {
+      "name": "Legal Free IPTV Playlist – Movies",
+      "url": "https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u",
+      "note": "قائمة M3U إضافية؛ لا تُعتمد عناصرها تلقائياً دون تحقق."
+    }
+  ]
+}
