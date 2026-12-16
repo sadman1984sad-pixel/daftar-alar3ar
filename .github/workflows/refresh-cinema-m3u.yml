@@ -11,6 +11,7 @@ on:
     - cron: '41 1 * * *'
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: cinema-m3u-refresh
   cancel-in-progress: false
@@ -32,14 +33,18 @@ jobs:
       - name: Validate generated catalogue
         run: |
           node -e "const p=require('./cinema/m3u-catalog.json'); if(!p.items.length || !p.counts.verifiedVariants) process.exit(1); for(const x of p.items){if(!x.variants?.length || x.variants.some(v=>!v.url.startsWith('https://') || !v.evidence)) process.exit(1)} console.log(p.counts)"
-      - name: Stage and publish refreshed catalogue
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f cinema/m3u-catalog.json cinema/live-movie-channels.json
-          if git diff --cached --quiet; then
-            echo "No catalogue changes"
-            exit 0
-          fi
-          git commit -m "chore(cinema): refresh verified M3U VOD catalogue"
-          git push
+      - name: Create catalogue update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/cinema-m3u-catalog
+          delete-branch: true
+          add-paths: |
+            cinema/m3u-catalog.json
+            cinema/live-movie-channels.json
+          commit-message: "chore(cinema): refresh verified M3U VOD catalogue"
+          title: "Refresh verified Sharaf Cinema M3U catalogues"
+          body: |
+            Automated daily refresh of the Sharaf Cinema VOD and live movie/series catalogues.
+            Generated files are validated before this pull request is opened.
+          labels: cinema,catalogue
