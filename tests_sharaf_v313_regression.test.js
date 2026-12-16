@@ -31,7 +31,7 @@ if(!js.includes("'أفلام من ملفات M3U فقط'")) throw Error('Home ca
 
 const m3uRefresh=fs.readFileSync('scripts/refresh-cinema-m3u.mjs','utf8');
 if(!m3uRefresh.includes('https://theitguyglobal.github.io/legalFreeIPTVplaylist/movies.m3u')) throw Error('Cinema VOD source must use the transferred Legal Free IPTV publisher URL');
-if(!m3uRefresh.includes('imdb_id:x.imdbId')||!m3uRefresh.includes('poster:meta.logo||')) throw Error('M3U movie artwork and IMDb metadata must be retained in the refreshed catalogue');
+if(!m3uRefresh.includes('imdb_id:meta.imdbId||')||!m3uRefresh.includes('poster:meta.logo||')) throw Error('M3U movie artwork and IMDb metadata must be retained in the refreshed catalogue');
 const m3uJs=fs.readFileSync('sharaf-cinema-m3u.js','utf8');
 if(m3uJs.includes('shcM3UPlayer')||m3uJs.includes('shcM3UVideo')||m3uJs.includes('shc-m3u-player')) throw Error('Duplicate M3U video player must not be present');
 if(!m3uJs.includes('window.SharafCinemaPlayM3U')) throw Error('M3U catalogue must delegate playback to the main Cinema player');
