@@ -35,7 +35,7 @@ jobs:
       - name: Require at least five actual playable titles
         run: node scripts/test-sharaf-cinema-playback.cjs
       - name: Publish tested catalogue to preview branch
-        if: success() && github.event_name == 'workflow_dispatch'
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
