@@ -105,6 +105,7 @@ jobs:
           if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=8') || !html.includes('sharaf-cinema-v3.css?v=5')) throw new Error('Clean Sharaf Cinema section or assets are missing');
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !/function play\(x(?:,preferredIndex=0)?\)/.test(cinema) || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
           if (!cinema.includes('function validMeta(x)') || !cinema.includes('sharafCinemaV4')) throw new Error('Sharaf Cinema v3 rebuilt experience or clean content filtering is missing');
+          if (!cinema.includes('cinema/m3u-catalog.json?release=20261216-3')) throw new Error('Cinema M3U catalogue request is not cache-busted to the current catalogue');
           if (!cinemaM3U.includes('PAGE_SIZE=10') || !cinemaM3U.includes('function renderYears()') || !cinemaM3U.includes('function rebuild()') || !cinemaM3U.includes('function play(x)') || !cinemaM3U.includes('window.SharafCinemaPlayM3U')) throw new Error('Cinema M3U pagination, year filtering, or main-player bridge is missing');
           if (!cinemaCss.includes('.shc-hero') || !cinemaCss.includes('.shc-detail') || !cinemaCss.includes('.shc-player')) throw new Error('Sharaf Cinema v3 visual system is missing');
           if (!sw.includes('sharaf-platform-v446-cinema-library-layout') || !sw.includes('sharaf-cinema-v3.js?v=8') || !sw.includes('sharaf-cinema-m3u.js?v=5')) throw new Error('Service worker cache is not aligned with paginated Cinema M3U assets');
@@ -127,7 +128,7 @@ jobs:
           const html = fs.readFileSync('index.html','utf8');
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
-          const files = new Set(['cinema/catalog.json','index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v396-AR.txt','sharaf-v396-fixes.js','sharaf-v396-fixes.css']);
+          const files = new Set(['cinema/catalog.json','cinema/m3u-catalog.json','cinema/live-movie-channels.json','index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v396-AR.txt','sharaf-v396-fixes.js','sharaf-v396-fixes.css']);
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest)(?![a-z]))[^"']*["']/g)) files.add(m[1].slice(2));
             for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest)(?![a-z]))[^"']*["']/g)) files.add(m[1]);
