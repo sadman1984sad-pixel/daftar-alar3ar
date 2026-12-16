@@ -6,9 +6,9 @@ const N='https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/mai
 const SOURCES=[
  {id:'online-movies',name:'OnlineM3U · Public domain movies',type:'movie',url:'https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/movies.m3u',evidence:'https://github.com/OnlineM3U/publicdomainm3u'},
  {id:'online-series',name:'OnlineM3U · Public domain series',type:'series',url:'https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/series.m3u',evidence:'https://github.com/OnlineM3U/publicdomainm3u'},
- {id:'legalfree-movies',name:'Legal Free IPTV · Movies',type:'movie',url:'https://theitguyglobal.github.io/legalFreeIPTVplaylist/movies.m3u',evidence:'https://github.com/TheITGuyGlobal/legalFreeIPTVplaylist'},
- {id:'legalfree-series',name:'Legal Free IPTV · Series',type:'series',url:'https://theitguyglobal.github.io/legalFreeIPTVplaylist/series.m3u',evidence:'https://github.com/TheITGuyGlobal/legalFreeIPTVplaylist'},
- {id:'legalfree-vod',name:'Legal Free IPTV · Combined VOD',type:'mixed',url:'https://theitguyglobal.github.io/legalFreeIPTVplaylist/vod.m3u',evidence:'https://github.com/TheITGuyGlobal/legalFreeIPTVplaylist'},
+ {id:'legalfree-movies',name:'Legal Free IPTV · Movies',type:'movie',url:'https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u',evidence:'https://github.com/TheITGuyGlobal/legalFreeIPTVplaylist'},
+ {id:'legalfree-series',name:'Legal Free IPTV · Series',type:'series',url:'https://biskyt.github.io/legalFreeIPTVplaylist/series.m3u',evidence:'https://github.com/TheITGuyGlobal/legalFreeIPTVplaylist'},
+ {id:'legalfree-vod',name:'Legal Free IPTV · Combined VOD',type:'mixed',url:'https://biskyt.github.io/legalFreeIPTVplaylist/vod.m3u',evidence:'https://github.com/TheITGuyGlobal/legalFreeIPTVplaylist'},
  {id:'nexonic-movies',name:'Nexonic · VOD Movies',type:'movie',url:N+'/vod/movies.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  {id:'nexonic-series',name:'Nexonic · VOD Series',type:'series',url:N+'/vod/series.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  {id:'nexonic-media-all',name:'Nexonic · Open Media',type:'mixed',url:N+'/media/all.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
