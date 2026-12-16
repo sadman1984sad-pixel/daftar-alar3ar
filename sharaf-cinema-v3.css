@@ -47,3 +47,16 @@
 #cinema .shc-footer{border-top:1px solid #26384d;padding:18px 4px;color:#8998ab;font-size:11px;line-height:1.8}
 @media(min-width:700px){#cinema .shc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#cinema .shc-row{grid-auto-columns:minmax(145px,15%)}#cinema .shc-providers{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:440px){#cinema .shc-detail{grid-template-columns:110px 1fr;gap:12px;padding:12px}#cinema .shc-detail h2{font-size:19px}#cinema .shc-hero{min-height:245px;padding:18px}#cinema .shc-row{grid-auto-columns:42%}}
+
+/* Cinema library discovery and taxonomy */
+#cinema .shc-filters{margin:18px 0;padding:14px;border:1px solid #284661;border-radius:16px;background:linear-gradient(145deg,#101d2c,#0a1421)}
+#cinema .shc-filters>strong{display:block;color:#e7c47b;margin-bottom:12px}
+#cinema .shc-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
+#cinema .shc-filter-grid select{min-width:0;width:100%;background:#101b2a;color:#eef4fb;border:1px solid #34485f;border-radius:10px;padding:10px;font:inherit}
+#cinema .shc-playable,#cinema .shc-info-only{display:block;padding:0 9px 10px;font-size:10px;font-weight:800}
+#cinema .shc-playable{color:#74d6a0}
+#cinema .shc-info-only{color:#e7c47b}
+#cinema .shc-card{transition:transform .18s ease,border-color .18s ease}
+#cinema .shc-card:active{transform:scale(.98)}
+#cinema .shc-card:focus-visible,#cinema .shc-filter-grid select:focus-visible{outline:2px solid #62d9f4;outline-offset:2px}
+@media(max-width:360px){#cinema .shc-filter-grid{grid-template-columns:1fr}}
