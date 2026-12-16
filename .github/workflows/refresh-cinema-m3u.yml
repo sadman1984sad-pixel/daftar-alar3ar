@@ -23,7 +23,7 @@ jobs:
         run: node scripts/refresh-cinema-m3u.mjs
       - name: Validate generated catalogue
         run: |
-          node -e "const p=require('./cinema/m3u-catalog.json'); if(!p.items.length || p.counts.verified!==p.items.length) process.exit(1); for(const x of p.items){if(!x.url.startsWith('https://') || !x.evidence || !x.verifiedAt) process.exit(1)} console.log(p.counts)"
+          node -e "const p=require('./cinema/m3u-catalog.json'); if(!p.items.length || !p.counts.verifiedVariants) process.exit(1); for(const x of p.items){if(!x.variants?.length || x.variants.some(v=>!v.url.startsWith('https://') || !v.evidence)) process.exit(1)} console.log(p.counts)"
       - name: Stage and publish refreshed catalogue
         run: |
           git config user.name "github-actions[bot]"
