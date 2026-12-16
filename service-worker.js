@@ -4,8 +4,8 @@
 const CACHE = "sharaf-platform-v442-cinema-h264-browser-verified";
 const CORE = [
   "./index.html",
-  "./sharaf-cinema-v3.css?v=2",
-  "./sharaf-cinema-v3.js?v=3",
+  "./sharaf-cinema-v3.css?v=3",
+  "./sharaf-cinema-v3.js?v=5",
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-panel-isolation-v402.js?v=402",
   "./sharaf-tv-first-paint-v398.css?v=398",
