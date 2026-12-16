@@ -23,32 +23,33 @@ function imageCandidates(x){
  return list;
 }
 function bindPoster(img,x,placeholder=null){
- const candidates=imageCandidates(x);let nextIndex=0,metaLookupTried=false,timer=null;
+ const candidates=imageCandidates(x);let nextIndex=0,metaLookupTried=false,timer=null,finalFallback=false;
  img.alt=name(x);img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';
  const clearTimer=()=>{if(timer){clearTimeout(timer);timer=null}};
- const fallback=()=>{clearTimer();if(img.isConnected)img.remove();if(placeholder?.isConnected)placeholder.hidden=false};
+ const fallback=()=>{clearTimer();finalFallback=true;if(img.parentNode)img.remove();if(placeholder)placeholder.hidden=false};
  const tryMetadataArtwork=()=>{
   clearTimer();
-  if(!img.isConnected)return;
+  if(finalFallback)return;
   if(metaLookupTried||!(x?.title||x?.name))return fallback();
   metaLookupTried=true;
   const lookupTimer=setTimeout(fallback,7000);
   findCinemetaMetadata(x).then(meta=>{
    clearTimeout(lookupTimer);
+   if(finalFallback)return;
    const choices=[safeUrl(meta?.poster),safeUrl(meta?.background)].filter(Boolean);
    for(const choice of choices)if(!candidates.includes(choice))candidates.push(choice);
-   if(img.isConnected&&nextIndex<candidates.length)tryCandidate();else fallback();
+   if(nextIndex<candidates.length)tryCandidate();else fallback();
   }).catch(()=>{clearTimeout(lookupTimer);fallback()});
  };
  const tryCandidate=()=>{
   clearTimer();
-  if(!img.isConnected)return;
+  if(finalFallback)return;
   if(nextIndex>=candidates.length){tryMetadataArtwork();return}
   const candidate=candidates[nextIndex++];
-  img.onload=()=>{clearTimer();if(!img.isConnected)return;if(img.naturalWidth>=80&&img.naturalHeight>=100){if(placeholder?.isConnected)placeholder.remove()}else tryCandidate()};
-  img.onerror=()=>{if(img.isConnected)tryCandidate()};
+  img.onload=()=>{clearTimer();if(finalFallback)return;if(img.naturalWidth>=80&&img.naturalHeight>=100){if(placeholder)placeholder.remove()}else tryCandidate()};
+  img.onerror=()=>{if(!finalFallback)tryCandidate()};
   img.src=candidate;
-  timer=setTimeout(()=>{if(img.isConnected&&(!img.complete||img.naturalWidth<80||img.naturalHeight<100))tryCandidate()},5000);
+  timer=setTimeout(()=>{if(!finalFallback&&(!img.complete||img.naturalWidth<80||img.naturalHeight<100))tryCandidate()},5000);
  };
  if(candidates.length)tryCandidate();else tryMetadataArtwork();
 }
