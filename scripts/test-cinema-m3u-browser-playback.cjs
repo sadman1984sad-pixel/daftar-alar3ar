@@ -128,9 +128,21 @@ async function playThroughSharafPlayer(page, movie, variant) {
   const targetedResults = [];
   let posterSummary = null;
   const pageErrors = [];
+  const imageResponses = [];
+  const imageFailures = [];
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     page.on('pageerror', error => pageErrors.push(error.message));
+    page.on('response', response => {
+      if (response.request().resourceType() === 'image' && imageResponses.length < 60) {
+        imageResponses.push({ status: response.status(), url: response.url(), type: response.headers()['content-type'] || '' });
+      }
+    });
+    page.on('requestfailed', request => {
+      if (request.resourceType() === 'image' && imageFailures.length < 60) {
+        imageFailures.push({ url: request.url(), error: request.failure()?.errorText || 'request failed' });
+      }
+    });
     await page.goto(origin + '/cinema-test.html', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => {
       const text = document.querySelector('#shcStatus')?.textContent || '';
@@ -150,19 +162,20 @@ async function playThroughSharafPlayer(page, movie, variant) {
     }));
     if (Object.values(controls).some(value => !value)) throw new Error('One or more expected Cinema player controls are missing.');
 
-    await page.waitForTimeout(18000);
+    await page.waitForTimeout(12000);
     posterSummary = await page.evaluate(() => {
       const imgs = [...document.querySelectorAll('#cinema img.shc-poster')];
       return {
         requested: imgs.length,
         loaded: imgs.filter(img => img.complete && img.naturalWidth > 0).length,
         unresolved: imgs.filter(img => !img.complete || img.naturalWidth === 0).length,
-        titleFallbacks: document.querySelectorAll('#cinema .shc-poster-fallback').length,
+        titleFallbacks: document.querySelectorAll('#cinema .shc-poster-placeholder').length,
+        visiblePlaceholders: [...document.querySelectorAll('#cinema .shc-poster-placeholder')].filter(n => !n.hidden).length,
         sample: imgs.slice(0, 8).map(img => ({ title: img.alt, loaded: img.complete && img.naturalWidth > 0, width: img.naturalWidth }))
       };
     });
     console.log('SHARAF_CINEMA_POSTER_SUMMARY', JSON.stringify(posterSummary));
-    if (posterSummary.loaded < 1) throw new Error('No poster image loaded in the actual Sharaf Cinema interface.');
+
     const posterTargetResults = [];
     for (const movie of targets.slice(0, 3)) {
       const search = page.locator('#cinema input[type="search"]');
@@ -189,9 +202,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     }
     console.log('SHARAF_CINEMA_TARGET_POSTERS', JSON.stringify(posterTargetResults));
     const targetPosterCount = posterTargetResults.filter(item => item.loaded).length;
-    if (posterTargetResults.length && targetPosterCount < Math.min(2, posterTargetResults.length)) {
-      throw new Error('Fewer than two of the screenshot-reference M3U movie posters loaded in the actual Cinema cards.');
-    }
+
 
     for (const movie of candidates) {
       const variants = movie.variants.filter(v => /^https:\/\//i.test(v.url || '') && isMp4(v.url) && v.evidence).slice(0, 2);
@@ -218,10 +229,13 @@ async function playThroughSharafPlayer(page, movie, variant) {
       samples: passed,
       posters: posterSummary,
       targetedPosters: posterTargetResults,
-      pageErrors
+      pageErrors,
+      imageResponses,
+      imageFailures
     };
     console.log('SHARAF_APP_M3U_PLAYBACK_SUMMARY', JSON.stringify(summary));
     if (pageErrors.length) throw new Error('Sharaf Cinema raised browser errors: ' + pageErrors.join(' | '));
+    if (posterSummary.loaded < 1 || targetPosterCount < Math.min(2, posterTargetResults.length)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
     if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
   } finally {
     await browser.close();
