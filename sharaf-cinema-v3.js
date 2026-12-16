@@ -12,7 +12,7 @@ function fallbackNode(title){const replacement=$('div','shc-poster shc-poster-fa
 const translationPending=new Map();
 function imageCandidates(x){
  const list=[];const add=value=>{const u=safeUrl(value);if(u&&!list.includes(u))list.push(u)};
- add(x?.poster);add(x?.background);
+ add(x?.poster);add(x?.posterFallback);add(x?.background);
  const imdb=String(x?.imdb_id||'').trim();
  if(/^tt\d+$/i.test(imdb)){
   add('https://images.metahub.space/poster/medium/'+imdb+'/img');
@@ -114,7 +114,7 @@ async function details(x){
   const meta=await findCinemetaMetadata(x);
   if(meta){
    const enriched={...x,...meta,name:meta.name||x.name,title:meta.name||x.title,
-    poster:x.poster||meta.poster,background:x.background||meta.background,
+    poster:x.poster||meta.poster,posterFallback:meta.poster&&meta.poster!==x.poster?meta.poster:'',background:x.background||meta.background,
     description:meta.description||x.description,year:x.year||meta.year,
     runtime:meta.runtime||x.runtime,director:meta.director||x.director,
     cast:meta.cast||x.cast,genres:(x.genres&&x.genres.length)?x.genres:(meta.genres||[])};
