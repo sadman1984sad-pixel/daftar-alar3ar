@@ -22,16 +22,16 @@ function imageCandidates(x){
  if(/^tt\d+$/i.test(imdb)){add('https://images.metahub.space/poster/medium/'+imdb+'/img');add('https://images.metahub.space/background/medium/'+imdb+'/img')}
  return list;
 }
-function bindPoster(img,x){
+function bindPoster(img,x,placeholder=null){
  const candidates=imageCandidates(x);let nextIndex=0,metaLookupTried=false,timer=null;
  img.alt=name(x);img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';
  const clearTimer=()=>{if(timer){clearTimeout(timer);timer=null}};
- const fallback=()=>{clearTimer();if(img.isConnected)img.replaceWith(fallbackNode(name(x)))};
+ const fallback=()=>{clearTimer();if(img.isConnected)img.remove();if(placeholder?.isConnected)placeholder.hidden=false};
  const tryMetadataArtwork=()=>{
   clearTimer();
   if(metaLookupTried||!(x?.title||x?.name))return fallback();
   metaLookupTried=true;
-  const lookupTimer=setTimeout(fallback,10000);
+  const lookupTimer=setTimeout(fallback,7000);
   findCinemetaMetadata(x).then(meta=>{
    clearTimeout(lookupTimer);
    const choices=[safeUrl(meta?.poster),safeUrl(meta?.background)].filter(Boolean);
@@ -43,13 +43,14 @@ function bindPoster(img,x){
   clearTimer();if(!img.isConnected)return;
   if(nextIndex>=candidates.length){tryMetadataArtwork();return}
   const candidate=candidates[nextIndex++];
-  img.onload=()=>{clearTimer();if(!img.naturalWidth)tryCandidate()};
+  img.onload=()=>{clearTimer();if(img.naturalWidth>0){if(placeholder?.isConnected)placeholder.remove()}else tryCandidate()};
   img.onerror=()=>tryCandidate();
   img.src=candidate;
-  timer=setTimeout(()=>{if(img.isConnected&&(!img.complete||img.naturalWidth<1))tryCandidate()},9000);
+  timer=setTimeout(()=>{if(img.isConnected&&(!img.complete||img.naturalWidth<1))tryCandidate()},5000);
  };
  if(candidates.length)tryCandidate();else tryMetadataArtwork();
-}function decodeTranslation(value){return String(value||'').replace(/&#39;|&#x27;/gi,"'").replace(/&quot;/gi,'"').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>')}
+}
+function decodeTranslation(value){return String(value||'').replace(/&#39;|&#x27;/gi,"'").replace(/&quot;/gi,'"').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>')}
 async function translateArabic(value){
  const raw=String(value||'').trim();if(!raw||/[\u0600-\u06FF]/.test(raw))return raw;
  const query=raw.length>440?raw.slice(0,440).replace(/\s+\S*$/,''):raw;
@@ -76,7 +77,7 @@ function normalizeMetaTitle(value){return String(value||'').toLocaleLowerCase().
 function sameReleaseYear(a,b){const ya=Number(String(a||'').match(/\b(18|19|20)\d{2}\b/)?.[0]||0),yb=Number(String(b||'').match(/\b(18|19|20)\d{2}\b/)?.[0]||0);return !ya||!yb||Math.abs(ya-yb)<=1}
 function card(x,translateTitle=false){
  const b=$('button','shc-card');b.type='button';b.setAttribute('aria-label','تفاصيل '+name(x));
- const img=$('img','shc-poster');b.append(img);bindPoster(img,x);
+ const frame=$('div','shc-poster-frame'),placeholder=fallbackNode(name(x));placeholder.classList.add('shc-poster-placeholder');const img=$('img','shc-poster');frame.append(placeholder,img);b.append(frame);bindPoster(img,x,placeholder);
  const title=$('span','shc-card-title',name(x)),original=$('small','shc-card-original',name(x));original.hidden=true;
  b.append(title,original,$('small','shc-card-meta',[yearOf(x)||x.year,x.type==='series'?'مسلسل':'فيلم'].filter(Boolean).join(' · ')),$('small','shc-card-status',x.archiveVariants?.length?'رابط M3U متاح للتجربة':'لا يوجد بث ضمن M3U'));
  if(translateTitle)applyArabicText(title,original,name(x));
