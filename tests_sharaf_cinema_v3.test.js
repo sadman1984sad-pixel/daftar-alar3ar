@@ -417,3 +417,9 @@ assert.ok(cinemaV3Source.includes('scrollIntoView') && cinemaV3Source.includes('
 assert.ok(html.includes('<section id="cinema" class="panel"') && html.includes('id="sharafCinemaMount"'), 'Cinema V3 is isolated from other platform section markup');
 console.log('Sharaf v438 Cinema V3 poster/player regressions passed.');
 
+
+// v443: Arabic metadata and poster recovery.
+assert.ok(cinemaV3Source.includes('images.metahub.space') && cinemaV3Source.includes('function bindPoster'), 'Cinema posters try an alternate image provider before the fallback');
+assert.ok(cinemaV3Source.includes('api.mymemory.translated.net') && cinemaV3Source.includes('function findCinemetaMetadata'), 'M3U titles receive Arabic metadata lookup and translation');
+assert.ok(html.includes('sharaf-cinema-v3.js?v=9') && html.includes('sharaf-cinema-v3.css?v=6'), 'Cinema v443 assets are versioned together');
+assert.ok(!html.includes('sharaf-cinema-live.js?v=2'), 'the duplicate live-movie player is no longer injected into Cinema');
