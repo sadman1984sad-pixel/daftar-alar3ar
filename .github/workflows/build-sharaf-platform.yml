@@ -5,6 +5,13 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'cinema-standalone.html'
+      - 'sharaf-cinema-standalone.*'
+      - 'cinema/standalone-*.json'
+      - 'scripts/refresh-sharaf-cinema-standalone.mjs'
+      - 'scripts/test-sharaf-cinema-playback.cjs'
+      - '.github/workflows/sharaf-cinema-standalone-refresh.yml'
   workflow_dispatch:
 permissions:
   contents: read
