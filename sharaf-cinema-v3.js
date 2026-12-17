@@ -103,7 +103,7 @@ function card(x,translateTitle=false){
  const title=$('span','shc-card-title',name(x)),original=$('small','shc-card-original',name(x));original.hidden=true;
  b.append(title,original,$('small','shc-card-meta',[yearOf(x)||x.year,x.type==='series'?'مسلسل':'فيلم'].filter(Boolean).join(' · ')),$('small','shc-card-status',x.archiveVariants?.length?'رابط M3U متاح للتجربة':'لا يوجد بث ضمن M3U'));
  if(translateTitle)applyArabicText(title,original,name(x));
- const detailButton=$('button','shc-btn shc-card-details','التفاصيل');detailButton.type='button';detailButton.setAttribute('aria-label','تفاصيل '+name(x));detailButton.onclick=()=>details(x);b.append(detailButton);
+ const playAction=$('button','shc-btn shc-card-play-action',Array.isArray(x.archiveVariants)&&x.archiveVariants.length?'▶ تشغيل الفيلم':'مصدر التشغيل غير متاح');playAction.type='button';playAction.disabled=!(Array.isArray(x.archiveVariants)&&x.archiveVariants.length);playAction.setAttribute('aria-label',playAction.disabled?'لا يوجد رابط تشغيل متاح لـ '+name(x):'تشغيل '+name(x));if(!playAction.disabled)playAction.onclick=()=>play(x,0);b.append(playAction);const detailButton=$('button','shc-btn shc-card-details','التفاصيل');detailButton.type='button';detailButton.setAttribute('aria-label','تفاصيل '+name(x));detailButton.onclick=()=>details(x);b.append(detailButton);
  return b;
 }
 function section(root,kicker,title,items,translateTitles=false){
