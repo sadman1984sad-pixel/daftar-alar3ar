@@ -12,11 +12,11 @@ function fallbackNode(title){const replacement=$('div','shc-poster shc-poster-fa
 const translationPending=new Map();
 function imageCandidates(x){
  const list=[];const add=value=>{const u=safeUrl(value);if(u&&!list.includes(u))list.push(u)};
- const archiveId=value=>{const raw=String(value||''),match=raw.match(/^https:\/\/archive\.org\/(?:services\/img|download)\/([^/?#]+)/i);return match?.[1]||''};
+ const archiveId=value=>{try{const u=new URL(String(value||''));if(!/(^|\.)archive\.org$/i.test(u.hostname))return '';const parts=u.pathname.split('/').filter(Boolean);if(parts[0]==='download'&&parts[1])return parts[1];if(parts[0]==='services'&&parts[1]==='img'&&parts[2])return parts[2];if(parts[0]==='details'&&parts[1])return parts[1];return ''}catch{return ''}};
  // Prefer a poster explicitly supplied by the playlist; Archive thumbnails are often landscape previews.
  add(x?.poster);add(x?.posterFallback);
  const posterId=archiveId(x?.poster)||archiveId(x?.posterFallback)||archiveId(x?.background);
- const streamId=archiveId(x?.archiveVariants?.[0]?.url);
+ const streamId=[...(Array.isArray(x?.archiveVariants)?x.archiveVariants:[]),...(Array.isArray(x?.variants)?x.variants:[]),...(Array.isArray(x?.sources)?x.sources:[])].map(v=>archiveId(v?.url)||archiveId(v?.src)||archiveId(v?.file)||archiveId(v?.link)).find(Boolean)||archiveId(x?.url)||archiveId(x?.src)||archiveId(x?.file)||archiveId(x?.link)||'';
  const id=posterId||streamId;
  if(id)add('https://archive.org/services/img/'+encodeURIComponent(id));
  if(id)add('https://archive.org/download/'+encodeURIComponent(id)+'/__ia_thumb.jpg');
