@@ -19,7 +19,7 @@ if(!js.includes('بقي المصدر عند 0:00')||!js.includes('armProgressWat
 for(const token of ['shcPlaybackRate','shcVolume','shcBrightness','shc-extra-controls','نافذة عائمة','لقطة شاشة']) if(!js.includes(token)) throw Error('Cinema player control missing '+token);
 if(!js.includes('api.mymemory.translated.net/get')||!js.includes('findCinemetaMetadata')||!js.includes('imageCandidates')) throw Error('Arabic titles, M3U metadata enrichment and alternate poster loading are missing');
 if(!js.includes('metaLookupTried')||!js.includes('findCinemetaMetadata(x).then(meta=>')) throw Error('Failed M3U posters must try matching metadata artwork before using a placeholder');
-if(!js.includes('function suitablePoster(img)')||!js.includes('ratio>=1.05&&ratio<=2.2')) throw Error('Landscape Archive preview images must not be accepted as movie posters');
+if(!js.includes('function suitablePoster(img)')||!js.includes('ratio>=0.7&&ratio<=2.2')) throw Error('Cinema must accept square/portrait artwork while rejecting excessively wide preview images');
 if(!js.includes('const armZeroStart=token=>')||!js.includes('v.onplay=()=>armZeroStart(attemptToken)')) throw Error('Cinema must retry a source when playback remains at 0:00 after a user play action');
 if(!js.includes('app.append(top,search,hero,tabs,genreBar,st,spotlight,player,main,footer)')) throw Error('Cinema category navigation must appear before detail and playback content');
 if(!css.includes('grid-template-columns:82px minmax(0,1fr) 82px')) throw Error('Cinema mobile pager buttons must have fixed readable widths');
