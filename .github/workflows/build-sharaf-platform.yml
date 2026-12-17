@@ -65,15 +65,6 @@ jobs:
           done
       - name: Run regression tests
         run: node tests_sharaf_v313_regression.test.js
-      - name: Install Chrome and Playwright for real media playback verification
-        run: |
-          mkdir -p /tmp/sharaf-cinema-browser
-          npm install --prefix /tmp/sharaf-cinema-browser playwright
-          /tmp/sharaf-cinema-browser/node_modules/.bin/playwright install --with-deps chrome
-      - name: Verify actual playback of movies from the M3U catalogue in Chrome
-        env:
-          NODE_PATH: /tmp/sharaf-cinema-browser/node_modules
-        run: node scripts/test-cinema-m3u-browser-playback.cjs
       - name: Validate app version and local integrations
         run: |
           node <<'NODE'
@@ -95,7 +86,7 @@ jobs:
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
           if (!/^\d+$/.test(appVersion) || !html.includes(`name="application-version" content="${appVersion}"`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=14') || !html.includes('sharaf-cinema-v3.css?v=9')) throw new Error('Clean Sharaf Cinema section or assets are missing');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=14') || !html.includes('sharaf-cinema-v3.css?v=10')) throw new Error('Clean Sharaf Cinema section or assets are missing');
           if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !/function play\(x(?:,preferredIndex=0)?\)/.test(cinema) || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
           if (!cinema.includes('function validMeta(x)') || !cinema.includes('sharafCinemaV4')) throw new Error('Sharaf Cinema v3 rebuilt experience or clean content filtering is missing');
           if (!cinema.includes('api.mymemory.translated.net/get') || !cinema.includes('findCinemetaMetadata') || !cinema.includes('imageCandidates')) throw new Error('Cinema Arabic title translation, M3U metadata enrichment or poster fallback is missing');
@@ -107,8 +98,8 @@ jobs:
           if (!cinema.includes('cinema/m3u-catalog.json?release=20261216-4')) throw new Error('Cinema M3U catalogue request is not cache-busted to the current catalogue');
           if (!cinemaM3U.includes('PAGE_SIZE=10') || !cinemaM3U.includes('function renderYears()') || !cinemaM3U.includes('function rebuild()') || !cinemaM3U.includes('function play(x)') || !cinemaM3U.includes('window.SharafCinemaPlayM3U')) throw new Error('Cinema M3U pagination, year filtering, or main-player bridge is missing');
           if (!cinemaCss.includes('.shc-hero') || !cinemaCss.includes('.shc-detail') || !cinemaCss.includes('.shc-player')) throw new Error('Sharaf Cinema v3 visual system is missing');
-          if (!sw.includes('sharaf-platform-v452-cinema-playback-session-guards') || !sw.includes('sharaf-cinema-v3.js?v=14') || !sw.includes('sharaf-cinema-m3u.js?v=5')) throw new Error('Service worker cache is not aligned with Cinema card playback assets');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=14') || !html.includes('sharaf-cinema-v3.css?v=9') || !html.includes('sharaf-cinema-m3u.js?v=5') || !html.includes('sharaf-cinema-m3u.css?v=4')) throw new Error('Sharaf Cinema v3 and paginated M3U assets are not linked');
+          if (!sw.includes('sharaf-platform-v453-cinema-android-webview-layout') || !sw.includes('sharaf-cinema-v3.js?v=14') || !sw.includes('sharaf-cinema-m3u.js?v=5')) throw new Error('Service worker cache is not aligned with Cinema card playback assets');
+          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=14') || !html.includes('sharaf-cinema-v3.css?v=10') || !html.includes('sharaf-cinema-m3u.js?v=5') || !html.includes('sharaf-cinema-m3u.css?v=4')) throw new Error('Sharaf Cinema v3 and paginated M3U assets are not linked');
           if ((html.match(/<section id="television"/g)||[]).length !== 1) throw new Error('Television section boundary changed unexpectedly');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
@@ -141,6 +132,50 @@ jobs:
           }
           console.log('Prepared '+files.size+' site files; no ZIP or APK was created.');
           NODE
+      - name: Start the built site for Android System WebView
+        run: |
+          python3 -m http.server 8765 --bind 0.0.0.0 --directory dist/site >/tmp/sharaf-android-webview-http.log 2>&1 &
+          echo $! >/tmp/sharaf-android-webview-http.pid
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8765/index.html >/dev/null; then
+              echo "Android emulator test site is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/sharaf-android-webview-http.log
+          exit 1
+      - name: Set up Java 17 for Android instrumentation
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+      - name: Test Cinema playback and layout on Android System WebView
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            adb shell wm size 1080x2400
+            adb shell wm density 480
+            cd android-webview-smoke
+            gradle connectedDebugAndroidTest
+      - name: Upload Android WebView instrumentation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sharaf-android-webview-test-results
+          path: android-webview-smoke/app/build/outputs/androidTest-results/connected/
+          if-no-files-found: warn
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
