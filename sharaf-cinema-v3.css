@@ -358,3 +358,17 @@
   #cinema .shc-card-play-overlay{left:7px;right:7px;bottom:7px;width:calc(100% - 14px);min-height:40px;font-size:12px}
   #cinema .shc-card-details{width:calc(100% - 14px);margin:4px 7px 8px}
 }
+
+/* v451: keep the poster and its play action visible as normal-flow card content on Android. */
+#cinema .shc-poster-frame{display:block!important;position:relative!important;width:100%!important;min-width:0!important;aspect-ratio:2/3!important;min-height:190px!important;height:auto!important;overflow:hidden!important;box-sizing:border-box!important}
+#cinema .shc-poster-frame .shc-poster-placeholder,#cinema .shc-poster-frame .shc-poster{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;box-sizing:border-box!important}
+#cinema .shc-poster-frame .shc-poster-placeholder{display:grid!important}
+#cinema .shc-card-play-overlay{position:relative!important;inset:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:calc(100% - 16px)!important;min-height:46px!important;margin:8px!important;box-sizing:border-box!important;z-index:2!important}
+#cinema .shc-card-play-overlay:disabled{opacity:.65!important;cursor:not-allowed!important}
+@media(max-width:440px){
+ #cinema .shc-library-filters{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ #cinema .shc-library-filters select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:46px!important;box-sizing:border-box!important}
+ #cinema .shc-year-groups{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%!important;min-width:0!important;position:relative!important}
+ #cinema .shc-year-groups>button{flex:0 0 auto!important;white-space:nowrap!important}
+ #cinema .shc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+}
