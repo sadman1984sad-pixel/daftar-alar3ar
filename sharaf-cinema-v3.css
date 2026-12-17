@@ -57,6 +57,9 @@
 #cinema .shc-source-list h3{margin:0 0 10px;color:#e7c47b;font-size:16px}
 #cinema .shc-source-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #28394d;color:#dbe2ec;font-size:13px}
 #cinema .shc-source-item .shc-btn{flex:none;padding:8px 12px;font-size:12px}
+#cinema .shc-source-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+#cinema .shc-source-credit{color:#9fb0c5;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+#cinema .shc-source-credit-link{width:max-content;max-width:100%;color:#82d9ef;font-size:11px;text-decoration:underline;overflow-wrap:anywhere}
 #cinema .shc-spotlight .shc-detail{margin-top:0}
 @media(max-width:440px){#cinema .shc-source-item{align-items:flex-start;flex-direction:column}}
 
