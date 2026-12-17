@@ -5219,23 +5219,5 @@ events.push(...phaseTwo.filter(x=>!events.some(y=>y.title===x.title)&&!expanded.
 
 
 
-<script id="sharaf-cinema-phone-preview-v445">
-(()=>{
- 'use strict';
- if(new URLSearchParams(location.search).get('cinemaPreview')!=='444')return;
- const css=`
-#cinema select,#cinema input,#cinema textarea{box-sizing:border-box;min-width:0;max-width:100%;}
-#cinema .shc-library-filters{grid-template-columns:minmax(0,1fr)!important;gap:9px!important;}
-#cinema .shc-library-filters select{display:block;width:100%;max-width:100%;min-width:0;min-height:48px;box-sizing:border-box;}
-#cinema .shc-player .shc-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px;width:100%;min-width:0;box-sizing:border-box;}
-#cinema .shc-player .shc-actions>*{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;}
-#cinema .shc-year-groups{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;}
-#cinema .shc-card-play-action{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
-@media(max-width:600px){#cinema .shc-app{padding-left:10px;padding-right:10px;padding-bottom:calc(150px + env(safe-area-inset-bottom));}}
-`;
- const style=document.createElement('style');style.id='sharafCinemaPhonePreviewV445';style.textContent=css;document.head.appendChild(style);
- document.documentElement.dataset.cinemaPhonePreview='445';
- window.addEventListener('load',()=>setTimeout(openCinema,500),{once:true});
-})();
 </body>
 </html>
