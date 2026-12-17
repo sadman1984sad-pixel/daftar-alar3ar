@@ -9,9 +9,11 @@ const SOURCES=[
  {id:'legalfree-movies',name:'Public Domain VOD · Movies',type:'movie',url:'https://theitguyglobal.github.io/legalFreeIPTVplaylist/movies.m3u',evidence:'https://theitguyglobal.github.io/legalFreeIPTVplaylist/credits.html'},
  {id:'iptvnexus-movies',name:'IPTV Nexus · Free VOD Movies',type:'movie',url:'https://dearbulut.github.io/iptv/playlists/vod/movies.m3u',evidence:'https://github.com/dearbulut/iptv'},
  {id:'iptvnexus-series',name:'IPTV Nexus · Free VOD Series',type:'series',url:'https://dearbulut.github.io/iptv/playlists/vod/series.m3u',evidence:'https://github.com/dearbulut/iptv'},
+ // Keep the broad open-media feed ahead of overlapping Nexonic VOD playlists so URL de-duplication
+ // preserves its licence/author attribution instead of attributing those same files to generic VOD feeds.
+ {id:'nexonic-media-all',name:'Nexonic · Open Media',type:'mixed',url:N+'/media/all.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  {id:'nexonic-movies',name:'Nexonic · VOD Movies',type:'movie',url:N+'/vod/movies.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  {id:'nexonic-series',name:'Nexonic · VOD Series',type:'series',url:N+'/vod/series.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
- {id:'nexonic-media-all',name:'Nexonic · Open Media',type:'mixed',url:N+'/media/all.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  ...['films','documentary','animation','history','science','silent'].map(k=>({id:'nexonic-media-'+k,name:'Nexonic · Open Media '+k,type:'mixed',url:N+'/media/'+k+'.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'})),
  ...['adventure','animation','comedy','crime','documentary','drama','family','horror','musical','mystery','noir','romance','scifi-horror','scifi','silent','war','western'].map(k=>({id:'nexonic-genre-'+k,name:'Nexonic · VOD genre '+k,type:'movie',url:N+'/vod/genres/'+k+'.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'})),
  ...['1880s','1890s','1900s','1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'].map(k=>({id:'nexonic-decade-'+k,name:'Nexonic · VOD decade '+k,type:'movie',url:N+'/vod/decades/'+k+'.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'}))
