@@ -16,7 +16,7 @@ import android.webkit.WebViewClient;
 
 public final class MainActivity extends Activity {
     private static final String TAG = "SharafAndroidSmoke";
-    private static final String LOCAL_SITE = "http://10.0.2.2:8765/index.html";
+    private static final String LOCAL_SITE = "http://127.0.0.1:8765/index.html";
     private WebView webView;
 
     @Override
