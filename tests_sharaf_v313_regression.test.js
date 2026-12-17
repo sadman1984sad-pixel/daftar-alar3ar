@@ -7,9 +7,9 @@ const sw=fs.readFileSync('service-worker.js','utf8');
 if(!/function play\(x(?:,preferredIndex=0)?\)/.test(js)) throw Error('Cinema v3 play signature is missing');
 for(const token of ['sharafCinemaV4','v3-cinemeta.strem.io','function validMeta(x)','function renderDetails(x)','renderGenreButtons','shcGenreBar','Hls','shaka','mpegts','archiveVariants','SHARAF CINEMA']) if(!js.includes(token)) throw Error('Cinema v3 missing '+token);
 for(const token of ['.shc-hero','.shc-detail','.shc-player','.shc-card']) if(!css.includes(token)) throw Error('Cinema v3 stylesheet missing '+token);
-if(!html.includes('sharaf-cinema-v3.js?v=12')||!html.includes('sharaf-cinema-v3.css?v=9')) throw Error('Cinema v3 assets are not mounted');
+if(!html.includes('sharaf-cinema-v3.js?v=13')||!html.includes('sharaf-cinema-v3.css?v=9')) throw Error('Cinema v3 assets are not mounted');
 if(!html.includes('sharaf-cinema-m3u.js?v=5')||!html.includes('sharaf-cinema-m3u.css?v=4')) throw Error('Cinema M3U assets are not mounted');
-if(!sw.includes('sharaf-platform-v450-cinema-card-play-overlay')) throw Error('Cinema Arabic/player cache key is missing');
+if(!sw.includes('sharaf-platform-v451-cinema-mp4-first-playback')) throw Error('Cinema Arabic/player cache key is missing');
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
 if(!css.includes('.shc-poster-frame .shc-poster-placeholder')) throw Error('Cinema cards must never have an empty poster while artwork is loading');
@@ -32,6 +32,7 @@ if(!css.includes('grid-template-columns:82px minmax(0,1fr) 82px')) throw Error('
 
 if(html.includes('sharaf-cinema-live.js')) throw Error('Cinema must use one VOD player; live channels belong to Television');
 if(!js.includes('m3u8')||!js.includes('mpegts')||!js.includes('shaka')||!js.includes('الفيديو يعمل الآن داخل سينما شرف')||!js.includes('تعذر فك ترميز الفيديو')) throw Error('Android MP4-first playback or in-player media diagnostics are missing');
+if(!js.includes('function playbackRank(item)')||!js.includes('sampleVerified:!!v.sampleVerified')||!js.includes('.sort((a,b)=>playbackRank(a)-playbackRank(b))')) throw Error('Cinema must prioritise previously verified sources, then MP4, before less compatible video formats');
 if(!js.includes('window.SharafCinemaPlayM3U=')||!js.includes('state.nodes.player.scrollIntoView')) throw Error('M3U selections must use the single main Cinema player and scroll directly to it');
 if(!js.includes("'أفلام من ملفات M3U فقط'")) throw Error('Home catalogue must be limited to M3U titles');
 
