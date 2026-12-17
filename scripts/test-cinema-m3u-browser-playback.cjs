@@ -257,7 +257,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     };
     console.log('SHARAF_APP_M3U_PLAYBACK_SUMMARY', JSON.stringify(summary));
     if (pageErrors.length) throw new Error('Sharaf Cinema raised browser errors: ' + pageErrors.join(' | '));
-    if (posterSummary.loaded < Math.min(8,posterSummary.requested) || posterSummary.blankSlots > 0 || posterTargetResults.some(item=>!item.loaded&&!item.fallbackVisible)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + '/' + posterSummary.requested + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', target fallbacks=' + posterTargetResults.filter(item=>item.fallbackVisible).length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
+    if (posterSummary.loaded < Math.min(8,posterSummary.requested) || posterSummary.blankSlots > 0 || posterTargetResults.length !== Math.min(3, targets.length) || posterTargetResults.some(item=>!item.loaded)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + '/' + posterSummary.requested + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', target fallbacks=' + posterTargetResults.filter(item=>item.fallbackVisible).length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
 
     await page.locator('#cinema .shc-tabs button[data-tab="movies"]').click();
     await page.waitForFunction(() => !!document.querySelector('#cinema .shc-library-pager'), null, { timeout: 12000 });
@@ -311,6 +311,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     if (detailLayout.genres && detailLayout.genres.bottom > detailLayout.detail.top + 2) throw new Error('Cinema genres overlap detail content: ' + JSON.stringify(detailLayout));
     if (detailLayout.actions && (detailLayout.actions.top < detailLayout.detail.top || detailLayout.actions.bottom > detailLayout.detail.bottom + 2)) throw new Error('Cinema favorite/action buttons escape the detail card: ' + JSON.stringify(detailLayout));
     if (!detailLayout.playerFollowsDetail) throw new Error('Cinema player must follow the details section in normal document flow: ' + JSON.stringify(detailLayout));
+    if (targetedResults.filter(item => item.ok && item.currentTime >= 0.5).length < Math.min(3, targets.length)) throw new Error('Target movies did not all advance currentTime: ' + JSON.stringify(targetedResults));
     if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
   } finally {
     await browser.close();
