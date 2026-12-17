@@ -16,12 +16,23 @@ if (!cinemaSource.includes('timer=null,finalFallback=false') ||
 const movies = (catalog.items || []).filter(item => item.type === 'movie' && Array.isArray(item.variants));
 const isMp4 = value => /[.]mp4(?:$|[?#])/i.test(value || '');
 const targets = movies.filter(item => /the dead creeper|infection.*2004|film grozy dla dzieci/i.test(item.title));
-const seen = new Set(targets.map(item => item.id || item.title));
-const candidates = [
-  ...targets,
-  ...movies.filter(item => !seen.has(item.id || item.title) && item.variants.some(v => isMp4(v.url)))
-].slice(0, 36);
-if (candidates.length < 3) throw new Error('Fewer than three distinct M3U movie candidates are available.');
+const candidates = [];
+const seenTitles = new Set();
+for (const movie of targets.slice(0, 3)) {
+  const key = String(movie.title || '').toLocaleLowerCase();
+  if (key && !seenTitles.has(key)) { seenTitles.add(key); candidates.push(movie); }
+}
+const verifiedMp4Movies = movies.filter(item => item.variants.some(v =>
+  isMp4(v.url) && (v.sampleVerified || /HTTP range or static manifest/i.test(v.verification || ''))
+));
+for (const movie of verifiedMp4Movies) {
+  const key = String(movie.title || '').toLocaleLowerCase();
+  if (!key || seenTitles.has(key)) continue;
+  seenTitles.add(key);
+  candidates.push(movie);
+  if (candidates.length >= 16) break;
+}
+if (candidates.length < 8) throw new Error('Fewer than eight distinct M3U movies with verified MP4 variants are available.');
 
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -298,7 +309,7 @@ async function playThroughCinemaCard(page, movie) {
         failed.push(row);
         console.log('SHARAF APP PLAYER PLAYBACK FAILED:', movie.title, JSON.stringify(result));
       }
-      if (passed.length >= 3) break;
+      if (passed.length >= 8) break;
     }
 
     const overlayPlaybackResults = [];
@@ -380,7 +391,7 @@ async function playThroughCinemaCard(page, movie) {
     if (!detailLayout.playerFollowsDetail) throw new Error('Cinema player must follow the details section in normal document flow: ' + JSON.stringify(detailLayout));
     if (targetedResults.filter(item => item.ok && item.currentTime >= 0.5).length < Math.min(3, targets.length)) throw new Error('Target movies did not all advance currentTime: ' + JSON.stringify(targetedResults));
     if (overlayPlaybackResults.length !== Math.min(3, targets.length) || overlayPlaybackResults.some(item => !item.ok || item.currentTime < 0.5)) throw new Error('In-card play button failed on one or more target films: ' + JSON.stringify(overlayPlaybackResults));
-    if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
+    if (passed.length < 8) throw new Error('The actual Sharaf Cinema player could not play and advance at least eight distinct M3U movies: ' + JSON.stringify({passed:passed.length,failed}));
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
