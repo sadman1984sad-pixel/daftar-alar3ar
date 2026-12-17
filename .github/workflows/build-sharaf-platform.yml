@@ -169,6 +169,8 @@ jobs:
           script: |
             adb shell wm size 1080x2400
             adb shell wm density 480
+            adb reverse tcp:8765 tcp:8765
+            adb reverse --list
             cd android-webview-smoke && gradle connectedDebugAndroidTest
       - name: Upload Android WebView instrumentation results
         if: always()
