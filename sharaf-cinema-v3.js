@@ -28,7 +28,8 @@ function imageCandidates(x){
 function suitablePoster(img){
  const w=Number(img?.naturalWidth)||0,h=Number(img?.naturalHeight)||0;
  const ratio=w>0?h/w:0;
- return w>=120&&h>=150&&ratio>=1.05&&ratio<=2.2;
+ // Archive.org artwork is often square or landscape; object-fit crops it into the poster frame.
+ return w>=120&&h>=120&&ratio>=0.7&&ratio<=2.2;
 }
 function bindPoster(img,x,placeholder=null){
  const candidates=imageCandidates(x);let nextIndex=0,metaLookupTried=false,timer=null,finalFallback=false;
