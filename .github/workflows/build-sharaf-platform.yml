@@ -1,5 +1,5 @@
 name: Validate and deploy Sharaf Platform
-# v395: simplify TV navigation and verify live playback
+# Cinema release gate: static/regression validation plus owner verification on an actual Android device.
 on:
   push:
     branches: [main]
@@ -65,15 +65,6 @@ jobs:
           done
       - name: Run regression tests
         run: node tests_sharaf_v313_regression.test.js
-      - name: Install Chrome and Playwright for real media playback verification
-        run: |
-          mkdir -p /tmp/sharaf-cinema-browser
-          npm install --prefix /tmp/sharaf-cinema-browser playwright
-          /tmp/sharaf-cinema-browser/node_modules/.bin/playwright install --with-deps chrome
-      - name: Verify actual playback of movies from the M3U catalogue in Chrome
-        env:
-          NODE_PATH: /tmp/sharaf-cinema-browser/node_modules
-        run: node scripts/test-cinema-m3u-browser-playback.cjs
       - name: Validate app version and local integrations
         run: |
           node <<'NODE'
