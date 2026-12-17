@@ -140,16 +140,18 @@ async function searchCatalog(q){if(!q)return;status('جارٍ البحث…');st
 async function findCinemetaMetadata(x){
  const kind=x?.type==='series'?'series':'movie';
  if(x?.imdb_id){const r=await fetch(API+'/meta/'+kind+'/'+encodeURIComponent(x.imdb_id)+'.json',{cache:'force-cache'});if(!r.ok)return null;return (await r.json()).meta||null}
- const raw=String(x?.title||x?.name||'').replace(/\s*\((?:18|19|20)\d{2}\)\s*$/,'').trim();if(!raw)return null;
- const cacheKey='meta:'+kind+':'+normalizeMetaTitle(raw),cached=read(cacheKey,null);if(cached)return cached;
+ const sourceTitle=String(x?.title||x?.name||'').trim();
+ const raw=sourceTitle.replace(/\s*[\[(](?:18|19|20)\d{2}[\])\]\s*$/,'').trim();if(!raw)return null;
+ const requestedYear=sourceTitle.match(/\b(?:18|19|20)\d{2}\b/)?.[0]||'any';
+ const cacheKey='meta:'+kind+':'+normalizeMetaTitle(raw)+':'+requestedYear,cached=read(cacheKey,null);if(cached)return cached;
  const response=await fetch(API+'/catalog/'+kind+'/top/search='+encodeURIComponent(raw)+'.json',{cache:'force-cache'});if(!response.ok)return null;
  const catalog=await response.json(),metas=Array.isArray(catalog?.metas)?catalog.metas:[];
- const target=normalizeMetaTitle(raw),exact=metas.filter(m=>normalizeMetaTitle(m.name)===target&&sameReleaseYear(raw,m.year));
+ const target=normalizeMetaTitle(raw),exact=metas.filter(m=>normalizeMetaTitle(m.name)===target&&sameReleaseYear(sourceTitle,m.year));
  let match=exact[0]||null;
  if(!match){
   const tokens=new Set(target.split(' ').filter(Boolean));
   const ranked=metas.map(m=>{const other=new Set(normalizeMetaTitle(m.name).split(' ').filter(Boolean)),overlap=[...tokens].filter(t=>other.has(t)).length,score=overlap/Math.max(1,new Set([...tokens,...other]).size);return {m,score}})
-   .filter(v=>v.score>=0.88&&sameReleaseYear(raw,v.m.year)).sort((a,b)=>b.score-a.score);
+   .filter(v=>v.score>=0.88&&sameReleaseYear(sourceTitle,v.m.year)).sort((a,b)=>b.score-a.score);
   match=ranked[0]?.m||null;
  }
  if(!match?.imdb_id)return null;
