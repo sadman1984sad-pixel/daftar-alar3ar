@@ -21,6 +21,7 @@ if(!js.includes('api.mymemory.translated.net/get')||!js.includes('findCinemetaMe
 if(!js.includes('metaLookupTried')||!js.includes('findCinemetaMetadata(x).then(meta=>')) throw Error('Failed M3U posters must try matching metadata artwork before using a placeholder');
 if(!js.includes('function suitablePoster(img)')||!js.includes('ratio>=1.05&&ratio<=2.2')) throw Error('Landscape Archive preview images must not be accepted as movie posters');
 if(!js.includes('sourceTitle.replace(/\\s*[\\[(](?:18|19|20)\\d{2}[\\])]\\s*$/')||!js.includes('sameReleaseYear(sourceTitle,m.year)')) throw Error('Bracketed release years must be stripped for accurate Cinemeta metadata matching');
+if(!js.includes("const archiveId=value=>{try{const u=new URL(String(value||''));")||!js.includes("parts[0]==='details'&&parts[1]")) throw Error('Archive.org subdomains and details URLs must resolve to item identifiers');
 if(!js.includes('const armZeroStart=token=>')||!js.includes('v.onplay=()=>armZeroStart(attemptToken)')) throw Error('Cinema must retry a source when playback remains at 0:00 after a user play action');
 if(!js.includes('app.append(top,search,hero,tabs,genreBar,st,spotlight,player,main,footer)')) throw Error('Cinema category navigation must appear before detail and playback content');
 if(!css.includes('grid-template-columns:82px minmax(0,1fr) 82px')) throw Error('Cinema mobile pager buttons must have fixed readable widths');
