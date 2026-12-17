@@ -169,8 +169,7 @@ jobs:
           script: |
             adb shell wm size 1080x2400
             adb shell wm density 480
-            cd android-webview-smoke
-            gradle connectedDebugAndroidTest
+            cd android-webview-smoke && gradle connectedDebugAndroidTest
       - name: Upload Android WebView instrumentation results
         if: always()
         uses: actions/upload-artifact@v4
