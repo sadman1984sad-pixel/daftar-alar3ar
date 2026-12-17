@@ -93,12 +93,17 @@ function genreArabic(value){return GENRE_AR[value]||value}
 function normalizeMetaTitle(value){return String(value||'').toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\b(18|19|20)\d{2}\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
 function sameReleaseYear(a,b){const ya=Number(String(a||'').match(/\b(18|19|20)\d{2}\b/)?.[0]||0),yb=Number(String(b||'').match(/\b(18|19|20)\d{2}\b/)?.[0]||0);return !ya||!yb||Math.abs(ya-yb)<=1}
 function card(x,translateTitle=false){
- const b=$('button','shc-card');b.type='button';b.setAttribute('aria-label','تفاصيل '+name(x));
- const frame=$('div','shc-poster-frame'),placeholder=fallbackNode(name(x));placeholder.classList.add('shc-poster-placeholder');const img=$('img','shc-poster');frame.append(placeholder,img);b.append(frame);bindPoster(img,x,placeholder);
+ const b=$('article','shc-card');b.setAttribute('aria-label','تفاصيل '+name(x));b.dataset.movieTitle=name(x);
+ const frame=$('div','shc-poster-frame'),placeholder=fallbackNode(name(x));placeholder.classList.add('shc-poster-placeholder');const img=$('img','shc-poster');frame.append(placeholder,img);bindPoster(img,x,placeholder);
+ if(Array.isArray(x.archiveVariants)&&x.archiveVariants.length){
+  const playButton=$('button','shc-card-play-overlay','▶ تشغيل داخل سينما شرف');playButton.type='button';playButton.setAttribute('aria-label','تشغيل '+name(x));playButton.onclick=()=>play(x,0);frame.append(playButton);
+ }
+ b.append(frame);
  const title=$('span','shc-card-title',name(x)),original=$('small','shc-card-original',name(x));original.hidden=true;
  b.append(title,original,$('small','shc-card-meta',[yearOf(x)||x.year,x.type==='series'?'مسلسل':'فيلم'].filter(Boolean).join(' · ')),$('small','shc-card-status',x.archiveVariants?.length?'رابط M3U متاح للتجربة':'لا يوجد بث ضمن M3U'));
  if(translateTitle)applyArabicText(title,original,name(x));
- b.onclick=()=>details(x);return b;
+ const detailButton=$('button','shc-btn shc-card-details','التفاصيل');detailButton.type='button';detailButton.setAttribute('aria-label','تفاصيل '+name(x));detailButton.onclick=()=>details(x);b.append(detailButton);
+ return b;
 }
 function section(root,kicker,title,items,translateTitles=false){
  const s=$('section','shc-section'),h=$('div','shc-section-head'),copy=$('div');
