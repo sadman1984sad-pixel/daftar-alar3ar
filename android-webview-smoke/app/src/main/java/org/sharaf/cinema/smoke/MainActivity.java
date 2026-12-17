@@ -1,6 +1,7 @@
 package org.sharaf.cinema.smoke;
 
 import android.app.Activity;
+import android.content.pm.PackageInfo;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
@@ -36,6 +37,10 @@ public final class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setSupportMultipleWindows(false);
+
+        PackageInfo webViewProvider = WebView.getCurrentWebViewPackage();
+        Log.i(TAG, "Android WebView provider: " + (webViewProvider == null
+                ? "unknown" : webViewProvider.packageName + " " + webViewProvider.versionName));
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
