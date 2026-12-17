@@ -7,13 +7,18 @@ const sw=fs.readFileSync('service-worker.js','utf8');
 if(!/function play\(x(?:,preferredIndex=0)?\)/.test(js)) throw Error('Cinema v3 play signature is missing');
 for(const token of ['sharafCinemaV4','v3-cinemeta.strem.io','function validMeta(x)','function renderDetails(x)','renderGenreButtons','shcGenreBar','Hls','shaka','mpegts','archiveVariants','SHARAF CINEMA']) if(!js.includes(token)) throw Error('Cinema v3 missing '+token);
 for(const token of ['.shc-hero','.shc-detail','.shc-player','.shc-card']) if(!css.includes(token)) throw Error('Cinema v3 stylesheet missing '+token);
-if(!html.includes('sharaf-cinema-v3.js?v=11')||!html.includes('sharaf-cinema-v3.css?v=8')) throw Error('Cinema v3 assets are not mounted');
+if(!html.includes('sharaf-cinema-v3.js?v=12')||!html.includes('sharaf-cinema-v3.css?v=9')) throw Error('Cinema v3 assets are not mounted');
 if(!html.includes('sharaf-cinema-m3u.js?v=5')||!html.includes('sharaf-cinema-m3u.css?v=4')) throw Error('Cinema M3U assets are not mounted');
-if(!sw.includes('sharaf-platform-v449-cinema-m3u-source-fallback')) throw Error('Cinema Arabic/player cache key is missing');
+if(!sw.includes('sharaf-platform-v450-cinema-card-play-overlay')) throw Error('Cinema Arabic/player cache key is missing');
 if(/sharaf-cinema-(global-v1|v2)\.(js|css)/.test(html+sw)) throw Error('Legacy cinema asset is still linked');
 if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poster fallback is missing');
 if(!css.includes('.shc-poster-frame .shc-poster-placeholder')) throw Error('Cinema cards must never have an empty poster while artwork is loading');
 if(js.includes('clearTimer();if(!img.isConnected)return;')) throw Error('Poster requests must start while cards are being assembled off-DOM');
+
+const cinemaCardSource=js.match(/function card\(x,translateTitle=false\)\{[\s\S]*?\n\}/)?.[0]||'';
+if(!cinemaCardSource.includes("$('article','shc-card')")||!cinemaCardSource.includes('shc-card-play-overlay')||!cinemaCardSource.includes('playButton.onclick=()=>play(x,0)')||!cinemaCardSource.includes('shc-card-details')||!cinemaCardSource.includes('detailButton.onclick=()=>details(x)')) throw Error('Every playable M3U card must show a direct play button and a separate details button');
+for(const token of ['.shc-card-play-overlay','.shc-card-details','z-index:5','visibility:visible']) if(!css.includes(token)) throw Error('Cinema card play overlay style missing '+token);
+
 if(!js.includes('/__ia_thumb.jpg')||!js.includes("img.referrerPolicy='no-referrer'")||!js.includes("img.loading='eager'")||!js.includes('5000')||!js.includes('shc-poster-frame')||!js.includes('shc-poster-placeholder')) throw Error('Cinema Archive thumbnail fallback and bounded image loading are missing');
 if(!js.includes('بقي المصدر عند 0:00')||!js.includes('armProgressWatch')) throw Error('Cinema must recover from a stalled 0:00 stream and retry alternate sources');
 for(const token of ['shcPlaybackRate','shcVolume','shcBrightness','shc-extra-controls','نافذة عائمة','لقطة شاشة']) if(!js.includes(token)) throw Error('Cinema player control missing '+token);

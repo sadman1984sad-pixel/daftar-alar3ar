@@ -327,3 +327,34 @@
   #cinema .shc-detail{grid-template-columns:minmax(96px,34%) minmax(0,1fr);gap:9px;padding:10px}
   #cinema .shc-detail-copy>*{max-width:100%;min-width:0}
 }
+
+
+/* v450: an always-visible, independent in-card play action for every playable M3U title. */
+#cinema .shc-card{cursor:default;box-sizing:border-box}
+#cinema .shc-poster-frame{position:relative;isolation:isolate}
+#cinema .shc-card-play-overlay{
+  position:absolute;z-index:5;left:9px;right:9px;bottom:9px;
+  display:flex;align-items:center;justify-content:center;
+  width:calc(100% - 18px);min-height:42px;box-sizing:border-box;
+  padding:8px 9px;border:1px solid #46ddf5;border-radius:12px;
+  background:linear-gradient(120deg,#087fbaef,#062d57f2);
+  color:#fff;font:inherit;font-size:13px;font-weight:900;
+  text-align:center;white-space:normal;line-height:1.35;
+  box-shadow:0 4px 12px #001b33a8;opacity:1;visibility:visible;
+  pointer-events:auto;cursor:pointer;
+}
+#cinema .shc-card-play-overlay:focus-visible,
+#cinema .shc-card-details:focus-visible{
+  outline:3px solid #83eaff;outline-offset:2px;
+}
+#cinema .shc-card-details{
+  display:block;width:calc(100% - 18px);min-height:40px;
+  margin:4px 9px 10px;padding:8px 10px;
+  border:1px solid #42617d;border-radius:10px;
+  background:#14243a;color:#eaf8ff;font:inherit;font-size:12px;
+  text-align:center;cursor:pointer;
+}
+@media(max-width:440px){
+  #cinema .shc-card-play-overlay{left:7px;right:7px;bottom:7px;width:calc(100% - 14px);min-height:40px;font-size:12px}
+  #cinema .shc-card-details{width:calc(100% - 14px);margin:4px 7px 8px}
+}
