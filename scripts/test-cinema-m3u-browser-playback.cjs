@@ -14,7 +14,8 @@ if (!cinemaSource.includes('timer=null,finalFallback=false') ||
 }
 const movies = (catalog.items || []).filter(item => item.type === 'movie' && Array.isArray(item.variants));
 const isMp4 = value => /[.]mp4(?:$|[?#])/i.test(value || '');
-const targets = movies.filter(item => /the dead creeper|infection.*2004|film grozy dla dzieci/i.test(item.title));
+const targets = movies.filter(item => /the most dangerous game|the brain that wouldn.?t die|carnival of souls/i.test(item.title));
+if (targets.length < 3) throw new Error('Fewer than three movie titles with known poster artwork are available for the browser gate.');
 const seen = new Set(targets.map(item => item.id || item.title));
 const candidates = [
   ...targets,
@@ -180,7 +181,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
       return {
         requested: imgs.length,
         loaded: imgs.filter(img => img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 150 && img.naturalHeight / img.naturalWidth >= 1.05 && img.naturalHeight / img.naturalWidth <= 2.2).length,
-        unresolved: imgs.filter(img => !img.complete || img.naturalWidth < 120 || img.naturalHeight < 150 || img.naturalHeight / img.naturalWidth < 1.05 || img.naturalHeight / img.naturalWidth > 2.2).length,
+        unresolved: imgs.filter(img => !img.complete || img.naturalWidth < 120 || img.naturalHeight < 150 || img.naturalHeight / img.naturalWidth  < 1.05 || img.naturalHeight / img.naturalWidth > 2.2).length,
         titleFallbacks: document.querySelectorAll('#cinema .shc-poster-placeholder').length,
         visiblePlaceholders: [...document.querySelectorAll('#cinema .shc-poster-placeholder')].filter(n => !n.hidden).length,
         blankSlots: [...document.querySelectorAll('#cinema .shc-poster-frame')].filter(frame => {
@@ -257,7 +258,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     };
     console.log('SHARAF_APP_M3U_PLAYBACK_SUMMARY', JSON.stringify(summary));
     if (pageErrors.length) throw new Error('Sharaf Cinema raised browser errors: ' + pageErrors.join(' | '));
-    if (posterSummary.loaded < Math.min(8,posterSummary.requested) || posterSummary.blankSlots > 0 || posterTargetResults.some(item=>!item.loaded&&!item.fallbackVisible)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + '/' + posterSummary.requested + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', target fallbacks=' + posterTargetResults.filter(item=>item.fallbackVisible).length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
+    if (posterSummary.loaded < Math.min(8,posterSummary.requested) || posterSummary.blankSlots > 0 || posterTargetResults.some(item=>!item.loaded)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + '/' + posterSummary.requested + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', target posters missing=' + posterTargetResults.filter(item=>!item.loaded).length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
 
     await page.locator('#cinema .shc-tabs button[data-tab="movies"]').click();
     await page.waitForFunction(() => !!document.querySelector('#cinema .shc-library-pager'), null, { timeout: 12000 });
