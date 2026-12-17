@@ -141,7 +141,7 @@ async function findCinemetaMetadata(x){
  const kind=x?.type==='series'?'series':'movie';
  if(x?.imdb_id){const r=await fetch(API+'/meta/'+kind+'/'+encodeURIComponent(x.imdb_id)+'.json',{cache:'force-cache'});if(!r.ok)return null;return (await r.json()).meta||null}
  const sourceTitle=String(x?.title||x?.name||'').trim();
- const raw=sourceTitle.replace(/\s*[\[(](?:18|19|20)\d{2}[\])\]\s*$/,'').trim();if(!raw)return null;
+ const raw=sourceTitle.replace(/\s*[\[(](?:18|19|20)\d{2}[\])]\s*$/,'').trim();if(!raw)return null;
  const requestedYear=sourceTitle.match(/\b(?:18|19|20)\d{2}\b/)?.[0]||'any';
  const cacheKey='meta:'+kind+':'+normalizeMetaTitle(raw)+':'+requestedYear,cached=read(cacheKey,null);if(cached)return cached;
  const response=await fetch(API+'/catalog/'+kind+'/top/search='+encodeURIComponent(raw)+'.json',{cache:'force-cache'});if(!response.ok)return null;
