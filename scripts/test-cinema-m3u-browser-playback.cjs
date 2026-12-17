@@ -8,8 +8,9 @@ const root = path.resolve(process.cwd());
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'cinema', 'm3u-catalog.json'), 'utf8'));
 const cinemaSource = fs.readFileSync(path.join(root, 'sharaf-cinema-v3.js'), 'utf8');
 if (!cinemaSource.includes('timer=null,finalFallback=false') ||
-    !cinemaSource.includes('if(finalFallback)return;if(suitablePoster(img))') ||
-    !cinemaSource.includes('img.onerror=()=>{if(!finalFallback)tryCandidate()}')) {
+    !cinemaSource.includes('finalFallback=true') ||
+    !cinemaSource.includes('img.onload=()=>{clearTimer();if(finalFallback)return;imageAttempts.push') ||
+    !cinemaSource.includes('img.onerror=()=>{imageAttempts.push({url:candidate,error:true});if(!finalFallback)tryCandidate()}')) {
   throw new Error('Cinema poster fallback is not protected from late image-load events.');
 }
 const movies = (catalog.items || []).filter(item => item.type === 'movie' && Array.isArray(item.variants));
@@ -311,6 +312,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     if (detailLayout.genres && detailLayout.genres.bottom > detailLayout.detail.top + 2) throw new Error('Cinema genres overlap detail content: ' + JSON.stringify(detailLayout));
     if (detailLayout.actions && (detailLayout.actions.top < detailLayout.detail.top || detailLayout.actions.bottom > detailLayout.detail.bottom + 2)) throw new Error('Cinema favorite/action buttons escape the detail card: ' + JSON.stringify(detailLayout));
     if (!detailLayout.playerFollowsDetail) throw new Error('Cinema player must follow the details section in normal document flow: ' + JSON.stringify(detailLayout));
+    if (targetedResults.filter(item => item.ok && item.currentTime >= 0.5).length < Math.min(3, targets.length)) throw new Error('Target movies did not all advance currentTime: ' + JSON.stringify(targetedResults));
     if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
   } finally {
     await browser.close();
