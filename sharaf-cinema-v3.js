@@ -33,13 +33,14 @@ function imageCandidates(x){
 function suitablePoster(img){
  const w=Number(img?.naturalWidth)||0,h=Number(img?.naturalHeight)||0;
  const ratio=w>0?h/w:0;
- return w>=120&&h>=150&&ratio>=1.05&&ratio<=2.2;
+ // Archive.org artwork may be square or moderately landscape; the poster frame crops it.
+ return w>=120&&h>=120&&ratio>=0.7&&ratio<=2.2;
 }
 function bindPoster(img,x,placeholder=null){
- const candidates=imageCandidates(x);let nextIndex=0,metaLookupTried=false,timer=null,finalFallback=false;
+ const candidates=imageCandidates(x);let nextIndex=0,metaLookupTried=false,timer=null,finalFallback=false;const imageAttempts=[];
  img.alt=name(x);img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';
  const clearTimer=()=>{if(timer){clearTimeout(timer);timer=null}};
- const fallback=()=>{clearTimer();finalFallback=true;if(img.parentNode)img.remove();if(placeholder)placeholder.hidden=false};
+ const fallback=()=>{clearTimer();finalFallback=true;if(placeholder){placeholder.dataset.imageAttempts=JSON.stringify(imageAttempts);placeholder.hidden=false}if(img.parentNode)img.remove()};
  const tryMetadataArtwork=()=>{
   clearTimer();
   if(finalFallback)return;
@@ -59,8 +60,8 @@ function bindPoster(img,x,placeholder=null){
   if(finalFallback)return;
   if(nextIndex>=candidates.length){tryMetadataArtwork();return}
   const candidate=candidates[nextIndex++];
-  img.onload=()=>{clearTimer();if(finalFallback)return;if(suitablePoster(img)){if(placeholder)placeholder.remove()}else tryCandidate()};
-  img.onerror=()=>{if(!finalFallback)tryCandidate()};
+  img.onload=()=>{clearTimer();if(finalFallback)return;imageAttempts.push({url:candidate,width:img.naturalWidth,height:img.naturalHeight,ratio:img.naturalWidth?Number((img.naturalHeight/img.naturalWidth).toFixed(3)):0});if(suitablePoster(img)){if(placeholder)placeholder.remove()}else tryCandidate()};
+  img.onerror=()=>{imageAttempts.push({url:candidate,error:true});if(!finalFallback)tryCandidate()};
   img.src=candidate;
   timer=setTimeout(()=>{if(!finalFallback&&(!img.complete||!suitablePoster(img)))tryCandidate()},5000);
  };
