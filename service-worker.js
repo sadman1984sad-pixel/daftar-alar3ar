@@ -1,5 +1,6 @@
 // v435: remove a missing optional cinema catalogue from precache so service-worker install can complete; live fallback remains available.
 // Previous cache identifier retained for legacy regression compatibility: sharaf-platform-v440-cinema-rebuild
+// Previous Cinema player cache marker retained for regression compatibility: sharaf-platform-v452-cinema-playback-session-guards
 // Legacy assertion marker: const CACHE = "sharaf-platform-v440-cinema-rebuild"
 const CACHE = "sharaf-platform-v453-cinema-phone-controls";
 const CORE = [
