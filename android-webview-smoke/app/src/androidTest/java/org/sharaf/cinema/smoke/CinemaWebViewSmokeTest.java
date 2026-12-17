@@ -62,9 +62,9 @@ public final class CinemaWebViewSmokeTest {
                     layout.optInt("buttons") > 0);
 
             StringBuilder attempts = new StringBuilder();
-            boolean played = false;
-            int sampleCount = Math.min(6, layout.optInt("buttons"));
-            for (int i = 0; i < sampleCount && !played; i++) {
+            int playedFilms = 0;
+            int sampleCount = Math.min(8, layout.optInt("buttons"));
+            for (int i = 0; i < sampleCount; i++) {
                 String click = "(()=>{const b=document.querySelectorAll('#cinema .shc-card-play-overlay')[" + i + "];"
                         + "if(!b)return false;b.scrollIntoView({block:'center'});b.click();return true})()";
                 if (!Boolean.parseBoolean(evaluate(webView, click))) {
@@ -74,25 +74,42 @@ public final class CinemaWebViewSmokeTest {
 
                 long deadline = System.currentTimeMillis() + PER_FILM_TIMEOUT_MS;
                 JSONObject media = null;
+                boolean thisFilmPlayed = false;
                 while (System.currentTimeMillis() < deadline) {
                     media = evaluateObject(webView,
                             "JSON.stringify((()=>{const v=document.querySelector('#shcPlayer video');"
                             + "return {time:v?.currentTime||0,paused:v?.paused??true,readyState:v?.readyState||0,"
                             + "networkState:v?.networkState||0,errorCode:v?.error?.code||0,"
+                            + "videoWidth:v?.videoWidth||0,videoHeight:v?.videoHeight||0,"
                             + "status:document.querySelector('#shcPlayerStatus')?.textContent||'',"
                             + "visible:!!v&&!document.querySelector('#shcPlayer')?.classList.contains('shc-hidden')};})())");
-                    if (media.optDouble("time") >= 0.5) {
-                        played = true;
+                    if (media.optDouble("time") >= 0.5
+                            && media.optInt("videoWidth") > 0
+                            && media.optInt("videoHeight") > 0
+                            && !media.optBoolean("paused")) {
+                        thisFilmPlayed = true;
+                        playedFilms++;
                         break;
                     }
                     Thread.sleep(500L);
                 }
-                attempts.append("item ").append(i).append(": ").append(media).append("; ");
+                String title = evaluate(webView,
+                        "(()=>{const b=document.querySelectorAll('#cinema .shc-card-play-overlay')[" + i + "];"
+                        + "return b?.closest('.shc-card')?.querySelector('.shc-card-title')?.textContent||'عنوان غير معروف'})()");
+                attempts.append(title).append(": ")
+                        .append(thisFilmPlayed ? "VIDEO_ADVANCED_AND_FRAME_DECODED" : "NO_PLAYBACK")
+                        .append(" ").append(media).append("; ");
+                if (thisFilmPlayed) {
+                    evaluate(webView, "(()=>{const v=document.querySelector('#shcPlayer video');if(v)v.pause();return true})()");
+                }
             }
 
-            assertTrue("No sampled M3U film advanced to 0.5 seconds in Android System WebView. "
-                    + "The presence of a play icon is not counted as playback. Attempts: " + attempts,
-                    played);
+            int requiredPlayableFilms = Math.min(3, sampleCount);
+            assertTrue("Only " + playedFilms + " of " + sampleCount
+                    + " sampled films played in Android System WebView; at least "
+                    + requiredPlayableFilms + " must advance and decode video frames. "
+                    + "Play icons alone are not counted as playback. Attempts: " + attempts,
+                    playedFilms >= requiredPlayableFilms);
 
             JSONObject playerLayout = evaluateObject(webView,
                     "JSON.stringify((()=>{const nodes=[...document.querySelectorAll('#shcPlayer .shc-actions>*')].map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width}});"
