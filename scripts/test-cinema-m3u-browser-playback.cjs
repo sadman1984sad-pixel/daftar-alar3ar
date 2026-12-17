@@ -141,7 +141,12 @@ async function playThroughCinemaCard(page, movie) {
     return { found: true, playButton: true, visible: rect.width >= 80 && rect.height >= 30 && getComputedStyle(button).visibility !== 'hidden' && Number(getComputedStyle(button).opacity) > 0 };
   }, movie.title);
   if (!cardState.playButton || !cardState.visible) return { ok: false, reason: 'visible in-card play button is missing', ...cardState };
-  const button = page.locator('#cinema .shc-card-play-overlay').first();
+  const cardIndex = await page.evaluate(title =>
+    [...document.querySelectorAll('#cinema .shc-card')].findIndex(card => card.dataset.movieTitle === title),
+    movie.title
+  );
+  if (cardIndex < 0) return { ok: false, reason: 'exact M3U card disappeared before click' };
+  const button = page.locator('#cinema .shc-card').nth(cardIndex).locator('.shc-card-play-overlay');
   await button.click({ timeout: 5000 });
   try {
     await page.waitForFunction(() => {
