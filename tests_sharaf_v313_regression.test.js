@@ -15,7 +15,7 @@ if(!js.includes('fallbackNode')||!js.includes('img.onerror')) throw Error('Poste
 if(!css.includes('.shc-poster-frame .shc-poster-placeholder')) throw Error('Cinema cards must never have an empty poster while artwork is loading');
 if(js.includes('clearTimer();if(!img.isConnected)return;')) throw Error('Poster requests must start while cards are being assembled off-DOM');
 
-const cinemaCardSource=js.match(/function card\\(x,translateTitle=false\\)\\{[\\s\\S]*?\\n\\}/)?.[0]||'';
+const cinemaCardSource=js.match(/function card\(x,translateTitle=false\)\{[\s\S]*?\n\}/)?.[0]||'';
 if(!cinemaCardSource.includes("$('article','shc-card')")||!cinemaCardSource.includes('shc-card-play-overlay')||!cinemaCardSource.includes('playButton.onclick=()=>play(x,0)')||!cinemaCardSource.includes('shc-card-details')||!cinemaCardSource.includes('detailButton.onclick=()=>details(x)')) throw Error('Every playable M3U card must show a direct play button and a separate details button');
 for(const token of ['.shc-card-play-overlay','.shc-card-details','z-index:5','visibility:visible']) if(!css.includes(token)) throw Error('Cinema card play overlay style missing '+token);
 
