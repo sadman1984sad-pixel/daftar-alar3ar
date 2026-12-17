@@ -4,6 +4,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.webkit.WebView;
+import android.content.pm.PackageInfo;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -31,6 +32,10 @@ public final class CinemaWebViewSmokeTest {
             scenario.onActivity(activity -> webViewRef.set(activity.getWebViewForTest()));
             WebView webView = webViewRef.get();
             assertNotNull("Android System WebView was not created", webView);
+            PackageInfo provider = WebView.getCurrentWebViewPackage();
+            assertNotNull("Android System WebView provider is not installed", provider);
+            assertTrue("Playback test must run in Android System WebView, not the Chrome browser: " + provider.packageName,
+                    !provider.packageName.toLowerCase().contains("chrome"));
 
             JSONObject page = waitForCatalog(webView);
             assertTrue("Cinema section did not finish loading its M3U catalogue: " + page,
