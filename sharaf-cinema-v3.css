@@ -358,3 +358,9 @@
   #cinema .shc-card-play-overlay{left:7px;right:7px;bottom:7px;width:calc(100% - 14px);min-height:40px;font-size:12px}
   #cinema .shc-card-details{width:calc(100% - 14px);margin:4px 7px 8px}
 }
+
+
+/* v453: keep the primary playback action visible below the poster on small Android screens. */
+#cinema .shc-card-play-action{display:block!important;width:calc(100% - 14px)!important;min-height:44px!important;margin:6px 7px 4px!important;padding:9px 8px!important;box-sizing:border-box!important;border:1px solid #46ddf5!important;border-radius:11px!important;background:linear-gradient(120deg,#087fba,#062d57)!important;color:#fff!important;font:inherit!important;font-size:13px!important;font-weight:900!important;white-space:normal!important;line-height:1.4!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+#cinema .shc-card-play-action:disabled{background:#263447!important;border-color:#526175!important;color:#c2cad5!important;opacity:1!important;cursor:not-allowed!important;}
+#cinema .shc-card-details{margin-top:4px!important;}
