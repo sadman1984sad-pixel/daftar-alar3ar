@@ -215,27 +215,28 @@ async function play(x,preferredIndex=0){
  v.pause();if(state.mediaEngine?.destroy)try{state.mediaEngine.destroy()}catch{}state.mediaEngine=null;
  v.removeAttribute('src');v.querySelectorAll('source,track').forEach(n=>n.remove());v.load();
  const q=state.nodes.quality;q.replaceChildren(...variants.map((item,i)=>{const o=$('option','',item.label||('مصدر '+(i+1)));o.value=String(i);return o}));q.value=String(Math.min(Math.max(0,preferredIndex),variants.length-1));
- let current=Math.min(Math.max(0,preferredIndex),variants.length-1),manual=false,attempted=new Set(),attemptToken=0,startTimer=null,progressTimer=null,zeroTimer=null;
+ let current=Math.min(Math.max(0,preferredIndex),variants.length-1),manual=false,attempted=new Set(),attemptToken=0,startTimer=null,progressTimer=null,zeroTimer=null,activeSourceMatches=()=>true;
  const clearTimers=()=>{if(startTimer){clearTimeout(startTimer);startTimer=null}if(progressTimer){clearTimeout(progressTimer);progressTimer=null}if(zeroTimer){clearTimeout(zeroTimer);zeroTimer=null}};
  const isCurrent=token=>isSession()&&token===attemptToken;
+ const isActiveAttempt=token=>isCurrent(token)&&activeSourceMatches();
  state.cancelPlayback=clearTimers;
  const armZeroStart=token=>{
   if(zeroTimer){clearTimeout(zeroTimer);zeroTimer=null}
-  if(!isCurrent(token)||manual||v.paused||v.currentTime>=.5)return;
+  if(!isActiveAttempt(token)||manual||v.paused||v.currentTime>=.5)return;
   zeroTimer=setTimeout(()=>{
    zeroTimer=null;
-   if(!isCurrent(token)||manual||v.paused||v.currentTime>=.5)return;
+   if(!isActiveAttempt(token)||manual||v.paused||v.currentTime>=.5)return;
    playerMessage('لم يبدأ الفيديو من هذا المصدر؛ أنتقل تلقائياً إلى مصدر بديل…');
    next();
   },8500);
  };
  const armProgressWatch=token=>{
   if(progressTimer)clearTimeout(progressTimer);
-  if(!isCurrent(token)||manual||v.paused)return;
+  if(!isActiveAttempt(token)||manual||v.paused)return;
   const before=v.currentTime;
   progressTimer=setTimeout(()=>{
    progressTimer=null;
-   if(!isCurrent(token)||manual||v.paused)return;
+   if(!isActiveAttempt(token)||manual||v.paused)return;
    if(v.currentTime<=before+.12){playerMessage('توقف وصول بيانات الفيديو من هذا المصدر؛ أنتقل إلى نسخة أخرى…');next()}
    else armProgressWatch(token);
   },12000);
@@ -249,17 +250,18 @@ async function play(x,preferredIndex=0){
   const item=variants[index],url=item?.url;if(!item)return;clearTimers();current=index;attempted.add(index);manual=false;const token=++attemptToken;q.value=String(index);
   if(state.mediaEngine?.destroy)try{state.mediaEngine.destroy()}catch{}state.mediaEngine=null;
   v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(n=>n.remove());v.load();
-  const ext=(new URL(url)).pathname.toLowerCase().split('.').pop();
-  v.onerror=()=>{if(!isCurrent(token))return;const currentSource=safeUrl(v.currentSrc||v.src),expectedSource=safeUrl(url);if(!['m3u8','mpd','ts'].includes(ext)&&currentSource&&expectedSource&&currentSource!==expectedSource)return;if(!manual&&attempted.size<variants.length)next();else if(!manual)playerMessage('تعذر تشغيل الفيلم من جميع النسخ المتاحة. جرّب مصدراً آخر لاحقاً.')};
-  v.onloadedmetadata=()=>{if(!isCurrent(token))return;const saved=state.progress.find(p=>p.id===x.archiveIdentifier);if(saved?.time>0&&Number.isFinite(v.duration)&&saved.time<v.duration)try{v.currentTime=saved.time}catch{}};
-  v.onplay=()=>{if(isCurrent(token))armZeroStart(token)};
-  v.oncanplay=()=>{if(!isCurrent(token)||!v.paused)return;if(startTimer){clearTimeout(startTimer);startTimer=null}playerMessage('وصلت بيانات الفيديو. اضغط تشغيل إذا لم يبدأ تلقائياً.')};
-  v.onplaying=()=>{if(!isCurrent(token))return;if(startTimer){clearTimeout(startTimer);startTimer=null}if(zeroTimer){clearTimeout(zeroTimer);zeroTimer=null}playerMessage('الفيديو يعمل الآن داخل سينما شرف.');armProgressWatch(token)};
-  v.ontimeupdate=()=>{if(!isCurrent(token))return;if(!v.paused){if(v.currentTime>=.5&&zeroTimer){clearTimeout(zeroTimer);zeroTimer=null}armProgressWatch(token)}};
-  v.onwaiting=()=>{if(!isCurrent(token))return;playerMessage('توقف تدفق الفيديو مؤقتاً؛ أراقب وصول البيانات…');if(v.currentTime>.5)armProgressWatch(token);else armZeroStart(token)};
-  v.onstalled=()=>{if(!isCurrent(token))return;playerMessage('المصدر متوقف عن إرسال البيانات. سأجرب مصدراً بديلاً إن لم يبدأ قريباً…');armZeroStart(token)};
+  const ext=(new URL(url)).pathname.toLowerCase().split('.').pop(),expectedSource=safeUrl(url),directMedia=!['m3u8','mpd','ts'].includes(ext);
+  activeSourceMatches=()=>!directMedia||!!expectedSource&&safeUrl(v.currentSrc)===expectedSource;
+  v.onerror=()=>{if(!isActiveAttempt(token))return;if(!manual&&attempted.size<variants.length)next();else if(!manual)playerMessage('تعذر تشغيل الفيلم من جميع النسخ المتاحة. جرّب مصدراً آخر لاحقاً.')};
+  v.onloadedmetadata=()=>{if(!isActiveAttempt(token))return;const saved=state.progress.find(p=>p.id===x.archiveIdentifier);if(saved?.time>0&&Number.isFinite(v.duration)&&saved.time<v.duration)try{v.currentTime=saved.time}catch{}};
+  v.onplay=()=>{if(isActiveAttempt(token))armZeroStart(token)};
+  v.oncanplay=()=>{if(!isActiveAttempt(token)||!v.paused)return;if(startTimer){clearTimeout(startTimer);startTimer=null}playerMessage('وصلت بيانات الفيديو. اضغط تشغيل إذا لم يبدأ تلقائياً.')};
+  v.onplaying=()=>{if(!isActiveAttempt(token))return;if(startTimer){clearTimeout(startTimer);startTimer=null}if(zeroTimer){clearTimeout(zeroTimer);zeroTimer=null}playerMessage('الفيديو يعمل الآن داخل سينما شرف.');armProgressWatch(token)};
+  v.ontimeupdate=()=>{if(!isActiveAttempt(token))return;if(!v.paused){if(v.currentTime>=.5&&zeroTimer){clearTimeout(zeroTimer);zeroTimer=null}armProgressWatch(token)}};
+  v.onwaiting=()=>{if(!isActiveAttempt(token))return;playerMessage('توقف تدفق الفيديو مؤقتاً؛ أراقب وصول البيانات…');if(v.currentTime>.5)armProgressWatch(token);else armZeroStart(token)};
+  v.onstalled=()=>{if(!isActiveAttempt(token))return;playerMessage('المصدر متوقف عن إرسال البيانات. سأجرب مصدراً بديلاً إن لم يبدأ قريباً…');armZeroStart(token)};
   playerMessage('جارٍ تجهيز المصدر '+(item.label||index+1)+' ('+ext.toUpperCase()+')…');
-  startTimer=setTimeout(()=>{if(isCurrent(token)&&!manual&&!v.paused&&v.currentTime<.25){playerMessage('بقي المصدر عند 0:00 ولم يرسل بيانات الفيديو؛ أجرب المصدر البديل…');next()}},12000);
+  startTimer=setTimeout(()=>{if(isActiveAttempt(token)&&!manual&&!v.paused&&v.currentTime<.25){playerMessage('بقي المصدر عند 0:00 ولم يرسل بيانات الفيديو؛ أجرب المصدر البديل…');next()}},12000);
   try{
    if(ext==='m3u8'){
     if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
