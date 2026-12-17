@@ -358,3 +358,29 @@
   #cinema .shc-card-play-overlay{left:7px;right:7px;bottom:7px;width:calc(100% - 14px);min-height:40px;font-size:12px}
   #cinema .shc-card-details{width:calc(100% - 14px);margin:4px 7px 8px}
 }
+
+
+/* Phone reliability fix: keep the play action in normal document flow. */
+#cinema .shc-card-play-action{
+ display:flex!important;align-items:center;justify-content:center;
+ width:calc(100% - 16px);min-height:46px;margin:8px;
+ padding:10px 8px;box-sizing:border-box;
+ border:1px solid #46ddf5;border-radius:12px;
+ background:linear-gradient(120deg,#087fba,#062d57);
+ color:#fff;font:inherit;font-size:13px;font-weight:900;
+ line-height:1.4;text-align:center;white-space:normal;
+ visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+#cinema .shc-card-play-action:focus-visible{outline:3px solid #83eaff;outline-offset:2px}
+#cinema .shc-card{min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box}
+#cinema .shc-poster-frame{min-width:0;min-height:170px}
+#cinema .shc-card-details{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:600px){
+ #cinema .shc-app{padding-left:10px;padding-right:10px;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+ #cinema .shc-library-filters{grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ #cinema .shc-library-filters select{width:100%;min-width:0;max-width:100%;min-height:48px;box-sizing:border-box}
+ #cinema .shc-year-groups{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ #cinema .shc-player .shc-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+ #cinema .shc-player .shc-actions>*{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ #cinema .shc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
