@@ -50,7 +50,7 @@ const testHtml = `<!doctype html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/sharaf-cinema-v3.css?v=9"></head>
 <body><section id="cinema" aria-label="سينما شرف"></section>
-<script src="/sharaf-cinema-v3.js?v=12"></script></body></html>`;
+<script src="/sharaf-cinema-v3.js?v=13"></script></body></html>`;
 
 function startServer() {
   const server = http.createServer((req, res) => {
