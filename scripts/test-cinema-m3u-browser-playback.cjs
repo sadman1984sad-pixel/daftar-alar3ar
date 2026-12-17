@@ -211,7 +211,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
         const image = card?.querySelector('img.shc-poster');
         return {
           title,
-          loaded: !!image && image.complete && image.naturalWidth >= 120 && image.naturalHeight >= 80,
+          loaded: !!image && image.complete && image.naturalWidth >= 120 && image.naturalHeight >= 150 && image.naturalHeight / image.naturalWidth >= 1.05 && image.naturalHeight / image.naturalWidth <= 2.2,
           width: image?.naturalWidth || 0,
           height: image?.naturalHeight || 0,
           fallbackVisible: !!card?.querySelector(".shc-poster-placeholder:not([hidden])"),
