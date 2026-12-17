@@ -358,3 +358,22 @@
   #cinema .shc-card-play-overlay{left:7px;right:7px;bottom:7px;width:calc(100% - 14px);min-height:40px;font-size:12px}
   #cinema .shc-card-details{width:calc(100% - 14px);margin:4px 7px 8px}
 }
+
+
+/* v444: Android phone controls must stay inside their own layout columns. */
+#cinema select,
+#cinema input,
+#cinema textarea{box-sizing:border-box;min-width:0;max-width:100%;}
+#cinema .shc-library-filters select{display:block;width:100%;max-width:100%;box-sizing:border-box;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#cinema .shc-player>.shc-actions{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:9px;width:100%;min-width:0;box-sizing:border-box;}
+#cinema .shc-player>.shc-actions>select,
+#cinema .shc-player>.shc-actions>button{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0;}
+#cinema .shc-player>.shc-actions>select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#cinema .shc-actions{min-width:0;max-width:100%;box-sizing:border-box;flex-wrap:wrap;}
+#cinema .shc-actions>*{min-width:0;max-width:100%;box-sizing:border-box;}
+@media(max-width:440px){
+  #cinema .shc-library-filters{grid-template-columns:minmax(0,1fr);gap:8px;}
+  #cinema .shc-library-filters select{min-height:46px;padding:10px 12px;}
+  #cinema .shc-player{padding:11px;}
+  #cinema .shc-player video{min-height:170px;}
+}
