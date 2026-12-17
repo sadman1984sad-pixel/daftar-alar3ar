@@ -217,7 +217,8 @@ async function playThroughSharafPlayer(page, movie, variant) {
           fallbackVisible: !!card?.querySelector(".shc-poster-placeholder:not([hidden])"),
           height: image?.naturalHeight || 0,
           fallback: !!card?.querySelector('.shc-poster-fallback'),
-          imageUrl: image?.currentSrc || ''
+          imageUrl: image?.currentSrc || '',
+          imageAttempts: card?.querySelector('.shc-poster-placeholder')?.dataset.imageAttempts || ''
         };
       }, movie.title);
       posterTargetResults.push(result);
