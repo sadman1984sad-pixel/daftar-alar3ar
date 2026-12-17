@@ -22,8 +22,8 @@ function imageCandidates(x){
  if(id)add('https://archive.org/download/'+encodeURIComponent(id)+'/__ia_thumb.jpg');
  const title=String(x?.title||x?.name||'').toLowerCase();
  if(/\\binfection\\b/.test(title)&&/2004/.test(title))add('https://image.tmdb.org/t/p/w500/zCMSiJQ0iigWKaizcHN6Qv0tGqz.jpg');
- if(/the dead creeper/.test(title)){add('https://archive.org/services/img/ShadowFilmsTheDeadCreeper');add('https://archive.org/download/ShadowFilmsTheDeadCreeper/__ia_thumb.jpg')}
- if(/film grozy dla dzieci/.test(title)){add('https://archive.org/services/img/film-grozy-dla-dzieci-horror-film-for-kids');add('https://archive.org/download/film-grozy-dla-dzieci-horror-film-for-kids/__ia_thumb.jpg')}
+ if(/the dead creeper/.test(title)){add('https://invisiblenetwork.tv/thumbs/ia/ShadowFilmsTheDeadCreeper.jpg');add('https://archive.org/services/img/ShadowFilmsTheDeadCreeper');add('https://archive.org/download/ShadowFilmsTheDeadCreeper/__ia_thumb.jpg')}
+ if(/film grozy dla dzieci/.test(title))add('https://www.nowehoryzonty.pl/pliki/grafiki/program10/SZCZECHURA/MORDERCZY_KIELEK_KONTRA_GIGA_KOTEK/pdvd_002.bmp.jpg');
  const imdb=String(x?.imdb_id||'').trim();
  if(/^tt\\d+$/i.test(imdb)){add('https://images.metahub.space/poster/medium/'+imdb+'/img');add('https://images.metahub.space/background/medium/'+imdb+'/img')}
  add(x?.background);
@@ -32,8 +32,7 @@ function imageCandidates(x){
 function suitablePoster(img){
  const w=Number(img?.naturalWidth)||0,h=Number(img?.naturalHeight)||0;
  const ratio=w>0?h/w:0;
- // Archive item artwork may be square or landscape; the poster frame crops it with object-fit:cover.
- return w>=120&&h>=80&&ratio>=0.45&&ratio<=3.0;
+ return w>=120&&h>=150&&ratio>=1.05&&ratio<=2.2;
 }
 function bindPoster(img,x,placeholder=null){
  const candidates=imageCandidates(x);let nextIndex=0,metaLookupTried=false,timer=null,finalFallback=false;
