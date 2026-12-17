@@ -37,9 +37,9 @@ const mime = {
 const testHtml = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/sharaf-cinema-v3.css?v=8"></head>
+<link rel="stylesheet" href="/sharaf-cinema-v3.css?v=9"></head>
 <body><section id="cinema" aria-label="سينما شرف"></section>
-<script src="/sharaf-cinema-v3.js?v=11"></script></body></html>`;
+<script src="/sharaf-cinema-v3.js?v=12"></script></body></html>`;
 
 function startServer() {
   const server = http.createServer((req, res) => {
@@ -122,6 +122,56 @@ async function playThroughSharafPlayer(page, movie, variant) {
       window.SharafCinemaPlayM3U(data);
     });
   }, payload);
+}
+
+async function playThroughCinemaCard(page, movie) {
+  const search = page.locator('#cinema input[type="search"]');
+  await search.fill(movie.title);
+  await page.locator('#cinema .shc-search').evaluate(form => form.requestSubmit());
+  await page.waitForFunction(title =>
+    [...document.querySelectorAll('#cinema .shc-card')].some(card => card.dataset.movieTitle === title),
+    movie.title,
+    { timeout: 12000 }
+  );
+  const cardState = await page.evaluate(title => {
+    const card = [...document.querySelectorAll('#cinema .shc-card')].find(node => node.dataset.movieTitle === title);
+    const button = card?.querySelector('.shc-card-play-overlay');
+    if (!card || !button) return { found: !!card, playButton: false, visible: false };
+    const rect = button.getBoundingClientRect();
+    return { found: true, playButton: true, visible: rect.width >= 80 && rect.height >= 30 && getComputedStyle(button).visibility !== 'hidden' && Number(getComputedStyle(button).opacity) > 0 };
+  }, movie.title);
+  if (!cardState.playButton || !cardState.visible) return { ok: false, reason: 'visible in-card play button is missing', ...cardState };
+  const button = page.locator('#cinema .shc-card-play-overlay').first();
+  await button.click({ timeout: 5000 });
+  try {
+    await page.waitForFunction(() => {
+      const player = document.querySelector('#shcPlayer');
+      const video = player?.querySelector('video');
+      return !!player && !player.classList.contains('shc-hidden') && !!video && video.currentTime >= 0.5;
+    }, null, { timeout: 25000 });
+    return await page.evaluate(() => {
+      const video = document.querySelector('#shcPlayer video');
+      return {
+        ok: !!video && video.currentTime >= 0.5,
+        currentTime: video?.currentTime || 0,
+        readyState: video?.readyState || 0,
+        errorCode: video?.error?.code || null,
+        status: document.querySelector('#shcPlayerStatus')?.textContent || ''
+      };
+    });
+  } catch {
+    return await page.evaluate(() => {
+      const video = document.querySelector('#shcPlayer video');
+      return {
+        ok: false,
+        reason: 'card play button did not advance the main player',
+        currentTime: video?.currentTime || 0,
+        readyState: video?.readyState || 0,
+        errorCode: video?.error?.code || null,
+        status: document.querySelector('#shcPlayerStatus')?.textContent || ''
+      };
+    });
+  }
 }
 
 (async () => {
@@ -210,14 +260,16 @@ async function playThroughSharafPlayer(page, movie, variant) {
       const result = await page.evaluate(title => {
         const card = [...document.querySelectorAll('#cinema .shc-card')].find(node => node.getAttribute('aria-label') === 'تفاصيل ' + title);
         const image = card?.querySelector('img.shc-poster');
+        const playButton = card?.querySelector('.shc-card-play-overlay');
+        const playRect = playButton?.getBoundingClientRect();
         return {
           title,
           loaded: !!image && image.complete && image.naturalWidth >= 120 && image.naturalHeight >= 120 && image.naturalHeight / image.naturalWidth >= 0.7 && image.naturalHeight / image.naturalWidth <= 2.2,
           width: image?.naturalWidth || 0,
           height: image?.naturalHeight || 0,
           fallbackVisible: !!card?.querySelector(".shc-poster-placeholder:not([hidden])"),
-          height: image?.naturalHeight || 0,
           fallback: !!card?.querySelector('.shc-poster-fallback'),
+          playButtonVisible: !!playButton && playRect.width >= 80 && playRect.height >= 30 && getComputedStyle(playButton).visibility !== 'hidden' && Number(getComputedStyle(playButton).opacity) > 0,
           imageUrl: image?.currentSrc || ''
         };
       }, movie.title);
@@ -243,9 +295,18 @@ async function playThroughSharafPlayer(page, movie, variant) {
       }
       if (passed.length >= 3) break;
     }
+
+    const overlayPlaybackResults = [];
+    for (const movie of targets.slice(0, 3)) {
+      const result = await playThroughCinemaCard(page, movie);
+      overlayPlaybackResults.push({ title: movie.title, ...result });
+      console.log(result.ok ? 'SHARAF CINEMA CARD PLAY OK:' : 'SHARAF CINEMA CARD PLAY FAILED:', movie.title, JSON.stringify(result));
+    }
+
     const summary = {
       catalogueMovies: movies.length,
       targetedMovies: targetedResults,
+      cardOverlayPlayback: overlayPlaybackResults,
       testedVariants: passed.length + failed.length,
       playableMovies: passed.length,
       failedAttempts: failed.length,
@@ -258,7 +319,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     };
     console.log('SHARAF_APP_M3U_PLAYBACK_SUMMARY', JSON.stringify(summary));
     if (pageErrors.length) throw new Error('Sharaf Cinema raised browser errors: ' + pageErrors.join(' | '));
-    if (posterSummary.loaded < Math.min(8,posterSummary.requested) || posterSummary.blankSlots > 0 || posterTargetResults.length !== Math.min(3,targets.length) || posterTargetResults.some(item=>!item.loaded)) throw new Error('Cinema poster acceptance failed: loaded=' + posterSummary.loaded + '/' + posterSummary.requested + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', target fallbacks=' + posterTargetResults.filter(item=>item.fallbackVisible).length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
+    if (posterSummary.loaded < Math.min(8,posterSummary.requested) || posterSummary.blankSlots > 0 || posterTargetResults.length !== Math.min(3,targets.length) || posterTargetResults.some(item=>!item.loaded || !item.playButtonVisible)) throw new Error('Cinema poster/card-action acceptance failed: loaded=' + posterSummary.loaded + '/' + posterSummary.requested + ', blank slots=' + posterSummary.blankSlots + ', target posters=' + targetPosterCount + '/' + posterTargetResults.length + ', target fallbacks=' + posterTargetResults.filter(item=>item.fallbackVisible).length + ', image failures=' + JSON.stringify(imageFailures.slice(0,12)) + ', responses=' + JSON.stringify(imageResponses.slice(0,12)));
 
     await page.locator('#cinema .shc-tabs button[data-tab="movies"]').click();
     await page.waitForFunction(() => !!document.querySelector('#cinema .shc-library-pager'), null, { timeout: 12000 });
@@ -289,7 +350,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     if (layout.genres && layout.status && layout.genres.bottom > layout.status.top + 2) throw new Error('Cinema genre bar overlaps the loading status: ' + JSON.stringify(layout));
     if (layout.pagerButtons.length!==2 || layout.pagerButtons.some(b=>b.width<80||b.height>60||b.scrollWidth>b.clientWidth+2)) throw new Error('Cinema pager buttons are too narrow or wrap vertically: ' + JSON.stringify(layout.pagerButtons));
 
-    await page.locator('#cinema #shcMain .shc-card').first().click();
+    await page.locator('#cinema #shcMain .shc-card-details').first().click();
     await page.waitForFunction(() => !!document.querySelector('#cinema .shc-detail'), null, { timeout: 15000 });
     const detailLayout = await page.evaluate(() => {
       const detail = document.querySelector('#cinema .shc-detail')?.getBoundingClientRect();
@@ -313,6 +374,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
     if (detailLayout.actions && (detailLayout.actions.top < detailLayout.detail.top || detailLayout.actions.bottom > detailLayout.detail.bottom + 2)) throw new Error('Cinema favorite/action buttons escape the detail card: ' + JSON.stringify(detailLayout));
     if (!detailLayout.playerFollowsDetail) throw new Error('Cinema player must follow the details section in normal document flow: ' + JSON.stringify(detailLayout));
     if (targetedResults.filter(item => item.ok && item.currentTime >= 0.5).length < Math.min(3, targets.length)) throw new Error('Target movies did not all advance currentTime: ' + JSON.stringify(targetedResults));
+    if (overlayPlaybackResults.length !== Math.min(3, targets.length) || overlayPlaybackResults.some(item => !item.ok || item.currentTime < 0.5)) throw new Error('In-card play button failed on one or more target films: ' + JSON.stringify(overlayPlaybackResults));
     if (passed.length < 3) throw new Error('The actual Sharaf Cinema player could not play and advance at least three distinct M3U movies.');
   } finally {
     await browser.close();
