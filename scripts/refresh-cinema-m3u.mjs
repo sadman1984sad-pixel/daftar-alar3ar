@@ -9,7 +9,6 @@ const SOURCES=[
  {id:'legalfree-movies',name:'Public Domain VOD · Movies',type:'movie',url:'https://theitguyglobal.github.io/legalFreeIPTVplaylist/movies.m3u',evidence:'https://theitguyglobal.github.io/legalFreeIPTVplaylist/credits.html'},
  {id:'iptvnexus-movies',name:'IPTV Nexus · Free VOD Movies',type:'movie',url:'https://dearbulut.github.io/iptv/playlists/vod/movies.m3u',evidence:'https://github.com/dearbulut/iptv'},
  {id:'iptvnexus-series',name:'IPTV Nexus · Free VOD Series',type:'series',url:'https://dearbulut.github.io/iptv/playlists/vod/series.m3u',evidence:'https://github.com/dearbulut/iptv'},
- {id:'archivewatch-vod',name:'Archive Watch · Public-domain M3U',type:'mixed',url:'https://archivewatch.org/feeds/archivewatch.m3u',evidence:'https://archivewatch.org/'},
  {id:'nexonic-movies',name:'Nexonic · VOD Movies',type:'movie',url:N+'/vod/movies.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  {id:'nexonic-series',name:'Nexonic · VOD Series',type:'series',url:N+'/vod/series.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
  {id:'nexonic-media-all',name:'Nexonic · Open Media',type:'mixed',url:N+'/media/all.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
@@ -26,7 +25,7 @@ function classifyGenres(group,title){const s=(String(group||'')+' '+String(title
 async function verify(x){try{const ext=new URL(x.url).pathname.toLowerCase().split('.').pop();if(ext==='m3u8'){const r=await get(x.url,{},15000);if(!r.ok)return false;const body=(await r.text()).slice(0,160000);return /#EXTM3U/i.test(body)&&/#EXT-X-ENDLIST/i.test(body)}if(ext==='mpd'){const r=await get(x.url,{},15000);if(!r.ok)return false;const body=(await r.text()).slice(0,100000);return /<MPD\b/i.test(body)&&/type=["']static["']/i.test(body)}const r=await get(x.url,{Range:'bytes=0-575',Accept:'application/octet-stream,video/*;q=0.9,*/*;q=0.5'},12000);if(r.status!==206){await r.body?.cancel();return false}const range=r.headers.get('content-range')||'';if(!/^bytes\s+0-\d+\/\d+/i.test(range)){await r.body?.cancel();return false}const b=new Uint8Array(await r.arrayBuffer()),ascii=(start,end)=>String.fromCharCode(...b.slice(start,end));if(['mp4','m4v','mov','3gp'].includes(ext))return b.length>=12&&ascii(4,8)==='ftyp';if(['webm','mkv'].includes(ext))return b.length>=4&&b[0]===0x1a&&b[1]===0x45&&b[2]===0xdf&&b[3]===0xa3;if(['ogg','ogv'].includes(ext))return b.length>=4&&ascii(0,4)==='OggS';if(ext==='avi')return b.length>=12&&ascii(0,4)==='RIFF'&&ascii(8,12)==='AVI ';if(ext==='ts')return b.length>=377&&b[0]===0x47&&b[188]===0x47&&b[376]===0x47;return false}catch{return false}}
 async function pool(items,limit,fn){let cursor=0;await Promise.all(Array.from({length:limit},async()=>{while(cursor<items.length){const i=cursor++;await fn(items[i],i)}}))}
 async function main(){const reports=[],raw=[];await pool(SOURCES,6,async s=>{try{const r=await get(s.url,{'user-agent':'SharafCinemaM3URefresh/2.0'});if(!r.ok)throw Error('HTTP '+r.status);const entries=parse(await r.text(),s);raw.push(...entries);reports.push({id:s.id,ok:true,parsed:entries.length})}catch(e){reports.push({id:s.id,ok:false,error:String(e.message||e)})}});const unique=new Map();for(const x of raw)if(!unique.has(x.url))unique.set(x.url,x);const candidates=[...unique.values()],passed=[];
-const verificationCandidates=SOURCES.flatMap(s=>candidates.filter(x=>x.sourceId===s.id).slice(0,3));
+const verificationCandidates=SOURCES.flatMap(s=>candidates.filter(x=>x.sourceId===s.id).slice(0,6));
 await pool(verificationCandidates,24,async x=>{
  if(await verify(x))passed.push({...x,verifiedAt:new Date().toISOString(),verification:'HTTP range or static manifest + '+new URL(x.url).pathname.split('.').pop().toUpperCase()+' container signature'});
 });
@@ -41,11 +40,12 @@ const releaseYear=x=>{const y=Number(x.year||String(x.title||'').match(/\b(18|19
 const groups=new Map();for(const x of listed){const key=x.type+':'+norm(x.title)+':'+releaseYear(x);if(!norm(x.title))continue;let g=groups.get(key);if(!g){g={id:'m3u:'+key,title:x.title,group:x.group,poster:x.poster,type:x.type,year:x.year||'',imdb_id:x.imdb_id||'',tmdb_id:x.tmdb_id||'',description:x.description||'',country:x.country||'',language:x.language||'',variants:[],sources:[],genres:[],verifiedAt:new Date().toISOString()};groups.set(key,g)}if(!g.poster&&x.poster)g.poster=x.poster;if(!g.year&&x.year)g.year=x.year;if(!g.imdb_id&&x.imdb_id)g.imdb_id=x.imdb_id;if(!g.tmdb_id&&x.tmdb_id)g.tmdb_id=x.tmdb_id;if(!g.description&&x.description)g.description=x.description;if(!g.country&&x.country)g.country=x.country;if(!g.language&&x.language)g.language=x.language;for(const genre of (x.genres||[]))if(!g.genres.includes(genre))g.genres.push(genre);if(!g.variants.some(v=>v.url===x.url))g.variants.push({url:x.url,label:x.sourceName+' · '+new URL(x.url).pathname.split('.').pop().toUpperCase(),sourceId:x.sourceId,sourceName:x.sourceName,evidence:x.evidence,verification:x.verification,sampleVerified:!!x.sampleVerified});if(!g.sources.includes(x.sourceName))g.sources.push(x.sourceName)}// Retain the previously published M3U library so a feed outage cannot empty Cinema.
 let previousItems=[];
 try{const previous=JSON.parse(await readFile('cinema/m3u-catalog.json','utf8'));previousItems=Array.isArray(previous.items)?previous.items:[]}catch{}
+const activeSourceIds=new Set(SOURCES.map(source=>source.id));
 for(const [previousIndex,old] of previousItems.entries()){
  const titleKey=norm(old.title);if(!titleKey||!old.type||!Array.isArray(old.variants))continue;
  const key=old.type+':'+titleKey+':'+releaseYear(old);
  let g=groups.get(key);
- if(!g){g={...old,id:old.id||'m3u:'+key,variants:[],sources:Array.isArray(old.sources)?old.sources.slice():[],genres:Array.isArray(old.genres)?old.genres.slice():[],verifiedAt:old.verifiedAt||new Date().toISOString()};groups.set(key,g)}
+ if(!g){g={...old,id:old.id||'m3u:'+key,variants:[],sources:[],genres:Array.isArray(old.genres)?old.genres.slice():[],verifiedAt:old.verifiedAt||new Date().toISOString()};groups.set(key,g)}
  if(g.previousIndex===undefined)g.previousIndex=previousIndex;
  if(!g.poster&&old.poster)g.poster=old.poster;
  if(!g.year&&old.year)g.year=old.year;
@@ -56,17 +56,18 @@ for(const [previousIndex,old] of previousItems.entries()){
  if(!g.language&&old.language)g.language=old.language;
  for(const genre of old.genres||[])if(!g.genres.includes(genre))g.genres.push(genre);
  for(const v of old.variants){
-  if(!v.url||!v.evidence||g.variants.some(existing=>existing.url===v.url))continue;
+  if(!activeSourceIds.has(v.sourceId)||!v.url||!v.evidence||g.variants.some(existing=>existing.url===v.url))continue;
   g.variants.push({...v,verification:v.verification||'Previously catalogued M3U variant',retainedFromPrevious:true});
   const sourceName=v.sourceName||v.sourceId;if(sourceName&&!g.sources.includes(sourceName))g.sources.push(sourceName);
  }
 }
-const knownVariant=v=>!!(v.sampleVerified||v.retainedFromPrevious||/HTTP range or static manifest/.test(v.verification||''));
+const knownVariant=v=>!!(v.sampleVerified||/HTTP range or static manifest/.test(v.verification||''));
 for(const g of groups.values())g.variants.sort((a,b)=>Number(knownVariant(b))-Number(knownVariant(a)));
+let prunedRetiredOnlyTitles=0;for(const [key,g] of groups){if(!g.variants.length){groups.delete(key);prunedRetiredOnlyTitles++}}
 const items=[...groups.values()].map(g=>({...g,sourceCount:(g.sources||[]).length,variantCount:g.variants.length}));
 items.sort((a,b)=>(a.previousIndex??Number.MAX_SAFE_INTEGER)-(b.previousIndex??Number.MAX_SAFE_INTEGER)||Number(b.variants.some(knownVariant))-Number(a.variants.some(knownVariant))||String(a.title).localeCompare(String(b.title)));
 if(!passed.length)throw Error('No M3U variants passed the per-feed sample check; previous catalogue preserved. '+JSON.stringify(reports));
 const catalogueVariants=items.reduce((n,item)=>n+item.variants.length,0);
 const verifiedVariants=items.reduce((n,item)=>n+item.variants.filter(knownVariant).length,0);
-await mkdir('cinema',{recursive:true});const payload={schema:2,generatedAt:new Date().toISOString(),refreshHours:24,matching:'normalized title + year-insensitive grouping; each title carries all verified source variants',sources:SOURCES.map(({id,name,url,evidence,type})=>({id,name,url,evidence,type})),reports,counts:{sources:SOURCES.length,feedsFetched:reports.filter(x=>x.ok).length,uniqueCandidates:candidates.length,verifiedVariants,catalogueVariants,sampledVerifiedVariants:passed.length,retainedTitles:previousItems.length,matchedTitles:items.length,multiSourceTitles:items.filter(x=>x.variantCount>1).length,movies:items.filter(x=>x.type==='movie').length,genreCounts:Object.fromEntries([...new Set(items.flatMap(x=>x.genres||[]))].map(g=>[g,items.filter(x=>(x.genres||[]).includes(g)).length])),series:items.filter(x=>x.type==='series').length},items};await writeFile('cinema/m3u-catalog.json',JSON.stringify(payload,null,2)+'\n');console.log(JSON.stringify({counts:payload.counts,reports},null,2))}
+await mkdir('cinema',{recursive:true});const payload={schema:2,generatedAt:new Date().toISOString(),refreshHours:24,matching:'normalized title + release year; new source variants are sample-verified and untested listings are labelled; retired-feed variants are excluded',sources:SOURCES.map(({id,name,url,evidence,type})=>({id,name,url,evidence,type})),reports,counts:{sources:SOURCES.length,feedsFetched:reports.filter(x=>x.ok).length,uniqueCandidates:candidates.length,verifiedVariants,catalogueVariants,sampledVerifiedVariants:passed.length,previousCatalogueTitles:previousItems.length,retainedTitles:items.filter(x=>x.variants.some(v=>v.retainedFromPrevious)).length,prunedRetiredOnlyTitles,matchedTitles:items.length,multiSourceTitles:items.filter(x=>x.variantCount>1).length,movies:items.filter(x=>x.type==='movie').length,genreCounts:Object.fromEntries([...new Set(items.flatMap(x=>x.genres||[]))].map(g=>[g,items.filter(x=>(x.genres||[]).includes(g)).length])),series:items.filter(x=>x.type==='series').length},items};await writeFile('cinema/m3u-catalog.json',JSON.stringify(payload,null,2)+'\n');console.log(JSON.stringify({counts:payload.counts,reports},null,2))}
 main().catch(e=>{console.error(e);process.exit(1)});
