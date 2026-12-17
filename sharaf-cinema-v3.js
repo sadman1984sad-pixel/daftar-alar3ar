@@ -21,9 +21,10 @@ function imageCandidates(x){
  if(id)add('https://archive.org/services/img/'+encodeURIComponent(id));
  if(id)add('https://archive.org/download/'+encodeURIComponent(id)+'/__ia_thumb.jpg');
  const title=String(x?.title||x?.name||'').toLowerCase();
- if(/\binfection\b/.test(title)&&/2004/.test(title))add('https://image.tmdb.org/t/p/w500/zCMSiJQ0iigWKaizcHN6Qv0tGqz.jpg');
- if(/the dead creeper/.test(title)){add('https://invisiblenetwork.tv/thumbs/ia/ShadowFilmsTheDeadCreeper.jpg');add('https://archive.org/services/img/ShadowFilmsTheDeadCreeper');add('https://archive.org/download/ShadowFilmsTheDeadCreeper/__ia_thumb.jpg')}
- if(/film grozy dla dzieci/.test(title))add('https://www.nowehoryzonty.pl/pliki/grafiki/program10/SZCZECHURA/MORDERCZY_KIELEK_KONTRA_GIGA_KOTEK/pdvd_002.bmp.jpg');
+ const portraitCrop=url=>add('https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=500&h=700&fit=cover&output=jpg');
+ if(/\binfection\b/.test(title)&&/2004/.test(title)){add('https://image.tmdb.org/t/p/w500/zCMSiJQ0iigWKaizcHN6Qv0tGqz.jpg');add('https://www.dvdfr.com/images/dvd/covers/200x280/27552922588ac4d43b5d87e2a33ebde3/38652/old-infection.0.jpg')}
+ if(/the dead creeper/.test(title)){add('https://invisiblenetwork.tv/thumbs/ia/ShadowFilmsTheDeadCreeper.jpg');add('https://archive.org/services/img/ShadowFilmsTheDeadCreeper');add('https://archive.org/download/ShadowFilmsTheDeadCreeper/__ia_thumb.jpg');portraitCrop('https://archive.org/services/img/ShadowFilmsTheDeadCreeper')}
+ if(/film grozy dla dzieci/.test(title)){add('https://www.nowehoryzonty.pl/pliki/grafiki/program10/SZCZECHURA/MORDERCZY_KIELEK_KONTRA_GIGA_KOTEK/pdvd_002.bmp.jpg');portraitCrop('https://archive.org/services/img/film-grozy-dla-dzieci-horror-film-for-kids')}
  const imdb=String(x?.imdb_id||'').trim();
  if(/^tt\d+$/i.test(imdb)){add('https://images.metahub.space/poster/medium/'+imdb+'/img');add('https://images.metahub.space/background/medium/'+imdb+'/img')}
  add(x?.background);
