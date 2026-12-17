@@ -96,13 +96,16 @@ function sameReleaseYear(a,b){const ya=Number(String(a||'').match(/\b(18|19|20)\
 function card(x,translateTitle=false){
  const b=$('article','shc-card');b.setAttribute('aria-label','تفاصيل '+name(x));b.dataset.movieTitle=name(x);
  const frame=$('div','shc-poster-frame'),placeholder=fallbackNode(name(x));placeholder.classList.add('shc-poster-placeholder');const img=$('img','shc-poster');frame.append(placeholder,img);bindPoster(img,x,placeholder);
- if(Array.isArray(x.archiveVariants)&&x.archiveVariants.length){
-  const playButton=$('button','shc-card-play-overlay','▶ تشغيل داخل سينما شرف');playButton.type='button';playButton.setAttribute('aria-label','تشغيل '+name(x));playButton.onclick=()=>play(x,0);frame.append(playButton);
- }
  b.append(frame);
  const title=$('span','shc-card-title',name(x)),original=$('small','shc-card-original',name(x));original.hidden=true;
  b.append(title,original,$('small','shc-card-meta',[yearOf(x)||x.year,x.type==='series'?'مسلسل':'فيلم'].filter(Boolean).join(' · ')),$('small','shc-card-status',x.archiveVariants?.length?'رابط M3U متاح للتجربة':'لا يوجد بث ضمن M3U'));
  if(translateTitle)applyArabicText(title,original,name(x));
+ if(Array.isArray(x.archiveVariants)&&x.archiveVariants.length){
+  const playButton=$('button','shc-btn shc-card-play-action','▶ تشغيل داخل سينما شرف');
+  playButton.type='button';playButton.setAttribute('aria-label','تشغيل '+name(x));
+  playButton.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();play(x,0)});
+  b.append(playButton);
+ }
  const detailButton=$('button','shc-btn shc-card-details','التفاصيل');detailButton.type='button';detailButton.setAttribute('aria-label','تفاصيل '+name(x));detailButton.onclick=()=>details(x);b.append(detailButton);
  return b;
 }
