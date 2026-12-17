@@ -14,7 +14,7 @@ if (!cinemaSource.includes('timer=null,finalFallback=false') ||
 }
 const movies = (catalog.items || []).filter(item => item.type === 'movie' && Array.isArray(item.variants));
 const isMp4 = value => /[.]mp4(?:$|[?#])/i.test(value || '');
-const targets = movies.filter(item => /the dead creeper|infection.*2004|film grozy dla dzieci/i.test(item.title));
+const targets = movies.filter(item => /the most dangerous game|the brain that wouldn.?t die|carnival of souls/i.test(item.title));
 const seen = new Set(targets.map(item => item.id || item.title));
 const candidates = [
   ...targets,
@@ -179,18 +179,18 @@ async function playThroughSharafPlayer(page, movie, variant) {
       const imgs = [...document.querySelectorAll('#cinema img.shc-poster')];
       return {
         requested: imgs.length,
-        loaded: imgs.filter(img => img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 120 && img.naturalHeight / img.naturalWidth  >= 0.5 && img.naturalHeight / img.naturalWidth <= 2.2).length,
-        unresolved: imgs.filter(img => !img.complete || img.naturalWidth < 120 || img.naturalHeight < 120 || img.naturalHeight / img.naturalWidth  < 0.5 || img.naturalHeight / img.naturalWidth > 2.2).length,
+        loaded: imgs.filter(img => img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 150 && img.naturalHeight / img.naturalWidth  >= 1.05 && img.naturalHeight / img.naturalWidth <= 2.2).length,
+        unresolved: imgs.filter(img => !img.complete || img.naturalWidth < 120 || img.naturalHeight < 150 || img.naturalHeight / img.naturalWidth  < 1.05 || img.naturalHeight / img.naturalWidth > 2.2).length,
         titleFallbacks: document.querySelectorAll('#cinema .shc-poster-placeholder').length,
         visiblePlaceholders: [...document.querySelectorAll('#cinema .shc-poster-placeholder')].filter(n => !n.hidden).length,
         blankSlots: [...document.querySelectorAll('#cinema .shc-poster-frame')].filter(frame => {
           const img = frame.querySelector('img.shc-poster');
           const placeholder = frame.querySelector('.shc-poster-placeholder');
-          const usable = img && img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 120 && img.naturalHeight / img.naturalWidth  >= 0.5 && img.naturalHeight / img.naturalWidth <= 2.2;
+          const usable = img && img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 150 && img.naturalHeight / img.naturalWidth  >= 1.05 && img.naturalHeight / img.naturalWidth <= 2.2;
           const fallbackVisible = placeholder && !placeholder.hidden && placeholder.getBoundingClientRect().width > 0 && placeholder.getBoundingClientRect().height > 0;
           return !usable && !fallbackVisible;
         }).length,
-        sample: imgs.slice(0, 8).map(img => ({ title: img.alt, loaded: img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 120 && img.naturalHeight/img.naturalWidth  >= 0.5 && img.naturalHeight/img.naturalWidth <= 2.2, width: img.naturalWidth, height: img.naturalHeight }))
+        sample: imgs.slice(0, 8).map(img => ({ title: img.alt, loaded: img.complete && img.naturalWidth >= 120 && img.naturalHeight >= 150 && img.naturalHeight/img.naturalWidth  >= 1.05 && img.naturalHeight/img.naturalWidth <= 2.2, width: img.naturalWidth, height: img.naturalHeight }))
       };
     });
     console.log('SHARAF_CINEMA_POSTER_SUMMARY', JSON.stringify(posterSummary));
@@ -211,7 +211,7 @@ async function playThroughSharafPlayer(page, movie, variant) {
         const image = card?.querySelector('img.shc-poster');
         return {
           title,
-          loaded: !!image && image.complete && image.naturalWidth >= 120 && image.naturalHeight >= 120 && image.naturalHeight / image.naturalWidth  >= 0.5 && image.naturalHeight / image.naturalWidth <= 2.2,
+          loaded: !!image && image.complete && image.naturalWidth >= 120 && image.naturalHeight >= 150 && image.naturalHeight / image.naturalWidth  >= 1.05 && image.naturalHeight / image.naturalWidth <= 2.2,
           width: image?.naturalWidth || 0,
           height: image?.naturalHeight || 0,
           fallbackVisible: !!card?.querySelector(".shc-poster-placeholder:not([hidden])"),
