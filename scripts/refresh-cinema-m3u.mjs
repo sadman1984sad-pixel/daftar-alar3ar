@@ -1,5 +1,5 @@
 // Refresh many openly licensed/public-domain M3U VOD feeds.
-// Only direct HTTPS MP4 files from reviewed media hosts are admitted.
+// Only direct HTTPS media files from reviewed open-media hosts are admitted.
 // Entries are grouped by normalized title so one film can expose alternate playlist sources.
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const N='https://nexonic-technologies.github.io/nexonic-iptv/playlists';
@@ -22,13 +22,13 @@ async function get(url,headers={},timeout=18000){const c=new AbortController(),t
 function parse(text,source){
  const out=[];let meta={};
  const isNexonicMedia=source.id.startsWith('nexonic-media-');
- for(const raw of text.replace(/^\\uFEFF/,'').split(/\\r?\\n/)){
+ for(const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)){
   const line=raw.trim();if(!line)continue;
   if(line.startsWith('#EXTINF')){
    let quoted=false,comma=-1;
    for(let i=8;i<line.length;i++){if(line[i]==='"')quoted=!quoted;else if(line[i]===','&&!quoted){comma=i;break}}
    const a=comma<0?line.slice(8):line.slice(8,comma);
-   const attr=k=>a.match(new RegExp('(?:^|\\\\s)'+k+'="([^"]*)"','i'))?.[1]||'';
+   const attr=k=>a.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1]||'';
    meta={
     title:attr('tvg-name')||(comma<0?'':line.slice(comma+1).trim().replace(/^"|"$/g,'')),
     group:attr('group-title'),logo:attr('tvg-logo'),
@@ -47,18 +47,18 @@ function parse(text,source){
   if(line.startsWith('#'))continue;
   try{
    const u=new URL(line);
-   if(u.protocol!=='https:'||!/(^|\\.)archive\\.org$|(^|\\.)wikimedia\\.org$|(^|\\.)blender\\.org$/.test(u.hostname)||!/\\.(mp4|m4v|webm|ogv|ogg|mov|mkv|avi|3gp|mpd|m3u8|ts)$/i.test(u.pathname)||!meta.title||(meta.license&&/NC|NON.?COMMERCIAL/i.test(meta.license))){meta={};continue}
+   if(u.protocol!=='https:'||!/(^|\.)archive\.org$|(^|\.)wikimedia\.org$|(^|\.)blender\.org$/.test(u.hostname)||!/\.(mp4|m4v|webm|ogv|ogg|mov|mkv|avi|3gp|mpd|m3u8|ts)$/i.test(u.pathname)||!meta.title||(meta.license&&/NC|NON.?COMMERCIAL/i.test(meta.license))){meta={};continue}
    const declared=String(meta.kind||'').trim().toLowerCase();
    const group=String(meta.group||'').trim();
-   const openMediaGroup=/^Open media\\s*[·:|/]\\s*(?:films?|silent films?|documentaries|animation|science and space|history and newsreels)$/i.test(group);
-   const hasOpenMediaRights=!!meta.license&&(!/^CC BY(?:-SA)?\\b/i.test(meta.license)||!!meta.author||/^https:\\/\\/commons\\.wikimedia\\.org\\/wiki\\/File:/i.test(meta.sourceUrl||''));
+   const openMediaGroup=/^Open media\s*[·:|/]\s*(?:films?|silent films?|documentaries|animation|science and space|history and newsreels)$/i.test(group);
+   const hasOpenMediaRights=!!meta.license&&(!/^CC BY(?:-SA)?\b/i.test(meta.license)||!!meta.author||/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(meta.sourceUrl||''));
    let type=null;
    if(/^(movie|film|vod-movie|feature-film)s?$/.test(declared))type='movie';
    else if(/^(series|show|tvshow|episode)s?$/.test(declared))type='series';
    else if(source.type==='movie'||source.type==='series')type=source.type;
    else if(isNexonicMedia&&openMediaGroup&&hasOpenMediaRights)type='movie';
-   else if(/^(movies?|films?)(?:\\s*[:|/]|$)/i.test(group))type='movie';
-   else if(/^(series|shows?|episodes?)(?:\\s*[:|/]|$)/i.test(group))type='series';
+   else if(/^(movies?|films?)(?:\s*[:|/]|$)/i.test(group))type='movie';
+   else if(/^(series|shows?|episodes?)(?:\s*[:|/]|$)/i.test(group))type='series';
    if(!type){meta={};continue}
    out.push({
     title:meta.title,group:group||'غير مصنف',poster:meta.logo||'',url:u.href,type,
