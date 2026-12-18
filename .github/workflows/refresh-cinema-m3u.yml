@@ -2,7 +2,7 @@ name: Refresh Sharaf Cinema M3U VOD sources
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, android-webview-smoke-v444]
     paths:
       - 'scripts/refresh-cinema-m3u.mjs'
       - 'scripts/refresh-cinema-live-channels.mjs'
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -38,6 +38,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/cinema-m3u-catalog
+          base: ${{ github.ref_name }}
           delete-branch: true
           add-paths: |
             cinema/m3u-catalog.json
