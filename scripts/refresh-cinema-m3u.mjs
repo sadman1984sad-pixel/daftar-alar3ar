@@ -11,7 +11,7 @@ const SOURCES=[
  {id:'iptvnexus-series',name:'IPTV Nexus · Free VOD Series',type:'series',url:'https://dearbulut.github.io/iptv/playlists/vod/series.m3u',evidence:'https://github.com/dearbulut/iptv'},
  {id:'archivewatch-vod',name:'Archive Watch · Films and series',type:'mixed',url:'https://archivewatch.org/feeds/archivewatch.m3u',evidence:'https://archivewatch.org/'},
  {id:'streamfeeds-archive-movies',name:'Stream Feeds · Internet Archive movies',type:'movie',url:'https://streamfeeds.github.io/web/m3u/eng-archive-films.m3u8',evidence:'https://streamfeeds.github.io/web/sources/eng-archive-films.html'},
- {id:'simpleiptv-open-films',name:'SimpleIPTV · Open and public-domain films',type:'movie',url:'https://simpleiptv.app/sample-playlist.m3u',evidence:'https://simpleiptv.app/credits/'}
+ {id:'simpleiptv-open-films',name:'SimpleIPTV · Open and public-domain films',type:'movie',url:'https://simpleiptv.app/sample-playlist.m3u',evidence:'https://simpleiptv.app/credits/'},
  // Keep the broad open-media feed ahead of overlapping Nexonic VOD playlists so URL de-duplication
  // preserves its licence/author attribution instead of attributing those same files to generic VOD feeds.
  {id:'nexonic-media-all',name:'Nexonic · Open Media',type:'mixed',url:N+'/media/all.m3u',evidence:'https://github.com/nexonic-technologies/nexonic-iptv'},
