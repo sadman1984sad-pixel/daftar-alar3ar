@@ -1,36 +1,109 @@
 {
-  "schema": 2,
-  "statusText": "تُقرأ قوائم M3U المتعددة في عملية التحديث، ثم تُفحص حقوق كل عنصر وصحة ملف الفيديو. لا يظهر الفيلم كمتاح حتى يجتاز اختبار تشغيل المتصفح. لا توجد ضمانة أن كل عنوان في القوائم سيعمل في كل بلد أو جهاز.",
+  "schema": 3,
+  "statusText": "17 نقطة إدخال من عدة مشاريع ومكتبات مفتوحة. تُفحص حقوق كل عنوان ورابطه؛ ولا يُصنَّف أي عنصر على أنه يعمل حتى يجتاز اختبار تشغيل فعلي. تختلف الإتاحة بحسب البلد والجهاز، ولا تتضمن هذه القائمة روابط اشتراكات أو مصادر مقرصنة.",
   "sources": [
     {
-      "name": "OnlineM3U – أفلام الملكية العامة",
+      "name": "OnlineM3U — أفلام ملكية عامة",
       "url": "https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/movies.m3u",
       "type": "أفلام",
-      "note": "قائمة VOD عامة؛ تُفحص روابطها وحقوقها قبل اعتمادها."
+      "note": "قائمة أفلام عامة؛ فحص الترخيص والملف قبل الإدراج."
     },
     {
-      "name": "OnlineM3U – المسلسلات",
+      "name": "OnlineM3U — مسلسلات",
       "url": "https://raw.githubusercontent.com/OnlineM3U/publicdomainm3u/main/series.m3u",
       "type": "مسلسلات",
-      "note": "قائمة حلقات عامة؛ يجري التحقق من كل حلقة."
+      "note": "قائمة مسلسلات؛ فحص حقوق كل عنصر وملف الفيديو."
     },
     {
-      "name": "Legal Free IPTV – الأفلام",
+      "name": "Legal Free IPTV — قائمة BiskyT",
       "url": "https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u",
       "type": "أفلام",
-      "note": "قائمة يذكر ناشرها أنها تضم أفلاماً عامة أو مفتوحة الترخيص، ويضع مرجع الحقوق لكل عنصر."
+      "note": "قائمة أفلام مفتوحة الحقوق؛ لا يُعتمد إلا ما يثبت ترخيصه."
     },
     {
-      "name": "Nexonic – أفلام VOD مفتوحة",
+      "name": "Legal Free IPTV — المصدر الأصلي",
+      "url": "https://theitguyglobal.github.io/legalFreeIPTVplaylist/movies.m3u",
+      "type": "أفلام",
+      "note": "نقطة إدخال مستقلة ظاهرياً؛ تُزال التكرارات وتُراجع نسب الحقوق."
+    },
+    {
+      "name": "IPTV Nexus — أفلام VOD",
+      "url": "https://dearbulut.github.io/iptv/playlists/vod/movies.m3u",
+      "type": "أفلام",
+      "note": "قائمة مرشحة؛ فحص عنصر فردي لحقوق الملكية وصحة ملف MP4."
+    },
+    {
+      "name": "IPTV Nexus — مسلسلات VOD",
+      "url": "https://dearbulut.github.io/iptv/playlists/vod/series.m3u",
+      "type": "مسلسلات",
+      "note": "قائمة حلقات مرشحة؛ لا تُعرض كمتاحة قبل اجتياز الاختبار."
+    },
+    {
+      "name": "Nexonic — أفلام VOD",
       "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u",
       "type": "أفلام",
-      "note": "قائمة VOD متجددة؛ تُعاد مراجعة الترخيص والملف والتشغيل محلياً."
+      "note": "قائمة VOD مفتوحة؛ تخضع للتحقق من الترخيص والملف."
     },
     {
-      "name": "Nexonic – مسلسلات VOD مفتوحة",
+      "name": "Nexonic — مسلسلات VOD",
       "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u",
       "type": "مسلسلات",
-      "note": "قائمة حلقات VOD؛ لا تُعتمد إلا بعد فحص كل حلقة."
+      "note": "قائمة حلقات VOD مفتوحة؛ فحص الملف والحقوق قبل النشر."
+    },
+    {
+      "name": "Nexonic — مكتبة الوسائط",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/all.m3u",
+      "type": "أفلام ووثائقيات",
+      "note": "تجميع وسائط مفتوحة؛ تصفية النوع والتكرار وحقوق كل عنصر."
+    },
+    {
+      "name": "Nexonic — أفلام",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/films.m3u",
+      "type": "أفلام",
+      "note": "مصدر فرعي؛ لا يُحسب كتغذية مستقلة عند وجود نفس الملف في مصدر آخر."
+    },
+    {
+      "name": "Nexonic — وثائقيات",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/documentary.m3u",
+      "type": "وثائقيات",
+      "note": "وثائقيات مفتوحة؛ مراجعة الملف والترخيص."
+    },
+    {
+      "name": "Nexonic — رسوم متحركة",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/animation.m3u",
+      "type": "رسوم متحركة",
+      "note": "رسوم متحركة مفتوحة؛ فحص الترخيص والملف."
+    },
+    {
+      "name": "Nexonic — تاريخ",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/history.m3u",
+      "type": "تاريخ",
+      "note": "أفلام تاريخية مفتوحة؛ فحص عنصر فردي."
+    },
+    {
+      "name": "Nexonic — علوم",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/science.m3u",
+      "type": "علوم",
+      "note": "مواد علمية مفتوحة؛ فحص عنصر فردي."
+    },
+    {
+      "name": "Nexonic — أفلام صامتة",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/silent.m3u",
+      "type": "أفلام صامتة",
+      "note": "أفلام صامتة مفتوحة؛ فحص عنصر فردي."
+    },
+    {
+      "name": "Cinedantan — فهرس الملكية العامة",
+      "url": "https://github.com/yelabb/cinedantan",
+      "type": "أفلام",
+      "note": "فهرس اكتشاف لأكثر من 2,100 عنوان. لا يُقبل العنوان إلا بعد تحقق منفصل من ترخيص Archive.org وحجم الملف وتوقيع MP4."
+    },
+    {
+      "name": "NoMercy / Blender Open Movies — HLS",
+      "url": "https://github.com/NoMercy-Entertainment/nomercy-media",
+      "type": "أفلام ورسوم متحركة",
+      "note": "أفلام Blender مفتوحة بترخيص CC مع ملف نسب لكل فيلم؛ فحص HLS الرئيسي وقائمة الدقة ومقطع الفيديو قبل إضافته."
     }
-  ]
+  ],
+  "updatedAt": "2026-12-18T09:44:07.626Z"
 }
