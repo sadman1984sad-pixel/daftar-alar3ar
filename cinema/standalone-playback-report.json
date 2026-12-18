@@ -1,0 +1,254 @@
+{
+  "tested": 30,
+  "passed": 30,
+  "failed": 0,
+  "passedMovies": 15,
+  "passedEpisodes": 15,
+  "testedMovies": 15,
+  "testedEpisodes": 15,
+  "minimumRequired": 5,
+  "generatedAt": "2026-12-16T09:00:41.669Z",
+  "approved": [
+    {
+      "title": "Popeye the Sailor meets Sinbad the Sailor (1936)",
+      "year": "1936",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:44.624Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "House on Haunted Hill (1959)",
+      "year": "1959",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:46.243Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Carnival of Souls (1962)",
+      "year": "1962",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:47.896Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "The Most Dangerous Game (1932)",
+      "year": "1932",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:49.531Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Teenagers from Outer Space (1959)",
+      "year": "1959",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:51.194Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "White Zombie (1932)",
+      "year": "1932",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:52.827Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "The Vampire Bat (1933)",
+      "year": "1933",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:54.487Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Charlie Chaplin's 'The Pawnshop' (1916)",
+      "year": "1916",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:56.084Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Night of the Living Dead (1968)",
+      "year": "1968",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:58.170Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Charlie Chaplin's 'The Rink' (1916)",
+      "year": "1916",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T08:59:59.742Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Charlie Chaplin's 'The Floorwalker' (1916)",
+      "year": "1916",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T09:00:01.323Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Charlie Chaplin's 'The Cure' (1917)",
+      "year": "",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T09:00:02.891Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Nosferatu (1922)",
+      "year": "",
+      "licenseName": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:05.417Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "The Phantom of the Opera (1925)",
+      "year": "1925",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T09:00:07.041Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "Charlie Chaplin's 'Charlie Shanghaied' (1915)",
+      "year": "1915",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T09:00:08.601Z",
+      "sourceName": "OnlineM3U movies"
+    },
+    {
+      "title": "The Beverly Hillbillies - S01E01: The Clampetts Strike Oil (1962)",
+      "year": "",
+      "licenseName": "http://creativecommons.org/licenses/publicdomain/",
+      "rightsUrl": "http://creativecommons.org/licenses/publicdomain/",
+      "playbackTestedAt": "2026-12-16T09:00:10.870Z",
+      "sourceName": "OnlineM3U series"
+    },
+    {
+      "title": "\"My Two Parents!\" - Episode 128 (1954) Sitcom (2011)",
+      "year": "2011",
+      "licenseName": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:12.508Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood ( Ep 31 Byzantine Treasure) HQ (2016)",
+      "year": "2016",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:14.636Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood ( Ep 32 Secret Mission) HQ (2016)",
+      "year": "2016",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:16.877Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood ( Ep 28 Children Of Greenwood) HQ (2016)",
+      "year": "2016",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:19.107Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood (HQ) Ep 11 A Husband For Marion (2015)",
+      "year": "2015",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:21.229Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "( 1954) Sherlock Holmes Ep 1",
+      "year": "",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:22.934Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood ( ep 27 Trial By Battle) HQ (2016)",
+      "year": "2016",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:25.212Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood ( Ep 30 The Wanderer) HQ (2016)",
+      "year": "2016",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:27.503Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood (HQ) ep 10 The Ordeal (2015)",
+      "year": "2015",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:29.618Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood (HQ) ep 15 The Alchemist (2015)",
+      "year": "2015",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:31.929Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood (HQ) ep 12 The Highlander (2015)",
+      "year": "2015",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:34.737Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood (HQ) ep 16 The Jongleur (2015)",
+      "year": "2015",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:37.020Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood (HQ) ep 14 The Betrothal (2015)",
+      "year": "2015",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:39.373Z",
+      "sourceName": "Nexonic open VOD series"
+    },
+    {
+      "title": "Adventures Of Robin Hood (HQ) ep 13 The Youngest Outlaw (2015)",
+      "year": "2015",
+      "licenseName": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "playbackTestedAt": "2026-12-16T09:00:41.630Z",
+      "sourceName": "Nexonic open VOD series"
+    }
+  ],
+  "failures": []
+}
