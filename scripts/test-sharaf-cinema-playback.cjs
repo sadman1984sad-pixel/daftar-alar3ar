@@ -1,10 +1,16 @@
 'use strict';
 const fs=require('node:fs');
+const vm=require('node:vm');
 const {chromium}=require('playwright');
 const input='cinema/standalone-candidates.json';
 const output='cinema/standalone-playable.json';
 const report='cinema/standalone-playback-report.json';
 const data=JSON.parse(fs.readFileSync(input,'utf8'));
+const appSource=fs.readFileSync('sharaf-cinema-standalone.js','utf8');
+new vm.Script(appSource,{filename:'sharaf-cinema-standalone.js'});
+const sourceRegistry=JSON.parse(fs.readFileSync('cinema/m3u-sources.json','utf8'));
+if((sourceRegistry.sources||[]).length<10)throw new Error('Expanded Cinema source registry is unexpectedly small.');
+if(!appSource.includes('function loadHls()')||!appSource.includes('standalone-playable.json'))throw new Error('Cinema app is missing HLS playback or actual playback-proof integration.');
 const eligible=(data.items||[]).filter(x=>x.rightsVerified===true&&x.transportVerified===true&&typeof x.streamUrl==='string'&&x.streamUrl.startsWith('https://'));
 const isHls=x=>/\.m3u8(?:$|\?)/i.test(x.streamUrl);
 const movies=eligible.filter(x=>x.kind!=='series'&&!isHls(x)).slice(0,15);
