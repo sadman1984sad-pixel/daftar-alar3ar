@@ -18,7 +18,32 @@ const FEEDS=[
 {id:'Nexonic open media silent films',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/silent.m3u',kind:'movie',limit:60}
 ];
 async function get(url,headers={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{return await fetch(url,{headers,signal:c.signal,redirect:'follow'})}finally{clearTimeout(t)}}
-function parse(text,feed){const out=[];let meta=null;for(const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)){const line=raw.trim();if(line.startsWith('#EXTINF')){let comma=-1,quoted=false;for(let i=8;i<line.length;i++){if(line[i]==='"')quoted=!quoted;else if(line[i]===','&&!quoted)comma=i}const attrs=line.slice(8,comma<0?undefined:comma);const attr=k=>attrs.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1]||'';meta={title:comma<0?'':line.slice(comma+1).trim(),logo:attr('tvg-logo'),group:attr('group-title'),type:attr('x-type')||attr('tvg-type')||feed.kind,year:attr('x-year')||attr('year'),sourcePage:attr('x-source')};continue}if(!line||line.startsWith('#')||!meta)continue;try{const u=new URL(line);if(u.protocol==='https:'&&['archive.org','upload.wikimedia.org'].includes(u.hostname))out.push({...meta,url:u.href,feed:feed.id,kind:/series|episode/i.test(meta.type+' '+meta.group)?'series':'movie'})}catch{}meta=null}return out}
+function genreTags(group,title){
+ const s=(String(group||'')+' '+String(title||'')).toLowerCase();
+ const rules=[
+  ['أكشن',/\baction\b|action-adventure|أكشن|حركة/],
+  ['إثارة',/\bthriller\b|suspense|إثارة|تشويق/],
+  ['رعب',/\bhorror\b|scary|رعب/],
+  ['مغامرة',/\badventure\b|مغامرة/],
+  ['جريمة',/\bcrime\b|gangster|detective|جريمة/],
+  ['خيال علمي',/sci[ -]?fi|science fiction|fantasy|خيال علمي|فانتازيا/],
+  ['غموض',/\bmystery\b|noir|غموض|بوليسي/],
+  ['دراما',/\bdrama\b|دراما/],
+  ['كوميديا',/\bcomedy\b|كوميدي|كوميديا/],
+  ['رومانسية',/\bromance\b|romantic|رومانسي/],
+  ['عائلي',/\bfamily\b|عائلي/],
+  ['أطفال',/\bkids\b|children|أطفال|طفل/],
+  ['رسوم متحركة',/animation|animated|cartoon|anime|أنمي|كرتون|رسوم/],
+  ['وثائقي',/documentary|وثائقي/],
+  ['علمي',/\bscience\b|space|astronomy|علمي|فضاء/],
+  ['تاريخي',/history|historical|biography|تاريخي|سيرة/],
+  ['حربي',/\bwar\b|military|حربي|حرب/],
+  ['كلاسيكي',/classic|silent|film noir|كلاسيكي|صامت/]
+ ];
+ const found=rules.filter(([,rx])=>rx.test(s)).map(([name])=>name);
+ return found.length?found:['غير مصنف'];
+}
+function parse(text,feed){const out=[];let meta=null;for(const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)){const line=raw.trim();if(line.startsWith('#EXTINF')){let comma=-1,quoted=false;for(let i=8;i<line.length;i++){if(line[i]==='"')quoted=!quoted;else if(line[i]===','&&!quoted)comma=i}const attrs=line.slice(8,comma<0?undefined:comma);const attr=k=>attrs.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1]||'';meta={title:comma<0?'':line.slice(comma+1).trim(),logo:attr('tvg-logo'),group:attr('group-title'),type:attr('x-type')||attr('tvg-type')||feed.kind,year:attr('x-year')||attr('year'),sourcePage:attr('x-source')};continue}if(!line||line.startsWith('#')||!meta)continue;try{const u=new URL(line);if(u.protocol==='https:'&&['archive.org','upload.wikimedia.org'].includes(u.hostname))out.push({...meta,url:u.href,feed:feed.id,genres:genreTags(meta.group,meta.title),kind:/series|episode/i.test(meta.type+' '+meta.group)?'series':'movie'})}catch{}meta=null}return out}
 function permittedLicense(s){const v=String(s||'').toLowerCase();return v.includes('public domain')||v.includes('publicdomain')||v.includes('creativecommons.org/publicdomain/zero')||v.includes('creativecommons.org/publicdomain/mark')||/creativecommons\.org\/licenses\/by(-sa)?\//i.test(v)||/^cc0(?:\s|$)/i.test(v)||/^cc by(?:-sa)?(?:\s|$)/i.test(v)}
 async function rightsFor(x){const u=new URL(x.url);if(u.hostname==='archive.org'){const parts=u.pathname.split('/');if(parts[1]!=='download'||!parts[2])return null;const id=parts[2];const r=await get('https://archive.org/metadata/'+encodeURIComponent(id));if(!r.ok)return null;const d=await r.json(),meta=d.metadata||{},files=d.files||[];const rights=String(meta.licenseurl||meta.license||meta.rights||'');if(!permittedLicense(rights))return null;const name=decodeURIComponent(parts.slice(3).join('/'));if(!files.some(f=>f.name===name&&Number(f.size)>0))return null;return {rightsUrl:meta.licenseurl||rights,licenseName:rights,title:x.title||meta.title||id,year:x.year||String(meta.year||'').slice(0,4),archiveIdentifier:id}}if(u.hostname==='upload.wikimedia.org'){const name=decodeURIComponent(u.pathname.split('/').pop());const api='https://commons.wikimedia.org/w/api.php?action=query&format=json&titles='+encodeURIComponent('File:'+name)+'&prop=imageinfo&iiprop=url|extmetadata';const r=await get(api,{accept:'application/json'});if(!r.ok)return null;const d=await r.json(),page=Object.values(d.query?.pages||{})[0],ii=page?.imageinfo?.[0],e=ii?.extmetadata||{},license=e.LicenseShortName?.value||'',url=e.LicenseUrl?.value||'';if(!permittedLicense(license)&&!permittedLicense(url))return null;return {rightsUrl:url,licenseName:license,title:x.title||name,year:x.year||''}}return null}
 async function inspect(x){try{const rights=await rightsFor(x);if(!rights)return null;const h=await get(x.url,{Range:'bytes=0-63'});if(h.status!==206){await h.body?.cancel();return null}const range=h.headers.get('content-range')||'',type=(h.headers.get('content-type')||'').toLowerCase(),bytes=new Uint8Array(await h.arrayBuffer());if(!/^bytes 0-\d+\//i.test(range)||!(type.includes('video/mp4')||type.includes('octet-stream'))||bytes.length<12||String.fromCharCode(...bytes.slice(4,8))!=='ftyp')return null;return {...rights,title:x.title||rights.title,poster:x.logo||'',streamUrl:x.url,sourceName:x.feed,rightsVerified:true,transportVerified:true,playbackVerified:false,group:x.group||'أفلام مجانية',genres:Array.isArray(x.genres)?x.genres:[],imdb_id:x.imdb_id||'',kind:x.kind,sourcePage:x.sourcePage||''}}catch{return null}}
@@ -50,7 +75,7 @@ async function addCinedantan(all,feedStats){
    const name=cinedantanFile(x.aoFiles);if(!name)return null;
    const encodePath=s=>String(s).split('/').map(encodeURIComponent).join('/');
    const streamUrl='https://archive.org/download/'+encodeURIComponent(x.identifier)+'/'+encodePath(name);
-   const genres=(Array.isArray(x.genre)?x.genre:[]).filter(Boolean);
+   const genres=(Array.isArray(x.genre)?x.genre:[]).flatMap(g=>genreTags(g,'' )).filter(g=>g!=='غير مصنف');
    return {title:x.title||x.identifier,logo:'https://archive.org/services/img/'+encodeURIComponent(x.identifier),group:genres.join(', ')||'Public domain',genres,imdb_id:x.imdb||'',year:String(x.year||''),type:'movie',kind:'movie',url:streamUrl,feed:id,sourcePage:'https://archive.org/details/'+encodeURIComponent(x.identifier),archiveIdentifier:x.identifier};
   }).filter(Boolean);
   const accepted=await pool(candidates,inspect,8);
