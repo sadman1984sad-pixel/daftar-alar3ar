@@ -1,6 +1,7 @@
 // Refresh many openly licensed/public-domain M3U VOD feeds.
 // Only direct HTTPS media files from reviewed open-media hosts are admitted.
 // Entries are grouped by normalized title so one film can expose alternate playlist sources.
+// Independent feeds: Archive Watch, Stream Feeds, and SimpleIPTV supplement the existing VOD directories.
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const N='https://nexonic-technologies.github.io/nexonic-iptv/playlists';
 const SOURCES=[
