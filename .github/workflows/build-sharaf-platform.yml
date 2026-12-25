@@ -54,7 +54,7 @@ jobs:
             sharaf-tv-player-v219.js \
             sharaf-tv-player-v224.js \
             sharaf-tv-adaptive-layout-v332.js \
-            sharaf-tv-simple-v383.js \
+            sharaf-tv-simple-v383.js
           do
             test -s "$file"
             node --check "$file"
