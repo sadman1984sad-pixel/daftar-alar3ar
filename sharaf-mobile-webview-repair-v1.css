@@ -28,3 +28,20 @@ body>footer{position:static!important;inset:auto!important;transform:none!import
  #products .tablewrap{display:block!important;height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important}
  #products table{height:auto!important;max-height:none!important}
 }
+
+
+/* Materials screens: Android status-bar safe area and keyboard-aware form layout. */
+@media(max-width:680px){
+  html{scroll-padding-top:max(28px,env(safe-area-inset-top,0px))!important;}
+  body{padding-top:max(24px,env(safe-area-inset-top,0px))!important;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))!important;}
+  #products.panel,#products.panel.active{scroll-margin-top:max(28px,env(safe-area-inset-top,0px));}
+  #products .card.no-print{scroll-margin-top:max(32px,env(safe-area-inset-top,0px));}
+  #products .card.no-print>.row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:10px!important;}
+  #products .card.no-print>.row h2{min-width:0!important;overflow-wrap:anywhere!important;line-height:1.55!important;margin:0!important;}
+  #products .card.no-print>.row #clearForm{width:100%!important;min-width:0!important;white-space:normal!important;line-height:1.5!important;padding:10px 8px!important;}
+  #products .grid2{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;}
+  #products label{line-height:1.65!important;}
+  #products input,#products select,#products textarea{min-height:48px!important;scroll-margin-block:calc(env(safe-area-inset-top,0px) + 32px) 28px;}
+  #products input:focus,#products select:focus,#products textarea:focus{position:relative;z-index:2;}
+  #products .card.no-print .hint{overflow-wrap:anywhere!important;}
+}
