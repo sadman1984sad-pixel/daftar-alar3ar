@@ -1,5 +1,5 @@
 name: Validate and deploy Sharaf Platform
-# Cinema release gate: static/regression validation plus owner verification on an actual Android device.
+# Platform-only validation and GitHub Pages deployment; independent media apps are excluded.
 on:
   push:
     branches: [main]
@@ -31,7 +31,6 @@ jobs:
             sharaf-awalim-timeline-v1.js \
             sharaf-reference-content-v375.js \
             sharaf-section-loader-v250.js \
-            sharaf-cinema-v3.js \
             sharaf-navigation-v400.js \
             sharaf-weather-v300.js \
             sharaf-exchange-rates-v253.js \
@@ -56,15 +55,12 @@ jobs:
             sharaf-tv-player-v224.js \
             sharaf-tv-adaptive-layout-v332.js \
             sharaf-tv-simple-v383.js \
-            tests_sharaf_v313_regression.test.js \
-            tests_sharaf_cinema_v3.test.js \
-            scripts/test-cinema-m3u-browser-playback.cjs
           do
             test -s "$file"
             node --check "$file"
           done
       - name: Run regression tests
-        run: node tests_sharaf_v313_regression.test.js
+        run: node tests_sharaf_platform_regression.test.js
       - name: Validate app version and local integrations
         run: |
           node <<'NODE'
@@ -73,9 +69,6 @@ jobs:
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
           const mobile = fs.readFileSync('sharaf-mobile-v373.js','utf8');
-          const cinema = fs.readFileSync('sharaf-cinema-v3.js','utf8');
-          const cinemaM3U = fs.readFileSync('sharaf-cinema-m3u.js','utf8');
-          const cinemaCss = fs.readFileSync('sharaf-cinema-v3.css','utf8');
           const referenceContent = fs.readFileSync('sharaf-reference-content-v375.js','utf8');
           const printAt = html.indexOf("w.document.write('");
           const mobileAt = html.indexOf('<script src="./sharaf-mobile-v373.js?v=373" defer></script>');
@@ -86,20 +79,6 @@ jobs:
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
           if (!/^\d+$/.test(appVersion) || !html.includes(`name="application-version" content="${appVersion}"`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=15') || !html.includes('sharaf-cinema-v3.css?v=10')) throw new Error('Clean Sharaf Cinema section or assets are missing');
-          if (!cinema.includes('v3-cinemeta.strem.io') || !cinema.includes('function renderDetails(x)') || !/function play\(x(?:,preferredIndex=0)?\)/.test(cinema) || !cinema.includes('archiveVariants')) throw new Error('Sharaf Cinema v3 metadata, detail, or licensed playback flow is missing');
-          if (!cinema.includes('function validMeta(x)') || !cinema.includes('sharafCinemaV4')) throw new Error('Sharaf Cinema v3 rebuilt experience or clean content filtering is missing');
-          if (!cinema.includes('api.mymemory.translated.net/get') || !cinema.includes('findCinemetaMetadata') || !cinema.includes('imageCandidates')) throw new Error('Cinema Arabic title translation, M3U metadata enrichment or poster fallback is missing');
-          if (!cinema.includes('/__ia_thumb.jpg') || !cinema.includes("img.referrerPolicy='no-referrer'") || !cinema.includes('بقي المصدر عند 0:00') || !cinema.includes('armProgressWatch')) throw new Error('Cinema mobile image fallback and stalled-stream recovery are missing');
-          if (!cinema.includes('shcPlaybackRate') || !cinema.includes('shcVolume') || !cinema.includes('shcBrightness') || !cinemaCss.includes('.shc-extra-controls')) throw new Error('Cinema mobile player controls are missing');
-          if (html.includes('sharaf-cinema-live.js')) throw new Error('Cinema must not mount a second live-channel player beside its VOD player');
-          if (!cinemaCss.includes('.shc-card-original') || !cinemaCss.includes('.shc-detail-poster')) throw new Error('Cinema Arabic labels and responsive poster styles are missing');
-          if (!cinema.includes("$('article','shc-card')") || !cinema.includes('shc-card-play-action') || !cinema.includes("'▶ تشغيل داخل سينما شرف'") || !cinema.includes('play(x,0)') || !cinema.includes('event.stopPropagation()') || !cinema.includes('shc-card-details') || !cinemaCss.includes('.shc-card-play-action')) throw new Error('Cinema M3U cards must expose visible in-flow play and separate details actions');
-          if (!cinema.includes('cinema/m3u-catalog.json?release=20261216-4')) throw new Error('Cinema M3U catalogue request is not cache-busted to the current catalogue');
-          if (!cinemaM3U.includes('PAGE_SIZE=10') || !cinemaM3U.includes('function renderYears()') || !cinemaM3U.includes('function rebuild()') || !cinemaM3U.includes('function play(x)') || !cinemaM3U.includes('window.SharafCinemaPlayM3U')) throw new Error('Cinema M3U pagination, year filtering, or main-player bridge is missing');
-          if (!cinemaCss.includes('.shc-hero') || !cinemaCss.includes('.shc-detail') || !cinemaCss.includes('.shc-player')) throw new Error('Sharaf Cinema v3 visual system is missing');
-          if (!sw.includes('sharaf-platform-v452-cinema-playback-session-guards') || !sw.includes('sharaf-cinema-v3.js?v=15') || !sw.includes('sharaf-cinema-v3.css?v=10') || !sw.includes('sharaf-cinema-m3u.js?v=5')) throw new Error('Service worker cache is not aligned with Cinema card playback assets');
-          if (!html.includes('id="cinema"') || !html.includes('sharaf-cinema-v3.js?v=15') || !html.includes('sharaf-cinema-v3.css?v=10') || !html.includes('sharaf-cinema-m3u.js?v=5') || !html.includes('sharaf-cinema-m3u.css?v=4')) throw new Error('Sharaf Cinema v3 and paginated M3U assets are not linked');
           if ((html.match(/<section id="television"/g)||[]).length !== 1) throw new Error('Television section boundary changed unexpectedly');
           const refs = new Set();
           for (const source of [html,sw,loader]) {
@@ -118,7 +97,7 @@ jobs:
           const html = fs.readFileSync('index.html','utf8');
           const sw = fs.readFileSync('service-worker.js','utf8');
           const loader = fs.readFileSync('sharaf-section-loader-v250.js','utf8');
-          const files = new Set(['cinema/m3u-catalog.json','cinema/live-movie-channels.json','index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v396-AR.txt','sharaf-v396-fixes.js','sharaf-v396-fixes.css']);
+          const files = new Set(['index.html','service-worker.js','manifest.webmanifest','README-AR.txt','INSTALL-AR.txt','VERSION.txt','CHANGELOG-v396-AR.txt','sharaf-v396-fixes.js','sharaf-v396-fixes.css']);
           for (const source of [html,sw,loader]) {
             for (const m of source.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|jpe?g|webmanifest)(?![a-z]))[^"']*["']/g)) files.add(m[1].slice(2));
             for (const m of source.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"'?#]+\.(?:js|css|png|jpe?g|webmanifest)(?![a-z]))[^"']*["']/g)) files.add(m[1]);
