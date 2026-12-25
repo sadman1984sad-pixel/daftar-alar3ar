@@ -80,7 +80,7 @@ jobs:
           if (printAt >= 0 && mobileAt > printAt && html.slice(printAt, mobileAt).includes('sharaf-mobile-v373.js')) throw new Error('Mobile module was accidentally injected into print HTML');
           if (!mobile.includes('dataset.widgetTab') || !mobile.includes('show(type)')) throw new Error('Syrian League in-app tabs are missing');
           const appVersion = fs.readFileSync('VERSION.txt','utf8').trim();
-          if (!/^\d+$/.test(appVersion) || !html.includes(\`name="application-version" content="\${appVersion}"\`)) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
+          if (!/^\d+$/.test(appVersion) || !html.includes('name="application-version" content="'+appVersion+'"')) throw new Error('App version metadata does not match VERSION.txt ('+appVersion+')');
           if (!html.includes('sharaf-mobile-v373.js?v=373')) throw new Error('Mobile fixes v373 are not linked');
           if ((html.match(/<section\b(?=[^>]*\bid=["']television["'])/g)||[]).length !== 1) throw new Error('Sharaf TV section must exist exactly once');
           if (!/\bid=["']products["']/.test(html)) throw new Error('Products section is missing');
