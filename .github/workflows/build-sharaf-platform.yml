@@ -55,13 +55,17 @@ jobs:
             sharaf-tv-player-v224.js \
             sharaf-tv-adaptive-layout-v332.js \
             sharaf-tv-simple-v383.js \
-            tests_sharaf_v313_regression.test.js
+            tests_sharaf_v313_regression.test.js \
+            sharaf-materials-fullscreen-v1.js \
+            tests_sharaf_materials_fullscreen.test.js
           do
             test -s "$file"
             node --check "$file"
           done
       - name: Run regression tests
-        run: node tests_sharaf_v313_regression.test.js
+        run: |
+          node tests_sharaf_v313_regression.test.js
+          node tests_sharaf_materials_fullscreen.test.js
       - name: Validate app version and local integrations
         run: |
           node <<'NODE'
@@ -73,6 +77,8 @@ jobs:
           const tv = fs.readFileSync('sharaf-tv-dramalive-v233.js','utf8');
           const tvPlaylist = fs.readFileSync('sharaf-tv-verified.m3u','utf8');
           const mobileCss = fs.readFileSync('sharaf-mobile-webview-repair-v1.css','utf8');
+          const mobileRepair = fs.readFileSync('sharaf-mobile-webview-repair-v1.js','utf8');
+          const materialsLedger = fs.readFileSync('sharaf-materials-fullscreen-v1.js','utf8');
           const printAt = html.indexOf("w.document.write('");
           const mobileAt = html.indexOf('<script src="./sharaf-mobile-v373.js?v=373" defer></script>');
           const bodyEnd = html.lastIndexOf('</body>');
@@ -87,6 +93,7 @@ jobs:
           if (/\bid=["']cinema["']|sharaf-cinema-(?:v3|m3u|live)\.(?:js|css)/i.test(html)) throw new Error('Standalone Cinema must remain outside Sharaf Platform');
           if (/\.\/sharaf-cinema-|cinema\/(?:m3u-catalog|live-movie-channels)/i.test(sw)) throw new Error('Service worker must not cache standalone Cinema assets');
           if (!html.includes('sharaf-mobile-webview-repair-v1.css') || !mobileCss.includes('#products.panel') || !mobileCss.includes('#products .tablewrap')) throw new Error('Products mobile scrolling repair is missing');
+          if (!mobileRepair.includes('sharaf-materials-fullscreen-v1.js?v=1') || !sw.includes('./sharaf-materials-fullscreen-v1.js?v=1') || !materialsLedger.includes('requestFullscreen') || !materialsLedger.includes("showSharafPanel('home')")) throw new Error('Full-screen materials ledger integration is missing');
           if (!html.includes('reverseWholesaleMode') || !html.includes('wholesaleFromRetail') || !html.includes('currentCostSyp=ex>0&&purchaseUsd>0')) throw new Error('Reverse wholesale/offline pricing behaviour is missing');
           if (!html.includes('photon.komoot.io') || !html.includes('routing.openstreetmap.de')) throw new Error('Sharaf Map geocoding/routing integration is missing');
           if (!tv.includes('data-channel-card') || !tv.includes('channelCard.dataset.channelCard') || !tv.includes('playChannel(c)')) throw new Error('TV tap-to-play behaviour is missing');

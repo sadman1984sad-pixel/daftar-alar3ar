@@ -23,8 +23,16 @@ function repairFooter(){
  footer.style.setProperty('transform','none','important');
  footer.style.setProperty('z-index','auto','important');
 }
-function init(){repairMapFrame();repairFooter()}
+function loadMaterialsLedger(){
+ const existing=document.getElementById('sharafMaterialsLedgerScript');
+ if(existing)return;
+ const script=document.createElement('script');
+ script.id='sharafMaterialsLedgerScript';
+ script.src='./sharaf-materials-fullscreen-v1.js?v=1';
+ document.head.append(script);
+}
+function init(){repairMapFrame();repairFooter();loadMaterialsLedger()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
-window.SharafWebViewRepairs={version:1,repairMapFrame,repairFooter};
+window.SharafWebViewRepairs={version:1,repairMapFrame,repairFooter,loadMaterialsLedger};
 })();
