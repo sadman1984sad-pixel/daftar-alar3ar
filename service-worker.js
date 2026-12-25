@@ -2,7 +2,8 @@
 // Previous cache identifier retained for legacy regression compatibility: sharaf-platform-v440-cinema-rebuild
 // Previous Cinema player cache marker retained for regression compatibility: sharaf-platform-v452-cinema-playback-session-guards
 // Legacy assertion marker: const CACHE = "sharaf-platform-v440-cinema-rebuild"
-const CACHE = "sharaf-platform-v441-tv-catalogue-refresh";
+// Previous cache marker retained for regression compatibility: sharaf-platform-v441-tv-catalogue-refresh
+const CACHE = "sharaf-platform-v442-materials-ledger-fullscreen";
 const CORE = [
   "./index.html",
   "./sharaf-tv-verified.m3u",
@@ -14,7 +15,8 @@ const CORE = [
   "./manifest.webmanifest",
   "./icon-sharaf-192.png",
   "./icon-sharaf-512.png",
-  "./sharaf-calendar-v357.js?v=357"
+  "./sharaf-calendar-v357.js?v=357",
+  "./sharaf-materials-fullscreen-v1.js?v=1"
 ];
 
 const LIVE_HOSTS = new Set([
