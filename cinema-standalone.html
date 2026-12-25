@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b13"><meta name="description" content="سينما شرف المستقلة — مكتبة أفلام ومسلسلات">
+<title>سينما شرف | Sharaf Cinema</title>
+<link rel="stylesheet" href="./sharaf-cinema-standalone.css?v=2">
+</head>
+<body>
+<div id="sharaf-cinema-standalone">
+<header class="sc-header"><a class="sc-brand" href="./cinema-standalone.html"><span class="sc-mark">▶</span><span><b>سينما شرف</b><small>عالم الحكايات بين يديك</small></span></a><span class="sc-header-note">نسخة تطوير مستقلة</span></header>
+<main>
+<section class="sc-hero"><div class="sc-hero-inner"><span class="sc-eyebrow">SHARAF CINEMA</span><h1>كل حكاية تستحق<br><em>شاشة كبيرة</em></h1><p>اكتشف عالماً من الأفلام والمسلسلات، مع معلومات واضحة ومصادر مشاهدة موثوقة.</p><a class="sc-hero-link" href="#library">اكتشف المكتبة <span>←</span></a></div><div class="sc-hero-art" aria-hidden="true"><div class="sc-orbit"></div><div class="sc-film">SC</div></div></section>
+<section class="sc-toolbar" id="library"><div><span class="sc-eyebrow">المكتبة السينمائية</span><h2>ماذا تشاهد اليوم؟</h2></div><form id="sc-search"><input id="sc-query" type="search" placeholder="ابحث عن فيلم أو مسلسل…" aria-label="ابحث عن فيلم أو مسلسل"><button>بحث</button></form></section>
+<nav class="sc-categories" aria-label="تصنيفات المكتبة"><button class="active" data-kind="movie">أفلام</button><button data-kind="series">مسلسلات</button><button data-kind="all">الكل</button><button data-kind="favorites">المفضلة</button><select id="sc-genre" aria-label="تصفية حسب النوع"><option value="">كل الأنواع</option></select></nav>
+<div id="sc-status" class="sc-status" role="status">جارٍ تحميل فهرس الأفلام…</div>
+<section class="sc-m3u-panel" aria-labelledby="sc-m3u-title"><div><span class="sc-eyebrow">مصادر القوائم</span><h2 id="sc-m3u-title">مصادر M3U وتحديث المكتبة</h2><p id="sc-m3u-status">جارٍ تحميل حالة المصادر…</p></div><ul id="sc-m3u-list"></ul></section><section id="sc-grid" class="sc-grid" aria-live="polite"></section>
+<section id="sc-detail" class="sc-detail" hidden></section>
+<section class="sc-player" id="sc-player"><div class="sc-player-heading"><div class="sc-player-icon">▶</div><div><b>مشغّل سينما شرف</b><p id="sc-player-status">اختر عملاً اجتاز التحقق من الترخيص والتشغيل لبدء المشاهدة.</p></div></div><video id="sc-video" controls playsinline preload="metadata" hidden></video><iframe id="sc-embed" title="مشغل المصدر الرسمي" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe><div id="sc-source-info" class="sc-source-info" hidden></div></section>
+</main>
+<footer class="sc-footer">سينما شرف المستقلة · بيئة تطوير منفصلة عن منصة شرف</footer>
+</div>
+<script src="./sharaf-cinema-standalone.js?v=5" defer></script>
+</body></html>
