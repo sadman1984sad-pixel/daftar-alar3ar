@@ -9,9 +9,9 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-assert(/<html\\s+lang=["']ar["']\\s+dir=["']rtl["']/.test(html), 'Arabic RTL document metadata is missing');
+assert(/<html\s+lang=["']ar["']\s+dir=["']rtl["']/.test(html), 'Arabic RTL document metadata is missing');
 assert(html.includes('rel="manifest"'), 'PWA manifest is not linked');
-assert(/^\\d+$/.test(version), 'VERSION.txt must contain a numeric app version');
+assert(/^\d+$/.test(version), 'VERSION.txt must contain a numeric app version');
 assert(html.includes(`name="application-version" content="${version}"`), 'HTML version must match VERSION.txt');
 
 for (const id of ['home', 'products', 'television', 'sharafTelevisionMount', 'sharafWorldApp', 'swMap']) {
@@ -33,12 +33,12 @@ assert(html.includes('photon.komoot.io/api/'), 'World-map geocoding service is n
 assert(html.includes('routing.openstreetmap.de'), 'World-map route service is not configured');
 assert((html.match(/<section id="television"/g) || []).length === 1, 'Television section must exist exactly once');
 
-assert(!/<section\\b[^>]*id=["']cinema["']/i.test(html), 'Independent Cinema section must not be embedded in the Sharaf Platform');
-assert(!/sharaf-cinema-(?:v3|m3u)\\.(?:js|css)/i.test(html), 'Independent Cinema player assets must not be loaded by the platform');
+assert(!/<section\b[^>]*id=["']cinema["']/i.test(html), 'Independent Cinema section must not be embedded in the Sharaf Platform');
+assert(!/sharaf-cinema-(?:v3|m3u)\.(?:js|css)/i.test(html), 'Independent Cinema player assets must not be loaded by the platform');
 const coreStart = sw.indexOf('const CORE = [');
 const coreEnd = sw.indexOf('];', coreStart);
 assert(coreStart >= 0 && coreEnd > coreStart, 'Service worker CORE asset list is missing');
 const core = sw.slice(coreStart, coreEnd);
-assert(!/sharaf-cinema-(?:v3|m3u)\\.(?:js|css)/i.test(core), 'Service worker must not precache independent Cinema player assets');
+assert(!/sharaf-cinema-(?:v3|m3u)\.(?:js|css)/i.test(core), 'Service worker must not precache independent Cinema player assets');
 
 console.log('Sharaf Platform regression checks passed: PWA, navigation, pricing, TV, map, mobile scroll and repository separation.');
