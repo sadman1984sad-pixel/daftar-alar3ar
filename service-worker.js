@@ -2,9 +2,10 @@
 // Previous cache identifier retained for legacy regression compatibility: sharaf-platform-v440-cinema-rebuild
 // Previous Cinema player cache marker retained for regression compatibility: sharaf-platform-v452-cinema-playback-session-guards
 // Legacy assertion marker: const CACHE = "sharaf-platform-v440-cinema-rebuild"
-const CACHE = "sharaf-platform-v454-no-cinema-section";
+const CACHE = "sharaf-platform-v441-tv-catalogue-refresh";
 const CORE = [
   "./index.html",
+  "./sharaf-tv-verified.m3u",
 
   "./sharaf-v397-fixes.js?v=397",
   "./sharaf-panel-isolation-v402.js?v=402",
