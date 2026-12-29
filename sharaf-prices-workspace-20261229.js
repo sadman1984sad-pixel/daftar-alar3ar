@@ -9,6 +9,12 @@
   ['voicePriceQuery','search'].forEach(id=>{const el=$(id);if(el){el.removeAttribute('autofocus');el.blur();el.style.display='none';el.setAttribute('aria-hidden','true');}});
   const voice=$('voicePriceQuery')?.closest('.card');
   if(voice){voice.remove();}
+  // Coalesce repeated preview calculations while the user is typing.
+  ['purchaseSyp','profitPercent','wholesaleUsd','sellSypPreview'].forEach(id=>{
+   const field=$(id),handler=field?.oninput;if(!field||typeof handler!=='function')return;
+   field.oninput=null;let pending;
+   field.addEventListener('input',()=>{clearTimeout(pending);pending=setTimeout(()=>handler.call(field),90);});
+  });
   const table=root.querySelector('#productRows')?.closest('table');
   if(table&&!$('pricesWorkspaceTools')){
    const tools=document.createElement('div');tools.id='pricesWorkspaceTools';tools.className='prices-workspace-tools no-print';
