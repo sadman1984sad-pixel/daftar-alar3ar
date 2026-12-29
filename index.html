@@ -2706,11 +2706,11 @@ main > section.panel.active:not([hidden]) {
       <span id="formMsg" class="hint"></span>
     </div>
     <div class="card">
-      <div class="row"><h2>قائمة المواد</h2><button class="secondary no-print" id="printBtn">طباعة القائمة</button></div>
+      <div class="row"><h2>قائمة المواد</h2><div class="prices-actions no-print"><button class="secondary" id="printBtn">طباعة القائمة</button><button class="secondary" id="pricesTopBtn" type="button">أعلى الصفحة</button></div></div>
       <div class="section-tools no-print"><input id="search" placeholder="ابحث عن مادة..."><select id="categoryFilter"><option value="">كل الأقسام</option><option>عام</option><option>غذائيات</option><option>منظفات</option><option>مشروبات</option><option>ألبان وأجبان</option><option>معلبات</option><option>مواد منزلية</option><option>أخرى</option></select></div>
       <div class="stat" id="count">0 مادة</div>
       <div class="tablewrap"><table>
-        <thead><tr><th>سعر المبيع / ل.س</th><th>تكلفة الشراء الحالية / ل.س</th><th>النوع / القسم</th><th>ملاحظات</th><th>سعر الفاتورة الأصلي / ل.س</th><th>سعر الدولار وقت الشراء / ل.س</th><th>قيمة الشراء الحالية / $</th><th>نسبة الربح</th><th>قيمة الربح / ل.س</th><th>سعر المبيع / $</th><th>جملة الطرد / ل.س</th><th>جملة الطرد / $</th><th>كمية الطرد</th><th>سعر القطعة من الطرد / ل.س</th><th class="no-print">إجراءات</th><th>#</th></tr></thead>
+        <thead><tr><th>سعر المبيع / ل.س</th><th>تكلفة الشراء الحالية / ل.س</th><th>النوع / القسم</th><th>ملاحظات</th><th>سعر الفاتورة الأصلي / ل.س</th><th>سعر الدولار وقت الشراء / ل.س</th><th>قيمة الشراء الحالية / $</th><th>نسبة الربح</th><th>قيمة الربح / ل.س</th><th>سعر المبيع / $</th><th>جملة الطرد / ل.س</th><th>جملة الطرد / $</th><th>كمية الطرد</th><th>سعر القطعة من الطرد / ل.س</th><th class="no-print">إجراءات</th><th>القسم</th><th>#</th></tr></thead>
         <tbody id="productRows"><tr><td colspan="16">لا توجد مواد بعد. أضف أول مادة من النموذج أعلاه.</td></tr></tbody>
       </table></div>
     </div>
@@ -3087,6 +3087,16 @@ main > section.panel.active:not([hidden]) {
 @media(min-width:650px){#sharafworld .sw-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}}
 body[data-theme="light"] #sharafworld .sw-card{background:linear-gradient(145deg,#fff,#e9f5ff);color:#173d5c;border-color:#9ac7e4}
 body[data-theme="light"] #sharafworld .sw-facts div,body[data-theme="light"] #sharafworld .sw-time{background:#e8f4fd;color:#173d5c}
+/* Sharaf prices page compact layout */
+#products>.card:first-child{display:none!important}
+#products .section-tools{display:none!important}
+#products .tablewrap{max-height:72vh;overflow:auto}
+#products table{min-width:1180px}
+#products th,#products td{padding:8px 7px}
+#products .row h2{font-size:clamp(18px,2.5vw,24px)}
+#products .prices-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-start;margin:8px 0}
+#products .prices-actions button{padding:8px 12px;font-size:13px}
+@media(max-width:600px){#products .card{padding:10px!important}#products .prices-actions button{flex:1 1 auto}#products .tablewrap{max-height:70vh}}
 </style>
 <div id="sharafWorldApp">
 <div class="sw-hero"><div class="sw-globe">🌍</div><h2>شرف حول العالم</h2><p>اكتشف الدول والمدن والثقافات والطقس وتوقيتات العالم.</p>
@@ -3199,7 +3209,7 @@ async function resetLegacyProductsOnce(){
 async function load(){products=await tx('readonly',(s,res)=>{const r=s.getAll();r.onsuccess=()=>res(r.result)});render()}
 async function saveProduct(p){await tx('readwrite',(s,res)=>{const r=p.id?s.put(p):s.add(p);r.onsuccess=()=>res()});await load()}
 async function deleteProduct(id){await tx('readwrite',(s,res)=>{const r=s.delete(id);r.onsuccess=()=>res()});await load()}
-function render(){const q=$('search')?.value.trim().toLowerCase()||'',cat=$('categoryFilter')?.value||'';const list=products.filter(p=>(!q||(p.name||'').toLowerCase().includes(q))&&(!cat||(p.category||'عام')===cat));$('count').textContent=list.length+' مادة';$('productRows').innerHTML=list.length?list.map(p=>{const cost=Number(p.purchaseSyp||0),profit=Number(p.retailSyp||0)-cost;return `<tr><td>${fmt(p.retailSyp)}</td><td>${fmt(p.purchaseSyp)}</td><td>${esc(p.category||'عام')}</td><td>${esc(p.notes||'')}</td><td>${fmt(p.invoicePurchaseSyp??p.purchaseSyp)}${p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''}</td><td>${fmt(p.purchaseRateAtEntry)}</td><td>${fmt(rate()>0?Number(p.purchaseSyp||0)/rate():0)}</td><td>${fmt(p.profitPercent??10)}%</td><td class="profit-positive">${fmt(profit)}</td><td>${fmt(p.retailUsd)}</td><td>${fmt(p.wholesaleSyp)}</td><td>${fmt(p.wholesaleUsd)}</td><td>${fmt(p.packQty)}</td><td>${p.packQty>0?fmt(p.wholesaleSyp/p.packQty):'—'}</td><td class="no-print"><div class="actions"><button class="secondary" onclick="editProduct(${p.id})">تعديل</button><button class="danger" onclick="removeProduct(${p.id})">حذف</button></div></td><td>${esc(p.category||'عام')}</td></tr>`}).join(''):'<tr><td colspan="16">لا توجد نتائج.</td></tr>';renderHistory();renderDashboardProductTicker()}
+function render(){const q=$('search')?.value.trim().toLowerCase()||'',cat=$('categoryFilter')?.value||'';const list=products.filter(p=>(!q||(p.name||'').toLowerCase().includes(q))&&(!cat||(p.category||'عام')===cat));$('count').textContent=list.length+' مادة';$('productRows').innerHTML=list.length?list.map(p=>{const cost=Number(p.purchaseSyp||0),profit=Number(p.retailSyp||0)-cost;return `<tr><td>${fmt(p.retailSyp)}</td><td>${fmt(p.purchaseSyp)}</td><td>${esc(p.category||'عام')}</td><td>${esc(p.notes||'')}</td><td>${fmt(p.invoicePurchaseSyp??p.purchaseSyp)}${p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''}</td><td>${fmt(p.purchaseRateAtEntry)}</td><td>${fmt(rate()>0?Number(p.purchaseSyp||0)/rate():0)}</td><td>${fmt(p.profitPercent??10)}%</td><td class="profit-positive">${fmt(profit)}</td><td>${fmt(p.retailUsd)}</td><td>${fmt(p.wholesaleSyp)}</td><td>${fmt(p.wholesaleUsd)}</td><td>${fmt(p.packQty)}</td><td>${p.packQty>0?fmt(p.wholesaleSyp/p.packQty):'—'}</td><td class="no-print"><div class="actions"><button class="secondary" onclick="editProduct(${p.id})">تعديل</button><button class="danger" onclick="removeProduct(${p.id})">حذف</button></div></td><td>${esc(p.category||'عام')}</td><td>${list.indexOf(p)+1}</td></tr>`}).join(''):'<tr><td colspan="16">لا توجد نتائج.</td></tr>';renderHistory();renderDashboardProductTicker()}
 let dashboardProductTickerIndex=0;
 function renderDashboardProductTicker(advance=false){
   const nameEl=$('dashboardProductName'),priceEl=$('dashboardProductPrice'),metaEl=$('dashboardProductMeta');
@@ -3886,7 +3896,7 @@ sideBackdrop.addEventListener('click',closeSideMenu);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSideMenu()});
 document.querySelectorAll('#sideMenu [data-tab]').forEach(b=>b.addEventListener('click',closeSideMenu));
 
-$('printBtn').onclick=()=>window.print();
+$('printBtn').onclick=()=>window.print();$('pricesTopBtn')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 // Keep first interaction responsive: run non-critical backup and live feeds after the first paint.
 function scheduleAfterFirstPaint(task,delay=900){setTimeout(()=>{if(document.visibilityState==='visible')task();else{const resume=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',resume);task();}};document.addEventListener('visibilitychange',resume);}},delay)}
 // SHARAF v431: define the theme initializer before database startup.
