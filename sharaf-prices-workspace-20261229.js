@@ -36,7 +36,10 @@
     const rowOrder=[8,3,-1,14,2,4,5,6,7,9,10,11,12,13,15,0,-2];
     head.replaceChildren(...headers.map(h=>{const th=document.createElement('th');th.textContent=h;return th;}));
     [...body.rows].forEach((tr,i)=>{
-      const action=tr.querySelector('[onclick*=editProduct]')?.getAttribute('onclick')||'';\n      const id=Number(action.match(/editProduct\\((\\d+)\\)/)?.[1]||0);\n      const source=typeof products!=='undefined'?products:[];\n      const p=source.find(x=>Number(x.id)===id); if(!p)return;
+      const action=tr.querySelector('[onclick*=editProduct]')?.getAttribute('onclick')||'';
+      const id=Number(action.match(/editProduct\\((\\d+)\\)/)?.[1]||0);
+      const source=typeof products!=='undefined'?products:[];
+      const p=source.find(x=>Number(x.id)===id); if(!p)return;
       const cells=[...tr.cells];
       const type=p.type||p.unit||'—';
       const values=rowOrder.map(idx=>{
@@ -52,7 +55,8 @@
     const rows=[...pricesPanel().querySelectorAll('#productRows tr')];
     const head=[...pricesPanel().querySelector('table thead tr').cells].map(x=>x.textContent.trim());
     const lines=[head,...rows.map(r=>[...r.cells].map(c=>c.innerText.trim()))];
-    const csv='\uFEFF'+lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const csv='\uFEFF'+lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r
+');
     const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Sharaf-Prices.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
