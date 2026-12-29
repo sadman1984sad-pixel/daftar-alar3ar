@@ -29,14 +29,14 @@
   }
   function reorderTable(){
     const table=pricesPanel()?.querySelector('#productRows')?.closest('table');
-    if(!table||!Array.isArray(window.products))return;
+    if(!table)return;
     const head=table.tHead?.rows?.[0],body=table.tBodies?.[0]; if(!head||!body)return;
     const headers=['سعر المبيع / ل.س','تكلفة الشراء الحالية / ل.س','النوع','ملاحظات','سعر الفاتورة الأصلي / ل.س','سعر الدولار وقت الشراء / ل.س','قيمة الشراء الحالية / $','نسبة الربح','قيمة الربح / ل.س','سعر المبيع / $','جملة الطرد / ل.س','جملة الطرد / $','كمية الطرد','سعر القطعة من الطرد / ل.س','إجراءات','القسم','الرقم'];
     const old=[...head.cells];
     const rowOrder=[8,3,-1,14,2,4,5,6,7,9,10,11,12,13,15,0,-2];
     head.replaceChildren(...headers.map(h=>{const th=document.createElement('th');th.textContent=h;return th;}));
     [...body.rows].forEach((tr,i)=>{
-      const p=window.products[i]; if(!p)return;
+      const action=tr.querySelector('[onclick*=editProduct]')?.getAttribute('onclick')||'';\n      const id=Number(action.match(/editProduct\\((\\d+)\\)/)?.[1]||0);\n      const source=typeof products!=='undefined'?products:[];\n      const p=source.find(x=>Number(x.id)===id); if(!p)return;
       const cells=[...tr.cells];
       const type=p.type||p.unit||'—';
       const values=rowOrder.map(idx=>{
