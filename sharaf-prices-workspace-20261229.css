@@ -1,0 +1,12 @@
+/* Sharaf prices workspace compact layout */
+#products .card,#prices .card{padding:12px!important;margin:8px 0!important}
+#products h2,#prices h2{font-size:1.12rem!important;margin:.35rem 0 .6rem!important}
+#products .section-tools,#prices .section-tools{display:none!important}
+#products .prices-workspace-tools,#prices .prices-workspace-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+#products .prices-workspace-tools button,#prices .prices-workspace-tools button{flex:1;min-width:130px;padding:9px 12px!important}
+#products .tablewrap,#prices .tablewrap{max-height:72vh;overflow:auto;overscroll-behavior:contain}
+#products table,#prices table{min-width:1180px}
+#products th,#products td,#prices th,#prices td{padding:8px 9px!important;white-space:nowrap}
+#products .row,#prices .row{gap:7px}
+#products input,#products select,#prices input,#prices select{min-height:40px}
+@media(max-width:600px){#products .card,#prices .card{padding:9px!important}#products h2,#prices h2{font-size:1rem!important}#products .tablewrap,#prices .tablewrap{max-height:68vh}}
