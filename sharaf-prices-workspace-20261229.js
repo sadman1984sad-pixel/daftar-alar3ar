@@ -22,8 +22,8 @@
  function reorder(){
   const table=panel()?.querySelector('#productRows')?.closest('table');if(!table)return;
   const head=table.tHead?.rows?.[0],body=table.tBodies?.[0];if(!head||!body)return;
-  const headers=['سعر المبيع / ل.س','سعر الشراء الحالي / ل.س','النوع','الملاحظات','سعر الفاتورة الأصلي / ل.س','سعر الدولار وقت الشراء / ل.س','قيمة الشراء الحالية / $','نسبة الربح','قيمة الربح / ل.س','سعر المبيع / $','جملة الطرد / ل.س','جملة الطرد / $','كمية الطرد','سعر القطعة من الطرد / ل.س','إجراءات','القسم','الرقم'];
-  const order=[8,3,-1,14,2,4,5,6,7,9,10,11,12,13,15,0,-2];
+  const headers=['سعر المبيع / ل.س','سعر الشراء الحالي / ل.س','النوع','اسم المادة','الملاحظات','سعر الفاتورة الأصلي / ل.س','سعر الدولار وقت الشراء / ل.س','قيمة الشراء الحالية / $','نسبة الربح','قيمة الربح / ل.س','سعر المبيع / $','جملة الطرد / ل.س','جملة الطرد / $','كمية الطرد','سعر القطعة من الطرد / ل.س','إجراءات','القسم','الرقم'];
+  const order=[8,3,-1,1,14,2,4,5,6,7,9,10,11,12,13,15,0,-2];
   head.replaceChildren(...headers.map(label=>{const th=document.createElement('th');th.textContent=label;return th;}));
   [...body.rows].forEach((tr,i)=>{
    const action=tr.querySelector('[onclick*=editProduct]')?.getAttribute('onclick')||'';
