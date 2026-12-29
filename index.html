@@ -1841,6 +1841,11 @@ main > section.panel.active:not([hidden]) {
 </style>
 
 <link rel="stylesheet" href="./sharaf-awalim-history-v2.css?v=3">
+
+<style id="sharaf-prices-page-layout-v1">
+#products>.card{margin-top:9px!important;margin-bottom:9px!important;padding:clamp(9px,2vw,14px)!important}#products>.card h2{font-size:clamp(17px,4vw,21px)!important;margin:3px 0 8px!important}#products .grid2{gap:8px!important}#products input,#products select,#products textarea{min-height:39px!important;padding:8px 10px!important}#products .tablewrap{max-height:68vh;overflow:auto;overscroll-behavior:contain}#products table{min-width:1180px}#products th{position:sticky;top:0;z-index:2}#products .section-tools{margin:4px 0!important}#products #count{margin:7px 0!important}#products .actions{gap:4px!important}#products .actions button{padding:6px 8px!important;font-size:12px!important}#products .card .row{gap:7px!important;align-items:center!important}#products .card button{min-height:36px!important;padding:7px 11px!important}#products input:focus,#products select:focus{scroll-margin-bottom:130px}
+</style>
+
 </head>
 <body>
 
@@ -2709,7 +2714,7 @@ main > section.panel.active:not([hidden]) {
     </div>
     <div class="card">
       <div class="row price-topbar"><h2>قائمة المواد</h2></div><div class="price-actions no-print"><button class="secondary" id="printBtn" type="button">🖨️ طباعة القائمة</button><button class="secondary" id="exportProductsCsv" type="button">⬇️ تصدير CSV</button><button class="secondary" id="exportHistoryFromPrices" type="button">📋 تصدير سجل الأسعار</button></div>
-      <div class="section-tools no-print"><input id="search" placeholder="ابحث عن مادة..."><select id="categoryFilter"><option value="">كل الأقسام</option><option>عام</option><option>غذائيات</option><option>منظفات</option><option>مشروبات</option><option>ألبان وأجبان</option><option>معلبات</option><option>مواد منزلية</option><option>أخرى</option></select></div>
+      <div class="section-tools no-print" style="display:flex;justify-content:flex-end"><select id="categoryFilter"><option value="">كل الأقسام</option><option>عام</option><option>غذائيات</option><option>منظفات</option><option>مشروبات</option><option>ألبان وأجبان</option><option>معلبات</option><option>مواد منزلية</option><option>أخرى</option></select></div>
       <div class="stat" id="count">0 مادة</div>
       <div class="tablewrap"><table>
         <thead><tr><th>اسم المادة</th><th>سعر المبيع / ل.س</th><th>سعر الشراء الحالي / ل.س</th><th>النوع</th><th>ملاحظات</th><th>سعر الفاتورة الأصلي / ل.س</th><th>سعر الدولار وقت الشراء / ل.س</th><th>قيمة الشراء الحالية / $</th><th>نسبة الربح</th><th>قيمة الربح / ل.س</th><th>سعر المبيع / $</th><th>جملة الطرد / ل.س</th><th>جملة الطرد / $</th><th>كمية الطرد</th><th>سعر القطعة من الطرد / ل.س</th><th class="no-print">إجراءات</th><th>القسم</th><th>#</th></tr></thead>
@@ -3201,7 +3206,7 @@ async function resetLegacyProductsOnce(){
 async function load(){products=await tx('readonly',(s,res)=>{const r=s.getAll();r.onsuccess=()=>res(r.result)});render()}
 async function saveProduct(p){await tx('readwrite',(s,res)=>{const r=p.id?s.put(p):s.add(p);r.onsuccess=()=>res()});await load()}
 async function deleteProduct(id){await tx('readwrite',(s,res)=>{const r=s.delete(id);r.onsuccess=()=>res()});await load()}
-function render(){const q=$('search')?.value.trim().toLowerCase()||'',cat=$('categoryFilter')?.value||'';const list=products.filter(p=>(p.name||'').toLowerCase().includes(q)&&(!cat||(p.category||'عام')===cat));$('count').textContent=list.length+' مادة';$('productRows').innerHTML=list.length?list.map(p=>{const cost=Number(p.purchaseSyp||0),profit=Number(p.retailSyp||0)-cost;return `<tr><td><b>${esc(p.name)}</b></td><td>${fmt(p.retailSyp)}</td><td>${fmt(p.purchaseSyp)}</td><td>${esc(p.type||p.category||'عام')}</td><td>${esc(p.notes||'')}</td><td>${fmt(p.invoicePurchaseSyp??p.purchaseSyp)}${p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''}</td><td>${fmt(p.purchaseRateAtEntry)}</td><td>${fmt(rate()>0?Number(p.purchaseSyp||0)/rate():0)}</td><td>${fmt(p.profitPercent??10)}%</td><td class="profit-positive">${fmt(profit)}</td><td>${fmt(p.retailUsd)}</td><td>${fmt(p.wholesaleSyp)}</td><td>${fmt(p.wholesaleUsd)}</td><td>${fmt(p.packQty)}</td><td>${p.packQty>0?fmt(p.wholesaleSyp/p.packQty):'—'}</td><td class="no-print"><div class="actions"><button class="secondary" onclick="editProduct(${p.id})">تعديل</button><button class="danger" onclick="removeProduct(${p.id})">حذف</button></div></td><td>${esc(p.category||'عام')}</td><td>${fmt(p.id)}</td></tr>`}).join(''):'<tr><td colspan="18">لا توجد نتائج.</td></tr>';renderHistory();renderDashboardProductTicker()}
+function render(){const cat=$('categoryFilter')?.value||'';const list=products.filter(p=>(!cat||(p.category||'عام')===cat));$('count').textContent=list.length+' مادة';$('productRows').innerHTML=list.length?list.map(p=>{const cost=Number(p.purchaseSyp||0),profit=Number(p.retailSyp||0)-cost;return `<tr><td><b>${esc(p.name)}</b></td><td>${fmt(p.retailSyp)}</td><td>${fmt(p.purchaseSyp)}</td><td>${esc(p.type||p.category||'عام')}</td><td>${esc(p.notes||'')}</td><td>${fmt(p.invoicePurchaseSyp??p.purchaseSyp)}${p.purchaseBaseSource==='reverse-retail'?' (محسوب)':''}</td><td>${fmt(p.purchaseRateAtEntry)}</td><td>${fmt(rate()>0?Number(p.purchaseSyp||0)/rate():0)}</td><td>${fmt(p.profitPercent??10)}%</td><td class="profit-positive">${fmt(profit)}</td><td>${fmt(p.retailUsd)}</td><td>${fmt(p.wholesaleSyp)}</td><td>${fmt(p.wholesaleUsd)}</td><td>${fmt(p.packQty)}</td><td>${p.packQty>0?fmt(p.wholesaleSyp/p.packQty):'—'}</td><td class="no-print"><div class="actions"><button class="secondary" onclick="editProduct(${p.id})">تعديل</button><button class="danger" onclick="removeProduct(${p.id})">حذف</button></div></td><td>${esc(p.category||'عام')}</td><td>${fmt(p.id)}</td></tr>`}).join(''):'<tr><td colspan="18">لا توجد نتائج.</td></tr>';renderHistory();renderDashboardProductTicker()}
 let dashboardProductTickerIndex=0;
 function renderDashboardProductTicker(advance=false){
   const nameEl=$('dashboardProductName'),priceEl=$('dashboardProductPrice'),metaEl=$('dashboardProductMeta');
@@ -4318,9 +4323,7 @@ mount('poetry','poetryGrid','poetrySearch');mount('secrets','secretsGrid','secre
   function fmtPrice(n){return Number(n).toLocaleString('ar-SY',{maximumFractionDigits:2})}
   function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,status=$v('voicePriceStatus');if(!SR){status.textContent='ميزة التعرف الصوتي غير مدعومة في هذا المتصفح. استخدم البحث الكتابي أو افتح المنصة بمتصفح يدعم Speech Recognition.';return}const rec=new SR();rec.lang='ar-SY';rec.interimResults=false;rec.maxAlternatives=3;status.textContent='أستمع الآن… قل اسم المادة أو اسأل عن سعرها.';rec.onresult=e=>{const phrase=e.results?.[0]?.[0]?.transcript||'';$v('voicePriceQuery').value=phrase;search()};rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'لم يُسمح باستخدام الميكروفون. فعّل إذن الميكروفون من إعدادات المتصفح.':'تعذر التقاط الصوت. حاول مجدداً أو استخدم الكتابة.'};rec.onend=()=>{if(status.textContent.includes('أستمع'))status.textContent='انتهى الاستماع. يمكنك إعادة المحاولة.'};try{rec.start()}catch(e){status.textContent='تعذر تشغيل الميكروفون حالياً.'}}
   document.addEventListener('DOMContentLoaded',()=>{
-    $v('voicePriceSearch')?.addEventListener('click',search);
-    $v('voicePriceMic')?.addEventListener('click',startVoice);
-    $v('voicePriceQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+    // Price lookup is available from the global voice assistant; no auto-focused field on this page.
   });
 })();
 </script>
